@@ -87,7 +87,10 @@ When KRA Traceability information was consumed, also record the consulted upstre
 
 ## User Preferences
 
-When the user requests a durable behavior change, record it here or in the relevant child AGENTS.md
+- **TA Project Topic & Scope**: Focus on "End-to-End IoT & Backend Tracking" using a custom Android native application on Chainway URA4 (via Chainway SDK) integrated with a Laravel backend (Edge Ingress API, PostgreSQL, Redis/Horizon, and Queue Location Tracking).
+- **Proposal Phase Boundary**: The current phase is strictly limited to drafting the Proposal Tugas Akhir (Bab 1, Bab 2, and Bab 3) according to ITK 2025 Project Scheme guidelines (`guide/Template_Laporan_TA_2025_PROYEK_FIX.md`). Do not initiate software/hardware code implementation during this phase.
+- **Structure-First Workflow**: Always discuss, review, and align on the structural blueprint and detailed outline of chapters/sections before drafting actual text content.
+- **Hardware Availability**: The physical Chainway URA4 device is on order. Architectural designs, procedures, and early verification must incorporate mock/emulation ingress strategies while preserving formal commissioning gates.
 
 ## Child DOX Index
 
