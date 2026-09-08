@@ -89,6 +89,7 @@ When KRA Traceability information was consumed, also record the consulted upstre
 
 - **TA Working Title**: "Rancang Bangun Sistem Lokalisasi Part Berbasis UHF RFID dan Machine Learning untuk Estimasi Koordinat Dua Dimensi pada Area Pre-Machining PT XYZ" (Confirmed working title).
 - **TA Project Topic & Scope**: Fokus strictly pada **subsistem lokalisasi part** di **Area Pre-Machining PT XYZ**. Gedung Machining berada di luar scope pengerjaan TA (hanya sebagai future project context). Target output utama adalah **continuous local 2D coordinate $(x,y)$**, bukan machine queue atau antrean mesin.
+  - **Dimensi Fisik Area Pre-Machining**: Panjang terluar $\pm 13{,}249\text{ m}$ dan lebar terluar $7{,}176\text{ m}$ (luas kotor $\approx 95{,}08\text{ m}^2$). Garis batas keliling (*border stroke*) memiliki ketebalan $9\text{ cm}$ ($0{,}09\text{ m}$) ke arah dalam area, menghasilkan area kerja efektif bersih $13{,}069\text{ m} \times 6{,}996\text{ m}$ ($\approx 91{,}43\text{ m}^2$). Parameter ini menjadi batasan spasial (*bounding box*) dan acuan kerangka koordinat lokal $(x,y)$.
 - **Methodology & Inference Architecture**:
   - Machine Learning adalah komponen wajib dalam estimasi koordinat $(x,y)$ (algoritma final TBD / benchmark PoC).
   - Model inferensi lokalisasi direncanakan berjalan pada **server inference Python terpisah** dari backend utama Laravel, berkomunikasi melalui batas adapter **HTTP REST API**.
