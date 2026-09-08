@@ -41,6 +41,6 @@
    - Pada Area Pre-Machining PT XYZ, penempatan 60 tag di lantai terbukti **mustahil** karena:
      - Part ditaruh di atas palet berukuran $\pm 1 \times 1\text{ m}$, sehingga tag di lantai akan tertutup pelat/dasar palet logam (*full metal blockage*).
      - Lalu lintas alat angkut berat (*pallet mover* dan forklift) akan meremukkan tag yang ditempel di lantai.
-   - Fakta ini mendasari keputusan perancangan untuk mengadopsi skema *semi-sparse elevated* (**12 hingga 16 tag bertipe *on-metal*** pada ketinggian $\pm 0{,}8 - 1{,}2\text{ m}$ di perimeter dan patok pembatas blok palet), yang menjamin koridor forklift steril sekaligus memenuhi kebutuhan resolusi spasial model Machine Learning.
+   - Fakta ini mendasari keputusan perancangan untuk mengadopsi skema *semi-sparse elevated* (**12 hingga 16 tag bertipe *on-metal*** pada ketinggian $\pm 0{,}8 - 1{,}2\text{ m}$ pada tiang kolom baja struktural gedung di perimeter dan/atau patok penyangga perimeter / pembatas blok palet, bukan pada dinding ruangan karena area terbuka), yang menjamin koridor forklift steril sekaligus memenuhi kebutuhan resolusi spasial model Machine Learning.
 3. **Penyusunan Proposal BAB 2**:
    - Menjadi rujukan primer *open-access* yang valid dan dapat dikutip pada Subbab 2.4 (*Lokalisasi Part Berbasis UHF RFID dan Machine Learning*) serta Subbab 2.7 (*Recalibration Sistem Lokalisasi Berbasis Reference Tag*).
