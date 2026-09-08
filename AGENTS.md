@@ -106,6 +106,11 @@ When KRA Traceability information was consumed, also record the consulted upstre
   - Jadwal Kegiatan Proyek: Menggunakan tahun **2026** (Phase 1–5: 13 Juli 2026 s.d. 17 November 2026).
   - Identitas mitra disamarkan menjadi **PT XYZ** pada judul dan isi tugas akhir; jangan mengarang data/statistik bisnis kuantitatif yang tidak tersedia.
 - **Hardware Availability**: Perangkat fisik Chainway URA4 sedang dalam pemesanan. Desain arsitektur, prosedur eksperimen, dan verifikasi awal menggunakan strategi mock/emulasi ingress sambil mempertahankan commissioning gates formal.
+- **Academic Drafting & Citation Standards**:
+  - *Modular Drafting*: Tulis naskah subbab proposal secara modular pada folder `proposal/` (contoh: `proposal/2.2_Teknologi_UHF_RFID.md`) sebelum dikompilasi menjadi bab utuh.
+  - *Credible Full-Access Citation Invariant*: Setiap klaim ilmiah/teoritis wajib menyertakan sitasi *Harvard style* dari jurnal bereputasi *open-access* atau standar teknis resmi (GS1, ISO/IEC), dilengkapi penunjuk halaman/bagian spesifik (contoh: `Alotaibi et al., 2022, p. 3`) serta DOI aktif di Daftar Pustaka.
+  - *Old Draft Purging Protocol*: Saat mengadaptasi draf lama, bersihkan total seluruh istilah *antrean mesin* atau *machine queue*; ganti justifikasi hardware dengan kendala fisik riil bengkel (overhead crane, vibrasi industri) dan pertahankan target estimasi koordinat kontinu $(x,y)$ pada Area Pre-Machining PT XYZ.
+  - *100% Citation Cross-Match*: Seluruh kutipan dalam teks (*in-text*) wajib memiliki entri di Daftar Pustaka subbab, dan seluruh entri Daftar Pustaka wajib dikutip dalam teks.
 
 ### Anti-Assumption List (DOX Guardrails)
 Agent/LLM dilarang keras melanggar 24 butir guardrail berikut:
@@ -138,6 +143,7 @@ Agent/LLM dilarang keras melanggar 24 butir guardrail berikut:
 1. **Cross-Repository Execution**: Saat menjalankan `run_command` yang membaca atau memverifikasi sibling repo `../kra-traceability-workspace/repository/traceability-docs/`, selalu gunakan `BypassSandbox: true` untuk menghindari isolasi sandbox, namun selalu pastikan `Cwd` tetap berada di dalam workspace `<repo-root>`.
 2. **Script Execution Best Practice**: Hindari inline `python3 -c "..."` dengan tanda petik ganda untuk parsing teks atau regex yang memuat backtick atau dollar signs karena rentan bash expansion error. Gunakan file skrip pada `scratch/` atau panggil skrip dari skill `.agents/skills/traceability-audit/`.
 3. **Link & Canonical Integrity Verification**: Setiap perubahan pada domain map atau arsitektur harus divalidasi silang terhadap 236 item kanonikal dan 236 baris RTM (`23_requirement_traceability_matrix.md`) serta 0 broken links.
+4. **Tool ArtifactMetadata Boundary**: Jangan menyertakan parameter `ArtifactMetadata` pada tool `write_to_file` ketika membuat berkas kode/naskah di direktori proyek workspace (`proposal/`, `.agents/`, dll.). `ArtifactMetadata` hanya valid untuk artefak yang disimpan di direktori brain (`<appDataDir>/brain/<conversation-id>/`).
 
 ## Child DOX Index
 
