@@ -87,10 +87,57 @@ When KRA Traceability information was consumed, also record the consulted upstre
 
 ## User Preferences
 
-- **TA Project Topic & Scope**: Focus on "End-to-End IoT & Backend Tracking" using a custom Android native application on Chainway URA4 (via Chainway SDK) integrated with a Laravel backend (Edge Ingress API, PostgreSQL, Redis/Horizon, and Queue Location Tracking).
-- **Proposal Phase Boundary**: The current phase is strictly limited to drafting the Proposal Tugas Akhir (Bab 1, Bab 2, and Bab 3) according to ITK 2025 Project Scheme guidelines (`guide/Template_Laporan_TA_2025_PROYEK_FIX.md`). Do not initiate software/hardware code implementation during this phase.
-- **Structure-First Workflow**: Always discuss, review, and align on the structural blueprint and detailed outline of chapters/sections before drafting actual text content.
-- **Hardware Availability**: The physical Chainway URA4 device is on order. Architectural designs, procedures, and early verification must incorporate mock/emulation ingress strategies while preserving formal commissioning gates.
+- **TA Working Title**: "Rancang Bangun Sistem Lokalisasi Part Berbasis UHF RFID dan Machine Learning untuk Estimasi Koordinat Dua Dimensi pada Area Pre-Machining PT XYZ" (Confirmed working title).
+- **TA Project Topic & Scope**: Fokus strictly pada **subsistem lokalisasi part** di **Area Pre-Machining PT XYZ**. Gedung Machining berada di luar scope pengerjaan TA (hanya sebagai future project context). Target output utama adalah **continuous local 2D coordinate $(x,y)$**, bukan machine queue atau antrean mesin.
+- **Methodology & Inference Architecture**:
+  - Machine Learning adalah komponen wajib dalam estimasi koordinat $(x,y)$ (algoritma final TBD / benchmark PoC).
+  - Model inferensi lokalisasi direncanakan berjalan pada **server inference Python terpisah** dari backend utama Laravel, berkomunikasi melalui batas adapter **HTTP REST API**.
+  - Fitur inferensi model murni berasal dari observasi RFID tanpa bergantung pada metadata bisnis part (material, dimensi, nama part).
+  - Wajib menguji generalisasi part heterogen (*unseen-part generalization*) dengan pemisahan identitas fisik part ($Part_{train} \cap Part_{test} = \emptyset$).
+  - Pengujian mencakup kondisi part statis (*stationary*) dan bergerak (*periodic moving estimation*, bukan continuous trajectory reconstruction).
+  - Jika bukti observasi tidak mencukupi, sistem mempertahankan *last known coordinate* dan menandainya berstatus `STALE` (tidak memaksakan estimasi baru).
+  - *Environmental Recalibration*: Reference tags tetap dipasang permanen untuk kalibrasi lingkungan secara berkala/manual; kandidat divalidasi sebelum aktivasi; model lama tetap aktif jika kandidat ditolak; pendekatan *auxiliary features* (menggabungkan RSSI target + reference) resmi dibatalkan (*discarded*).
+- **Supporting System Engineering**:
+  - Rancang bangun sistem end-to-end pendukung mencakup: Android Kotlin Native App pada Chainway URA4 (via Chainway SDK) $\leftrightarrow$ Eclipse Mosquitto (MQTT 5) $\leftrightarrow$ Laravel Modular Monolith (Ingress, PostgreSQL 18, Redis 8.8 / Horizon) $\leftrightarrow$ Python Inference Server (HTTP REST) $\leftrightarrow$ User-facing application.
+  - Arsitektur perangkat-ke-server ini dijelaskan secara ringkas fungsional sebagai penopang alur data observasi RFID agar porsi terbesar metodologi ilmiah tetap berpusat pada ML localization dan recalibration.
+- **Academic Proposal Phase Boundary & Guidelines**:
+  - Proposal Tugas Akhir mengikuti skema ITK 2025 Proyek (`guide/Template_Laporan_TA_2025_PROYEK_FIX.md`). Fase saat ini terbatas pada penulisan naskah Proposal (BAB 1, BAB 2, dan BAB 3); jangan memulai implementasi kode software/hardware sebelum fase ini disetujui.
+  - Struktur BAB 2 Final (User Approved): 2.1 Penelitian Terdahulu; 2.2 Teknologi UHF RFID; 2.3 Internet of Things dan Integrasi Sistem Lokalisasi; 2.4 Lokalisasi Part Berbasis UHF RFID dan Machine Learning; 2.5 Objek dan Lingkungan Lokalisasi; 2.6 Pengolahan Observasi RFID untuk Estimasi Lokasi; 2.7 Recalibration Sistem Lokalisasi Berbasis Reference Tag; 2.8 Pengujian dan Evaluasi Sistem Lokalisasi.
+  - Jadwal Kegiatan Proyek: Menggunakan tahun **2026** (Phase 1–5: 13 Juli 2026 s.d. 17 November 2026).
+  - Identitas mitra disamarkan menjadi **PT XYZ** pada judul dan isi tugas akhir; jangan mengarang data/statistik bisnis kuantitatif yang tidak tersedia.
+- **Hardware Availability**: Perangkat fisik Chainway URA4 sedang dalam pemesanan. Desain arsitektur, prosedur eksperimen, dan verifikasi awal menggunakan strategi mock/emulasi ingress sambil mempertahankan commissioning gates formal.
+
+### Anti-Assumption List (DOX Guardrails)
+Agent/LLM dilarang keras melanggar 24 butir guardrail berikut:
+1. Mengembalikan machine queue sebagai primary location state.
+2. Menggunakan istilah antrean mesin sebagai current localization state.
+3. Menganggap Gedung Machining termasuk ke dalam scope TA.
+4. Menganggap project-wide scope identik dengan scope TA.
+5. Menggunakan nama perusahaan asli (gunakan `PT XYZ` pada judul dan isi naskah TA).
+6. Mengarang data atau statistik bisnis kuantitatif yang tidak tersedia.
+7. Menganggap reference tag menentukan koordinat target secara langsung (bukan LANDMARC).
+8. Menghidupkan kembali auxiliary reference features tanpa instruksi eksplisit pengguna.
+9. Menganggap recalibration otomatis identik dengan full model retraining.
+10. Mengunci algoritma ML final sebelum PoC / eksperimen.
+11. Mengunci preprocessing / skema fitur final sebelum PoC.
+12. Mengunci jumlah atau posisi antena sebelum site survey dan PoC.
+13. Mengunci jumlah atau susunan reference tags sebelum site survey dan PoC.
+14. Menjadikan hipotesis jarak reference tag ~1 meter sebagai requirement final.
+15. Mengunci interval update periodik atau interval recalibration default.
+16. Mengasumsikan orientasi tag fixed/tetap.
+17. Memasukkan metadata part ke dalam fitur input inferensi model.
+18. Menggunakan random sample split sebagai satu-satunya bukti generalisasi model.
+19. Mengklaim status implementasi/deployment dari desain yang masih berstatus planned/gated.
+20. Membuat claimed target accuracy/error tanpa bukti empiris aktual.
+21. Menganggap lokalisasi part bergerak sebagai continuous trajectory reconstruction.
+22. Menghapus bahasan server/IoT/application seluruhnya dari naskah TA.
+23. Mendominasi BAB 2 dengan teori IoT generik yang tidak mendukung lokalisasi.
+24. Menyebut Pre-Machining sebagai istilah informal (Pre-Machining adalah official term).
+
+### Tool Execution & Cross-Repo Operations
+1. **Cross-Repository Execution**: Saat menjalankan `run_command` yang membaca atau memverifikasi sibling repo `../kra-traceability-workspace/repository/traceability-docs/`, selalu gunakan `BypassSandbox: true` untuk menghindari isolasi sandbox, namun selalu pastikan `Cwd` tetap berada di dalam workspace `<repo-root>`.
+2. **Script Execution Best Practice**: Hindari inline `python3 -c "..."` dengan tanda petik ganda untuk parsing teks atau regex yang memuat backtick atau dollar signs karena rentan bash expansion error. Gunakan file skrip pada `scratch/` atau panggil skrip dari skill `.agents/skills/traceability-audit/`.
+3. **Link & Canonical Integrity Verification**: Setiap perubahan pada domain map atau arsitektur harus divalidasi silang terhadap 236 item kanonikal dan 236 baris RTM (`23_requirement_traceability_matrix.md`) serta 0 broken links.
 
 ## Child DOX Index
 
