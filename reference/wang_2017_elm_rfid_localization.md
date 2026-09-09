@@ -1,5 +1,9 @@
 # Reference: Wang et al. (2017) — ELM-Based RFID Localization with Reference Tag Grid
 
+> [!CAUTION]
+> **STATUS: HISTORICAL ARCHIVE ONLY / DISALLOWED FOR TA CITATION**  
+> Berdasarkan aturan kebaruan pustaka Tugas Akhir (*Publication Recency Invariant* $\ge 2018$ / Anti-Assumption #28), makalah ini (terbitan 2017) **dilarang dikutip dalam naskah proposal maupun laporan akhir TA**. Rujukan skala area dan regresi Machine Learning digantikan oleh pustaka mutakhir terbitan $\ge 2018$ seperti Xu et al. (2018) dan Shi et al. (2019).
+
 ## 1. Bibliographic Metadata
 
 | Field | Value |
