@@ -124,7 +124,7 @@ When KRA Traceability information was consumed, also record the consulted upstre
   - *100% Citation Cross-Match*: Seluruh kutipan dalam teks (*in-text*) wajib memiliki entri di Daftar Pustaka subbab, dan seluruh entri Daftar Pustaka wajib dikutip dalam teks.
 
 ### Anti-Assumption List (DOX Guardrails)
-Agent/LLM dilarang keras melanggar 25 butir guardrail berikut:
+Agent/LLM dilarang keras melanggar 27 butir guardrail berikut:
 1. Mengembalikan machine queue sebagai primary location state.
 2. Menggunakan istilah antrean mesin sebagai current localization state.
 3. Menganggap Gedung Machining termasuk ke dalam scope TA.
@@ -150,12 +150,15 @@ Agent/LLM dilarang keras melanggar 25 butir guardrail berikut:
 23. Mendominasi BAB 2 dengan teori IoT generik yang tidak mendukung lokalisasi.
 24. Menyebut Pre-Machining sebagai istilah informal (Pre-Machining adalah official term).
 25. Mengasumsikan Area Pre-Machining memiliki dinding pembatas ruangan masif (area adalah open workshop bay yang dibatasi marka cat lantai 9 cm; pemasangan perangkat memanfaatkan tiang kolom baja struktural gedung atau patok perimeter).
+26. Menjalankan perintah `git add` maupun `git commit` secara otomatis atau tanpa instruksi eksplisit dari pengguna (seluruh modifikasi berkas wajib dibiarkan pada working tree dalam kondisi unstaged / untracked hingga pengguna secara spesifik meminta penyiapan atau commit).
+27. Mengklaim metode lokalisasi yang dipilih sebagai solusi mutlak tanpa cela / bias konfirmasi (wajib menyertakan analisis kompromi fisis, titik lemah spatial decoupling tiang perimeter, dan kewajiban pengujian pembanding baseline non-kompleks pada Bab 3).
 
 ### Tool Execution & Cross-Repo Operations
 1. **Cross-Repository Execution**: Saat menjalankan `run_command` yang membaca atau memverifikasi sibling repo `../kra-traceability-workspace/repository/traceability-docs/`, selalu gunakan `BypassSandbox: true` untuk menghindari isolasi sandbox, namun selalu pastikan `Cwd` tetap berada di dalam workspace `<repo-root>`.
 2. **Script Execution Best Practice**: Hindari inline `python3 -c "..."` dengan tanda petik ganda untuk parsing teks atau regex yang memuat backtick atau dollar signs karena rentan bash expansion error. Gunakan file skrip pada `scratch/` atau panggil skrip dari skill `.agents/skills/traceability-audit/`.
 3. **Link & Canonical Integrity Verification**: Setiap perubahan pada domain map atau arsitektur harus divalidasi silang terhadap 236 item kanonikal dan 236 baris RTM (`23_requirement_traceability_matrix.md`) serta 0 broken links.
 4. **Tool ArtifactMetadata Boundary**: Jangan menyertakan parameter `ArtifactMetadata` pada tool `write_to_file` ketika membuat berkas kode/naskah di direktori proyek workspace (`proposal/`, `.agents/`, dll.). `ArtifactMetadata` hanya valid untuk artefak yang disimpan di direktori brain (`<appDataDir>/brain/<conversation-id>/`).
+5. **Strict No Unprompted Git Add or Commit**: Dilarang mengeksekusi `git add` maupun `git commit` kecuali jika pengguna secara eksplisit memberikan instruksi. Seluruh berkas yang dibuat atau dimodifikasi wajib dibiarkan pada *working tree* (berstatus *unstaged* atau *untracked*) agar kendali penuh atas area *staging* dan riwayat *commit* berada di tangan pengguna.
 
 ## Child DOX Index
 
