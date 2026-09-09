@@ -38,7 +38,7 @@
 
 ## 4. Relevance to Tugas Akhir PT XYZ
 
-1. **Environmental Recalibration Authority ([`DEC-LOC-005`](../kra-traceability-workspace/repository/traceability-docs/requirement-analysis/ddd/04_location_tracking.md#dec-loc-005))**:
+1. **Environmental Recalibration Authority ([`DEC-LOC-005`](../../kra-traceability-workspace/repository/traceability-docs/requirement-analysis/ddd/04_location_tracking.md#dec-loc-005))**:
    - Mendukung justifikasi teoritis bahwa *reference tags* permanen berfungsi sebagai kompensasi *baseline* RF lingkungan dinamis dan indikator pergeseran sinyal (*drift*), bukan menentukan koordinat secara langsung melalui interpolasi LANDMARC.
 2. **Pembedaan Recalibration vs Full Retraining**:
    - Memperkuat batasan bahwa penyesuaian berkala terhadap fluktuasi lingkungan dilakukan melalui normalisasi parameter kalibrasi (*lightweight calibration update*), bukan melatih ulang seluruh model ML (*Anti-Assumption Rule #9*).
