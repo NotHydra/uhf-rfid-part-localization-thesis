@@ -110,7 +110,15 @@ When KRA Traceability information was consumed, also record the consulted upstre
     6. Protokol pengujian Bab 3 mencakup uji stres kepadatan tag (*tag density stress-test* pada rentang 20, 50, hingga $\pm 100$ part).
   - *Part-Associated Carrier Attachment*: Sesuai keputusan arsitektur kanonikal `DEC-RFID-020`, tag RFID tidak ditempel atau dibaut langsung pada permukaan logam part, melainkan disatukan ke dalam *part-associated carrier* (berisi label Disassembly ber-`NO/IDEN`, label WO, dan tag RFID) yang dikaitkan ke part menggunakan tali/strap. Konsekuensi fisisnya: tag mengalami rotasi dinamis bebas pada gantungan tali serta berada pada jarak rapat (*proximity*) dengan permukaan baja part, sehingga penggunaan antena reader berpolarisasi melingkar (RHCP) dan tag tipe on-metal (anti-metal) menjadi syarat mutlak keandalan pembacaan.
 - **Supporting System Engineering**:
-  - Rancang bangun sistem end-to-end pendukung mencakup: Android Kotlin Native App pada Chainway URA4 (via Chainway SDK) $\leftrightarrow$ Eclipse Mosquitto (MQTT 5) $\leftrightarrow$ Laravel Modular Monolith (Ingress, PostgreSQL 18, Redis 8.8 / Horizon) $\leftrightarrow$ Python Inference Server (HTTP REST) $\leftrightarrow$ User-facing application.
+  - Rancang bangun sistem end-to-end pendukung mencakup 7 repositori kanonikal:
+    1. `traceability-docs`: Otoritas spesifikasi arsitektur sistem, DDD, model domain, kontrak API, dan matriks ketertelusuran (RTM).
+    2. `traceability-application-server`: Backend modular monolith Laravel 12 (PHP 8.4, PostgreSQL 18, Redis 8.8 / Horizon, Ingress broker MQTT Mosquitto).
+    3. `traceability-inference-server`: Layanan inferensi spasial Python (FastAPI, UV, containerized) untuk estimasi koordinat kontinu $(x,y)$ via HTTP REST.
+    4. `traceability-model`: Lingkungan riset Machine Learning, pipeline data observasi, eksperimen baseline non-ML (Trilaterasi LDPL-LLS) vs model ML, serta recalibration.
+    5. `perangkat-ura4-edge`: Layanan latar belakang Android Kotlin native pada fixed reader Chainway URA4 (via Chainway SDK) untuk agregasi observasi RFID Area Pre-Machining.
+    6. `traceability-hw-vx6346kl-v1-edge`: Daemon edge Python pada Mini-PC terpisah yang mengendalikan integrated reader Electron HW-VX6346KL-V1 di Main Gate via TCP socket / serial RS-232.
+    7. `perangkat-tc21-r6-edge`: Aplikasi Android Kotlin native pada mobile computer Zebra TC21 yang terhubung ke BLE RFID sled Chainway R6 untuk registrasi part di lapangan.
+    *(Catatan: repositori `traceability-prototype-registration` dipertahankan sebagai sandbox eksplorasi purwarupa awal yang terisolasi).*
   - Arsitektur perangkat-ke-server ini dijelaskan secara ringkas fungsional sebagai penopang alur data observasi RFID agar porsi terbesar metodologi ilmiah tetap berpusat pada ML localization dan recalibration.
 - **Academic Proposal Phase Boundary & Guidelines**:
   - Proposal Tugas Akhir mengikuti skema ITK 2025 Proyek (`guide/Template_Laporan_TA_2025_PROYEK_FIX.md`). Fase saat ini terbatas pada penulisan naskah Proposal (BAB 1, BAB 2, dan BAB 3); jangan memulai implementasi kode software/hardware sebelum fase ini disetujui.
@@ -124,9 +132,10 @@ When KRA Traceability information was consumed, also record the consulted upstre
   - *Credible Full-Access & Gold Open Access Citation Invariant*: Setiap klaim ilmiah/teoritis wajib menyertakan sitasi *Harvard style* dari jurnal/prosiding bereputasi yang berstatus **100% Gold Open Access** (bebas akses penuh HTML/PDF legal langsung dari situs penerbit tanpa akun kampus/berbayar) atau standar teknis resmi (GS1, ISO/IEC) serta datasheet resmi pabrikan. Dilarang keras mengutip pustaka yang berada di balik *paywall* langganan berbayar (seperti artikel IEEE Xplore tertutup). Setiap kutipan wajib dilengkapi penunjuk halaman/bagian spesifik (contoh: `Stefanoni et al., 2025, p. 7`) serta DOI/URL aktif di Daftar Pustaka.
   - *Old Draft Purging Protocol*: Saat mengadaptasi draf lama, bersihkan total seluruh istilah *antrean mesin* atau *machine queue*; ganti justifikasi hardware dengan kendala fisik riil bengkel (overhead crane, vibrasi industri) dan pertahankan target estimasi koordinat kontinu $(x,y)$ pada Area Pre-Machining PT XYZ.
   - *100% Citation Cross-Match*: Seluruh kutipan dalam teks (*in-text*) wajib memiliki entri di Daftar Pustaka subbab, dan seluruh entri Daftar Pustaka wajib dikutip dalam teks.
+  - *Diagrams Invariant (Mermaid.js Mandatory)*: Seluruh diagram arsitektur, alur data, topologi sistem, sekuens interaksi, dan diagram konseptual di seluruh repositori (naskah proposal, laporan TA, dokumentasi arsitektur sistem desain, dan berkas README) wajib dibuat menggunakan blok kode native **Mermaid.js** (` ```mermaid `). Penggunaan diagram berbasis teks/ASCII art, PlantUML, atau format grafis non-kode dilarang keras. Setiap diagram Mermaid wajib mematuhi aturan kebersihan sintaks (bebas tabrakan kata kunci reserved, tanpa titik koma atau operator panah dalam teks label pesan, dan menggunakan tipe diagram standar yang didukung).
 
 ### Anti-Assumption List (DOX Guardrails)
-Agent/LLM dilarang keras melanggar 30 butir guardrail berikut:
+Agent/LLM dilarang keras melanggar 31 butir guardrail berikut:
 1. Mengembalikan machine queue sebagai primary location state.
 2. Menggunakan istilah antrean mesin sebagai current localization state.
 3. Menganggap Gedung Machining termasuk ke dalam scope TA.
@@ -157,6 +166,7 @@ Agent/LLM dilarang keras melanggar 30 butir guardrail berikut:
 28. Menggunakan sumber referensi terbitan sebelum tahun 2018 (seluruh pustaka wajib memenuhi syarat kebaruan minimal tahun 2018 / rentang 2018–2026).
 29. Mengubah formulasi estimasi koordinat kontinu (x,y) menjadi klasifikasi sel/grid palet diskrit (seperti Pallet-Level Hit Rate), atau menetapkan model k-NN/Bayesian sebelum evaluasi empiris PoC.
 30. Mengutip, menggunakan, atau mencantumkan sumber literatur yang terhalang paywall atau sistem langganan berbayar (seperti artikel IEEE Xplore non-Open Access, jurnal Elsevier/ScienceDirect tertutup, SpringerLink tertutup, dll.). Seluruh sumber literatur ilmiah dan teknis wajib berstatus 100% Gold Open Access (berlisensi Creative Commons / CC-BY atau setara, yang dapat diakses dan diunduh naskah lengkap HTML/PDF resminya secara cuma-cuma dan legal langsung dari situs penerbit tanpa membutuhkan akun institusi kampus atau pembayaran).
+31. Menggunakan diagram berbasis teks/ASCII art, PlantUML, atau format grafis non-kode (seluruh diagram arsitektur, sekuens, topologi, dan alur kerja wajib menggunakan blok kode native Mermaid.js ` ```mermaid `).
 
 ### Tool Execution & Cross-Repo Operations
 1. **Cross-Repository Execution**: Saat menjalankan `run_command` yang membaca atau memverifikasi sibling repo `../kra-traceability-workspace/repository/traceability-docs/`, selalu gunakan `BypassSandbox: true` untuk menghindari isolasi sandbox, namun selalu pastikan `Cwd` tetap berada di dalam workspace `<repo-root>`.
