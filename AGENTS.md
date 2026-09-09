@@ -88,7 +88,7 @@ When KRA Traceability information was consumed, also record the consulted upstre
 ## User Preferences
 
 - **TA Working Title**: "Rancang Bangun Sistem Lokalisasi Part Berbasis UHF RFID dan Machine Learning untuk Estimasi Koordinat Dua Dimensi pada Area Pre-Machining PT XYZ" (Confirmed working title).
-- **TA Project Topic & Scope**: Fokus strictly pada **subsistem lokalisasi part** di **Area Pre-Machining PT XYZ**. Gedung Machining berada di luar scope pengerjaan TA (hanya sebagai future project context). Target output utama adalah **continuous local 2D coordinate $(x,y)$**, bukan machine queue atau antrean mesin.
+- **TA Project Topic & Scope**: Fokus strictly pada **subsistem lokalisasi part** di **Area Pre-Machining PT XYZ**. Gedung Machining berada di luar scope pengerjaan TA (hanya sebagai future project context). Target output utama adalah **continuous local 2D coordinate $(x,y)$**, bukan klasifikasi sel palet diskrit dan bukan machine queue atau antrean mesin. Evaluasi kinerja model murni menggunakan metrik galat jarak Euclidean kontinu (MAE, RMSE, CDF/persentil P50/P90/P95).
   - **Dimensi Fisik Area Pre-Machining**: Panjang terluar $\pm 13{,}249\text{ m}$ dan lebar terluar $7{,}176\text{ m}$ (luas kotor $\approx 95{,}08\text{ m}^2$). Garis batas keliling (*border stroke*) memiliki ketebalan $9\text{ cm}$ ($0{,}09\text{ m}$) ke arah dalam area, menghasilkan area kerja efektif bersih $13{,}069\text{ m} \times 6{,}996\text{ m}$ ($\approx 91{,}43\text{ m}^2$). Parameter ini menjadi batasan spasial (*bounding box*) dan acuan kerangka koordinat lokal $(x,y)$.
   - **Karakteristik Tata Letak Terbuka Tanpa Dinding (*Open Bay Layout*)**: Area Pre-Machining adalah zona terbuka di lantai bengkel (*open workshop bay*) tanpa dinding pembatas masif (*no enclosing walls*). Batas area sepenuhnya ditentukan oleh marka garis cat lantai ($9\text{ cm}$), dengan akses perimeter terbuka untuk sirkulasi forklift / *pallet mover* dan ruang vertikal terbuka di bawah lintasan aktif *overhead gantry crane*. Pemasangan antena dan reference tags dilarang mengasumsikan adanya dinding ruangan.
 - **Methodology & Inference Architecture**:
@@ -125,7 +125,7 @@ When KRA Traceability information was consumed, also record the consulted upstre
   - *100% Citation Cross-Match*: Seluruh kutipan dalam teks (*in-text*) wajib memiliki entri di Daftar Pustaka subbab, dan seluruh entri Daftar Pustaka wajib dikutip dalam teks.
 
 ### Anti-Assumption List (DOX Guardrails)
-Agent/LLM dilarang keras melanggar 28 butir guardrail berikut:
+Agent/LLM dilarang keras melanggar 29 butir guardrail berikut:
 1. Mengembalikan machine queue sebagai primary location state.
 2. Menggunakan istilah antrean mesin sebagai current localization state.
 3. Menganggap Gedung Machining termasuk ke dalam scope TA.
@@ -154,6 +154,7 @@ Agent/LLM dilarang keras melanggar 28 butir guardrail berikut:
 26. Menjalankan perintah `git add` maupun `git commit` secara otomatis atau tanpa instruksi eksplisit dari pengguna (seluruh modifikasi berkas wajib dibiarkan pada working tree dalam kondisi unstaged / untracked hingga pengguna secara spesifik meminta penyiapan atau commit).
 27. Mengklaim metode lokalisasi yang dipilih sebagai solusi mutlak tanpa cela / bias konfirmasi (wajib menyertakan analisis kompromi fisis, titik lemah spatial decoupling tiang perimeter, dan kewajiban pengujian pembanding baseline non-kompleks pada Bab 3).
 28. Menggunakan sumber referensi terbitan sebelum tahun 2018 (seluruh pustaka wajib memenuhi syarat kebaruan minimal tahun 2018 / rentang 2018–2026).
+29. Mengubah formulasi estimasi koordinat kontinu (x,y) menjadi klasifikasi sel/grid palet diskrit (seperti Pallet-Level Hit Rate), atau menetapkan model k-NN/Bayesian sebelum evaluasi empiris PoC.
 
 ### Tool Execution & Cross-Repo Operations
 1. **Cross-Repository Execution**: Saat menjalankan `run_command` yang membaca atau memverifikasi sibling repo `../kra-traceability-workspace/repository/traceability-docs/`, selalu gunakan `BypassSandbox: true` untuk menghindari isolasi sandbox, namun selalu pastikan `Cwd` tetap berada di dalam workspace `<repo-root>`.
