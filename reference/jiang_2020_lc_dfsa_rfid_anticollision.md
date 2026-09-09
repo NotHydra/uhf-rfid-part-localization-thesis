@@ -48,4 +48,4 @@ Penelitian ini mengkaji permasalahan tabrakan tag (*tag collision*) pada sistem 
    - Dalam durasi $2 - 3\text{ detik}$, *reader* Chainway URA4 (berinti Impinj Indy R2000/E-Series) mampu melakukan pemindaian inventarisasi berulang (*multiple inventory sweeps*) sebanyak 4 hingga 8 kali putaran penuh terhadap seluruh 100 part.
 
 2. **Bukti Keabsahan Multi-Antena**:
-   - Agregasi observasi dari 4 antena panel terarah Ant-RC05 di perimeter area memastikan bahwa part yang sempat mengalami tabrakan sinyal atau oklusi parsial pada antena 1 akan tertangkap oleh antena 2, 3, atau 4 pada putaran berikutnya dalam jendela waktu yang sama.
+   - Agregasi observasi dari 3 antena panel terarah Ant-RC05 di perimeter area (yang terhubung ke porta 1, 2, dan 3 pada Chainway URA4) memastikan bahwa part yang sempat mengalami tabrakan sinyal atau oklusi parsial pada satu antena akan tertangkap oleh antena lain pada putaran berikutnya dalam jendela waktu yang sama.
