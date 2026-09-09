@@ -1,39 +1,35 @@
-# Reference: Baccinelli et al. (2020) — Industrial RFID Traceability in Manufacturing Shop Floor
+# Reference: Baccinelli et al. (2020) — UHF RFID Properties & Multipath Analysis (100% Gold Open Access)
 
-## 1. Bibliographic Metadata
+## 1. Metadata Bibliografi
 
-| Field | Value |
+| Parameter | Nilai / Keterangan |
 |---|---|
-| **Title** | Radio-Frequency Identification Traceability System Implementation in the Packaging Section of an Industrial Company |
-| **Authors** | Valerio Baccinelli, et al. |
-| **Journal** | *Journal of Manufacturing Systems* (Elsevier) |
-| **Volume / Pages** | Vol. 57, pp. 297–311 |
-| **Year** | 2020 |
-| **DOI** | [10.1016/j.jmsy.2020.06.012](https://doi.org/10.1016/j.jmsy.2020.06.012) |
-| **Access Status** | Full Open Access / ScienceDirect |
-| **Consultation Date** | 2026-09-09 |
+| **Judul Artikel** | Using UHF RFID Properties to Develop and Optimize an Upper-Limb Rehabilitation System |
+| **Penulis** | Walter Baccinelli, Maria Bulgheroni, dan Carlo Albino Frigo |
+| **Nama Jurnal** | *Sensors* (MDPI) |
+| **Volume / Nomor / Halaman** | Vol. 20, No. 11, Article 3224, pp. 1–17 |
+| **Tahun Terbit** | 2020 |
+| **DOI** | [10.3390/s20113224](https://doi.org/10.3390/s20113224) |
+| **Tautan Full-Text HTML (Gratis)** | [https://www.mdpi.com/1424-8220/20/11/3224](https://www.mdpi.com/1424-8220/20/11/3224) |
+| **Tautan Langsung Unduh PDF (Gratis)** | [https://www.mdpi.com/1424-8220/20/11/3224/pdf](https://www.mdpi.com/1424-8220/20/11/3224/pdf) |
+| **Status Akses** | **100% Gold Open Access** (Bebas biaya, tanpa paywall, tanpa login) |
+| **Lisensi** | Creative Commons Attribution (*CC BY 4.0*) |
+| **Tanggal Konsultasi** | 2026-09-09 |
 
 ---
 
-## 2. Standard Citation (Harvard Style)
+## 2. Sitasi Baku (Harvard Style)
 
-> Baccinelli, V., et al., 2020. Radio-Frequency Identification Traceability System Implementation in the Packaging Section of an Industrial Company. *Journal of Manufacturing Systems*, 57, pp.297–311. https://doi.org/10.1016/j.jmsy.2020.06.012.
-
----
-
-## 3. Industrial Environment & Multi-Tag Context
-
-- **Shop Floor Environment**: Mengkaji implementasi penelusuran UHF RFID pasif pada area produksi manufaktur nyata yang padat material dan peralatan logam.
-- **Dense Tag Population & Pallet Movement**: Menguji pembacaan multi-tag dalam skala besar pada boks dan palet material yang bergerak dan tertumpuk di lantai kerja.
-- **Hardware Integration & Spatial Diversity**: Membuktikan keandalan pembaca industri multi-antena dalam mengatasi atenuasi sinyal, pantulan multipath, dan pemblokiran garis pandang (NLOS) pada tumpukan palet material.
+> Baccinelli, W., Bulgheroni, M. dan Frigo, C.A., 2020. Using UHF RFID Properties to Develop and Optimize an Upper-Limb Rehabilitation System. *Sensors*, 20(11), 3224, pp.1–17. https://doi.org/10.3390/s20113224.
 
 ---
 
-## 4. Key Takeaways & Relevance to Tugas Akhir PT XYZ
+## 3. Materi & Relevansi terhadap Tugas Akhir PT XYZ
 
-1. **Validasi Populasi Tag Padat ($\pm 100$ Part)**:
-   - Menjadi rujukan ilmiah industri bahwa pembacaan populasi tag dalam jumlah besar (ratusan tag pada palet material) dapat dicapai secara andal menggunakan pembaca UHF RFID berdaya industri melalui strategi agregasi jendela waktu (*time-window aggregation* $\pm 2 - 3\text{ detik}$).
-2. **Mitigasi Oklusi Logam**:
-   - Menegaskan bahwa penataan antena terarah berpolarisasi melingkar (RHCP) di perimeter dan penetapan status siklus hidup deteksi (`CURRENT` vs `STALE`) merupakan kunci utama mengatasi fenomena *shadowing* logam pada tumpukan part di atas palet.
+1. **Formulasi Transmisi Friis Dua Arah (*Radar Range Equation*)**:
+   - Menjabarkan hubungan daya terima sinyal pantulan *backscatter* pada antena pembaca ($P_r$) terhadap daya pancar ($P_t$), penguatan antena pembaca ($G_t$), penguatan antena tag ($G_{tag}$), panjang gelombang radio ($\lambda$), penampang hamburan radar ($\sigma$), dan jarak fisik ($d$):
+     $$P_r = \frac{P_t \cdot G_t^2 \cdot G_{tag}^2 \cdot \lambda^4 \cdot \sigma}{(4\pi)^4 \cdot d^4}$$
+2. **Karakteristik Pelemahan & Fluktuasi RSSI**:
+   - Membuktikan secara eksperimental bahwa di lingkungan fisik nyata, nilai RSSI tidak berbanding lurus satu-ke-satu secara deterministik dengan jarak karena pengaruh pantulan multipatut (*multipath fading*), ketidaksesuaian polarisasi, dan keberadaan penghalang material.
 3. **Penyusunan Proposal BAB 2**:
-   - Menjadi rujukan primer yang valid untuk Subbab 2.3 (*Internet of Things dan Integrasi Sistem Lokalisasi*) dan Subbab 2.5 (*Objek dan Lingkungan Lokalisasi*) guna memperkuat justifikasi ketahanan sistem di lantai bengkel manufaktur berat.
+   - Menjadi rujukan ilmiah primer pada Subbab 2.2 (*Teknologi UHF RFID*) untuk formulasi radar range equation Persamaan (2.1) dan analisis faktor pelemahan sinyal.
