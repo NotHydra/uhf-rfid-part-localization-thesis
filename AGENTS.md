@@ -16,6 +16,8 @@
 - Use `../kra-traceability-workspace/repository/traceability-docs/architecture/system-design/` for technical architecture; use `architecture/api-contract/` as contract authority only after it contains substantive contract Markdown in addition to its `AGENTS.md`
 - Preserve upstream identifiers, anchors, ownership, claim statuses, named gates, negative boundaries, and conflicts exactly; missing, gated, contradictory, or unresolved authority remains blocked and must not be inferred or promoted
 - `guide/` Markdown governs academic TA rules, writing, and report structure; KRA Traceability Markdown governs project facts; `reference/` materials are supplementary and cannot override either owning authority
+- Materials in `reference/temp/`, `reference/itk-students/`, and `reference/other-students/` are strictly excluded and quarantined; agents must not extract facts, requirements, methodology, structure, or citations from them
+
 
 ## Read Before Editing
 
@@ -149,7 +151,7 @@ When KRA Traceability information was consumed, also record the consulted upstre
   - *Diagrams Invariant (Mermaid.js Mandatory)*: Seluruh diagram arsitektur, alur data, topologi sistem, sekuens interaksi, dan diagram konseptual di seluruh repositori (naskah proposal, laporan TA, dokumentasi arsitektur sistem desain, dan berkas README) wajib dibuat menggunakan blok kode native **Mermaid.js** (` ```mermaid `). Penggunaan diagram berbasis teks/ASCII art, PlantUML, atau format grafis non-kode dilarang keras. Setiap diagram Mermaid wajib mematuhi aturan kebersihan sintaks (bebas tabrakan kata kunci reserved, tanpa titik koma atau operator panah dalam teks label pesan, dan menggunakan tipe diagram standar yang didukung).
 
 ### Anti-Assumption List (DOX Guardrails)
-Agent/LLM dilarang keras melanggar 33 butir guardrail berikut:
+Agent/LLM dilarang keras melanggar 34 butir guardrail berikut:
 1. Mengembalikan machine queue sebagai primary location state.
 2. Menggunakan istilah antrean mesin sebagai current localization state.
 3. Menganggap Gedung Machining termasuk ke dalam scope TA.
@@ -183,6 +185,8 @@ Agent/LLM dilarang keras melanggar 33 butir guardrail berikut:
 31. Menggunakan diagram berbasis teks/ASCII art, PlantUML, atau format grafis non-kode (seluruh diagram arsitektur, sekuens, topologi, dan alur kerja wajib menggunakan blok kode native Mermaid.js ` ```mermaid `).
 32. Menampilkan atau mencantumkan kode pengidentifikasi aturan bisnis atau arsitektur internal (seperti `BR-*`, `UC-*`, `DEC-*`, `ADR-*`, `FR-*`, `NFR-*`) pada antarmuka pengguna (UI/UX) aplikasi (mobile client Android maupun web frontend). Seluruh label, judul alur kerja, dialog peringatan, pesan validasi, dan toast wajib disajikan dalam terminologi pengguna operasional yang bersih dan kontekstual tanpa mengekspos notasi ketertelusuran internal.
 33. Menganggap Action Verification untuk `RFID_LINK` wajib selalu memicu penangkapan biometrik wajah atau masukan kata sandi (verifikasi wajah biometrik merupakan standar/utama pada `LOGIN`, namun bersifat opsional pada aksi operasional `RFID_LINK` demi kecepatan penautan part di lantai bengkel; kebijakan seluruh aksi wajib dapat dikonfigurasi secara independen via versi kebijakan, di mana `RFID_LINK` mendukung seluruh 4 kombinasi termasuk `method_path: NONE` / `METHODLESS_SESSION_ONLY`, sedangkan `LOGIN` wajib mempertahankan minimal 1 metode aktif sesuai `DEC-AUTH-010` dan `BR-AUTH-001`).
+34. Menggunakan, mengekstrak, mengutip, atau memanfaatkan informasi, data, struktur, maupun teks dari direktori `reference/temp/`, `reference/itk-students/`, dan `reference/other-students/` (seluruh berkas di dalam direktori-direktori tersebut berstatus dilarang dan diabaikan dari sumber input semantik maupun penelitian).
+
 
 ### Tool Execution & Cross-Repo Operations
 1. **Cross-Repository Execution**: Saat menjalankan `run_command` yang membaca atau memverifikasi sibling repo `../kra-traceability-workspace/repository/traceability-docs/`, selalu gunakan `BypassSandbox: true` untuk menghindari isolasi sandbox, namun selalu pastikan `Cwd` tetap berada di dalam workspace `<repo-root>`.
@@ -200,5 +204,5 @@ Agent/LLM dilarang keras melanggar 33 butir guardrail berikut:
 ## Child DOX Index
 
 - `guide/AGENTS.md` — owns official TA guidance, Markdown transcriptions, and report templates under `guide/`
-- `reference/AGENTS.md` — owns project research, evidence sources, provenance, and citation records under `reference/`
+- `reference/AGENTS.md` — owns project research, evidence sources, provenance, and citation records under `reference/` (excluding quarantined `temp/`, `itk-students/`, and `other-students/`)
 - Root-owned files include repository configuration, root-level project documentation, and root-level archival or operational artifacts
