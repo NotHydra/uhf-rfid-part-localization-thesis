@@ -1,0 +1,41 @@
+# Citation DOX
+
+## Purpose
+
+- Manage and preserve open-access source files, technical standards, manufacturer datasheets, and bibliographic Markdown representations for all literature cited in the Tugas Akhir manuscript.
+
+## Ownership
+
+- Own all citation subdirectories under `reference/citation/`
+- Maintain 100% Gold Open Access provenance, official standards, and datasheets
+- Provide structured Markdown metadata and archival source files for verification
+
+## Local Contracts
+
+- Each cited source must have a dedicated directory named in **kebab-case** matching the ITK Harvard citation style:
+  - Single author: `<author-last-name>-<year>` (e.g., `stefanoni-2025`)
+  - Two authors: `<author1>-dan-<author2>-<year>` (e.g., `ahmed-dan-quanyuan-2019`, `jo-dan-park-2025`)
+  - Three or more authors: `<primary-author>-dkk-<year>` (e.g., `baccinelli-dkk-2020`, `jiang-dkk-2020`, `stefanoni-dkk-2025`)
+  - Official standards / datasheets: `<organization/manufacturer>-<document-name>-<year>` (e.g., `chainway-ura4-datasheet-2025`, `gs1-epc-gen2-standard-2024`)
+- Inside each citation directory:
+  - An archival copy of the source document (`.pdf`, `.xml`, or official document format) must be preserved when available.
+  - A structured Markdown metadata file (`README.md` or `<citation-key>.md`) must be provided containing bibliographic parameters, Gold Open Access DOI/URL, abstract/summary, and precise page/section locators.
+- All sources must adhere to the **Publication Recency Invariant ($\ge 2018$)** and **100% Gold Open Access / Full Legal Access Invariant**.
+
+## Work Guidance
+
+- Whenever a new reference is searched and approved for citation in the proposal or thesis report:
+  1. Create the kebab-case folder in `reference/citation/<citation-key>/`.
+  2. Save the source document.
+  3. Create the Markdown metadata file.
+  4. Ensure 100% cross-match between in-text citations and the bibliography.
+
+## Verification
+
+- Confirm every citation directory follows the kebab-case ITK Harvard convention.
+- Confirm each citation directory contains both the source file and its Markdown metadata representation.
+- Confirm all cited references have publication years $\ge 2018$ and Gold Open Access / public status.
+
+## Child DOX Index
+
+- None
