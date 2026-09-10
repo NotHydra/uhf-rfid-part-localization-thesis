@@ -38,7 +38,7 @@
 
 ## 4. Relevance to PT XYZ Undergraduate Thesis
 
-1. **Environmental Recalibration Authority ([`DEC-LOC-005`](../../kra-traceability-workspace/repository/traceability-docs/requirement-analysis/ddd/04_location_tracking.md#dec-loc-005))**:
+1. **Environmental Recalibration Authority ([`DEC-LOC-005`](../../../../kra-traceability-workspace/repository/traceability-docs/requirement-analysis/ddd/04_location_tracking.md#dec-loc-005))**:
    - Supports the theoretical justification that permanently deployed reference tags serve as dynamic RF baseline compensation and drift indicators, rather than determining target coordinates directly via LANDMARC interpolation.
 2. **Recalibration vs Full Retraining Distinction**:
    - Reinforces the architectural boundary that periodic adjustments against environmental variations are executed through lightweight calibration parameter normalization, rather than retraining the entire ML model (*DOX Guardrail #9*).

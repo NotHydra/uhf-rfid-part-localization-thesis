@@ -10,6 +10,7 @@
 - Only Markdown files may be used as informational or semantic inputs anywhere in this repository
 - PDF, DOCX, and other binary files are archival or operational artifacts only; agents may retain or use them mechanically, but must not extract facts, requirements, policy, guidance, or other meaning from them
 - The root-level duplicate guidance PDFs are subject to the same binary-file restriction
+- All AGENTS.md files, DOX contracts, skill instructions, and technical metadata representations must be authored strictly in 100% formal, technical English; mixed-language text is prohibited. The officially registered Indonesian thesis title in quotation marks, accompanied by its English translation, is the sole permitted exception
 - Live Markdown under `../kra-traceability-workspace/repository/traceability-docs/` is the project-information authority for KRA Traceability; use it directly rather than copying it into this repository
 - Before consuming KRA Traceability information, read `../kra-traceability-workspace/repository/traceability-docs/AGENTS.md`, every applicable child `AGENTS.md` on the path to the source, and any entrypoint those contracts require
 - Use `../kra-traceability-workspace/repository/traceability-docs/requirement-analysis/ddd/` for business requirements, domain rules, terminology, statuses, gates, and canonical identifiers
@@ -151,7 +152,7 @@ When KRA Traceability information was consumed, also record the consulted upstre
   - *Diagrams Invariant (Mermaid.js Mandatory)*: All architecture diagrams, data flows, system topologies, interaction sequences, and conceptual diagrams across the entire repository (proposal manuscript, thesis report, system design architecture docs, and README files) must be authored using native **Mermaid.js** code blocks (` ```mermaid `). Text-based / ASCII art diagrams, PlantUML, and non-code graphic formats are strictly prohibited. All Mermaid diagrams must adhere to syntax cleanliness rules (no reserved keyword alias collisions, no semicolons or arrow operators within message labels, and standard supported diagram types).
 
 ### Anti-Assumption List (DOX Guardrails)
-Agents/LLMs are strictly prohibited from violating the following 34 guardrails:
+Agents/LLMs are strictly prohibited from violating the following 35 guardrails:
 1. Returning `machine queue` as the primary location state.
 2. Using the term `antrean mesin` (machine queue) as the current localization state.
 3. Treating the Machining Building as part of the undergraduate thesis scope.
@@ -186,6 +187,7 @@ Agents/LLMs are strictly prohibited from violating the following 34 guardrails:
 32. Displaying internal business rule or architectural identifiers (such as `BR-*`, `UC-*`, `DEC-*`, `ADR-*`, `FR-*`, `NFR-*`) on user-facing interfaces (UI/UX) of mobile Android clients or web frontends. All labels, workflow titles, warning dialogs, validation messages, and toasts must be rendered in clean, contextual operational language without exposing internal traceability notations.
 33. Assuming Action Verification for `RFID_LINK` must always trigger facial biometrics or password prompts (facial biometrics is standard/primary for `LOGIN`, but optional for shop-floor `RFID_LINK` operations to maintain part-linking throughput; all action policies must be independently configurable via policy versions, where `RFID_LINK` supports all 4 combinations including `method_path: NONE` / `METHODLESS_SESSION_ONLY`, whereas `LOGIN` must maintain at least 1 active method per `DEC-AUTH-010` and `BR-AUTH-001`).
 34. Using, extracting, citing, or referencing information, data, structure, or text from `reference/temp/`, `reference/itk-students/`, and `reference/other-students/` (all files in these directories are strictly quarantined and blacklisted from semantic inputs and research).
+35. Writing `AGENTS.md` files, instructions, or skills in Bahasa Indonesia or mixed English/Indonesian (excluding the officially registered Indonesian title string in quotes as legal academic metadata and authentic campus guidelines in `guide/`).
 
 
 ### Tool Execution & Cross-Repo Operations
