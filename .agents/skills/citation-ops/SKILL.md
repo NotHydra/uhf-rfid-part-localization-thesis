@@ -67,13 +67,19 @@ Create `reference/citation/<key>/<key>.md` with the following structure:
 | **DOI / Pengidentifikasi** | <DOI / Standar ID> |
 | **Status Akses** | **100% Gold Open Access (CC BY 4.0 / Public)** |
 | **Lisensi** | <Lisensi> |
-| **Tautan Akses Terbuka** | [<URL Open Access>](<URL Open Access>) |
+| **Tautan Akses Terbuka** | `<URL Open Access>` |
 
 ---
 
 ## 2. Format Sitasi Baku (Harvard ITK)
 
 > <Penulis>, <Tahun>. <Judul>. *<Jurnal>*, <Vol>(<No>), pp.<Hal>. https://doi.org/<DOI>.
+
+### In-Text Citation & Locator Formatting Invariant
+Every citation in manuscript prose or comparison tables must include an explicit page or section locator. The locator must remain **inside the parentheses** with the publication year:
+- **Narrative format**: `Xu dkk. (2018, bagian 3–5)` or `Stefanoni dkk. (2025, p. 7)`
+- **Parenthetical format**: `(Xu dkk., 2018, bagian 3–5)` or `(Stefanoni dkk., 2025, p. 7)`
+- **Prohibited format**: `Xu dkk. (2018), bagian 3–5` (closing parenthesis before the locator causes automated parsers and regex auditors to fail).
 
 ---
 
@@ -95,5 +101,5 @@ Before finishing any task that adds or edits citations:
 - [ ] `<key>.md` exists and contains complete bibliographic metadata and Harvard citation.
 - [ ] Year of publication is $\ge 2018$.
 - [ ] Source is 100% Gold Open Access / free of paywalls.
-- [ ] In-text citations include exact page or section locators (e.g. `Stefanoni et al., 2025, p. 7`).
+- [ ] In-text citations include exact page or section locators enclosed with the year (e.g. `Stefanoni dkk. (2025, p. 7)`).
 - [ ] 100% cross-match between manuscript in-text citations and chapter bibliography.

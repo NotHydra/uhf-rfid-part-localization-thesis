@@ -205,6 +205,7 @@ Agents/LLMs are strictly prohibited from violating the following 35 guardrails:
 
 ## Child DOX Index
 
+- `proposal/AGENTS.md` — owns modular proposal manuscripts, chapter compilation, bibliography, and academic drafting verification
 - `guide/AGENTS.md` — owns official TA guidance, Markdown transcriptions, and report templates under `guide/`
 - `reference/AGENTS.md` — owns project research, evidence sources, provenance, and citation records under `reference/` (excluding quarantined `temp/`, `itk-students/`, and `other-students/`)
 - Root-owned files include repository configuration, root-level project documentation, and root-level archival or operational artifacts
