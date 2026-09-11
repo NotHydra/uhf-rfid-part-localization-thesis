@@ -17,6 +17,7 @@ Enforce rigorous, verifiable academic literature management for the Tugas Akhir 
 4. **Preservation of source files and structured Markdown metadata**
 5. **Visual & Mathematical Evidence Substantiation Preference**: When citing reference sources to support an assertion or theoretical claim, prioritize sources that explain the assertion through diagrams, figures, system architectures, or explicit mathematical formulations rather than purely textual claims.
 6. **Single-Source Citation Invariant**: Every statement, assertion, theoretical claim, parameter definition, or adapted figure/table caption must cite **exactly 1 primary reference source**. Combining multiple references with semicolons (e.g., `(Sumber A; Sumber B)`) is strictly prohibited; select the single most authoritative, visual, or formula-substantiated source.
+7. **Bi-Directional Citation Parity Invariant**: Every in-text citation in the manuscript must have a matching entry in `DAFTAR_PUSTAKA.md`, and every entry in `DAFTAR_PUSTAKA.md` must be cited at least once in the text (zero orphaned references). Archival literature not cited in the proposal may reside under `reference/citation/` for broader research, but must not be listed in `DAFTAR_PUSTAKA.md`.
 
 ---
 
@@ -79,9 +80,9 @@ Create `reference/citation/<key>/<key>.md` with the following structure:
 
 ### In-Text Citation & Locator Formatting Invariant
 Every citation in manuscript prose or comparison tables must include an explicit page or section locator. The locator must remain **inside the parentheses** with the publication year:
-- **Narrative format**: `Xu dkk. (2018, bagian 3–5)` or `Stefanoni dkk. (2025, p. 7)`
-- **Parenthetical format**: `(Xu dkk., 2018, bagian 3–5)` or `(Stefanoni dkk., 2025, p. 7)`
-- **Prohibited format**: `Xu dkk. (2018), bagian 3–5` (closing parenthesis before the locator causes automated parsers and regex auditors to fail).
+- **Narrative format**: `Tong dkk. (2018, p. 4)` or `Stefanoni dkk. (2025, p. 7)`
+- **Parenthetical format**: `(Tong dkk., 2018, p. 4)` or `(Stefanoni dkk., 2025, p. 7)`
+- **Prohibited format**: `Stefanoni dkk. (2025), p. 7` (closing parenthesis before the locator causes automated parsers and regex auditors to fail).
 
 ---
 
@@ -107,3 +108,4 @@ Before finishing any task that adds or edits citations:
 - [ ] Source substantiates theoretical assertions with figures, diagrams, architectural schematics, or mathematical formulations where available.
 - [ ] Exactly 1 primary reference source is cited per statement, claim, or adapted caption (no combined citations with semicolons `(Sumber A; Sumber B)`).
 - [ ] 100% cross-match between manuscript in-text citations and chapter bibliography.
+- [ ] 100% Bi-Directional Citation Parity: 0 orphaned references in `DAFTAR_PUSTAKA.md`.

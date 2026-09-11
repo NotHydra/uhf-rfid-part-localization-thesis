@@ -135,6 +135,8 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 - Do not use ASCII text art, PlantUML, or non-code graphic formats.
 - Quote node labels containing parentheses, brackets, or math symbols: `node["Label (Details)"]`.
 - Avoid reserved keywords as node identifiers (`subgraph`, `end`, `style`, `graph`).
+- **Clean Message Labels in Sequence Diagrams**: Never use nested arrows (`<->`, `-->`, `<-`, `<--`), comparison operators (`<=`, `>=`), or semicolons (`;`) within message labels (`A->>B: message label`). Use explicit, descriptive prepositions (e.g., `Relasi X terhadap Y`, `X dengan Y`, or `X dan Y`).
+- **Scoping Linter Checks to Diagram Types**: Arrow syntax checks in message labels apply strictly to `sequenceDiagram` blocks after the `:` separator; flowcharts (`flowchart TD`) and state diagrams naturally contain arrows connecting nodes and colons inside node text.
 
 ---
 
