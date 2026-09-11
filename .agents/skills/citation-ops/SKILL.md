@@ -16,6 +16,7 @@ Enforce rigorous, verifiable academic literature management for the Tugas Akhir 
 3. **Kebab-case Harvard ITK directory naming** in `reference/citation/<kebab-case-citation>/`
 4. **Preservation of source files and structured Markdown metadata**
 5. **Visual & Mathematical Evidence Substantiation Preference**: When citing reference sources to support an assertion or theoretical claim, prioritize sources that explain the assertion through diagrams, figures, system architectures, or explicit mathematical formulations rather than purely textual claims.
+6. **Single-Source Citation Invariant**: Every statement, assertion, theoretical claim, parameter definition, or adapted figure/table caption must cite **exactly 1 primary reference source**. Combining multiple references with semicolons (e.g., `(Sumber A; Sumber B)`) is strictly prohibited; select the single most authoritative, visual, or formula-substantiated source.
 
 ---
 
@@ -104,4 +105,5 @@ Before finishing any task that adds or edits citations:
 - [ ] Source is 100% Gold Open Access / free of paywalls.
 - [ ] In-text citations include exact page or section locators enclosed with the year (e.g. `Stefanoni dkk. (2025, p. 7)`).
 - [ ] Source substantiates theoretical assertions with figures, diagrams, architectural schematics, or mathematical formulations where available.
+- [ ] Exactly 1 primary reference source is cited per statement, claim, or adapted caption (no combined citations with semicolons `(Sumber A; Sumber B)`).
 - [ ] 100% cross-match between manuscript in-text citations and chapter bibliography.

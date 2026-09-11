@@ -82,4 +82,26 @@ print(f"Found {len(all_citations)} unique in-text citation patterns:")
 for c in sorted(all_citations):
     print(f"  - {c[0]} ({c[1]})")
 
+# 4. Check Single-Source Citation Invariant (zero multi-citations with semicolon)
+multi_citation_regex = re.compile(r'\([^)]*(?:19\d\d|20\d\d)[^)]*;[^)]*(?:19\d\d|20\d\d)[^)]*\)')
+multi_citations_found = []
+for file_path in md_files:
+    if file_path == daftar_pustaka_path or "AGENTS.md" in file_path:
+        continue
+    with open(file_path, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+    for line_idx, line in enumerate(lines):
+        matches = multi_citation_regex.findall(line)
+        if matches:
+            for match in matches:
+                multi_citations_found.append((file_path, line_idx + 1, match))
+
+if multi_citations_found:
+    print(f"\nFAILED: Found multi-citations (violating Single-Source Citation Invariant):")
+    for item in multi_citations_found:
+        print(f"  {os.path.basename(item[0])}:{item[1]} -> {item[2]}")
+    sys.exit(1)
+else:
+    print("\nPASSED: Zero multi-citations found (Single-Source Citation Invariant satisfied).")
+
 print("\nVerification script completed successfully.")

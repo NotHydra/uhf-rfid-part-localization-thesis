@@ -58,6 +58,9 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 6. **Positive Canonical Specification**:
    State active contracts, physical bounds, and architectures positively and definitively. Strictly purge historical superseded terms (`machine queue`, `antrean mesin` as physical location/staging) and avoid negative contrast phrasing (*"bukan representasi antrean mesin"*).
 
+7. **Single-Source Citation Invariant**:
+   Every statement, assertion, theoretical claim, parameter definition, or adapted figure/table caption must cite **exactly 1 primary reference source**. Combining multiple references with semicolons (e.g., `(Sumber A; Sumber B)`) is strictly prohibited; select the single most authoritative, visual, or formula-substantiated source.
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
@@ -90,7 +93,8 @@ The script verifies:
 1. **Control Characters**: Zero illegal ASCII control characters in any `.md` file.
 2. **Prohibited Vocabulary**: Zero occurrences of `antrean mesin` or `machine queue` in manuscript prose.
 3. **In-Text Citations Matching**: 100% of Harvard in-text citation patterns match entries in `DAFTAR_PUSTAKA.md` and registered directories in `reference/citation/`.
-4. **Mermaid Block Syntax**: Basic structural integrity of Mermaid code fences.
+4. **Single-Source Citation Invariant**: Zero multi-citations with semicolons (e.g., `(Sumber A; Sumber B)`) across manuscript text.
+5. **Mermaid Block Syntax**: Basic structural integrity of Mermaid code fences.
 
 ---
 
