@@ -1,0 +1,13 @@
+# BAB 1 PENDAHULUAN
+
+Bab 1 Pendahuluan memberikan gambaran komprehensif mengenai latar belakang permasalahan, rumusan masalah, tujuan, batasan proyek, urgensi, relevansi dengan industri dan akademik, kerangka kerja penelitian, serta profil peran mitra industri PT XYZ. Pembahasan dalam bab ini menjadi fondasi ilmiah dan rekayasa bagi perancangan dan pembangunan sistem lokalisasi *part* berbasis teknologi *Ultra-High Frequency Radio Frequency Identification* (UHF RFID) dan *Machine Learning* untuk estimasi koordinat kontinu dua dimensi $(x, y)$ pada Area Pre-Machining PT XYZ.
+
+## Daftar Subbab
+- [1.1. Latar Belakang](1.1_Latar_Belakang.md)
+- [1.2. Rumusan Masalah dan Objek yang Dirancang](1.2_Rumusan_Masalah_dan_Objek_yang_Dirancang.md)
+- [1.3. Tujuan](1.3_Tujuan.md)
+- [1.4. Batasan Proyek](1.4_Batasan_Proyek.md)
+- [1.5. Urgensi](1.5_Urgensi.md)
+- [1.6. Relevansi dengan Industri atau Akademik](1.6_Relevansi_dengan_Industri_atau_Akademik.md)
+- [1.7. Kerangka Penelitian](1.7_Kerangka_Penelitian.md)
+- [1.8. Mitra](1.8_Mitra.md)

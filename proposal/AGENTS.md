@@ -1,0 +1,49 @@
+# Proposal DOX
+
+## Purpose
+
+- Own and govern modular proposal drafting, chapter compilation, academic citation integrity, and verification for the undergraduate thesis proposal (*Proposal Tugas Akhir*) under the ITK 2025 Project scheme.
+
+## Ownership
+
+- Own all modular proposal subchapters (`1.x`, `2.x`, `3.x`), chapter orientation and index documents (`BAB_1.md`, `BAB_2.md`, `BAB_3.md`), bibliography (`DAFTAR_PUSTAKA.md`), and related artifacts in `proposal/`
+- Maintain 100% compliance with ITK academic writing guidelines (`guide/`) and DOX guardrails
+- Ensure all diagrams are authored in native Mermaid.js code blocks
+- Ensure all mathematical formulations adhere to LaTeX escaping standards without ASCII control characters
+
+## Local Contracts
+
+- Maintain modular subchapters (`1.x`, `2.x`, `3.x`) as the Single Source of Truth (SSOT) for all technical content, formulas, tables, and diagrams
+- Chapter files (`BAB_1.md`, `BAB_2.md`, `BAB_3.md`) serve as clean chapter orientation entrypoints and subchapter navigation indices without duplicating modular subchapter body content
+- Adhere strictly to the approved chapter structures:
+  - **Bab 1 (Pendahuluan)**: 1.1 Latar Belakang, 1.2 Rumusan Masalah dan Objek yang Dirancang, 1.3 Tujuan, 1.4 Batasan Proyek, 1.5 Urgensi, 1.6 Relevansi dengan Industri atau Akademik, 1.7 Kerangka Penelitian, 1.8 Mitra
+  - **Bab 2 (Metodologi / Tinjauan Teori & Pustaka)**: 2.1 Penelitian Terdahulu, 2.2 Teknologi UHF RFID, 2.3 Internet of Things dan Integrasi Sistem Lokalisasi, 2.4 Lokalisasi Part Berbasis UHF RFID dan Machine Learning, 2.5 Objek dan Lingkungan Lokalisasi, 2.6 Pengolahan Observasi RFID untuk Estimasi Lokasi, 2.7 Rekalibrasi Sistem Lokalisasi Berbasis Reference Tag, 2.8 Pengujian dan Evaluasi Sistem Lokalisasi
+  - **Bab 3 (Rancangan Proyek)**: 3.1 Garis Besar Proyek, 3.2 Diagram Alir atau Flowchart, 3.3 Prosedur, 3.4 Desain, 3.5 Sumber Daya, 3.6 Rencana Jadwal
+- All in-text citations must cite 100% Gold Open Access sources ($\ge 2018$) registered under `reference/citation/<kebab-case-key>/` with exact page/section locators inside parentheses: `(Author et al., Year, p. X)` or `Penulis dkk. (Tahun, p. X)`
+- Single-Source Citation Invariant: Every statement, assertion, theoretical claim, parameter definition, or adapted figure/table caption must cite exactly 1 primary reference source; combining multiple citations with semicolons (e.g. `(Sumber A; Sumber B)`) is strictly prohibited
+- Visual & Mathematical Evidence Preference: Prioritize literature that substantiates claims through figures, diagrams, system architectures, or mathematical formulations over purely textual claims
+- Positive Canonical Specification: State contracts and specifications positively and definitively; strictly purge historical terms (`machine queue`, `antrean mesin`) and enforce continuous 2D $(x,y)$ coordinate localization in the PT XYZ Pre-Machining Area ($13.069\text{ m} \times 6.996\text{ m}$ net working area, open bay layout without enclosing walls)
+- Enforce the non-ML baseline benchmark: Log-Distance Path Loss (LDPL) Linear Least Squares (LLS) Trilateration alongside Machine Learning candidate regression models
+- Write manuscript prose in formal academic Indonesian adhering to the user's style conventions, while keeping this DOX contract strictly in 100% formal technical English
+
+## Work Guidance
+
+- Every subchapter must begin with an orientation paragraph outlining its scope, system relevance, and subordinate topics
+- Narrative-First Prose: Prioritize continuous multi-sentence narrative prose over mechanical numbered lists, presentation bullet points, or inline bold headings followed by colons (`1. **Heading**: ...`)
+- Thematic Literature Reviews: Frame previous studies (*Penelitian Terdahulu*) around methods, physical phenomena, and engineering challenges rather than repetitive author-centric review formulas
+- Assertive Technical Diction: Preserve strong technical phrasing (`"sangat fundamental"`, `"sensitivitas ekstrim"`, `"kendala fisik fundamental"`, `"memicu kesalahan pembacaan jarak yang masif"`, `"keruntuhan performa (catastrophic degradation)"`)
+- Technical terms in English must be italicized consistently
+- Figures, tables, and mathematical equations must be introduced proactively in the narrative before display, and evaluated with deep analytical discussion immediately afterward
+- Visual and mathematical substantiation (equations, Mermaid diagrams, parameter tables) must be prioritized for all theoretical claims
+- Verify that no ASCII control characters (`ord(c) < 32` except newline) are present in LaTeX equations
+
+## Verification
+
+- Confirm all 35 root DOX guardrails are satisfied across all proposal files
+- Run automated verification script `python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py` and confirm 0 errors (0 control characters, 0 prohibited terms, 100% in-text citation match)
+- Confirm all diagrams render as valid Mermaid.js blocks
+- Confirm all mathematical symbols and coordinate axes match canonical specifications ($(x,y)$, meters)
+
+## Child DOX Index
+
+- None
