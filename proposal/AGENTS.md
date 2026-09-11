@@ -7,8 +7,7 @@
 ## Ownership
 
 - Own all modular proposal subchapters (`1.x`, `2.x`, `3.x`), chapter orientation and index documents (`BAB_1.md`, `BAB_2.md`, `BAB_3.md`), bibliography (`DAFTAR_PUSTAKA.md`), and related artifacts in `proposal/`
-- Maintain 100% compliance with ITK academic writing guidelines (`guide/`) and DOX guardrails
-- Ensure all diagrams are authored in native Mermaid.js code blocks
+- Ensure all diagrams and figures are authored in native Mermaid.js code blocks, or embedded as clean image assets under proposal/images/ when adapted directly from authoritative Gold Open Access literature with explicit source attribution
 - Ensure all mathematical formulations adhere to LaTeX escaping standards without ASCII control characters
 
 ## Local Contracts
@@ -26,7 +25,7 @@
 - Enforce the non-ML baseline benchmark: Log-Distance Path Loss (LDPL) Linear Least Squares (LLS) Trilateration alongside Machine Learning candidate regression models
 - Write manuscript prose in formal academic Indonesian adhering to the user's style conventions, while keeping this DOX contract strictly in 100% formal technical English
 - Theoretical Scoping Invariant: Focus theoretical and mathematical coverage strictly on the designed engineering system (continuous 2D localization, LDPL-LLS baseline vs ML models, feature engineering, and reference tag recalibration); exclude generic textbook RF physics formulas (Friis, radar range) and standard protocol flowcharts in favor of concise narrative exposition
-- Terminology Standards: Enforce canonical observation parameters: `jumlah pembacaan` (observation count in window), `nomor *port* antena` (reader physical ports), and `*Received Signal Strength Indicator* (RSSI)` without clunky parenthetical translations
+- Terminology Standards: Enforce canonical observation parameters: `jumlah pembacaan` (observation count in window), `nomor *port* antena` (reader physical ports), and `*Received Signal Strength Indicator* (RSSI)` without clunky parenthetical translations; standardize direct terms `*reader*`, `*tag*`, and `*reference tags*` (strictly avoiding and purging stiff double phrases like `perangkat pembaca`, `transponder`, or `penanda referensi`)
 
 ## Work Guidance
 

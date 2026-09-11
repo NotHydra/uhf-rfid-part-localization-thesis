@@ -85,6 +85,21 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 15. **Single Canonical Technical Term (Pola 5)**:
     Use single canonical technical terms directly (e.g., `*modulated backscatter*`) without redundant double translations like `hamburan balik termodulasi (*modulated backscatter*)`.
 
+16. **Observation Tuple Introduction (Pola 6)**:
+    Use `informasi berupa...` rather than `identitas berupa...` when introducing raw RFID observation parameters, since observation sets contain diverse physical measurements (RSSI, count, antenna port) beyond transponder identity.
+
+17. **Direct Component Naming (Reader, Tag, Reference Tags) (Pola 7)**:
+    Consistently use direct terms `*reader*` (or `perangkat *reader*`), `*tag*` (or `*tag* RFID`), and `*reference tags*` (or `*reference tags* anti-logam terangkat`). Strictly purge stiff literal dual translations and legacy terms (`perangkat pembaca (*interrogator/reader*)`, `transponder`, and `penanda referensi`).
+
+18. **RF Spectrum and Microwave Terminology (Pola 8)**:
+    Consistently use `*band* spektrum`, `*band* frekuensi`, and `gelombang *microwave*`. When classifying frequencies, adopt structured notation `[Band] ([Acronym]) dengan rentang [Range]` and use `pelacakan material produksi` (not `material bengkel`).
+
+19. **Tag Power Source & Construction Simplicity (Pola 9)**:
+    State tag power capability naturally as `dapat beroperasi sepenuhnya tanpa baterai` (drop `(*battery-free*)`). Refer to on-metal tags simply as `*tag* pasif anti-logam` (drop `transponder` and English parenthetical `(*on-metal passive tag*)`). State advantages concisely (`dimensi yang kecil, bobot yang lebih ringan, usia pakai tak terbatas, serta biaya yang sangat ekonomis`).
+
+20. **Running-Sentence Citation Diction (Pola 10)**:
+    When a formal standard or author title forms the grammatical subject of the sentence, cite only the publication year and page locators inside parentheses (e.g., `GS1 EPC... (2024, pp. 21–25)` rather than repeating full organization title inside the citation parentheses).
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines

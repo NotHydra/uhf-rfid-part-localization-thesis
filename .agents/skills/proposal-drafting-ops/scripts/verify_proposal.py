@@ -102,6 +102,8 @@ for file_path in md_files:
             for pfx in prefix_clean:
                 if auth.startswith(pfx):
                     auth = auth[len(pfx):]
+            if "GS1" in line and ("Release" in line or auth == "1"):
+                auth = "GS1"
             all_citations.add((auth, yr))
 
 print(f"Found {len(all_citations)} unique in-text citation patterns:")
