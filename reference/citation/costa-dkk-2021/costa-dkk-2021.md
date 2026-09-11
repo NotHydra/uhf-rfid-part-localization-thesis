@@ -29,3 +29,5 @@
    - Distinguishes operational roles and physical constraints of fixed readers, integrated readers, and mobile handheld readers in industrial production.
 2. **RFID and Industrial IoT Integration**:
    - Details middleware architectural layers and sensory ingress pipelines within industrial IoT ecosystems.
+3. **RFID Spectrum & Operating Frequency Classification**:
+   - Classifies standard RFID operating frequency bands into Low Frequency (LF, 125–134 kHz), High Frequency (HF, 13.56 MHz), Ultra-High Frequency (UHF, 865–928 MHz / 860–960 MHz), and Microwave (2.45 GHz and 5.8 GHz) alongside their international standards (Section 7, Table 8, p. 25).

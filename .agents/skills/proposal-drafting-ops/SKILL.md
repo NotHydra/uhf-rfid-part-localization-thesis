@@ -95,10 +95,25 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     Consistently use `*band* spektrum`, `*band* frekuensi`, and `gelombang *microwave*`. When classifying frequencies, adopt structured notation `[Band] ([Acronym]) dengan rentang [Range]` and use `pelacakan material produksi` (not `material bengkel`).
 
 19. **Tag Power Source & Construction Simplicity (Pola 9)**:
-    State tag power capability naturally as `dapat beroperasi sepenuhnya tanpa baterai` (drop `(*battery-free*)`). Refer to on-metal tags simply as `*tag* pasif anti-logam` (drop `transponder` and English parenthetical `(*on-metal passive tag*)`). State advantages concisely (`dimensi yang kecil, bobot yang lebih ringan, usia pakai tak terbatas, serta biaya yang sangat ekonomis`).
+    State tag power capability naturally as `dapat beroperasi sepenuhnya tanpa baterai` (drop `(*battery-free*)`). Refer to on-metal tags simply as `*tag* pasif anti-logam` (drop `transponder` and English parenthetical `(*on-metal passive tag*)`). State advantages concisely (`dimensi yang kecil, berat yang lebih ringan, usia penggunaan tak terbatas, serta biaya yang sangat ekonomis, sehingga ideal untuk diterapkan pada lingkungan manufaktur dengan jumlah yang masif`).
 
 20. **Running-Sentence Citation Diction (Pola 10)**:
     When a formal standard or author title forms the grammatical subject of the sentence, cite only the publication year and page locators inside parentheses (e.g., `GS1 EPC... (2024, pp. 21–25)` rather than repeating full organization title inside the citation parentheses).
+
+21. **Natural Indonesian Academic Diction (Pola 11)**:
+    Use natural, direct Indonesian academic vocabulary: `berat yang lebih ringan` (not `bobot`), `usia penggunaan` (not `usia pakai`), `jumlah yang masif` (not `jumlah yang massal`), `dalam satu waktu` (not `secara serempak`), `memanfaatkan gelombang elektromagnetik` (drop unnecessary filler "interaksi"), and `pada suatu objek fisik` (add indefinite article).
+
+22. **Direct Technical Nomenclature without Parenthetical Bloat (Pola 12)**:
+    Use established italicized technical terms directly without clumsy dual Indonesian-English parentheticals: write `*far-field region*` (not `zona medan jauh (*far-field region*)`) and `mekanisme *modulated backscatter*` (not `mekanisme pemantulan termodulasi (*modulated backscatter*)`).
+
+23. **Subsequent Direct Technical Term Calling (Pola 13)**:
+    When a pair of concepts is introduced with Indonesian orientation (e.g., `jalur maju (*downlink*) dan jalur balik (*uplink*)`), subsequent sentences in the same paragraph/section must directly call `Pada *downlink*, ...` and `melalui *uplink*, ...` without repeating Indonesian words or slash labels (`*downlink / Power + Data*`). Use `pengiriman informasi EPC *tag*` and `Setelah sirkuit logika menyala`.
+
+24. **De-complexification & Functional System Exposition (Pola 14)**:
+    Avoid overly intricate silicon microelectronic details (voltage multipliers, RF energy harvesting frontends, exact dBm thresholds, short/open load switching) in introductory communication sections. Focus on functional system flows: reader emits wave -> tag antenna absorbs -> logic circuit turns on -> tag modulates reflection via uplink modulated backscatter -> reader decodes with sensitivity to surrounding metals (`logam-logam di sekitar`).
+
+25. **RFID Spectrum Taxonomy Citation Grounding (Pola 15)**:
+    Support the four-band RFID operating frequency taxonomy (LF 125–134 kHz, HF 13.56 MHz, UHF 860–960 MHz, and microwave 2.45 GHz and 5.8 GHz) with an explicit, valid single citation to `(Costa dkk., 2021, p. 25)` (*Table 8*).
 
 ---
 
