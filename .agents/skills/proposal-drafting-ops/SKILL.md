@@ -22,14 +22,13 @@ All proposal files reside under `proposal/` with clear modular divisions:
 ```
 proposal/
 ├── AGENTS.md                                              # Local DOX contract
-├── 1.1_Latar_Belakang.md ... 1.8_Mitra.md                 # Bab 1 Subchapters
-├── BAB_1.md                                               # Compiled Bab 1 Master
-├── 2.1_Penelitian_Terdahulu.md ... 2.8_Pengujian_...md    # Bab 2 Subchapters
-├── BAB_2.md                                               # Compiled Bab 2 Master
-├── 3.1_Garis_Besar_Proyek.md ... 3.6_Rencana_Jadwal.md    # Bab 3 Subchapters
-├── BAB_3.md                                               # Compiled Bab 3 Master
-├── DAFTAR_PUSTAKA.md                                      # 100% Verified Bibliography
-└── PROPOSAL_LENGKAP.md                                    # Master Unified Proposal Manuscript
+├── 1.1_Latar_Belakang.md ... 1.8_Mitra.md                 # Bab 1 Subchapters (SSOT)
+├── BAB_1.md                                               # Bab 1 Overview & Subchapters Index
+├── 2.1_Penelitian_Terdahulu.md ... 2.8_Pengujian_...md    # Bab 2 Subchapters (SSOT)
+├── BAB_2.md                                               # Bab 2 Overview & Subchapters Index
+├── 3.1_Garis_Besar_Proyek.md ... 3.6_Rencana_Jadwal.md    # Bab 3 Subchapters (SSOT)
+├── BAB_3.md                                               # Bab 3 Overview & Subchapters Index
+└── DAFTAR_PUSTAKA.md                                      # 100% Verified Bibliography
 ```
 
 ---
@@ -95,9 +94,9 @@ The script verifies:
 
 ---
 
-## 6. Compilation Workflow
+## 6. Single Source of Truth (SSOT) Workflow
 
-When subchapters are added or edited:
-1. Compile individual chapters (`BAB_1.md`, `BAB_2.md`, `BAB_3.md`) by concatenating their corresponding modular subchapters.
-2. Compile the full proposal manuscript (`PROPOSAL_LENGKAP.md`) concatenating all chapters and `DAFTAR_PUSTAKA.md` with appropriate markdown page separators (`---`).
-3. Run the verification script to guarantee document integrity.
+When proposal content is authored or edited:
+1. Make all technical and textual modifications directly in the owning modular subchapters (`1.x`, `2.x`, `3.x`).
+2. Keep chapter entrypoints (`BAB_1.md`, `BAB_2.md`, `BAB_3.md`) focused strictly on the chapter title, opening orientation paragraph, and subchapter index.
+3. Run the verification script to guarantee manuscript integrity across all markdown files.
