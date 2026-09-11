@@ -15,6 +15,7 @@ Enforce rigorous, verifiable academic literature management for the Tugas Akhir 
 2. **Publication Recency Invariant ($\ge 2018$)**
 3. **Kebab-case Harvard ITK directory naming** in `reference/citation/<kebab-case-citation>/`
 4. **Preservation of source files and structured Markdown metadata**
+5. **Visual & Mathematical Evidence Substantiation Preference**: When citing reference sources to support an assertion or theoretical claim, prioritize sources that explain the assertion through diagrams, figures, system architectures, or explicit mathematical formulations rather than purely textual claims.
 
 ---
 
@@ -35,7 +36,7 @@ Directory path: `reference/citation/<kebab-case-key>/`
 
 ```mermaid
 flowchart TD
-    A["Search Scientific Literature (Gold OA / Standard / Datasheet)"] --> B{"Meets Invariants?\n1. Gold Open Access?\n2. Year >= 2018?\n3. Reputable / Official?"}
+    A["Search Scientific Literature (Gold OA / Standard / Datasheet)"] --> B{"Meets Invariants?\n1. Gold Open Access?\n2. Year >= 2018?\n3. Reputable / Official?\n4. Visual / Formula Evidence?"}
     B -- No --> C["Reject & Find Alternative Source"]
     B -- Yes --> D["Extract Harvard ITK Key"]
     D --> E["Create Directory: reference/citation/[key]/"]
@@ -102,4 +103,5 @@ Before finishing any task that adds or edits citations:
 - [ ] Year of publication is $\ge 2018$.
 - [ ] Source is 100% Gold Open Access / free of paywalls.
 - [ ] In-text citations include exact page or section locators enclosed with the year (e.g. `Stefanoni dkk. (2025, p. 7)`).
+- [ ] Source substantiates theoretical assertions with figures, diagrams, architectural schematics, or mathematical formulations where available.
 - [ ] 100% cross-match between manuscript in-text citations and chapter bibliography.
