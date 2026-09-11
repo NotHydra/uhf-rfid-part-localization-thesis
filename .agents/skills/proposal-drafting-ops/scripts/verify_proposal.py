@@ -54,7 +54,34 @@ if prohibited_found:
 else:
     print("PASSED: Zero mentions of prohibited terms.")
 
-# 3. Check citations in DAFTAR_PUSTAKA.md
+# 3. Check Subchapter Structure (21 modular subchapters across Bab 1, Bab 2, Bab 3)
+print("\n[3] Checking Proposal Subchapter Structure (21 Modular Subchapters)...")
+bab1_files = [f for f in md_files if re.search(r'[/\\]1\.\d+_', f)]
+bab2_files = [f for f in md_files if re.search(r'[/\\]2\.\d+_', f)]
+bab3_files = [f for f in md_files if re.search(r'[/\\]3\.\d+_', f)]
+
+structure_errors = []
+if len(bab1_files) != 8:
+    structure_errors.append(f"Bab 1 expected 8 subchapters, found {len(bab1_files)}")
+if len(bab2_files) != 7:
+    structure_errors.append(f"Bab 2 expected 7 subchapters, found {len(bab2_files)}")
+if len(bab3_files) != 6:
+    structure_errors.append(f"Bab 3 expected 6 subchapters, found {len(bab3_files)}")
+
+for ch in ["BAB_1.md", "BAB_2.md", "BAB_3.md", "DAFTAR_PUSTAKA.md", "AGENTS.md"]:
+    ch_path = os.path.join(proposal_dir, ch)
+    if not os.path.exists(ch_path):
+        structure_errors.append(f"Required file {ch} is missing from {proposal_dir}")
+
+total_subchapters = len(bab1_files) + len(bab2_files) + len(bab3_files)
+if structure_errors or total_subchapters != 21:
+    print(f"FAILED: Proposal structure mismatch: {structure_errors}")
+    sys.exit(1)
+else:
+    print(f"PASSED: Exactly 21 subchapters present (Bab 1: 8, Bab 2: 7, Bab 3: 6) + Navigation Indices.")
+
+# 4. Check Citations and Bi-Directional Parity with DAFTAR_PUSTAKA.md
+print("\n[4] Verifying In-Text Citations & Bi-Directional Parity with DAFTAR_PUSTAKA.md...")
 daftar_pustaka_path = os.path.join(proposal_dir, "DAFTAR_PUSTAKA.md")
 if not os.path.exists(daftar_pustaka_path):
     print(f"FAILED: DAFTAR_PUSTAKA.md not found at {daftar_pustaka_path}")
@@ -64,7 +91,6 @@ with open(daftar_pustaka_path, "r", encoding="utf-8") as f:
     dp_content = f.read()
 
 # Extract cited authors and years from text (both parenthetical and narrative)
-print("\nVerifying In-Text Citations...")
 p_parenthetical = re.compile(r"\(([A-Za-z0-9\s\.\*]+(?:dkk\.|et al\.|dan [A-Za-z0-9\s]+)?),\s*(20\d\d|19\d\d)(?:,\s*([^)]+))?\)")
 p_narrative = re.compile(r"([A-Za-z0-9\s]+(?:dkk\.|et al\.|dan [A-Za-z0-9\s]+)?)\s*\((20\d\d|19\d\d)(?:,\s*([^)]+))?\)")
 
@@ -120,10 +146,33 @@ for c in sorted(all_citations):
 if citation_errors:
     print(f"\nFAILED: {len(citation_errors)} citations not found in DAFTAR_PUSTAKA.md")
     sys.exit(1)
-else:
-    print("\nPASSED: All in-text citations verified in DAFTAR_PUSTAKA.md.")
 
-# 4. Check Single-Source Citation Invariant (zero multi-citations with semicolon)
+# Check reverse parity: every entry in DAFTAR_PUSTAKA.md must be cited in text
+dp_entries = [line.strip() for line in dp_content.splitlines() if line.strip() and not line.startswith("#")]
+print(f"\nVerifying {len(dp_entries)} entries in DAFTAR_PUSTAKA.md against in-text citations...")
+
+orphaned_dp_entries = []
+for entry in dp_entries:
+    m_entry = re.match(r'^([A-Za-z0-9\s,\.]+?),\s*(20\d\d|19\d\d)\.', entry)
+    if not m_entry:
+        m_entry = re.match(r'^([A-Za-z0-9\s]+?),\s*(20\d\d|19\d\d)\.', entry)
+    if m_entry:
+        entry_lead = m_entry.group(1).split(",")[0].split()[0]
+        entry_yr = m_entry.group(2)
+        is_cited = any(c[0].startswith(entry_lead) and c[1] == entry_yr for c in all_citations)
+        if not is_cited:
+            orphaned_dp_entries.append((entry_lead, entry_yr, entry[:60]))
+
+if orphaned_dp_entries:
+    print(f"FAILED: Found orphaned bibliography entries in DAFTAR_PUSTAKA.md (not cited in proposal):")
+    for o in orphaned_dp_entries:
+        print(f"  - {o[0]} ({o[1]}): {o[2]}...")
+    sys.exit(1)
+else:
+    print(f"PASSED: 100% bi-directional citation parity verified ({len(dp_entries)} entries cited).")
+
+# 5. Check Single-Source Citation Invariant (zero multi-citations with semicolon)
+print("\n[5] Checking Single-Source Citation Invariant (Zero Multi-Citations)...")
 multi_citation_regex = re.compile(r'\([^)]*(?:19\d\d|20\d\d)[^)]*;[^)]*(?:19\d\d|20\d\d)[^)]*\)')
 multi_citations_found = []
 for file_path in md_files:
@@ -143,6 +192,45 @@ if multi_citations_found:
         print(f"  {os.path.basename(item[0])}:{item[1]} -> {item[2]}")
     sys.exit(1)
 else:
-    print("\nPASSED: Zero multi-citations found (Single-Source Citation Invariant satisfied).")
+    print("PASSED: Zero multi-citations found (Single-Source Citation Invariant satisfied).")
 
-print("\nVerification script completed successfully.")
+# 6. Check Mermaid Diagrams Linting in Proposal Files
+print("\n[6] Checking Mermaid Diagram Syntax Cleanliness in Proposal Files...")
+mermaid_errors = []
+for file_path in md_files:
+    with open(file_path, "r", encoding="utf-8") as f:
+        text = f.read()
+    blocks = re.finditer(r'```mermaid\s*\n(.*?)```', text, re.DOTALL)
+    for m in blocks:
+        block_text = m.group(1)
+        start_line = text[:m.start()].count("\n") + 1
+        lines = block_text.splitlines()
+        non_empty = [l.strip() for l in lines if l.strip() and not l.strip().startswith("%%")]
+        if not non_empty:
+            continue
+        first_token = non_empty[0].split()[0]
+        if first_token == "sequenceDiagram":
+            for idx, line in enumerate(lines, 1):
+                sline = line.strip()
+                curr_line = start_line + idx
+                if not sline or sline.startswith("%%"):
+                    continue
+                if "->" in sline or "->>" in sline or "-->>" in sline:
+                    if ":" in sline:
+                        _, msg = sline.split(":", 1)
+                        if "<->" in msg or "-->" in msg or "<-" in msg or "<--" in msg:
+                            mermaid_errors.append(f"{os.path.basename(file_path)}:{curr_line}: Nested arrow symbol in message label `{sline}`")
+                        if ";" in msg:
+                            mermaid_errors.append(f"{os.path.basename(file_path)}:{curr_line}: Semicolon in message label `{sline}`")
+
+if mermaid_errors:
+    print(f"FAILED: Found Mermaid syntax issues in proposal:")
+    for err in mermaid_errors:
+        print(f"  - {err}")
+    sys.exit(1)
+else:
+    print("PASSED: All Mermaid sequence diagrams have clean message labels.")
+
+print("\n" + "=" * 60)
+print("SUCCESS: ALL PROPOSAL VERIFICATION CHECKS PASSED CLEANLY!")
+print("=" * 60)

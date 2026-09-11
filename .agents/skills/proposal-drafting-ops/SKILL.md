@@ -24,7 +24,7 @@ proposal/
 ├── AGENTS.md                                              # Local DOX contract
 ├── 1.1_Latar_Belakang.md ... 1.8_Mitra.md                 # Bab 1 Subchapters (SSOT)
 ├── BAB_1.md                                               # Bab 1 Overview & Subchapters Index
-├── 2.1_Penelitian_Terdahulu.md ... 2.8_Pengujian_...md    # Bab 2 Subchapters (SSOT)
+├── 2.1_Penelitian_Terdahulu.md ... 2.7_Pengujian_...md    # Bab 2 Subchapters (SSOT)
 ├── BAB_2.md                                               # Bab 2 Overview & Subchapters Index
 ├── 3.1_Garis_Besar_Proyek.md ... 3.6_Rencana_Jadwal.md    # Bab 3 Subchapters (SSOT)
 ├── BAB_3.md                                               # Bab 3 Overview & Subchapters Index
@@ -88,8 +88,8 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 16. **Observation Tuple Introduction (Pola 6)**:
     Use `informasi berupa...` rather than `identitas berupa...` when introducing raw RFID observation parameters, since observation sets contain diverse physical measurements (RSSI, count, antenna port) beyond transponder identity.
 
-17. **Direct Component Naming (Reader, Tag, Reference Tags) (Pola 7)**:
-    Consistently use direct terms `*reader*` (or `perangkat *reader*`), `*tag*` (or `*tag* RFID`), and `*reference tags*` (or `*reference tags* anti-logam terangkat`). Strictly purge stiff literal dual translations and legacy terms (`perangkat pembaca (*interrogator/reader*)`, `transponder`, and `penanda referensi`).
+17. **Direct Component Naming (Reader and Tag) (Pola 7)**:
+    Consistently use direct terms `*reader*` (or `perangkat *reader*`) and `*tag*` (or `*tag* RFID` / `*tag* pasif anti-logam`). Strictly purge stiff literal dual translations and legacy terms (`perangkat pembaca (*interrogator/reader*)` and `transponder`). Note that *reference tags* are strictly purged from the TA manuscript in accordance with DOX Guardrails.
 
 18. **RF Spectrum and Microwave Terminology (Pola 8)**:
     Consistently use `*band* spektrum`, `*band* frekuensi`, and `gelombang *microwave*`. When classifying frequencies, adopt structured notation `[Band] ([Acronym]) dengan rentang [Range]` and use `pelacakan material produksi` (not `material bengkel`).
@@ -124,7 +124,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 - Use commas as Indonesian decimal separators in regular text where appropriate, but maintain clean standard LaTeX notation (e.g., `13{,}069\text{ m}`).
 - Vectors and matrices must use bold notation (e.g., $\mathbf{p} = [x, y]^T$, $\mathbf{A}\mathbf{p} = \mathbf{b}$).
 - **Engineering Contribution Scoping**:
-  Focus theoretical formulations on the engineering object and system contributions (continuous 2D localization, LDPL-LLS baseline vs ML models, feature extraction vectors, time-window aggregation, and recalibration validation gates).
+  Focus theoretical formulations on the engineering object and system contributions (continuous 2D localization, LDPL-WLLS trilateration solver, distance estimation, sliding time-window aggregation with Truncated Mean Filtering, and residual validation gates).
   Do NOT include generic textbook RF propagation formulas (such as Friis transmission or monostatic radar equations) or standard protocol flowcharts (such as Gen2 ALOHA Q-algorithm state charts); summarize standard background concepts in concise, fluid narrative prose.
 
 ---

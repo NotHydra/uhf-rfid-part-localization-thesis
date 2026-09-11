@@ -6,6 +6,8 @@ Alotaibi, M., Murad, M., Alhuthali, S.A.H., Al-Osaimi, F.R. dan Aldosari, F., 20
 
 Baccinelli, W., Bulgheroni, M. dan Frigo, C.A., 2020. Using UHF RFID Properties to Develop and Optimize an Upper-Limb Rehabilitation System. *Sensors*, 20(11), 3224, pp.1–17. https://doi.org/10.3390/s20113224.
 
+Cannizzaro, D., Zafiri, M., Pagliari, D.J., Patti, E., Macii, E., Poncino, M. dan Acquaviva, A., 2020. A Comparison Analysis of BLE-Based Algorithms for Localization in Industrial Environments. *Electronics*, 9(1), 44, pp.1–20. https://doi.org/10.3390/electronics9010044.
+
 Chainway, 2020. *Ant-RC05-145/145 UHF RFID Antenna Data Sheet*. Shenzhen: Shenzhen Chainway Information Technology Co., Ltd. https://www.chainway.net/.
 
 Chainway, 2025. *URA4 Fixed Android RFID Reader Data Sheet*. Shenzhen: Shenzhen Chainway Information Technology Co., Ltd. https://www.chainway.net/.
@@ -24,10 +26,10 @@ Kommey, B., Addo, E.O. dan Tamakloe, E., 2023. Systematic design and prototyping
 
 Shi, W., Du, J., Cao, X., Yu, Y., Cao, Y., Yan, S. dan Ni, C., 2019. IKULDAS: An Improved kNN-Based UHF RFID Indoor Localization Algorithm for Directional Radiation Scenario. *Sensors*, 19(4), 968, pp.1–15. https://doi.org/10.3390/s19040968.
 
+Shi, Q., Dong, C., Zhang, H. dan Zhou, Y., 2020. An RSSI Classification and Tracing Algorithm to Improve Trilateration-Based Positioning. *Sensors*, 20(15), 4244, pp.1–17. https://doi.org/10.3390/s20154244.
+
 Stefanoni, M., Kovács, I., Sarcevic, P. dan Odry, Á., 2025. A Survey on the Main Techniques Adopted in Indoor and Outdoor Localization. *Electronics*, 14(10), 2069, pp.1–32. https://doi.org/10.3390/electronics14102069.
 
-Xu, H., Wu, M., Li, P., Zhu, F. dan Wang, R., 2018. An RFID Indoor Positioning Algorithm Based on Support Vector Regression. *Sensors*, 18(5), 1504, pp.1–16. https://doi.org/10.3390/s18051504.
+Tong, H., Deng, Q., Zhang, T. dan Bi, Y., 2018. A low-cost indoor localization system based on received signal strength indicator by modifying trilateration for harsh environments. *International Journal of Distributed Sensor Networks*, 14(6), pp.1–11. https://doi.org/10.1177/1550147718779680.
 
 Zebra Technologies, 2026. *ATR7000 Overhead RFID Reader Specification Sheet*. Lincolnshire, IL: Zebra Technologies Corp. https://www.zebra.com/.
-
-Zhang, Y., Gong, X., Liu, K. dan Zhang, S., 2021. Localization and Tracking of an Indoor Autonomous Vehicle Based on the Phase Difference of Passive UHF RFID Signals. *Sensors*, 21(9), 3286, pp.1–18. https://doi.org/10.3390/s21093286.

@@ -1,6 +1,6 @@
 # BAB 3 RANCANGAN PROYEK
 
-Bab 3 menguraikan rancangan proyek rekayasa sistem lokalisasi *part* berbasis UHF RFID dan *Machine Learning* secara komprehensif. Pembahasan dalam bab ini mencakup garis besar proyek, diagram alir proses teknis dan tahapan pelaksanaan, prosedur operasional terperinci dari setiap tahapan kerja, desain arsitektur perangkat keras dan perangkat lunak terdistribusi, kebutuhan sumber daya (manusia, material fisik, perangkat keras, perangkat lunak, dan rencana anggaran), serta jadwal pelaksanaan proyek sepanjang tahun kalender 2026.
+Bab 3 menguraikan rancangan proyek rekayasa sistem lokalisasi *part* berbasis UHF RFID dan trilaterasi *Log-Distance Path Loss* (LDPL) secara komprehensif. Pembahasan dalam bab ini mencakup garis besar proyek, diagram alir proses teknis dan tahapan pelaksanaan, prosedur operasional terperinci dari setiap tahapan kerja, desain arsitektur perangkat keras dan perangkat lunak terdistribusi, kebutuhan sumber daya (manusia, material fisik, perangkat keras, perangkat lunak, dan rencana anggaran), serta jadwal pelaksanaan proyek sepanjang tahun kalender 2026.
 
 ## Daftar Subbab
 - [3.1. Garis Besar Proyek](3.1_Garis_Besar_Proyek.md)

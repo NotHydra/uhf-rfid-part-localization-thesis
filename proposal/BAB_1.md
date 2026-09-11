@@ -1,6 +1,6 @@
 # BAB 1 PENDAHULUAN
 
-Bab 1 Pendahuluan memberikan gambaran komprehensif mengenai latar belakang permasalahan, rumusan masalah, tujuan, batasan proyek, urgensi, relevansi dengan industri dan akademik, kerangka kerja penelitian, serta profil peran mitra industri PT XYZ. Pembahasan dalam bab ini menjadi fondasi ilmiah dan rekayasa bagi perancangan dan pembangunan sistem lokalisasi *part* berbasis teknologi *Ultra-High Frequency Radio Frequency Identification* (UHF RFID) dan *Machine Learning* untuk estimasi koordinat kontinu dua dimensi $(x, y)$ pada Area Pre-Machining PT XYZ.
+Bab 1 Pendahuluan memberikan gambaran komprehensif mengenai latar belakang permasalahan, rumusan masalah, tujuan, batasan proyek, urgensi, relevansi dengan industri dan akademik, kerangka kerja penelitian, serta profil peran mitra industri PT XYZ. Pembahasan dalam bab ini menjadi fondasi ilmiah dan rekayasa bagi perancangan dan pembangunan sistem lokalisasi *part* berbasis teknologi *Ultra-High Frequency Radio Frequency Identification* (UHF RFID) menggunakan metode Trilaterasi *Log-Distance Path Loss* (LDPL) untuk estimasi koordinat kontinu dua dimensi $(x, y)$ pada Area Pre-Machining PT XYZ.
 
 ## Daftar Subbab
 - [1.1. Latar Belakang](1.1_Latar_Belakang.md)

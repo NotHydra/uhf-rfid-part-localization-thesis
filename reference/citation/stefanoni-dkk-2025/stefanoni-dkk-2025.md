@@ -63,6 +63,12 @@ $$\mathbf{b} = \begin{bmatrix} \hat{d}_1^2 - \hat{d}_2^2 + (x_2^2 + y_2^2) - (x_
 The analytical solution for the estimated continuous 2D coordinates $(\hat{x}, \hat{y})$ is obtained via Linear Least Squares (LLS) matrix inversion:
 $$\hat{\mathbf{p}} = (\mathbf{A}^T \mathbf{A})^{-1} \mathbf{A}^T \mathbf{b}$$
 
+### C. Weighted Linear Least Squares (WLLS) Solution
+To mitigate the disproportionate distortion caused by distant, weak, and multipath-degraded measurements, Stefanoni et al. (2025, pp. 12–14) formulate the Weighted Linear Least Squares (WLLS) estimator:
+$$\hat{\mathbf{p}} = (\mathbf{A}^T \mathbf{W} \mathbf{A})^{-1} \mathbf{A}^T \mathbf{W} \mathbf{b}$$
+
+where $\mathbf{W}$ is a diagonal weight matrix derived from the inverse square of the estimated distances ($\mathbf{W} = \text{diag}(w_1, w_2)$ with $w_i \approx 1 / \hat{d}_i^2$). This weighting ensures that antennas closer to the target with stronger Line-of-Sight components exert a proportionally higher influence on coordinate resolution than distant antennas susceptible to severe industrial metal fading.
+
 ---
 
 ## 4. Physical Degradation Factors in the PT XYZ Pre-Machining Area
@@ -70,15 +76,15 @@ $$\hat{\mathbf{p}} = (\mathbf{A}^T \mathbf{A})^{-1} \mathbf{A}^T \mathbf{b}$$
 Stefanoni et al. (2025, pp. 10–12) highlight that analytical LDPL models suffer severe performance degradation in metallic industrial environments:
 1. **Path Loss Exponent Fluctuations Due to Metallic Multipath**: The exponent $n$ exhibits extreme spatial non-uniformity across the workshop due to constructive and destructive reflections from structural steel, machine tools, and reinforced concrete floor surfaces, varying between $n = 1.5$ and $4.8$.
 2. **Polarization Mismatch from Part Suspension Rotation (`DEC-RFID-020`)**: RFID tags mounted on part-associated carriers rotate freely ($360^\circ$) on hanging straps, inducing orientation attenuation that LDPL models incorrectly interpret as dozens of meters of radial distance offset.
-3. **Metallic Shadowing & Non-Intersecting Range Circles**: Dense steel workpiece clusters on $1 \times 1\text{ m}$ pallets break Line-of-Sight (LOS) propagation, preventing range circles from intersecting consistently and leading to severe LLS Euclidean distance estimation errors ($> 3 - 5\text{ meters}$).
+3. **Metallic Shadowing & Non-Intersecting Range Circles**: Dense steel workpiece clusters on $1 \times 1\text{ m}$ pallets break Line-of-Sight (LOS) propagation, preventing range circles from intersecting consistently and leading to severe Euclidean distance estimation errors without proper signal filtering and weighting.
 
 ---
 
 ## 5. Relevance and Role in the PT XYZ Undergraduate Thesis
 
-1. **Sole Non-Machine Learning Baseline Benchmark**:
-   - Designated as the single non-ML baseline evaluated alongside Machine Learning models in Chapter 3 experimental testing (DOX Guardrail #27).
-2. **Continuous Evaluation Metric Parity**:
-   - LDPL trilateration produces continuous spatial coordinates $(\hat{x}, \hat{y})$ in meters, enabling objective evaluation against Machine Learning models using identical continuous metrics (MAE, RMSE, CDF P50/P90/P95).
-3. **Academic Justification for Machine Learning**:
-   - Empirically demonstrates that Machine Learning is an **engineering necessity** to capture complex non-linear RF spatial distributions where analytical LDPL propagation equations fail.
+1. **Primary Mathematical Authority for LDPL & WLLS**:
+   - Serves as the primary theoretical and mathematical authority for the Log-Distance Path Loss (LDPL) propagation equation, the 3-antenna quadratic circle elimination system, the Linear Least Squares (LLS) baseline, and the Weighted Linear Least Squares (WLLS) matrix solver in Chapter 2 and Chapter 3.
+2. **Deterministic Continuous 2D Localization Foundation**:
+   - Provides the analytical closed-form derivation that allows the localization system to estimate continuous $(x, y)$ planar coordinates without requiring black-box neural networks or proprietary positioning solvers.
+3. **Baseline Benchmark and Engineering Justification**:
+   - Forms the mathematical foundation for evaluating the empirical path loss exponent ($n$) and quantifying localization error bounds (MAE, RMSE, CDF P50/P90/P95) in the metal-dense Pre-Machining Area of PT XYZ.
