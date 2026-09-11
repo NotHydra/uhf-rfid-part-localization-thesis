@@ -61,6 +61,15 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 7. **Single-Source Citation Invariant**:
    Every statement, assertion, theoretical claim, parameter definition, or adapted figure/table caption must cite **exactly 1 primary reference source**. Combining multiple references with semicolons (e.g., `(Sumber A; Sumber B)`) is strictly prohibited; select the single most authoritative, visual, or formula-substantiated source.
 
+8. **Narrative-First Fluid Academic Prose**:
+   Prioritize natural, continuous multi-sentence narrative prose over mechanical numbered lists, presentation-style bullet points (`1. ... 2. ...`), or inline bold subheadings followed by colons (`1. **Judul**: ...`). Use paragraphs with organic transitions (`"Pada tahap awal..."`, `"Namun demikian..."`, `"Sementara itu..."`) to develop arguments.
+
+9. **Thematic Literature Review Cadence**:
+   In literature reviews (*Penelitian Terdahulu*), structure paragraphs thematically around technical concepts, engineering trade-offs, and empirical findings rather than repetitive author-centric summaries (*"Zhang dkk. mengeksplorasi...", "Shi dkk. mengembangkan..."*).
+
+10. **Technical Weight & Assertiveness**:
+    Maintain assertive, high-impact technical diction (`"sangat fundamental"`, `"sensitivitas ekstrim"`, `"kendala fisik fundamental"`, `"memicu kesalahan pembacaan jarak yang masif"`, `"keruntuhan performa (catastrophic degradation)"`) when explaining engineering constraints and physical phenomena; avoid diluting technical assertions into weak or passive language.
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines

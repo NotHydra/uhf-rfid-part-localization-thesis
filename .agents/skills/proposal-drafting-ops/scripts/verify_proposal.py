@@ -63,24 +63,63 @@ if not os.path.exists(daftar_pustaka_path):
 with open(daftar_pustaka_path, "r", encoding="utf-8") as f:
     dp_content = f.read()
 
-# Extract cited authors and years from text
+# Extract cited authors and years from text (both parenthetical and narrative)
 print("\nVerifying In-Text Citations...")
-citation_regex = re.compile(r'([A-Z][a-zA-Z\s]+(?:dkk\.|et al\.|dan [A-Z][a-zA-Z\s]+)?),\s*(\d{4})')
+p_parenthetical = re.compile(r"\(([A-Za-z0-9\s\.\*]+(?:dkk\.|et al\.|dan [A-Za-z0-9\s]+)?),\s*(20\d\d|19\d\d)(?:,\s*([^)]+))?\)")
+p_narrative = re.compile(r"([A-Za-z0-9\s]+(?:dkk\.|et al\.|dan [A-Za-z0-9\s]+)?)\s*\((20\d\d|19\d\d)(?:,\s*([^)]+))?\)")
+
+ignore_words = ["Tabel", "Gambar", "Persamaan", "Bab", "Section", "Juli", "Agustus", "September", "Oktober", "November", "Tugas Akhir Ini", "Solusi Rekayasa Tugas Akhir Ini"]
+prefix_clean = [
+    "Diadaptasi dari ",
+    "Sebagaimana dijelaskan oleh ",
+    "Pendekatan ini dikembangkan lebih lanjut oleh ",
+    "Penggunaan model regresi dieksplorasi oleh ",
+    "Efisiensi protokol komunikasi nirkabel pada kondisi padat diinvestigasi oleh ",
+    "didasarkan pada temuan empiris "
+]
+
 all_citations = set()
 for file_path in md_files:
     if file_path == daftar_pustaka_path or "AGENTS.md" in file_path:
         continue
     with open(file_path, "r", encoding="utf-8") as f:
-        text = f.read()
-    matches = citation_regex.findall(text)
-    for m in matches:
-        author = m[0].strip()
-        year = m[1].strip()
-        all_citations.add((author, year))
+        lines = f.readlines()
+    for line in lines:
+        for m in p_parenthetical.finditer(line):
+            auth = m.group(1).replace("*", "").strip()
+            yr = m.group(2).strip()
+            if any(w in auth for w in ignore_words):
+                continue
+            for pfx in prefix_clean:
+                if auth.startswith(pfx):
+                    auth = auth[len(pfx):]
+            all_citations.add((auth, yr))
+        for m in p_narrative.finditer(line):
+            auth = m.group(1).strip()
+            yr = m.group(2).strip()
+            if any(w in auth for w in ignore_words):
+                continue
+            for pfx in prefix_clean:
+                if auth.startswith(pfx):
+                    auth = auth[len(pfx):]
+            all_citations.add((auth, yr))
 
 print(f"Found {len(all_citations)} unique in-text citation patterns:")
+citation_errors = []
 for c in sorted(all_citations):
-    print(f"  - {c[0]} ({c[1]})")
+    first_author = c[0].split()[0]
+    matched = (first_author in dp_content) and (c[1] in dp_content)
+    if matched:
+        print(f"  - {c[0]} ({c[1]}) -> MATCHED in DAFTAR_PUSTAKA.md")
+    else:
+        print(f"  - {c[0]} ({c[1]}) -> NOT FOUND in DAFTAR_PUSTAKA.md")
+        citation_errors.append(c)
+
+if citation_errors:
+    print(f"\nFAILED: {len(citation_errors)} citations not found in DAFTAR_PUSTAKA.md")
+    sys.exit(1)
+else:
+    print("\nPASSED: All in-text citations verified in DAFTAR_PUSTAKA.md.")
 
 # 4. Check Single-Source Citation Invariant (zero multi-citations with semicolon)
 multi_citation_regex = re.compile(r'\([^)]*(?:19\d\d|20\d\d)[^)]*;[^)]*(?:19\d\d|20\d\d)[^)]*\)')
