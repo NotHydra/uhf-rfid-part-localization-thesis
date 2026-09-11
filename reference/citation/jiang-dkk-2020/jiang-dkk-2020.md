@@ -1,23 +1,35 @@
-# Evidence Note: Jiang et al. (2020) — LC-DFSA Anti-Collision Algorithm in UHF RFID Systems
+# Reference: jiang-dkk-2020
 
-## Citation Metadata
-- **Author(s)**: Zhaozhe Jiang, Bo Li, Mao Yang, and Zhongjiang Yan
-- **Year**: 2020
-- **Title**: LC-DFSA: Low Complexity Dynamic Frame Slotted Aloha Anti-Collision Algorithm for RFID System
-- **Journal**: *Sensors* (MDPI)
-- **Volume / Issue / Pages**: Vol. 20, No. 1, Article 228 (pp. 1–17)
-- **DOI**: [10.3390/s20010228](https://doi.org/10.3390/s20010228)
-- **Document Access**: Open Access (CC BY 4.0), Full Text PDF consulted online
-- **Consultation Date**: 2026-09-09
+## 1. Bibliographic Metadata
+
+| Parameter | Value / Description |
+|---|---|
+| **Citation Key** | `jiang-dkk-2020` |
+| **Source Title** | LC-DFSA: Low Complexity Dynamic Frame Slotted Aloha Anti-Collision Algorithm for RFID System |
+| **Author(s)** | Zhaozhe Jiang, Bo Li, Mao Yang, and Zhongjiang Yan |
+| **Journal / Publication** | *Sensors* (MDPI) |
+| **Volume / Issue / Pages** | Vol. 20, No. 1, 228, pp. 1–17 |
+| **Publication Year** | 2020 |
+| **DOI / Identifier** | [10.3390/s20010228](https://doi.org/10.3390/s20010228) |
+| **Access Status** | **100% Gold Open Access (CC BY 4.0)** |
+| **License** | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+| **Open Access Link** | [https://doi.org/10.3390/s20010228](https://doi.org/10.3390/s20010228) |
 
 ---
 
-## Abstract & Key Focus
+## 2. Standard Citation (Harvard Style)
+
+> Jiang, Z., Li, B., Yang, M. dan Yan, Z., 2020. LC-DFSA: Low Complexity Dynamic Frame Slotted Aloha Anti-Collision Algorithm for RFID System. *Sensors*, 20(1), 228, pp.1–17. https://doi.org/10.3390/s20010228.
+
+---
+
+## 3. Abstract & Key Focus
+
 This research investigates tag collision challenges in large-scale dense UHF RFID identification environments. The standard EPCglobal Class-1 Generation-2 (EPC C1G2) anti-collision protocol employs Dynamic Framed Slotted ALOHA (DFSA) governed by the Q-algorithm, where the reader dynamically adjusts the frame size ($L = 2^Q$) based on slot feedback (idle, success, or collision). The paper examines identification performance across dense tag populations (100 to 1,000 tags) and proposes a Low Complexity DFSA (LC-DFSA) algorithm to minimize total identification latency while maximizing channel throughput.
 
 ---
 
-## Critical Empirical & Theoretical Evidence for 100+ Tag Densities
+## 4. Critical Empirical & Theoretical Evidence for 100+ Tag Densities
 
 ### 1. Throughput and Slot Characteristics in Standard DFSA (EPC C1G2)
 - In standard EPC C1G2 protocols, for a population of $N = 100\text{ tags}$ within an interrogation zone:
@@ -40,7 +52,7 @@ This research investigates tag collision challenges in large-scale dense UHF RFI
 
 ---
 
-## Relevance to the PT XYZ Pre-Machining Area
+## 5. Relevance to the PT XYZ Pre-Machining Area
 
 1. **Feasibility of the 2–3 Second Aggregation Window**:
    - The Pre-Machining Area is designed for an operational capacity of up to $\pm 100\text{ parts}$ simultaneously, positioned on pallets measuring $\pm 1 \times 1\text{ m}$.
