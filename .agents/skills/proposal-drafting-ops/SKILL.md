@@ -70,6 +70,21 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 10. **Technical Weight & Assertiveness**:
     Maintain assertive, high-impact technical diction (`"sangat fundamental"`, `"sensitivitas ekstrim"`, `"kendala fisik fundamental"`, `"memicu kesalahan pembacaan jarak yang masif"`, `"keruntuhan performa (catastrophic degradation)"`) when explaining engineering constraints and physical phenomena; avoid diluting technical assertions into weak or passive language.
 
+11. **Clunky Parenthetical Elimination (Pola 1)**:
+    Eliminate unnecessary parenthetical English translations when the Indonesian term is already established, natural, and clear (e.g., use `bukti observasi mentah`, `observasi teknis mentah` rather than `bukti observasi mentah (*raw physical observations*)`).
+
+12. **Direct Technical Nomenclature (Pola 2)**:
+    State formal technical terms and acronyms directly without awkward, verbose Indonesian prefixes (e.g., use `*Received Signal Strength Indicator* (RSSI)` rather than `nilai daya sinyal terima (*Received Signal Strength Indicator* / RSSI)`; use `identitas berupa *Electronic Product Code* (EPC)` rather than `identitas transponder (*Electronic Product Code* / EPC)`).
+
+13. **Standard Observation Metric "Jumlah Pembacaan" (Pola 3)**:
+    Standardize the observation count parameter within time windows to **`jumlah pembacaan`** ($C_i$), avoiding inconsistent terms like `laju pembacaan (*read count*)`, `hitungan baca`, or `laju baca`. Reserve `laju pembacaan efektif` exclusively for reader hardware decode rates in tags/second ($R_{eff}$).
+
+14. **Hardware Port vs. RF Channel Precision (Pola 4)**:
+    Consistently refer to physical reader antenna connectors as **`nomor *port* antena`** and **`empat *port* Chainway URA4`**, strictly distinguishing them from wireless RF propagation channels (`kanal frekuensi` / `kondisi kanal di udara`).
+
+15. **Single Canonical Technical Term (Pola 5)**:
+    Use single canonical technical terms directly (e.g., `*modulated backscatter*`) without redundant double translations like `hamburan balik termodulasi (*modulated backscatter*)`.
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
@@ -78,6 +93,9 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 - **Zero ASCII Control Characters**: Never allow invisible ASCII control characters (`ord(c) < 32` except `\n` and `\r`) in LaTeX or markdown text, as they corrupt linters and markdown parsers.
 - Use commas as Indonesian decimal separators in regular text where appropriate, but maintain clean standard LaTeX notation (e.g., `13{,}069\text{ m}`).
 - Vectors and matrices must use bold notation (e.g., $\mathbf{p} = [x, y]^T$, $\mathbf{A}\mathbf{p} = \mathbf{b}$).
+- **Engineering Contribution Scoping**:
+  Focus theoretical formulations on the engineering object and system contributions (continuous 2D localization, LDPL-LLS baseline vs ML models, feature extraction vectors, time-window aggregation, and recalibration validation gates).
+  Do NOT include generic textbook RF propagation formulas (such as Friis transmission or monostatic radar equations) or standard protocol flowcharts (such as Gen2 ALOHA Q-algorithm state charts); summarize standard background concepts in concise, fluid narrative prose.
 
 ---
 

@@ -25,6 +25,8 @@
 - Positive Canonical Specification: State contracts and specifications positively and definitively; strictly purge historical terms (`machine queue`, `antrean mesin`) and enforce continuous 2D $(x,y)$ coordinate localization in the PT XYZ Pre-Machining Area ($13.069\text{ m} \times 6.996\text{ m}$ net working area, open bay layout without enclosing walls)
 - Enforce the non-ML baseline benchmark: Log-Distance Path Loss (LDPL) Linear Least Squares (LLS) Trilateration alongside Machine Learning candidate regression models
 - Write manuscript prose in formal academic Indonesian adhering to the user's style conventions, while keeping this DOX contract strictly in 100% formal technical English
+- Theoretical Scoping Invariant: Focus theoretical and mathematical coverage strictly on the designed engineering system (continuous 2D localization, LDPL-LLS baseline vs ML models, feature engineering, and reference tag recalibration); exclude generic textbook RF physics formulas (Friis, radar range) and standard protocol flowcharts in favor of concise narrative exposition
+- Terminology Standards: Enforce canonical observation parameters: `jumlah pembacaan` (observation count in window), `nomor *port* antena` (reader physical ports), and `*Received Signal Strength Indicator* (RSSI)` without clunky parenthetical translations
 
 ## Work Guidance
 
@@ -36,6 +38,7 @@
 - Figures, tables, and mathematical equations must be introduced proactively in the narrative before display, and evaluated with deep analytical discussion immediately afterward
 - Visual and mathematical substantiation (equations, Mermaid diagrams, parameter tables) must be prioritized for all theoretical claims
 - Verify that no ASCII control characters (`ord(c) < 32` except newline) are present in LaTeX equations
+- Apply Stylistic Patterns: (1) Eliminate redundant English parentheticals, (2) Direct technical nomenclature with acronyms, (3) Use `jumlah pembacaan` for counts, (4) Use `nomor *port* antena` for physical hardware ports, and (5) Use single canonical terms like `*modulated backscatter*`
 
 ## Verification
 
