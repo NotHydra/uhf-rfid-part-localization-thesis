@@ -106,17 +106,17 @@ When KRA Traceability information was consumed, also record the consulted upstre
   - Testing encompasses both stationary parts and moving parts (*periodic moving estimation*, not continuous trajectory reconstruction).
   - If observation evidence is insufficient ($< 3$ antennas detected) or matrix residual is excessive, the system retains the *last known coordinate* and flags it with `STALE` status (avoiding forced synthetic estimations).
   - *Dense Part Capacity & Pallet Load Profile*: The Pre-Machining Area accommodates up to **$\pm 100\text{ parts}$ simultaneously**, with highly heterogeneous pallet load profiles (from 1 large steel part to 12+ smaller parts clustered on a single $\pm 1 \times 1\text{ m}$ pallet). Multi-tag density is handled via Gen2 DFSA Q-algorithm anti-collision and tag quieting (Sessions S1/S2/S3), inter-carrier spacing $> 10 - 20\text{ cm}$ avoiding near-field coupling, and spatial diversity across 3 directional Ant-RC05 antennas. The Chapter 3 evaluation protocol includes a tag density stress test across intervals of 20, 50, up to $\pm 100$ parts.
-  - *Part-Associated Carrier Attachment*: In accordance with canonical architectural decision `DEC-RFID-020`, RFID tags are integrated into a *part-associated carrier* attached to the part via a lanyard/strap.
+  - *Part-Associated Tag Carrier Attachment*: In accordance with canonical architectural decision `DEC-RFID-020`, RFID tags are integrated into a *part-associated tag carrier* attached to the part via a lanyard/strap.
 - **Supporting System Engineering**:
   - The end-to-end supporting system architecture encompasses 7 canonical repositories:
     1. `traceability-docs`: Authority for system architecture specifications, DDD, domain models, API contracts, and the Requirement Traceability Matrix (RTM).
-    2. `traceability-application-server`: Modular monolith backend in Laravel 12 (PHP 8.4, PostgreSQL 18, Redis 8.8 / Horizon, MQTT Mosquitto ingress broker).
+    2. `traceability-application-server`: Modular monolith backend in Laravel 13 (PHP 8.4, PostgreSQL 18, Redis 8.8 / Horizon, MQTT Mosquitto ingress broker).
     3. `traceability-inference-server`: Dedicated Python spatial inference microservice (FastAPI, UV, containerized) executing spatial algorithms via HTTP REST.
     4. `traceability-model`: Research environment for observation data pipelines, LDPL baseline experiments, and ML models for the broader project.
     5. `perangkat-ura4-edge`: Native Android Kotlin background service running on the fixed Chainway URA4 reader for observation aggregation.
     6. `traceability-hw-vx6346kl-v1-edge`: Python edge daemon on Mini-PC controlling the Main Gate reader.
     7. `perangkat-tc21-r6-edge`: Native Android Kotlin application on the Zebra TC21 connected to Chainway R6 BLE RFID companion sled.
-  - *Handheld Registration Device Specification*: Zebra TC21 mobile computer paired via BLE with Chainway R6 UHF RFID sled.
+  - *Handheld Registration Device Specification*: Zebra TC21 mobile computer paired via BLE with Chainway R6 UHF RFID sled dedicated specifically to initial part registration and linking (not part of the continuous localization subsystem).
   - *BLE RFID Companion Lifecycle & Wake-on-Trigger Invariant*: Maintained via Android Foreground Service of type `connectedDevice`.
   - *Action Verification Policy Invariant (`DEC-AUTH-010`, `BR-AUTH-001`, `BR-AUTH-002`)*: Independent configuration for `LOGIN` and `RFID_LINK`.
 - **Academic Proposal Phase Boundary & Guidelines**:
