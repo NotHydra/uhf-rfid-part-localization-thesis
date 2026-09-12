@@ -32,7 +32,14 @@ else:
     print("PASSED: No illegal control characters found.")
 
 # 2. Check prohibited terms in manuscript prose
-prohibited_global = ["antrean mesin", "machine queue"]
+prohibited_global = [
+    "antrean mesin",
+    "machine queue",
+    "open bay",
+    "engineering constraints",
+    "overhead gantry crane",
+    "mutual coupling",
+]
 prohibited_bab2 = [
     "benda kerja",
     "antena pengindera",
