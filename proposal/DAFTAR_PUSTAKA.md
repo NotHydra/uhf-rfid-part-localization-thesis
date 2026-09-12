@@ -32,4 +32,3 @@ Stefanoni, M., Kovács, I., Sarcevic, P. dan Odry, Á., 2025. A Survey on the Ma
 
 Tong, H., Deng, Q., Zhang, T. dan Bi, Y., 2018. A low-cost indoor localization system based on received signal strength indicator by modifying trilateration for harsh environments. *International Journal of Distributed Sensor Networks*, 14(6), pp.1–11. https://doi.org/10.1177/1550147718779680.
 
-Zebra Technologies, 2026. *ATR7000 Advanced Array RFID Reader Integration Guide*. Lincolnshire, IL: Zebra Technologies Corp. https://www.zebra.com/.

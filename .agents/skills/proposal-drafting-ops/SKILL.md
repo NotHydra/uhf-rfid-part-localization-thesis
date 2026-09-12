@@ -56,7 +56,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
    All foreign-language technical terms (English) must be consistently italicized (e.g., *indoor localization*, *modular monolith*, *backscatter modulation*, *sliding window*).
 
 6. **Positive Canonical Specification**:
-   State active contracts, physical bounds, and architectures positively and definitively. Strictly purge historical superseded terms (`machine queue`, `antrean mesin` as physical location/staging) and avoid negative contrast phrasing (*"bukan representasi antrean mesin"*).
+   State active contracts, physical bounds, and architectures positively and definitively. Strictly purge historical superseded terms (`machine queue`, `antrean mesin` as physical location/staging) and avoid negative contrast phrasing (*"bukan representasi antrean mesin"*). Do not include historical evaluations or justifications for rejected hardware alternatives (such as Zebra ATR-7000 ceiling beamformer or Raspberry Pi 5 SBC); state the selected and approved hardware architecture (Chainway URA4 Android 13 and Ant-RC05 antennas) positively and canonically.
 
 7. **Single-Source Citation Invariant**:
    Every statement, assertion, theoretical claim, parameter definition, or adapted figure/table caption must cite **exactly 1 primary reference source**. Combining multiple references with semicolons (e.g., `(Sumber A; Sumber B)`) is strictly prohibited; select the single most authoritative, visual, or formula-substantiated source.
@@ -80,7 +80,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     Standardize the observation count parameter within time windows to **`jumlah pembacaan`** ($C_i$), avoiding inconsistent terms like `laju pembacaan (*read count*)`, `hitungan baca`, or `laju baca`. Reserve `laju pembacaan efektif` exclusively for reader hardware decode rates in tags/second ($R_{eff}$).
 
 14. **Hardware Port vs. RF Channel Precision (Pola 4)**:
-    Consistently refer to physical reader antenna connectors as **`nomor *port* antena`** and **`empat *port* Chainway URA4`**, strictly distinguishing them from wireless RF propagation channels (`kanal frekuensi` / `kondisi kanal di udara`).
+    Consistently refer to physical reader antenna connectors as **`nomor *port* antena`** (strictly avoiding clunky suffixes like `nomor *port* antena pengindera`) and **`empat *port* Chainway URA4`**, strictly distinguishing them from wireless RF propagation channels (`kanal frekuensi` / `kondisi kanal di udara`).
 
 15. **Single Canonical Technical Term (Pola 5)**:
     Use single canonical technical terms directly (e.g., `*modulated backscatter*`) without redundant double translations like `hamburan balik termodulasi (*modulated backscatter*)`.
@@ -95,13 +95,13 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     Consistently use `*band* spektrum`, `*band* frekuensi`, and `gelombang *microwave*`. When classifying frequencies, adopt structured notation `[Band] ([Acronym]) dengan rentang [Range]` and use `pelacakan material produksi` (not `material bengkel`).
 
 19. **Tag Power Source & Construction Simplicity (Pola 9)**:
-    State tag power capability naturally as `dapat beroperasi sepenuhnya tanpa baterai` (drop `(*battery-free*)`). Refer to on-metal tags simply as `*tag* pasif anti-logam` (drop `transponder` and English parenthetical `(*on-metal passive tag*)`). State advantages concisely (`dimensi yang kecil, berat yang lebih ringan, usia penggunaan tak terbatas, serta biaya yang sangat ekonomis, sehingga ideal untuk diterapkan pada lingkungan manufaktur dengan jumlah yang masif`).
+    State tag power capability naturally as `dapat beroperasi sepenuhnya tanpa baterai` (drop `(*battery-free*)`). Refer to on-metal tags simply as `*tag* pasif anti-logam` (drop `transponder` and English parenthetical `(*on-metal passive tag*)`). State advantages concisely (`dimensi yang kecil, berat yang lebih ringan, usia penggunaan tak terbatas, serta biaya yang sangat ekonomis, sehingga ideal untuk diterapkan pada lingkungan manufaktur dengan jumlah *tag* yang masif`).
 
 20. **Running-Sentence Citation Diction (Pola 10)**:
     When a formal standard or author title forms the grammatical subject of the sentence, cite only the publication year and page locators inside parentheses (e.g., `GS1 EPC... (2024, pp. 21–25)` rather than repeating full organization title inside the citation parentheses).
 
 21. **Natural Indonesian Academic Diction (Pola 11)**:
-    Use natural, direct Indonesian academic vocabulary: `berat yang lebih ringan` (not `bobot`), `usia penggunaan` (not `usia pakai`), `jumlah yang masif` (not `jumlah yang massal`), `dalam satu waktu` (not `secara serempak`), `memanfaatkan gelombang elektromagnetik` (drop unnecessary filler "interaksi"), and `pada suatu objek fisik` (add indefinite article).
+    Use natural, direct Indonesian academic vocabulary: `lantai produksi` (not `lantai bengkel`), `100 part` (not `100 komponen` or `100 benda kerja`), `berat yang lebih ringan` (not `bobot`), `usia penggunaan` (not `usia pakai`), `jumlah *tag* yang masif`, `dalam satu waktu` (not `secara serempak`), `memanfaatkan gelombang elektromagnetik` (drop unnecessary filler "interaksi"), `pada suatu objek fisik` (add indefinite article), and accessible terminology for physical phenomena (`pelemahan sinyal` rather than `atenuasi`; `gangguan sinyal` rather than `derau` in general narrative descriptions).
 
 22. **Direct Technical Nomenclature without Parenthetical Bloat (Pola 12)**:
     Use established italicized technical terms directly without clumsy dual Indonesian-English parentheticals: write `*far-field region*` (not `zona medan jauh (*far-field region*)`) and `mekanisme *modulated backscatter*` (not `mekanisme pemantulan termodulasi (*modulated backscatter*)`).
@@ -117,6 +117,15 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 
 26. **Canonical Hardware Nomenclature & Specs (Pola 16)**:
     Consistently refer to the fixed reader as **Chainway URA4 berbasis sistem operasi Android 13** (never append synthetic variant suffixes such as `(A13)`). Citing the Ant-RC05 antenna must consistently specify **5 dBi** gain with Right-Hand Circular Polarization (RHCP), avoiding 6 dBi or 9 dBi.
+
+27. **Supporting Protocol De-Complexification (Pola 17)**:
+    For foundational protocols and standards not evaluated directly in Chapter 4 (such as EPCglobal Gen2 ALOHA Q-Algorithm and tag quieting in Subchapter 2.2.2), do NOT include mathematical formulas ($L = 2^Q$, $Q \leftarrow \min(15, Q+C)$) or elaborate step-by-step state mechanics. Summarize in a single concise, functional narrative paragraph emphasizing operational impact on dense part populations ($\pm 100\text{ parts}$) in the Pre-Machining Area before data forwarding.
+
+28. **Accessible Hardware Observation Parameter Phrasing (Pola 18)**:
+    Present raw RFID observation parameters using clear, direct phrasing:
+    - EPC: `Informasi unik EPC tertanam pada *tag* dan berguna untuk ditautkan terhadap nomor identitas *part* (GS1, 2025, pp. 18–20)` (avoiding dense disquisitions on memory banks or surrogate keys in hardware overviews).
+    - Read Count: `menunjukkan seberapa sering suatu *tag* berhasil dibaca oleh antena tertentu dalam satu jendela waktu observasi untuk menggambarkan kualitas komunikasi sinyal`.
+    - Antenna Spatial Diversity: `nomor *port* fisik antena dicatat untuk menyediakan informasi keragaman spasial dan ini penting dalam membedakan titik kedatangan sinyal`.
 
 ---
 
