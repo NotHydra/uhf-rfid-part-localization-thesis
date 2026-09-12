@@ -154,6 +154,26 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 34. **Undergraduate Thesis Boundary on Machine Learning (Pola 24)**:
     In Chapter 2 and the academic proposal manuscript, strictly prohibit mentions of Machine Learning algorithms or the broader industrial project repository (`kra-traceability-workspace`) in narrative conclusions. The academic thesis scope is 100% de-scoped to physical UHF RFID sensing, RF propagation in metal environments, and deterministic LDPL trilateration.
 
+35. **Banned English Terminology in Proposal Prose (Pola 25)**:
+    Strictly prohibit using the following 4 English phrases in Indonesian manuscript text:
+    - `open bay` -> use `tata letak terbuka`, `ruang kerja terbuka`, or `area lantai produksi terbuka`.
+    - `engineering constraints` -> use `batasan fisik operasional` or `kendala teknis`.
+    - `overhead gantry crane` -> use `derek jembatan (*crane*)` or `lintasan derek angkat`.
+    - `mutual coupling` -> use `kopling medan dekat` or `interaksi medan dekat antar-*tag*`.
+
+36. **Tag Carrier Physical Ground Truth & Typography (Pola 26)**:
+    - Never bold `*part-associated tag carrier*` in manuscript text; always use plain text or standard italics.
+    - Physical ground truth: Based on field photographic evidence at PT XYZ, the carrier is an industrial laminated hang-tag (*kartu gantung berbingkai kuning laminasi plastik industri tebal*) with chamfered top corners and a metal eyelet (*mata ayam logam*). It is tied to heavy steel parts via a flexible twisted metal wire (*kawat pilin fleksibel / twist wire*), NOT a fabric lanyard strap. Its surface contains two white thermal salvage stickers: (1) Work Order / Salvage Barcode with Job Order, Part Number, and QR code, and (2) Routing / Repair Detail with mining heavy equipment model, assembly unit, machining instructions, and tracking QR code. A compact on-metal passive UHF RFID tag is attached to this laminated card.
+
+37. **Purge Internal Codes & Business Rule Tags (Pola 27)**:
+    Strictly prohibit internal codes and operational abbreviations such as `(NO/IDEN)`, `(BR-LOC-004)`, and `(DEC-RFID-020)` in manuscript prose, tables, or figure captions. Replace them with standard descriptive academic phrasing (e.g., `nomor identitas unik *part*`, `Diagram Status Siklus Hidup Transisi Lokasi *Part*`).
+
+38. **Purge Fractional Wavelength Coupling Formulas (Pola 28)**:
+    Do not introduce arbitrary fractional wavelength formulas (such as $\frac{\lambda}{8} \approx 4\text{ cm}$) for near-field tag coupling in narrative prose. Express coupling limits through empirical physical separation thresholds ($> 10 - 20\text{ cm}$) and resonance detuning concepts.
+
+39. **Chapter 2 vs. Chapter 3 Scoping Boundary for Physical Layout (Pola 29)**:
+    Chapter 2 (Subchapter 2.4) must strictly focus on the physical characteristics of the tracked parts, tag carriers, and open workshop environment. Specific hardware coordinates ($\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3$), azimuth orientations ($+45^\circ, -45^\circ, 180^\circ$), mounting elevations ($1{,}0\text{ m}$), clamping bracket details, and hardware placement layout blueprints belong exclusively to Chapter 3 (Subchapter 3.4.2).
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
