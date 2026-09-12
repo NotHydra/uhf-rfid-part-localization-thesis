@@ -101,7 +101,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     When a formal standard or author title forms the grammatical subject of the sentence, cite only the publication year and page locators inside parentheses (e.g., `GS1 EPC... (2024, pp. 21–25)` rather than repeating full organization title inside the citation parentheses).
 
 21. **Natural Indonesian Academic Diction (Pola 11)**:
-    Use natural, direct Indonesian academic vocabulary: `lantai produksi` (not `lantai bengkel`), `100 part` (not `100 komponen` or `100 benda kerja`), `berat yang lebih ringan` (not `bobot`), `usia penggunaan` (not `usia pakai`), `jumlah *tag* yang masif`, `dalam satu waktu` (not `secara serempak`), `memanfaatkan gelombang elektromagnetik` (drop unnecessary filler "interaksi"), `pada suatu objek fisik` (add indefinite article), and accessible terminology for physical phenomena (`pelemahan sinyal` rather than `atenuasi`; `gangguan sinyal` rather than `derau` in general narrative descriptions).
+    Use natural, direct Indonesian academic vocabulary: `lantai produksi` (not `lantai bengkel` or `lantai kerja`), `*part*` / `part` (strictly prohibited from using `benda kerja` or `komponen` when referring to tracked physical parts; use `komponen` only for software/architectural modules), `antena acuan` / `antena *reader*` (strictly prohibited from using `antena pengindera`), `berat yang lebih ringan` (not `bobot`), `penalti kuadratik` (not `penalti bobot`), `usia penggunaan` (not `usia pakai`), `jumlah *tag* yang masif`, `dalam satu waktu` (not `secara serempak`), `memanfaatkan gelombang elektromagnetik` (drop unnecessary filler "interaksi"), `pada suatu objek fisik` (add indefinite article), and accessible terminology for physical phenomena (`pelemahan sinyal` rather than `atenuasi`; `gangguan sinyal` rather than `derau` in general narrative descriptions).
 
 22. **Direct Technical Nomenclature without Parenthetical Bloat (Pola 12)**:
     Use established italicized technical terms directly without clumsy dual Indonesian-English parentheticals: write `*far-field region*` (not `zona medan jauh (*far-field region*)`) and `mekanisme *modulated backscatter*` (not `mekanisme pemantulan termodulasi (*modulated backscatter*)`).
@@ -150,6 +150,9 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - In the proposal manuscript, mention this device briefly and strictly in Subchapters 1.4 (Batasan Proyek) and 3.4.1 (Desain Arsitektur Sistem Terdistribusi) to provide complete industrial architecture context.
     - Every mention must be explicitly bounded as being **outside the thesis scope**, preserving 100% focus on continuous 2D localization in the Pre-Machining Area using the Chainway URA4.
     - Never include the Electron HW-VX6346KL-V1 in the thesis Bill of Materials (Tabel 3.3) or project budget (Tabel 3.4).
+
+34. **Undergraduate Thesis Boundary on Machine Learning (Pola 24)**:
+    In Chapter 2 and the academic proposal manuscript, strictly prohibit mentions of Machine Learning algorithms or the broader industrial project repository (`kra-traceability-workspace`) in narrative conclusions. The academic thesis scope is 100% de-scoped to physical UHF RFID sensing, RF propagation in metal environments, and deterministic LDPL trilateration.
 
 ---
 

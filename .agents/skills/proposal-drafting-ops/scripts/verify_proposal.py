@@ -31,20 +31,36 @@ if control_char_errors:
 else:
     print("PASSED: No illegal control characters found.")
 
-# 2. Check prohibited terms: "antrean mesin" or "machine queue" in manuscript prose
-prohibited_terms = ["antrean mesin", "machine queue"]
+# 2. Check prohibited terms in manuscript prose
+prohibited_global = ["antrean mesin", "machine queue"]
+prohibited_bab2 = [
+    "benda kerja",
+    "antena pengindera",
+    "lantai kerja",
+    "penalti bobot",
+    "secara serempak",
+    "machine learning",
+]
+
 prohibited_found = []
 for file_path in md_files:
     if "AGENTS.md" in file_path:
         continue
     with open(file_path, "r", encoding="utf-8") as f:
         content = f.read().lower()
-    for term in prohibited_terms:
+    for term in prohibited_global:
         if term in content:
             lines = content.splitlines()
             for line_idx, line in enumerate(lines):
                 if term in line:
                     prohibited_found.append((file_path, line_idx + 1, term, line.strip()))
+    if re.search(r'[/\\]2\.\d+_', file_path) or "BAB_2.md" in file_path:
+        for term in prohibited_bab2:
+            if term in content:
+                lines = content.splitlines()
+                for line_idx, line in enumerate(lines):
+                    if term in line:
+                        prohibited_found.append((file_path, line_idx + 1, f"[Bab 2 Strict] {term}", line.strip()))
 
 if prohibited_found:
     print(f"FAILED: Found mentions of prohibited terms:")
@@ -52,7 +68,7 @@ if prohibited_found:
         print(f"  {item[0]}:{item[1]} -> {item[2]} in: {item[3]}")
     sys.exit(1)
 else:
-    print("PASSED: Zero mentions of prohibited terms.")
+    print("PASSED: Zero mentions of prohibited terms (Global & Bab 2 Strict).")
 
 # 3. Check Subchapter Structure (20 modular subchapters across Bab 1, Bab 2, Bab 3)
 print("\n[3] Checking Proposal Subchapter Structure (20 Modular Subchapters)...")
