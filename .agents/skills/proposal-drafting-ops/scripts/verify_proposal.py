@@ -39,6 +39,13 @@ prohibited_global = [
     "engineering constraints",
     "overhead gantry crane",
     "mutual coupling",
+    "laminated hang-tag",
+    "hang-tag",
+    "chamfered",
+    "eyelet",
+    "mata ayam",
+    "twist wire",
+    "kawat pilin",
 ]
 prohibited_bab2 = [
     "benda kerja",
