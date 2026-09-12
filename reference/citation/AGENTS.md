@@ -2,7 +2,7 @@
 
 ## Purpose
 
-- Manage and preserve open-access source files, technical standards, manufacturer datasheets, and bibliographic Markdown representations for all literature cited in the Tugas Akhir manuscript.
+- Manage and preserve open-access source files, technical standards, manufacturer datasheets, and bibliographic Markdown representations for all literature cited in the undergraduate thesis manuscript.
 
 ## Ownership
 
@@ -13,13 +13,15 @@
 ## Local Contracts
 
 - Each cited source must have a dedicated directory named in **kebab-case** matching the ITK Harvard citation style:
-  - Single author: `<author-last-name>-<year>` (e.g., `stefanoni-2025`)
+  - Single author: `<author-last-name>-<year>` (e.g., `family-name-2025`)
   - Two authors: `<author1>-dan-<author2>-<year>` (e.g., `ahmed-dan-quanyuan-2019`, `jo-dan-park-2025`)
   - Three or more authors: `<primary-author>-dkk-<year>` (e.g., `baccinelli-dkk-2020`, `jiang-dkk-2020`, `stefanoni-dkk-2025`)
-  - Official standards / datasheets: `<organization/manufacturer>-<document-name>-<year>` (e.g., `chainway-ura4-datasheet-2025`, `gs1-epc-gen2-standard-2024`)
+  - Official standards / datasheets: `<organization/manufacturer>-<document-name>-<year>` (e.g., `chainway-ura4-datasheet-2025`, `gs1-epc-gen2-standard-2018`)
 - Inside each citation directory:
   - An archival copy of the source document (`.pdf`, `.xml`, or official document format) must be preserved when available.
-  - A structured Markdown metadata file (`README.md` or `<citation-key>.md`) must be provided containing bibliographic parameters, Gold Open Access DOI/URL, abstract/summary, and precise page/section locators.
+  - A structured Markdown metadata file (`README.md` or `<citation-key>.md`) must be provided containing bibliographic parameters, Gold Open Access DOI/URL, a source-supported summary, and precise page/section locators.
+  - Every factual statement in the metadata file must be stated explicitly by its paired archival source. Repository-specific interpretation, applicability analysis, recommendations, and inferred claims are excluded from citation metadata files.
+  - Citation keys and the standard metadata structure may be derived mechanically from source authorship, organization, title, and publication year.
 - All sources must adhere to the **Publication Recency Invariant ($\ge 2018$)** and **100% Gold Open Access / Full Legal Access Invariant**.
 
 ## Work Guidance
@@ -36,6 +38,8 @@
 - Confirm each citation directory contains both the source file and its Markdown metadata representation.
 - Confirm all cited references have publication years $\ge 2018$ and Gold Open Access / public status.
 - Confirm metadata Markdown files are authored strictly in 100% formal, technical English and bibliographic parameters (authors, titles, page counts) match the underlying source documents exactly.
+- Confirm every factual statement and summary item is directly traceable to the paired archival source at its recorded page or section locator.
+- Confirm citation metadata files contain no repository-specific interpretation, applicability analysis, recommendations, or inferred claims.
 
 ## Child DOX Index
 

@@ -2,30 +2,23 @@
 
 ## 1. Bibliographic Metadata
 
-| Parameter | Value / Description |
+| Parameter | PDF-Grounded Value |
 |---|---|
 | **Citation Key** | `gs1-tag-data-standard-2025` |
-| **Source Title** | EPC Tag Data Standard (TDS), Release 2.3: defines the Electronic Product Code™ and specifies the memory contents of Gen 2 RFID Tags |
-| **Author / Publisher** | GS1 AISBL |
-| **Journal / Publication** | Ratified Standard |
-| **Volume / Issue / Pages** | Release 2.3, Ratified Oct 2025, pp. 1–448 |
-| **Publication Year** | 2025 |
-| **DOI / Identifier** | N/A (Official International Standard) |
-| **Access Status** | **Public Ratified Standard** |
-| **License** | GS1 Standard License |
-| **Open Access Link** | [https://www.gs1.org/standards/tds](https://www.gs1.org/standards/tds) |
-
----
+| **Document Name** | *EPC Tag Data Standard TDS* (PDF pp. 1–2) |
+| **Document Description** | Defines the Electronic Product Code™ and specifies the memory contents of Gen 2 RFID tags (PDF pp. 1–2) |
+| **Copyright Holder** | GS1 AISBL (p. 2) |
+| **Version and Status** | Release 2.3, Ratified (PDF pp. 1–2) |
+| **Document Date** | October 2025 (PDF pp. 1–2) |
+| **PDF Length** | 448 pages |
+| **Copyright Statement** | © 2025 GS1 AISBL (p. 2) |
 
 ## 2. Standard Citation (Harvard Style)
 
-> GS1, 2025. EPC Tag Data Standard (TDS), Release 2.3, Ratified Standard. Brussels: GS1 AISBL.
+> GS1, 2025. *EPC Tag Data Standard TDS*. Release 2.3, Ratified. GS1 AISBL.
 
----
+## 3. Source-Supported Summary
 
-## 3. Core Insights & Relevance to PT XYZ Undergraduate Thesis
-
-1. **EPC Memory Architecture**:
-   - Specifies memory bank layouts (EPC Memory Bank 01) serving as globally unique physical entity identifiers.
-2. **Inference Feature Independence**:
-   - Establishes that the EPC identifier acts strictly as a surrogate key for part tracking and is excluded from spatial localization model feature vectors.
+- The standard defines the Electronic Product Code and specifies the memory contents of Generation 2 RFID tags (PDF pp. 1–2).
+- Section 15.1 specifies procedures for translating EPC URI forms into the binary contents of a Generation 2 EPC memory bank, while Section 15.2 specifies procedures for decoding that memory-bank content into EPC URI forms (Sections 15.1–15.2).
+- Section 18.1.2 specifies conformance requirements for EPC Memory Bank 01 in uninitialized and initialized states, including header, binary-encoding, attribute-bit, and unused-bit requirements (Section 18.1.2).

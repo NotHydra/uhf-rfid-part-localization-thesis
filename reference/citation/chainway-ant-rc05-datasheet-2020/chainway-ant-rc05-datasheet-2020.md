@@ -2,30 +2,22 @@
 
 ## 1. Bibliographic Metadata
 
-| Parameter | Value / Description |
+| Parameter | PDF-Grounded Value |
 |---|---|
 | **Citation Key** | `chainway-ant-rc05-datasheet-2020` |
-| **Source Title** | Ant-RC05-145/145 UHF RFID Antenna Data Sheet |
-| **Author / Publisher** | Shenzhen Chainway Information Technology Co., Ltd. |
-| **Journal / Publication** | Official Technical Data Sheet |
-| **Volume / Issue / Pages** | Update Date: 2020-07-23, pp. 1–2 |
-| **Publication Year** | 2020 |
-| **DOI / Identifier** | N/A (Official Manufacturer Specification) |
-| **Access Status** | **Public Manufacturer Technical Specification** |
-| **License** | Proprietary Manufacturer Datasheet |
-| **Open Access Link** | [https://www.chainway.net/](https://www.chainway.net/) |
-
----
+| **Source Title** | *UHF RFID Antenna Ant-RC05-145/145* (PDF p. 1) |
+| **Manufacturer** | Shenzhen Chainway Information Technology Co., Ltd. (PDF p. 2) |
+| **Model** | Ant-RC05-145/145 (PDF p. 2) |
+| **Update Date** | 23 July 2020 (PDF p. 2) |
+| **PDF Length** | 2 pages |
+| **Manufacturer URL** | [http://www.chainway.net](http://www.chainway.net) (PDF p. 2) |
 
 ## 2. Standard Citation (Harvard Style)
 
-> Chainway, 2020. Ant-RC05-145/145 UHF RFID Antenna Data Sheet. Shenzhen: Shenzhen Chainway Information Technology Co., Ltd.
+> Chainway, 2020. *UHF RFID Antenna Ant-RC05-145/145*. Shenzhen Chainway Information Technology Co., Ltd.
 
----
+## 3. Source-Supported Summary
 
-## 3. Core Insights & Relevance to PT XYZ Undergraduate Thesis
-
-1. **Ant-RC05 Panel Antenna Specifications**:
-   - Gain 5 dBi, RHCP polarization, half-power beamwidth (HPBW) of $80^\circ$ (H-plane) and $70^\circ$ (E-plane), VSWR $\le 1.3$, IP67 environmental sealing.
-2. **Perimeter Deployment Justification**:
-   - Provides physical and electromagnetic dimensions for the distributed deployment of 3 directional panel antennas along the perimeter of the PT XYZ Pre-Machining Area.
+- The antenna is offered for 865–868 MHz as model Ant-RC05-145/145-EU and for 902–928 MHz as model Ant-RC05-145/145-CA (PDF p. 1).
+- Its electrical specifications include right-hand circular polarization, 5 dBi gain, 80° H-plane and 70° E-plane 3 dB beamwidths, voltage standing-wave ratio not greater than 1.3, 50 Ω input impedance, and 20 W maximum input power (PDF p. 2).
+- Its mechanical specifications include dimensions of 145 mm × 145 mm × 20 mm, a weight of 0.73 kg with the mounting bracket, IP67 sealing, and pole-mounted or wall-mounted installation (PDF p. 2).

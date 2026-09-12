@@ -2,30 +2,24 @@
 
 ## 1. Bibliographic Metadata
 
-| Parameter | Value / Description |
+| Parameter | PDF-Grounded Value |
 |---|---|
 | **Citation Key** | `jo-dan-park-2025` |
-| **Source Title** | Battery-free head orientation measurement using passive RFID tags |
-| **Author / Publisher** | Jeyeon Jo and Heeju T. Park |
-| **Journal / Publication** | *Wearable Technologies* (Cambridge University Press) |
-| **Volume / Issue / Pages** | Vol. 6, Article e7, pp. 1–13 |
-| **Publication Year** | 2025 |
-| **DOI / Identifier** | [10.1017/wtc.2024.26](https://doi.org/10.1017/wtc.2024.26) |
-| **Access Status** | **100% Gold Open Access (CC BY 4.0)** |
-| **License** | Creative Commons Attribution 4.0 International (CC BY 4.0) |
-| **Open Access Link** | [https://doi.org/10.1017/wtc.2024.26](https://doi.org/10.1017/wtc.2024.26) |
-
----
+| **Source Title** | *Battery-free head orientation measurement using passive RFID tags* (p. 1) |
+| **Authors** | Jeyeon Jo and Heeju T. Park (p. 1) |
+| **Publication** | *Wearable Technologies*, Volume 6, Article e7 (p. 1) |
+| **Publication Year** | 2025 (p. 1) |
+| **PDF Length** | 13 pages |
+| **DOI** | [10.1017/wtc.2024.26](https://doi.org/10.1017/wtc.2024.26) (p. 1) |
+| **Access and License Statement** | Open access under the Creative Commons Attribution 4.0 license (p. 1) |
 
 ## 2. Standard Citation (Harvard Style)
 
-> Jo, J. and Park, H.T., 2025. Battery-free head orientation measurement using passive RFID tags. *Wearable Technologies*, 6, e7, pp.1–13. https://doi.org/10.1017/wtc.2024.26.
+> Jo, J. and Park, H.T., 2025. Battery-free head orientation measurement using passive RFID tags. *Wearable Technologies*, 6, e7. https://doi.org/10.1017/wtc.2024.26.
 
----
+## 3. Source-Supported Summary
 
-## 3. Core Insights & Relevance to PT XYZ Undergraduate Thesis
-
-1. **RFID Observation Parameter Extraction**:
-   - Leverages physical parameters (RSSI, read count, and phase response) from passive tag interrogations for spatial inference.
-2. **Feature Preprocessing Pipeline**:
-   - Informs the statistical aggregation of multi-antenna raw observations into structured model feature vectors.
+- The study uses a pair of passive RFID tags positioned on the front of the head and relates their signal-strength difference to yaw rotation caused by unequal tag-to-reader distances (p. 1).
+- Tests with 10 healthy adults reported squared correlation coefficients of 0.88 for head orientation and 0.83 for left-eye pupil orientation in yaw (p. 1).
+- The tested sensor did not estimate pitch rotations successfully, which the paper attributes to insufficient vertical spacing between the tags (p. 1).
+- The sensing model describes RSSI in terms of transmitted strength, path loss, additional losses such as multipath or antenna misalignment, and tag energy-harvesting loss (Section 2.1, p. 3).
