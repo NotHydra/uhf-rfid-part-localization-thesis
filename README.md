@@ -2,8 +2,8 @@
 
 Undergraduate Thesis (*Tugas Akhir S1*) Project Repository — Program Studi Informatika, Institut Teknologi Kalimantan (ITK).
 
-- **Official Indonesian Title**: *"Rancang Bangun Sistem Lokalisasi Part Berbasis UHF RFID Menggunakan Trilaterasi Log-Distance Path Loss pada Area Pre-Machining PT XYZ"*
-- **Official English Translation**: *"Design and Construction of a UHF RFID-Based Part Localization System Using Log-Distance Path Loss Trilateration in the PT XYZ Pre-Machining Area"*
+- **Official Indonesian Title**: *"Rancang Bangun Sistem Lokalisasi Part Berbasis UHF RFID Menggunakan Trilaterasi dan Model Log-Distance Path Loss pada Area Pre-Machining PT XYZ"*
+- **Official English Translation**: *"Design and Construction of a UHF RFID-Based Part Localization System Using Trilateration and Log-Distance Path Loss Model in the PT XYZ Pre-Machining Area"*
 - **Academic Scheme**: ITK 2025/2026 Project Scheme (*Skema Proyek*)
 - **Phase**: Proposal Phase (Chapters 1–3)
 
