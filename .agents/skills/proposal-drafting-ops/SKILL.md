@@ -127,6 +127,24 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Read Count: `menunjukkan seberapa sering suatu *tag* berhasil dibaca oleh antena tertentu dalam satu jendela waktu observasi untuk menggambarkan kualitas komunikasi sinyal`.
     - Antenna Spatial Diversity: `nomor *port* fisik antena dicatat untuk menyediakan informasi keragaman spasial dan ini penting dalam membedakan titik kedatangan sinyal`.
 
+29. **Chapter 2 vs. Chapter 3 Diagramming Boundary (Pola 19)**:
+    Detailed implementation system architecture diagrams (containing specific project technologies such as Laravel 13, Vue.js, Inertia.js, PostgreSQL 18, Redis 8.8, Python FastAPI inference microservice, Chainway URA4 Android edge service, and Zebra TC21 BLE sled) and detailed end-to-end data flow sequence diagrams belong strictly to **Bab 3 (Rancangan Proyek / Desain Sistem)**, NOT Bab 2. Bab 2 (specifically 2.3.1) must use standard conceptual/literature 4-layer IoT architecture diagrams from reputable Gold Open Access publications (e.g., Aloraini dkk., 2022).
+
+30. **Streamlined Computing & IoT Diction (Pola 20)**:
+    Favor natural, established computing and networking terms:
+    - Italicized foreign terms: `*database*` (strictly avoid and purge `basis data`), `*background service*` (not `layanan latar belakang`), `*publisher*` (not `penerbit paket`), `*subscriber*` (not `penyerap`), `perangkat *edge*` / `*edge*` (not `tingkat tepi`), `*wireless*` (not `nirkabel` in technical connections), `*buffering*` (not `penyanggaan`), and `*timestamp*` (`*source timestamp*`, `*server timestamp*` rather than `penanda waktu`).
+    - Accessible Indonesian terms: `supervisor` (not `penyelia`), `antrean pemrosesan asinkron` (not `infrastruktur antrean kerja asinkron`, and drop `(*Laravel Horizon*)`), `penyimpanan *cache*` (not `penyangga memori`), and `identitas unik` (not `kunci` / `kunci identifikasi deterministik`).
+    - Purge internal branding / tool noise: drop `(*Laravel Horizon*)` and `(*part linking*)`.
+    - Avoid out-of-context analogies (such as `motor industri` in shop-floor narrative).
+    - Explain technical deduplication/idempotency logic clearly: `"Laravel 13 dengan membuat identitas unik dari gabungan nomor EPC, identitas *reader*, nomor *port* antena, dan *source timestamp*"`.
+
+31. **No Narrative Variable Dumps & No Em-Dashes (Pola 21)**:
+    - Strictly avoid inserting mathematical variable symbols casually in the middle of narrative sentences where simple verbal descriptions suffice (e.g., eliminate `($t_{src}$)`, `($t_{srv}$)`, `($t_{srv} - t_{src}$)`, `($\pm 2 - 3\text{ detik}$)`).
+    - Strictly avoid em-dashes (`—`) throughout manuscript text; use commas, standard hyphens (`-`), or natural sentence restructuring.
+
+32. **Figure Renumbering Post-Deletion (Pola 22)**:
+    When a figure is removed or relocated, immediately renumber all subsequent figures across the chapter (and update all in-text callouts) to maintain a continuous, gap-free numbering sequence (`Gambar 2.1`, `Gambar 2.2`, `Gambar 2.3`, `Gambar 2.4`, etc.).
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines

@@ -8,6 +8,7 @@
 
 - Own all modular proposal subchapters (`1.x`, `2.x`, `3.x`), chapter orientation and index documents (`BAB_1.md`, `BAB_2.md`, `BAB_3.md`), bibliography (`DAFTAR_PUSTAKA.md`), and related artifacts in `proposal/`
 - Ensure all diagrams and figures are authored in native Mermaid.js code blocks, or embedded as clean image assets under proposal/images/ when adapted directly from authoritative Gold Open Access literature with explicit source attribution
+- Enforce Chapter 2 vs Chapter 3 architectural boundary: detailed implementation architecture and sequence diagrams belong exclusively to Bab 3; Bab 2 must use standard theoretical/conceptual literature diagrams (e.g., Aloraini dkk., 2022)
 - Ensure all mathematical formulations adhere to LaTeX escaping standards without ASCII control characters
 
 ## Local Contracts

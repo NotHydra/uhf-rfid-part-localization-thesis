@@ -2,6 +2,8 @@
 
 Ahmed, W.A. dan Quanyuan, F., 2019. A Novel Compact CP Antenna with Wide Axial Ratio Bandwidth for Worldwide UHF RFID Handheld Reader. *International Journal of Antennas and Propagation*, 2019, 2497450, pp.1–9. https://doi.org/10.1155/2019/2497450.
 
+Aloraini, F., Javed, A., Rana, O. dan Burnap, P., 2022. Adversarial machine learning in IoT from an insider point of view. *Journal of Information Security and Applications*, 70, 103341, pp.1–13. https://doi.org/10.1016/j.jisa.2022.103341.
+
 Alotaibi, M., Murad, M., Alhuthali, S.A.H., Al-Osaimi, F.R. dan Aldosari, F., 2022. MIMO Radio Frequency Identification: A Brief Survey. *Sensors*, 22(11), 4115, pp.1–14. https://doi.org/10.3390/s22114115.
 
 Baccinelli, W., Bulgheroni, M. dan Frigo, C.A., 2020. Using UHF RFID Properties to Develop and Optimize an Upper-Limb Rehabilitation System. *Sensors*, 20(11), 3224, pp.1–15. https://doi.org/10.3390/s20113224.
