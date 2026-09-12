@@ -54,8 +54,8 @@ if prohibited_found:
 else:
     print("PASSED: Zero mentions of prohibited terms.")
 
-# 3. Check Subchapter Structure (21 modular subchapters across Bab 1, Bab 2, Bab 3)
-print("\n[3] Checking Proposal Subchapter Structure (21 Modular Subchapters)...")
+# 3. Check Subchapter Structure (20 modular subchapters across Bab 1, Bab 2, Bab 3)
+print("\n[3] Checking Proposal Subchapter Structure (20 Modular Subchapters)...")
 bab1_files = [f for f in md_files if re.search(r'[/\\]1\.\d+_', f)]
 bab2_files = [f for f in md_files if re.search(r'[/\\]2\.\d+_', f)]
 bab3_files = [f for f in md_files if re.search(r'[/\\]3\.\d+_', f)]
@@ -63,8 +63,8 @@ bab3_files = [f for f in md_files if re.search(r'[/\\]3\.\d+_', f)]
 structure_errors = []
 if len(bab1_files) != 8:
     structure_errors.append(f"Bab 1 expected 8 subchapters, found {len(bab1_files)}")
-if len(bab2_files) != 7:
-    structure_errors.append(f"Bab 2 expected 7 subchapters, found {len(bab2_files)}")
+if len(bab2_files) != 6:
+    structure_errors.append(f"Bab 2 expected 6 subchapters, found {len(bab2_files)}")
 if len(bab3_files) != 6:
     structure_errors.append(f"Bab 3 expected 6 subchapters, found {len(bab3_files)}")
 
@@ -74,11 +74,11 @@ for ch in ["BAB_1.md", "BAB_2.md", "BAB_3.md", "DAFTAR_PUSTAKA.md", "AGENTS.md"]
         structure_errors.append(f"Required file {ch} is missing from {proposal_dir}")
 
 total_subchapters = len(bab1_files) + len(bab2_files) + len(bab3_files)
-if structure_errors or total_subchapters != 21:
+if structure_errors or total_subchapters != 20:
     print(f"FAILED: Proposal structure mismatch: {structure_errors}")
     sys.exit(1)
 else:
-    print(f"PASSED: Exactly 21 subchapters present (Bab 1: 8, Bab 2: 7, Bab 3: 6) + Navigation Indices.")
+    print(f"PASSED: Exactly 20 subchapters present (Bab 1: 8, Bab 2: 6, Bab 3: 6) + Navigation Indices.")
 
 # 4. Check Citations and Bi-Directional Parity with DAFTAR_PUSTAKA.md
 print("\n[4] Verifying In-Text Citations & Bi-Directional Parity with DAFTAR_PUSTAKA.md...")
