@@ -145,6 +145,12 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 32. **Figure Renumbering Post-Deletion (Pola 22)**:
     When a figure is removed or relocated, immediately renumber all subsequent figures across the chapter (and update all in-text callouts) to maintain a continuous, gap-free numbering sequence (`Gambar 2.1`, `Gambar 2.2`, `Gambar 2.3`, `Gambar 2.4`, etc.).
 
+33. **Main Gate Reader Demarcation & Boundary (Pola 23)**:
+    Acknowledge the factory Main Gate reader canonically as **Electron HW-VX6346KL-V1** (interfaced via Python edge daemon on Mini-PC `traceability-hw-vx6346kl-v1-edge` for building presence / checkpoint tracking).
+    - In the proposal manuscript, mention this device briefly and strictly in Subchapters 1.4 (Batasan Proyek) and 3.4.1 (Desain Arsitektur Sistem Terdistribusi) to provide complete industrial architecture context.
+    - Every mention must be explicitly bounded as being **outside the thesis scope**, preserving 100% focus on continuous 2D localization in the Pre-Machining Area using the Chainway URA4.
+    - Never include the Electron HW-VX6346KL-V1 in the thesis Bill of Materials (Tabel 3.3) or project budget (Tabel 3.4).
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
