@@ -2,13 +2,13 @@
 
 ## 1. Bibliographic Metadata
 
-| Field | Value / Description |
+| Parameter | Value / Description |
 |---|---|
 | **Citation Key** | `gs1-epc-gen2-standard-2024` |
-| **Source Title** | EPC™ Radio-Frequency Identity Protocols Generation-2 UHF RFID Standard: Specification for RFID Air Interface Communications at 860 MHz–960 MHz, Release 2.1 |
+| **Source Title** | EPC™ Radio-Frequency Identity Protocols Generation-2 UHF RFID Standard: Specification for RFID Air Interface Protocol for Communications at 860 MHz – 960 MHz, Release 2.1 |
 | **Author / Publisher** | GS1 AISBL |
 | **Journal / Publication** | Ratified Standard |
-| **Volume / Issue / Pages** | pp. 1–178 |
+| **Volume / Issue / Pages** | Release 2.1, Ratified Jul 2018, pp. 1–157 |
 | **Publication Year** | 2024 |
 | **DOI / Identifier** | N/A (Official International Standard) |
 | **Access Status** | **Public Ratified Standard** |
@@ -19,7 +19,7 @@
 
 ## 2. Standard Citation (Harvard Style)
 
-> GS1, 2024. EPC™ Radio-Frequency Identity Protocols Generation-2 UHF RFID Standard: Specification for RFID Air Interface Communications at 860 MHz–960 MHz, Release 2.1, Ratified Standard. Brussels: GS1 AISBL.
+> GS1, 2024. EPC™ Radio-Frequency Identity Protocols Generation-2 UHF RFID Standard: Specification for RFID Air Interface Protocol for Communications at 860 MHz–960 MHz, Release 2.1, Ratified Standard. Brussels: GS1 AISBL.
 
 ---
 

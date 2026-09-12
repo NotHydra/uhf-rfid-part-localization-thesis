@@ -2,24 +2,24 @@
 
 ## 1. Bibliographic Metadata
 
-| Field | Value / Description |
+| Parameter | Value / Description |
 |---|---|
 | **Citation Key** | `kommey-dkk-2023` |
 | **Source Title** | Systematic design and prototyping of a low-cost passive UHF-RFID transponder |
-| **Author / Publisher** | B. Kommey, E. O. Addo, and E. Tamakloe |
+| **Author / Publisher** | Benjamin Kommey, Ernest Ofosu Addo, and Elvis Tamakloe |
 | **Journal / Publication** | *Engineering Reports* (Wiley) |
-| **Volume / Issue / Pages** | Vol. 5, No. 8, Article e12636, pp. 1–14 |
+| **Volume / Issue / Pages** | Vol. 5, No. 8, Article e12636, pp. 1–18 |
 | **Publication Year** | 2023 |
 | **DOI / Identifier** | [10.1002/eng2.12636](https://doi.org/10.1002/eng2.12636) |
-| **Access Status** | **100% Gold Open Access (Wiley, CC BY 4.0)** |
-| **License** | Creative Commons Attribution (CC BY 4.0) |
+| **Access Status** | **100% Gold Open Access (CC BY 4.0)** |
+| **License** | Creative Commons Attribution 4.0 International (CC BY 4.0) |
 | **Open Access Link** | [https://doi.org/10.1002/eng2.12636](https://doi.org/10.1002/eng2.12636) |
 
 ---
 
 ## 2. Standard Citation (Harvard Style)
 
-> Kommey, B., Addo, E.O. and Tamakloe, E., 2023. Systematic design and prototyping of a low-cost passive UHF-RFID transponder. *Engineering Reports*, 5(8), e12636, pp.1–14. https://doi.org/10.1002/eng2.12636.
+> Kommey, B., Addo, E.O. and Tamakloe, E., 2023. Systematic design and prototyping of a low-cost passive UHF-RFID transponder. *Engineering Reports*, 5(8), e12636, pp.1–18. https://doi.org/10.1002/eng2.12636.
 
 ---
 

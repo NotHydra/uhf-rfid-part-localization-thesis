@@ -1,23 +1,25 @@
-# Reference: Zhang et al. (2021) — Phase Difference of Arrival (PDoA) RFID Localization
+# Reference: zhang-dkk-2021
 
 ## 1. Bibliographic Metadata
 
-| Field | Value |
+| Parameter | Value / Description |
 |---|---|
-| **Title** | Localization and Tracking of an Indoor Autonomous Vehicle Based on the Phase Difference of Passive UHF RFID Signals |
-| **Authors** | Yunlei Zhang, Xiaolin Gong, Kaihua Liu, and Shuai Zhang |
-| **Journal** | *Sensors* (MDPI) |
-| **Volume / Issue / Article** | Vol. 21, No. 9, Article 3286 |
-| **Year** | 2021 |
-| **DOI** | [10.3390/s21093286](https://doi.org/10.3390/s21093286) |
-| **Access Status** | Full Open Access (CC BY 4.0) |
-| **Consultation Date** | 2026-09-09 |
+| **Citation Key** | `zhang-dkk-2021` |
+| **Source Title** | Localization and Tracking of an Indoor Autonomous Vehicle Based on the Phase Difference of Passive UHF RFID Signals |
+| **Author / Publisher** | Yunlei Zhang, Xiaolin Gong, Kaihua Liu, and Shuai Zhang |
+| **Journal / Publication** | *Sensors* (MDPI) |
+| **Volume / Issue / Pages** | Vol. 21, No. 9, Article 3286, pp. 1–14 |
+| **Publication Year** | 2021 |
+| **DOI / Identifier** | [10.3390/s21093286](https://doi.org/10.3390/s21093286) |
+| **Access Status** | **100% Gold Open Access (CC BY 4.0)** |
+| **License** | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+| **Open Access Link** | [https://doi.org/10.3390/s21093286](https://doi.org/10.3390/s21093286) |
 
 ---
 
 ## 2. Standard Citation (Harvard Style)
 
-> Zhang, Y., Gong, X., Liu, K. and Zhang, S., 2021. Localization and Tracking of an Indoor Autonomous Vehicle Based on the Phase Difference of Passive UHF RFID Signals. *Sensors*, 21(9), p.3286. https://doi.org/10.3390/s21093286.
+> Zhang, Y., Gong, X., Liu, K. and Zhang, S., 2021. Localization and Tracking of an Indoor Autonomous Vehicle Based on the Phase Difference of Passive UHF RFID Signals. *Sensors*, 21(9), 3286, pp.1–14. https://doi.org/10.3390/s21093286.
 
 ---
 

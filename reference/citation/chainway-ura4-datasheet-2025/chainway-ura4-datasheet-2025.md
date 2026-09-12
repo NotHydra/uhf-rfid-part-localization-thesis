@@ -2,13 +2,13 @@
 
 ## 1. Bibliographic Metadata
 
-| Field | Value / Description |
+| Parameter | Value / Description |
 |---|---|
 | **Citation Key** | `chainway-ura4-datasheet-2025` |
 | **Source Title** | URA4 Fixed Android RFID Reader Data Sheet |
 | **Author / Publisher** | Shenzhen Chainway Information Technology Co., Ltd. |
 | **Journal / Publication** | Official Technical Data Sheet |
-| **Volume / Issue / Pages** | pp. 1–2 |
+| **Volume / Issue / Pages** | Update Date: 2025-09-15, pp. 1–2 |
 | **Publication Year** | 2025 |
 | **DOI / Identifier** | N/A (Official Manufacturer Specification) |
 | **Access Status** | **Public Manufacturer Technical Specification** |

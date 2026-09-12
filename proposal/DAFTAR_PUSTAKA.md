@@ -2,34 +2,34 @@
 
 Ahmed, W.A. dan Quanyuan, F., 2019. A Novel Compact CP Antenna with Wide Axial Ratio Bandwidth for Worldwide UHF RFID Handheld Reader. *International Journal of Antennas and Propagation*, 2019, 2497450, pp.1–9. https://doi.org/10.1155/2019/2497450.
 
-Alotaibi, M., Murad, M., Alhuthali, S.A.H., Al-Osaimi, F.R. dan Aldosari, F., 2022. MIMO Radio Frequency Identification: A Brief Survey. *Sensors*, 22(11), 4115, pp.1–19. https://doi.org/10.3390/s22114115.
+Alotaibi, M., Murad, M., Alhuthali, S.A.H., Al-Osaimi, F.R. dan Aldosari, F., 2022. MIMO Radio Frequency Identification: A Brief Survey. *Sensors*, 22(11), 4115, pp.1–14. https://doi.org/10.3390/s22114115.
 
-Baccinelli, W., Bulgheroni, M. dan Frigo, C.A., 2020. Using UHF RFID Properties to Develop and Optimize an Upper-Limb Rehabilitation System. *Sensors*, 20(11), 3224, pp.1–17. https://doi.org/10.3390/s20113224.
+Baccinelli, W., Bulgheroni, M. dan Frigo, C.A., 2020. Using UHF RFID Properties to Develop and Optimize an Upper-Limb Rehabilitation System. *Sensors*, 20(11), 3224, pp.1–15. https://doi.org/10.3390/s20113224.
 
-Cannizzaro, D., Zafiri, M., Pagliari, D.J., Patti, E., Macii, E., Poncino, M. dan Acquaviva, A., 2020. A Comparison Analysis of BLE-Based Algorithms for Localization in Industrial Environments. *Electronics*, 9(1), 44, pp.1–20. https://doi.org/10.3390/electronics9010044.
+Cannizzaro, D., Zafiri, M., Pagliari, D.J., Patti, E., Macii, E., Poncino, M. dan Acquaviva, A., 2020. A Comparison Analysis of BLE-Based Algorithms for Localization in Industrial Environments. *Electronics*, 9(1), 44, pp.1–17. https://doi.org/10.3390/electronics9010044.
 
 Chainway, 2020. *Ant-RC05-145/145 UHF RFID Antenna Data Sheet*. Shenzhen: Shenzhen Chainway Information Technology Co., Ltd. https://www.chainway.net/.
 
 Chainway, 2025. *URA4 Fixed Android RFID Reader Data Sheet*. Shenzhen: Shenzhen Chainway Information Technology Co., Ltd. https://www.chainway.net/.
 
-Costa, F., Genovesi, S., Borgese, M., Michel, A., Dicandia, F.A. dan Manara, G., 2021. A Review of RFID Sensors, the New Frontier of Internet of Things. *Sensors*, 21(9), 3138, pp.1–28. https://doi.org/10.3390/s21093138.
+Costa, F., Genovesi, S., Borgese, M., Michel, A., Dicandia, F.A. dan Manara, G., 2021. A Review of RFID Sensors, the New Frontier of Internet of Things. *Sensors*, 21(9), 3138, pp.1–34. https://doi.org/10.3390/s21093138.
 
-GS1, 2024. *EPC™ Radio-Frequency Identity Protocols Generation-2 UHF RFID Standard: Specification for RFID Air Interface Communications at 860 MHz–960 MHz, Release 2.1, Ratified Standard*. Brussels: GS1 AISBL. https://www.gs1.org/standards/epc-rfid/uhf-air-interface-protocol.
+GS1, 2024. *EPC™ Radio-Frequency Identity Protocols Generation-2 UHF RFID Standard: Specification for RFID Air Interface Protocol for Communications at 860 MHz–960 MHz, Release 2.1, Ratified Standard*. Brussels: GS1 AISBL. https://www.gs1.org/standards/epc-rfid/uhf-air-interface-protocol.
 
 GS1, 2025. *EPC Tag Data Standard (TDS), Release 2.3, Ratified Standard*. Brussels: GS1 AISBL. https://www.gs1.org/standards/tds.
 
-Jiang, Z., Li, B., Yang, M. dan Yan, Z., 2020. LC-DFSA: Low Complexity Dynamic Frame Slotted Aloha Anti-Collision Algorithm for RFID System. *Sensors*, 20(1), 228, pp.1–17. https://doi.org/10.3390/s20010228.
+Jiang, Z., Li, B., Yang, M. dan Yan, Z., 2020. LC-DFSA: Low Complexity Dynamic Frame Slotted Aloha Anti-Collision Algorithm for RFID System. *Sensors*, 20(1), 228, pp.1–13. https://doi.org/10.3390/s20010228.
 
-Jo, J. dan Park, H.T., 2025. Battery-free head orientation measurement using passive RFID tags. *Wearable Technologies*, 6, e7, pp.1–11. https://doi.org/10.1017/wtc.2024.26.
+Jo, J. dan Park, H.T., 2025. Battery-free head orientation measurement using passive RFID tags. *Wearable Technologies*, 6, e7, pp.1–13. https://doi.org/10.1017/wtc.2024.26.
 
-Kommey, B., Addo, E.O. dan Tamakloe, E., 2023. Systematic design and prototyping of a low-cost passive UHF-RFID transponder. *Engineering Reports*, 5(8), e12636, pp.1–14. https://doi.org/10.1002/eng2.12636.
+Kommey, B., Addo, E.O. dan Tamakloe, E., 2023. Systematic design and prototyping of a low-cost passive UHF-RFID transponder. *Engineering Reports*, 5(8), e12636, pp.1–18. https://doi.org/10.1002/eng2.12636.
 
-Shi, W., Du, J., Cao, X., Yu, Y., Cao, Y., Yan, S. dan Ni, C., 2019. IKULDAS: An Improved kNN-Based UHF RFID Indoor Localization Algorithm for Directional Radiation Scenario. *Sensors*, 19(4), 968, pp.1–15. https://doi.org/10.3390/s19040968.
+Shi, W., Du, J., Cao, X., Yu, Y., Cao, Y., Yan, S. dan Ni, C., 2019. IKULDAS: An Improved kNN-Based UHF RFID Indoor Localization Algorithm for Directional Radiation Scenario. *Sensors*, 19(4), 968, pp.1–18. https://doi.org/10.3390/s19040968.
 
-Shi, Q., Dong, C., Zhang, H. dan Zhou, Y., 2020. An RSSI Classification and Tracing Algorithm to Improve Trilateration-Based Positioning. *Sensors*, 20(15), 4244, pp.1–17. https://doi.org/10.3390/s20154244.
+Shi, Y., Shi, W., Liu, X. dan Xiao, X., 2020. An RSSI Classification and Tracing Algorithm to Improve Trilateration-Based Positioning. *Sensors*, 20(15), 4244, pp.1–17. https://doi.org/10.3390/s20154244.
 
-Stefanoni, M., Kovács, I., Sarcevic, P. dan Odry, Á., 2025. A Survey on the Main Techniques Adopted in Indoor and Outdoor Localization. *Electronics*, 14(10), 2069, pp.1–32. https://doi.org/10.3390/electronics14102069.
+Stefanoni, M., Kovács, I., Sarcevic, P. dan Odry, Á., 2025. A Survey on the Main Techniques Adopted in Indoor and Outdoor Localization. *Electronics*, 14(10), 2069, pp.1–49. https://doi.org/10.3390/electronics14102069.
 
 Tong, H., Deng, Q., Zhang, T. dan Bi, Y., 2018. A low-cost indoor localization system based on received signal strength indicator by modifying trilateration for harsh environments. *International Journal of Distributed Sensor Networks*, 14(6), pp.1–11. https://doi.org/10.1177/1550147718779680.
 
-Zebra Technologies, 2026. *ATR7000 Overhead RFID Reader Specification Sheet*. Lincolnshire, IL: Zebra Technologies Corp. https://www.zebra.com/.
+Zebra Technologies, 2026. *ATR7000 Advanced Array RFID Reader Integration Guide*. Lincolnshire, IL: Zebra Technologies Corp. https://www.zebra.com/.

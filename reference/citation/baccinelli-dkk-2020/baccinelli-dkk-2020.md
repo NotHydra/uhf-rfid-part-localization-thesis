@@ -1,26 +1,25 @@
-# Reference: Baccinelli et al. (2020) — UHF RFID Properties & Multipath Analysis (100% Gold Open Access)
+# Reference: baccinelli-dkk-2020
 
 ## 1. Bibliographic Metadata
 
 | Parameter | Value / Description |
 |---|---|
-| **Article Title** | Using UHF RFID Properties to Develop and Optimize an Upper-Limb Rehabilitation System |
-| **Authors** | Walter Baccinelli, Maria Bulgheroni, and Carlo Albino Frigo |
-| **Journal Name** | *Sensors* (MDPI) |
-| **Volume / Issue / Pages** | Vol. 20, No. 11, Article 3224, pp. 1–17 |
+| **Citation Key** | `baccinelli-dkk-2020` |
+| **Source Title** | Using UHF RFID Properties to Develop and Optimize an Upper-Limb Rehabilitation System |
+| **Author / Publisher** | Walter Baccinelli, Maria Bulgheroni, and Carlo Albino Frigo |
+| **Journal / Publication** | *Sensors* (MDPI) |
+| **Volume / Issue / Pages** | Vol. 20, No. 11, Article 3224, pp. 1–15 |
 | **Publication Year** | 2020 |
-| **DOI** | [10.3390/s20113224](https://doi.org/10.3390/s20113224) |
-| **Full-Text HTML Link (Free)** | [https://www.mdpi.com/1424-8220/20/11/3224](https://www.mdpi.com/1424-8220/20/11/3224) |
-| **Direct Download PDF Link (Free)** | [https://www.mdpi.com/1424-8220/20/11/3224/pdf](https://www.mdpi.com/1424-8220/20/11/3224/pdf) |
-| **Access Status** | **100% Gold Open Access** (Free of charge, no paywall, no login required) |
-| **License** | Creative Commons Attribution (*CC BY 4.0*) |
-| **Consultation Date** | 2026-09-09 |
+| **DOI / Identifier** | [10.3390/s20113224](https://doi.org/10.3390/s20113224) |
+| **Access Status** | **100% Gold Open Access (CC BY 4.0)** |
+| **License** | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+| **Open Access Link** | [https://doi.org/10.3390/s20113224](https://doi.org/10.3390/s20113224) |
 
 ---
 
 ## 2. Standard Citation (Harvard Style)
 
-> Baccinelli, W., Bulgheroni, M. and Frigo, C.A., 2020. Using UHF RFID Properties to Develop and Optimize an Upper-Limb Rehabilitation System. *Sensors*, 20(11), 3224, pp.1–17. https://doi.org/10.3390/s20113224.
+> Baccinelli, W., Bulgheroni, M. and Frigo, C.A., 2020. Using UHF RFID Properties to Develop and Optimize an Upper-Limb Rehabilitation System. *Sensors*, 20(11), 3224, pp.1–15. https://doi.org/10.3390/s20113224.
 
 ---
 

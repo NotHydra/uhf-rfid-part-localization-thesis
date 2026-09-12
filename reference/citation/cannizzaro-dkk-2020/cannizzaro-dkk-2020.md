@@ -1,43 +1,42 @@
-# Reference: Cannizzaro dkk. (2020) — Trilateration Performance and Limitations in Metal-Rich Industrial Environments (100% Gold Open Access)
+# Reference: cannizzaro-dkk-2020
 
-## 1. Metadata Bibliografi
+## 1. Bibliographic Metadata
 
-| Parameter | Nilai / Keterangan |
+| Parameter | Value / Description |
 |---|---|
-| **Kunci Sitasi** | `cannizzaro-dkk-2020` |
-| **Judul Sumber** | A Comparison Analysis of BLE-Based Algorithms for Localization in Industrial Environments |
-| **Penulis / Penerbit** | Davide Cannizzaro, Marina Zafiri, Daniele Jahier Pagliari, Enrico Patti, Enrico Macii, Massimo Poncino, dan Andrea Acquaviva |
-| **Publikasi / Jurnal** | *Electronics* (MDPI) |
-| **Volume / Nomor / Halaman** | Vol. 9, No. 1, Article 44, pp. 1–20 |
-| **Tahun Terbit** | 2020 |
-| **DOI / Pengidentifikasi** | [10.3390/electronics9010044](https://doi.org/10.3390/electronics9010044) |
-| **Status Akses** | **100% Gold Open Access** |
-| **Lisensi** | Creative Commons Attribution (*CC BY 4.0*) |
-| **Tautan Akses Terbuka** | [https://www.mdpi.com/2079-9292/9/1/44](https://www.mdpi.com/2079-9292/9/1/44) |
-| **Tanggal Akses** | 2026-09-12 |
+| **Citation Key** | `cannizzaro-dkk-2020` |
+| **Source Title** | A Comparison Analysis of BLE-Based Algorithms for Localization in Industrial Environments |
+| **Author / Publisher** | Davide Cannizzaro, Marina Zafiri, Daniele Jahier Pagliari, Edoardo Patti, Enrico Macii, Massimo Poncino, and Andrea Acquaviva |
+| **Journal / Publication** | *Electronics* (MDPI) |
+| **Volume / Issue / Pages** | Vol. 9, No. 1, Article 44, pp. 1–17 |
+| **Publication Year** | 2020 |
+| **DOI / Identifier** | [10.3390/electronics9010044](https://doi.org/10.3390/electronics9010044) |
+| **Access Status** | **100% Gold Open Access (CC BY 4.0)** |
+| **License** | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+| **Open Access Link** | [https://doi.org/10.3390/electronics9010044](https://doi.org/10.3390/electronics9010044) |
 
 ---
 
-## 2. Format Sitasi Baku (Harvard ITK)
+## 2. Standard Citation (Harvard Style)
 
-> Cannizzaro, D., Zafiri, M., Pagliari, D.J., Patti, E., Macii, E., Poncino, M. dan Acquaviva, A., 2020. A Comparison Analysis of BLE-Based Algorithms for Localization in Industrial Environments. *Electronics*, 9(1), 44, pp.1–20. https://doi.org/10.3390/electronics9010044.
+> Cannizzaro, D., Zafiri, M., Pagliari, D.J., Patti, E., Macii, E., Poncino, M. and Acquaviva, A., 2020. A Comparison Analysis of BLE-Based Algorithms for Localization in Industrial Environments. *Electronics*, 9(1), 44, pp.1–17. https://doi.org/10.3390/electronics9010044.
 
 ### In-Text Citation & Locator Formatting Invariant
-- **Format Naratif**: `Cannizzaro dkk. (2020, p. 8)` atau `Cannizzaro dkk. (2020, pp. 11–14)`
-- **Format Parentetikal**: `(Cannizzaro dkk., 2020, p. 8)` atau `(Cannizzaro dkk., 2020, pp. 11–14)`
+- **Narrative format**: `Cannizzaro dkk. (2020, p. 8)` or `Cannizzaro dkk. (2020, pp. 11–14)`
+- **Parenthetical format**: `(Cannizzaro dkk., 2020, p. 8)` or `(Cannizzaro dkk., 2020, pp. 11–14)`
 
 ---
 
-## 3. Materi Pokok & Relevansi terhadap Tugas Akhir PT XYZ
+## 3. Core Insights & Relevance to PT XYZ Undergraduate Thesis
 
-1. **Karakterisasi Degradasi Sinyal RSSI Akibat Logam Industri**:
-   - Cannizzaro dkk. (2020, pp. 5–8) menyajikan bukti eksperimental mendalam mengenai perilaku pelemahan sinyal radio di lingkungan pabrik manufaktur nyata yang padat mesin perkakas dan struktur baja berat.
-   - Keberadaan benda logam masif memicu pantulan multipath yang destruktif dan bayangan elektromagnetik (*shadowing*), sehingga hubungan antara jarak fisik ($d$) dan kuat sinyal terima (RSSI) menyimpang jauh dari kurva logaritmik ruang bebas.
+1. **Characterization of RSSI Degradation from Industrial Metallic Obstacles**:
+   - Cannizzaro et al. (2020, pp. 5–8) provide comprehensive experimental evidence on radio signal attenuation behavior across real industrial manufacturing facilities dense with machine tools and heavy structural steel.
+   - Massive metallic surfaces induce severe destructive multipath interference and electromagnetic shadowing, causing the empirical relationship between physical distance ($d$) and received power level (RSSI) to deviate sharply from theoretical free-space logarithmic curves.
 
-2. **Keterbatasan Trilaterasi Jarak (*Distance-Based Trilateration Limitations*)**:
-   - Cannizzaro dkk. (2020, pp. 11–15) membuktikan bahwa metode trilaterasi deterministik mengalami lonjakan galat estimasi yang signifikan ketika diterapkan secara langsung tanpa kompensasi redaman logam atau penyaringan data.
-   - Sinyal yang terhambat logam mengalami redaman berlebih sehingga diinterpretasikan sebagai jarak yang jauh lebih panjang dari jarak sebenarnya, menyebabkan pergeseran koordinat pusat lingkaran.
+2. **Distance-Based Trilateration Limitations in Metal Environments**:
+   - Cannizzaro et al. (2020, pp. 11–15) demonstrate that deterministic distance trilateration suffers substantial estimation error spikes when deployed without multipath filtering or spatial weighting compensation.
+   - Signals obstructed by dense metal structures experience excessive attenuation, causing the solver to overestimate radial distances and distort planar coordinate intersection points.
 
-3. **Relevansi dengan Tugas Akhir**:
-   - Menjadi rujukan akademik primer pada Bab 1 dan Bab 2 untuk menjelaskan secara teoretis dan empiris mengapa lingkungan Area Pre-Machining PT XYZ yang sarat pelat baja tebal menuntut penyaringan sinyal dan pembobotan spasial pada model LDPL.
-   - Menyediakan justifikasi objektif untuk mengevaluasi batas performa (*performance limits*) trilaterasi LDPL pada skenario industri nyata.
+3. **Relevance to PT XYZ Undergraduate Thesis**:
+   - Serves as a primary academic authority in Chapter 1 and Chapter 2 to justify why the PT XYZ Pre-Machining Area, filled with dense raw steel plates and structural columns, strictly requires statistical signal filtering and Weighted Linear Least Squares (WLLS) spatial weighting.
+   - Provides objective benchmarks for evaluating the physical performance limits of distance-based trilateration under realistic industrial fading conditions.

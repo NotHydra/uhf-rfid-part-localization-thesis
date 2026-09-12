@@ -2,13 +2,13 @@
 
 ## 1. Bibliographic Metadata
 
-| Field | Value / Description |
+| Parameter | Value / Description |
 |---|---|
 | **Citation Key** | `gs1-tag-data-standard-2025` |
-| **Source Title** | EPC Tag Data Standard (TDS), Release 2.3 |
+| **Source Title** | EPC Tag Data Standard (TDS), Release 2.3: defines the Electronic Product Code™ and specifies the memory contents of Gen 2 RFID Tags |
 | **Author / Publisher** | GS1 AISBL |
 | **Journal / Publication** | Ratified Standard |
-| **Volume / Issue / Pages** | pp. 1–254 |
+| **Volume / Issue / Pages** | Release 2.3, Ratified Oct 2025, pp. 1–448 |
 | **Publication Year** | 2025 |
 | **DOI / Identifier** | N/A (Official International Standard) |
 | **Access Status** | **Public Ratified Standard** |

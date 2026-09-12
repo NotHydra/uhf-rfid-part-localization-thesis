@@ -2,17 +2,17 @@
 
 ## 1. Bibliographic Metadata
 
-| Field | Value / Description |
+| Parameter | Value / Description |
 |---|---|
 | **Citation Key** | `ahmed-dan-quanyuan-2019` |
 | **Source Title** | A Novel Compact CP Antenna with Wide Axial Ratio Bandwidth for Worldwide UHF RFID Handheld Reader |
-| **Author / Publisher** | W. A. Ahmed and F. Quanyuan |
-| **Journal / Publication** | *International Journal of Antennas and Propagation* |
+| **Author / Publisher** | Waleed Abdelrahim Ahmed and Feng Quanyuan |
+| **Journal / Publication** | *International Journal of Antennas and Propagation* (Hindawi) |
 | **Volume / Issue / Pages** | Vol. 2019, Article ID 2497450, pp. 1–9 |
 | **Publication Year** | 2019 |
 | **DOI / Identifier** | [10.1155/2019/2497450](https://doi.org/10.1155/2019/2497450) |
-| **Access Status** | **100% Gold Open Access (Free of charge, no paywall, no login required)** |
-| **License** | Creative Commons Attribution (CC BY 4.0) |
+| **Access Status** | **100% Gold Open Access (CC BY 4.0)** |
+| **License** | Creative Commons Attribution 4.0 International (CC BY 4.0) |
 | **Open Access Link** | [https://doi.org/10.1155/2019/2497450](https://doi.org/10.1155/2019/2497450) |
 
 ---

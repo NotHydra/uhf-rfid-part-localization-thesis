@@ -1,26 +1,25 @@
-# Reference: Stefanoni et al. (2025) — Mathematical Formulation of LDPL Trilateration as Non-Machine Learning Baseline (100% Gold Open Access)
+# Reference: stefanoni-dkk-2025
 
 ## 1. Bibliographic Metadata
 
 | Parameter | Value / Description |
 |---|---|
-| **Article Title** | A Survey on the Main Techniques Adopted in Indoor and Outdoor Localization |
-| **Authors** | Massimo Stefanoni, Imre Kovács, Peter Sarcevic, and Ákos Odry |
-| **Journal Name** | *Electronics* (MDPI) |
-| **Volume / Issue / Pages** | Vol. 14, No. 10, Article 2069, pp. 1–32 |
-| **Publication Year** | 2025 (Published: May 20, 2025) |
-| **DOI** | [10.3390/electronics14102069](https://doi.org/10.3390/electronics14102069) |
-| **Full-Text HTML Link (Free)** | [https://www.mdpi.com/2079-9292/14/10/2069](https://www.mdpi.com/2079-9292/14/10/2069) |
-| **Direct Download PDF Link (Free)** | [https://www.mdpi.com/2079-9292/14/10/2069/pdf](https://www.mdpi.com/2079-9292/14/10/2069/pdf) |
-| **Access Status** | **100% Gold Open Access** (Free of charge, no paywall, no login required) |
-| **License** | Creative Commons Attribution (*CC BY 4.0*) |
-| **Consultation Date** | 2026-09-09 |
+| **Citation Key** | `stefanoni-dkk-2025` |
+| **Source Title** | A Survey on the Main Techniques Adopted in Indoor and Outdoor Localization |
+| **Author / Publisher** | Massimo Stefanoni, Imre Kovács, Peter Sarcevic, and Ákos Odry |
+| **Journal / Publication** | *Electronics* (MDPI) |
+| **Volume / Issue / Pages** | Vol. 14, No. 10, Article 2069, pp. 1–49 |
+| **Publication Year** | 2025 |
+| **DOI / Identifier** | [10.3390/electronics14102069](https://doi.org/10.3390/electronics14102069) |
+| **Access Status** | **100% Gold Open Access (CC BY 4.0)** |
+| **License** | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+| **Open Access Link** | [https://doi.org/10.3390/electronics14102069](https://doi.org/10.3390/electronics14102069) |
 
 ---
 
 ## 2. Standard Citation (Harvard Style)
 
-> Stefanoni, M., Kovács, I., Sarcevic, P. and Odry, Á., 2025. A Survey on the Main Techniques Adopted in Indoor and Outdoor Localization. *Electronics*, 14(10), 2069, pp.1–32. https://doi.org/10.3390/electronics14102069.
+> Stefanoni, M., Kovács, I., Sarcevic, P. and Odry, Á., 2025. A Survey on the Main Techniques Adopted in Indoor and Outdoor Localization. *Electronics*, 14(10), 2069, pp.1–49. https://doi.org/10.3390/electronics14102069.
 
 ---
 

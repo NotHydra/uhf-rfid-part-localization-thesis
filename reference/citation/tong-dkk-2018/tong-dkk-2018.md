@@ -1,43 +1,42 @@
-# Reference: Tong dkk. (2018) — Distance-Filtering-Based Localization Algorithm for Log-Distance Path Loss Model in Harsh Environments (100% Gold Open Access)
+# Reference: tong-dkk-2018
 
-## 1. Metadata Bibliografi
+## 1. Bibliographic Metadata
 
-| Parameter | Nilai / Keterangan |
+| Parameter | Value / Description |
 |---|---|
-| **Kunci Sitasi** | `tong-dkk-2018` |
-| **Judul Sumber** | A low-cost indoor localization system based on received signal strength indicator by modifying trilateration for harsh environments |
-| **Penulis / Penerbit** | Haibin Tong, Qingxu Deng, Tianyu Zhang, dan Yuanguo Bi |
-| **Publikasi / Jurnal** | *International Journal of Distributed Sensor Networks* (SAGE Publishing) |
-| **Volume / Nomor / Halaman** | Vol. 14, No. 6, pp. 1–11 |
-| **Tahun Terbit** | 2018 |
-| **DOI / Pengidentifikasi** | [10.1177/1550147718779680](https://doi.org/10.1177/1550147718779680) |
-| **Status Akses** | **100% Gold Open Access** |
-| **Lisensi** | Creative Commons Attribution (*CC BY 4.0*) |
-| **Tautan Akses Terbuka** | [https://journals.sagepub.com/doi/pdf/10.1177/1550147718779680](https://journals.sagepub.com/doi/pdf/10.1177/1550147718779680) |
-| **Tanggal Akses** | 2026-09-12 |
+| **Citation Key** | `tong-dkk-2018` |
+| **Source Title** | A low-cost indoor localization system based on received signal strength indicator by modifying trilateration for harsh environments |
+| **Author / Publisher** | Haibin Tong, Qingxu Deng, Tianyu Zhang, and Yuanguo Bi |
+| **Journal / Publication** | *International Journal of Distributed Sensor Networks* (SAGE Publishing) |
+| **Volume / Issue / Pages** | Vol. 14, No. 6, pp. 1–11 |
+| **Publication Year** | 2018 |
+| **DOI / Identifier** | [10.1177/1550147718779680](https://doi.org/10.1177/1550147718779680) |
+| **Access Status** | **100% Gold Open Access (CC BY 4.0)** |
+| **License** | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+| **Open Access Link** | [https://doi.org/10.1177/1550147718779680](https://doi.org/10.1177/1550147718779680) |
 
 ---
 
-## 2. Format Sitasi Baku (Harvard ITK)
+## 2. Standard Citation (Harvard Style)
 
-> Tong, H., Deng, Q., Zhang, T. dan Bi, Y., 2018. A low-cost indoor localization system based on received signal strength indicator by modifying trilateration for harsh environments. *International Journal of Distributed Sensor Networks*, 14(6), pp.1–11. https://doi.org/10.1177/1550147718779680.
+> Tong, H., Deng, Q., Zhang, T. and Bi, Y., 2018. A low-cost indoor localization system based on received signal strength indicator by modifying trilateration for harsh environments. *International Journal of Distributed Sensor Networks*, 14(6), pp.1–11. https://doi.org/10.1177/1550147718779680.
 
 ### In-Text Citation & Locator Formatting Invariant
-- **Format Naratif**: `Tong dkk. (2018, p. 4)` atau `Tong dkk. (2018, pp. 6–8)`
-- **Format Parentetikal**: `(Tong dkk., 2018, p. 4)` atau `(Tong dkk., 2018, pp. 6–8)`
+- **Narrative format**: `Tong dkk. (2018, p. 4)` or `Tong dkk. (2018, pp. 6–8)`
+- **Parenthetical format**: `(Tong dkk., 2018, p. 4)` or `(Tong dkk., 2018, pp. 6–8)`
 
 ---
 
-## 3. Materi Pokok & Relevansi terhadap Tugas Akhir PT XYZ
+## 3. Core Insights & Relevance to PT XYZ Undergraduate Thesis
 
-1. **Kegagalan Trilaterasi Standar di Lingkungan Ekstrem (*Harsh Environments*)**:
-   - Tong dkk. (2018, pp. 2–4) membuktikan secara empiris bahwa pada lingkungan dengan interferensi elektromagnetik dan halangan fisik yang rapat, rumus trilaterasi konvensional berbasis LDPL menghasilkan galat posisi yang sangat besar (mencapai $13{,}27\text{ meter}$).
-   - Penyebab utamanya adalah lingkaran jarak estimasi ($\hat{d}_i$) dari simpul acuan sering kali tidak berpotongan pada satu titik persekutuan akibat pembesaran nilai galat non-linier pada jarak jauh.
+1. **Failure of Standard Trilateration in Harsh Environments**:
+   - Tong et al. (2018, pp. 2–4) prove empirically that in environments with dense obstacles and severe electromagnetic interference, conventional LDPL-based trilateration yields massive positioning errors (reaching up to $13.27\text{ m}$).
+   - The primary cause is non-linear error magnification over longer distances, causing estimated range circles ($\hat{d}_i$) from anchor nodes to fail to intersect at a common spatial point.
 
-2. **Algoritma Penyaringan Jarak dan Modifikasi Trilaterasi**:
-   - Tong dkk. (2018, pp. 5–7) mengusulkan mekanisme penyaringan jarak (*distance filtering*) dan pembobotan berbasis deviasi sinyal untuk mengeliminasi pembacaan jarak anomali sebelum diselesaikan ke dalam sistem persamaan matriks.
-   - Penerapan penyaringan dan optimasi geometris ini berhasil memangkas galat lokalisasi secara masif dari $13{,}27\text{ meter}$ menjadi $2{,}16\text{ meter}$ tanpa memerlukan penambahan perangkat keras baru.
+2. **Distance Filtering and Modified Trilateration Algorithm**:
+   - Tong et al. (2018, pp. 5–7) propose distance filtering and deviation-based weighting to eliminate anomalous distance measurements prior to solving matrix equations.
+   - Applying geometric filtering and optimization dramatically reduced localization error from $13.27\text{ m}$ down to $2.16\text{ m}$ without requiring additional hardware anchors.
 
-3. **Relevansi dengan Tugas Akhir**:
-   - Menjadi rujukan akademik primer untuk menjustifikasi penerapan tahapan pra-pemrosesan (*filtering*) pada observasi RSSI di Area Pre-Machining PT XYZ yang sarat pantulan pelat baja.
-   - Menunjukkan bahwa trilaterasi LDPL deterministik tetap dapat ditingkatkan akurasinya secara signifikan melalui rekayasa penyaringan derau dan pembobotan geometris.
+3. **Relevance to PT XYZ Undergraduate Thesis**:
+   - Serves as a primary theoretical reference justifying the integration of statistical preprocessing and spatial filtering on RSSI observations in the PT XYZ Pre-Machining Area, which is saturated with metallic reflections from raw steel workpieces.
+   - Confirms that deterministic LDPL trilateration accuracy can be substantially enhanced through noise filtering and geometric weighting without requiring complex black-box architectures.

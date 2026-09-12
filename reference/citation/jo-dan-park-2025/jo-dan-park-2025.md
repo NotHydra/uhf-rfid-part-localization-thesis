@@ -2,24 +2,24 @@
 
 ## 1. Bibliographic Metadata
 
-| Field | Value / Description |
+| Parameter | Value / Description |
 |---|---|
 | **Citation Key** | `jo-dan-park-2025` |
 | **Source Title** | Battery-free head orientation measurement using passive RFID tags |
-| **Author / Publisher** | J. Jo and H. T. Park |
+| **Author / Publisher** | Jeyeon Jo and Heeju T. Park |
 | **Journal / Publication** | *Wearable Technologies* (Cambridge University Press) |
-| **Volume / Issue / Pages** | Vol. 6, Article e7, pp. 1–11 |
+| **Volume / Issue / Pages** | Vol. 6, Article e7, pp. 1–13 |
 | **Publication Year** | 2025 |
 | **DOI / Identifier** | [10.1017/wtc.2024.26](https://doi.org/10.1017/wtc.2024.26) |
-| **Access Status** | **100% Gold Open Access (Cambridge Univ Press, CC BY 4.0)** |
-| **License** | Creative Commons Attribution (CC BY 4.0) |
+| **Access Status** | **100% Gold Open Access (CC BY 4.0)** |
+| **License** | Creative Commons Attribution 4.0 International (CC BY 4.0) |
 | **Open Access Link** | [https://doi.org/10.1017/wtc.2024.26](https://doi.org/10.1017/wtc.2024.26) |
 
 ---
 
 ## 2. Standard Citation (Harvard Style)
 
-> Jo, J. and Park, H.T., 2025. Battery-free head orientation measurement using passive RFID tags. *Wearable Technologies*, 6, e7, pp.1–11. https://doi.org/10.1017/wtc.2024.26.
+> Jo, J. and Park, H.T., 2025. Battery-free head orientation measurement using passive RFID tags. *Wearable Technologies*, 6, e7, pp.1–13. https://doi.org/10.1017/wtc.2024.26.
 
 ---
 

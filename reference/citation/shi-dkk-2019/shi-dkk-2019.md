@@ -1,23 +1,25 @@
-# Reference: Shi et al. (2019) — IKULDAS: Pure ML Fingerprinting without Reference Tags
+# Reference: shi-dkk-2019
 
 ## 1. Bibliographic Metadata
 
-| Field | Value |
+| Parameter | Value / Description |
 |---|---|
-| **Title** | IKULDAS: An Improved kNN-Based UHF RFID Indoor Localization Algorithm for Directional Radiation Scenario |
-| **Authors** | Weiguang Shi, Jiangxia Du, Xiaowei Cao, Yang Yu, Yu Cao, Shuxia Yan, and Chunya Ni |
-| **Journal** | *Sensors* (MDPI) |
-| **Volume / Issue / Article** | Vol. 19, No. 4, Article 968 |
-| **Year** | 2019 |
-| **DOI** | [10.3390/s19040968](https://doi.org/10.3390/s19040968) |
-| **Access Status** | Full Open Access (CC BY 4.0) |
-| **Consultation Date** | 2026-09-09 |
+| **Citation Key** | `shi-dkk-2019` |
+| **Source Title** | IKULDAS: An Improved kNN-Based UHF RFID Indoor Localization Algorithm for Directional Radiation Scenario |
+| **Author / Publisher** | Weiguang Shi, Jiangxia Du, Xiaowei Cao, Yang Yu, Yu Cao, Shuxia Yan, and Chunya Ni |
+| **Journal / Publication** | *Sensors* (MDPI) |
+| **Volume / Issue / Pages** | Vol. 19, No. 4, Article 968, pp. 1–18 |
+| **Publication Year** | 2019 |
+| **DOI / Identifier** | [10.3390/s19040968](https://doi.org/10.3390/s19040968) |
+| **Access Status** | **100% Gold Open Access (CC BY 4.0)** |
+| **License** | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+| **Open Access Link** | [https://doi.org/10.3390/s19040968](https://doi.org/10.3390/s19040968) |
 
 ---
 
 ## 2. Standard Citation (Harvard Style)
 
-> Shi, W., Du, J., Cao, X., Yu, Y., Cao, Y., Yan, S. and Ni, C., 2019. IKULDAS: An Improved kNN-Based UHF RFID Indoor Localization Algorithm for Directional Radiation Scenario. *Sensors*, 19(4), p.968. https://doi.org/10.3390/s19040968.
+> Shi, W., Du, J., Cao, X., Yu, Y., Cao, Y., Yan, S. and Ni, C., 2019. IKULDAS: An Improved kNN-Based UHF RFID Indoor Localization Algorithm for Directional Radiation Scenario. *Sensors*, 19(4), 968, pp.1–18. https://doi.org/10.3390/s19040968.
 
 ---
 

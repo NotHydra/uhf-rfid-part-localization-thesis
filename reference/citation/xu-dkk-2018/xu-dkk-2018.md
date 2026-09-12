@@ -1,23 +1,25 @@
-# Reference: Xu et al. (2018) — SVR-Based RFID Localization & Reference Tag Calibration
+# Reference: xu-dkk-2018
 
 ## 1. Bibliographic Metadata
 
-| Field | Value |
+| Parameter | Value / Description |
 |---|---|
-| **Title** | An RFID Indoor Positioning Algorithm Based on Support Vector Regression |
-| **Authors** | He Xu, Manxing Wu, Peng Li, Feng Zhu, and Ruchuan Wang |
-| **Journal** | *Sensors* (MDPI) |
-| **Volume / Issue / Article** | Vol. 18, No. 5, Article 1504 |
-| **Year** | 2018 |
-| **DOI** | [10.3390/s18051504](https://doi.org/10.3390/s18051504) |
-| **Access Status** | Full Open Access (CC BY 4.0) |
-| **Consultation Date** | 2026-09-08 |
+| **Citation Key** | `xu-dkk-2018` |
+| **Source Title** | An RFID Indoor Positioning Algorithm Based on Support Vector Regression |
+| **Author / Publisher** | He Xu, Manxing Wu, Peng Li, Feng Zhu, and Ruchuan Wang |
+| **Journal / Publication** | *Sensors* (MDPI) |
+| **Volume / Issue / Pages** | Vol. 18, No. 5, Article 1504, pp. 1–15 |
+| **Publication Year** | 2018 |
+| **DOI / Identifier** | [10.3390/s18051504](https://doi.org/10.3390/s18051504) |
+| **Access Status** | **100% Gold Open Access (CC BY 4.0)** |
+| **License** | Creative Commons Attribution 4.0 International (CC BY 4.0) |
+| **Open Access Link** | [https://doi.org/10.3390/s18051504](https://doi.org/10.3390/s18051504) |
 
 ---
 
 ## 2. Standard Citation (Harvard Style)
 
-> Xu, H., Wu, M., Li, P., Zhu, F. and Wang, R., 2018. An RFID Indoor Positioning Algorithm Based on Support Vector Regression. *Sensors*, 18(5), p.1504. https://doi.org/10.3390/s18051504.
+> Xu, H., Wu, M., Li, P., Zhu, F. and Wang, R., 2018. An RFID Indoor Positioning Algorithm Based on Support Vector Regression. *Sensors*, 18(5), 1504, pp.1–15. https://doi.org/10.3390/s18051504.
 
 ---
 

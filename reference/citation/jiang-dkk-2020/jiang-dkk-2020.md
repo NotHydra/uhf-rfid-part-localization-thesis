@@ -6,9 +6,9 @@
 |---|---|
 | **Citation Key** | `jiang-dkk-2020` |
 | **Source Title** | LC-DFSA: Low Complexity Dynamic Frame Slotted Aloha Anti-Collision Algorithm for RFID System |
-| **Author(s)** | Zhaozhe Jiang, Bo Li, Mao Yang, and Zhongjiang Yan |
+| **Author / Publisher** | Zhaozhe Jiang, Bo Li, Mao Yang, and Zhongjiang Yan |
 | **Journal / Publication** | *Sensors* (MDPI) |
-| **Volume / Issue / Pages** | Vol. 20, No. 1, 228, pp. 1–17 |
+| **Volume / Issue / Pages** | Vol. 20, No. 1, Article 228, pp. 1–13 |
 | **Publication Year** | 2020 |
 | **DOI / Identifier** | [10.3390/s20010228](https://doi.org/10.3390/s20010228) |
 | **Access Status** | **100% Gold Open Access (CC BY 4.0)** |
@@ -19,7 +19,7 @@
 
 ## 2. Standard Citation (Harvard Style)
 
-> Jiang, Z., Li, B., Yang, M. dan Yan, Z., 2020. LC-DFSA: Low Complexity Dynamic Frame Slotted Aloha Anti-Collision Algorithm for RFID System. *Sensors*, 20(1), 228, pp.1–17. https://doi.org/10.3390/s20010228.
+> Jiang, Z., Li, B., Yang, M. and Yan, Z., 2020. LC-DFSA: Low Complexity Dynamic Frame Slotted Aloha Anti-Collision Algorithm for RFID System. *Sensors*, 20(1), 228, pp.1–13. https://doi.org/10.3390/s20010228.
 
 ---
 

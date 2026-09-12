@@ -2,13 +2,13 @@
 
 ## 1. Bibliographic Metadata
 
-| Field | Value / Description |
+| Parameter | Value / Description |
 |---|---|
 | **Citation Key** | `chainway-ant-rc05-datasheet-2020` |
 | **Source Title** | Ant-RC05-145/145 UHF RFID Antenna Data Sheet |
 | **Author / Publisher** | Shenzhen Chainway Information Technology Co., Ltd. |
 | **Journal / Publication** | Official Technical Data Sheet |
-| **Volume / Issue / Pages** | pp. 1–2 |
+| **Volume / Issue / Pages** | Update Date: 2020-07-23, pp. 1–2 |
 | **Publication Year** | 2020 |
 | **DOI / Identifier** | N/A (Official Manufacturer Specification) |
 | **Access Status** | **Public Manufacturer Technical Specification** |

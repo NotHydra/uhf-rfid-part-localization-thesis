@@ -35,6 +35,7 @@
 - Confirm every citation directory follows the kebab-case ITK Harvard convention.
 - Confirm each citation directory contains both the source file and its Markdown metadata representation.
 - Confirm all cited references have publication years $\ge 2018$ and Gold Open Access / public status.
+- Confirm metadata Markdown files are authored strictly in 100% formal, technical English and bibliographic parameters (authors, titles, page counts) match the underlying source documents exactly.
 
 ## Child DOX Index
 
