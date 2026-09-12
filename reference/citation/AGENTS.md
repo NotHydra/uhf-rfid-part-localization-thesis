@@ -16,7 +16,7 @@
   - Single author: `<author-last-name>-<year>` (e.g., `family-name-2025`)
   - Two authors: `<author1>-dan-<author2>-<year>` (e.g., `ahmed-dan-quanyuan-2019`, `jo-dan-park-2025`)
   - Three or more authors: `<primary-author>-dkk-<year>` (e.g., `baccinelli-dkk-2020`, `jiang-dkk-2020`, `stefanoni-dkk-2025`)
-  - Official standards / datasheets: `<organization/manufacturer>-<document-name>-<year>` (e.g., `chainway-ura4-datasheet-2025`, `gs1-epc-gen2-standard-2018`)
+  - Official standards / datasheets: `<organization/manufacturer>-<document-name>-<year>` (e.g., `chainway-ura4-datasheet-2026`, `gs1-epc-gen2-standard-2018`)
 - Inside each citation directory:
   - An archival copy of the source document (`.pdf`, `.xml`, or official document format) must be preserved when available.
   - A structured Markdown metadata file (`README.md` or `<citation-key>.md`) must be provided containing bibliographic parameters, Gold Open Access DOI/URL, a source-supported summary, and precise page/section locators.

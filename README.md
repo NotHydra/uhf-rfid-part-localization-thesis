@@ -32,17 +32,17 @@ The sensing and localization subsystem operates through deterministic radio-freq
 flowchart LR
     A["Raw RFID Telemetry\n(Chainway URA4\n3 Ant-RC05 Ports)"] -->|"MQTT 1883\nQoS 1"| B["Laravel 12 Ingress\n& Redis Storage"]
     B -->|"Sliding Window\nDelta t = 2-3 s"| C["Truncated Mean Filter\n(Discard 20% Extreme RSSI)"]
-    C -->|"HTTP REST\nPOST /api/v1/spatial/infer-coordinate"| D["Python Spatial Server\n(LDPL Distance & WLLS Solver)"]
+    C -->|"HTTP REST\nPOST /api/v1/spatial/infer-coordinate"| D["Python Spatial Server\n(LDPL Distance & Trilateration Solver)"]
     D -->|"Continuous (x,y)\nResidual Error"| E["PostgreSQL 18\n(State: CURRENT / STALE)"]
     E -->|"Web Telemetry"| F["Monitoring Dashboard\n(Inertia.js + Vue.js 3)"]
 ```
 
-1. **Sole Anchor Nodes**: The 3 physical directional antennas (**Chainway Ant-RC05**, 145×145 mm, 6 dBi circular polarized) mounted at structural bay perimeter columns serve as the sole anchor nodes. Passive reference tags are strictly purged from the thesis manuscript and physical bill of materials.
+1. **Sole Anchor Nodes**: The 3 physical directional antennas (**Chainway Ant-RC05**, 145×145 mm, 5 dBi circular polarized) mounted at structural bay perimeter columns serve as the sole anchor nodes. Passive reference tags are strictly purged from the thesis manuscript and physical bill of materials.
 2. **Tag Attachment & Load Profile**: Steel parts are tagged using passive UHF on-metal RFID tags integrated into a part-associated carrier attached via lanyard (`DEC-RFID-020`). Accommodates up to $\pm 100\text{ parts}$ concurrently with heterogeneous pallet distributions.
 3. **Truncated Mean Filtering**: Aggregates raw observations within sliding time windows ($\Delta t = 2 - 3\text{ s}$) and discards 20% extreme multipath outliers before distance conversion (Shi et al., 2020; Tong et al., 2018).
 4. **Log-Distance Path Loss (LDPL)**: Computes distance estimates from filtered RSSI values using calibrated empirical parameters ($n, \text{RSSI}_0$):
    $$d_i = d_0 \cdot 10^{\left(\frac{\text{RSSI}_0 - \text{RSSI}_i}{10 \cdot n}\right)}$$
-5. **Weighted Linear Least Squares (WLLS)**: Solves the linear system $\mathbf{A}\mathbf{p} = \mathbf{b}$ using inverse-squared distance weighting matrix $\mathbf{W} = \text{diag}(1/d_1^2, 1/d_2^2)$ to yield a closed-form coordinate solution $(\hat{x}, \hat{y})$ robust to multipath fluctuations (Stefanoni et al., 2025; Cannizzaro et al., 2020).
+5. **Trilateration Linear Least Squares (LLS)**: Solves the linear system $\mathbf{A}\mathbf{p} = \mathbf{b}$ to yield a closed-form coordinate solution $(\hat{x}, \hat{y})$ based on 3-antenna range circle intersection (Stefanoni et al., 2025).
 6. **State Lifecycle**: Coordinates are clamped to the net working area boundaries. When fewer than 3 antennas report observations or residual error exceeds validity gates, the coordinate is preserved and flagged with `STALE` lifecycle status (`BR-LOC-004`).
 
 ---
@@ -52,10 +52,10 @@ flowchart LR
 | Dimension | Broader Industrial Project (`kra-traceability-workspace`) | Undergraduate Thesis (`2026-tugas-akhir`) |
 | :--- | :--- | :--- |
 | **Primary Scope** | Full 7-repository end-to-end industrial traceability platform | Part localization subsystem in PT XYZ Pre-Machining Area |
-| **Inference Engine** | Machine Learning models (MLP, SVR, Random Forest) + deterministic LDPL baseline | Deterministic Log-Distance Path Loss (LDPL) Trilateration enhanced with WLLS and Truncated Mean Filtering |
+| **Inference Engine** | Machine Learning models (MLP, SVR, Random Forest) + deterministic LDPL baseline | Deterministic Log-Distance Path Loss (LDPL) Trilateration with empirical calibration and Truncated Mean Filtering |
 | **Anchor Nodes** | 3 reader antennas + periodic reference tag recalibration (`DEC-LOC-005`) | Strictly the 3 Ant-RC05 reader antennas (reference tags strictly purged) |
-| **Inference Server** | Dedicated Python FastAPI service (`traceability-inference-server`) hosting ML models and baseline | Dedicated Python FastAPI service executing closed-form WLLS matrix solver |
-| **Academic Defense** | Not defended as a single thesis (broader production engineering) | Defended strictly within IoT sensing, RF propagation, and deterministic WLLS solver bounds |
+| **Inference Server** | Dedicated Python FastAPI service (`traceability-inference-server`) hosting ML models and baseline | Dedicated Python FastAPI service executing deterministic LDPL trilateration solver |
+| **Academic Defense** | Not defended as a single thesis (broader production engineering) | Defended strictly within IoT sensing, RF propagation, and deterministic LDPL trilateration solver bounds |
 
 ---
 

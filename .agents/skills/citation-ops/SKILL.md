@@ -19,6 +19,7 @@ Enforce rigorous, verifiable academic literature management for the undergraduat
 6. **Single-Source Citation Invariant**: Every statement, assertion, theoretical claim, parameter definition, or adapted figure/table caption must cite **exactly 1 primary reference source**. Combining multiple references with semicolons (e.g., `(Source A; Source B)`) is strictly prohibited; select the single most authoritative, visual, or formula-substantiated source.
 7. **Bi-Directional Citation Parity Invariant**: Every in-text citation in the manuscript must have a matching entry in `DAFTAR_PUSTAKA.md`, and every entry in `DAFTAR_PUSTAKA.md` must be cited at least once in the text (zero orphaned references). Archival literature not cited in the proposal may reside under `reference/citation/` for broader research, but must not be listed in `DAFTAR_PUSTAKA.md`.
 8. **Source-Grounded Metadata Invariant**: Every factual statement in a citation metadata file must be stated explicitly by its paired archival source and include a precise page or section locator. Exclude project-specific interpretation, applicability analysis, recommendations, and inferred claims.
+9. **Official Datasheet Nomenclature & Hardware Specs Invariant**: When referencing official manufacturer hardware datasheets (e.g., Chainway URA4, Zebra TC21, Chainway Ant-RC05), cite the official document key (`chainway-ura4-datasheet-2026`, `chainway-ant-rc05-datasheet-2020`) and reflect exact manufacturer specifications (e.g., Android 13 OS, 5 dBi antenna gain). Never fabricate synthetic model variant codes (such as `(A13)`) in narrative titles or text.
 
 ---
 
@@ -31,7 +32,7 @@ Directory path: `reference/citation/<kebab-case-key>/`
 | **Single Author** | `<last-name>-<year>` | `family-name-2025/` |
 | **Two Authors** | `<author1>-dan-<author2>-<year>` | `ahmed-dan-quanyuan-2019/`, `jo-dan-park-2025/` |
 | **Three or More Authors** | `<primary-author>-dkk-<year>` | `baccinelli-dkk-2020/`, `jiang-dkk-2020/`, `stefanoni-dkk-2025/` |
-| **Official Standards / Datasheets** | `<org/mfr>-<document-name>-<year>` | `chainway-ura4-datasheet-2025/`, `gs1-epc-gen2-standard-2018/` |
+| **Official Standards / Datasheets** | `<org/mfr>-<document-name>-<year>` | `chainway-ura4-datasheet-2026/`, `gs1-epc-gen2-standard-2018/` |
 
 ---
 

@@ -115,6 +115,9 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 25. **RFID Spectrum Taxonomy Citation Grounding (Pola 15)**:
     Support the four-band RFID operating frequency taxonomy (LF 125–134 kHz, HF 13.56 MHz, UHF 860–960 MHz, and microwave 2.45 GHz and 5.8 GHz) with an explicit, valid single citation to `(Costa dkk., 2021, p. 25)` (*Table 8*).
 
+26. **Canonical Hardware Nomenclature & Specs (Pola 16)**:
+    Consistently refer to the fixed reader as **Chainway URA4 berbasis sistem operasi Android 13** (never append synthetic variant suffixes such as `(A13)`). Citing the Ant-RC05 antenna must consistently specify **5 dBi** gain with Right-Hand Circular Polarization (RHCP), avoiding 6 dBi or 9 dBi.
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
@@ -124,7 +127,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 - Use commas as Indonesian decimal separators in regular text where appropriate, but maintain clean standard LaTeX notation (e.g., `13{,}069\text{ m}`).
 - Vectors and matrices must use bold notation (e.g., $\mathbf{p} = [x, y]^T$, $\mathbf{A}\mathbf{p} = \mathbf{b}$).
 - **Engineering Contribution Scoping**:
-  Focus theoretical formulations on the engineering object and system contributions (continuous 2D localization, LDPL-WLLS trilateration solver, distance estimation, sliding time-window aggregation with Truncated Mean Filtering, and residual validation gates).
+  Focus theoretical formulations on the engineering object and system contributions (continuous 2D localization, deterministic LDPL trilateration solver using Linear Least Squares / LLS, distance estimation, sliding time-window aggregation with Truncated Mean Filtering, and residual validation gates).
   Do NOT include generic textbook RF propagation formulas (such as Friis transmission or monostatic radar equations) or standard protocol flowcharts (such as Gen2 ALOHA Q-algorithm state charts); summarize standard background concepts in concise, fluid narrative prose.
 
 ---
