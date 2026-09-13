@@ -67,6 +67,12 @@ prohibited_global = [
     "area lantai produksi terbuka",
     "lingkungan manufaktur",
     "lantai produksi manufaktur",
+    "penapisan",
+    "menggelembungkan",
+    "mendistorsi",
+    "terdistorsi",
+    "distorsi",
+    "pipa pemrosesan spasial",
 ]
 prohibited_bab2 = [
     "antena pengindera",

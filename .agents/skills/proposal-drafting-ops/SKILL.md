@@ -230,7 +230,19 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Enforce common, accessible, and natural Indonesian vocabulary across all manuscript chapters:
       - Use `penyaringan` (strictly purge obscure/literary `penapisan` and `tapis`).
       - Use `meningkatkan ... secara semu` (strictly purge metaphorical `menggelembungkan`).
-      - Use natural contextual Indonesian terms for distortion: `mengacaukan` or `merusak` (for estimation results / physical relations), `pergeseran waktu` (for timing and synchronization), and `mengalami penyimpangan` (for deviation from theoretical models), strictly purging `mendistorsi`, `terdistorsi`, and `distorsi`.
+      - Use natural contextual Indonesian terms for distortion: `mengacaukan` or `merusak` (for estimation results / physical relations), `pergeseran waktu` (for timing and synchronization), and `mengalami penyimpangan akibat` (for deviation from theoretical models), strictly purging `mendistorsi`, `terdistorsi`, and `distorsi`.
+      - Use direct functional phrasing: `tahapan estimasi spasial` or `tahapan pemrosesan koordinat` (strictly purging metaphorical `pipa pemrosesan spasial`).
+
+49. **Theoretical Scoping & Granularity Boundary for IoT Protocols (Bab 2 vs Bab 3) (Pola 39)**:
+    - Subchapter 2.3 must strictly remain theoretical and conceptual:
+      - Explain the fundamental principles and mechanics of HTTP REST and MQTT (request-response vs publish-subscribe, TCP overhead, QoS mechanisms, payload efficiency).
+      - Contrast their technical trade-offs objectively in a structured comparative table without bias.
+      - Map them to high-level architectural roles in the project (e.g. HTTP REST for synchronous spatial coordinate inference; MQTT for high-frequency telemetry observation streaming).
+      - Avoid granular implementation details (such as microservice endpoints, database schemas, controller logic, or edge service background threads) in Chapter 2; reserve all implementation specifics strictly for Chapter 3.
+
+50. **Problem-Grounded Scientific Justification Prior to Architectural Mitigation (Pola 40)**:
+    - Every architectural mitigation mechanism (e.g., Redis caching for deduplication, SQLite local buffering, sliding-window truncated mean filtering, validation gates) must be introduced by first articulating and substantiating the root physical or network failure mode using reputable scientific citations.
+    - The narrative must frame the engineering solution as a direct, evidence-based response to proven industrial/physical phenomena (such as RF multipath reflections, burst telemetry packet storms, or shop-floor connectivity dropouts), never presenting solutions in a vacuum or as arbitrary design choices.
 
 ---
 
