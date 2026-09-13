@@ -99,6 +99,11 @@ prohibited_bab2 = [
     "penalti bobot",
     "secara serempak",
     "machine learning",
+    "(maupun ",
+    "kategori lintasan:",
+    "(*propagation delay*)",
+    "(*deep fading*)",
+    "re vs im",
 ]
 
 prohibited_found = []

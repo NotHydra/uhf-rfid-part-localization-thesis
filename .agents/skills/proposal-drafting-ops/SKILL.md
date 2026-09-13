@@ -347,6 +347,19 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Strictly avoid awkward literal translations with duplicate English glosses like `rumah pelindung (*radome*)`; express environmental durability via standard industrial protection concepts such as `tingkat proteksi fisik berstandar IP67` and simple mounting phrases (`dudukan penjepit pada bagian belakang`).
     - Eliminate synthetic literature gap flowcharts that duplicate comprehensive comparative literature tables; transition directly and cohesively from tabular syntheses into system engineering objectives.
 
+73. **Multipath & Literature Visual Decomposition (Pola 63)**:
+    - When introducing theoretical phenomena supported by literature with multi-faceted concepts (such as physical wave propagation paths vs complex-plane phasor representations), do not merge them into a single composite image or combined caption.
+    - Decompose the concepts into standalone, separate figures:
+      - Figure A: Physical propagation paths and geometric distance differences (LOS vs NLOS).
+      - Figure B: Phasor vector diagram on the complex plane (constructive vs destructive interference, $\pm \lambda/4 \approx 8\text{ cm}$ spatial sensitivity).
+    - Provide each standalone figure with its own proactive narrative introduction, clean source attribution, and post-display analytical evaluation.
+    - Renumber all subsequent figures in the chapter sequentially without gaps (*gapless sequential renumbering*), synchronizing all text callouts and physical image filenames in `proposal/images/` 1:1. Bab 2 maintains exactly 10 sequential figures (Gambar 2.1 to Gambar 2.10).
+
+74. **Fluid Narrative Phrasing & In-Sentence Colon Prohibition (Pola 64)**:
+    - **Anti-Parenthetical Insertion Invariant**: Never embed parenthetical explanatory clauses (such as `(maupun...)` or alternative phrasing) inside the subject or main clause of a sentence. Integrate both components into a fluid, unified subject structure (e.g. `Kondisi tersebut menyebabkan sinyal interogasi dari antena *reader* maupun respons hamburan balik dari *tag* merambat melalui...`).
+    - **Anti-Colon Listing in Sentence Prose Invariant**: Never use a colon `:` in the middle of a narrative sentence to introduce categories, classifications, or dual conditions (such as `...merambat melalui dua kategori lintasan:`). Structure the sentence with fluid connective conjunctions (e.g. `...merambat melalui lintasan langsung (*Line-of-Sight* atau LOS) sekaligus menempuh berbagai lintasan pantulan (*Non-Line-of-Sight* atau NLOS)...`).
+    - **Diction & Calque Hygiene**: Strictly avoid `di mana` as a relative pronoun; replace informal mathematical abbreviations like `($\text{Re}$ vs $\text{Im}$)` with formal Indonesian academic descriptions (`bidang kompleks dengan sumbu riil dan imajiner`); eliminate redundant foreign jargon glosses like `(*propagation delay*)` and `(*deep fading*)` when clear Indonesian explanations are provided.
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
