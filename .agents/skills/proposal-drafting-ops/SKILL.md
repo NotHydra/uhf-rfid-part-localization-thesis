@@ -187,8 +187,8 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Paragraph 2: Physical sensing hardware (Chainway URA4, Ant-RC05, *part-associated tag carrier*, Zebra TC21), MQTT/Redis middleware, and Python FastAPI LDPL trilateration solver.
     - Paragraph 3: System deliverables (continuous 2D $(x,y)$ coordinates, location freshness/retention tracking, and real-time Vue.js/Inertia.js web dashboard).
 
-42. **Multi-Atomic Commit Governance (Pola 32)**:
-    - **Strict Manual User Command Gate**: Autonomous agents are strictly prohibited from executing `git commit` on behalf of the user unless the user explicitly and unambiguously commands `commit` in the current chat turn. Automated review hooks, stop hooks, or artifact approvals (`RequestFeedback: true` auto-approvals) DO NOT constitute permission to commit. Agents may stage changes or prepare diffs, but must leave commits exclusively to direct user command.
+42. **Multi-Atomic Commit & Staging Governance (Pola 32)**:
+    - **Strict Manual User Command Gate (`git add` and `git commit`)**: Autonomous agents are strictly prohibited from executing `git add` or `git commit` on behalf of the user unless the user explicitly and unambiguously commands `git add` or `commit` in the current chat turn. Automated review hooks, stop hooks, or artifact approvals (`RequestFeedback: true` auto-approvals) DO NOT constitute permission to stage or commit. All modifications and newly created files must remain strictly in the unstaged working tree / untracked files until the user explicitly commands to stage them.
     - When executing git commits upon explicit user instruction, strictly organize changes into multiple atomic commits rather than a single squash commit:
       - Separate specific subchapter textual refactoring from broad manuscript-wide terminology sweeps.
       - Keep DOX contracts, skill documentation, and automated verification linters in a distinct governance commit.
@@ -225,6 +225,12 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Trim redundant adjectives from hardware model identifiers (e.g., `tiga unit antena Chainway Ant-RC05`, purging redundant `terarah` before antenna model name).
     - Spell out full English acronyms on first occurrence in narrative: `*Message Queuing Telemetry Transport* (MQTT)`.
     - In Chapter 2 (Subchapter 2.3), prune micro parameter formulaic clauses (such as `($\Delta t = 2 - 3\text{ detik}$)`) from general IoT middleware descriptions, delegating specific parameter values to Subchapter 2.5 and Chapter 3.
+
+48. **Accessible, Common Indonesian Technical Diction (Pola 38)**:
+    - Enforce common, accessible, and natural Indonesian vocabulary across all manuscript chapters:
+      - Use `penyaringan` (strictly purge obscure/literary `penapisan` and `tapis`).
+      - Use `meningkatkan ... secara semu` (strictly purge metaphorical `menggelembungkan`).
+      - Use natural contextual Indonesian terms for distortion: `mengacaukan` or `merusak` (for estimation results / physical relations), `pergeseran waktu` (for timing and synchronization), and `mengalami penyimpangan` (for deviation from theoretical models), strictly purging `mendistorsi`, `terdistorsi`, and `distorsi`.
 
 ---
 

@@ -147,8 +147,8 @@ with open(daftar_pustaka_path, "r", encoding="utf-8") as f:
     dp_content = f.read()
 
 # Extract cited authors and years from text (both parenthetical and narrative)
-p_parenthetical = re.compile(r"\(([A-Za-z0-9\s\.\*]+(?:dkk\.|et al\.|dan [A-Za-z0-9\s]+)?),\s*(20\d\d|19\d\d)(?:,\s*([^)]+))?\)")
-p_narrative = re.compile(r"([A-Za-z0-9\s]+(?:dkk\.|et al\.|dan [A-Za-z0-9\s]+)?)\s*\((20\d\d|19\d\d)(?:,\s*([^)]+))?\)")
+p_parenthetical = re.compile(r"\(([A-Za-z0-9\s\.\*\u00C0-\u017F]+(?:dkk\.|et al\.|dan [A-Za-z0-9\s\u00C0-\u017F]+)?),\s*(20\d\d|19\d\d)(?:,\s*([^)]+))?\)")
+p_narrative = re.compile(r"([A-Za-z0-9\s\u00C0-\u017F]+(?:dkk\.|et al\.|dan [A-Za-z0-9\s\u00C0-\u017F]+)?)\s*\((20\d\d|19\d\d)(?:,\s*([^)]+))?\)")
 
 ignore_words = ["Tabel", "Gambar", "Persamaan", "Bab", "Section", "Juli", "Agustus", "September", "Oktober", "November", "Tugas Akhir Ini", "Solusi Rekayasa Tugas Akhir Ini"]
 prefix_clean = [
