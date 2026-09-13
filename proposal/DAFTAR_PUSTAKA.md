@@ -10,6 +10,8 @@ Baccinelli, W., Bulgheroni, M. dan Frigo, C.A., 2020. Using UHF RFID Properties 
 
 Cannizzaro, D., Zafiri, M., Pagliari, D.J., Patti, E., Macii, E., Poncino, M. dan Acquaviva, A., 2020. A Comparison Analysis of BLE-Based Algorithms for Localization in Industrial Environments. *Electronics*, 9(1), 44, pp.1–17. https://doi.org/10.3390/electronics9010044.
 
+Chai, A., Yin, W., Lian, M., Sun, Y., Guo, C., Wang, L. dan Fang, Z., 2025. DUA-MQTT: A Distributed High-Availability Message Communication Model for the Industrial Internet of Things. *Sensors*, 25(16), 5071, pp.1–26. https://doi.org/10.3390/s25165071.
+
 Chainway, 2020. *Ant-RC05-145/145 UHF RFID Antenna Data Sheet*. Shenzhen: Shenzhen Chainway Information Technology Co., Ltd. https://www.chainway.net/.
 
 Chainway, 2026. *URA4 Fixed Android RFID Reader*. Model URA4. Shenzhen: Shenzhen Chainway Information Technology Co., Ltd. https://www.chainway.net/Products/Info/173.
@@ -25,6 +27,8 @@ Jiang, Z., Li, B., Yang, M. dan Yan, Z., 2020. LC-DFSA: Low Complexity Dynamic F
 Jo, J. dan Park, H.T., 2025. Battery-free head orientation measurement using passive RFID tags. *Wearable Technologies*, 6, e7, pp.1–13. https://doi.org/10.1017/wtc.2024.26.
 
 Kommey, B., Addo, E.O. dan Tamakloe, E., 2023. Systematic design and prototyping of a low-cost passive UHF-RFID transponder. *Engineering Reports*, 5(8), e12636, pp.1–18. https://doi.org/10.1002/eng2.12636.
+
+Mishra, B. dan Kertész, A., 2020. The Use of MQTT in M2M and IoT Systems: A Survey. *IEEE Access*, 8, pp.201071–201086. https://doi.org/10.1109/ACCESS.2020.3035849.
 
 Shi, W., Du, J., Cao, X., Yu, Y., Cao, Y., Yan, S. dan Ni, C., 2019. IKULDAS: An Improved kNN-Based UHF RFID Indoor Localization Algorithm for Directional Radiation Scenario. *Sensors*, 19(4), 968, pp.1–18. https://doi.org/10.3390/s19040968.
 
