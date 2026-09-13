@@ -181,6 +181,18 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - In narrative prose: use clean, direct terms without explanatory parentheses (`status terkini`, `status tertahan`, `status belum teramati`) or fluid functional descriptions (e.g., *part* terdeteksi aktif, posisi dipertahankan saat terhalang sementara, atau sinyal terputus di luar toleransi waktu).
     - In state machine diagrams and database table schemas: use clean uppercase identifiers (`TERKINI`, `TERTAHAN`, `BELUM_TERAMATI`).
 
+41. **Subchapter 3.1 Structural Conciseness (Pola 31)**:
+    Subchapter 3.1 (*Garis Besar Proyek*) must strictly be bounded to exactly 3 cohesive, dense paragraphs:
+    - Paragraph 1: Problem background, engineering object, and clean working area spatial bounding box ($13{,}069\text{ m} \times 6{,}996\text{ m}$).
+    - Paragraph 2: Physical sensing hardware (Chainway URA4, Ant-RC05, *part-associated tag carrier*, Zebra TC21), MQTT/Redis middleware, and Python FastAPI LDPL trilateration solver.
+    - Paragraph 3: System deliverables (continuous 2D $(x,y)$ coordinates, location freshness/retention tracking, and real-time Vue.js/Inertia.js web dashboard).
+
+42. **Multi-Atomic Commit Governance (Pola 32)**:
+    When executing git commits for multifaceted tasks, strictly organize changes into multiple atomic commits rather than a single squash commit:
+    - Separate specific subchapter textual refactoring from broad manuscript-wide terminology sweeps.
+    - Keep DOX contracts, skill documentation, and automated verification linters in a distinct governance commit.
+    - Ensure every commit has a clear Conventional Commits message (`refactor(...)`, `docs(...)`, etc.) and leaves the repository in a clean, passing verification state.
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
