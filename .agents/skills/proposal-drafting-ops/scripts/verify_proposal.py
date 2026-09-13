@@ -46,6 +46,12 @@ prohibited_global = [
     "mata ayam",
     "twist wire",
     "kawat pilin",
+    "current",
+    "stale",
+    "unobserved",
+    "(*posisi aktif*)",
+    "(*peringatan oklusi",
+    "(*terverifikasi aktif*)",
 ]
 prohibited_bab2 = [
     "benda kerja",

@@ -174,6 +174,13 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 39. **Chapter 2 vs. Chapter 3 Scoping Boundary for Physical Layout (Pola 29)**:
     Chapter 2 (Subchapter 2.4) must strictly focus on the physical characteristics of the tracked parts, tag carriers, and open workshop environment. Specific hardware coordinates ($\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3$), azimuth orientations ($+45^\circ, -45^\circ, 180^\circ$), mounting elevations ($1{,}0\text{ m}$), clamping bracket details, and hardware placement layout blueprints belong exclusively to Chapter 3 (Subchapter 3.4.2).
 
+40. **Location Status Phrasing & Diagram Nomenclature (Pola 30)**:
+    Strictly prohibit using raw English database enum literals `CURRENT`, `STALE`, and `UNOBSERVED` in Indonesian manuscript narrative prose, tables, and diagrams.
+    Furthermore, strictly avoid awkward listing patterns with explanatory parentheticals like `"tiga kondisi: status terkini (*posisi aktif*), status tertahan (*peringatan oklusi sementara*), dan status belum teramati"` or redundant parentheticals like `(*posisi aktif*)` and `(*peringatan oklusi sementara*)`.
+    Instead, use natural, direct, and fluid academic Indonesian phrasing:
+    - In narrative prose: use clean, direct terms without explanatory parentheses (`status terkini`, `status tertahan`, `status belum teramati`) or fluid functional descriptions (e.g., *part* terdeteksi aktif, posisi dipertahankan saat terhalang sementara, atau sinyal terputus di luar toleransi waktu).
+    - In state machine diagrams and database table schemas: use clean uppercase identifiers (`TERKINI`, `TERTAHAN`, `BELUM_TERAMATI`).
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
