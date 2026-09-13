@@ -193,6 +193,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
       - Separate specific subchapter textual refactoring from broad manuscript-wide terminology sweeps.
       - For multi-chapter proposal audits and sweeps, organize commits into clean chapter-level atomic commits (e.g. separate commits for Bab 1, Bab 2, Bab 3, and governance/linting).
       - Keep DOX contracts, skill documentation, and automated verification linters in a distinct governance commit.
+      - If the user has manually staged all changes across multiple chapters at once, use pathspec-targeted commits (`git commit <paths> -m "..."`) to commit changes atomically chapter by chapter without resetting or un-staging the index.
       - Ensure every commit has a clear Conventional Commits message (`refactor(...)`, `docs(...)`, etc.) and leaves the repository in a clean, passing verification state.
 
 43. **Typography and Casing of `area *pre-machining*` (Pola 33)**:
@@ -261,6 +262,20 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 54. **Harmonized Terminology in Mermaid Flowchart & Sequence Diagrams (Pola 44)**:
     - Node text, branch conditions, and connection labels in Mermaid flowcharts and sequence diagrams must strictly align with the Indonesian academic terminology used in narrative prose (e.g., `Duplikat (Pesan Berulang)`, `Proyeksi Pembatas Spasial`, `Uji Stres Kepadatan Multi-Tag`).
     - Avoid leaving raw English words or half-translated hybrid phrases inside diagram node labels when established Indonesian terms are used in the text.
+
+55. **Academic Modesty & Research Expectation Tone in Proposal Manuscripts (Pola 45)**:
+    - In proposal manuscripts (Chapters 1–3), strictly avoid using absolute deterministic claim verbs (`menjamin`, `memastikan`, `dapat dipertahankan secara konsisten`) to assert system performance or accuracy prior to empirical evaluation in Chapter 4.
+    - Employ measurable research-expectation and engineering-intent phrasing (`diharapkan dapat...`, `dirancang agar...`, `memungkinkan dilakukannya...`, `menjaga...`, `menguji...`).
+    - Frame localization robustness, accuracy targets, and filtering stability as intended objectives and experimental hypotheses to be validated through empirical testing protocols.
+
+56. **Electromagnetic Field Interaction Precision (Pola 46)**:
+    - Electromagnetic fields and wave phenomena do not collide mechanically.
+    - Reserve the term `tabrakan` strictly for radio packet / transmission collisions (`tabrakan sinyal/paket radio`) or mechanical physical impacts.
+    - For wave phenomena and electromagnetic field interactions, use physically precise terminology: `interaksi medan elektromagnetik`, `kopling medan dekat`, or `interferensi gelombang`.
+
+57. **De-complexifying Standard Protocol Theory (Pola 47)**:
+    - Do not embed project-specific micro-implementation parameter numbers (such as `2 hingga 3 detik` or specific moving-average filter windows) into introductory expositions of foundational international standards (EPCglobal Gen2, ISO/IEC 18000-63).
+    - Maintain standard protocol theoretical explanations at the architectural and standard-compliant level, delegating system-specific filtering parameters and implementation constants strictly to the localization methodology and experimental design subchapters (Subchapter 2.5 and Chapter 3).
 
 ---
 
