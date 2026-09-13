@@ -277,6 +277,20 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Do not embed project-specific micro-implementation parameter numbers (such as `2 hingga 3 detik` or specific moving-average filter windows) into introductory expositions of foundational international standards (EPCglobal Gen2, ISO/IEC 18000-63).
     - Maintain standard protocol theoretical explanations at the architectural and standard-compliant level, delegating system-specific filtering parameters and implementation constants strictly to the localization methodology and experimental design subchapters (Subchapter 2.5 and Chapter 3).
 
+58. **Direct Technical Headings (Pola 48)**:
+    - When titling technical methodologies, testing paradigms, or industry-standard frameworks in subchapter/section headings, use the concise, recognized standard term directly (italicized for foreign terms, e.g. `### 2.6.1. *Black Box Testing*` and `#### 1. Prosedur *Black Box Testing*`), rather than verbose hybrid composite headings (such as `### 2.6.1. Pengujian Fungsional Sistem (*Black Box Testing*)` or `#### 1. Prosedur Pengujian Fungsional dan Integrasi Sistem (Black-Box Testing)`).
+    - Ensure foreign terms are properly italicized to maintain full compliance with ITK academic typography guidelines.
+
+59. **Dual-Pillar Systems Engineering Evaluation Framework (Pola 49)**:
+    - In systems engineering projects ("Rancang Bangun Sistem..."), structure performance evaluation into two mandatory pillars:
+      1. Structural software/hardware integration verification (*Black Box Testing* of distributed data pipelines across all 7 architectural modules with 100% PASS criterion).
+      2. Empirical validation of continuous physical metrics (Euclidean spatial error MAE, RMSE, CDF, empirical propagation parameter calibration, multi-tag density, and latency).
+    - Maintain 1:1 cross-chapter synchronization between Chapter 1 (research framework), Chapter 2 (theoretical foundation), and Chapter 3 (technical flowchart, testing procedures, and project schedule).
+
+60. **Substring Collision Avoidance for Banned Vocabulary (Pola 50)**:
+    - Beware of substring collisions where a prohibited term (e.g., `basis data`) is embedded inside a legitimate Indonesian word (e.g., `berbasis data`).
+    - Actively avoid writing the sequence `basis data` in any form; substitute with precise academic alternatives such as `berdasarkan pengukuran fisik di lapangan`, `berdasarkan data observasi`, or `berorientasi data`.
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
