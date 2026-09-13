@@ -342,15 +342,15 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Reserve native Mermaid.js blocks strictly for engineering system architecture, telemetry data flows, E2E sequence interactions, and operational flowcharts authored by the researcher.
 
 72. **Hardware Visual Introduction & Protection Diction Precision (Pola 62)**:
-    - Proactive figure introductions for hardware components must remain clean and directly introduce the principal visual object (e.g. `Bentuk fisik antena panel Chainway Ant-RC05 diilustrasikan pada Gambar 2.3.`), strictly avoiding premature or clunky mechanical minutiae (such as `dan mekanisme braket penjepit tiang`).
+    - Proactive figure introductions for hardware components must remain clean and directly introduce the principal visual object (e.g. `Bentuk fisik antena panel Chainway Ant-RC05 diilustrasikan pada Gambar 2.4.`), strictly avoiding premature or clunky mechanical minutiae (such as `dan mekanisme braket penjepit tiang`).
     - Strictly avoid colloquial or automotive terms like `bodi` as well as prohibited `sasis`; express passive cooling and physical construction via precise technical diction such as `struktur paduan aluminium pada perangkat` or `konstruksi paduan aluminium pada perangkat`.
     - Strictly avoid awkward literal translations with duplicate English glosses like `rumah pelindung (*radome*)`; express environmental durability via standard industrial protection concepts such as `tingkat proteksi fisik berstandar IP67` and simple mounting phrases (`dudukan penjepit pada bagian belakang`).
     - Eliminate synthetic literature gap flowcharts that duplicate comprehensive comparative literature tables; transition directly and cohesively from tabular syntheses into system engineering objectives.
 
 73. **Parameter-Grounded Visual Scoping & Literature Decomposition (Pola 63)**:
-    - Bound visual representations strictly to physical parameters measured by the system (e.g. geometric propagation paths in Gambar 2.7, avoiding complex-plane phasor diagrams when carrier phase is unmeasured).
+    - Bound visual representations strictly to physical parameters measured by the system (e.g. geometric propagation paths in Gambar 2.8, avoiding complex-plane phasor diagrams when carrier phase is unmeasured).
     - Avoid merging disparate visual concepts into composite figures. When theoretical phenomena have distinct dimensions, present the directly measured physical aspect visually (LOS vs NLOS geometry) and explain the underlying phase/interference phenomena in fluid, qualitative analytical narrative without introducing unmeasured domain diagrams.
-    - Maintain gapless sequential figure numbering across all subsequent figures in the chapter, synchronizing all text callouts and physical image filenames in `proposal/images/` 1:1. Bab 2 maintains exactly 9 sequential figures (Gambar 2.1 to Gambar 2.9).
+    - Maintain gapless sequential figure numbering across all subsequent figures in the chapter, synchronizing all text callouts and physical image filenames in `proposal/images/` 1:1. Bab 2 maintains exactly 10 sequential figures (Gambar 2.1 to Gambar 2.10).
 
 74. **Fluid Narrative Phrasing & In-Sentence Colon Prohibition (Pola 64)**:
     - **Anti-Parenthetical Insertion Invariant**: Never embed parenthetical explanatory clauses (such as `(maupun...)` or alternative phrasing) inside the subject or main clause of a sentence. Integrate both components into a fluid, unified subject structure (e.g. `Kondisi tersebut menyebabkan sinyal interogasi dari antena *reader* maupun respons hamburan balik dari *tag* merambat melalui...`).
@@ -361,7 +361,38 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - **Academic Defense Boundary Invariant**: Every figure included in theoretical literature reviews must align strictly with the sensing capabilities and processing boundaries of the proposed hardware/software architecture.
     - Avoid introducing figures representing unmeasured signal features (e.g., carrier phase, complex phasor planes, AoA angle vectors, Doppler shifts, CSI amplitude-phase matrices) when the engineered system relies strictly on RSSI (scalar received power).
     - **Qualitative Analytical Exposition**: Explain underlying physical mechanisms (such as wave phase difference and constructive/destructive interference) qualitatively in narrative prose to justify empirical signal fluctuations and preprocessing needs (such as sliding window and truncated mean filtering), without exposing the defense to questions on why unmeasured signal domains are visually diagrammed.
-    - **Figure Renumbering Invariant**: When a figure is eliminated or merged, renumber all subsequent figures without gaps, maintaining exact 1:1 alignment between text callouts, captions, and image filenames in `proposal/images/`. Bab 2 strictly maintains 9 sequential figures (Gambar 2.1 to Gambar 2.9).
+    - **Figure Renumbering Invariant**: When a figure is eliminated or merged, renumber all subsequent figures without gaps, maintaining exact 1:1 alignment between text callouts, captions, and image filenames in `proposal/images/`. Bab 2 strictly maintains 10 sequential figures (Gambar 2.1 to Gambar 2.10).
+
+76. **Scientific Citation Semantic Grounding & Honest Design Boundary Specification (Pola 66)**:
+    - **Strict Semantic Attribution Invariant**: Never attribute algorithms, quantitative trimming parameters, or comparative performance claims to published literature unless the cited source explicitly describes, measures, or formulates them.
+    - **Provisional System Design Parameter Separation**: Transparently demarcate researcher-designed system parameters (such as a 20% truncated mean filter on both tails, sliding window durations, and spatial retention timeouts) as *parameter perancangan awal yang dihipotesiskan oleh peneliti* to be empirically evaluated, rather than falsely attributing them to literature that studied different methods (e.g. curve fitting or Kalman filters).
+    - **Closed-Form Matrix Derivations**: When adapting scalar geometric equations from literature (such as 3-beacon distance circles in Cannizzaro et al., 2020) into a general matrix equation $\mathbf{A}\mathbf{p} = \mathbf{b}$ with $\hat{\mathbf{p}} = (\mathbf{A}^T\mathbf{A})^{-1}\mathbf{A}^T\mathbf{b}$, explicitly write the algebraic derivation step (circle subtraction eliminating quadratic terms) and state the entries of $\mathbf{A}$ and $\mathbf{b}$ explicitly rather than attributing the matrix formulation to external surveys.
+    - **Linear Algebraic vs Geometric Range Residual Distinction**: For square non-singular systems (e.g. $2 \times 2$ for 3 anchors), acknowledge that algebraic residual $\|\mathbf{A}\hat{\mathbf{p}} - \mathbf{b}\| = 0$ is trivially zero; validate spatial physical consistency strictly via the non-linear geometric range residual $\epsilon_{geom} = \sum (\sqrt{(\hat{x}-x_i)^2+(\hat{y}-y_i)^2} - \hat{d}_i)^2$ (Stefanoni et al., 2025).
+    - **Terminology Precision in Geometry**: Strictly prohibit using `lingkaran konsentris` when describing distance circles centered at distinct perimeter reader antennas (enforce `tiga lingkaran jarak` / `lingkaran jarak`).
+
+77. **Natural Technical Indonesian Diction vs. Awkward Literal Calques (Pola 67)**:
+    - **Calque Elimination Invariant**: Strictly purge literal, stiff translations (*calques*) of English RFID and network protocol literature into Indonesian.
+    - **Interrogation**: Replace `interogasi` / `sinyal interogasi` with natural operational terms: `sinyal radio pemindai`, `sinyal radio dari antena *reader*`, or `sinyal pancaran dari antena *reader*`.
+    - **Physical Interaction**: Drop redundant philosophical/physical markers like `fisis` or `fisik` when context is self-evident (e.g., `Interaksi antara gelombang radio...`, not `Interaksi fisis antara...`).
+    - **Beam & Workspace**: Avoid optical terms like `berkas` and workshop-level terms like `ruang kerja` when referring to small load platforms: use `gelombang radio berpolarisasi melingkar (RHCP) yang mencakup seluruh area palet berdimensi $1{,}0\text{ m} \times 1{,}0\text{ m}$`.
+    - **Frame**: In Gen2 DFSA protocol exposition, replace literal `bingkai (frame)` with operational time-slot allocation: `alokasi *slot* waktu` / `jumlah *slot* waktu`.
+    - **Inventoried Flag**: Replace literal `status bendera` or `bendera inventarisasi` with formal technical state: `status inventarisasi ($A \to B$)`.
+    - **Protocol Rounds / Contention**: Replace sports/competition metaphor `bersaing pada putaran` with protocol operational terminology: `merespons pada siklus pembacaan berikutnya`.
+
+78. **Natural Academic Engineering Prose & Connotation Hygiene (Pola 68)**:
+    - **Connotation Hygiene**: Purge technical terms with misleading everyday or chemical associations:
+      - `bujur sangkar` -> use formal linear algebra term `matriks persegi` or direct dimension `berukuran $2 \times 2$`.
+      - `residu` -> replace with engineering precision: `galat sisa`, `selisih aljabar linear`, or `penyimpangan jarak geometris`.
+      - `rintangan` -> replace obstacle-race diction with factory environment terminology: `objek penghalang` or `halangan fisik`.
+      - `melayani` -> replace consumer service calque of *serving* with computational verbs: `memproses`, `menjalankan`, or `mengeksekusi`.
+    - **Anti-Sensationalism**: Purge hyperbolic or dramatic terms like `ekstrem`; replace with measured, objective data terms: `anomali nilai`, `sampel terluar`, `lonjakan fluktuasi sinyal`, or `data yang menyimpang tajam`.
+    - **De-Jargonization to Grounded Physics**:
+      - Avoid stacking abstract theoretical physics terms (`fase`, `orde`, `pemantul`) in summary clauses; express physical effects directly as shifts in wave combination patterns across centimeter scales.
+      - Avoid `sudut datang` (*angle of arrival*) to prevent confusion with AoA positioning methods; express as tag antenna orientation and alignment of antenna faces.
+      - Avoid specialist radar terms like `monostatik` and verbal `pangkat empat` in general narratives; explain two-way propagation round-trip power loss $P_r \propto d^{-4}$.
+    - **Natural Computational Phrasing**:
+      - Avoid piling up abstract jargon (`temporal`, `penyaringan`, `statistik`, `sesaat`); describe concrete computational grouping in sliding time-windows.
+      - Avoid stiff literal translation `penyaringan rata-rata terpangkas`; use the standard algorithm name `*truncated mean*`.
 
 ---
 
@@ -387,6 +418,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 - **Clean Message Labels in Sequence Diagrams**: Never use nested arrows (`<->`, `-->`, `<-`, `<--`), comparison operators (`<=`, `>=`), or semicolons (`;`) within message labels (`A->>B: message label`). Use explicit, descriptive prepositions (e.g., `Relasi X terhadap Y`, `X dengan Y`, or `X dan Y`).
 - **Scoping Linter Checks to Diagram Types**: Arrow syntax checks in message labels apply strictly to `sequenceDiagram` blocks after the `:` separator; flowcharts (`flowchart TD`) and state diagrams naturally contain arrows connecting nodes and colons inside node text.
 - **Authentic Literature Figures for Theoretical Concepts**: For theoretical/foundational concepts (such as geometric trilateration circles and sliding time windows), never fabricate custom drawings; extract authentic figures from cited Gold Open Access literature into `proposal/images/*.png` with precise source citations.
+- **Generative Scenario Visuals Attribution & Clean Captions**: When an illustrative 3D/isometric scenario is generated using a generative AI model (such as OpenAI GPT 5.6 Sol High) to depict a physical plant layout or signal interaction scenario, attribute the source transparently as `*(Sumber: GPT 5.6 Sol High, 2026)*` rather than claiming it as researcher field documentation (`Dokumentasi Peneliti, 2026`). In captions, avoid clunky double phrasing (such as `Tabrakan Sinyal (*Tag Collision*)`); use direct, standard technical terms (e.g. `Ilustrasi Skenario *Tag Collision* dan Singulasi pada Pembacaan Multi-*Part* di Area Produksi`).
 
 ---
 

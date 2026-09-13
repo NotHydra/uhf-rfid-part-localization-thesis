@@ -106,6 +106,16 @@ prohibited_bab2 = [
     "re vs im",
     "diagram fasor",
     "fasor",
+    "lingkaran konsentris",
+    "bujur sangkar",
+    "penyaringan rata-rata terpangkas",
+    "interogasi",
+    "fisis",
+    "ruang kerja palet",
+    "status bendera",
+    "bersaing pada putaran",
+    "secara ekstrem",
+    "residu matriks",
 ]
 
 prohibited_found = []
@@ -330,15 +340,15 @@ for file_path in sorted(bab2_files):
         bab2_figs.append((int(m), os.path.basename(file_path)))
 
 fig_numbers = [num for num, _ in bab2_figs]
-expected_numbers = list(range(1, 10)) # [1, 2, 3, 4, 5, 6, 7, 8, 9]
+expected_numbers = list(range(1, 11)) # [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 if fig_numbers != expected_numbers:
-    print(f"FAILED: Bab 2 figures are not sequentially numbered from 2.1 to 2.9 without gaps!")
+    print(f"FAILED: Bab 2 figures are not sequentially numbered from 2.1 to 2.10 without gaps!")
     print(f"  Found figures: {[f'Gambar 2.{num} ({src})' for num, src in bab2_figs]}")
     print(f"  Expected: {expected_numbers}")
     sys.exit(1)
 else:
-    print(f"PASSED: Exactly 9 figures sequentially numbered (Gambar 2.1 to 2.9) across Bab 2.")
+    print(f"PASSED: Exactly 10 figures sequentially numbered (Gambar 2.1 to 2.10) across Bab 2.")
 
 print("\n" + "=" * 60)
 print("SUCCESS: ALL PROPOSAL VERIFICATION CHECKS PASSED CLEANLY!")
