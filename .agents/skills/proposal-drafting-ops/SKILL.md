@@ -336,6 +336,17 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
       ```
     - Maintain consistent indentation, semicolons on list items, and a period on the final item.
 
+71. **Literature-Derived Authoritative Diagrams vs. Custom Diagram Prohibitions (Pola 61)**:
+    - Never fabricate custom mock diagrams, synthetic drawings, or artificial Mermaid charts for foundational and theoretical concepts (such as geometric trilateration circle intersections, sliding time window overlapping time slices, multipath reflections) when peer-reviewed, authoritative diagrams exist in cited Gold Open Access literature.
+    - Extract the authentic diagram directly from the open-access source PDF, save it as a high-resolution clean PNG in `proposal/images/`, reference it with an academic Indonesian caption and explicit citation, and provide deep analytical narrative discussing its operational implications for the proposed system design.
+    - Reserve native Mermaid.js blocks strictly for engineering system architecture, telemetry data flows, E2E sequence interactions, and operational flowcharts authored by the researcher.
+
+72. **Hardware Visual Introduction & Protection Diction Precision (Pola 62)**:
+    - Proactive figure introductions for hardware components must remain clean and directly introduce the principal visual object (e.g. `Bentuk fisik antena panel Chainway Ant-RC05 diilustrasikan pada Gambar 2.3.`), strictly avoiding premature or clunky mechanical minutiae (such as `dan mekanisme braket penjepit tiang`).
+    - Strictly avoid colloquial or automotive terms like `bodi` as well as prohibited `sasis`; express passive cooling and physical construction via precise technical diction such as `struktur paduan aluminium pada perangkat` or `konstruksi paduan aluminium pada perangkat`.
+    - Strictly avoid awkward literal translations with duplicate English glosses like `rumah pelindung (*radome*)`; express environmental durability via standard industrial protection concepts such as `tingkat proteksi fisik berstandar IP67` and simple mounting phrases (`dudukan penjepit pada bagian belakang`).
+    - Eliminate synthetic literature gap flowcharts that duplicate comprehensive comparative literature tables; transition directly and cohesively from tabular syntheses into system engineering objectives.
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
@@ -351,14 +362,15 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 
 ---
 
-## 4. Mermaid.js Diagramming Standards
+## 4. Diagramming Standards (Mermaid.js vs. Literature Figures)
 
-- All diagrams must be rendered using native Mermaid.js blocks (` ```mermaid `).
+- **Mermaid.js for System Engineering**: All system architecture diagrams, telemetry data flows, interaction sequences, and operational flowcharts designed for the proposed system must be rendered using native Mermaid.js blocks (` ```mermaid `).
 - Do not use ASCII text art, PlantUML, or non-code graphic formats.
 - Quote node labels containing parentheses, brackets, or math symbols: `node["Label (Details)"]`.
 - Avoid reserved keywords as node identifiers (`subgraph`, `end`, `style`, `graph`).
 - **Clean Message Labels in Sequence Diagrams**: Never use nested arrows (`<->`, `-->`, `<-`, `<--`), comparison operators (`<=`, `>=`), or semicolons (`;`) within message labels (`A->>B: message label`). Use explicit, descriptive prepositions (e.g., `Relasi X terhadap Y`, `X dengan Y`, or `X dan Y`).
 - **Scoping Linter Checks to Diagram Types**: Arrow syntax checks in message labels apply strictly to `sequenceDiagram` blocks after the `:` separator; flowcharts (`flowchart TD`) and state diagrams naturally contain arrows connecting nodes and colons inside node text.
+- **Authentic Literature Figures for Theoretical Concepts**: For theoretical/foundational concepts (such as geometric trilateration circles and sliding time windows), never fabricate custom drawings; extract authentic figures from cited Gold Open Access literature into `proposal/images/*.png` with precise source citations.
 
 ---
 
