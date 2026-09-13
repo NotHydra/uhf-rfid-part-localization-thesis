@@ -394,6 +394,14 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
       - Avoid piling up abstract jargon (`temporal`, `penyaringan`, `statistik`, `sesaat`); describe concrete computational grouping in sliding time-windows.
       - Avoid stiff literal translation `penyaringan rata-rata terpangkas`; use the standard algorithm name `*truncated mean*`.
 
+79. **Unmeasured Wave Parameter Hygiene & Direct Engineering Impact Explanation (Pola 69)**:
+    - **Unmeasured Physical Parameter Rule**: When a sensing system does not measure a specific wave property (such as carrier phase $\phi$, angle of arrival $\theta$, or actual hopping frequency), strictly avoid displaying theoretical micro-formulas for those parameters (such as $\lambda = \frac{c}{f}$ or $\Delta\phi_i = \frac{2\pi(d_i - d)}{\lambda}$). Such formulas do not contribute to computational architecture and invite dangerous examiner traps during defense.
+    - **Direct Engineering Impact Formulation**: Connect wave interference phenomena directly to the observable variable measured by the hardware (RSSI):
+      - Constructive wave combination $\to$ artificial increase in received signal power (`meningkatkan daya sinyal terima secara semu`).
+      - Destructive wave combination $\to$ sharp/extreme drop in received signal power (`menurunkan daya sinyal terima secara ekstrem` or `secara tajam`).
+      - Purge ambiguous phase-shift jargon like `akibat pergeseran fase gelombang` in favor of standard physical multipath terminology: `akibat interferensi lintasan jamak (*multipath*)`.
+    - **Mathematical Proportionality**: In engineering methodology writing, present linear algebra systems directly in standard matrix form $\mathbf{A}\mathbf{p} = \mathbf{b}$ and cite primary literature derivations; avoid pedestrian step-by-step quadratic algebra elimination and omit unnecessary 3D slant-range elevation derivations when reader antennas are mounted at uniform elevation.
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
