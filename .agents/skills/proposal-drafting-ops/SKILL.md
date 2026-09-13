@@ -347,13 +347,10 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Strictly avoid awkward literal translations with duplicate English glosses like `rumah pelindung (*radome*)`; express environmental durability via standard industrial protection concepts such as `tingkat proteksi fisik berstandar IP67` and simple mounting phrases (`dudukan penjepit pada bagian belakang`).
     - Eliminate synthetic literature gap flowcharts that duplicate comprehensive comparative literature tables; transition directly and cohesively from tabular syntheses into system engineering objectives.
 
-73. **Multipath & Literature Visual Decomposition (Pola 63)**:
-    - When introducing theoretical phenomena supported by literature with multi-faceted concepts (such as physical wave propagation paths vs complex-plane phasor representations), do not merge them into a single composite image or combined caption.
-    - Decompose the concepts into standalone, separate figures:
-      - Figure A: Physical propagation paths and geometric distance differences (LOS vs NLOS).
-      - Figure B: Phasor vector diagram on the complex plane (constructive vs destructive interference, $\pm \lambda/4 \approx 8\text{ cm}$ spatial sensitivity).
-    - Provide each standalone figure with its own proactive narrative introduction, clean source attribution, and post-display analytical evaluation.
-    - Renumber all subsequent figures in the chapter sequentially without gaps (*gapless sequential renumbering*), synchronizing all text callouts and physical image filenames in `proposal/images/` 1:1. Bab 2 maintains exactly 10 sequential figures (Gambar 2.1 to Gambar 2.10).
+73. **Parameter-Grounded Visual Scoping & Literature Decomposition (Pola 63)**:
+    - Bound visual representations strictly to physical parameters measured by the system (e.g. geometric propagation paths in Gambar 2.7, avoiding complex-plane phasor diagrams when carrier phase is unmeasured).
+    - Avoid merging disparate visual concepts into composite figures. When theoretical phenomena have distinct dimensions, present the directly measured physical aspect visually (LOS vs NLOS geometry) and explain the underlying phase/interference phenomena in fluid, qualitative analytical narrative without introducing unmeasured domain diagrams.
+    - Maintain gapless sequential figure numbering across all subsequent figures in the chapter, synchronizing all text callouts and physical image filenames in `proposal/images/` 1:1. Bab 2 maintains exactly 9 sequential figures (Gambar 2.1 to Gambar 2.9).
 
 74. **Fluid Narrative Phrasing & In-Sentence Colon Prohibition (Pola 64)**:
     - **Anti-Parenthetical Insertion Invariant**: Never embed parenthetical explanatory clauses (such as `(maupun...)` or alternative phrasing) inside the subject or main clause of a sentence. Integrate both components into a fluid, unified subject structure (e.g. `Kondisi tersebut menyebabkan sinyal interogasi dari antena *reader* maupun respons hamburan balik dari *tag* merambat melalui...`).
