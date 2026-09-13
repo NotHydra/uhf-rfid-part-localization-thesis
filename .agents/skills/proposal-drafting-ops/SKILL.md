@@ -158,7 +158,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     Strictly prohibit using the following 4 English phrases in Indonesian manuscript text:
     - `open bay` -> use `tata letak terbuka`, `ruang kerja terbuka`, or `area lantai produksi terbuka`.
     - `engineering constraints` -> use `batasan fisik operasional` or `kendala teknis`.
-    - `overhead gantry crane` -> use `derek jembatan (*crane*)` or `lintasan derek angkat`.
+    - `overhead gantry crane` -> use `derek`, `lintasan operasi derek`, or `ruang operasi derek`; strictly purging `derek jembatan (*crane*)` and `(*crane*)`.
     - `mutual coupling` -> use `kopling medan dekat` or `interaksi medan dekat antar-*tag*`.
 
 36. **Tag Carrier Physical Ground Truth & Typography (Pola 26)**:
@@ -188,10 +188,43 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Paragraph 3: System deliverables (continuous 2D $(x,y)$ coordinates, location freshness/retention tracking, and real-time Vue.js/Inertia.js web dashboard).
 
 42. **Multi-Atomic Commit Governance (Pola 32)**:
-    When executing git commits for multifaceted tasks, strictly organize changes into multiple atomic commits rather than a single squash commit:
-    - Separate specific subchapter textual refactoring from broad manuscript-wide terminology sweeps.
-    - Keep DOX contracts, skill documentation, and automated verification linters in a distinct governance commit.
-    - Ensure every commit has a clear Conventional Commits message (`refactor(...)`, `docs(...)`, etc.) and leaves the repository in a clean, passing verification state.
+    - **Strict Manual User Command Gate**: Autonomous agents are strictly prohibited from executing `git commit` on behalf of the user unless the user explicitly and unambiguously commands `commit` in the current chat turn. Automated review hooks, stop hooks, or artifact approvals (`RequestFeedback: true` auto-approvals) DO NOT constitute permission to commit. Agents may stage changes or prepare diffs, but must leave commits exclusively to direct user command.
+    - When executing git commits upon explicit user instruction, strictly organize changes into multiple atomic commits rather than a single squash commit:
+      - Separate specific subchapter textual refactoring from broad manuscript-wide terminology sweeps.
+      - Keep DOX contracts, skill documentation, and automated verification linters in a distinct governance commit.
+      - Ensure every commit has a clear Conventional Commits message (`refactor(...)`, `docs(...)`, etc.) and leaves the repository in a clean, passing verification state.
+
+43. **Typography and Casing of `area *pre-machining*` (Pola 33)**:
+    In all proposal manuscript body text, tables, figure captions, image alt text, and flowchart node strings, `"area *pre-machining*"` must be written in lowercase with foreign italics (or capitalized as `"Area *pre-machining*"` strictly when starting a sentence). Plain capitalized `"Area Pre-Machining"` is strictly prohibited in manuscript text. The registered Indonesian thesis working title in quotation marks remains the sole permitted exception.
+
+44. **Hardware Enclosure & Edge Computing Diction Simplicity (Pola 34)**:
+    Do not use overly dense, synthetic, or awkward jargon to describe hardware enclosures or single board computers:
+    - Replace `"sasis aluminium industri"` or `"sasis terproteksi"` with simple, accessible terms: `"perangkat"` or `"di dalam perangkat"`.
+    - Simplify Single Board Computer mentions from bloated formulations like `"kebutuhan unit komputer mini eksternal (*Single Board Computer* / SBC)"` to direct, concise phrasing: `"kebutuhan unit *Single Board Computer* (SBC)"`.
+
+45. **Multi-Chapter Terminology Sweep Protocol (Pola 35)**:
+    When user feedback introduces a terminology change or stylistic correction, never restrict the update to the subchapters touched in the previous turn. Always execute a repository-wide grep sweep across ALL 20 proposal subchapters (Bab 1, Bab 2, Bab 3), chapter index files, and DOX contracts.
+    Enforce universal bans across the manuscript:
+    - `benda kerja` -> `*part*` / `part`
+    - physical `komponen` -> `*part*` / `part` (preserve `komponen` only for software/hardware modules or budget items)
+    - `bengkel` / `lantai bengkel` -> `lantai produksi` / `fasilitas manufaktur`
+    - `lanyard`, `tali strap`, `kantong pembawa`, `kantong polimer` -> `Media Kartu Gantung (*Part-Associated Tag Carrier*)` and `Kawat Pengikat Fleksibel`
+    - `basis data` -> `*database*`
+    - No mentions of Machine Learning in the proposal manuscript (including Chapter 3 conclusions).
+
+46. **Crane Simplification and Redundant Parenthetical Purging (Pola 36)**:
+    - Purge `derek jembatan (*crane*)` and `(*crane*)` in favor of direct, natural terms: `derek`, `lintasan operasi derek`, or `ruang operasi derek`.
+    - Purge redundant English glosses in parentheses when the Indonesian concept is already established (e.g., purge `(*all-in-one edge computing device*)`, `(*anchors*)`, `(*anchor nodes*)`, `(*local buffering* berbasis SQLite)`, `(*FIFO replay*)`).
+    - Avoid repetitive, stiff shop-floor phrases: use `area produksi terbuka` (not `area lantai produksi terbuka`), `lingkungan produksi` (not `lingkungan lantai produksi`), and `area produksi pabrik` (not `lantai produksi pabrik`).
+    - Remove unnecessary parentheses around numbers/clauses (e.g., `hingga lebih dari $20\text{ dB}$` instead of `(hingga lebih dari $20\text{ dB})`).
+    - Keep Chapter 2 conceptually focused without dumping Chapter 3 implementation details (such as antenna mounting elevations or non-existent subchapter cross-references).
+
+47. **Factory Environment Diction, Tag Carrier Labels & Hardware Trim (Pola 37)**:
+    - Consistently use `lingkungan produksi` for the shop-floor / factory environment (purging `lingkungan manufaktur` and `lantai produksi manufaktur`).
+    - Standardize the two thermal stickers on the *part-associated tag carrier* as `stiker label *Disassembly* dan *Work Order*`.
+    - Trim redundant adjectives from hardware model identifiers (e.g., `tiga unit antena Chainway Ant-RC05`, purging redundant `terarah` before antenna model name).
+    - Spell out full English acronyms on first occurrence in narrative: `*Message Queuing Telemetry Transport* (MQTT)`.
+    - In Chapter 2 (Subchapter 2.3), prune micro parameter formulaic clauses (such as `($\Delta t = 2 - 3\text{ detik}$)`) from general IoT middleware descriptions, delegating specific parameter values to Subchapter 2.5 and Chapter 3.
 
 ---
 

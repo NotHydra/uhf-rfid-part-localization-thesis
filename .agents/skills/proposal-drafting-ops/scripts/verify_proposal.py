@@ -52,9 +52,23 @@ prohibited_global = [
     "(*posisi aktif*)",
     "(*peringatan oklusi",
     "(*terverifikasi aktif*)",
+    "benda kerja",
+    "sasis",
+    "lanyard",
+    "kantong pembawa",
+    "bengkel",
+    "basis data",
+    "derek jembatan",
+    "(*crane*)",
+    "(*anchors*)",
+    "(*anchor nodes*)",
+    "(*all-in-one",
+    "(*fifo replay*)",
+    "area lantai produksi terbuka",
+    "lingkungan manufaktur",
+    "lantai produksi manufaktur",
 ]
 prohibited_bab2 = [
-    "benda kerja",
     "antena pengindera",
     "lantai kerja",
     "penalti bobot",
@@ -67,20 +81,26 @@ for file_path in md_files:
     if "AGENTS.md" in file_path:
         continue
     with open(file_path, "r", encoding="utf-8") as f:
-        content = f.read().lower()
+        raw_text = f.read()
+    raw_lines = raw_text.splitlines()
+    content = raw_text.lower()
     for term in prohibited_global:
         if term in content:
-            lines = content.splitlines()
-            for line_idx, line in enumerate(lines):
-                if term in line:
+            for line_idx, line in enumerate(raw_lines):
+                if term in line.lower():
                     prohibited_found.append((file_path, line_idx + 1, term, line.strip()))
     if re.search(r'[/\\]2\.\d+_', file_path) or "BAB_2.md" in file_path:
         for term in prohibited_bab2:
             if term in content:
-                lines = content.splitlines()
-                for line_idx, line in enumerate(lines):
-                    if term in line:
+                for line_idx, line in enumerate(raw_lines):
+                    if term in line.lower():
                         prohibited_found.append((file_path, line_idx + 1, f"[Bab 2 Strict] {term}", line.strip()))
+    # Check for plain capitalized "Area Pre-Machining" outside the locked thesis title
+    for line_idx, raw_line in enumerate(raw_lines):
+        if '"rancang bangun sistem lokalisasi' in raw_line.lower():
+            continue
+        if "Area Pre-Machining" in raw_line:
+            prohibited_found.append((file_path, line_idx + 1, "Plain capitalized 'Area Pre-Machining'", raw_line.strip()))
 
 if prohibited_found:
     print(f"FAILED: Found mentions of prohibited terms:")
