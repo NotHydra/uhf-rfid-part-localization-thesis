@@ -79,6 +79,16 @@ prohibited_global = [
     "pencilan",
     "sudut datang sinyal",
     "sudut kedatangan sinyal",
+    "sarat",
+    "oklusi",
+    "usang",
+    "temporer",
+    "domain kerja",
+    "jendela berjalan",
+    "estimasi sintetik",
+    "koordinat semu",
+    "posisi semu",
+    "sorotan utama berkas",
 ]
 prohibited_bab2 = [
     "antena pengindera",

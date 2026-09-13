@@ -312,6 +312,30 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Strictly avoid using ambiguous angle phrases such as `sudut datang sinyal` or `sudut kedatangan sinyal` in manuscript narrative, as they create confusion with Angle of Arrival (AoA) localization techniques that require phased antenna arrays.
     - Substitute with physically precise terms: `orientasi fisik antena *tag*` (for swinging tag carriers) and `keragaman spasial arah cakupan antena (*spatial diversity*)` (for geometric antenna placement).
 
+68. **Metaphorical Term "Sarat" Avoidance & Natural Narrative Phrasing (Pola 58)**:
+    - Strictly avoid the literary/metaphorical adjective `sarat` (e.g., `sarat dengan fluktuasi sinyal`, `sarat gangguan sinyal`, `sarat pantulan`). Substitute with objective, measured engineering expressions: `memiliki fluktuasi tinggi akibat`, `dengan tingkat gangguan sinyal tinggi`, `dengan intensitas gangguan sinyal yang tinggi`, or `memiliki banyak pantulan`.
+    - Strictly avoid embedding redundant mechanical explanations into long, nested parenthetical clauses (such as `(*20% truncated mean* dengan mengeliminasi 20% nilai teratas dan 20% nilai terbawah serta menyisakan 60% sampel tengah)`). Formulate such algorithmic mechanics into elegant, free-flowing standalone narrative sentences.
+
+69. **Jargon & Metaphor Elimination & Operational Threshold Modesty (Pola 59)**:
+    - Strictly eliminate medical/specialist jargon `oklusi` in favor of natural accessible terms: `terhalang sementara`, `halangan fisik sementara`, `sinyal terhalang sementara`, or `halangan fisik logam`.
+    - Strictly eliminate `usang` in status management descriptions in favor of `retensi koordinat` or `perkiraan batas toleransi penahanan posisi`.
+    - Strictly eliminate loanword `temporer` in favor of standard Indonesian `sementara` or `untuk sementara waktu`.
+    - Strictly eliminate abstract `domain kerja` in favor of concrete `rentang batas fisik area kerja efektif bersih`.
+    - Strictly eliminate literal `jendela berjalan` in favor of standard technical `interval *sliding window*` or `interval waktu observasi`.
+    - Strictly eliminate `estimasi sintetik`, `koordinat semu`, and `posisi semu` in favor of `perhitungan koordinat baru dengan data yang tidak lengkap guna menghindari lonjakan galat posisi`.
+    - Strictly eliminate `sorotan utama berkas antena` in favor of `area pancaran utama antena` or `cakupan radiasi terarah`.
+    - Academic Modesty for Operational Thresholds: Numerical parameters (such as $\Delta t = 2 - 3\text{ detik}$, $\alpha = 20\%$, $30\text{ detik}$ retention, and $120\text{ detik}$ timeout) must always be framed as preliminary design estimates subject to empirical evaluation and adjustment during field trials.
+
+70. **Standardized Mathematical Formula Definition Format (Pola 60)**:
+    - Every display math equation (`$$ ... $$`) across Chapters 2 and 3 must define all constituent symbols and parameters immediately below it using a clean, standardized bulleted list:
+      ```markdown
+      $$[FORMULA]$$
+      di mana:
+      - $symbol_1$ adalah [penjelasan singkat dan satuan];
+      - $symbol_2$ adalah [penjelasan singkat dan satuan];
+      ```
+    - Maintain consistent indentation, semicolons on list items, and a period on the final item.
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
@@ -320,6 +344,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 - **Zero ASCII Control Characters**: Never allow invisible ASCII control characters (`ord(c) < 32` except `\n` and `\r`) in LaTeX or markdown text, as they corrupt linters and markdown parsers.
 - Use commas as Indonesian decimal separators in regular text where appropriate, but maintain clean standard LaTeX notation (e.g., `13{,}069\text{ m}`).
 - Vectors and matrices must use bold notation (e.g., $\mathbf{p} = [x, y]^T$, $\mathbf{A}\mathbf{p} = \mathbf{b}$).
+- **Standardized Definition Format**: Always include a standardized bulleted definition list immediately following every display formula.
 - **Engineering Contribution Scoping**:
   Focus theoretical formulations on the engineering object and system contributions (continuous 2D localization, deterministic LDPL trilateration solver using Linear Least Squares / LLS, distance estimation, sliding time-window aggregation with Truncated Mean Filtering, and residual validation gates).
   Do NOT include generic textbook RF propagation formulas (such as Friis transmission or monostatic radar equations) or standard protocol flowcharts (such as Gen2 ALOHA Q-algorithm state charts); summarize standard background concepts in concise, fluid narrative prose.
