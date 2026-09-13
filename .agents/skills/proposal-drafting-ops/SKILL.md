@@ -191,6 +191,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - **Strict Manual User Command Gate (`git add` and `git commit`)**: Autonomous agents are strictly prohibited from executing `git add` or `git commit` on behalf of the user unless the user explicitly and unambiguously commands `git add` or `commit` in the current chat turn. Automated review hooks, stop hooks, or artifact approvals (`RequestFeedback: true` auto-approvals) DO NOT constitute permission to stage or commit. All modifications and newly created files must remain strictly in the unstaged working tree / untracked files until the user explicitly commands to stage them.
     - When executing git commits upon explicit user instruction, strictly organize changes into multiple atomic commits rather than a single squash commit:
       - Separate specific subchapter textual refactoring from broad manuscript-wide terminology sweeps.
+      - For multi-chapter proposal audits and sweeps, organize commits into clean chapter-level atomic commits (e.g. separate commits for Bab 1, Bab 2, Bab 3, and governance/linting).
       - Keep DOX contracts, skill documentation, and automated verification linters in a distinct governance commit.
       - Ensure every commit has a clear Conventional Commits message (`refactor(...)`, `docs(...)`, etc.) and leaves the repository in a clean, passing verification state.
 
@@ -243,6 +244,23 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 50. **Problem-Grounded Scientific Justification Prior to Architectural Mitigation (Pola 40)**:
     - Every architectural mitigation mechanism (e.g., Redis caching for deduplication, SQLite local buffering, sliding-window truncated mean filtering, validation gates) must be introduced by first articulating and substantiating the root physical or network failure mode using reputable scientific citations.
     - The narrative must frame the engineering solution as a direct, evidence-based response to proven industrial/physical phenomena (such as RF multipath reflections, burst telemetry packet storms, or shop-floor connectivity dropouts), never presenting solutions in a vacuum or as arbitrary design choices.
+
+51. **Clean Theoretical Table Design & Post-Table Analytical Exposition (Bab 2) (Pola 41)**:
+    - Comparative or theoretical review tables in Chapter 2 must remain clean, concise, and focused on core comparative technical parameters/attributes.
+    - Strictly avoid embedding dense narrative analysis columns (such as `Analisis Karakteristik Teknis`) inside table cells.
+    - Dissecting trade-offs, engineering implications, and detailed technical rationale must be developed in depth within dedicated analytical paragraphs immediately following the table.
+
+52. **Universal Elimination of Redundant Parenthetical Glosses across Proposal Chapters (Pola 42)**:
+    - Thoroughly eliminate unnecessary English glosses in parentheses (`(*...*)`) throughout Bab 1, Bab 2, and Bab 3 whenever clear Indonesian academic terms are available (e.g., `surat perintah kerja`, `waktu tunggu mesin`, `kondisi diam`, `pabrik cerdas`, `celah penelitian`, `komputasi awan`, `braket penjepit kaku`, `keragaman sudut kedatangan sinyal`, `catatan audit permanen`, `galat estimasi ekstrem`, `kondisi terburuk`).
+    - Reserve parentheses exclusively for official acronym introductions on first occurrence (e.g., *Electronic Product Code* (EPC), *Received Signal Strength Indicator* (RSSI), *Message Queuing Telemetry Transport* (MQTT)) or use plain italics directly for terms without established Indonesian equivalents (*backscatter*, *firmware*, *broker*).
+
+53. **Transformation of Rigid Bulleted Lists into Fluid Thematic Narrative (Pola 43)**:
+    - Strictly avoid presentation-style numbered lists with bold subheadings and colons (`1. **Judul**: ...`) in proposal prose (specifically in Subchapters 1.2, 1.5, 1.6, and theoretical reviews).
+    - Transform rigid bullet enumerations into cohesive, multi-sentence academic narrative paragraphs structured by theme, utilizing organic transition phrases and logical topic sentences.
+
+54. **Harmonized Terminology in Mermaid Flowchart & Sequence Diagrams (Pola 44)**:
+    - Node text, branch conditions, and connection labels in Mermaid flowcharts and sequence diagrams must strictly align with the Indonesian academic terminology used in narrative prose (e.g., `Duplikat (Pesan Berulang)`, `Proyeksi Pembatas Spasial`, `Uji Stres Kepadatan Multi-Tag`).
+    - Avoid leaving raw English words or half-translated hybrid phrases inside diagram node labels when established Indonesian terms are used in the text.
 
 ---
 
