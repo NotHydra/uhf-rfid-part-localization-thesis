@@ -357,6 +357,12 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - **Anti-Colon Listing in Sentence Prose Invariant**: Never use a colon `:` in the middle of a narrative sentence to introduce categories, classifications, or dual conditions (such as `...merambat melalui dua kategori lintasan:`). Structure the sentence with fluid connective conjunctions (e.g. `...merambat melalui lintasan langsung (*Line-of-Sight* atau LOS) sekaligus menempuh berbagai lintasan pantulan (*Non-Line-of-Sight* atau NLOS)...`).
     - **Diction & Calque Hygiene**: Strictly avoid `di mana` as a relative pronoun; replace informal mathematical abbreviations like `($\text{Re}$ vs $\text{Im}$)` with formal Indonesian academic descriptions (`bidang kompleks dengan sumbu riil dan imajiner`); eliminate redundant foreign jargon glosses like `(*propagation delay*)` and `(*deep fading*)` when clear Indonesian explanations are provided.
 
+75. **Parameter-Grounded Visual Scoping & Defense Boundary Preservation (Pola 65)**:
+    - **Academic Defense Boundary Invariant**: Every figure included in theoretical literature reviews must align strictly with the sensing capabilities and processing boundaries of the proposed hardware/software architecture.
+    - Avoid introducing figures representing unmeasured signal features (e.g., carrier phase, complex phasor planes, AoA angle vectors, Doppler shifts, CSI amplitude-phase matrices) when the engineered system relies strictly on RSSI (scalar received power).
+    - **Qualitative Analytical Exposition**: Explain underlying physical mechanisms (such as wave phase difference and constructive/destructive interference) qualitatively in narrative prose to justify empirical signal fluctuations and preprocessing needs (such as sliding window and truncated mean filtering), without exposing the defense to questions on why unmeasured signal domains are visually diagrammed.
+    - **Figure Renumbering Invariant**: When a figure is eliminated or merged, renumber all subsequent figures without gaps, maintaining exact 1:1 alignment between text callouts, captions, and image filenames in `proposal/images/`. Bab 2 strictly maintains 9 sequential figures (Gambar 2.1 to Gambar 2.9).
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
