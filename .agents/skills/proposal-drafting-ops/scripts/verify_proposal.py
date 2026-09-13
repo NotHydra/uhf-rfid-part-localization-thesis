@@ -75,6 +75,10 @@ prohibited_global = [
     "pipa pemrosesan spasial",
     "tabrakan medan",
     "tabrakan gelombang",
+    "armada",
+    "pencilan",
+    "sudut datang sinyal",
+    "sudut kedatangan sinyal",
 ]
 prohibited_bab2 = [
     "antena pengindera",

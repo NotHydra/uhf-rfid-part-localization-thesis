@@ -291,6 +291,27 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Beware of substring collisions where a prohibited term (e.g., `basis data`) is embedded inside a legitimate Indonesian word (e.g., `berbasis data`).
     - Actively avoid writing the sequence `basis data` in any form; substitute with precise academic alternatives such as `berdasarkan pengukuran fisik di lapangan`, `berdasarkan data observasi`, or `berorientasi data`.
 
+61. **Purging "Armada" in Workshop Context (Pola 51)**:
+    - Do not use the word `armada` (which carries mass-transport or military fleet connotations) to describe material handling vehicles in a workshop setting. Use `unit *forklift*`, `*forklift*`, or `pergerakan *forklift*`.
+
+62. **Permitting Standard Foreign Technical Terms (Pola 52)**:
+    - Standard foreign technical terms such as `*sliding window*` and `*Log-Distance Path Loss* (LDPL)` should be used directly in italics without forcing awkward or rigid literal translations.
+
+63. **De-cluttering Micro-Implementation Details from Chapter 2 (Pola 53)**:
+    - Theoretical discussions in Chapter 2 must remain at the conceptual signal processing and architectural module level. Exclude granular micro-implementation details (such as specific SQL table names like `raw_rfid_observations`, Redis TTL seconds, internal HTTP REST routes like `POST /api/v1/spatial/...`, or specific UI framework bindings), delegating them to Chapter 3.
+
+64. **Physical and Operational Rationale for System Time Thresholds (Pola 54)**:
+    - When explaining time thresholds in the manuscript (such as 30s for retained status and 120s for unobserved status), ground them in tangible physical and shop-floor operational realities (e.g. 5–20s typical line-of-sight blockage during forklift maneuvers, avoiding UI flickering; 2 minutes exceeding any momentary occlusion to confirm material transport outside the bay).
+
+66. **Theoretical Claim Citation Grounding & Engineering Intent Tone (Pola 56)**:
+    - Every theoretical, mathematical, or comparative algorithmic claim (such as computational complexity, determinism, or convergence properties of closed-form Linear Least Squares vs iterative optimization) must be explicitly grounded with authoritative primary literature citations (e.g., Stefanoni dkk., 2025, pp. 5–8).
+    - Avoid leaving comparative algorithmic advantages as bare, ungrounded assertions that read like speculative author claims.
+    - Pair theoretical grounding with *engineering intent tone* (stating the design purpose and anticipated operational performance rather than asserting unverified absolute superiority before empirical testing).
+
+67. **AoA Terminology Avoidance & Physical Precision (Pola 57)**:
+    - Strictly avoid using ambiguous angle phrases such as `sudut datang sinyal` or `sudut kedatangan sinyal` in manuscript narrative, as they create confusion with Angle of Arrival (AoA) localization techniques that require phased antenna arrays.
+    - Substitute with physically precise terms: `orientasi fisik antena *tag*` (for swinging tag carriers) and `keragaman spasial arah cakupan antena (*spatial diversity*)` (for geometric antenna placement).
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
