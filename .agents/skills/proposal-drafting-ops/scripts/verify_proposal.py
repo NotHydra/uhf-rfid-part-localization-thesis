@@ -114,7 +114,6 @@ prohibited_bab2 = [
     "ruang kerja palet",
     "status bendera",
     "bersaing pada putaran",
-    "secara ekstrem",
     "residu matriks",
 ]
 

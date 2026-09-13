@@ -385,7 +385,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
       - `residu` -> replace with engineering precision: `galat sisa`, `selisih aljabar linear`, or `penyimpangan jarak geometris`.
       - `rintangan` -> replace obstacle-race diction with factory environment terminology: `objek penghalang` or `halangan fisik`.
       - `melayani` -> replace consumer service calque of *serving* with computational verbs: `memproses`, `menjalankan`, or `mengeksekusi`.
-    - **Anti-Sensationalism**: Purge hyperbolic or dramatic terms like `ekstrem`; replace with measured, objective data terms: `anomali nilai`, `sampel terluar`, `lonjakan fluktuasi sinyal`, or `data yang menyimpang tajam`.
+    - **Statistical & Physical Outlier Terminology**: The word `ekstrem` is explicitly permitted for describing statistical distributions, signal fluctuations, or physical operating conditions (e.g. `nilai ekstrem`, `secara ekstrem`, `fluktuasi ekstrem`, `galat ekstrem`), while `pencilan` remains strictly purged.
     - **De-Jargonization to Grounded Physics**:
       - Avoid stacking abstract theoretical physics terms (`fase`, `orde`, `pemantul`) in summary clauses; express physical effects directly as shifts in wave combination patterns across centimeter scales.
       - Avoid `sudut datang` (*angle of arrival*) to prevent confusion with AoA positioning methods; express as tag antenna orientation and alignment of antenna faces.
