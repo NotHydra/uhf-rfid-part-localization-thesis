@@ -399,8 +399,22 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - **Direct Engineering Impact Formulation**: Connect wave interference phenomena directly to the observable variable measured by the hardware (RSSI):
       - Constructive wave combination $\to$ artificial increase in received signal power (`meningkatkan daya sinyal terima secara semu`).
       - Destructive wave combination $\to$ sharp/extreme drop in received signal power (`menurunkan daya sinyal terima secara ekstrem` or `secara tajam`).
-      - Purge ambiguous phase-shift jargon like `akibat pergeseran fase gelombang` in favor of standard physical multipath terminology: `akibat interferensi lintasan jamak (*multipath*)`.
     - **Mathematical Proportionality**: In engineering methodology writing, present linear algebra systems directly in standard matrix form $\mathbf{A}\mathbf{p} = \mathbf{b}$ and cite primary literature derivations; avoid pedestrian step-by-step quadratic algebra elimination and omit unnecessary 3D slant-range elevation derivations when reader antennas are mounted at uniform elevation.
+
+80. **Subchapter 2.1 Structural Invariant (Pola 80)**:
+    - **Lean 3-Part Structure**: Subchapter 2.1 (*Penelitian Terdahulu*) consists strictly of:
+      1. Exactly 1 introductory paragraph introducing Tabel 2.1 directly (`"...disajikan pada Tabel 2.1."`).
+      2. Tabel 2.1 with exactly 5 canonical columns (`No.`, `Peneliti/Sumber`, `Fokus Kajian`, `Metode/Temuan Utama`, `Keterkaitan dengan Penelitian`) and exactly 5 literature rows (Stefanoni dkk., 2025; Tong dkk., 2018; Cannizzaro dkk., 2020; Shi dkk., 2020; Zhang dkk., 2021). A 6th row or arbitrary extra rows are strictly prohibited.
+      3. Exactly 1 closing synthesis paragraph formulating the distinct research gap resolved by the thesis system.
+    - Avoid preliminary narrative summaries or bullet points before the table.
+
+81. **Cross-Chapter Deduplication & Procedural Scoping (Subbab 3.3 vs Subbab 3.6) (Pola 81)**:
+    - **Procedural Scoping in Subchapter 3.3**: Subchapter 3.3 (*Prosedur Pelaksanaan*) owns technical data processing workflows (3.3.1) and system testing/evaluation procedures (3.3.2) only.
+    - **Zero Schedule Duplication**: Do NOT duplicate the project timeline calendar, weekly task allocations, or milestone summaries in Subchapter 3.3; all chronological schedule details belong exclusively to Subchapter 3.6 (*Rencana Jadwal Proyek* / Tabel 3.5 & Gambar 3.6).
+
+82. **Academic Relevance Hygiene (No Meta-Commentary in Subchapter 1.6) (Pola 82)**:
+    - Subchapter 1.6.2 (*Relevansi dengan Pengembangan Akademik*) must focus purely on genuine scientific, technical, and pedagogical contributions of the engineered system (e.g. applied IIoT research, empirical comparative evaluation).
+    - Meta-commentary regarding authorial bibliographic compliance (such as citing $\ge 2018$ Gold Open Access literature) does NOT constitute a system contribution and is strictly prohibited from being listed as an academic project relevance.
 
 ---
 
