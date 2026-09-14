@@ -434,6 +434,22 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - In proposal chapters, strictly avoid locking rigid pass/fail target percentages ($\ge 98\%$) and absolute latency cutoffs ($< 4\text{ detik}$); frame them as empirical evaluations of protocol completeness and real-time update responsivity.
     - For spatial error, relax rigid pass/fail boundaries (such as $\text{MAE} \le 1{,}5\text{ m}$) into empirical evaluations of proximity to physical pallet dimensions ($\pm 1 \times 1\text{ m}$) within visual Line-of-Sight (Option B).
 
+87. **Direct Standard Technical Terms & Calque Purge (Pola 87)**:
+    - Adopsi langsung istilah teknis internasional yang telah mapan dalam cetak miring (*italics*), seperti `*tag quieting*`, `*sliding window*`, dan `*modulated backscatter*`.
+    - Dilarang keras menggunakan terjemahan harfiah kaku (*calque*) yang diikuti oleh kurung bahasa Inggris redundan, seperti `peredaman respons *tag* (*tag quieting*)` atau `dibungkam sementara`.
+
+88. **Paper-Specific Benchmark/Scenario Label Purge (Pola 88)**:
+    - Dalam tinjauan pustaka (Subbab 2.1) dan tinjauan teori, dilarang menyerap label skenario pengujian internal atau kode lingkungan milik paper pihak ketiga yang tidak didefinisikan secara mandiri dalam naskah kita (seperti `(*Environment B*)`, `Environment A`, `Scenario 1`, `Room 302`).
+    - Gantikan dengan penjelasan substantif karakteristik fisik lingkungan nyata (misalnya: `fasilitas industri manufaktur berdensitas logam tinggi`).
+
+89. **Micro-Parameter & Protocol State De-complexification (Pola 89)**:
+    - Pada tabel tinjauan pustaka, teks narasi umum, dan prosedur makro, hindari mencantumkan parameter mikro internal protokol atau status transisi mesin kondisi (seperti `Sesi S1`, `Sesi $S_1$`, `parameter awal $Q = 5$`, `transisi status inventarisasi $A \to B$`, atau `slot waktu`).
+    - Fokuskan penjelasan pada prinsip fungsional dan dampaknya terhadap sistem (misalnya: `mekanisme *tag quieting* guna mencegah tabrakan sinyal radio dan kejenuhan kanal komunikasi`).
+
+90. **Anti-Semicolon & Anti-Colon Clause Splitting Invariant (Pola 90)**:
+    - Dilarang menggunakan tanda titik dua (`:`) atau titik koma (`;`) di tengah kalimat untuk memecah klausa atau memperkenalkan perincian/formula inline.
+    - Satukan klausa menggunakan konjungsi penghubung alami formal (`yang mencakup`, `melalui perumusan`, `melalui persamaan`, `dengan rentang`) atau pisahkan menjadi dua kalimat naratif yang utuh dan mandiri.
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
