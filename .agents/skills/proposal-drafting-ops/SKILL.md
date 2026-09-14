@@ -448,6 +448,33 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Penjelasan simbol, variabel, parameter, konstanta, dan satuan fisik pada setiap persamaan matematika (`$$ ... $$`) wajib diuraikan secara mengalir dalam bentuk paragraf naratif akademis yang kohesif langsung di bawah persamaan terkait.
     - Dilarang keras menggunakan format daftar berbutir vertikal di bawah frasa `di mana:` (seperti `di mana:` yang diikuti oleh `- $simbol$ adalah ...;`). Pola ini secara tegas menggantikan aturan penulisan rumus berbasis daftar butir (Pola 60 terdahulu).
 
+92. **Atomic Technology Separation Invariant (Pola 92)**:
+    - Dalam tabel kebutuhan perangkat lunak (seperti Tabel 3.3), setiap teknologi, sistem operasi, bahasa pemrograman, *framework*, antarmuka pengguna/CSS, atau SDK wajib dipisahkan menjadi baris atomik tersendiri dengan fungsi spesifiknya masing-masing.
+    - Dilarang keras menggabungkan beberapa teknologi ke dalam satu baris (misal: "Ubuntu 24.04 LTS & Android 13", "PHP 8.4 & Laravel 13", "Python 3.12 & FastAPI", "Vue.js 3, Inertia.js, & Tailwind CSS", "Android SDK 34 & Kotlin 2.0").
+    - Kolom versi/spesifikasi digabung langsung ke kolom nama perangkat lunak, menghasilkan struktur tabel 3 kolom yang ramping: `No.`, `Perangkat Lunak`, dan `Fungsi dalam Sistem`.
+
+93. **Lean Table Subchapter Conclusion Invariant (Pola 93)**:
+    - Subbab yang menyajikan tabel inventaris sumber daya (Subbab 3.5) maupun matriks jadwal (Subbab 3.6) tidak boleh ditutup dengan paragraf kesimpulan pengisi (*filler*) generik (seperti ringkasan Docker Compose, manajemen paket, atau penegasan ulang komitmen jadwal).
+    - Subbab harus diakhiri secara bersih, profesional, dan definitif langsung pada tabel terkait.
+
+94. **Two-Column Symmetrical Flowchart & Draw.io Preservation Invariant (Pola 94)**:
+    - Diagram alir penelitian pada Subbab 3.2 mengadopsi tata letak dua kolom simetris yang dihubungkan dengan konektor lingkaran satu halaman (*on-page connector* `A`), simpul keputusan (*decision diamond*) "Hasil Valid?", serta simpul akhir "Selesai", mengacu pada format referensi format ITK (00000000, Gambar 3.2).
+    - Setiap simpul proses berbentuk persegi panjang yang mencantumkan nama tahapan beserta cakupan lingkup dalam tanda kurung.
+    - Berkas sumber diagram vektor wajib dibuat dan dipelihara dalam XML Draw.io yang valid pada `proposal/research.drawio`, dengan ekspor gambar pada `proposal/research.png`, serta dirender ulang menggunakan Mermaid pada naskah markdown.
+    - Teks naskah Subbab 3.2 menyajikan deskripsi tahapan secara berurutan tanpa sub-heading bernomor (`3.2.1`/`3.2.2`), dan mendelegasikan diagram alir teknis pemrosesan data RFID ke Subbab 3.3.1 (Gambar 3.2).
+
+95. **Coaxial Cable Uniform Length Constraint (Pola 95)**:
+    - Panjang kabel koaksial RF penghubung *reader* ke antena Ant-RC05 ditetapkan seragam secara pasti sepanjang $5\text{ m}$ ($50\ \Omega$, TNC ke SMA).
+    - Dilarang keras mencantumkan opsi panjang ganda atau alternatif arbitrer (seperti $10\text{ m}$) pada Bill of Materials (Tabel 3.2) maupun naskah narasi.
+
+96. **Lean Monthly Schedule Matrix Invariant (Pola 96)**:
+    - Matriks jadwal pelaksanaan proyek (Tabel 3.4) disajikan secara ringkas dan padat mengacu pada gaya format referensi: tepat 1 paragraf naratif pengantar langsung diikuti tabel matriks datar (8 butir kegiatan utama) melintasi 5 bulan kalender (Juli–November 2026).
+    - Dilarang menyertakan baris header fase angka Romawi yang berlebihan, sub-kegiatan berjenjang yang terlalu granular, atau diagram *milestone* redundan yang menduplikasi rincian prosedur Subbab 3.3.
+
+97. **Pure BoM Scoping Invariant (Pola 97)**:
+    - Daftar kebutuhan bahan fisik dan perangkat keras (Tabel 3.2) hanya memuat komponen inti sistem lokalisasi (Chainway URA4, 3 Antena Ant-RC05, Tag On-Metal, Zebra TC21, Chainway R6, Tag Carrier & Kawat, dan Kabel Koaksial 5m).
+    - Mengeliminasi perangkat utilitas umum (meteran laser), komponen cadangan (beban dummy terminator), komponen pelengkap struktural umum (braket kolom), dan perkiraan biaya proyek (RAB).
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
