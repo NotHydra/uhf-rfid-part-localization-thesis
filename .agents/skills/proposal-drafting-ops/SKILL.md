@@ -468,7 +468,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Dilarang keras mencantumkan opsi panjang ganda atau alternatif arbitrer (seperti $10\text{ m}$) pada Bill of Materials (Tabel 3.2) maupun naskah narasi.
 
 96. **Lean Monthly Schedule Matrix Invariant (Pola 96)**:
-    - Matriks jadwal pelaksanaan proyek (Tabel 3.4) disajikan secara ringkas dan padat mengacu pada gaya format referensi: tepat 1 paragraf naratif pengantar langsung diikuti tabel matriks datar (8 butir kegiatan utama) melintasi 5 bulan kalender (Juli–November 2026).
+    - Matriks jadwal pelaksanaan proyek (Tabel 3.4) disajikan secara ringkas dan padat mengacu pada gaya format referensi: tepat 1 paragraf naratif pengantar langsung diikuti tabel matriks datar (12 butir kegiatan yang diselaraskan langsung dengan tahapan pada `proposal/research.drawio`) melintasi 5 bulan kalender (Juli–November 2026).
     - Dilarang menyertakan baris header fase angka Romawi yang berlebihan, sub-kegiatan berjenjang yang terlalu granular, atau diagram *milestone* redundan yang menduplikasi rincian prosedur Subbab 3.3.
 
 97. **Pure BoM Scoping Invariant (Pola 97)**:
