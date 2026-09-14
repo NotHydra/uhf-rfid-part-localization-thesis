@@ -326,15 +326,9 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Strictly eliminate `sorotan utama berkas antena` in favor of `area pancaran utama antena` or `cakupan radiasi terarah`.
     - Academic Modesty for Operational Thresholds: Numerical parameters (such as $\Delta t = 2 - 3\text{ detik}$, $\alpha = 20\%$, $30\text{ detik}$ retention, and $120\text{ detik}$ timeout) must always be framed as preliminary design estimates subject to empirical evaluation and adjustment during field trials.
 
-70. **Standardized Mathematical Formula Definition Format (Pola 60)**:
-    - Every display math equation (`$$ ... $$`) across Chapters 2 and 3 must define all constituent symbols and parameters immediately below it using a clean, standardized bulleted list:
-      ```markdown
-      $$[FORMULA]$$
-      di mana:
-      - $symbol_1$ adalah [penjelasan singkat dan satuan];
-      - $symbol_2$ adalah [penjelasan singkat dan satuan];
-      ```
-    - Maintain consistent indentation, semicolons on list items, and a period on the final item.
+70. **Narrative Formula Description Invariant (Pola 91 - Supersedes Pola 60)**:
+    - Every display math equation (`$$ ... $$`) across Chapters 2 and 3 must define all constituent symbols, parameters, and physical units directly in cohesive, fluid academic narrative paragraphs immediately following the equation.
+    - Strictly prohibit using vertical bulleted definition lists under `di mana:` (e.g., `di mana:` followed by `- $simbol$ adalah ...;`).
 
 71. **Literature-Derived Authoritative Diagrams vs. Custom Diagram Prohibitions (Pola 61)**:
     - Never fabricate custom mock diagrams, synthetic drawings, or artificial Mermaid charts for foundational and theoretical concepts (such as geometric trilateration circle intersections, sliding time window overlapping time slices, multipath reflections) when peer-reviewed, authoritative diagrams exist in cited Gold Open Access literature.
@@ -450,6 +444,10 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Dilarang menggunakan tanda titik dua (`:`) atau titik koma (`;`) di tengah kalimat untuk memecah klausa atau memperkenalkan perincian/formula inline.
     - Satukan klausa menggunakan konjungsi penghubung alami formal (`yang mencakup`, `melalui perumusan`, `melalui persamaan`, `dengan rentang`) atau pisahkan menjadi dua kalimat naratif yang utuh dan mandiri.
 
+91. **Narrative Formula Description Invariant (Pola 91)**:
+    - Penjelasan simbol, variabel, parameter, konstanta, dan satuan fisik pada setiap persamaan matematika (`$$ ... $$`) wajib diuraikan secara mengalir dalam bentuk paragraf naratif akademis yang kohesif langsung di bawah persamaan terkait.
+    - Dilarang keras menggunakan format daftar berbutir vertikal di bawah frasa `di mana:` (seperti `di mana:` yang diikuti oleh `- $simbol$ adalah ...;`). Pola ini secara tegas menggantikan aturan penulisan rumus berbasis daftar butir (Pola 60 terdahulu).
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
@@ -458,7 +456,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 - **Zero ASCII Control Characters**: Never allow invisible ASCII control characters (`ord(c) < 32` except `\n` and `\r`) in LaTeX or markdown text, as they corrupt linters and markdown parsers.
 - Use commas as Indonesian decimal separators in regular text where appropriate, but maintain clean standard LaTeX notation (e.g., `13{,}069\text{ m}`).
 - Vectors and matrices must use bold notation (e.g., $\mathbf{p} = [x, y]^T$, $\mathbf{A}\mathbf{p} = \mathbf{b}$).
-- **Standardized Definition Format**: Always include a standardized bulleted definition list immediately following every display formula.
+- **Narrative Formula Description (Pola 91)**: Always explain formula variables, symbols, constants, and physical units in cohesive narrative paragraphs immediately following display equations; vertical bullet lists under "di mana:" are strictly prohibited.
 - **Engineering Contribution Scoping**:
   Focus theoretical formulations on the engineering object and system contributions (continuous 2D localization, deterministic LDPL trilateration solver using Linear Least Squares / LLS, distance estimation, sliding time-window aggregation with Truncated Mean Filtering, and residual validation gates).
   Do NOT include generic textbook RF propagation formulas (such as Friis transmission or monostatic radar equations) or standard protocol flowcharts (such as Gen2 ALOHA Q-algorithm state charts); summarize standard background concepts in concise, fluid narrative prose.

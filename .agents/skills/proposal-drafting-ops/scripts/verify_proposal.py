@@ -92,6 +92,7 @@ prohibited_global = [
     "koordinat semu",
     "posisi semu",
     "sorotan utama berkas",
+    "di mana:",
 ]
 prohibited_bab2 = [
     "antena pengindera",
