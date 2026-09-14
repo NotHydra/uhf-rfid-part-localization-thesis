@@ -416,6 +416,24 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Subchapter 1.6.2 (*Relevansi dengan Pengembangan Akademik*) must focus purely on genuine scientific, technical, and pedagogical contributions of the engineered system (e.g. applied IIoT research, empirical comparative evaluation).
     - Meta-commentary regarding authorial bibliographic compliance (such as citing $\ge 2018$ Gold Open Access literature) does NOT constitute a system contribution and is strictly prohibited from being listed as an academic project relevance.
 
+83. **In-Sentence Colon & Redundant Parenthetical Elimination (Pola 83)**:
+    - Never use a colon `:` in the middle of a narrative sentence to introduce items, classifications, or conditions. Structure sentences with fluid connective conjunctions.
+    - Eliminate redundant foreign glosses in parentheses like `(system verification)`, `(end-to-end latency)`, `(N ant = 3)`, and `(n, RSSI_0)` when the Indonesian or mathematical narrative is self-evident.
+
+84. **Shop-Floor Spatial Diction: Preferring "Area" over "Lantai" (Pola 84)**:
+    - Prefer natural spatial terms `area kerja`, `area produksi`, or `area pre-machining` rather than literal calques like `lantai produksi`. Strictly purge `lantai produksi` from manuscript prose.
+
+85. **De-Escalation of Network & Data Jargon (Pola 85)**:
+    - Replace `ingress` in narrative and Mermaid diagram labels with `penerimaan telemetri` / `layanan penerima telemetri`.
+    - Replace `paket telemetri` with `data telemetri` or `pesan telemetri`.
+    - Replace `populasi pengujian` with `kumpulan titik pengujian`.
+    - Replace `lapangan bergerak` with `perangkat bergerak` or `perangkat genggam`.
+    - Replace `ground truth` with `acuan aktual`.
+
+86. **Proposal Expectation Tone vs. Rigid Performance Metric Locking (Pola 86)**:
+    - In proposal chapters, strictly avoid locking rigid pass/fail target percentages ($\ge 98\%$) and absolute latency cutoffs ($< 4\text{ detik}$); frame them as empirical evaluations of protocol completeness and real-time update responsivity.
+    - For spatial error, relax rigid pass/fail boundaries (such as $\text{MAE} \le 1{,}5\text{ m}$) into empirical evaluations of proximity to physical pallet dimensions ($\pm 1 \times 1\text{ m}$) within visual Line-of-Sight (Option B).
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
@@ -446,18 +464,20 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 
 ## 5. Automated Proposal Verification Suite
 
-Always run the automated verification script before closing any proposal editing session:
+Always run the automated verification suite before closing any proposal editing session:
 
 ```bash
 python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py
+git diff --check
 ```
 
-The script verifies:
+The checks verify:
 1. **Control Characters**: Zero illegal ASCII control characters in any `.md` file.
 2. **Prohibited Vocabulary**: Zero occurrences of `antrean mesin` or `machine queue` in manuscript prose.
 3. **In-Text Citations Matching**: 100% of Harvard in-text citation patterns match entries in `DAFTAR_PUSTAKA.md` and registered directories in `reference/citation/`.
 4. **Single-Source Citation Invariant**: Zero multi-citations with semicolons (e.g., `(Sumber A; Sumber B)`) across manuscript text.
 5. **Mermaid Block Syntax**: Basic structural integrity of Mermaid code fences.
+6. **Whitespace Cleanliness**: Zero trailing whitespace errors via `git diff --check`.
 
 ---
 
@@ -466,4 +486,12 @@ The script verifies:
 When proposal content is authored or edited:
 1. Make all technical and textual modifications directly in the owning modular subchapters (`1.x`, `2.x`, `3.x`).
 2. Keep chapter entrypoints (`BAB_1.md`, `BAB_2.md`, `BAB_3.md`) focused strictly on the chapter title, opening orientation paragraph, and subchapter index.
-3. Run the verification script to guarantee manuscript integrity across all markdown files.
+3. Run the verification script and whitespace check to guarantee manuscript integrity across all markdown files.
+
+---
+
+## 7. Strict Manual Git Commit Gate
+
+- **Absolute Prohibition on Autonomous Commits**: Agents are strictly prohibited from running `git add` or `git commit` autonomously based on system review policies, stop-hook continuations, or inferred task completion.
+- **Human Explicit Command Invariant**: Git commits permanently record repository VCS history and require explicit, direct, unambiguous text instruction from the human user (e.g., "lakukan commit", "commit the changes", "git commit sekarang").
+- **Working Tree Preservation**: In the absence of an explicit human commit command, all modifications must remain in the working tree for user inspection.
