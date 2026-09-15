@@ -30,8 +30,6 @@ Kommey, B., Addo, E.O. dan Tamakloe, E., 2023. Systematic design and prototyping
 
 Mishra, B. dan Kertész, A., 2020. The Use of MQTT in M2M and IoT Systems: A Survey. *IEEE Access*, 8, pp.201071–201086. https://doi.org/10.1109/ACCESS.2020.3035849.
 
-Shi, W., Du, J., Cao, X., Yu, Y., Cao, Y., Yan, S. dan Ni, C., 2019. IKULDAS: An Improved kNN-Based UHF RFID Indoor Localization Algorithm for Directional Radiation Scenario. *Sensors*, 19(4), 968, pp.1–18. https://doi.org/10.3390/s19040968.
-
 Shi, Y., Shi, W., Liu, X. dan Xiao, X., 2020. An RSSI Classification and Tracing Algorithm to Improve Trilateration-Based Positioning. *Sensors*, 20(15), 4244, pp.1–17. https://doi.org/10.3390/s20154244.
 
 Stefanoni, M., Kovács, I., Sarcevic, P. dan Odry, Á., 2025. A Survey on the Main Techniques Adopted in Indoor and Outdoor Localization. *Electronics*, 14(10), 2069, pp.1–49. https://doi.org/10.3390/electronics14102069.
