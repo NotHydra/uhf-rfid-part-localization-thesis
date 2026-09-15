@@ -149,7 +149,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     Acknowledge the factory Main Gate reader canonically as **Electron HW-VX6346KL-V1** (interfaced via Python edge daemon on Mini-PC `traceability-hw-vx6346kl-v1-edge` for building presence / checkpoint tracking).
     - In the proposal manuscript, mention this device briefly and strictly in Subchapters 1.4 (Batasan Proyek) and 3.4.1 (Desain Arsitektur Sistem Terdistribusi) to provide complete industrial architecture context.
     - Every mention must be explicitly bounded as being **outside the thesis scope**, preserving 100% focus on continuous 2D localization in the Pre-Machining Area using the Chainway URA4.
-    - Never include the Electron HW-VX6346KL-V1 in the thesis Bill of Materials (Tabel 3.3) or project budget (Tabel 3.4).
+    - Never include the Electron HW-VX6346KL-V1 in the thesis Bill of Materials (Tabel 3.2) or project resource tables.
 
 34. **Undergraduate Thesis Boundary on Machine Learning (Pola 24)**:
     In Chapter 2 and the academic proposal manuscript, strictly prohibit mentions of Machine Learning algorithms or the broader industrial project repository (`kra-traceability-workspace`) in narrative conclusions. The academic thesis scope is 100% de-scoped to physical UHF RFID sensing, RF propagation in metal environments, and deterministic LDPL trilateration.
@@ -403,8 +403,8 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Avoid preliminary narrative summaries or bullet points before the table.
 
 81. **Cross-Chapter Deduplication & Procedural Scoping (Subbab 3.3 vs Subbab 3.6) (Pola 81)**:
-    - **Procedural Scoping in Subchapter 3.3**: Subchapter 3.3 (*Prosedur Pelaksanaan*) owns technical data processing workflows (3.3.1) and system testing/evaluation procedures (3.3.2) only.
-    - **Zero Schedule Duplication**: Do NOT duplicate the project timeline calendar, weekly task allocations, or milestone summaries in Subchapter 3.3; all chronological schedule details belong exclusively to Subchapter 3.6 (*Rencana Jadwal Proyek* / Tabel 3.5 & Gambar 3.6).
+    - **Procedural Scoping in Subchapter 3.3**: Subchapter 3.3 (*Prosedur Pelaksanaan*) owns system requirements (3.3.1), technical data processing workflows (3.3.2), and system testing/evaluation procedures (3.3.3) only.
+    - **Zero Schedule Duplication**: Do NOT duplicate the project timeline calendar, weekly task allocations, or milestone summaries in Subchapter 3.3; all chronological schedule details belong exclusively to Subchapter 3.6 (*Rencana Jadwal Proyek* / Tabel 3.4).
 
 82. **Academic Relevance Hygiene (No Meta-Commentary in Subchapter 1.6) (Pola 82)**:
     - Subchapter 1.6.2 (*Relevansi dengan Pengembangan Akademik*) must focus purely on genuine scientific, technical, and pedagogical contributions of the engineered system (e.g. applied IIoT research, empirical comparative evaluation).
@@ -460,15 +460,16 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 94. **Two-Column Symmetrical Flowchart & Draw.io Preservation Invariant (Pola 94)**:
     - Diagram alir penelitian pada Subbab 3.2 mengadopsi tata letak dua kolom simetris yang dihubungkan dengan konektor lingkaran satu halaman (*on-page connector* `A`), simpul keputusan (*decision diamond*) "Hasil Valid?", serta simpul akhir "Selesai", mengacu pada format referensi format ITK (00000000, Gambar 3.2).
     - Setiap simpul proses berbentuk persegi panjang yang mencantumkan nama tahapan beserta cakupan lingkup dalam tanda kurung.
-    - Berkas sumber diagram vektor wajib dibuat dan dipelihara dalam XML Draw.io yang valid pada `proposal/research.drawio`, dengan ekspor gambar pada `proposal/research.png`, serta dirender ulang menggunakan Mermaid pada naskah markdown.
-    - Teks naskah Subbab 3.2 menyajikan deskripsi tahapan secara berurutan tanpa sub-heading bernomor (`3.2.1`/`3.2.2`), dan mendelegasikan diagram alir teknis pemrosesan data RFID ke Subbab 3.3.1 (Gambar 3.2).
+    - Berkas sumber diagram vektor wajib dibuat dan dipelihara dalam XML Draw.io yang valid pada `proposal/diagrams/research.drawio`, dengan ekspor gambar pada `proposal/diagrams/research.png`, serta dirender ulang menggunakan Mermaid pada naskah markdown.
+    - Teks naskah Subbab 3.2 menyajikan deskripsi tahapan secara berurutan tanpa sub-heading bernomor (`3.2.1`/`3.2.2`), dan mendelegasikan diagram alir teknis pemrosesan data RFID ke Subbab 3.3.2 (Gambar 3.2).
 
 95. **Coaxial Cable Uniform Length Constraint (Pola 95)**:
     - Panjang kabel koaksial RF penghubung *reader* ke antena Ant-RC05 ditetapkan seragam secara pasti sepanjang $5\text{ m}$ ($50\ \Omega$, TNC ke SMA).
     - Dilarang keras mencantumkan opsi panjang ganda atau alternatif arbitrer (seperti $10\text{ m}$) pada Bill of Materials (Tabel 3.2) maupun naskah narasi.
+    - Penempatan *fixed reader* Chainway URA4 pada kolom perimeter barat $\mathbf{r}_0 = (0{,}20\text{ m}, 3{,}50\text{ m})$ menjamin ketiga antena acuan (Antena 1 di $(0{,}20, 0{,}50)$, Antena 2 di $(0{,}20, 6{,}50)$, dan Antena 3 di $(3{,}80, 6{,}50)$) berada dalam jangkauan fisik kabel $\le 5{,}0\text{ m}$ tanpa melintasi lantai kerja atau jalur derek.
 
 96. **Lean Monthly Schedule Matrix Invariant (Pola 96)**:
-    - Matriks jadwal pelaksanaan proyek (Tabel 3.4) disajikan secara ringkas dan padat mengacu pada gaya format referensi: tepat 1 paragraf naratif pengantar langsung diikuti tabel matriks datar (12 butir kegiatan yang diselaraskan langsung dengan tahapan pada `proposal/research.drawio`) melintasi 5 bulan kalender (Juli–November 2026).
+    - Matriks jadwal pelaksanaan proyek (Tabel 3.4) disajikan secara ringkas dan padat mengacu pada gaya format referensi: tepat 1 paragraf naratif pengantar langsung diikuti tabel matriks datar (12 butir kegiatan yang diselaraskan langsung dengan tahapan pada `proposal/diagrams/research.drawio`) melintasi 5 bulan kalender (Juli–November 2026).
     - Dilarang menyertakan baris header fase angka Romawi yang berlebihan, sub-kegiatan berjenjang yang terlalu granular, atau diagram *milestone* redundan yang menduplikasi rincian prosedur Subbab 3.3.
 
 97. **Pure BoM Scoping Invariant (Pola 97)**:
