@@ -44,4 +44,6 @@ Stefanoni, M., Kovács, I., Sarcevic, P. dan Odry, Á., 2025. A Survey on the Ma
 
 Tong, H., Deng, Q., Zhang, T. dan Bi, Y., 2018. A low-cost indoor localization system based on received signal strength indicator by modifying trilateration for harsh environments. *International Journal of Distributed Sensor Networks*, 14(6), pp.1–11. https://doi.org/10.1177/1550147718779680.
 
+Yu, Z., Liu, Q. dan Qian, Y., 2026. Heteroscedastic Bias-Robust Projected Gradient Descent for UWB Localization in Complex Indoor Environments. *Sensors*, 26(14), 4578, pp.1–21. https://doi.org/10.3390/s26144578.
+
 Zhang, Y., Gong, X., Liu, K. dan Zhang, S., 2021. Localization and Tracking of an Indoor Autonomous Vehicle Based on the Phase Difference of Passive UHF RFID Signals. *Sensors*, 21(9), 3286, pp.1–14. https://doi.org/10.3390/s21093286.
