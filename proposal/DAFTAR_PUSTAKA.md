@@ -22,13 +22,21 @@ GS1, 2018. *EPC™ Radio-Frequency Identity Protocols Generation-2 UHF RFID Stan
 
 GS1, 2025. *EPC Tag Data Standard (TDS), Release 2.3, Ratified Standard*. Brussels: GS1 AISBL. https://www.gs1.org/standards/tds.
 
+Iannizzotto, G., Milici, M., Nucita, A. dan Lo Bello, L., 2022. A Perspective on Passive Human Sensing with Bluetooth. *Sensors*, 22, 3523, pp.1–20. https://doi.org/10.3390/s22093523.
+
 Jiang, Z., Li, B., Yang, M. dan Yan, Z., 2020. LC-DFSA: Low Complexity Dynamic Frame Slotted Aloha Anti-Collision Algorithm for RFID System. *Sensors*, 20(1), 228, pp.1–13. https://doi.org/10.3390/s20010228.
+
+Jo, H.J. dan Kim, S., 2018. Indoor Smartphone Localization Based on LOS and NLOS Identification. *Sensors*, 18(11), 3987, pp.1–14. https://doi.org/10.3390/s18113987.
 
 Jo, J. dan Park, H.T., 2025. Battery-free head orientation measurement using passive RFID tags. *Wearable Technologies*, 6, e7, pp.1–13. https://doi.org/10.1017/wtc.2024.26.
 
 Kommey, B., Addo, E.O. dan Tamakloe, E., 2023. Systematic design and prototyping of a low-cost passive UHF-RFID transponder. *Engineering Reports*, 5(8), e12636, pp.1–18. https://doi.org/10.1002/eng2.12636.
 
 Mishra, B. dan Kertész, A., 2020. The Use of MQTT in M2M and IoT Systems: A Survey. *IEEE Access*, 8, pp.201071–201086. https://doi.org/10.1109/ACCESS.2020.3035849.
+
+Pereira, J.S., 2025. Long-Range RFID Indoor Positioning System for an Autonomous Wheelchair. *Sensors*, 25, 2542, pp.1–28. https://doi.org/10.3390/s25082542.
+
+Schyga, J., Hinckeldeyn, J. dan Kreutzfeldt, J., 2022. Meaningful Test and Evaluation of Indoor Localization Systems in Semi-Controlled Environments. *Sensors*, 22, 2797, pp.1–37. https://doi.org/10.3390/s22072797.
 
 Shi, Y., Shi, W., Liu, X. dan Xiao, X., 2020. An RSSI Classification and Tracing Algorithm to Improve Trilateration-Based Positioning. *Sensors*, 20(15), 4244, pp.1–17. https://doi.org/10.3390/s20154244.
 
@@ -37,4 +45,3 @@ Stefanoni, M., Kovács, I., Sarcevic, P. dan Odry, Á., 2025. A Survey on the Ma
 Tong, H., Deng, Q., Zhang, T. dan Bi, Y., 2018. A low-cost indoor localization system based on received signal strength indicator by modifying trilateration for harsh environments. *International Journal of Distributed Sensor Networks*, 14(6), pp.1–11. https://doi.org/10.1177/1550147718779680.
 
 Zhang, Y., Gong, X., Liu, K. dan Zhang, S., 2021. Localization and Tracking of an Indoor Autonomous Vehicle Based on the Phase Difference of Passive UHF RFID Signals. *Sensors*, 21(9), 3286, pp.1–14. https://doi.org/10.3390/s21093286.
-
