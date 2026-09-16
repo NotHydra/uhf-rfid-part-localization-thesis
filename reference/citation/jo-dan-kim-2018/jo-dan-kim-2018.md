@@ -24,3 +24,23 @@
 - Subtracting the circle equations eliminates their quadratic terms and produces a two-by-two matrix system (Equations 9 and 10, p. 5).
 - The estimated two-dimensional position is obtained by multiplying the right-hand-side vector by the inverse of the full-rank geometry matrix (Equation 11, p. 5).
 - The experimental study uses Wi-Fi smartphone localization; its algebraic trilateration derivation is technology-independent, but its radio measurements are not UHF RFID measurements (pp. 1 and 5).
+
+---
+
+## 4. Key Mathematical Formulations (Verbatim Equations)
+
+### 2D Non-Linear Circle Equations (Equation 8, p. 5)
+
+$$(x - x_i)^2 + (y - y_i)^2 = d_i^2, \quad i \in \{1, 2, 3\}$$
+
+### Linearized 2x2 Matrix System (Equations 9 & 10, p. 5)
+
+$$\mathbf{A}_{2,2}\mathbf{X} = \mathbf{B}_{2,1}$$
+
+with matrix and vector definitions:
+
+$$\mathbf{A}_{2,2} = \begin{bmatrix} 2(x_1 - x_2) & 2(y_1 - y_2) \\ 2(x_2 - x_3) & 2(y_2 - y_3) \end{bmatrix}, \quad \mathbf{X} = \begin{bmatrix} x \\ y \end{bmatrix}, \quad \mathbf{B}_{2,1} = \begin{bmatrix} x_1^2 - x_2^2 + y_1^2 - y_2^2 - d_1^2 + d_2^2 \\ x_2^2 - x_3^2 + y_2^2 - y_3^2 - d_2^2 + d_3^2 \end{bmatrix}$$
+
+### Closed-Form Matrix Inverse Solution (Equation 11, p. 5)
+
+$$\mathbf{X} = \mathbf{A}_{2,2}^{-1}\mathbf{B}_{2,1}$$

@@ -25,3 +25,33 @@
 - Known RFID anchor coordinates and RSSI-derived distances define a system of nonlinear circle equations for the unknown tag coordinate (Equation 2, p. 14).
 - The source computes two-dimensional Euclidean positioning error between estimated and reference coordinates (Equation 8, p. 18).
 - Its experimental model uses two RFID antennas and a custom curve-intersection method; it does not demonstrate a three-anchor linear least-squares solver (Sections 5.1 through 5.5, pp. 14-18).
+
+---
+
+## 4. Key Mathematical Formulations (Verbatim Equations)
+
+### Log-Distance Path Loss Model (Equation 1, p. 14)
+
+$$P_r(d) = P_r(d_0) - 10n \log_{10}\left(\frac{d}{d_0}\right) + X_\sigma$$
+
+where:
+- $P_r(d)$ is the received signal power at distance $d$ (in dBm).
+- $P_r(d_0)$ is the received power at reference distance $d_0$ (typically $d_0 = 1\text{ m}$).
+- $n$ is the path loss exponent characterizing the propagation environment.
+- $X_\sigma$ represents zero-mean Gaussian distributed shadow fading.
+
+### Distance Inversion Formula (Section 5.1, p. 14)
+
+$$d = d_0 \cdot 10^{\frac{P_r(d_0) - P_r(d)}{10n}}$$
+
+### Non-Linear Circle Equations for 2D Trilateration (Equation 2, p. 14)
+
+$$(x - x_i)^2 + (y - y_i)^2 = d_i^2$$
+
+where $(x_i, y_i)$ are the known 2D coordinates of the $i$-th anchor/antenna, and $d_i$ is the estimated radial distance.
+
+### 2D Euclidean Positioning Error (Equation 8, p. 18)
+
+$$E = \sqrt{(x' - x_{\text{real}})^2 + (y' - y_{\text{real}})^2}$$
+
+where $(x', y')$ represents the estimated coordinates and $(x_{\text{real}}, y_{\text{real}})$ denotes the ground truth reference coordinates.

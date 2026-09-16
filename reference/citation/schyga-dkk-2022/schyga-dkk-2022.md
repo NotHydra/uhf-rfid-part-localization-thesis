@@ -26,3 +26,20 @@
 - The evaluated performance metrics include mean, standard deviation, median, RMSE, variance of magnitudes, and percentiles (Section 3.8, pp. 19-20).
 - Repeatability or reproducibility can be assessed by comparing performance results from repeated experiments (Section 3.8, p. 20).
 - The source classifies RMSE among position-error performance metrics; it does not define RMSE as a measure of measurement precision (Sections 3.8 and 5, pp. 19-20 and 30).
+
+---
+
+## 4. Key Mathematical Formulations (Verbatim Equations)
+
+### Horizontal Position Error (Equation 2, p. 19)
+
+$$e_{\text{pos}} = \|\Delta\mathbf{p}_{xy}\|_2 = \sqrt{\Delta x^2 + \Delta y^2}$$
+
+where:
+- $\Delta x = x_{\text{est}} - x_{\text{ref}}$ and $\Delta y = y_{\text{est}} - y_{\text{ref}}$ are the coordinate error components between the estimated position and ground truth.
+- $e_{\text{pos}}$ represents the horizontal 2D Euclidean position error.
+
+### Position Error Metrics vs. Repeatability Evaluation (pp. 19–20)
+
+- **Position Error Metrics (Accuracy)**: Mean, median, RMSE, and percentiles quantify the deviation of estimated positions from true reference coordinates.
+- **Repeatability Precision**: Assessed through repeated experimental runs at static reference poses, measuring the sample dispersion / sample standard deviation of repeated position estimates around their sample mean.
