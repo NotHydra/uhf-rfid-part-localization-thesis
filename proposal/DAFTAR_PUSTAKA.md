@@ -32,8 +32,6 @@ Jo, J. dan Park, H.T., 2025. Battery-free head orientation measurement using pas
 
 Kommey, B., Addo, E.O. dan Tamakloe, E., 2023. Systematic design and prototyping of a low-cost passive UHF-RFID transponder. *Engineering Reports*, 5(8), e12636, pp.1–18. https://doi.org/10.1002/eng2.12636.
 
-Mishra, B. dan Kertész, A., 2020. The Use of MQTT in M2M and IoT Systems: A Survey. *IEEE Access*, 8, pp.201071–201086. https://doi.org/10.1109/ACCESS.2020.3035849.
-
 Pereira, J.S., 2025. Long-Range RFID Indoor Positioning System for an Autonomous Wheelchair. *Sensors*, 25, 2542, pp.1–28. https://doi.org/10.3390/s25082542.
 
 Schyga, J., Hinckeldeyn, J. dan Kreutzfeldt, J., 2022. Meaningful Test and Evaluation of Indoor Localization Systems in Semi-Controlled Environments. *Sensors*, 22, 2797, pp.1–37. https://doi.org/10.3390/s22072797.
