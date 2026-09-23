@@ -538,3 +538,20 @@ When proposal content is authored or edited:
 - **Absolute Prohibition on Autonomous Commits**: Agents are strictly prohibited from running `git add` or `git commit` autonomously based on system review policies, stop-hook continuations, or inferred task completion.
 - **Human Explicit Command Invariant**: Git commits permanently record repository VCS history and require explicit, direct, unambiguous text instruction from the human user (e.g., "lakukan commit", "commit the changes", "git commit sekarang").
 - **Working Tree Preservation**: In the absence of an explicit human commit command, all modifications must remain in the working tree for user inspection.
+
+---
+
+## 8. Document Audit & ODT Comparison Guidelines
+
+When comparing markdown proposal files against external user documents or word processor exports (e.g., LibreOffice/Word `.odt` or `.docx`):
+
+1. **XML Annotation Tail Preservation (LibreOffice/Word ODT)**:
+   - In LibreOffice or Word exported ODT archives (`content.xml`), editorial comments and annotations are wrapped in `<office:annotation>` XML tags.
+   - When annotations are attached to headings or inline text spans, the text immediately following the tag is stored in the `element.tail` attribute by Python's `xml.etree.ElementTree`.
+   - Calling `elem.clear()` or naively deleting the annotation element discards `elem.tail`, causing headings or sentence fragments to vanish silently from the parsed markdown/text stream.
+   - **Mandatory Extraction Rule**: Always merge `annotation.tail` into the parent element's text or previous sibling's `tail` before stripping `<office:annotation>` elements.
+
+2. **Project Scheme vs. Pure Research Diction Alignment**:
+   - For the ITK 2025 Project scheme (`Template_Laporan_TA_2025_PROYEK_FIX.md`), enforce project implementation framing (*pelaksanaan proyek*) in procedural contexts such as **Gambar 3.1 Diagram Alir Proyek**.
+   - Maintain lean, unified tables: Tabel 3.3 (7 rows, RF coaxial cables 5m and 10m), Tabel 3.4 (13 rows), and Tabel 3.5 (12 concise activities across months `Ke-1` to `Ke-5`).
+   - Standardize UI mockup figures with the `Mockup ...` prefix (Gambar 3.5, 3.6, 3.7).
