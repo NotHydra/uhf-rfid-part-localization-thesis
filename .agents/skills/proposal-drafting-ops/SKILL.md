@@ -477,6 +477,31 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Daftar kebutuhan bahan fisik dan perangkat keras (Tabel 3.2) hanya memuat komponen inti sistem lokalisasi (Chainway URA4, 3 Antena Ant-RC05, Tag On-Metal, Zebra TC21, Chainway R6, Tag Carrier & Kawat, dan Kabel Koaksial 5m).
     - Mengeliminasi perangkat utilitas umum (meteran laser), komponen cadangan (beban dummy terminator), komponen pelengkap struktural umum (braket kolom), dan perkiraan biaya proyek (RAB).
 
+98. **Pure Narrative Structuring & Anti-Bulleting Invariant (Pola 98)**:
+    - Enforce 100% continuous academic narrative paragraphs across Chapter 3 procedures (3.3.2 operational phases, 3.3.3 testing procedures), system design introductions (3.4), database entity reviews (3.4.3), communication contracts (3.4.4), and user interface designs (3.4.5).
+    - Strictly prohibit presentation bullet lists (`-`), bold bullet headers (`- **Tujuan**:`, `- **Langkah Kerja**:`, `- **Kriteria Keberhasilan**:`, `*Uji ...*`), vertical numbered lists in subchapter intros or database entity descriptions, and letter-prefixed subheadings (`A.`, `B.`, `C.`), standardizing hierarchical numbered subheadings or seamless paragraph introductions without H4 subheadings in 3.3.2, 3.3.3, 3.4.4, and 3.4.5.
+
+99. **Part Lifecycle vs Facility Area Diction Invariant (Pola 99)**:
+    - Differentiate clearly between the physical facility area name (`area *pre-machining*` / `area kerja`) and the part manufacturing lifecycle.
+    - Strictly prohibit using "prapemesinan" to describe the part lifecycle (e.g. purge `tahapan prapemesinan *part* telah selesai`); enforce neutral workspace completion phrasing (`saat pemrosesan *part* di area kerja telah selesai` or `saat *part* telah menyelesaikan tahapan pengerjaan di area kerja`).
+    - Purge transactional ERP/MES database terms like `pemutusan asosiasi`, `surat perintah kerja`, and `status selesai (*finish*)` in favor of functional lifecycle descriptions (`penonaktifan status penautan secara otomatis oleh *server* saat pemrosesan *part* di area kerja telah selesai`).
+
+100. **Enterprise Benchmark & Contract Label Purge (Pola 100)**:
+     - Enterprise internal contract names and profile codes originating from `kra-traceability-workspace` (such as `Profile A` for HTTP REST inference) have no standalone definition in the TA proposal and are strictly prohibited from leaking into manuscript prose.
+     - Express them substantively and definitively as `spesifikasi kontrak inferensi spasial deterministik` or `antarmuka HTTP REST pada *endpoint* inferensi koordinat spasial`.
+
+101. **Naturalized Spatial Bounds Diction (Pola 101)**:
+     - Rejecting out-of-bounds coordinate estimates outside the physical net working area ($13{,}069\text{ m} \times 6{,}996\text{ m}$) must avoid awkward calques and literal translations using "semu" (strictly purge `pemotongan nilai semu` and `tanpa menerapkan pemotongan nilai semu ke batas tepi`).
+     - Standardize on natural engineering prose: `tanpa memaksakan proyeksi koordinat ke batas area kerja`, `tanpa memproyeksikan koordinat secara paksa ke garis batas`, or `tanpa memaksakan proyeksi koordinat ke batas perimeter`.
+
+102. **RFID Theory Micro-Parameter Pruning (Pola 102)**:
+     - In foundational theory (Subchapter 2.2), strictly prune micro-parameters and theoretical micro-loss formulas unmeasured by the system (such as polarization mismatch factor $p_m = 0{,}5$, theoretical attenuation constants $\approx 3\text{ dB}$, fine-grained coaxial cable attenuation rate calculations $0{,}55\text{ dB/m}$, $2{,}75\text{ dB}$, EIRP $32\text{ dBm}$, and protocol state transitions `State A ke State B`).
+     - Express foundational principles through macroscopic physical phenomena and functional mechanisms (`keberhasilan pembacaan`, `ditransisikan status inventarisasinya sehingga tidak lagi merespons pada putaran pembacaan berikutnya dalam siklus inventarisasi yang sama`).
+
+103. **Multi-Tag Density & Concurrency Diction (Pola 103)**:
+     - When describing dense pallet arrangements, prefer `penataan muatan palet yang padat` over `rapat`.
+     - Avoid `simultan` when describing simultaneous part presence or matrix computation in narrative Indonesian; enforce `sekaligus dalam satu zona penginderaan` for tag density and `diselesaikan menggunakan formulasi matriks tertutup LLS` for spatial solving.
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
