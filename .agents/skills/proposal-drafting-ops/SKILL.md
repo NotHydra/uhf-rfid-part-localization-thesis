@@ -502,6 +502,15 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
      - When describing dense pallet arrangements, prefer `penataan muatan palet yang padat` over `rapat`.
      - Avoid `simultan` when describing simultaneous part presence or matrix computation in narrative Indonesian; enforce `sekaligus dalam satu zona penginderaan` for tag density and `diselesaikan menggunakan formulasi matriks tertutup LLS` for spatial solving.
 
+104. **Metallic Part & Machinery Facility Diction (Pola 104)**:
+     - Enforce `*part* logam` over `*part* baja` when describing tracked workpieces to reflect the multi-alloy industrial context and RF metal interaction.
+     - Enforce `Gedung *Machining*` (italicized foreign loan) over translated `Gedung Pemesinan` to match official facility nomenclature and system architecture.
+
+105. **RF Attenuation vs Decay & Tonnage Purge (Pola 105)**:
+     - Enforce `pelemahan daya sinyal radio` over `peluruhan` when describing path loss in Log-Distance Path Loss models, perfectly aligning with `parameter eksponen pelemahan lintasan`.
+     - Strictly purge `tonase` in favor of formal academic terms: `berbobot sangat berat` or `bermassa besar`.
+     - Streamline optical identification comparison examples to `seperti kode QR`.
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
