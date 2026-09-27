@@ -14,14 +14,12 @@
 
 ## Local Contracts
 
-- Use only Markdown files as informational or semantic inputs
+- Read and apply [root authority, Markdown-only inputs, and quarantine boundaries](../AGENTS.md#core-contract).
 - Every usable supplementary source must have a Markdown representation with sufficient provenance and citation metadata to identify and cite the source
 - Use live KRA Traceability Markdown directly; it does not require a copied or locally transcribed representation in `reference/`
 - Record the source title, creator or publisher when known, publication date when known, source locator, and access or conversion date when applicable
 - For every material KRA Traceability citation, record the exact upstream path, canonical identifier or Markdown anchor, claim status and any named gate or conflict, consulted Git revision, working-tree state, and consultation date
 - Preserve upstream identifiers, anchors, statuses, gates, and conflicts exactly; supplementary research cannot fill, resolve, promote, or override missing, gated, contradictory, or unresolved KRA authority
-- A binary-only source is not an informational input and cannot support project facts, claims, requirements, or decisions
-- PDF, DOCX, and other binary files may be retained or handled mechanically only as archival or operational artifacts
 - Every scientific source cited in the Tugas Akhir manuscript must have a dedicated directory in `reference/citation/<kebab-case-citation>/` named in kebab-case based on the ITK Harvard citation style, containing the archival source document and its Markdown metadata representation
 - Directories `temp/`, `itk-students/`, and `other-students/` are strictly quarantined and blacklisted; agents are prohibited from reading, extracting information, citing, referencing, or using any files within them as informational, semantic, methodological, or research inputs
 
@@ -32,7 +30,6 @@
 - When a KRA Traceability claim is material, cite the live owning Markdown instead of treating a local note as its authority
 - Mark missing provenance, incomplete representations, and unresolved source discrepancies explicitly
 - For every newly cited scientific reference, create its dedicated folder in `reference/citation/<kebab-case-citation>/` and store the source file and Markdown metadata before citing in manuscript subchapters
-- Strictly ignore all contents of `temp/`, `itk-students/`, and `other-students/` during literature review, methodology drafting, architecture design, and citation management
 
 ## Verification
 
@@ -46,4 +43,4 @@
 
 ## Child DOX Index
 
-- `reference/citation/AGENTS.md`
+- [citation/AGENTS.md](citation/AGENTS.md) — owns citation directory naming, source-only metadata, archival availability, and citation verification

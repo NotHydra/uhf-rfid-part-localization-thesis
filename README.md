@@ -41,7 +41,7 @@ flowchart LR
 4. **Log-Distance Path Loss (LDPL)**: Computes distance estimates from filtered RSSI values using calibrated empirical parameters ($n, \text{RSSI}_0$):
    $$d_i = d_0 \cdot 10^{\left(\frac{\text{RSSI}_0 - \text{RSSI}_i}{10 \cdot n}\right)}$$
 5. **Trilateration Linear Least Squares (LLS)**: Solves the linear system $\mathbf{A}\mathbf{p} = \mathbf{b}$ to yield a closed-form coordinate solution $(\hat{x}, \hat{y})$ based on 3-antenna range circle intersection (Stefanoni et al., 2025).
-6. **State Lifecycle**: Coordinates are clamped to the net working area boundaries. When fewer than 3 antennas report observations or residual error exceeds validity gates, the coordinate is preserved and flagged with `TERTAHAN` lifecycle status (`BR-LOC-004`).
+6. **State Lifecycle**: Coordinate validation and retained-status behavior follow the [proposal coordinate-validation contract](proposal/AGENTS.md#coordinate-validation).
 
 ---
 
@@ -57,66 +57,30 @@ flowchart LR
 
 ---
 
-## 4. Repository Directory Structure
+## 4. Workspace Navigation
 
-```text
-2026-tugas-akhir/
-├── AGENTS.md                          # Root DOX contract & project guardrails
-├── README.md                          # Repository overview and quick start guide
-├── 2026-tugas-akhir.code-workspace    # Multi-repository VS Code workspace config
-├── proposal/                          # Modular Proposal Manuscript (SSOT)
-│   ├── AGENTS.md                      # Proposal drafting DOX contract
-│   ├── BAB_1.md                       # Chapter 1 overview & navigation index
-│   ├── 1.1_Latar_Belakang.md ... 1.8_Mitra.md   # Chapter 1 subchapters (8 files)
-│   ├── BAB_2.md                       # Chapter 2 overview & navigation index
-│   ├── 2.1_Penelitian_Terdahulu.md ... 2.6_Pengujian_...md # Chapter 2 subchapters (6 files)
-│   ├── BAB_3.md                       # Chapter 3 overview & navigation index
-│   ├── 3.1_Garis_Besar_Proyek.md ... 3.6_Rencana_Jadwal.md # Chapter 3 subchapters (6 files)
-│   └── DAFTAR_PUSTAKA.md              # 100% Gold Open Access bibliography (1:1 parity)
-├── guide/                             # Official Academic Guidance (Read-Only Authority)
-│   ├── AGENTS.md                      # Academic guide DOX contract
-│   ├── Template_Laporan_TA_2025_PROYEK_FIX.md   # ITK 2025 Project template
-│   └── [2025] A PEDOMAN PELAKSANAAN TUGAS AKHIR ITK.md
-├── reference/                         # Research Reference & Citation Authority
-│   ├── AGENTS.md                      # Reference DOX contract
-│   └── citation/                      # Kebab-case Harvard citation archives (PDF + MD)
-└── .agents/                           # DOX Skills & Automated Verification Tooling
-    └── skills/
-        ├── citation-ops/              # Gold Open Access citation management runbook
-        ├── proposal-drafting-ops/     # Manuscript drafting guidelines & verification
-        ├── traceability-audit/        # Cross-repository audit & RTM parity tooling
-        ├── session-resume/            # External session resumption runbook
-        └── tc21-edge-ops/             # Handheld Zebra TC21 Android deployment runbook
-```
+| Work | Owning entrypoint |
+|---|---|
+| Project scope, authority, authorization, and pending conflicts | [Root contract](AGENTS.md) |
+| Shared manuscript/report presentation | [Manuscript rules](MANUSCRIPT_RULES.md) |
+| Modular Chapters 1–3, front matter, bibliography, and artifacts | [Proposal contract](proposal/AGENTS.md) |
+| Official academic guidance and transcription fidelity | [Guide contract](guide/AGENTS.md) |
+| Supplementary sources and live upstream provenance | [Reference contract](reference/AGENTS.md) |
+| Citation directories and source-only metadata | [Citation contract](reference/citation/AGENTS.md) |
+| Local skills, prerequisites, and checker resources | [Local operations](.agents/AGENTS.md) |
 
----
+## 5. Verification Workflows
 
-## 5. Automated Verification Suite
+Run workspace-relative commands from this repository root after reading each workflow's prerequisites:
 
-The manuscript and architectural integrity are audited using automated scripts located in `.agents/skills/`:
+- [Proposal verification](.agents/skills/proposal-drafting-ops/SKILL.md#5-automated-proposal-verification-suite): modular content, citations, equations, and basic Mermaid checks.
+- [Traceability verification](.agents/skills/traceability-audit/SKILL.md#verification-steps): cross-repository counts, links, gates, syntax, and workspace checks.
+- Whitespace: `git diff --check` and `git diff --cached --check`.
 
-```bash
-# 1. Verify proposal modular structure (20 subchapters), 1:1 citation parity, control characters, and Mermaid syntax
-python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py
+Checker success is evidence for the checks performed; semantic requirement preservation requires a separate scoped review. [Pending conflicts](AGENTS.md#pending-conflicts) remain visible regardless of checker output.
 
-# 2. Audit Mermaid diagrams syntax across workspace, check for ASCII art, and verify cross-repo relative links
-python3 .agents/skills/traceability-audit/scripts/audit_mermaid_diagrams.py
+## 6. Authority and Governance
 
-# 3. Check workspace consistency, prohibited terms, and canonical domain definition counts (236 IDs)
-python3 .agents/skills/traceability-audit/scripts/check_workspace_consistency.py
+Start with [root authority](AGENTS.md#core-contract), then follow the owners above. [Git governance](AGENTS.md#git-governance) defines staging/commit authorization and index preservation. Skills apply those contracts within the task's authorized scope.
 
-# 4. Verify canonical requirement mapping in RTM and internal markdown anchor targets
-python3 .agents/skills/traceability-audit/scripts/verify_traceability.py
-
-# 5. Verify git diff cleanliness (zero trailing whitespace)
-git diff --check
-```
-
----
-
-## 6. Authority & Governance
-
-- **Project Fact Authority**: Live Markdown under `../kra-traceability-workspace/repository/traceability-docs/` is the sole project-information authority.
-- **Academic Rule Authority**: Documents under `guide/` govern academic TA rules, formatting, and chapter structure.
-- **Literature Integrity**: All cited scientific sources must be **100% Gold Open Access** published in **$\ge 2018$** with full PDF and structured metadata archived in `reference/citation/<kebab-case-key>/`.
-- **Single-Source Citation Invariant**: Every factual statement or citation in the proposal text cites exactly 1 primary source (no combined semicolons).
+Verification provenance for this instruction consolidation: consulted live `traceability-docs` at Git revision `0bfb0ceccb70684fd6f6e08aac4e496ed225bd73`, with a clean working tree, on 27 September 2026 (+08:00). Consultation covered governing contracts and the existing automated verification interfaces; it established no device commissioning or runtime behavior.

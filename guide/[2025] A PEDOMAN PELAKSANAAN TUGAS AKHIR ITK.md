@@ -12,7 +12,7 @@ conversion: "High-fidelity structured Markdown with page-image fidelity fallback
 
 **Institut Teknologi Kalimantan (ITK) — 2025**
 
-> **Fidelity note.** This artifact preserves the document's logical text as structured Markdown and also includes exact rendered source-page images in collapsible blocks. The source PDF contains several image-only pages/forms and a few visible-vs-text-layer inconsistencies; the rendered page is authoritative for those cases. Original spelling, capitalization, punctuation, and apparent source typos are retained rather than silently corrected.
+> **Fidelity note.** This artifact preserves the document's logical text as structured Markdown and also includes exact rendered source-page images in collapsible blocks. The source PDF contains several image-only pages/forms and a few visible-vs-text-layer inconsistencies; unresolved image-only content and visible-versus-text-layer discrepancies require an authorized Markdown representation before semantic use under the root contract. Rendered images remain archival or operational artifacts. Original spelling, capitalization, punctuation, and apparent source typos are retained rather than silently corrected.
 
 
 ## Keputusan Rektor Institut Teknologi Kalimantan

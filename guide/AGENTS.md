@@ -14,11 +14,9 @@
 
 ## Local Contracts
 
-- Use only Markdown files as informational or semantic inputs
-- Do not infer or extract requirements, facts, policy, formatting rules, or guidance from PDF or DOCX files
+- Read and apply [root authority and Markdown-only inputs](../AGENTS.md#core-contract).
 - Guide transcriptions must preserve the source meaning without silent additions, omissions, or reinterpretation
 - Disclose missing assets, incomplete conversions, and unresolved discrepancies clearly in the affected Markdown file
-- A binary template may be handled mechanically when required, but its contents are not authority and must not be interpreted
 - KRA Traceability documentation cannot override academic TA guidance, and guide material cannot replace or reinterpret the owning KRA project authority
 
 ## Work Guidance

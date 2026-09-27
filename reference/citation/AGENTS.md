@@ -10,7 +10,11 @@
 - Maintain 100% Gold Open Access provenance, official standards, and datasheets
 - Provide structured Markdown metadata and archival source files for verification
 
+<a id="local-contracts"></a>
+
 ## Local Contracts
+
+- Read [root authority](../../AGENTS.md#core-contract), [reference provenance contracts](../AGENTS.md), and [shared citation policy](../../MANUSCRIPT_RULES.md#citations) before source work.
 
 - Each cited source must have a dedicated directory named in **kebab-case** matching the ITK Harvard citation style:
   - Single author: `<author-last-name>-<year>` (e.g., `family-name-2025`)
@@ -22,7 +26,7 @@
   - A structured Markdown metadata file (`README.md` or `<citation-key>.md`) must be provided containing bibliographic parameters, Gold Open Access DOI/URL, a source-supported summary, and precise page/section locators.
   - Every factual statement in the metadata file must be stated explicitly by its paired archival source. Repository-specific interpretation, applicability analysis, recommendations, and inferred claims are excluded from citation metadata files.
   - Citation keys and the standard metadata structure may be derived mechanically from source authorship, organization, title, and publication year.
-- All sources must adhere to the **Publication Recency Invariant ($\ge 2018$)** and **100% Gold Open Access / Full Legal Access Invariant**.
+- Apply [publication recency and legal-access requirements](../../MANUSCRIPT_RULES.md#citations).
 
 ## Work Guidance
 
@@ -35,7 +39,7 @@
 ## Verification
 
 - Confirm every citation directory follows the kebab-case ITK Harvard convention.
-- Confirm each citation directory contains both the source file and its Markdown metadata representation.
+- Confirm each citation directory contains its Markdown metadata representation and an archival source file when available.
 - Confirm all cited references have publication years $\ge 2018$ and Gold Open Access / public status.
 - Confirm metadata Markdown files are authored strictly in 100% formal, technical English and bibliographic parameters (authors, titles, page counts) match the underlying source documents exactly.
 - Confirm every factual statement and summary item is directly traceable to the paired archival source at its recorded page or section locator.
