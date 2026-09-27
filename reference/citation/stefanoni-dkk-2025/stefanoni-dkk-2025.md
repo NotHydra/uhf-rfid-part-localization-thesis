@@ -32,10 +32,10 @@
 
 The survey articulates that trilateration based on distance estimates from multiple fixed reference nodes can be linearized by subtracting circle equations to form a system of linear equations solvable via closed-form Linear Least Squares (LLS), eliminating the divergence risk of iterative non-linear solvers in embedded microservices.
 
-### Non-Linear Geometric Range Error Cost Function (pp. 27–28)
+### Non-Linear Geometric Range Error Cost Function (p. 27, Eq. 32)
 
-In geometric range evaluation, consistency between an estimated position $\hat{\mathbf{p}}$ and radial range measurements $\hat{d}_i$ across $N$ anchor nodes $\mathbf{a}_i$ is quantified by evaluating the non-linear range residuals:
+In geometric range evaluation, consistency between an estimated position $(x, y)$ and radial range measurements $d_i$ across 3 fixed anchor positions $(a_i, b_i)$ is formulated verbatim as the non-linear error function (p. 27, Eq. 32):
 
-$$f(\hat{\mathbf{p}}) = \sum_{i=1}^{N} \left(\|\hat{\mathbf{p}} - \mathbf{a}_i\|_2 - \hat{d}_i\right)^2$$
+$$f(x, y) = \sum_{i=1}^{3} \left(\sqrt{(x - a_i)^2 + (y - b_i)^2} - d_i\right)^2$$
 
-In operational quality gating, this geometric range error serves to detect inconsistent intersection circles caused by severe multi-path fading or antenna occlusion.
+In operational quality gating, this geometric range error function (in $\text{m}^2$) evaluates whether intersecting circles converge to a single consistent point ($f(x, y) \approx 0$) or diverge due to severe multi-path propagation anomalies on metallic workshop surfaces, serving as an admission threshold gate $f(x, y) \le \epsilon_{\max}$.

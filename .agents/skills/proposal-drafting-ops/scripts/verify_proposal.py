@@ -93,6 +93,71 @@ prohibited_global = [
     "posisi semu",
     "sorotan utama berkas",
     "di mana:",
+    "tonase",
+    "peluruhan",
+    "gedung pemesinan",
+    "transponder",
+    "impedansi konjugat",
+    "seperti kode batang",
+    "layanan inferensi",
+    "modul inferensi",
+    "lintasan jamak",
+    "garis pandang langsung",
+    "sirkular kanan",
+    "reader tetap",
+    "pemecah",
+    "100 part",
+    "paket sinyal",
+    "alih-alih",
+    "waktu tunggu pencarian",
+    "kejenuhan kanal",
+    "efisiensi kanal",
+    "rekayasa sistem yang terstruktur",
+    "pantulan sinyal lintasan jamak",
+    # Pola 116 - Diction Refinements for Physical & Academic Clarity
+    "kapasitas operasional penampungan",
+    "bertingkat pantulan logam tinggi",
+    "beban puncak",
+    "kolom perimeter struktural",
+    "metadata bisnis",
+    "mekanisme penahanan status koordinat",
+    "geometri serupa",
+    "mesin cnc",
+    "penanda optik",
+    "serpihan gram besi",
+    "meredam deviasi galat",
+    "merumuskan penataan",
+    "pedagogis",
+    "layanan background service",
+    "dispersi pengukuran berulang",
+    "alur registrasi perangkat bergerak",
+    "gold open access",
+    # Pola 117 - Theoretical Scoping & Literature Refinements
+    "ground truth",
+    "penahanan status",
+    "bingkai inventarisasi",
+    "ukuran bingkai",
+    "tujuh modul",
+    "dispersi posisi",
+    # Pola 119 - Testing Diction & Verification Standards
+    "tanpa menggunakan pengetahuan",
+    "menurut waktu yang bersesuaian",
+    "keselarasan stempel waktu",
+    "stempel waktu (*timestamp*)",
+    "status tampil pada antarmuka",
+    "pembaruan antarmuka",
+    "100 persen pass",
+    "persyaratan sistem",
+    "energi galat",
+    "long-tailed",
+    "s_{\\mathrm{rep}}",
+    # Pola 120 & 121 - Low-Level Jargon, Narrative Fluidity & Testing Diction
+    "didelegasikan",
+    "disiarkan",
+    "ble gatt",
+    "ketinggian elevasi",
+    "spesimen",
+    "kode batang",
 ]
 prohibited_bab2 = [
     "antena pengindera",
@@ -108,6 +173,7 @@ prohibited_bab2 = [
     "diagram fasor",
     "fasor",
     "lingkaran konsentris",
+    "lingkaran jarak",
     "bujur sangkar",
     "penyaringan rata-rata terpangkas",
     "interogasi",
@@ -130,6 +196,8 @@ for file_path in md_files:
         if term in content:
             for line_idx, line in enumerate(raw_lines):
                 if term in line.lower():
+                    if "DAFTAR_PUSTAKA.md" in file_path and term == "transponder":
+                        continue
                     prohibited_found.append((file_path, line_idx + 1, term, line.strip()))
     if re.search(r'[/\\]2\.\d+_', file_path) or "BAB_2.md" in file_path:
         for term in prohibited_bab2:
@@ -189,10 +257,10 @@ with open(daftar_pustaka_path, "r", encoding="utf-8") as f:
     dp_content = f.read()
 
 # Extract cited authors and years from text (both parenthetical and narrative)
-p_parenthetical = re.compile(r"\(([A-Za-z0-9\s\.\*\u00C0-\u017F]+(?:dkk\.|et al\.|dan [A-Za-z0-9\s\u00C0-\u017F]+)?),\s*(20\d\d|19\d\d)(?:,\s*([^)]+))?\)")
-p_narrative = re.compile(r"([A-Za-z0-9\s\u00C0-\u017F]+(?:dkk\.|et al\.|dan [A-Za-z0-9\s\u00C0-\u017F]+)?)\s*\((20\d\d|19\d\d)(?:,\s*([^)]+))?\)")
+p_parenthetical = re.compile(r"\(([A-Za-z0-9\s\.\*\u00C0-\u017F]+(?:dkk\.|et al\.|dan [A-Za-z0-9\s\u00C0-\u017F]+)?),\s*(20\d\d[a-z]?|19\d\d[a-z]?)(?:,\s*([^)]+))?\)")
+p_narrative = re.compile(r"([A-Za-z0-9\s\u00C0-\u017F]+(?:dkk\.|et al\.|dan [A-Za-z0-9\s\u00C0-\u017F]+)?)\s*\((20\d\d[a-z]?|19\d\d[a-z]?)(?:,\s*([^)]+))?\)")
 
-ignore_words = ["Tabel", "Gambar", "Persamaan", "Bab", "Section", "Juli", "Agustus", "September", "Oktober", "November", "Tugas Akhir Ini", "Solusi Rekayasa Tugas Akhir Ini", "GPT", "OpenAI"]
+ignore_words = ["Tabel", "Gambar", "Persamaan", "Bab", "Section", "Juli", "Agustus", "September", "Oktober", "November", "Tugas Akhir Ini", "Solusi Rekayasa Tugas Akhir Ini"]
 prefix_clean = [
     "Diadaptasi dari ",
     "Sebagaimana dijelaskan oleh ",
@@ -251,9 +319,9 @@ print(f"\nVerifying {len(dp_entries)} entries in DAFTAR_PUSTAKA.md against in-te
 
 orphaned_dp_entries = []
 for entry in dp_entries:
-    m_entry = re.match(r'^([A-Za-z0-9\s,\.]+?),\s*(20\d\d|19\d\d)\.', entry)
+    m_entry = re.match(r'^([A-Za-z0-9\s,\.]+?),\s*(20\d\d[a-z]?|19\d\d[a-z]?)\.', entry)
     if not m_entry:
-        m_entry = re.match(r'^([A-Za-z0-9\s]+?),\s*(20\d\d|19\d\d)\.', entry)
+        m_entry = re.match(r'^([A-Za-z0-9\s]+?),\s*(20\d\d[a-z]?|19\d\d[a-z]?)\.', entry)
     if m_entry:
         entry_lead = m_entry.group(1).split(",")[0].split()[0]
         entry_yr = m_entry.group(2)
@@ -340,15 +408,61 @@ for file_path in sorted(bab2_files):
         bab2_figs.append((int(m), os.path.basename(file_path)))
 
 fig_numbers = [num for num, _ in bab2_figs]
-expected_numbers = list(range(1, 10)) # [1, 2, 3, 4, 5, 6, 7, 8, 9]
+expected_numbers = list(range(1, 9)) # [1, 2, 3, 4, 5, 6, 7, 8]
 
 if fig_numbers != expected_numbers:
-    print(f"FAILED: Bab 2 figures are not sequentially numbered from 2.1 to 2.9 without gaps!")
+    print(f"FAILED: Bab 2 figures are not sequentially numbered from 2.1 to 2.8 without gaps!")
     print(f"  Found figures: {[f'Gambar 2.{num} ({src})' for num, src in bab2_figs]}")
     print(f"  Expected: {expected_numbers}")
     sys.exit(1)
 else:
-    print(f"PASSED: Exactly 9 figures sequentially numbered (Gambar 2.1 to 2.9) across Bab 2.")
+    print(f"PASSED: Exactly 8 figures sequentially numbered (Gambar 2.1 to 2.8) across Bab 2.")
+
+# 8. Check Zero Narrative Semicolons in Proposal Prose (Pola 120)
+print("\n[8] Checking Zero Narrative Semicolons in Proposal Prose (Pola 120)...")
+semicolon_errors = []
+for file_path in md_files:
+    if "AGENTS.md" in file_path:
+        continue
+    with open(file_path, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+
+    in_code_block = False
+    in_display_math = False
+    for line_idx, line in enumerate(lines):
+        sline = line.strip()
+        if sline.startswith("```"):
+            in_code_block = not in_code_block
+            continue
+        if in_code_block:
+            continue
+
+        # Check display math toggles
+        if "$$" in sline:
+            count_display = sline.count("$$")
+            if count_display % 2 != 0:
+                in_display_math = not in_display_math
+                continue
+        if in_display_math:
+            continue
+
+        # Clean display math if self-contained on line
+        cleaned = re.sub(r'\$\$.*?\$\$', '', sline)
+        # Clean inline math $...$
+        cleaned = re.sub(r'\$.*?\$', '', cleaned)
+        # Clean inline code `...`
+        cleaned = re.sub(r'`.*?`', '', cleaned)
+
+        if ";" in cleaned:
+            semicolon_errors.append((file_path, line_idx + 1, sline))
+
+if semicolon_errors:
+    print(f"FAILED: Found narrative semicolons (;) in proposal prose:")
+    for fp, lno, text in semicolon_errors:
+        print(f"  - {os.path.basename(fp)}:{lno}: {text}")
+    sys.exit(1)
+else:
+    print("PASSED: Zero narrative semicolons found across all proposal prose.")
 
 print("\n" + "=" * 60)
 print("SUCCESS: ALL PROPOSAL VERIFICATION CHECKS PASSED CLEANLY!")

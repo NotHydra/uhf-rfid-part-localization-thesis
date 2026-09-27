@@ -342,9 +342,9 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - Eliminate synthetic literature gap flowcharts that duplicate comprehensive comparative literature tables; transition directly and cohesively from tabular syntheses into system engineering objectives.
 
 73. **Parameter-Grounded Visual Scoping & Literature Decomposition (Pola 63)**:
-    - Bound visual representations strictly to physical parameters measured by the system (e.g. geometric propagation paths in Gambar 2.8, avoiding complex-plane phasor diagrams when carrier phase is unmeasured).
+    - Bound visual representations strictly to physical parameters measured by the system (e.g. geometric propagation paths in Gambar 2.6, avoiding complex-plane phasor diagrams when carrier phase is unmeasured).
     - Avoid merging disparate visual concepts into composite figures. When theoretical phenomena have distinct dimensions, present the directly measured physical aspect visually (LOS vs NLOS geometry) and explain the underlying phase/interference phenomena in fluid, qualitative analytical narrative without introducing unmeasured domain diagrams.
-    - Maintain gapless sequential figure numbering across all subsequent figures in the chapter, synchronizing all text callouts and physical image filenames in `proposal/images/` 1:1. Bab 2 maintains exactly 9 sequential figures (Gambar 2.1 to Gambar 2.9).
+    - Maintain gapless sequential figure numbering across all subsequent figures in the chapter, synchronizing all text callouts and physical image filenames in `proposal/images/` 1:1. Bab 2 maintains exactly 8 sequential figures (Gambar 2.1 to Gambar 2.8).
 
 74. **Fluid Narrative Phrasing & In-Sentence Colon Prohibition (Pola 64)**:
     - **Anti-Parenthetical Insertion Invariant**: Never embed parenthetical explanatory clauses (such as `(maupun...)` or alternative phrasing) inside the subject or main clause of a sentence. Integrate both components into a fluid, unified subject structure (e.g. `Kondisi tersebut menyebabkan sinyal interogasi dari antena *reader* maupun respons hamburan balik dari *tag* merambat melalui...`).
@@ -355,7 +355,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
     - **Academic Defense Boundary Invariant**: Every figure included in theoretical literature reviews must align strictly with the sensing capabilities and processing boundaries of the proposed hardware/software architecture.
     - Avoid introducing figures representing unmeasured signal features (e.g., carrier phase, complex phasor planes, AoA angle vectors, Doppler shifts, CSI amplitude-phase matrices) when the engineered system relies strictly on RSSI (scalar received power).
     - **Qualitative Analytical Exposition**: Explain underlying physical mechanisms (such as wave phase difference and constructive/destructive interference) qualitatively in narrative prose to justify empirical signal fluctuations and preprocessing needs (such as sliding window and truncated mean filtering), without exposing the defense to questions on why unmeasured signal domains are visually diagrammed.
-    - **Figure Renumbering Invariant**: When a figure is eliminated or merged, renumber all subsequent figures without gaps, maintaining exact 1:1 alignment between text callouts, captions, and image filenames in `proposal/images/`. Bab 2 strictly maintains 9 sequential figures (Gambar 2.1 to Gambar 2.9).
+    - **Figure Renumbering Invariant**: When a figure is eliminated or merged, renumber all subsequent figures without gaps, maintaining exact 1:1 alignment between text callouts, captions, and image filenames in `proposal/images/`. Bab 2 strictly maintains 8 sequential figures (Gambar 2.1 to Gambar 2.8).
 
 76. **Scientific Citation Semantic Grounding & Honest Design Boundary Specification (Pola 66)**:
     - **Strict Semantic Attribution Invariant**: Never attribute algorithms, quantitative trimming parameters, or comparative performance claims to published literature unless the cited source explicitly describes, measures, or formulates them.
@@ -511,6 +511,76 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
      - Strictly purge `tonase` in favor of formal academic terms: `berbobot sangat berat` or `bermassa besar`.
      - Streamline optical identification comparison examples to `seperti kode QR`.
 
+106. **Spatial Reference Terminology & Tone (Pola 106)**:
+     - Reader antenna reference positions are canonically termed `titik acuan` (strictly purging `simpul acuan`) and declared explicitly (`titik acuan penginderaan ditetapkan secara eksplisit pada 3 unit antena panel Chainway Ant-RC05...`), eliminating exclusionary tone (`secara eksklusif`).
+
+107. **Proprietary Data Presentation Diction (Pola 107)**:
+     - Internal manufacturing operational metrics that are not disclosed must be stated as not presented (`tidak disajikan dalam penelitian ini`), strictly purging the ethically loaded term `tidak difabrikasi`.
+
+108. **Physical Hardware Presentation Diction (Pola 108)**:
+     - Physical hardware components, chassis, and antenna photographs (Gambar 2.2 Chainway URA4 and Gambar 2.3 Chainway Ant-RC05) are presented using direct natural Indonesian verbs: `diperlihatkan pada Gambar` (replacing decorative `diilustrasikan`), reserving `diilustrasikan` or `dimodelkan` strictly for conceptual diagrams.
+
+109. **System Robustness Framing & Consistency Diction (Pola 109)**:
+     - The experimental limitation regarding system performance across part tag density scenarios is formulated and bounded as system robustness (`konsistensi kinerja sistem pada berbagai tingkat kepadatan *tag part*`), evaluated through MAE, RMSE, error dispersion, and inventory read completeness across tiered tag density intervals, distinct from physical wear endurance or network recovery resilience.
+
+110. **Dual Attribution & 1-Image-to-1-Source Leeds Harvard AI Image Referencing (Pola 110)**:
+     - Visual assets generated with generative AI assistance in Chapter 3 (Gambar 3.2 Diagram Arsitektur Sistem, Gambar 3.3 Diagram Tata Letak Penempatan Tiga Antena) adhere strictly to the University of Leeds Harvard standard for AI-generated images (`library.leeds.ac.uk/referencing-examples/9/leeds-harvard/110/image`):
+       - **1-Image-to-1-Source Mapping**: Each AI image has exactly 1 dedicated entry in `DAFTAR_PUSTAKA.md`.
+       - **Year Suffix Disambiguation**: Multiple images by the same corporate author in the same year use lowercase alphabetical suffixes (`OpenAI GPT Sol 5.6, 2026a` and `OpenAI GPT Sol 5.6, 2026b`).
+       - **Dual Attribution**: Narrative text explicitly notes conceptual modeling with AI assistance under the author's scientific responsibility and technical control, while captions cite `(OpenAI GPT Sol 5.6, Year[suffix])`.
+       - **Linter Compatibility**: Regex patterns in automated checking scripts must match `(20\d\d[a-z]?|19\d\d[a-z]?)` for both parenthetical and narrative in-text citations as well as bibliography lead matches.
+
+111. **Direct Technical English Terminology Invariant (Pola 111)**:
+     Strictly enforce established direct international English terminology for RF and IoT physical hardware domains (`gangguan *multipath*`, `*Line-of-Sight* (LOS)`, `*Right-Hand Circular Polarization* (RHCP)`, `*fixed reader*`); strictly prohibit awkward literal translations and calques (`lintasan jamak`, `garis pandang langsung`, `sirkular kanan`, `*reader* tetap`).
+
+112. **Computational Architecture & Solver Diction Invariant (Pola 112)**:
+     Strictly prohibit the terms `modul` and `terdedikasi`, as well as the ambiguous calque `layanan inferensi` when referring to the spatial inference node/server (enforce `*server* inferensi spasial` for the software/network entity and `komputasi inferensi spasial` for algorithmic computation); strictly prohibit translating mathematical *solver* as `pemecah` (enforce `penyelesaian matriks` or `komputasi inversi matriks`).
+
+113. **Physical Material & Environmental Precision Invariant (Pola 113)**:
+     Strictly prohibit `baja` when referring to structural facility columns or machinery (enforce `logam masif` or `kolom struktural`); strictly prohibit vague `reflektif` in RF propagation environments (enforce `dengan tingkat pantulan logam yang tinggi` or `bermaterial logam`); strictly avoid `permesinan presisi` in facility descriptions (enforce `permesinan komponen alat berat`) to prevent confusion with statistical repeatability precision metrics.
+
+114. **Multi-Tag Capacity Generalization Invariant (Pola 114)**:
+     Strictly prohibit mentioning rigid unverified exact tag capacity numbers (`100 part`) in manuscript text; generalize to functional representations: `kapasitas operasional penuh area kerja` or `kepadatan populasi *part* dalam jumlah besar`.
+
+115. **Tone, Calque & Antropomorphism Purging Invariant (Pola 115)**:
+     Strictly prohibit colloquial calques, informal verbs, networking misnomers, and personified prose: purge `menyusuri` (enforce `memeriksa secara langsung`), `tidak terprediksi` (enforce `durasi pencarian yang tidak menentu`), `paket sinyal` (enforce `transmisi sinyal` or `respons sinyal`), `degradasi` (enforce `menyimpang secara signifikan` or `tidak lagi berlaku secara akurat`), `alih-alih` (enforce `untuk menggantikan asumsi teoretis...`), `waktu tunggu pencarian` (enforce `durasi pencarian *part*`), `kejenuhan kanal` (enforce `efisiensi transmisi nirkabel` and `kepadatan lalu lintas komunikasi nirkabel`), and `menuntut` (enforce `memerlukan` or `membutuhkan`).
+
+116. **Diction Refinements for Physical & Academic Clarity (Pola 116)**:
+     Strictly prohibit `kolom perimeter struktural` (enforce `di sepanjang perimeter area kerja` or `pada batas perimeter area kerja`); strictly prohibit database jargon `metadata bisnis` when referring to part physical/administrative attributes (enforce `atribut fisik maupun data administratif *part*`); strictly purge inaccurate claims of `geometri serupa` for heavy machinery parts; strictly prohibit `mesin CNC` when referring broadly to primary manufacturing machinery; strictly avoid `penanda optik` for physical labels (enforce `label identifikasi konvensional seperti kode QR`); strictly avoid informal workshop slang `serpihan gram besi` (enforce `serpihan logam`); strictly avoid `meredam deviasi galat` (enforce `meminimalkan galat estimasi posisi`); strictly avoid `merumuskan penataan` (enforce `menentukan konfigurasi penempatan`); strictly avoid pedagogical misnomer `pedagogis` in engineering academic relevance (enforce `kontribusi akademik`); strictly avoid mentioning internal verification status `Gold Open Access` in manuscript prose (reserve exclusively for DOX verification contracts; enforce `literatur ilmiah mutakhir`); strictly eliminate pleonasm `layanan background service` (enforce `aplikasi *background service*`); strictly enforce direct international English `*sliding window*` over `interval jendela waktu`; strictly avoid `dispersi pengukuran berulang` in prose summary (enforce `sebaran pengukuran berulang`); and strictly avoid ambiguous `alur registrasi perangkat bergerak` (enforce `alur kerja penautan *part* menggunakan perangkat genggam`).
+
+117. **Theoretical Scoping Invariant for Chapter 2 Literature & Methodology Separation (Pola 117)**:
+     Chapter 2 (*Tinjauan Pustaka / Landasan Teori*) is strictly scoped to foundational physical phenomena, mathematical formulations, and conceptual testing frameworks; empirical facility measurements, concrete experimental sample counts, and low-level operational configurations belong exclusively to Chapter 3 (*Metodologi & Desain Sistem*). Specifically:
+     - **Physical Dimension Metrics**: Strictly avoid embedding specific empirical workshop dimension numbers (e.g. `$0\leq x\leq13{,}069\text{ m}$ atau $0\leq y\leq6{,}996\text{ m}$`) in theoretical coordinate boundary validation explanations; formulate conceptual boundary phrasing (`rentang batas fisik area kerja yang telah ditentukan` or `rentang batas fisik area kerja`), delegating specific physical dimension numbers to Subchapter 2.4 and Chapter 3.
+     - **Empirical Sample Counts in Protocol Theory**: Strictly avoid embedding concrete testing sample quantities (such as `20 tag`, `50 tag`) in theoretical anti-collision protocol discussions (EPC Gen2 DFSA); enforce conceptual graded population density phrasing (`variasi kepadatan populasi bertingkat, mulai dari skala ringan, sedang, hingga kapasitas operasional penuh area kerja`), delegating specific test scenario sample counts to Chapter 3 (Subchapter 3.3.3).
+     - **Repetitive Timeout/Window Recitation**: In Chapter 2 summary and responsiveness paragraphs (such as Subchapter 2.6.3), strictly avoid verbatim repetitive recitation of operational parameter numbers (`2 hingga 3 detik`, `30 detik`, `120 detik`) that were already introduced in earlier subsections; formulate unified conceptual terminology (`durasi interval observasi`, `batas toleransi penahanan koordinat`, `batas perubahan status keteramatan`).
+     - **Terminological Guardrails**: Strictly prohibit `ground truth` in favor of `koordinat acuan aktual`; strictly prohibit `bingkai inventarisasi` / `ukuran bingkai` in favor of `alokasi *slot* waktu (*frame*) inventarisasi`; strictly prohibit `penahanan status` in favor of `penahanan koordinat`; strictly prohibit `tujuh modul` in favor of `tujuh komponen terdistribusi`; strictly avoid `dispersi posisi` in favor of `sebaran posisi dalam satuan meter`; and strictly avoid vague `refleksi lokal` in favor of `karakteristik pantulan logam lokal di sekitarnya`.
+
+120. **Narrative Fluidity, Zero Semicolons & Low-Level Jargon Elimination (Pola 120)**:
+     - **Zero Narrative Semicolons**: Tanda titik koma (`;`) dilarang keras pada seluruh teks prosa naratif naskah proposal; susun kalimat secara mengalir menggunakan kata hubung (*dan*, *serta*, *sedangkan*) atau pecah menjadi kalimat mandiri. Pengecualian hanya berlaku untuk notasi parameter internal di dalam formula matematika LaTeX otentik (misalnya `$f(q; \alpha)$` pada Persamaan (2.1)).
+     - **Low-Level Configuration & Routing Purge**: Dalam teks narasi konseptual arsitektur dan prosedur umum, hindari penulisan konfigurasi mikro seperti `(TTL 60 detik)`, penulisan nama topik MQTT mentah, dan *endpoint* HTTP mentah di dalam tanda kurung; uraikan secara fungsional (`melalui topik telemetri observasi perangkat edge` dan `melalui antarmuka HTTP REST`).
+     - **Field Issue Ticket Codes Purge**: Hindari pemuatan kode tiket pelacak internal lapangan (seperti `OI-URA4-003`, `OI-URA4-007`) ke dalam naskah akademik; gunakan frasa formal rekayasa seperti `survei lapangan terukur` atau `standar keselamatan dan kesehatan kerja (K3)`.
+     - **Anthropomorphic & Obsolete Networking Purge**: Gantikan metafora birokrasi `didelegasikan` dengan `dieksekusi secara terpisah oleh *server*...`; gantikan istilah radio usang `disiarkan` dengan `didistribusikan secara waktu nyata` atau `ditampilkan secara langsung`; gantikan istilah komputasi matematis `vektor` pada aliran data fisik dengan `data observasi RSSI`.
+
+121. **Testing Diction Naturalization & Physical Part Academic Clarity (Pola 121)**:
+     - **Specimen Purge**: Larang penggunaan istilah `spesimen` untuk benda uji pelacakan RFID industri (enforce `unit *part-associated tag carrier* uji` atau `perangkat *tag carrier* uji`).
+     - **Convergence Purge**: Larang penggunaan kalkir `konvergensi` untuk respons pembaruan posisi spasial *part* (gantikan dengan `respons pembaruan posisi` atau `kecepatan respons sistem setelah *part* berhenti`).
+     - **Sample Collection Naturalization**: Uraikan prosedur perekaman data uji secara alami tanpa mencantumkan *magic numbers* tanpa dasar teoretis (misalnya formulasikan sebagai `perekaman pembacaan RSSI secara berulang dalam tiga sesi pengukuran independen untuk memperoleh data yang representatif`).
+     - **QR Code Work Order**: Gunakan istilah baku `QR code Work Order` alih-alih `kode batang` atau `barcode Work Order` sesuai karakteristik stiker salvaging fisik di area produksi.
+     - **Pleonasme Purge**: Larang penggunaan frasa `ketinggian elevasi` (cukup gunakan `ketinggian`).
+
+122. **Dynamic Workspace Parity Extraction & Document Sync Invariant (Pola 122)**:
+     When synchronizing proposal content with external document formats (such as Microsoft Word `.docx` or LibreOffice `.odt`):
+     - **Dynamic Extraction Only**: Extract all narrative text, headings, tables, and specifications dynamically from the modular Markdown files under `proposal/`. Hardcoded prose strings in sync scripts are strictly prohibited.
+     - **Exhaustive Automated Parity Audit**: Always execute an automated verification pass comparing character lengths, paragraph counts, and table cells between the target document and the extracted workspace Markdown before declaring completion.
+     - **Greedy Prefix Replacement**: In mathematical and string translation pipelines, always match and replace longer LaTeX control tokens (`\geq`, `\leq`, `\times`, `\sqrt`) before shorter substrings (`\ge`, `\le`) to avoid partial token corruption.
+
+123. **Front & Back Matter Typographical and Structural Parity Invariant (Pola 123)**:
+     When synchronizing or verifying front and back matter sections:
+     - **Advisor Credentials**: Ensure academic degrees are complete and standardized (e.g. `Adi Mahmud Jaya Marindra, S.T., M.Eng., Ph.D.`).
+     - **Italicization in Lists**: In DAFTAR GAMBAR and DAFTAR TABEL, foreign technical terms must be italicized (`*Modulated Backscatter*`, `*Internet of Things*`, `*Part-Associated Tag Carrier*`, `*Functional Requirements*`, `*Non-Functional Requirements*`) using run splitting so tab leaders and page numbers remain undisturbed.
+     - **Mathematical Delimiters**: Delimiters in DAFTAR NOTASI (such as curly set braces `{1, 2, 3}` or coordinate parentheses) must be structured using native OMML `<m:d>` tags.
+
+
 ---
 
 ## 3. LaTeX & Mathematical Notation Guidelines
@@ -520,6 +590,8 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 - Use commas as Indonesian decimal separators in regular text where appropriate, but maintain clean standard LaTeX notation (e.g., `13{,}069\text{ m}`).
 - Vectors and matrices must use bold notation (e.g., $\mathbf{p} = [x, y]^T$, $\mathbf{A}\mathbf{p} = \mathbf{b}$).
 - **Narrative Formula Description (Pola 91)**: Always explain formula variables, symbols, constants, and physical units in cohesive narrative paragraphs immediately following display equations; vertical bullet lists under "di mana:" are strictly prohibited.
+- **Authentic Mathematical Source Fidelity**: Formulations cited from peer-reviewed literature must preserve their authentic structure, variables, cost functions, and physical units verbatim without synthesizing ad-hoc wrappers (such as arbitrarily adding square roots or sample division to turn a square-meter cost function into an ungrounded distance metric) unless explicitly defined in the cited source. Operational gating thresholds must evaluate the authentic formulation directly (e.g. $f(x, y) \le \epsilon_{\max}$).
+- **Testing Diction & Verification Standards (Pola 119)**: Enforce rigorous academic software engineering diction in testing subchapters (Subchapter 2.6 and 3.3.3): (1) strictly prohibit translating "without knowledge of internal structure" as `tanpa menggunakan pengetahuan mengenai struktur internalnya` (enforce `tanpa memeriksa struktur internal kode program maupun perangkat keras di dalamnya`); (2) strictly prohibit `menurut waktu yang bersesuaian`, awkward `keselarasan stempel waktu`, and redundant parentheticals `stempel waktu (*timestamp*)` (enforce `pada *timestamp* yang sama`); (3) strictly prohibit awkward interface clause `status tampil pada antarmuka` (enforce `visualisasi koordinat dan status keteramatan *part* pada antarmuka dasbor pemantauan`); (4) strictly prohibit ambiguous `pembaruan antarmuka` (enforce `pembaruan tampilan posisi pada dasbor pemantauan`); (5) avoid repetitive literal calque `kasus uji` (enforce `skenario pengujian` or direct italicized `*test case*`); (6) strictly prohibit console log status `100 persen *PASS*` (enforce `kriteria kelulusan 100%`); (7) strictly prohibit ambiguous `persyaratan sistem` (enforce `spesifikasi kebutuhan fungsional sistem`); (8) strictly prohibit `energi galat` (enforce `besaran galat secara menyeluruh dengan memberikan bobot penalti yang lebih besar`); (9) strictly prohibit raw English jargon `long-tailed` (enforce `menunjukkan pengaruh keberadaan nilai ekstrem`); and (10) strictly prohibit modifying or creating mathematical formulas that are not explicitly present in the cited source per Authentic Mathematical Source Fidelity Invariant (formulate repeatability precision evaluation purely through narrative standard deviation around sample centroid citing Schyga dkk., 2022, p. 20; display equations in Bab 2 are strictly (2.1) to (2.9) with zero fabricated or modified equations).
 - **Engineering Contribution Scoping**:
   Focus theoretical formulations on the engineering object and system contributions (continuous 2D localization, deterministic LDPL trilateration solver using Linear Least Squares / LLS, distance estimation, sliding time-window aggregation with Truncated Mean Filtering, and residual validation gates).
   Do NOT include generic textbook RF propagation formulas (such as Friis transmission or monostatic radar equations) or standard protocol flowcharts (such as Gen2 ALOHA Q-algorithm state charts); summarize standard background concepts in concise, fluid narrative prose.
@@ -550,11 +622,18 @@ git diff --check
 
 The checks verify:
 1. **Control Characters**: Zero illegal ASCII control characters in any `.md` file.
-2. **Prohibited Vocabulary**: Zero occurrences of `antrean mesin` or `machine queue` in manuscript prose.
-3. **In-Text Citations Matching**: 100% of Harvard in-text citation patterns match entries in `DAFTAR_PUSTAKA.md` and registered directories in `reference/citation/`.
+2. **Prohibited Vocabulary**: Zero occurrences of prohibited terms in manuscript prose:
+   - Prohibited generic/legacy terms: `antrean mesin`, `machine queue`, `bengkel`, `basis data`, `open bay`, `overhead gantry crane`, `lanyard`, `sasis`, `bodi`, `radome`, `penapisan`, `oklusi`, `usang`, `temporer`, `domain kerja`, `jendela berjalan`, dll.
+   - Pola 111–115 & Spatial Inference Diction invariants: `layanan inferensi`, `modul inferensi`, `lintasan jamak`, `garis pandang langsung`, `sirkular kanan`, `reader tetap`, `pemecah`, `100 part`, `paket sinyal`, `alih-alih`, `waktu tunggu pencarian`, `kejenuhan kanal`, `efisiensi kanal`, `rekayasa sistem yang terstruktur`, `pantulan sinyal lintasan jamak`.
+   - Pola 116 Physical & Academic Clarity invariants: `kapasitas operasional penampungan`, `bertingkat pantulan logam tinggi`, `beban puncak`, `kolom perimeter struktural`, `metadata bisnis`, `mekanisme penahanan status koordinat`, `geometri serupa`, `mesin cnc`, `penanda optik`, `serpihan gram besi`, `meredam deviasi galat`, `merumuskan penataan`, `pedagogis`, `layanan background service`, `dispersi pengukuran berulang`, `alur registrasi perangkat bergerak`, `gold open access`.
+   - Pola 117 Theoretical Scoping & Literature Refinements: `ground truth`, `penahanan status`, `bingkai inventarisasi`, `ukuran bingkai`, `tujuh modul`, `dispersi posisi`.
+   - Pola 119 Testing Diction & Verification Standards: `tanpa menggunakan pengetahuan`, `menurut waktu yang bersesuaian`, `keselarasan stempel waktu`, `stempel waktu (*timestamp*)`, `status tampil pada antarmuka`, `pembaruan antarmuka`, `100 persen pass`, `persyaratan sistem`, `energi galat`, `long-tailed`.
+   - Pola 120 & 121 Low-Level Jargon & Testing Diction invariants: `didelegasikan`, `disiarkan`, `ble gatt`, `ketinggian elevasi`, `spesimen`, `kode batang`.
+3. **In-Text Citations Matching & Bi-Directional Parity**: 100% of Harvard in-text citation patterns match entries in `DAFTAR_PUSTAKA.md` and registered directories in `reference/citation/`, and vice versa (zero orphaned bibliography entries). Citation parser and bibliography matchers must use the regex pattern `(20\d\d[a-z]?|19\d\d[a-z]?)` to support lowercase alphabetical year suffixes (e.g., `2026a`, `2026b`) for same-year corporate or author disambiguation.
 4. **Single-Source Citation Invariant**: Zero multi-citations with semicolons (e.g., `(Sumber A; Sumber B)`) across manuscript text.
-5. **Mermaid Block Syntax**: Basic structural integrity of Mermaid code fences.
-6. **Whitespace Cleanliness**: Zero trailing whitespace errors via `git diff --check`.
+5. **Zero Narrative Semicolons**: Zero semicolons (`;`) across manuscript narrative prose outside authentic display equations (`$$ ... $$`) and inline LaTeX math expressions (`$ ... $`).
+6. **Mermaid Block Syntax**: Basic structural integrity of Mermaid code fences.
+7. **Whitespace Cleanliness**: Zero trailing whitespace errors via `git diff --check`.
 
 ---
 
@@ -589,3 +668,41 @@ When comparing markdown proposal files against external user documents or word p
    - For the ITK 2025 Project scheme (`Template_Laporan_TA_2025_PROYEK_FIX.md`), enforce project implementation framing (*pelaksanaan proyek*) in procedural contexts such as **Gambar 3.1 Diagram Alir Proyek**.
    - Maintain lean, unified tables: Tabel 3.3 (7 rows, RF coaxial cables 5m and 10m), Tabel 3.4 (13 rows), and Tabel 3.5 (12 concise activities across months `Ke-1` to `Ke-5`).
    - Standardize UI mockup figures with the `Mockup ...` prefix (Gambar 3.5, 3.6, 3.7).
+
+---
+
+## 9. External Document Synchronization & Native OMML Math Runbook
+
+When synchronizing the proposal manuscript with external WordprocessingML formats (`.docx`):
+
+### 9.1 Dynamic Workspace Extraction Workflow
+1. **Never Hardcode Narrative Strings**: Always parse the canonical Markdown files (`proposal/*.md`) dynamically in synchronization scripts.
+2. **Modular Section Mapping**: Map Markdown heading tags (`#`, `##`, `###`) to Word paragraph styles (`Heading 1`, `Heading 2`, `Heading 3`).
+3. **Table Extraction**: Dynamically parse Markdown table structures into 2D cell grids, ensuring 1:1 cell parity for functional requirements (Tabel 3.1), non-functional requirements (Tabel 3.2), bill of materials (Tabel 3.3), software specifications (Tabel 3.4), and project schedules (Tabel 3.5).
+
+### 9.2 Native OMML Equation Conversion Rules
+1. **Greedy Prefix Ordering**:
+   Mathematical replacement engines must replace tokens in strict descending length order:
+   - `\geq` $\to$ `≥` BEFORE `\ge` $\to$ `≥`
+   - `\leq` $\to$ `≤` BEFORE `\le` $\to$ `≤`
+   - `\times` $\to$ `×`
+   - `\propto` $\to$ `∝`
+2. **Native OMML Structural Tags**:
+   - Inline Math: Wrap expressions in `<m:oMath>`.
+   - Display Math: Wrap equations in `<m:oMathPara><m:oMath>...</m:oMath></m:oMathPara>`.
+   - Subscripts: Convert `$X_i$` to `<m:sSub><m:e><m:r><m:t>X</m:t></m:r></m:e><m:sub><m:r><m:t>i</m:t></m:r></m:sub></m:sSub>`.
+   - Radicals: Convert `\sqrt{expr}` to `<m:rad><m:radPr><m:degHide m:val="on"/></m:radPr><m:e>expr</m:e></m:rad>`.
+3. **Run Splitting**:
+   When replacing `$math$` in mixed narrative paragraphs, split runs into plain text `<w:r>` and equation `<m:oMath>` elements to preserve font styling and avoid enclosing entire sentences in math mode.
+
+### 9.3 WordprocessingML Structural Hygiene
+1. **Front-Matter Disambiguation**:
+   Table of Contents (TOC) entries in `word/document.xml` contain heading text strings identical to body headings. Scripts must gate heading search by paragraph style (`w:pStyle[@w:val='HeadingX']`) and document body index (e.g. `body_index >= 250` for Bab 3) to prevent corrupting TOC field codes.
+2. **ZIP & XML Integrity**:
+   Verify XML well-formedness using `xml.etree.ElementTree` before repackaging `.docx` archives. Always inspect the generated archive with `zipfile.ZipFile.testzip()` to guarantee zero compression corruption.
+3. **Positional Boundary Gating for Multi-Occurrence Entities**:
+   Entities appearing in multiple sections (author name, supervisor names, titles) must be targeted using positional body index ranges (e.g. `115 <= index <= 130` for KATA PENGANTAR) to prevent accidental mutation of earlier cover or preliminary pages.
+4. **Drawing Anchor & Section Property (`w:sectPr`) Preservation**:
+   Drawings (`<w:drawing>`, e.g. signature image `image7.png`) and section properties (`<w:sectPr>`) attached to paragraphs must never be removed or displaced. When adding lines to a paragraph holding a `sectPr`, use inline breaks (`<w:br/>`) instead of creating a new paragraph, keeping section boundaries and header/footer bindings intact.
+5. **Native OMML Delimiter `<m:d>` & Delimiter-Aware Auditing**:
+   Mathematical delimiters (parentheses, brackets, curly set braces) must use `<m:d>` structures. Because delimiter characters are stored in XML attributes (`begChr`, `endChr`), text-based extraction (`itertext()`) will omit them; automated verification suites must inspect `<m:dPr>` attributes directly.
