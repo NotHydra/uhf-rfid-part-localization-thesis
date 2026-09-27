@@ -15,12 +15,10 @@ This undergraduate thesis investigates physical radio-frequency sensing, signal 
 
 - **Target Facility**: Pre-Machining Area, PT XYZ.
 - **Physical Geometry**:
-  - Gross outer perimeter: $13.249\text{ m} \times 7.176\text{ m}$ ($\approx 95.08\text{ m}^2$).
-  - Inward border paint stroke: $9\text{ cm}$ ($0.09\text{ m}$).
-  - Net effective localization area: $13.069\text{ m} \times 6.996\text{ m}$ ($\approx 91.43\text{ m}^2$).
+  - Spatial bounding box: $13.00\text{ m} \times 7.00\text{ m}$ (area $91.00\text{ m}^2$) delimited by $9\text{ cm}$ inward painted floor markings.
 - **Spatial Characteristics**: Open workshop bay without enclosing walls, delimited by painted floor markings, accessible from all perimeters for forklift circulation, with overhead vertical clearance beneath an active gantry crane.
-- **Target Output**: Continuous local 2D spatial coordinate $(x, y)$ in meters within $[0, 13.069\text{ m}] \times [0, 6.996\text{ m}]$. Discrete pallet cell classification and discrete zone categorization are strictly out of scope.
-- **Error Metrics**: Evaluated purely using continuous Euclidean distance metrics: Mean Absolute Error (MAE), Root Mean Square Error (RMSE), and Cumulative Distribution Function (CDF percentiles P50, P90, P95).
+- **Target Output**: Continuous local 2D spatial coordinate $(x, y)$ in meters within $[0, 13.00\text{ m}] \times [0, 7.00\text{ m}]$. Discrete pallet cell classification and discrete zone categorization are strictly out of scope.
+- **Error & Precision Metrics**: Position accuracy is evaluated using continuous Euclidean distance error, Mean Absolute Error (MAE), and Root Mean Square Error (RMSE). Repeatability precision is evaluated separately through the dispersion of repeated estimates at fixed reference positions (CDF excluded per advisor alignment).
 
 ---
 
@@ -33,17 +31,17 @@ flowchart LR
     A["Raw RFID Telemetry\n(Chainway URA4\n3 Ant-RC05 Ports)"] -->|"MQTT 1883\nQoS 1"| B["Laravel 13 Ingress\n& Redis Storage"]
     B -->|"Sliding Window\nDelta t = 2-3 s"| C["Truncated Mean Filter\n(Discard 20% Extreme RSSI)"]
     C -->|"HTTP REST\nPOST /api/v1/spatial/infer-coordinate"| D["Python Spatial Server\n(LDPL Distance & Trilateration Solver)"]
-    D -->|"Continuous (x,y)\nResidual Error"| E["PostgreSQL 18\n(State: CURRENT / STALE)"]
+    D -->|"Continuous (x,y)\nResidual Error"| E["PostgreSQL 18\n(State: TERKINI / TERTAHAN)"]
     E -->|"Web Telemetry"| F["Monitoring Dashboard\n(Inertia.js + Vue.js 3)"]
 ```
 
 1. **Sole Anchor Nodes**: The 3 physical directional antennas (**Chainway Ant-RC05**, 145×145 mm, 5 dBi circular polarized) mounted at structural bay perimeter columns serve as the sole anchor nodes. Passive reference tags are strictly purged from the thesis manuscript and physical bill of materials.
-2. **Tag Attachment & Load Profile**: Steel parts are tagged using passive UHF on-metal RFID tags integrated into a part-associated tag carrier attached via lanyard (`DEC-RFID-020`). Accommodates up to $\pm 100\text{ parts}$ concurrently with heterogeneous pallet distributions.
+2. **Tag Attachment & Load Profile**: Steel parts are tagged using passive UHF on-metal RFID tags integrated into a *part-associated tag carrier* attached via a wire tie (`DEC-RFID-020`). Accommodates parts up to full operational capacity with heterogeneous pallet distributions.
 3. **Truncated Mean Filtering**: Aggregates raw observations within sliding time windows ($\Delta t = 2 - 3\text{ s}$) and discards 20% extreme multipath outliers before distance conversion (Shi et al., 2020; Tong et al., 2018).
 4. **Log-Distance Path Loss (LDPL)**: Computes distance estimates from filtered RSSI values using calibrated empirical parameters ($n, \text{RSSI}_0$):
    $$d_i = d_0 \cdot 10^{\left(\frac{\text{RSSI}_0 - \text{RSSI}_i}{10 \cdot n}\right)}$$
 5. **Trilateration Linear Least Squares (LLS)**: Solves the linear system $\mathbf{A}\mathbf{p} = \mathbf{b}$ to yield a closed-form coordinate solution $(\hat{x}, \hat{y})$ based on 3-antenna range circle intersection (Stefanoni et al., 2025).
-6. **State Lifecycle**: Coordinates are clamped to the net working area boundaries. When fewer than 3 antennas report observations or residual error exceeds validity gates, the coordinate is preserved and flagged with `STALE` lifecycle status (`BR-LOC-004`).
+6. **State Lifecycle**: Coordinates are clamped to the net working area boundaries. When fewer than 3 antennas report observations or residual error exceeds validity gates, the coordinate is preserved and flagged with `TERTAHAN` lifecycle status (`BR-LOC-004`).
 
 ---
 
@@ -71,7 +69,7 @@ flowchart LR
 │   ├── BAB_1.md                       # Chapter 1 overview & navigation index
 │   ├── 1.1_Latar_Belakang.md ... 1.8_Mitra.md   # Chapter 1 subchapters (8 files)
 │   ├── BAB_2.md                       # Chapter 2 overview & navigation index
-│   ├── 2.1_Penelitian_Terdahulu.md ... 2.7_Pengujian_...md # Chapter 2 subchapters (7 files)
+│   ├── 2.1_Penelitian_Terdahulu.md ... 2.6_Pengujian_...md # Chapter 2 subchapters (6 files)
 │   ├── BAB_3.md                       # Chapter 3 overview & navigation index
 │   ├── 3.1_Garis_Besar_Proyek.md ... 3.6_Rencana_Jadwal.md # Chapter 3 subchapters (6 files)
 │   └── DAFTAR_PUSTAKA.md              # 100% Gold Open Access bibliography (1:1 parity)
@@ -98,7 +96,7 @@ flowchart LR
 The manuscript and architectural integrity are audited using automated scripts located in `.agents/skills/`:
 
 ```bash
-# 1. Verify proposal modular structure (21 subchapters), 1:1 citation parity, control characters, and Mermaid syntax
+# 1. Verify proposal modular structure (20 subchapters), 1:1 citation parity, control characters, and Mermaid syntax
 python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py
 
 # 2. Audit Mermaid diagrams syntax across workspace, check for ASCII art, and verify cross-repo relative links

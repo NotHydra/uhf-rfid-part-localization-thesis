@@ -183,7 +183,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 
 41. **Subchapter 3.1 Structural Conciseness (Pola 31)**:
     Subchapter 3.1 (*Garis Besar Proyek*) must strictly be bounded to exactly 3 cohesive, dense paragraphs:
-    - Paragraph 1: Problem background, engineering object, and clean working area spatial bounding box ($13{,}069\text{ m} \times 6{,}996\text{ m}$).
+    - Paragraph 1: Problem background, engineering object, and clean working area spatial bounding box ($13{,}00\text{ m} \times 7{,}00\text{ m}$).
     - Paragraph 2: Physical sensing hardware (Chainway URA4, Ant-RC05, *part-associated tag carrier*, Zebra TC21), MQTT/Redis middleware, and Python FastAPI LDPL trilateration solver.
     - Paragraph 3: System deliverables (continuous 2D $(x,y)$ coordinates, location freshness/retention tracking, and real-time Vue.js/Inertia.js web dashboard).
 
@@ -491,7 +491,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
      - Express them substantively and definitively as `spesifikasi kontrak inferensi spasial deterministik` or `antarmuka HTTP REST pada *endpoint* inferensi koordinat spasial`.
 
 101. **Naturalized Spatial Bounds Diction (Pola 101)**:
-     - Rejecting out-of-bounds coordinate estimates outside the physical net working area ($13{,}069\text{ m} \times 6{,}996\text{ m}$) must avoid awkward calques and literal translations using "semu" (strictly purge `pemotongan nilai semu` and `tanpa menerapkan pemotongan nilai semu ke batas tepi`).
+     - Rejecting out-of-bounds coordinate estimates outside the physical net working area ($13{,}00\text{ m} \times 7{,}00\text{ m}$) must avoid awkward calques and literal translations using "semu" (strictly purge `pemotongan nilai semu` and `tanpa menerapkan pemotongan nilai semu ke batas tepi`).
      - Standardize on natural engineering prose: `tanpa memaksakan proyeksi koordinat ke batas area kerja`, `tanpa memproyeksikan koordinat secara paksa ke garis batas`, or `tanpa memaksakan proyeksi koordinat ke batas perimeter`.
 
 102. **RFID Theory Micro-Parameter Pruning (Pola 102)**:
@@ -550,7 +550,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 
 117. **Theoretical Scoping Invariant for Chapter 2 Literature & Methodology Separation (Pola 117)**:
      Chapter 2 (*Tinjauan Pustaka / Landasan Teori*) is strictly scoped to foundational physical phenomena, mathematical formulations, and conceptual testing frameworks; empirical facility measurements, concrete experimental sample counts, and low-level operational configurations belong exclusively to Chapter 3 (*Metodologi & Desain Sistem*). Specifically:
-     - **Physical Dimension Metrics**: Strictly avoid embedding specific empirical workshop dimension numbers (e.g. `$0\leq x\leq13{,}069\text{ m}$ atau $0\leq y\leq6{,}996\text{ m}$`) in theoretical coordinate boundary validation explanations; formulate conceptual boundary phrasing (`rentang batas fisik area kerja yang telah ditentukan` or `rentang batas fisik area kerja`), delegating specific physical dimension numbers to Subchapter 2.4 and Chapter 3.
+     - **Physical Dimension Metrics**: Strictly avoid embedding specific empirical workshop dimension numbers (e.g. `$0\leq x\leq13{,}00\text{ m}$ atau $0\leq y\leq7{,}00\text{ m}$`) in theoretical coordinate boundary validation explanations; formulate conceptual boundary phrasing (`rentang batas fisik area kerja yang telah ditentukan` or `rentang batas fisik area kerja`), delegating specific physical dimension numbers to Subchapter 2.4 and Chapter 3.
      - **Empirical Sample Counts in Protocol Theory**: Strictly avoid embedding concrete testing sample quantities (such as `20 tag`, `50 tag`) in theoretical anti-collision protocol discussions (EPC Gen2 DFSA); enforce conceptual graded population density phrasing (`variasi kepadatan populasi bertingkat, mulai dari skala ringan, sedang, hingga kapasitas operasional penuh area kerja`), delegating specific test scenario sample counts to Chapter 3 (Subchapter 3.3.3).
      - **Repetitive Timeout/Window Recitation**: In Chapter 2 summary and responsiveness paragraphs (such as Subchapter 2.6.3), strictly avoid verbatim repetitive recitation of operational parameter numbers (`2 hingga 3 detik`, `30 detik`, `120 detik`) that were already introduced in earlier subsections; formulate unified conceptual terminology (`durasi interval observasi`, `batas toleransi penahanan koordinat`, `batas perubahan status keteramatan`).
      - **Terminological Guardrails**: Strictly prohibit `ground truth` in favor of `koordinat acuan aktual`; strictly prohibit `bingkai inventarisasi` / `ukuran bingkai` in favor of `alokasi *slot* waktu (*frame*) inventarisasi`; strictly prohibit `penahanan status` in favor of `penahanan koordinat`; strictly prohibit `tujuh modul` in favor of `tujuh komponen terdistribusi`; strictly avoid `dispersi posisi` in favor of `sebaran posisi dalam satuan meter`; and strictly avoid vague `refleksi lokal` in favor of `karakteristik pantulan logam lokal di sekitarnya`.
@@ -580,6 +580,13 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
      - **Italicization in Lists**: In DAFTAR GAMBAR and DAFTAR TABEL, foreign technical terms must be italicized (`*Modulated Backscatter*`, `*Internet of Things*`, `*Part-Associated Tag Carrier*`, `*Functional Requirements*`, `*Non-Functional Requirements*`) using run splitting so tab leaders and page numbers remain undisturbed.
      - **Mathematical Delimiters**: Delimiters in DAFTAR NOTASI (such as curly set braces `{1, 2, 3}` or coordinate parentheses) must be structured using native OMML `<m:d>` tags.
 
+124. **LaTeX-Aware Numeric Auditing & Remote Issue Sync Invariant (Pola 124)**:
+     When auditing, synchronizing, or verifying numerical specifications (such as facility dimensions, coordinate bounds, and timeout intervals) across technical documentation, code, and GitHub issues:
+     - **LaTeX-Aware Regex Matching**: Search patterns and linters must account for LaTeX mathematical grouping syntax (e.g. `$13{,}00\text{ m}$`, `$13{,}249\text{ m}$`) using token-tolerant regular expressions rather than literal plain string matching.
+     - **Issue Draft Frontmatter Stripping**: When synchronizing remote GitHub issue bodies from local issue drafts (`traceability-docs/issues/.../*.md`), the YAML frontmatter block (`--- local_id: ... ---`) must be strictly stripped so the remote body begins cleanly with the markdown brief.
+     - **Authoritative Issue Trail Comments**: Formal adjustments to open gates or coordinate parameters must be accompanied by authoritative requirement-update comments on affected GitHub issues to maintain an immutable audit trail.
+     - **Strict Working Tree Preservation**: All git modifications in local repositories remain unstaged/uncommitted until explicit human instructions are provided, regardless of automated review approvals.
+
 
 ---
 
@@ -587,7 +594,7 @@ When writing or editing thesis manuscripts in formal academic Indonesian:
 
 - Enclose inline formulas in `$ ... $` and display equations in `$$ ... $$`.
 - **Zero ASCII Control Characters**: Never allow invisible ASCII control characters (`ord(c) < 32` except `\n` and `\r`) in LaTeX or markdown text, as they corrupt linters and markdown parsers.
-- Use commas as Indonesian decimal separators in regular text where appropriate, but maintain clean standard LaTeX notation (e.g., `13{,}069\text{ m}`).
+- Use commas as Indonesian decimal separators in regular text where appropriate, but maintain clean standard LaTeX notation (e.g., `13{,}00\text{ m}`).
 - Vectors and matrices must use bold notation (e.g., $\mathbf{p} = [x, y]^T$, $\mathbf{A}\mathbf{p} = \mathbf{b}$).
 - **Narrative Formula Description (Pola 91)**: Always explain formula variables, symbols, constants, and physical units in cohesive narrative paragraphs immediately following display equations; vertical bullet lists under "di mana:" are strictly prohibited.
 - **Authentic Mathematical Source Fidelity**: Formulations cited from peer-reviewed literature must preserve their authentic structure, variables, cost functions, and physical units verbatim without synthesizing ad-hoc wrappers (such as arbitrarily adding square roots or sample division to turn a square-meter cost function into an ungrounded distance metric) unless explicitly defined in the cited source. Operational gating thresholds must evaluate the authentic formulation directly (e.g. $f(x, y) \le \epsilon_{\max}$).
