@@ -163,6 +163,7 @@ Apply the required manuscript rules and proposal contract before drafting. The o
 - Item 122: [owning rule](#operational-patterns).
 - Item 123: [owning rule](#operational-patterns).
 - Item 124: [owning rule](#operational-patterns).
+- Item 125: [owning rule](#operational-patterns).
 
 ## 3. Mathematical Policy
 
@@ -190,6 +191,7 @@ The checks verify:
    - Pola 117 Theoretical Scoping & Literature Refinements: `ground truth`, `penahanan status`, `bingkai inventarisasi`, `ukuran bingkai`, `tujuh modul`, `dispersi posisi`.
    - Pola 119 Testing Diction & Verification Standards: `tanpa menggunakan pengetahuan`, `menurut waktu yang bersesuaian`, `keselarasan stempel waktu`, `stempel waktu (*timestamp*)`, `status tampil pada antarmuka`, `pembaruan antarmuka`, `100 persen pass`, `persyaratan sistem`, `energi galat`, `long-tailed`.
    - Pola 120 & 121 Low-Level Jargon & Testing Diction invariants: `didelegasikan`, `disiarkan`, `ble gatt`, `ketinggian elevasi`, `spesimen`, `kode batang`.
+   - Pola 128 & 129 Natural Academic Phrasing & Diction Hygiene invariants: `lantai produksi`, `isolasi fungsional`, `objek pemantul`.
 3. **In-Text Citations Matching & Bi-Directional Parity**: 100% of Harvard in-text citation patterns match entries in `DAFTAR_PUSTAKA.md` and registered directories in `reference/citation/`, and vice versa (zero orphaned bibliography entries). Citation parser and bibliography matchers must use the regex pattern `(20\d\d[a-z]?|19\d\d[a-z]?)` to support lowercase alphabetical year suffixes (e.g., `2026a`, `2026b`) for same-year corporate or author disambiguation.
 4. **Single-Source Citation Invariant**: Zero multi-citations with semicolons (e.g., `(Sumber A; Sumber B)`) across manuscript text.
 5. **Zero Narrative Semicolons**: Zero semicolons (`;`) across manuscript narrative prose outside authentic display equations (`$$ ... $$`) and inline LaTeX math expressions (`$ ... $`).
@@ -272,7 +274,7 @@ When synchronizing the proposal manuscript with external WordprocessingML format
     Enforce universal bans across the manuscript:
     - `benda kerja` -> `*part*` / `part`
     - physical `komponen` -> `*part*` / `part` (preserve `komponen` only for software/hardware modules or budget items)
-    - `bengkel` / `lantai bengkel` -> `lantai produksi` / `fasilitas manufaktur`
+    - `bengkel` / `lantai bengkel` / `lantai kerja` / `lantai produksi` -> `area *pre-machining*` / `fasilitas manufaktur`
     - `lanyard`, `tali strap`, `kantong pembawa`, `kantong polimer` -> `Media Kartu Gantung (*Part-Associated Tag Carrier*)` and `Kawat Pengikat Fleksibel`
     - `basis data` -> `*database*`
     - No mentions of Machine Learning in the proposal manuscript (including Chapter 3 conclusions).
@@ -295,3 +297,37 @@ When synchronizing the proposal manuscript with external WordprocessingML format
      - **Issue Draft Frontmatter Stripping**: When synchronizing remote GitHub issue bodies from local issue drafts (`traceability-docs/issues/.../*.md`), the YAML frontmatter block (`--- local_id: ... ---`) must be strictly stripped so the remote body begins cleanly with the markdown brief.
      - **Authoritative Issue Trail Comments**: Formal adjustments to open gates or coordinate parameters must be accompanied by authoritative requirement-update comments on affected GitHub issues to maintain an immutable audit trail.
      - **Strict Working Tree Preservation**: All git modifications in local repositories remain unstaged/uncommitted until explicit human instructions are provided, regardless of automated review approvals.
+
+125. **Ungrounded Mathematical Index Purging & End-to-End Notation Grounding Parity Invariant (Pola 125)**:
+     In narrative text and mathematical formulations across proposal chapters:
+     - **Zero Phantom Index**: Strictly prohibit appending ungrounded or undefined mathematical indices (such as `$k$` to `kode EPC *part*`) to concepts or objects that are uniquely identified by physical string attributes (EPC).
+     - **Notation Grounding**: Every variable and index appearing in the narrative prose must be explicitly bound and defined in its accompanying display equation before or during its usage.
+     - **Table Parity**: Preliminary front matter `DAFTAR_NOTASI.md` must maintain 100% bi-directional parity with the active display equations and narrative descriptions in Chapters 2 and 3, purging stale or superseded variables (such as legacy $k$ and $\overline{\text{RSSI}}_k$) and registering active parameters ($q$, $\lceil \alpha q \rceil$, $\overline{\text{RSSI}}_i$).
+
+126. **Multi-Sentence Paragraph Structural Hygiene Invariant (Pola 126)**:
+     In narrative prose across proposal chapters (Chapters 1, 2, and 3):
+     - **Minimum Two Sentences**: Every narrative paragraph, including introductory lead-ins before figures, tables, and subchapter conclusions, must contain at least two complete, well-formed academic sentences (comprising a topic sentence and supporting explanatory/contextual sentences).
+     - **Zero Orphan Lead-In**: Single-sentence paragraphs are strictly prohibited as they violate formal academic Indonesian prose hygiene.
+     - **Display Math Block Cohesion Exception**: Sentences introducing display equations (`$$...$$`) followed by notation expositions (`Pada Persamaan (X.Y), ...`) form a single continuous mathematical paragraph. Do not artificially inject synthetic sentences before display equations.
+     - **Software Framework Loanword Italicization Invariant**: Use italicized `*framework*` / `*framework* aplikasi` consistently across narrative and software resource tables (Tabel 3.4), avoiding unitalicized `Framework` or literal `kerangka kerja aplikasi`.
+
+127. **Concrete Engineering Functional Diction Invariant (Pola 127)**:
+     In technical descriptions of distributed system architecture, communication contracts, and software integration (Subchapter 3.4.4):
+     - **Prohibition of "Interoperabilitas"**: Strictly prohibit using high-level abstract enterprise buzzwords such as `interoperabilitas` to describe internal communication contracts between researcher-built subsystems.
+     - **Concrete Engineering Functionality**: Use precise, concrete functional descriptions (`menjaga keandalan pertukaran data antarkomponen`, `konsistensi transmisi data antarlayanan`, `integritas alir data observasi`) that accurately describe payload structure validation and data transmission.
+
+128. **Natural Academic Phrasing & Abstract Subject Purge Invariant (Pola 128)**:
+     In narrative and technical explanatory prose:
+     - **Prohibition of Abstract Subjects**: Strictly avoid treating abstract procedural or design nouns (`Penerapan`, `Keseragaman`, `Standarisasi`) as autonomous active subjects acting on objects (e.g., avoid *"Penerapan skema data JSON yang terdefinisi menjaga kelancaran..."* or *"Standarisasi format pesan menjaga keandalan..."*).
+     - **Natural Prepositional Phrasing**: Enforce natural introductory prepositional phrases (`Melalui standardisasi skema data JSON pada kedua jalur komunikasi tersebut, ...` or `Dengan pendekatan ...`), followed directly by concrete operational flow effects (`aliran informasi dari perangkat pembaca menuju *server* dapat berjalan lancar`).
+     - **Purge Redundant Passive Modifiers**: Purge redundant passive qualifiers like `yang terdefinisi` when definition is already inherent to the specification or schema.
+     - **KBBI Orthography Parity**: Always enforce KBBI standard orthography: `standardisasi` (with 'd', derived from standardisation/standaardisatie).
+     - **Step-by-Step Formula Variable Decomposition**: For mathematical and statistical formulas (e.g., sample standard deviation), avoid single-sentence run-on clauses that cram multiple definitions into a single sentence; decompose definitions into clean, step-by-step sentences and permit standard international English terms in italics (e.g., `*sample standard deviation*`) alongside Indonesian definitions.
+
+129. **Shop-Floor Physical & Distributed Architecture Diction Hygiene Invariant (Pola 129)**:
+     - **Physical Workshop Demarcation**: Strictly purge generic location terms `lantai produksi`, `lantai kerja`, and `area kerja` when referencing the Pre-Machining Area; always explicitly anchor to `area *pre-machining*`. Avoid vague wave-propagation abstractions like `objek pemantul`; explicitly anchor to tangible environment structures: `berbagai material logam dan struktur fasilitas di sekelilingnya`.
+     - **Distributed Architecture & IoT Diction Hygiene**: Strictly avoid over-engineered, repetitive, or bureaucratic software engineering jargon in narrative prose:
+       - Purge `isolasi fungsional` -> enforce `pemisahan tanggung jawab fungsional` or `pembagian beban komputasi`.
+       - Purge repetitive `peran` / `pembagian peran` -> enforce `tanggung jawab fungsional` or `beban komputasi`.
+       - Purge middleware jargon clusters like `format pesan`, `struktur muatan`, `antarmuka`, `antarkomponen` in general descriptive prose -> enforce natural operational descriptions like `skema data JSON`, `jalur komunikasi`, and `aliran informasi`.
+       - Purge vague `lingkungan` when referring to software compute services -> enforce `komputasi inferensi spasial` or `*server* inferensi spasial`.

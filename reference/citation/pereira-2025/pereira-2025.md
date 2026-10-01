@@ -23,7 +23,7 @@
 - Received power is represented with a log-distance path-loss model containing a reference power, path-loss exponent, reference distance, and Gaussian shadowing term (Equation 1, p. 14).
 - Algebraic inversion of the received-power model produces a distance estimate from the measured RSSI value (Section 5.1, p. 14).
 - Known RFID anchor coordinates and RSSI-derived distances define a system of nonlinear circle equations for the unknown tag coordinate (Equation 2, p. 14).
-- The source computes two-dimensional Euclidean positioning error between estimated and reference coordinates (Equation 8, p. 18).
+- Equation 8 prints ${xy}_{\text{real}}$ in its second coordinate term, while the accompanying definition names $y_{\text{real}}$ and Equation 12 uses $y_{\text{real}}$ (p. 18).
 - Its experimental model uses two RFID antennas and a custom curve-intersection method; it does not demonstrate a three-anchor linear least-squares solver (Sections 5.1 through 5.5, pp. 14-18).
 
 ---
@@ -52,6 +52,6 @@ where $(x_i, y_i)$ are the known 2D coordinates of the $i$-th anchor/antenna, an
 
 ### 2D Euclidean Positioning Error (Equation 8, p. 18)
 
-$$E = \sqrt{(x' - x_{\text{real}})^2 + (y' - y_{\text{real}})^2}$$
+$$E = \sqrt{(x' - x_{\text{real}})^2 + (y' - {xy}_{\text{real}})^2}$$
 
-where $(x', y')$ represents the estimated coordinates and $(x_{\text{real}}, y_{\text{real}})$ denotes the ground truth reference coordinates.
+The text following Equation 8 defines $(x', y')$ as estimated coordinates and $(x_{\text{real}}, y_{\text{real}})$ as actual coordinates, despite the printed second term.

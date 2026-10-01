@@ -33,6 +33,7 @@ else:
 
 # 2. Check prohibited terms in manuscript prose
 prohibited_global = [
+    "interoperabilitas",
     "antrean mesin",
     "machine queue",
     "open bay",
@@ -158,6 +159,11 @@ prohibited_global = [
     "ketinggian elevasi",
     "spesimen",
     "kode batang",
+    # Pola 128 & 129 - Natural Academic Phrasing & Diction Hygiene
+    "lantai produksi",
+    "lantai kerja",
+    "isolasi fungsional",
+    "objek pemantul",
 ]
 prohibited_bab2 = [
     "antena pengindera",
@@ -234,7 +240,12 @@ if len(bab2_files) != 6:
 if len(bab3_files) != 6:
     structure_errors.append(f"Bab 3 expected 6 subchapters, found {len(bab3_files)}")
 
-for ch in ["BAB_1.md", "BAB_2.md", "BAB_3.md", "DAFTAR_PUSTAKA.md", "AGENTS.md"]:
+for ch in [
+    "BAB_1.md", "BAB_2.md", "BAB_3.md",
+    "LEMBAR_PERSETUJUAN.md", "KATA_PENGANTAR.md", "ABSTRAK.md", "ABSTRACT.md",
+    "DAFTAR_ISI.md", "DAFTAR_GAMBAR.md", "DAFTAR_TABEL.md", "DAFTAR_NOTASI.md",
+    "DAFTAR_PUSTAKA.md", "AGENTS.md"
+]:
     ch_path = os.path.join(proposal_dir, ch)
     if not os.path.exists(ch_path):
         structure_errors.append(f"Required file {ch} is missing from {proposal_dir}")
@@ -336,6 +347,21 @@ if orphaned_dp_entries:
     sys.exit(1)
 else:
     print(f"PASSED: 100% bi-directional citation parity verified ({len(dp_entries)} entries cited).")
+
+# Check Harvard author conjunction language: zero " and " in author list
+dp_conjunction_errors = []
+for entry in dp_entries:
+    m_lead = re.match(r'^(.*?),\s*(?:19\d\d|20\d\d)', entry)
+    if m_lead:
+        author_part = m_lead.group(1)
+        if " and " in author_part:
+            dp_conjunction_errors.append(entry[:70])
+
+if dp_conjunction_errors:
+    print(f"FAILED: Found English 'and' in DAFTAR_PUSTAKA.md author names (must use 'dan'): {dp_conjunction_errors}")
+    sys.exit(1)
+else:
+    print("PASSED: Zero English 'and' in DAFTAR_PUSTAKA.md author names (standard 'dan' used).")
 
 # 5. Check Single-Source Citation Invariant (zero multi-citations with semicolon)
 print("\n[5] Checking Single-Source Citation Invariant (Zero Multi-Citations)...")

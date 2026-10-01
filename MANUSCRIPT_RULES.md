@@ -587,7 +587,7 @@ trim redundant adjectives from hardware model identifiers (e.g. `tiga unit anten
 
 <a id="terminology-enforce-area-kerja-area-produksi-area-pre-machining-preferring-area-over-literal-lantai-a"></a>
 
-enforce `area kerja` / `area produksi` / `area pre-machining` (preferring `area` over literal `lantai`, and strictly purging `lantai produksi` from manuscript prose), `*part*` / `part` (strictly prohibited from using `benda kerja` or `komponen` when referring to tracked physical parts; use `komponen` only for software/architectural modules), `antena acuan` / `antena *reader*` (strictly prohibited from using `antena pengindera`), `nomor *port* antena` (not `nomor *port* antena pengindera`), `penalti kuadratik` (not `penalti bobot`), `pelemahan sinyal` (not `atenuasi`), and `gangguan sinyal` (not `derau` in general narrative). Strictly prohibit using English phrases in manuscript prose: `open bay` (enforce `tata letak terbuka` or `ruang kerja terbuka`), `engineering constraints` (enforce `batasan fisik operasional` or `kendala teknis`), `overhead gantry crane` (enforce `derek`, `lintasan operasi derek`, or `ruang operasi derek`; strictly purging `derek jembatan (*crane*)` and `(*crane*)`), and `mutual coupling` (enforce `kopling medan dekat` or `interaksi medan dekat antar-*tag*`). Strictly eliminate clunky parenthetical translations / glosses in narrative when Indonesian terms are already established (such as `(*all-in-one edge computing device*)`, `(*anchors*)`, `(*anchor nodes*)`, `(*local buffering* berbasis SQLite)`, `(*FIFO replay*)`);
+enforce `area kerja` / `area produksi` / `area pre-machining` (preferring `area` over literal `lantai`, and strictly purging `lantai produksi` from manuscript prose), `*part*` / `part` (strictly prohibited from using `benda kerja` or `komponen` when referring to tracked physical parts; use `komponen` only for software/architectural modules), `antena acuan` / `antena *reader*` (strictly prohibited from using `antena pengindera`), `nomor *port* antena` (not `nomor *port* antena pengindera`), `penalti kuadratik` (not `penalti bobot`), `pelemahan sinyal` (not `atenuasi`), and `gangguan sinyal` (not `derau` in general narrative). Strictly prohibit using English phrases in manuscript prose: `open bay` (enforce `tata letak terbuka` or `ruang kerja terbuka`), `engineering constraints` (enforce `batasan fisik operasional` or `kendala teknis`), `overhead gantry crane` (enforce `*overhead crane*`, `lintasan operasi *overhead crane*`, or `ruang operasi *overhead crane*`; strictly purging `derek jembatan (*crane*)`, `derek`, and `(*crane*)`), and `mutual coupling` (enforce `kopling medan dekat` or `interaksi medan dekat antar-*tag*`). Strictly eliminate clunky parenthetical translations / glosses in narrative when Indonesian terms are already established (such as `(*all-in-one edge computing device*)`, `(*anchors*)`, `(*anchor nodes*)`, `(*local buffering* berbasis SQLite)`, `(*FIFO replay*)`);
 
 <!-- Original locators: AGENTS.md:183 -->
 
@@ -936,7 +936,7 @@ strictly prohibit using `(NO/IDEN)`;
 
 <a id="terminology-strictly-prohibit-english-phrases-in-manuscript-prose"></a>
 
-strictly prohibit English phrases in manuscript prose: `open bay` (enforce `tata letak terbuka` or `ruang kerja terbuka`), `engineering constraints` (enforce `batasan fisik operasional` or `kendala teknis`), `overhead gantry crane` (enforce `derek`, `lintasan operasi derek`, or `ruang operasi derek`; strictly purging `derek jembatan (*crane*)` and `(*crane*)`), and `mutual coupling` (enforce `interaksi medan dekat antar-*tag*`, strictly purging `kopling`);
+strictly prohibit English phrases in manuscript prose: `open bay` (enforce `tata letak terbuka` or `ruang kerja terbuka`), `engineering constraints` (enforce `batasan fisik operasional` or `kendala teknis`), `overhead gantry crane` (enforce `*overhead crane*`, `lintasan operasi *overhead crane*`, or `ruang operasi *overhead crane*`; strictly purging `derek jembatan (*crane*)`, `derek`, and `(*crane*)`), and `mutual coupling` (enforce `interaksi medan dekat antar-*tag*`, strictly purging `kopling`);
 
 <!-- Original locators: proposal/AGENTS.md:39 -->
 
@@ -1438,7 +1438,7 @@ Banned English Terminology in Proposal Prose (Pola 25):
 Strictly prohibit using the following 4 English phrases in Indonesian manuscript text:
     - `open bay` -> use `tata letak terbuka`, `ruang kerja terbuka`, or `area lantai produksi terbuka`.
     - `engineering constraints` -> use `batasan fisik operasional` or `kendala teknis`.
-    - `overhead gantry crane` -> use `derek`, `lintasan operasi derek`, or `ruang operasi derek`; strictly purging `derek jembatan (*crane*)` and `(*crane*)`.
+    - `overhead gantry crane` -> use `*overhead crane*`, `lintasan operasi *overhead crane*`, or `ruang operasi *overhead crane*`; strictly purging `derek jembatan (*crane*)`, `derek`, and `(*crane*)`.
     - `mutual coupling` -> use `kopling medan dekat` or `interaksi medan dekat antar-*tag*`.
 
 <!-- Original locators: .agents/skills/proposal-drafting-ops/SKILL.md:157 (item 35) -->
@@ -2243,3 +2243,35 @@ Using absolute deterministic claim verbs (`menjamin`, `memastikan`, `dapat diper
 
 <!-- Original locators: AGENTS.md (guardrail 38) -->
 
+<a id="terminology-concrete-engineering-functional-diction-interoperabilitas-ban"></a>
+
+Concrete Engineering Functional Diction & Prohibition of "Interoperabilitas" (Pola 127):
+In technical descriptions of distributed system architecture, communication contracts, and software integration (Subchapter 3.4):
+- Strictly prohibit using the high-level abstract term `interoperabilitas` when describing internal communication contracts (MQTT telemetry and HTTP REST API) between researcher-developed subsystems (edge reader service, backend Laravel, and spatial inference server).
+- Replace abstract jargon with precise, concrete engineering functionality: `keandalan pertukaran data antarkomponen`, `konsistensi transmisi data antarlayanan`, or `integritas alir data observasi`.
+
+<!-- Original locators: AGENTS.md (guardrail 42), Pola 127 -->
+
+<a id="prose-natural-academic-phrasing-and-abstract-subject-purge-pola-128"></a>
+
+Natural Academic Phrasing & Abstract Subject Purge (Pola 128):
+In narrative and technical explanatory prose:
+- Strictly avoid treating abstract procedural or design nouns (`Penerapan`, `Keseragaman`, `Standarisasi`) as autonomous active subjects acting on objects (e.g., avoid *"Penerapan skema data JSON yang terdefinisi menjaga kelancaran..."* or *"Standarisasi format pesan menjaga keandalan..."*).
+- Enforce natural introductory prepositional phrases (`Melalui standardisasi skema data JSON pada kedua jalur komunikasi tersebut, ...` or `Dengan pendekatan ...`), followed directly by concrete operational flow effects (`aliran informasi dari perangkat pembaca menuju *server* dapat berjalan lancar`).
+- Purge redundant passive qualifiers like `yang terdefinisi` when definition is already inherent to the specification or schema.
+- Always enforce KBBI standard orthography: `standardisasi` (with 'd', derived from standardisation/standaardisatie).
+- For mathematical and statistical formulas (e.g., sample standard deviation), avoid single-sentence run-on clauses that cram multiple definitions into a single sentence; decompose definitions into clean, step-by-step sentences and permit standard international English terms in italics (e.g., `*sample standard deviation*`) alongside Indonesian definitions.
+
+<!-- Original locators: Pola 128 -->
+
+<a id="terminology-shopfloor-physical-and-distributed-architecture-diction-hygiene-pola-129"></a>
+
+Shop-Floor Physical & Distributed Architecture Diction Hygiene (Pola 129):
+- **Physical Workshop Demarcation**: Strictly purge generic location terms `lantai produksi`, `lantai kerja`, and `area kerja` when referencing the Pre-Machining Area; always explicitly anchor to `area *pre-machining*`. Avoid vague wave-propagation abstractions like `objek pemantul`; explicitly anchor to tangible environment structures: `berbagai material logam dan struktur fasilitas di sekelilingnya`.
+- **Distributed Architecture & IoT Diction**: Strictly avoid over-engineered, repetitive, or bureaucratic software engineering jargon in narrative prose:
+  - Purge `isolasi fungsional` -> enforce `pemisahan tanggung jawab fungsional` or `pembagian beban komputasi`.
+  - Purge repetitive `peran` / `pembagian peran` -> enforce `tanggung jawab fungsional` or `beban komputasi`.
+  - Purge middleware jargon clusters like `format pesan`, `struktur muatan`, `antarmuka`, `antarkomponen` in general descriptive prose -> enforce natural operational descriptions like `skema data JSON`, `jalur komunikasi`, and `aliran informasi`.
+  - Purge vague `lingkungan` when referring to software compute services -> enforce `komputasi inferensi spasial` or `*server* inferensi spasial`.
+
+<!-- Original locators: Pola 129 -->
