@@ -31,4 +31,4 @@
 
 ## Child DOX Index
 
-- None. The five skill directories remain owned here: `proposal-drafting-ops`, `citation-ops`, `traceability-audit`, `session-resume`, and `tc21-edge-ops`.
+- None. The six skill directories remain owned here: `proposal-drafting-ops`, `citation-ops`, `traceability-audit`, `session-resume`, `tc21-edge-ops`, and `transcript-curation-ops`.
