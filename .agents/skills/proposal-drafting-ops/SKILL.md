@@ -223,6 +223,17 @@ When proposal content is authored or edited:
 
 Apply [root Git governance](../../../AGENTS.md#git-governance). Artifact approvals do not authorize staging or commits.
 
+### Ultra-Fine-Grained Atomic Commit Segmentation Protocol
+When staging and committing proposal changes across multiple chapters, diagrams, or governance contracts:
+1. **Never Propose Coarse Chapter Commits**: When asked to plan commits, default to the finest atomic granularity ("More Atomic!"):
+   - Split Bab 1 into: (a) Problem background & objectives (`1.1`–`1.5`), (b) Academic relevance, framework, partner profile, and compiled master (`1.6`–`1.8`, `BAB_1.md`).
+   - Split Bab 2 into: (a) RFID physics, polarization & environment (`2.1`–`2.4`), (b) Mathematical formulations, rank proofs, density metrics, and compiled master (`2.5`–`2.6`, `BAB_2.md`).
+   - Split Bab 3 into: (a) Workflow & experimental procedures (`3.1`–`3.3`), (b) System design, fallback logic, BOM, and compiled master (`3.4`–`3.5`, `BAB_3.md`).
+2. **Diagram Independence**: Pair each vector `.drawio` file strictly with its exported `.png` / `.jpg` asset in a dedicated commit.
+3. **Preliminaries Partitioning**: Keep narrative text (Abstracts & Approval) separate from catalog lists (Daftar Gambar, Notasi, Pustaka).
+4. **Draft Correspondence**: Isolate email drafts and advisor correspondence from compiled PDF releases.
+5. **Pathspec Selective Committing**: Commit staged subsets strictly via `git commit <paths> -m "..."` without running `git reset` or `git restore --staged`, leaving untracked workspaces untouched and preserving the index.
+
 ## 8. Document Audit & ODT Comparison Guidelines
 
 When comparing markdown proposal files against external user documents or word processor exports (e.g., LibreOffice/Word `.odt` or `.docx`):
