@@ -173,13 +173,23 @@ Apply [mathematical fidelity](../../../MANUSCRIPT_RULES.md#mathematics), includi
 
 Apply [visual rules](../../../MANUSCRIPT_RULES.md#visuals) and [proposal artifact contracts](../../../proposal/AGENTS.md#local-contracts). Diagram format conflicts remain pending.
 
-## 5. Automated Proposal Verification Suite
+## 5. Automated Proposal Verification Suite & Diagram Export Tooling
+
+### 5.1 Automated Verification Checks
 
 Always run the automated verification suite before closing any proposal editing session:
 
 ```bash
 python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py
 git diff --check
+```
+
+### 5.2 Headless Draw.io Export Tooling
+
+Convert `.drawio` XML diagram files into publication-grade cropped PNG images using headless Google Chrome and PIL autocrop:
+
+```bash
+python3 .agents/skills/proposal-drafting-ops/scripts/export_drawio.py proposal/diagrams/system-architecture.drawio proposal/images/gambar-3.2-diagram-arsitektur-sistem.png
 ```
 
 The checks verify:
@@ -331,3 +341,71 @@ When synchronizing the proposal manuscript with external WordprocessingML format
        - Purge repetitive `peran` / `pembagian peran` -> enforce `tanggung jawab fungsional` or `beban komputasi`.
        - Purge middleware jargon clusters like `format pesan`, `struktur muatan`, `antarmuka`, `antarkomponen` in general descriptive prose -> enforce natural operational descriptions like `skema data JSON`, `jalur komunikasi`, and `aliran informasi`.
        - Purge vague `lingkungan` when referring to software compute services -> enforce `komputasi inferensi spasial` or `*server* inferensi spasial`.
+
+130. **Zero-Parentheses Invariant in Core Research Questions & Objectives (Pola 130)**:
+     In Subchapter 1.2 Rumusan Masalah and Subchapter 1.3 Tujuan:
+     - **Strict Parentheses Prohibition**: Strictly prohibit using parentheses `(` and `)` to introduce metric names, abbreviation expansions, or experimental ranges.
+     - **Natural Academic Integration**: Technical evaluation metrics (*Mean Absolute Error*, *Root Mean Square Error*) and operational test intervals (20, 50, hingga 100 tag aktif simultan) must be woven directly into sentence syntax using clear academic prepositions (`berdasarkan`, `menggunakan`, `bertingkat`).
+
+131. **Lean Problem Statement Scoping & Untangled Comparative Clauses Invariant (Pola 131)**:
+     - **Lean Core Focus**: Research questions in Subchapter 1.2 and objectives in Subchapter 1.3 must focus strictly on the core technical and scientific system problem without cluttering sentences with micro-implementation details (such as crane clearance heights, telemetry aggregation protocols, or continuous 2D coordinate formulas).
+     - **Untangled Relational Syntax**: Comparative questions must not stack multiple "terhadap" clauses (e.g. `pengaruh X serta perbandingan Y terhadap Z terhadap W`). Unpack them cleanly into: (1) what parameter values are extracted via field calibration, and (2) how the comparative accuracy of the calibrated model evaluates against the theoretical baseline across actual distances.
+     - **Strict 1:1 Objective Symmetry**: Project objectives must maintain exact 1:1 structural and lexical symmetry with research questions, translating interrogative sentences directly into parallel active transitive verbs (*Mengimplementasikan*, *Menentukan*, *Mengevaluasi*).
+
+132. **Conjunction Anti-Repetition Harmony in Mathematical Clauses Invariant (Pola 132)**:
+     - When a clause already contains a mathematical or parameter pair linked by "dan" (such as `$n$ dan $\text{RSSI}_0$`), do not link the subsequent subordinate clause with `, dan bagaimana...`.
+     - Standardize to `, serta bagaimana...` or equivalent coordinating conjunctions to maintain sentence euphony and prevent conjunction fatigue.
+
+133. **Subchapter 1.1 Eight-Paragraph Deductive Funnel Invariant (Pola 133)**:
+     - Subchapter 1.1 Latar Belakang maintains an immutable 8-paragraph structure organized in a deductive inverted pyramid:
+       1. Industrial Context & Partner Profile (PT Komatsu Remanufacturing Asia).
+       2. Physical Environment & Open Bay Characteristics ($13{,}00\text{ m} \times 7{,}00\text{ m}$, 9 cm floor markings, overhead crane, and forklift access).
+       3. Field Problem Statement & Operational Downtime (manual searching, QR limitations, lack of continuous coordinates).
+       4. Proposed Solution & Passive UHF RFID Introduction (Gen2/ISO 18000-63, 920–923 MHz, non-LOS, zero-battery).
+       5. Comparative Justification vs Computer Vision & Active RF/BLE (non-LOS obstruction, zero maintenance, industrial dust/vibration).
+       6. Electromagnetic Propagation Challenges in Heavy Metal (multipath fading, part-associated tag carrier rotation, RHCP antenna).
+       7. Theoretical LDPL Model Failure & Empirical Calibration Need (free space failure, sliding window filtering, empirical $n$ and $A$ extraction).
+       8. Proposed Engineering Architecture & Thesis Contribution Synthesis (Chainway URA4, spatial inference server, LLS closed-form solver).
+     - Merging or reducing these paragraphs is strictly prohibited as each paragraph directly defends an explicit thesis examination defense boundary.
+     - **Interactive Drafting Adjudication**: When proposing editorial adjustments or refactoring core academic questions (Rumusan Masalah, Tujuan), agents must use the interactive `ask_question` tool to solicit the user's explicit preference between alternative options rather than assuming choices in static text.
+
+134. **Grounded Technology Justification & Single-Source Comparative Invariant (Pola 134)**:
+     - In Subchapter 1.1 Paragraph 5 and any comparative justification sections across the proposal:
+       1. **Authoritative Literature Grounding**: Every technical assertion contrasting competing tracking technologies (computer vision, BLE/Active RFID, and passive UHF RFID) must be explicitly substantiated with authoritative Gold Open Access peer-reviewed literature citations and exact page/section locators.
+       2. **Single Primary Reference per Sub-Claim**: Strictly enforce the Single Primary Reference per Sub-Claim rule (exactly one primary reference source per sub-claim without semicolon-joined multi-citations):
+          - *Computer Vision LOS & Occlusion*: `Stefanoni dkk. (2025, pp. 11–13)`
+          - *BLE & Active RFID Battery & Industrial Maintenance*: `Cannizzaro dkk. (2020, pp. 1–3)`
+          - *Passive UHF RFID Battery-Free & Non-Metal Penetration*: `Costa dkk. (2021, pp. 1, 25)`
+       3. **Lean Streamlined Sentence Hygiene**: Maintain lean, streamlined sentence structures that eliminate redundant padding words (`juga`, `secara signifikan`, `sangat`, `penggunaan`) while preserving formal technical English loanwords in italics (`*computer vision*`, `*Line-of-Sight* (LOS)`, `*Bluetooth Low Energy* (BLE)`, `*Active RFID*`, `*zero maintenance*`).
+
+135. **Narrative Parentheses Elimination & Industrial Diction Simplification Invariant (Pola 135)**:
+     - **Parentheses Elimination**: Strictly prohibit using parentheses `(` and `)` for operational test intervals (e.g. replace `(interval 20, 50, ...)` with `pada tingkatan 20, 50, ...`), secondary physical dimensions (e.g. replace `selebar $9\text{ cm}$ ($0{,}09\text{ m}$)` with `selebar $9\text{ cm}$ atau $0{,}09\text{ m}$`, and `(luas area $91{,}00\text{ m}^2$)` with `dengan luas area $91{,}00\text{ m}^2$`), or parenthetical examples in running text; integrate them naturally into fluent prose sentences. Parentheses are reserved strictly for academic citations, official acronym abbreviations on first mention, equation numbers, and mathematical notation.
+     - **Administrative & Fault Tolerance Diction**: Simplify administrative clauses regarding industrial partnerships and internal data confidentiality by eliminating bureaucratic expressions (`dilaksanakan bekerja sama`, `di mana nilai metrik`). Unpack complex fault-tolerance and observation status mechanisms into step-by-step, plain sentences without parentheses.
+     - **Physical Part Focus**: Confine part descriptions strictly to the physical and electromagnetic properties of high-conductivity ferromagnetic metals (permeability, conductivity, reflection, eddy currents, detuning) and eliminate non-essential mechanical part names (shafts, flywheels, cylinders, articulation pins).
+     - **Rigorous Theory Grounding**: Ensure every technical parameter and theoretical assertion in Chapter 2 is grounded with authoritative primary citations while strictly eliminating deterministic claim verbs (`menjamin`, `memastikan`, `dapat dipertahankan secara konsisten`).
+
+136. **Continuous Narrative Paragraph & Presentation-List Elimination Invariant (Pola 136)**:
+     - **Numbered List Prohibition in Technical Narrative**: In procedural descriptions (such as testing scenarios in Subchapter 3.3) and system design narratives (such as API abnormal condition handling in Subchapter 3.4), strictly prohibit formatting technical classifications, scenario variations, or error-handling flows as presentation-style numbered lists (`1. ... 2. ...`) or bulleted lists with bold/parenthetical headers.
+     - **Continuous Narrative Integration**: Convert classifications and conditions into cohesive, multi-sentence academic narrative paragraphs using fluid transitional conjunctions (`Pada skenario pertama, ... Sementara itu, pada skenario kedua, ...` or `Kondisi pertama adalah ... Kondisi kedua adalah ...`).
+     - **Colon Elimination**: Strictly prohibit colons (`:`) within narrative sentences to introduce classifications; join clauses with natural conjunctions or separate them into complete independent sentences.
+     - **Slash Elimination**: Strictly prohibit slashes (`/`) between alternative terms or designations in narrative body text; use descriptive conjunctions (`atau`, `serta`) or natural prepositional phrases.
+
+137. **Natural Technical Diction & Parenthetical Jargon Purge Invariant (Pola 137)**:
+     - **Natural Loanwords over Awkward Calques**: Permit direct international technical terms in italics (`*software stack*`, `sistem *indoor localization*`, `*modular monolith*`, `Eloquent ORM`, `Laravel Horizon`, `*background worker*`, `*Half-Power Beamwidth* (HPBW)`) rather than forced, clunky literal Indonesian translations followed by redundant parenthetical English glosses (e.g. avoid `tumpukan teknologi perangkat lunak (*software tech stack*)`, `penentuan posisi dalam ruangan (*indoor localization*)`, `sudut berkas separuh daya (*Half-Power Beamwidth*, HPBW)`).
+     - **Narrative Calibration Distance Enumeration**: In experimental procedure descriptions (Subchapter 3.3.3), prohibit rigid set-builder notation `$d_k \in \{1{,}00\text{ m}, \dots\}$`; enumerate distance points naturally in running text (`yaitu $1{,}00\text{ m}$, $1{,}50\text{ m}$, ...`) and formulate the Fraunhofer far-field condition smoothly without compound mathematical inequalities in parentheses.
+     - **Formal Engineering Terminology**: Prohibit colloquial engineering terms such as `rugi-rugi`; enforce formal physical terms such as `penurunan daya teoretis sebesar $3\text{ dB}$ akibat ketidaksesuaian polarisasi` or `pelemahan daya`.
+     - **Systematic Parentheses Purge in Narrative**: Strictly purge parenthetical system failure jargon such as `(*crash*)` from narrative prose; use clean Indonesian formulations (`kegagalan komputasi sistem`). Purge parenthetical status glosses and definition parentheses in running text (e.g. replace `kondisi *quasistatic* (posisi *part* diam ...)` with `kondisi *quasistatic*, yaitu saat posisi *part* diam ...`).
+     - **Lean Partner Profile**: In Subchapter 1.8 Profil Mitra Industri, avoid mechanical parts catalog enumeration (engines, transmissions, power modules, final drives, cylinders); focus strictly on industrial remanufacturing capabilities and the physical testing facilities provided.
+     - **Canonical Architecture Figure Title**: Standardize Gambar 3.2 caption to concise canonical form: `**Gambar 3.2.** Diagram Arsitektur Sistem` across `proposal/3.4_Desain.md` and `proposal/DAFTAR_GAMBAR.md`.
+
+---
+
+## 3. Operational Pre-Commit & Verification Guidelines
+
+### Prohibited Terms Pre-Commit Hygiene
+- **Canonical Term `*database*`**: Ensure that all references to database systems and relational tables use `*database*` in italics. Never introduce `basis data`, which is strictly checked and blocked by `verify_proposal.py`.
+- **Sub-string Collision Vigilance**: Avoid combinations that accidentally form `basis data` (e.g. rewrite `berbasis data` to `berdasarkan data observasi` or `secara empiris`).
+
+### Interactive Clarification & Consultation Protocol
+- When the user's prompt contains instructions to discuss, verify, or confirm before modifying (`Diskusikan dulu semua ini dengan ku sebelum melakukan perubahan!`, `tanyakan/konfirmasi secara interaktif!`), agents must invoke the interactive `ask_question` tool before generating draft plans or executing replacements.
+- Each interactive question must provide concrete, user-centric response options to resolve alternative formulations cleanly without guessing.
