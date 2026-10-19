@@ -7,8 +7,10 @@
 | $(a_i, b_i)$ | Koordinat antena acuan ke-$i$ dalam Persamaan (2.6), sama dengan $(x_i, y_i)$ pada Persamaan (2.4) dan (2.5) | $\text{m}$ |
 | $\mathbf{B}_{2,1}$ | Vektor selisih kuadrat koordinat dan jarak antena acuan berukuran $2 \times 1$ pada Persamaan (2.5) | $\text{m}^2$ |
 | $c$ | Cepat rambat gelombang elektromagnetik di ruang hampa ($3 \times 10^8\text{ m/s}$) | $\text{m/s}$ |
+| $D$ | Dimensi fisik aperture antena terbesar | $\text{m}$ |
 | $d$ | Jarak fisik antara antena acuan *reader* dan *tag* RFID | $\text{m}$ |
 | $d_0$ | Jarak acuan pengukuran daya terima sinyal ($1\text{ m}$) | $\text{m}$ |
+| $d_{\text{far}}$ | Batas jarak minimum medan jauh Fraunhofer (*Fraunhofer far-field distance*) | $\text{m}$ |
 | $d_i$ | Jarak hasil estimasi model propagasi dari antena acuan ke-$i$ | $\text{m}$ |
 | $d_t$ | Galat jarak Euclidean pada pengamatan evaluasi ke-$t$ dalam Persamaan (2.8) dan (2.9) | $\text{m}$ |
 | $\hat{d}_i$ | Estimasi jarak terukur antara antena acuan ke-$i$ dan *tag* RFID | $\text{m}$ |
@@ -50,6 +52,6 @@
 | $\alpha$ | Proporsi pemangkasan data ekstrem pada algoritma *truncated mean* ($\alpha = 0{,}20$) | - |
 | $\lceil \alpha q \rceil$ | Jumlah sampel nilai ekstrem yang dipangkas pada masing-masing batas atas dan batas bawah distribusi | - |
 | $\Delta t$ | Durasi interval jendela waktu pengelompokan data observasi (*sliding window*) | $\text{s}$ |
-| $\epsilon_{\max}$ | Nilai ambang batas toleransi evaluasi konsistensi geometris pada Persamaan (2.6) | $\text{m}^2$ |
+| $\epsilon_{\max}$ | Nilai ambang batas toleransi evaluasi konsistensi geometris pada Persamaan (2.6) | $\text{m}$ |
 | $\lambda$ | Panjang gelombang elektromagnetik frekuensi radio UHF | $\text{m}$ |
 | $\sigma$ | Deviasi standar fluktuasi sinyal (*shadowing*) pada model LDPL | $\text{dB}$ |
