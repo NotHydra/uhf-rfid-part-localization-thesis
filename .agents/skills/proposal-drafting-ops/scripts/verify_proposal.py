@@ -12,8 +12,11 @@ if not os.path.exists(proposal_dir):
     print(f"Error: Proposal directory not found at {proposal_dir}")
     sys.exit(1)
 
-md_files = glob.glob(f"{proposal_dir}/**/*.md", recursive=True)
-print(f"Total markdown files found: {len(md_files)}")
+md_files = [
+    f for f in glob.glob(f"{proposal_dir}/**/*.md", recursive=True)
+    if "/correspondence/" not in f.replace("\\", "/")
+]
+print(f"Total manuscript markdown files found: {len(md_files)}")
 
 # 1. Check control characters
 control_char_errors = []
@@ -489,6 +492,63 @@ if semicolon_errors:
     sys.exit(1)
 else:
     print("PASSED: Zero narrative semicolons found across all proposal prose.")
+
+# 9. Check DOX, Rule, and Skill File Sizes (< 24,000 Bytes), Frontmatter & Relative Links
+print("\n[9] Checking DOX, Rule & Skill File Sizes (< 24,000 B) and Relative Links...")
+size_errors = []
+frontmatter_errors = []
+link_errors = []
+
+for root_dir, dirs, files in os.walk(workspace_root):
+    dirs[:] = [
+        d for d in dirs
+        if d not in (".git", "node_modules", ".venv", "__pycache__", "temp", "itk-students", "other-students")
+    ]
+    for fname in files:
+        if not fname.endswith(".md"):
+            continue
+        fpath = os.path.join(root_dir, fname)
+        rel_path = os.path.relpath(fpath, workspace_root).replace("\\", "/")
+
+        # Check < 24,000 byte limit on AGENTS.md and .agents/**/*.md
+        if fname == "AGENTS.md" or rel_path.startswith(".agents/"):
+            sz = os.path.getsize(fpath)
+            if sz >= 24000:
+                size_errors.append(f"{rel_path}: {sz} bytes (>= 24,000 limit)")
+
+        # Check YAML frontmatter on .agents/rules/*.md and .agents/skills/*/SKILL.md
+        if rel_path.startswith(".agents/rules/") or (rel_path.startswith(".agents/skills/") and fname == "SKILL.md"):
+            with open(fpath, "r", encoding="utf-8") as f:
+                txt = f.read()
+            if not txt.startswith("---\n") or "\n---\n" not in txt[4:]:
+                frontmatter_errors.append(f"{rel_path}: Missing valid YAML frontmatter block")
+
+        # Check relative Markdown links in AGENTS.md, README.md, and .agents/**/*.md
+        if fname in ("AGENTS.md", "README.md") or rel_path.startswith(".agents/"):
+            with open(fpath, "r", encoding="utf-8") as f:
+                txt = f.read()
+            cleaned_txt = re.sub(r"```.*?```", "", txt, flags=re.DOTALL)
+            for m in re.finditer(r"\[[^\]]+\]\(([^)]+)\)", cleaned_txt):
+                target = m.group(1).strip()
+                if target.startswith(("http://", "https://", "mailto:", "#", "conversation://", "file://")) or "<" in target or ">" in target:
+                    continue
+                target_path = target.split("#")[0]
+                if not target_path:
+                    continue
+                resolved = os.path.normpath(os.path.join(os.path.dirname(fpath), target_path))
+                if not os.path.exists(resolved):
+                    link_errors.append(f"{rel_path} -> broken link '{target}'")
+
+if size_errors or frontmatter_errors or link_errors:
+    if size_errors:
+        print(f"FAILED: Files exceeding 24,000 bytes: {size_errors}")
+    if frontmatter_errors:
+        print(f"FAILED: Frontmatter errors: {frontmatter_errors}")
+    if link_errors:
+        print(f"FAILED: Broken relative links: {link_errors}")
+    sys.exit(1)
+else:
+    print("PASSED: All AGENTS.md, rules, and skills are < 24,000 B with valid frontmatter and 0 broken links.")
 
 print("\n" + "=" * 60)
 print("SUCCESS: ALL PROPOSAL VERIFICATION CHECKS PASSED CLEANLY!")

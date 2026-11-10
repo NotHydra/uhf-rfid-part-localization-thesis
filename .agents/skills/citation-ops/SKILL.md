@@ -11,12 +11,11 @@ description: >-
 
 ## Governing Prerequisites
 
-Before this workflow, read [root authority](../../../AGENTS.md#core-contract), [Git governance](../../../AGENTS.md#git-governance), and [local operations](../../AGENTS.md), [reference contracts](../../../reference/AGENTS.md), [citation contracts](../../../reference/citation/AGENTS.md), [citation rules](../../../MANUSCRIPT_RULES.md#citations), and [visual attribution rules](../../../MANUSCRIPT_RULES.md#visuals). Missing dependencies block dependent work. Read target-path and external contracts before their operations. Apply root Markdown-only, authorization, quarantine, and proposal-phase boundaries; semantic non-Markdown inspection requires an explicit task-specific user exception. Commands use the workspace root unless the procedure specifies otherwise.
-
+Before this workflow, read [root authority](../../../AGENTS.md#core-contract), [Git governance](../../../AGENTS.md#git-governance), [local operations](../../AGENTS.md), [reference contracts](../../../reference/AGENTS.md), [citation contracts](../../../reference/citation/AGENTS.md), [citation & math rules](../../rules/manuscript-math-and-citations.md), and [visual attribution rules](../../rules/manuscript-visuals-and-tables.md). Missing dependencies block dependent work. Read target-path and external contracts before their operations. Apply root Markdown-only, authorization, quarantine, and proposal-phase boundaries; semantic non-Markdown inspection requires an explicit task-specific user exception. Commands use the workspace root unless the procedure specifies otherwise.
 
 ## Purpose
 
-Manage source acquisition, Harvard ITK keys, source files, and structured Markdown metadata under the declared governing prerequisites. Apply [shared citation requirements](../../../MANUSCRIPT_RULES.md#citations) and [source-only metadata contracts](../../../reference/citation/AGENTS.md#local-contracts).
+Manage source acquisition, Harvard ITK keys, source files, and structured Markdown metadata under the declared governing prerequisites. Apply [shared citation requirements](../../rules/manuscript-math-and-citations.md) and [source-only metadata contracts](../../../reference/citation/AGENTS.md#local-contracts).
 
 Official datasheets use official document keys, such as `chainway-ura4-datasheet-2026` and `chainway-ant-rc05-datasheet-2020`, and exact manufacturer specifications, including Android 13 and 5 dBi. Never fabricate synthetic variant codes such as `(A13)` in narrative titles or text.
 
@@ -28,15 +27,15 @@ Directory path: `reference/citation/<kebab-case-key>/`
 
 | Authorship Type | Pattern | Examples |
 |---|---|---|
-| **Single Author** | `<last-name>-<year>` | `family-name-2025/` |
-| **Two Authors** | `<author1>-dan-<author2>-<year>` | `ahmed-dan-quanyuan-2019/`, `jo-dan-park-2025/` |
-| **Three or More Authors** | `<primary-author>-dkk-<year>` | `baccinelli-dkk-2020/`, `jiang-dkk-2020/`, `stefanoni-dkk-2025/` |
+| **Single Author** | `<last-name>-<year>` | `pereira-2025/` |
+| **Two Authors** | `<author1>-dan-<author2>-<year>` | `jo-dan-kim-2018/` |
+| **Three or More Authors** | `<primary-author>-dkk-<year>` | `iannizzotto-dkk-2022/`, `jiang-dkk-2020/`, `stefanoni-dkk-2025/` |
 | **Official Standards / Datasheets** | `<org/mfr>-<document-name>-<year>` | `chainway-ura4-datasheet-2026/`, `gs1-epc-gen2-standard-2018/` |
 | **AI-Generated Images (Leeds Harvard)** | `<company-software>-<year[suffix]>` | `openai-gpt-sol-5-6-2026a/`, `openai-gpt-sol-5-6-2026b/` |
 
 ### 1.1. AI-Generated Visual Assets (Leeds Harvard Standard & 1-to-1 Mapping Invariant)
 
-Apply the [shared AI visual attribution rules](../../../MANUSCRIPT_RULES.md#visuals), including one image per bibliography entry, lowercase year suffixes, and narrative/caption attribution.
+Apply the [shared visual attribution rules](../../rules/manuscript-visuals-and-tables.md), including one image per bibliography entry, lowercase year suffixes, and narrative/caption attribution.
 
 - Bibliography format: `Company and software name, Year[suffix]. *AI generated image of [description]*. [Online]. [Accessed Date]. Available from: URL.`
 - Caption format: `**Gambar X.Y.** [Judul Gambar] (Company and software name, Year[suffix])`.
@@ -61,7 +60,7 @@ flowchart TD
 
 ## 3. Metadata Markdown Template
 
-Create `reference/citation/<key>/<key>.md` with the following structure:
+Create `reference/citation/<key>/<key>.md` (or `README.md`) with the following structure:
 
 ```markdown
 # Reference: <key>
@@ -85,12 +84,6 @@ Create `reference/citation/<key>/<key>.md` with the following structure:
 
 > <Authors or organization>, <year>. <Title>. *<Publication>*, <volume and issue>, <pages or article number>. <DOI or identifier>.
 
-### In-Text Citation & Locator Formatting Invariant
-Every citation in manuscript prose or comparison tables must include an explicit page or section locator. The locator must remain **inside the parentheses** with the publication year:
-- **Narrative format**: `Tong dkk. (2018, p. 4)` or `Stefanoni dkk. (2025, p. 7)`
-- **Parenthetical format**: `(Tong dkk., 2018, p. 4)` or `(Stefanoni dkk., 2025, p. 7)`
-- **Prohibited format**: `Stefanoni dkk. (2025), p. 7` (closing parenthesis before the locator causes automated parsers and regex auditors to fail).
-
 ---
 
 ## 3. Source-Supported Summary
@@ -106,14 +99,7 @@ Every citation in manuscript prose or comparison tables must include an explicit
 Before finishing any task that adds or edits citations:
 - [ ] Directory is in `reference/citation/<kebab-case-key>/` (never in root `reference/`).
 - [ ] Source file (`.pdf` or datasheet) is saved in the directory when available.
-- [ ] `<key>.md` exists and contains complete bibliographic metadata and Harvard citation.
-- [ ] Every factual statement in `<key>.md` is explicitly supported by the paired source at the recorded page or section locator.
-- [ ] The metadata file contains no project-specific interpretation, applicability analysis, recommendation, or inferred claim.
-- [ ] Year of publication is $\ge 2018$.
-- [ ] Source is 100% Gold Open Access / free of paywalls.
-- [ ] In-text citations include exact page or section locators enclosed with the year (e.g. `Stefanoni dkk. (2025, p. 7)`).
-- [ ] Source substantiates theoretical assertions with figures, diagrams, architectural schematics, or mathematical formulations where available.
-- [ ] Exactly 1 primary reference source is cited per statement, claim, or adapted caption (no combined citations with semicolons `(Source A; Source B)`).
-- [ ] 100% cross-match between manuscript in-text citations and chapter bibliography.
-- [ ] 100% Bi-Directional Citation Parity: 0 orphaned references in `DAFTAR_PUSTAKA.md`.
-- [ ] AI-generated visual assets adhere to Leeds Harvard 1-image-to-1-source mapping with alphabetical year suffixes (`2026a`, `2026b`) and dual narrative/caption attribution.
+- [ ] `<key>.md` or `README.md` exists and contains complete bibliographic metadata and Harvard citation in 100% formal English.
+- [ ] Every factual statement in the metadata file is explicitly supported by the paired source at the recorded page or section locator, with no project-specific interpretation or inferred claims.
+- [ ] Year of publication is $\ge 2018$ and source is 100% Gold Open Access / free of paywalls.
+- [ ] 100% bidirectional citation parity between in-text citations in `proposal/1.1_Latar_Belakang.md`–`3.6_Rencana_Jadwal.md` and `proposal/DAFTAR_PUSTAKA.md` (verified via `python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py`).
