@@ -14,19 +14,18 @@
 
 ## Local Contracts
 
-- Read [root authority](../../AGENTS.md#core-contract), [reference provenance contracts](../AGENTS.md), and [shared citation policy](../../MANUSCRIPT_RULES.md#citations) before source work.
-
+- Read [root authority](../../AGENTS.md#core-contract), [reference provenance contracts](../AGENTS.md), and [shared citation policy](../../.agents/rules/manuscript-math-and-citations.md) before source work.
 - Each cited source must have a dedicated directory named in **kebab-case** matching the ITK Harvard citation style:
-  - Single author: `<author-last-name>-<year>` (e.g., `family-name-2025`)
-  - Two authors: `<author1>-dan-<author2>-<year>` (e.g., `ahmed-dan-quanyuan-2019`, `jo-dan-park-2025`)
-  - Three or more authors: `<primary-author>-dkk-<year>` (e.g., `baccinelli-dkk-2020`, `jiang-dkk-2020`, `stefanoni-dkk-2025`)
+  - Single author: `<author-last-name>-<year>` (e.g., `pereira-2025`)
+  - Two authors: `<author1>-dan-<author2>-<year>` (e.g., `jo-dan-kim-2018`)
+  - Three or more authors: `<primary-author>-dkk-<year>` (e.g., `iannizzotto-dkk-2022`, `jiang-dkk-2020`, `stefanoni-dkk-2025`)
   - Official standards / datasheets: `<organization/manufacturer>-<document-name>-<year>` (e.g., `chainway-ura4-datasheet-2026`, `gs1-epc-gen2-standard-2018`)
 - Inside each citation directory:
   - An archival copy of the source document (`.pdf`, `.xml`, or official document format) must be preserved when available.
   - A structured Markdown metadata file (`README.md` or `<citation-key>.md`) must be provided containing bibliographic parameters, Gold Open Access DOI/URL, a source-supported summary, and precise page/section locators.
   - Every factual statement in the metadata file must be stated explicitly by its paired archival source. Repository-specific interpretation, applicability analysis, recommendations, and inferred claims are excluded from citation metadata files.
   - Citation keys and the standard metadata structure may be derived mechanically from source authorship, organization, title, and publication year.
-- Apply [publication recency and legal-access requirements](../../MANUSCRIPT_RULES.md#citations).
+- Apply [publication recency and legal-access requirements](../../.agents/rules/manuscript-math-and-citations.md).
 
 ## Work Guidance
 
@@ -34,7 +33,7 @@
   1. Create the kebab-case folder in `reference/citation/<citation-key>/`.
   2. Save the source document.
   3. Create the Markdown metadata file.
-  4. Ensure 100% cross-match between in-text citations and the bibliography.
+  4. Ensure 100% cross-match between in-text citations and `proposal/DAFTAR_PUSTAKA.md`.
 
 ## Verification
 

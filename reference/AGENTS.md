@@ -9,6 +9,7 @@
 ## Ownership
 
 - Own research notes, evidence sources, Markdown representations, provenance, and citation metadata in `reference/`
+- Own the Indonesian LDPL and LLS trilateration calculation reference guides in `reference/guides/` (`KALIBRASI_PATH_LOSS_EXPONENT_LDPL.md`, `PRAKTIK_TRILATERASI_DAN_LLS.md`)
 - Keep research authority separate from official TA guidance owned by `guide/`
 - Treat local research notes and external research as supplementary to the live KRA Traceability Markdown routed by the root contract
 
@@ -43,4 +44,4 @@
 
 ## Child DOX Index
 
-- [citation/AGENTS.md](citation/AGENTS.md) — owns citation directory naming, source-only metadata, archival availability, and citation verification
+- [`citation/AGENTS.md`](citation/AGENTS.md) — owns citation directory naming, source-only metadata, archival availability, and citation verification
