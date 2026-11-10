@@ -1,86 +1,76 @@
-# UHF RFID Part Localization System (Pre-Machining Area PT XYZ)
+# Rancang Bangun Sistem Lokalisasi Part Alat Berat Berbasis UHF RFID Menggunakan Trilaterasi dan Model Log-Distance Path Loss pada Area Pre-Machining PT Komatsu Remanufacturing Asia
 
-Undergraduate Thesis (*Tugas Akhir S1*) Project Repository — Program Studi Informatika, Institut Teknologi Kalimantan (ITK).
-
-- **Official Indonesian Title**: *"Rancang Bangun Sistem Lokalisasi Part Berbasis UHF RFID Menggunakan Trilaterasi dan Model Log-Distance Path Loss pada Area Pre-Machining PT XYZ"*
-- **Official English Translation**: *"Design and Construction of a UHF RFID-Based Part Localization System Using Trilateration and Log-Distance Path Loss Model in the PT XYZ Pre-Machining Area"*
-- **Academic Scheme**: ITK 2025/2026 Project Scheme (*Skema Proyek*)
-- **Phase**: Proposal Phase (Chapters 1–3)
+> **Proposal Tugas Akhir — Skema Proyek (ITK 2025)**
+> **Program Studi Informatika, Jurusan Sains, Teknologi Pangan, dan Kemaritiman (JSTPK)**
+> **Institut Teknologi Kalimantan (ITK)**
 
 ---
 
-## 1. Executive Summary & Research Scope
+## Profil Penelitian
 
-This undergraduate thesis investigates physical radio-frequency sensing, signal attenuation modeling, and deterministic continuous 2D coordinate localization in an open industrial metalworking environment.
-
-- **Target Facility**: Pre-Machining Area, PT XYZ.
-- **Physical Geometry**:
-  - Spatial bounding box: $13.00\text{ m} \times 7.00\text{ m}$ (area $91.00\text{ m}^2$) delimited by $9\text{ cm}$ inward painted floor markings.
-- **Spatial Characteristics**: Open workshop bay without enclosing walls, delimited by painted floor markings, accessible from all perimeters for forklift circulation, with overhead vertical clearance beneath an active gantry crane.
-- **Target Output**: Continuous local 2D spatial coordinate $(x, y)$ in meters within $[0, 13.00\text{ m}] \times [0, 7.00\text{ m}]$. Discrete pallet cell classification and discrete zone categorization are strictly out of scope.
-- **Error & Precision Metrics**: Position accuracy is evaluated using continuous Euclidean distance error, Mean Absolute Error (MAE), and Root Mean Square Error (RMSE). Repeatability precision is evaluated separately through the dispersion of repeated estimates at fixed reference positions (CDF excluded per advisor alignment).
+| Atribut | Detail |
+| :--- | :--- |
+| **Judul Tugas Akhir (ID)** | Rancang Bangun Sistem Lokalisasi Part Alat Berat Berbasis UHF RFID Menggunakan Trilaterasi dan Model Log-Distance Path Loss pada Area Pre-Machining PT Komatsu Remanufacturing Asia |
+| **Thesis Title (EN)** | *Design and Construction of a UHF RFID-Based Heavy Equipment Part Localization System Using Trilateration and Log-Distance Path Loss Model in the PT Komatsu Remanufacturing Asia Pre-Machining Area* |
+| **Penulis / NIM** | Rizky Irswanda Ramadhana / 11231089 |
+| **Dosen Pembimbing Utama** | Boby Mugi Pratama, S.Si., M.Han. |
+| **Dosen Pembimbing Pendamping** | Adi Mahmud Jaya Marindra, S.T., M.Eng., Ph.D. |
+| **Mitra Industri** | PT Komatsu Remanufacturing Asia (Balikpapan, Kalimantan Timur) |
+| **Fokus Subsistem** | Estimasi Koordinat Spasial Dua Dimensi $(x, y)$ Berkelanjutan pada Area *Pre-Machining* ($13{,}00\text{ m} \times 7{,}00\text{ m}$) |
 
 ---
 
-## 2. Localization Methodology & Sensing Architecture
+## Ringkasan Eksekutif
 
-The sensing and localization subsystem operates through deterministic radio-frequency modeling optimized for harsh multipath environments:
+Repositori ini memuat naskah **Proposal Tugas Akhir**, pedoman akademik, pustaka referensi ilmiah *Gold Open Access*, serta perangkat verifikasi otomatis untuk perancangan dan pembangunan sistem lokalisasi komponen alat berat (*part*) berbasis **Ultra-High Frequency Radio Frequency Identification (UHF RFID)** di area *Pre-Machining* **PT Komatsu Remanufacturing Asia**.
 
-```mermaid
-flowchart LR
-    A["Raw RFID Telemetry\n(Chainway URA4\n3 Ant-RC05 Ports)"] -->|"MQTT 1883\nQoS 1"| B["Laravel 13 Ingress\n& Redis Storage"]
-    B -->|"Sliding Window\nDelta t = 2-3 s"| C["Truncated Mean Filter\n(Discard 20% Extreme RSSI)"]
-    C -->|"HTTP REST\nPOST /api/v1/spatial/infer-coordinate"| D["Python Spatial Server\n(LDPL Distance & Trilateration Solver)"]
-    D -->|"Continuous (x,y)\nResidual Error"| E["PostgreSQL 18\n(State: TERKINI / TERTAHAN)"]
-    E -->|"Web Telemetry"| F["Monitoring Dashboard\n(Inertia.js + Vue.js 3)"]
+Sistem mengintegrasikan **1 unit *fixed reader* Chainway URA4** (Android 13) dengan **3 unit antena direksional Ant-RC05** (5 dBi RHCP, kabel koaksial *low-loss* $5\text{ m}$) yang dipasang pada kolom baja struktural sudut barat laut membentuk segitiga sama sisi ($L = 3{,}40\text{ m}$). Alur komputasi spasial mencakup:
+1. **Prapemrosesan Sinyal RSSI**: *Truncated Mean Filtering* dengan pemangkasan 20% ekor bawah dan 20% ekor atas ($\alpha = 0{,}20$) pada jendela waktu geser $\Delta t = 2\text{--}3\text{ s}$ (Tong *et al.*, 2018; Iannizzotto *et al.*, 2022).
+2. **Pemodelan Propagasi & Inversi Jarak**: Model **Log-Distance Path Loss (LDPL)** terkalibrasi secara empiris ($\text{RSSI}_{0,i}, n_i$) dengan koreksi beda elevasi 3D ke bidang datar 2D (Pereira, 2025; Schyga *et al.*, 2022; Dahiya *et al.*, 2026).
+3. **Trilaterasi Linear Least Squares (LLS) & Validasi Residual**: Penyelesaian sistem matriks terlinearisasi $\mathbf{A}\mathbf{p} = \mathbf{b}$ melalui persamaan normal $\hat{\mathbf{p}} = (\mathbf{A}^T\mathbf{A})^{-1}\mathbf{A}^T\mathbf{b}$ (Jo dan Kim, 2018) disertai uji fungsi biaya residual nonlinier $\sqrt{f(\hat{x},\hat{y})} \le \epsilon_{\max} = 2{,}5\text{ m}$ (Stefanoni *et al.*, 2025) dan mekanisme *fallback* ke `status tertahan` (`TERTAHAN`).
+
+---
+
+## Struktur Direktori & Navigasi Cepat
+
+### 1. Naskah Proposal Modular ([`proposal/`](proposal/AGENTS.md))
+- **Halaman Awal & Indeks**:
+  - [`LEMBAR_PERSETUJUAN.md`](proposal/LEMBAR_PERSETUJUAN.md) | [`KATA_PENGANTAR.md`](proposal/KATA_PENGANTAR.md) | [`ABSTRAK.md`](proposal/ABSTRAK.md) | [`ABSTRACT.md`](proposal/ABSTRACT.md)
+  - [`DAFTAR_ISI.md`](proposal/DAFTAR_ISI.md) | [`DAFTAR_GAMBAR.md`](proposal/DAFTAR_GAMBAR.md) | [`DAFTAR_TABEL.md`](proposal/DAFTAR_TABEL.md) | [`DAFTAR_NOTASI.md`](proposal/DAFTAR_NOTASI.md)
+- **Bab I — Pendahuluan ([`BAB_1.md`](proposal/BAB_1.md))**:
+  - [`1.1_Latar_Belakang.md`](proposal/1.1_Latar_Belakang.md) | [`1.2_Rumusan_Masalah.md`](proposal/1.2_Rumusan_Masalah.md) | [`1.3_Tujuan.md`](proposal/1.3_Tujuan.md) | [`1.4_Batasan_Proyek.md`](proposal/1.4_Batasan_Proyek.md) | [`1.5_Urgensi.md`](proposal/1.5_Urgensi.md) | [`1.6_Relevansi_dengan_Industri_atau_Akademik.md`](proposal/1.6_Relevansi_dengan_Industri_atau_Akademik.md) | [`1.7_Kerangka_Penelitian.md`](proposal/1.7_Kerangka_Penelitian.md) | [`1.8_Mitra.md`](proposal/1.8_Mitra.md)
+- **Bab II — Tinjauan Pustaka ([`BAB_2.md`](proposal/BAB_2.md))**:
+  - [`2.1_Penelitian_Terdahulu.md`](proposal/2.1_Penelitian_Terdahulu.md) | [`2.2_Teknologi_UHF_RFID.md`](proposal/2.2_Teknologi_UHF_RFID.md) | [`2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md`](proposal/2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md) | [`2.4_Objek_dan_Lingkungan_Lokalisasi.md`](proposal/2.4_Objek_dan_Lingkungan_Lokalisasi.md) | [`2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md`](proposal/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md) | [`2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md`](proposal/2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md)
+- **Bab III — Metodologi Penelitian ([`BAB_3.md`](proposal/BAB_3.md))**:
+  - [`3.1_Garis_Besar_Proyek.md`](proposal/3.1_Garis_Besar_Proyek.md) | [`3.2_Diagram_Alir_atau_Flowchart.md`](proposal/3.2_Diagram_Alir_atau_Flowchart.md) | [`3.3_Prosedur.md`](proposal/3.3_Prosedur.md) | [`3.4_Desain.md`](proposal/3.4_Desain.md) | [`3.5_Sumber_Daya.md`](proposal/3.5_Sumber_Daya.md) | [`3.6_Rencana_Jadwal.md`](proposal/3.6_Rencana_Jadwal.md)
+- **Daftar Pustaka & Korespondensi**:
+  - [`DAFTAR_PUSTAKA.md`](proposal/DAFTAR_PUSTAKA.md)
+  - [`proposal/correspondence/DRAFT_EMAIL_PAK_AAN.md`](proposal/correspondence/DRAFT_EMAIL_PAK_AAN.md) | [`proposal/correspondence/DRAFT_EMAIL_PAK_BIMA.md`](proposal/correspondence/DRAFT_EMAIL_PAK_BIMA.md)
+
+### 2. Pedoman Akademik, Pustaka & Panduan Teknis
+- [`guide/AGENTS.md`](guide/AGENTS.md) — Pedoman resmi penulisan Tugas Akhir ITK 2025 ([`Template_Laporan_TA_2025_PROYEK_FIX.md`](guide/Template_Laporan_TA_2025_PROYEK_FIX.md))
+- [`reference/AGENTS.md`](reference/AGENTS.md) & [`reference/citation/AGENTS.md`](reference/citation/AGENTS.md) — Direktori literatur ilmiah *Gold Open Access* dan lembar data perangkat keras
+- **Panduan Perhitungan Teknis (`reference/guides/`)**:
+  - [`reference/guides/KALIBRASI_PATH_LOSS_EXPONENT_LDPL.md`](reference/guides/KALIBRASI_PATH_LOSS_EXPONENT_LDPL.md) — Panduan kalibrasi empiris OLS parameter $\text{RSSI}_{0,i}$ dan eksponen *path loss* $n_i$
+  - [`reference/guides/PRAKTIK_TRILATERASI_DAN_LLS.md`](reference/guides/PRAKTIK_TRILATERASI_DAN_LLS.md) — Panduan perhitungan *Truncated Mean Filtering*, inversi jarak LDPL, dan trilaterasi matriks LLS
+
+### 3. Tata Kelola Kontrak DOX, Aturan & Verifikasi Otomatis ([`.agents/AGENTS.md`](.agents/AGENTS.md))
+- **Kontrak Utama**: [`AGENTS.md`](AGENTS.md)
+- **Aturan Penulisan Naskah Modular (`.agents/rules/`)**:
+  - [`.agents/rules/manuscript-prose-and-terminology.md`](.agents/rules/manuscript-prose-and-terminology.md)
+  - [`.agents/rules/manuscript-math-and-citations.md`](.agents/rules/manuscript-math-and-citations.md)
+  - [`.agents/rules/manuscript-visuals-and-tables.md`](.agents/rules/manuscript-visuals-and-tables.md)
+- **Keterampilan Operasional (`.agents/skills/`)**:
+  - [`.agents/skills/proposal-drafting-ops/SKILL.md`](.agents/skills/proposal-drafting-ops/SKILL.md)
+  - [`.agents/skills/citation-ops/SKILL.md`](.agents/skills/citation-ops/SKILL.md)
+
+---
+
+## Verifikasi Integritas Naskah
+
+Jalankan skrip verifikasi otomatis berikut dari direktori akar repositori untuk memeriksa kepatuhan diksi akademik, struktur 20 subbab, paritas sitasi-daftar pustaka 1:1, penomoran gambar, batas ukuran berkas `< 24.000` bita, dan kebersihan tautan Markdown:
+
+```bash
+python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py
+git diff --check
 ```
-
-1. **Sole Anchor Nodes**: The 3 physical directional antennas (**Chainway Ant-RC05**, 145×145 mm, 5 dBi circular polarized) mounted at structural bay perimeter columns serve as the sole anchor nodes. Passive reference tags are strictly purged from the thesis manuscript and physical bill of materials.
-2. **Tag Attachment & Load Profile**: Steel parts are tagged using passive UHF on-metal RFID tags integrated into a *part-associated tag carrier* attached via a wire tie (`DEC-RFID-020`). Accommodates parts up to full operational capacity with heterogeneous pallet distributions.
-3. **Truncated Mean Filtering**: Aggregates raw observations within sliding time windows ($\Delta t = 2 - 3\text{ s}$) and discards 20% extreme multipath outliers before distance conversion (Shi et al., 2020; Tong et al., 2018).
-4. **Log-Distance Path Loss (LDPL)**: Computes distance estimates from filtered RSSI values using calibrated empirical parameters ($n, \text{RSSI}_0$):
-   $$d_i = d_0 \cdot 10^{\left(\frac{\text{RSSI}_0 - \text{RSSI}_i}{10 \cdot n}\right)}$$
-5. **Trilateration Linear Least Squares (LLS)**: Solves the linear system $\mathbf{A}\mathbf{p} = \mathbf{b}$ to yield a closed-form coordinate solution $(\hat{x}, \hat{y})$ based on 3-antenna range circle intersection (Stefanoni et al., 2025).
-6. **State Lifecycle**: Coordinate validation and retained-status behavior follow the [proposal coordinate-validation contract](proposal/AGENTS.md#coordinate-validation).
-
----
-
-## 3. Scope Delineation: Industrial Project vs. Undergraduate Thesis
-
-| Dimension | Broader Industrial Project (`kra-traceability-workspace`) | Undergraduate Thesis (`2026-tugas-akhir`) |
-| :--- | :--- | :--- |
-| **Primary Scope** | Full 7-repository end-to-end industrial traceability platform | Part localization subsystem in PT XYZ Pre-Machining Area |
-| **Inference Engine** | Machine Learning models (MLP, SVR, Random Forest) + deterministic LDPL baseline | Deterministic Log-Distance Path Loss (LDPL) Trilateration with empirical calibration and Truncated Mean Filtering |
-| **Anchor Nodes** | 3 reader antennas + periodic reference tag recalibration (`DEC-LOC-005`) | Strictly the 3 Ant-RC05 reader antennas (reference tags strictly purged) |
-| **Inference Server** | Dedicated Python FastAPI service (`traceability-inference-server`) hosting ML models and baseline | Dedicated Python FastAPI service executing deterministic LDPL trilateration solver |
-| **Academic Defense** | Not defended as a single thesis (broader production engineering) | Defended strictly within IoT sensing, RF propagation, and deterministic LDPL trilateration solver bounds |
-
----
-
-## 4. Workspace Navigation
-
-| Work | Owning entrypoint |
-|---|---|
-| Project scope, authority, authorization, and pending conflicts | [Root contract](AGENTS.md) |
-| Shared manuscript/report presentation | [Manuscript rules](MANUSCRIPT_RULES.md) |
-| Modular Chapters 1–3, front matter, bibliography, and artifacts | [Proposal contract](proposal/AGENTS.md) |
-| Official academic guidance and transcription fidelity | [Guide contract](guide/AGENTS.md) |
-| Supplementary sources and live upstream provenance | [Reference contract](reference/AGENTS.md) |
-| Citation directories and source-only metadata | [Citation contract](reference/citation/AGENTS.md) |
-| Local skills, prerequisites, and checker resources | [Local operations](.agents/AGENTS.md) |
-
-## 5. Verification Workflows
-
-Run workspace-relative commands from this repository root after reading each workflow's prerequisites:
-
-- [Proposal verification](.agents/skills/proposal-drafting-ops/SKILL.md#5-automated-proposal-verification-suite): modular content, citations, equations, and basic Mermaid checks.
-- [Traceability verification](.agents/skills/traceability-audit/SKILL.md#verification-steps): cross-repository counts, links, gates, syntax, and workspace checks.
-- Whitespace: `git diff --check` and `git diff --cached --check`.
-
-Checker success is evidence for the checks performed; semantic requirement preservation requires a separate scoped review. [Pending conflicts](AGENTS.md#pending-conflicts) remain visible regardless of checker output.
-
-## 6. Authority and Governance
-
-Start with [root authority](AGENTS.md#core-contract), then follow the owners above. [Git governance](AGENTS.md#git-governance) defines staging/commit authorization and index preservation. Skills apply those contracts within the task's authorized scope.
-
-Verification provenance for this instruction consolidation: consulted live `traceability-docs` at Git revision `0bfb0ceccb70684fd6f6e08aac4e496ed225bd73`, with a clean working tree, on 27 September 2026 (+08:00). Consultation covered governing contracts and the existing automated verification interfaces; it established no device commissioning or runtime behavior.
