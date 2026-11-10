@@ -1,0 +1,89 @@
+---
+description: Mandatory academic Indonesian prose style, KBBI V lexical discipline, localization status terminology, and pre-implementation framing rules for the Tugas Akhir proposal manuscript
+globs: "proposal/**/*.md"
+---
+
+# Manuscript Prose, Terminology & Academic Style Rules
+
+## 1. Academic Indonesian Prose & Lexical Discipline
+
+1. **Formal Passive Third-Person Voice (*Kalimat Pasif / Impersonal*)**:
+   - All manuscript narrative prose must use formal, objective third-person passive or impersonal academic Indonesian (*"dilakukan"*, *"diperoleh"*, *"dirancang"*, *"dikalkulasikan"*, *"penelitian ini mengevaluasi"*).
+   - First-person pronouns (*"saya"*, *"kami"*, *"kita"*, *"penulis mencoba"*) are strictly prohibited.
+
+2. **Strictly Banned Informal, Colloquial & Loanword Vocabulary**:
+   - Never use informal transitions or conversational fillers: *"dimana"* (as a relative conjunction), *"sedangkan"* at the start of a sentence, *"sehingga"* at the start of a sentence, *"oleh karena itu"* stacked consecutively, *"tentunya"*, *"pastinya"*, *"sangat sekali"*, *"bisa"*, *"bakal"*, *"cuma"*, *"nggak"*, *"gimana"*, or *"karena"* at the start of a clause without a main clause.
+   - Replace *"dimana"* with context-appropriate formal connectors: *"yang"*, *"tempat"*, *"ketika"*, *"dengan ketentuan bahwa"*, or split into a new sentence.
+   - Replace *"bisa"* with *"dapat"* or *"mampu"*.
+   - Replace prohibited informal anglicisms with standard KBBI V equivalents:
+     - *"meng-capture"* $\rightarrow$ *"menangkap"* or *"mengakuisisi"*
+     - *"meng-update"* $\rightarrow$ *"memperbarui"*
+     - *"meng-upload"* $\rightarrow$ *"mengunggah"*
+     - *"real-time"* $\rightarrow$ *"waktu nyata"* (or italicize *real-time* only on first technical introduction if strictly necessary, preferring *"secara waktu nyata"*)
+     - *"interoperabilitas"* (when describing internal software component interfaces) $\rightarrow$ use concrete functional phrasing such as *"keandalan pertukaran data antarkomponen"* or *"keselarasan kontrak komunikasi antarlapisan"*.
+
+3. **Prohibited Raw English Phrases in Narrative Prose**:
+   - Do not leave unassimilated English engineering phrases in Indonesian prose when direct Indonesian terms exist:
+     - `open-bay` $\rightarrow$ *area bengkel terbuka*
+     - `engineering constraints` $\rightarrow$ *kendala rekayasa*
+     - `overhead gantry crane` $\rightarrow$ *derek gantung atas* (*overhead crane* may be italicized once on first mention if needed)
+     - `mutual detuning` $\rightarrow$ *pergeseran frekuensi resonansi timbal balik*
+     - `shadowing` $\rightarrow$ *pembayangan sinyal*
+     - `multipath fading` $\rightarrow$ *pemudaran lintasan jamak* (*multipath fading* italicized on first definition)
+     - `ground bounce` $\rightarrow$ *pantulan permukaan lantai*
+     - `reader` / `tag` / `frame` / `slot` / `part` $\rightarrow$ always italicize foreign technical terms (*reader*, *tag*, *frame*, *slot*, *part*, *backscatter*, *sliding window*, *truncated mean*, *outlier*, *path loss*, *broker*, *worker*, *daemon*, *payload*) in Markdown (`*tag*`, `*reader*`, `*part*`).
+
+4. **Anti-Redundant Parenthetical Glosses**:
+   - Do not insert repetitive English parenthetical translations after already clear Indonesian phrases across every paragraph (e.g., avoid repeating `pemudaran lintasan jamak (*multipath fading*)` on every occurrence). Introduce the italicized foreign term at most once at its primary definition in Chapter 1 or Chapter 2, then use the Indonesian term or the established italicized term consistently thereafter.
+   - Never use formulaic parenthetical explanations for enumeration states or simple terms that are self-explanatory in Indonesian.
+
+5. **Natural Flowing Paragraphs (Anti-Listicle / Anti-Colon Prose)**:
+   - Academic paragraphs in Chapters 1, 2, and 3 must read as cohesive, well-connected analytical prose.
+   - Do not fragment narrative explanations into bulleted listicles where a continuous paragraph is appropriate, and avoid inline mid-sentence colon-delimited label lists (`... terdiri dari: (1) ..., (2) ...` or `- **Label**: penjelasan`) inside standard narrative subchapters unless required by the ITK template (such as `1.2 Rumusan Masalah`, `1.3 Tujuan Penelitian`, `1.4 Manfaat Penelitian`, `1.5 Batasan Masalah`, and `1.7 Sistematika Penulisan`).
+
+---
+
+## 2. Canonical Partner Identity, Scope & Domain Terminology
+
+1. **Authorized Partner Identity**:
+   - The official industrial partner name is **PT Komatsu Remanufacturing Asia** (abbreviated **PT KRA** after first full mention).
+   - Never use placeholder pseudonyms such as `PT XYZ` in the thesis title, narrative chapters, tables, figures, or reference guides.
+   - Unavailable internal business metrics or proprietary company operational statistics must be stated transparently as `tidak disajikan dalam penelitian ini` (never fabricate quantitative operational figures and never use the phrase `tidak difabrikasi`).
+
+2. **Strict Undergraduate Thesis Scope Demarcation**:
+   - The thesis focuses strictly on the **continuous 2D part localization subsystem** $(x,y)$ within the **Pre-Machining Area** ($13{,}00\text{ m} \times 7{,}00\text{ m}$, area $91{,}00\text{ m}^2$) of PT Komatsu Remanufacturing Asia.
+   - **Pre-Machining** is an official canonical operational zone name (never describe it as an informal term).
+   - The **Machining Building** and the **Main Gate checkpoint reader (`Electron HW-VX6346KL-V1`)** are strictly outside the undergraduate thesis scope; they may be mentioned briefly only in Subchapters 1.4 and 3.4 as external factory context.
+   - Never return or refer to `machine queue` (*antrean mesin*) or discrete pallet-cell classification as the primary localization output.
+   - **Passive RFID reference tags (*tag referensi*) are 100% purged** from the thesis methodology, spatial layout, and Bill of Materials. The sole spatial anchor nodes are the **3 directional Ant-RC05 reader antennas** (5 dBi RHCP).
+
+3. **Canonical Hardware & Carrier Nomenclature**:
+   - Fixed UHF RFID reader: **Chainway URA4** running Android 13 (never append the synthetic suffix `(A13)`).
+   - Directional reader antennas: **3 unit antena direksional Ant-RC05** (5 dBi RHCP, $902\text{--}928\text{ MHz}$) connected via **5 m coaxial feeder cables** ($L_{\text{cable}} = 5\text{ m}$ each).
+   - Handheld registration device: **Zebra TC21** paired via BLE with **Chainway R6** UHF RFID sled (used strictly for initial *part* registration and *tag* linking, not continuous coordinate inference).
+   - Tag attachment medium: Always write `*part-associated tag carrier*` in plain italics (never bolded). Describe it accurately based on field evidence as an industrial laminated card with a yellow border attached to heavy steel *parts* via a wire tie (*kawat pengikat*), carrying two thermal salvage stickers (Work Order barcode and Routing/repair details with QR codes) and an *on-metal* passive UHF RFID *tag*. Avoid over-specifying mechanical minutiae (`laminated hang-tag`, `chamfered corners`, `metal eyelet / mata ayam`, `twist wire / kawat pilin fleksibel`).
+
+4. **Canonical Localization Status Identifiers**:
+   - Never use raw English database enum literals (`CURRENT`, `STALE`, `UNOBSERVED`) in manuscript prose, tables, or diagrams.
+   - In **narrative prose**, use fluid Indonesian phrasing: `status terkini`, `status tertahan`, and `status belum teramati`.
+   - In **Mermaid diagrams, JSON payloads, and database schema tables**, use clean uppercase Indonesian identifiers: `TERKINI`, `TERTAHAN`, and `BELUM_TERAMATI`.
+   - Fallback condition codes `INSUFFICIENT_OBSERVATION` ($< 3$ antennas detected in window $\Delta t$) and `ANOMALOUS_GEOMETRY` (matrix residual $\sqrt{f(\hat{x},\hat{y})} > \epsilon_{\max} = 2{,}5\text{ m}$) trigger retention of the *last known coordinate* with status `TERTAHAN`.
+
+---
+
+## 3. Pre-Implementation Proposal Framing & Anti-Overclaim Discipline
+
+1. **Proposal Phase Epistemic Boundary**:
+   - During the Proposal stage (Chapters 1–3), the system is a **planned engineering design and experimental methodology** awaiting physical site commissioning and empirical field testing.
+   - Never claim that the system has already been deployed in production, nor fabricate empirical test results, calibration constants, or achieved accuracy numbers.
+
+2. **Ban on Absolute Deterministic Claim Verbs**:
+   - Never use absolute guarantee verbs for RF propagation or localization accuracy in a metallic industrial environment:
+     - Prohibited: *"menjamin"*, *"memastikan sepenuhnya"*, *"menghilangkan seluruh kesalahan"*, *"dapat dipertahankan secara konsisten tanpa gangguan"*, *"pasti akurat"*, *"bebas dari kesalahan"*.
+     - Required analytical phrasing: *"dirancang untuk menekan dampak..."*, *"bertujuan mereduksi fluktuasi..."*, *"diharapkan mampu meningkatkan keterlacakan..."*, *"dievaluasi kemampuannya dalam memitigasi..."*.
+
+3. **Balanced Engineering Compromise Analysis (Anti-Silver-Bullet Rule)**:
+   - Present the Log-Distance Path Loss (LDPL) and Linear Least Squares (LLS) trilateration method objectively alongside its physical limitations:
+     - Sensitivity of UHF RSSI to metallic *multipath fading* and *non-line-of-sight* (NLOS) obstruction by heavy steel engine blocks, forklifts, or overhead crane hooks.
+     - Geometric dilution of precision (GDOP) and spatial decoupling caused by mounting the three Ant-RC05 antennas on the existing northwestern structural building columns ($L = 3{,}40\text{ m}$ equilateral triangle) outside the $13{,}00\text{ m} \times 7{,}00\text{ m}$ painted floor boundary.
+     - Mandatory empirical comparison against the unfiltered raw-RSSI LLS baseline in Chapter 3 to quantify the actual contribution of *Truncated Mean Filtering*.

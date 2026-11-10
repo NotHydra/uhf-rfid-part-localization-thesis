@@ -1,0 +1,67 @@
+---
+description: Mandatory standards for figures, tables, Mermaid diagrams, spatial layout coordinates, and visual asset attribution in the Tugas Akhir proposal manuscript
+globs: "proposal/**/*.md"
+---
+
+# Manuscript Visuals, Diagrams, Tables & Spatial Layout Rules
+
+## 1. Figure & Table Numbering, Captions, and Cross-Reference Discipline
+
+1. **Sequential Chapter-Prefixed Numbering**:
+   - Figures use **`Gambar X.Y`** (e.g., `Gambar 2.1` through `Gambar 2.8` in Chapter 2; `Gambar 3.1` through `Gambar 3.5` in Chapter 3).
+   - Tables use **`Tabel X.Y`** (e.g., `Tabel 2.1` in Chapter 2; `Tabel 3.1` through `Tabel 3.5` in Chapter 3).
+   - **Caption Placement**:
+     - **Table captions (`Tabel X.Y ...`)** are placed **above** the table.
+     - **Figure captions (`Gambar X.Y ...`)** are placed **below** the figure or Mermaid diagram block.
+
+2. **Mandatory Narrative Introduction Before Every Visual/Table**:
+   - Every `Gambar X.Y` and `Tabel X.Y` must be explicitly referenced by number in the preceding narrative paragraph before the visual or table appears (e.g., *" sebagaimana ditunjukkan pada Gambar 2.1..."* or *"...dirangkum pada Tabel 3.1."*).
+   - Never drop an unintroduced figure or table into a subchapter, and never use vague relative pointers (*"pada gambar di bawah ini"*, *"tabel berikut"* without its explicit `Gambar X.Y` / `Tabel X.Y` identifier).
+
+3. **Authentic Literature Figures & Field Documentation Provenance**:
+   - **No Synthetic Theoretical Mock Diagrams**: In Chapter 2, never fabricate custom Mermaid flowcharts or synthetic mock graphics for theoretical physics/RF concepts (such as Fresnel zones, dipole radiation patterns, or generic OSI layers). Every figure in Chapter 2 (`Gambar 2.1` to `Gambar 2.8`) must be an authentic, properly cited visual extracted from the Gold Open Access literature (`reference/citation/*/`) or an authentic field/datasheet photograph stored in `proposal/images/` with explicit source attribution in the caption.
+   - **No False Field-Photo Claims**: Never label an AI-generated or synthetic diagram as a field photograph (*"Dokumentasi lapangan"*). Only genuine field photographs captured at PT Komatsu Remanufacturing Asia (such as `Gambar 2.6` and `Gambar 2.7` showing the Pre-Machining Area and *part-associated tag carrier*) may be credited as field documentation.
+
+---
+
+## 2. Mermaid Diagram Standards (Chapter 3 Engineering Diagrams)
+
+All system architecture, flowchart, sequence, and spatial layout diagrams in Chapter 3 (`Gambar 3.1` to `Gambar 3.5`) must be authored as native fenced `mermaid` code blocks (and rendered to high-resolution PNGs in `proposal/images/` or `proposal/diagrams/`):
+
+1. **Supported Mermaid Diagram Types & Syntax Safety**:
+   - Use only `flowchart TD` / `flowchart LR` or `sequenceDiagram`. Never use ASCII art, PlantUML, or unsupported Mermaid beta types.
+   - Always enclose node labels containing parentheses, brackets, colons, commas, or mathematical symbols in double quotes: `id["Label (Detail)"]`.
+   - Avoid HTML tags (`<br/>`, `<b>`, `<i>`, `<sub>`) inside Mermaid labels; use newline escapes or clean concise Indonesian text so `mmdc` (Mermaid CLI) renders cleanly without raw HTML artifacts.
+
+2. **Clean Indonesian Labels & Canonical Identifiers**:
+   - All diagram node descriptions and edge labels must use formal Indonesian technical terms alongside canonical uppercase status identifiers (`TERKINI`, `TERTAHAN`, `BELUM_TERAMATI`, `INSUFFICIENT_OBSERVATION`, `ANOMALOUS_GEOMETRY`).
+   - Never expose raw English database enum literals (`CURRENT`, `STALE`, `UNOBSERVED`) or internal traceability requirement codes (`BR-*`, `DEC-*`, `INV-*`, `UC-*`) inside manuscript diagrams.
+
+---
+
+## 3. Locked Pre-Machining Spatial Layout & Hardware Parameters
+
+All text, equations, tables, and diagrams across Chapters 1, 2, and 3 must maintain 100% numerical consistency with the locked physical configuration of the **PT Komatsu Remanufacturing Asia Pre-Machining Area**:
+
+1. **Coordinate Reference Frame & Open Workshop Bay**:
+   - **Active Pre-Machining Floor Bounding Box**: $13{,}00\text{ m} \times 7{,}00\text{ m}$ (total area $91{,}00\text{ m}^2$), with local 2D coordinates $(x,y)$ spanning $x \in [0{,}00\text{ m}, 13{,}00\text{ m}]$ and $y \in [0{,}00\text{ m}, 7{,}00\text{ m}]$.
+   - **Open Workshop Bay (*Area Bengkel Terbuka*)**: Bounded by $9\text{ cm}$ inward painted yellow floor lines without enclosing room walls, with open perimeter access for forklift/pallet-mover circulation and overhead clearance beneath an active gantry crane.
+
+2. **Northwestern Structural Column Antenna Triangle ($L = 3{,}40\text{ m}$)**:
+   - Because the open workshop bay has no room walls, the **3 directional Ant-RC05 antennas** (5 dBi RHCP) are mounted on the existing building structural steel columns / perimeter mounting posts in the **northwestern corner** outside the painted floor boundary, forming an equilateral triangle with inter-antenna baseline spacing **$L = 3{,}40\text{ m}$**:
+     - **Antena 1 ($\text{Ant}_1$)**: $(x_1, y_1) = (-1{,}50\text{ m}, \, 8{,}50\text{ m})$
+     - **Antena 2 ($\text{Ant}_2$)**: $(x_2, y_2) = (1{,}90\text{ m}, \, 8{,}50\text{ m})$
+     - **Antena 3 ($\text{Ant}_3$)**: $(x_3, y_3) = (0{,}20\text{ m}, \, 5{,}56\text{ m})$
+   - **Coaxial Feeder Cable Length**: Each Ant-RC05 antenna is connected to the central **Chainway URA4** fixed reader via a **$5\text{ m}$ low-loss coaxial cable** ($L_{\text{cable}} = 5\text{ m}$, total 3 cables $\times 5\text{ m}$). Never revert to $3\text{ m}$, $10\text{ m}$, or $15\text{ m}$ cable lengths, as $5\text{ m}$ is required to span the $L = 3{,}40\text{ m}$ triangle plus vertical drop to the URA4 enclosure while avoiding excessive RF attenuation.
+
+3. **Canonical Chapter 3 Visuals (`Gambar 3.1` to `Gambar 3.5`) & Tables (`Tabel 3.1` to `Tabel 3.5`)**:
+   - **`Gambar 3.1`**: Diagram Alir Tahapan Penelitian (*Research Methodology Flowchart*).
+   - **`Gambar 3.2`**: Arsitektur Sistem Lokalisasi *Part* Berbasis UHF RFID (*End-to-End System Architecture* showing URA4 Edge $\rightarrow$ MQTT Broker $\rightarrow$ Laravel 13 Application Server $\leftrightarrow$ Python FastAPI Spatial Inference Server via `POST /api/v1/spatial/infer-coordinate` $\rightarrow$ PostgreSQL 18 / Redis).
+   - **`Gambar 3.3`**: Denah Tata Letak Fisik Area *Pre-Machining* ($13{,}00\text{ m} \times 7{,}00\text{ m}$) dan Geometri Segitiga Antena *Reader* ($L = 3{,}40\text{ m}$).
+   - **`Gambar 3.4`**: Diagram Alir Pemrosesan *Truncated Mean Filtering*, Inversi Jarak LDPL, dan Trilaterasi LLS beserta Mekanisme *Fallback* Status `TERTAHAN`.
+   - **`Gambar 3.5`**: Diagram Sekuens Pertukaran Data Antarkomponen (*Sequence Diagram*).
+   - **`Tabel 3.1`**: Jadwal Pelaksanaan Penelitian (*6-Month Research Schedule*).
+   - **`Tabel 3.2`**: Spesifikasi Perangkat Lunak dan Lingkungan Pengembangan (*Software & Development Environment*).
+   - **`Tabel 3.3`**: Daftar Kebutuhan Perangkat Keras dan Bahan Penelitian (*Bill of Materials* — strictly excludes passive reference tags and strictly excludes the Main Gate `Electron HW-VX6346KL-V1` reader).
+   - **`Tabel 3.4`**: Struktur Kontrak *Payload* JSON dan Skema Penyimpanan Koordinat Spasial.
+   - **`Tabel 3.5`**: Skenario Pengujian Kalibrasi LDPL, Akurasi Statis, Presisi *Repeatability*, Pergerakan Periodik, dan Uji Beban Kepadatan *Tag* (20, 50, hingga 100 *tag* aktif pada palet $1 \times 1\text{ m}$).

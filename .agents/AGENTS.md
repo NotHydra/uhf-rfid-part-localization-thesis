@@ -2,33 +2,36 @@
 
 ## Purpose
 
-- Govern maintenance and execution of workspace-dependent skills and verification tooling under `.agents/`.
+- Govern maintenance and execution of workspace-scoped rules (`.agents/rules/`), skill discovery (`.agents/skills.json`), and thesis drafting/citation skills (`.agents/skills/`) in `2026-tugas-akhir`.
 
 ## Ownership
 
-- Own `skills/*/SKILL.md` and their script resources. Manuscript policy remains root-owned in [MANUSCRIPT_RULES.md](../MANUSCRIPT_RULES.md).
+- Own the modular manuscript rules in `.agents/rules/`:
+  - [`rules/manuscript-prose-and-terminology.md`](rules/manuscript-prose-and-terminology.md)
+  - [`rules/manuscript-math-and-citations.md`](rules/manuscript-math-and-citations.md)
+  - [`rules/manuscript-visuals-and-tables.md`](rules/manuscript-visuals-and-tables.md)
+- Own the skill discovery manifest [`.agents/skills.json`](skills.json) and the two thesis-scoped skill directories under `.agents/skills/`:
+  - [`skills/proposal-drafting-ops/SKILL.md`](skills/proposal-drafting-ops/SKILL.md) (and `scripts/verify_proposal.py`)
+  - [`skills/citation-ops/SKILL.md`](skills/citation-ops/SKILL.md)
 
 ## Local Contracts
 
-- Read [root authority](../AGENTS.md#core-contract) and [Git governance](../AGENTS.md#git-governance) before local skill work, followed by the skill's declared prerequisites and target-path contracts.
-- Missing declared dependencies block the dependent workflow. Follow dependency links to governing contracts; contracts do not require loading skills in return.
-- Execute workspace-relative commands from `<repo-root>` unless a procedure explicitly specifies another working directory. Resolve document links from the referring file.
-- Apply root authorization, Markdown-only semantic-input, quarantine, proposal-phase, and external-authority boundaries to every procedure.
-- Binary, XML, JSONL, device, and archive procedures are operational mechanics. Semantic inspection of non-Markdown inputs requires an explicit task-specific user exception. A skill does not grant that exception.
-- Cross-repository writes, remote comments/publication, device installation/configuration, and host-system changes require task authorization and applicable external contracts. Invoking a checker authorizes no remediation or publication.
-- Read-only tasks use read-only commands and standard output, preserving persistent files and Git state, including temporary scripts and artifacts.
+- Read [root authority](../AGENTS.md#core-contract) and [Git governance](../AGENTS.md#git-governance) before local rule or skill work, followed by the target-path contracts ([`../proposal/AGENTS.md`](../proposal/AGENTS.md) or [`../reference/AGENTS.md`](../reference/AGENTS.md)).
+- Every `AGENTS.md`, `.agents/rules/*.md`, and `.agents/skills/*/SKILL.md` file must include valid YAML frontmatter (for rules and skills) and remain strictly under **24,000 bytes**.
+- Execute workspace-relative commands from `<repo-root>` unless a procedure explicitly specifies another working directory.
+- Apply root authorization, Markdown-only semantic-input, quarantine (`reference/temp/`, `reference/itk-students/`, `reference/other-students/`), and proposal-phase boundaries to every procedure.
+- Software engineering, hardware bench-testing, transcript curation, session resumption, and `traceability-docs` RTM/DDD auditing skills belong strictly in `<external-workspace>/` and its child repositories—never duplicate them inside `2026-tugas-akhir/.agents/`.
 
 ## Work Guidance
 
 - Discover each skill's scripts under its adjacent `scripts/` directory; retain established interfaces and invocation paths.
-- Maintain explicit prerequisite links in every skill and update this contract when dependency ownership or operating boundaries change.
-- Consult [proposal contracts](../proposal/AGENTS.md) for manuscript changes and [reference contracts](../reference/AGENTS.md) plus [citation contracts](../reference/citation/AGENTS.md) for source work.
+- Consult [`../proposal/AGENTS.md`](../proposal/AGENTS.md) for manuscript structure changes and [`../reference/AGENTS.md`](../reference/AGENTS.md) plus [`../reference/citation/AGENTS.md`](../reference/citation/AGENTS.md) for literature curation.
 
 ## Verification
 
-- Run affected existing checker interfaces and root whitespace checks. Compare failures with the pre-change baseline and review semantic requirement preservation separately.
-- Validate governing links, anchors, and acyclic dependency loading, and preserve the Git index.
+- Run `python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py` and `git diff --check` from `<repo-root>`.
+- Confirm all `.agents/**/*.md` files have valid YAML frontmatter, 0 broken relative Markdown links, and file sizes `< 24,000` bytes.
 
 ## Child DOX Index
 
-- None. The six skill directories remain owned here: `proposal-drafting-ops`, `citation-ops`, `traceability-audit`, `session-resume`, `tc21-edge-ops`, and `transcript-curation-ops`.
+- None. The rule directory `.agents/rules/` and skill directories `proposal-drafting-ops` and `citation-ops` are owned directly here.
