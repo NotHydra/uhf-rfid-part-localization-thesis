@@ -48,11 +48,12 @@ All text, equations, tables, and diagrams across Chapters 1, 2, and 3 must maint
    - **Open Workshop Bay (*Area Bengkel Terbuka*)**: Bounded by $9\text{ cm}$ inward painted yellow floor lines without enclosing room walls, with open perimeter access for forklift/pallet-mover circulation and overhead clearance beneath an active gantry crane.
 
 2. **Northwestern Structural Column Antenna Triangle ($L = 3{,}40\text{ m}$)**:
-   - Because the open workshop bay has no room walls, the **3 directional Ant-RC05 antennas** (5 dBi RHCP) are mounted on the existing building structural steel columns / perimeter mounting posts in the **northwestern corner** outside the painted floor boundary, forming an equilateral triangle with inter-antenna baseline spacing **$L = 3{,}40\text{ m}$**:
-     - **Antena 1 ($\text{Ant}_1$)**: $(x_1, y_1) = (-1{,}50\text{ m}, \, 8{,}50\text{ m})$
-     - **Antena 2 ($\text{Ant}_2$)**: $(x_2, y_2) = (1{,}90\text{ m}, \, 8{,}50\text{ m})$
-     - **Antena 3 ($\text{Ant}_3$)**: $(x_3, y_3) = (0{,}20\text{ m}, \, 5{,}56\text{ m})$
-   - **Coaxial Feeder Cable Length**: Each Ant-RC05 antenna is connected to the central **Chainway URA4** fixed reader via a **$5\text{ m}$ low-loss coaxial cable** ($L_{\text{cable}} = 5\text{ m}$, total 3 cables $\times 5\text{ m}$). Never revert to $3\text{ m}$, $10\text{ m}$, or $15\text{ m}$ cable lengths, as $5\text{ m}$ is required to span the $L = 3{,}40\text{ m}$ triangle plus vertical drop to the URA4 enclosure while avoiding excessive RF attenuation.
+   - Because the open workshop bay has no room walls, the **3 directional Ant-RC05 antennas** (5 dBi RHCP) are mounted on the existing building structural steel columns / perimeter mounting posts in the **northwestern corner**, forming a right-angled isosceles triangle with baseline spacing **$L = 3{,}40\text{ m}$** yielding an optimal condition number $\kappa(\mathbf{A}) = 1{,}00$:
+     - **Antena 1 ($\text{Ant}_1$, Barat)**: $(x_1, y_1) = (0{,}20\text{ m}, \, 3{,}10\text{ m})$, elevation $z_1 = 1{,}20\text{ m}$, azimuth $+45^\circ$ (Northeast)
+     - **Antena 2 ($\text{Ant}_2$, Barat Laut / Titik Acuan)**: $(x_2, y_2) = (0{,}20\text{ m}, \, 6{,}50\text{ m})$, elevation $z_2 = 1{,}20\text{ m}$, azimuth $-45^\circ$ ($315^\circ$, Southeast)
+     - **Antena 3 ($\text{Ant}_3$, Utara)**: $(x_3, y_3) = (3{,}60\text{ m}, \, 6{,}50\text{ m})$, elevation $z_3 = 1{,}20\text{ m}$, azimuth $225^\circ$ (Southwest)
+   - **Boresight Radiation Pattern & $0^\circ$ Down-Tilt**: Antennas are mounted vertically ($0^\circ$ tilt) with their $80^\circ$ HPBW main lobes converging inwards toward the 6-pallet staging zone ($x \in [0{,}80, 4{,}00]\text{ m}, y \in [2{,}00, 6{,}00]\text{ m}$), eliminating off-boresight gain roll-off and shielding against distant machine multipath reflections.
+   - **Coaxial Feeder Cable Length**: Each Ant-RC05 antenna is connected to the central **Chainway URA4** fixed reader via a **$5\text{ m}$ low-loss coaxial cable** ($L_{\text{cable}} = 5\text{ m}$, total 3 cables $\times 5\text{ m}$). Never revert to asymmetric cable lengths, as uniform $5\text{ m}$ cables guarantee identical attenuation across ports, isolating environmental path loss from cable loss discrepancies.
 
 3. **Canonical Chapter 3 Visuals (`Gambar 3.1` to `Gambar 3.5`) & Tables (`Tabel 3.1` to `Tabel 3.5`)**:
    - **`Gambar 3.1`**: Diagram Alir Tahapan Penelitian (*Research Methodology Flowchart*).
@@ -65,3 +66,11 @@ All text, equations, tables, and diagrams across Chapters 1, 2, and 3 must maint
    - **`Tabel 3.3`**: Daftar Kebutuhan Perangkat Keras dan Bahan Penelitian (*Bill of Materials* — strictly excludes passive reference tags and strictly excludes the Main Gate `Electron HW-VX6346KL-V1` reader).
    - **`Tabel 3.4`**: Struktur Kontrak *Payload* JSON dan Skema Penyimpanan Koordinat Spasial.
    - **`Tabel 3.5`**: Skenario Pengujian Kalibrasi LDPL, Akurasi Statis, Presisi *Repeatability*, Pergerakan Periodik, dan Uji Beban Kepadatan *Tag* (20, 50, hingga 100 *tag* aktif pada palet $1 \times 1\text{ m}$).
+
+---
+
+## 4. Markdown Artifact Image Rendering & Embedding Discipline
+
+When embedding images or engineering figures in markdown artifacts or documentation:
+1. **No Unsupported Carousel Extensions**: Never enclose images inside ````carousel blocks in artifacts intended for general markdown viewing, as previewers and IDE webviews render them as raw code blocks without displaying images.
+2. **Absolute Brain Directory Embedding**: Always embed images using standard markdown syntax pointing directly to the file within the artifact directory `![alt](<absolute-image-path>)` without `file://` URL schemes (which are blocked by webview Content Security Policies). Provide relative path `./image.ext` or clickable text links as resilient fallbacks.

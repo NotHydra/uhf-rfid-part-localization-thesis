@@ -64,6 +64,13 @@ Chapter 2 (`proposal/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_D
     $$s_x = \sqrt{\frac{1}{R - 1}\sum_{r=1}^{R} (\hat{x}_r - \bar{x})^2}, \quad s_y = \sqrt{\frac{1}{R - 1}\sum_{r=1}^{R} (\hat{y}_r - \bar{y})^2}, \quad s_{xy} = \sqrt{s_x^2 + s_y^2} \tag{2.10}$$
     - Measures spatial dispersion across $R$ repeated estimations at a fixed reference coordinate $(\bar{x}, \bar{y})$.
 
+11. **Section 2.11 — Empirical LDPL Calibration Invariants & Two-Tier Evaluation Architecture**:
+    - **Sequential Single-Tag Calibration Invariant**: Empirical calibration of antenna propagation parameters $(P_{t,i}, n_i)$ must be executed strictly sequentially using exactly 1 physical *part-associated tag carrier* repositioned incrementally along each antenna's boresight axis facing the antenna. Simultaneous multi-tag calibration is strictly prohibited to prevent mutual shadowing, reactive near-field mutual coupling, EPC Gen2 DFSA frame collision degradation, receiver AGC dynamic compression, and confounding tag-to-tag chip manufacturing variance ($\pm 0{,}5\text{--}1{,}5\text{ dB}$).
+    - **Floor Marking Boundary Clipping & Independent Per-Antenna Regressions**: Ordinary Least Squares (OLS) regression is performed independently per antenna. Radial calibration points terminate strictly before breaching the Pre-Machining floor paint markings ($13{,}00\text{ m} \times 7{,}00\text{ m}$) to enforce workshop safety (forklift transit clearance) and prevent alien multipath reflections from outside the bay. The resulting point count variation (9 radial points on Antenna 2 across the diagonal vs. 8 radial points on Antennas 1 and 3) is statistically sound because each independent linear regression maintains sufficient degrees of freedom ($df \ge 6$, exceeding the statistical requirement $df \ge 4$).
+    - **Two-Tier Evaluation Hierarchy**:
+      - *Tier 1 (Propagation Model Calibration Quality)*: Evaluated via goodness-of-fit metrics per antenna ($R_i^2 \ge 0{,}85$, $\text{RMSE}_{\text{fit}} \le 4{,}0\text{ dBm}$) and radial distance estimation errors $|\hat{d}_i - d_i|$.
+      - *Tier 2 (2D Spatial Localization System Performance)*: Evaluated separately using **15 independent test reference positions** distributed across the active Pre-Machining workshop bay, measuring 2D Euclidean localization error ($e_k$), MAE, RMSE, and repeatability precision ($s_{xy}$) (Pereira, 2025; Schyga et al., 2022).
+
 ---
 
 ## 3. ITK Harvard Citation Style & Gold Open Access Literature Rules
