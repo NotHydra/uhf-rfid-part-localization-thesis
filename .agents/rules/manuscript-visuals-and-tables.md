@@ -49,9 +49,9 @@ All text, equations, tables, and diagrams across Chapters 1, 2, and 3 must maint
 
 2. **Northwestern Structural Column Antenna Triangle ($L = 3{,}40\text{ m}$)**:
    - Because the open workshop bay has no room walls, the **3 directional Ant-RC05 antennas** (5 dBi RHCP) are mounted on the existing building structural steel columns / perimeter mounting posts in the **northwestern corner**, forming a right-angled isosceles triangle with baseline spacing **$L = 3{,}40\text{ m}$** yielding an optimal condition number $\kappa(\mathbf{A}) = 1{,}00$:
-     - **Antena 1 ($\text{Ant}_1$, Barat)**: $(x_1, y_1) = (0{,}20\text{ m}, \, 3{,}10\text{ m})$, elevation $z_1 = 1{,}20\text{ m}$, azimuth $+45^\circ$ (Northeast)
-     - **Antena 2 ($\text{Ant}_2$, Barat Laut / Titik Acuan)**: $(x_2, y_2) = (0{,}20\text{ m}, \, 6{,}50\text{ m})$, elevation $z_2 = 1{,}20\text{ m}$, azimuth $-45^\circ$ ($315^\circ$, Southeast)
-     - **Antena 3 ($\text{Ant}_3$, Utara)**: $(x_3, y_3) = (3{,}60\text{ m}, \, 6{,}50\text{ m})$, elevation $z_3 = 1{,}20\text{ m}$, azimuth $225^\circ$ (Southwest)
+     - **Antena 1 ($\text{Ant}_1$, Barat)**: $(x_1, y_1) = (0{,}20\text{ m}, \, 3{,}40\text{ m})$, elevation $z_1 = 0{,}75\text{ m}$, azimuth $+45^\circ$ (Northeast)
+     - **Antena 2 ($\text{Ant}_2$, Barat Laut / Titik Acuan)**: $(x_2, y_2) = (0{,}20\text{ m}, \, 6{,}80\text{ m})$, elevation $z_2 = 0{,}75\text{ m}$, azimuth $-45^\circ$ ($315^\circ$, Southeast)
+     - **Antena 3 ($\text{Ant}_3$, Utara)**: $(x_3, y_3) = (3{,}60\text{ m}, \, 6{,}80\text{ m})$, elevation $z_3 = 0{,}75\text{ m}$, azimuth $225^\circ$ (Southwest)
    - **Boresight Radiation Pattern & $0^\circ$ Down-Tilt**: Antennas are mounted vertically ($0^\circ$ tilt) with their $80^\circ$ HPBW main lobes converging inwards toward the 6-pallet staging zone ($x \in [0{,}80, 4{,}00]\text{ m}, y \in [2{,}00, 6{,}00]\text{ m}$), eliminating off-boresight gain roll-off and shielding against distant machine multipath reflections.
    - **Coaxial Feeder Cable Length**: Each Ant-RC05 antenna is connected to the central **Chainway URA4** fixed reader via a **$5\text{ m}$ low-loss coaxial cable** ($L_{\text{cable}} = 5\text{ m}$, total 3 cables $\times 5\text{ m}$). Never revert to asymmetric cable lengths, as uniform $5\text{ m}$ cables guarantee identical attenuation across ports, isolating environmental path loss from cable loss discrepancies.
 
