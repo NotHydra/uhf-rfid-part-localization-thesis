@@ -7,9 +7,9 @@
 - **Total Observasi Mentah Terekam (`12:55–15:02 WITA`)**: **38,447 baris** (`3,954` baris di 19 segmen eksperimen terstruktur + `34,493` baris di segmen transisi/pergeseran palet)
 
 ## 1. Tautan Dataset Mentah Lengkap (CSV)
-- [raw_antena1_full_timeline_1255_1502_wita.csv](raw_antena1_full_timeline_1255_1502_wita.csv) — seluruh **38,447 baris** observasi mentah `Port 1` untuk `TAG #05` dari `12:55:00` hingga `15:02:20 WITA`.
-- [raw_antena1_experiment_segments.csv](raw_antena1_experiment_segments.csv) — **3,954 baris** berlabel `segment_id`, `status`, dan `distance_m` untuk seluruh segmen uji/kalibrasi.
-- [raw_antena1_transition_only.csv](raw_antena1_transition_only.csv) — **34,493 baris** selama jeda, pergeseran palet, dan diskusi antar-titik.
+- [raw_antena1_full_timeline_1255_1502_wita.csv](../datasets/raw_antena1_full_timeline_1255_1502_wita.csv) — seluruh **38,447 baris** observasi mentah `Port 1` untuk `TAG #05` dari `12:55:00` hingga `15:02:20 WITA`.
+- [raw_antena1_experiment_segments.csv](../datasets/raw_antena1_experiment_segments.csv) — **3,954 baris** berlabel `segment_id`, `status`, dan `distance_m` untuk seluruh segmen uji/kalibrasi.
+- [raw_antena1_transition_only.csv](../datasets/raw_antena1_transition_only.csv) — **34,493 baris** selama jeda, pergeseran palet, dan diskusi antar-titik.
 
 ## 2. Ringkasan Seluruh Segmen Eksperimen & Kalibrasi (Final & Tidak Digunakan)
 
@@ -35,9 +35,9 @@
 | `T2` | Uji Prediksi 2 (diam di 2,50 m) | `2.50` | `14:48:57–14:49:12` | `130` | `78` | `-74.52` | **`-74.49`** | `-74.40` | `0.99` | `-76.3` / `-69.9` | `UJI_PREDIKSI_1D` | Validasi drift temporal statis pada jarak 2,50 m. |
 | `T3` | Uji Prediksi 3 (aktual ~3,25 m) | `3.25` | `14:54:56–14:55:11` | `134` | `82` | `-74.08` | **`-74.08`** | `-74.10` | `0.15` | `-74.6` / `-73.7` | `UJI_PREDIKSI_1D` | Validasi 1D out-of-sample pada jarak ~3,25 m (efek two-ray reflection). |
 
-![Timeline Kronologis Kalibrasi Antena 1](charts/antena1_full_timeline_rssi.png)
+![Timeline Kronologis Kalibrasi Antena 1](../charts/antena1_full_timeline_rssi.png)
 
-![Distribusi RSSI Mentah dan Truncated Mean](charts/antena1_raw_rssi_boxplot_and_trimming.png)
+![Distribusi RSSI Mentah dan Truncated Mean](../charts/antena1_raw_rssi_boxplot_and_trimming.png)
 
 ## 3. Hasil Pemrosesan Model LDPL Terkalibrasi (OLS) & Perbandingan Varian
 
@@ -55,7 +55,7 @@ dengan inversi estimasi jarak radial $\hat{d}_1 = 10^{(\text{RSSI}_{0,1} - \over
 | Model Seri 1 (Gantung Vertikal) | `H1, H2, H3, H4, H5` (`1,00–4,00 m`) | `-71.37` | `1.266` | `0.9394` | `0.182` | `0.239` | Tidak dipakai (orientasi diganti) |
 | *Baseline* Ruang Bebas ($n = 2{,}0$) | Referensi $1{,}00\text{ m}$ (`F1.0`) + $n = 2{,}0$ | `-71.54` | `2,000` | — | `0.906` | `1.168` | Pembanding Rumusan Masalah #2 |
 
-![Regresi Linier LDPL dan Kurva Peluruhan](charts/antena1_ldpl_regression_comparison.png)
+![Regresi Linier LDPL dan Kurva Peluruhan](../charts/antena1_ldpl_regression_comparison.png)
 
 ### Evaluasi Prediksi Jarak 1D *Real-Time* (Out-of-Sample & Stabilitas)
 
@@ -65,7 +65,7 @@ dengan inversi estimasi jarak radial $\hat{d}_1 = 10^{(\text{RSSI}_{0,1} - \over
 | `T2` | `2,50 m` (diam dari `F2.5`, 1 menit kemudian) | `130` | `-74.49` | **`2.13`** | **`0.37`** | `1.41` | `1.09` | Window `14:48:57–14:49:12` memberi `tmean -74,49 dBm` → `2,13 m` (`galat 0,37 m`); beberapa detik kemudian (`14:49:06–14:49:21`) sempat drift ke `-75,74 dBm` (`3,05 m`) karena kemiringan $n_1=0{,}788$ yang landai. |
 | `T3` | ~`3,25 m` | `134` | `-74.08` | **`1.89`** | **`1.36`** | `1.34` | `1.91` | Efek pantulan dua-sinar lantai/logam (*two-ray reflection*) konstruktif pada elevasi rendah ($0{,}30\text{ m}$ vs $0{,}60\text{ m}$) memunculkan puncak RSSI lokal (`-74,08 dBm` pada `14:54:56–14:55:11`). |
 
-![Perbandingan Jarak Prediksi vs Aktual dan Galat Radial](charts/antena1_distance_prediction_and_1d_tests.png)
+![Perbandingan Jarak Prediksi vs Aktual dan Galat Radial](../charts/antena1_distance_prediction_and_1d_tests.png)
 
 ## 4. Implikasi Teknis untuk Tahap Selanjutnya (`calibrate_ldpl.py` & Antena 2–3)
 1. **Penyesuaian Batas Validasi `src/config.py` / `calibration.py`**: Dengan kabel koaksial $5\text{ m}$, posisi *tag* di atas *part* baja ($z_{\text{tag}} \approx 0{,}30\text{ m}$), dan lingkungan bengkel berlogam (*waveguide effect*), parameter terukur Antena 1 adalah $\text{RSSI}_{0,1} = -71{,}91\text{ dBm}$ dan $n_1 = 0{,}790$. Batas validasi keras di `src/config.py` (`n in [1.5, 4.0]`, `RSSI_0 in [-60.0, -25.0]`) perlu disesuaikan sebelum pembuatan bundle lapangan akhir.
@@ -73,7 +73,7 @@ dengan inversi estimasi jarak radial $\hat{d}_1 = 10^{(\text{RSSI}_{0,1} - \over
 
 ## 5. Lampiran Data Mentah Lengkap Per Segmen Eksperimen & Kalibrasi
 
-> Setiap blok lipat (`<details>`) di bawah memuat **100% baris observasi mentah** dari database PostgreSQL (`rfid_raw_observations`, `epc = E280689400004035E34544F1`, `antenna_port = 1`) untuk segmen terkait. Data di luar segmen (transisi pergeseran palet) tersimpan lengkap pada [raw_antena1_transition_only.csv](raw_antena1_transition_only.csv) dan [raw_antena1_full_timeline_1255_1502_wita.csv](raw_antena1_full_timeline_1255_1502_wita.csv).
+> Setiap blok lipat (`<details>`) di bawah memuat **100% baris observasi mentah** dari database PostgreSQL (`rfid_raw_observations`, `epc = E280689400004035E34544F1`, `antenna_port = 1`) untuk segmen terkait. Data di luar segmen (transisi pergeseran palet) tersimpan lengkap pada [raw_antena1_transition_only.csv](../datasets/raw_antena1_transition_only.csv) dan [raw_antena1_full_timeline_1255_1502_wita.csv](../datasets/raw_antena1_full_timeline_1255_1502_wita.csv).
 
 <details>
 <summary><b>O1</b> [TIDAK_DIGUNAKAN] — 1.00 m — Rebah mendatar di atas flens part (sampel representatif 13:00–13:01) | 13:00:00–13:01:00 WITA | N = 332 | tmean = -75.74 dBm</summary>
