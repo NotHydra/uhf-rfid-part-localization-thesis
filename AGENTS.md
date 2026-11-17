@@ -46,7 +46,7 @@
   2. Compute Truncated Mean ($\alpha = 0.20$) per stationary radial distance ($1.00, 1.50, 2.00, 2.50, 3.00, 4.00\text{ m}$).
   3. Fit Ordinary Least Squares (OLS) regression to obtain $\text{RSSI}_0$ and $n$.
   4. Generate standard 4-chart set in `charts/antena<port>_*.png`.
-  5. Author the analytical report in `reports/KALIBRASI_ANTENA_<port>_LDPL.md` following the established format of Antena 1 and Antena 2.
+  5. Author the analytical report in `reports/KALIBRASI_ANTENA_<port>_LDPL.md` following the established format of Antena 1 and Antena 2 (including open inline step-by-step derivations displaying 4-decimal intermediates computed from full-precision data).
   6. Update `README.md` tables with the new report, datasets, charts, and model parameters.
 - When executing Phase 2 (2D Accuracy & Precision across 15 Evaluation Points):
   1. Export multi-antenna observations into `datasets/eval_15points_raw.csv`.

@@ -4,7 +4,9 @@
 - **Antena Acuan 1**: Chainway Ant-RC05 (5 dBi RHCP), koordinat $(0{,}20\text{ m}, 3{,}40\text{ m})$, azimut $+45^\circ$, elevasi aktual $z_{\text{ant}} = 0{,}60\text{ m}$
 - **Reader & Konfigurasi**: Chainway URA4 (`device_identifier = 5c571638`), `rf_power_dbm = 30,0 dBm`, `gen2_session = S1`, `gen2_q_value = 4`, `scan_interval_ms = 100 ms`, kabel koaksial *low-loss* $5\text{ m}$
 - **EPC Target**: `E280689400004035E34544F1` (`TAG #05`), $z_{\text{tag}} \approx 0{,}30\text{ m}$
-- **Total Observasi Mentah Terekam (`12:55–15:02 WITA`)**: **38,447 baris** (`3,954` baris di 19 segmen eksperimen terstruktur + `34,493` baris di segmen transisi/pergeseran palet)
+- **Total Observasi Mentah Terekam (`12:55–15:02 WITA`)**: **38,447 baris** (`3,954` baris di 18 segmen eksperimen berisi data + 1 segmen `H6` bernilai 0 baris + `34,493` baris di segmen transisi/pergeseran palet)
+
+> **Konvensi Numerik & Reproduksibilitas**: Seluruh langkah antara (*intermediate*) dalam penurunan matematis di bawah ditampilkan hingga **4 angka di belakang koma**, sedangkan perhitungan akhir tetap menggunakan presisi *floating-point* penuh agar cocok 100% dengan keluaran skrip `calibration.py`. Angka pada tabel menggunakan pemisah titik (`.`) selaras dengan dataset CSV, sedangkan teks narasi memakai koma (`,`).
 
 ## 1. Tautan Dataset Mentah Lengkap (CSV)
 - [raw_antena1_full_timeline_1255_1502_wita.csv](../datasets/raw_antena1_full_timeline_1255_1502_wita.csv) — seluruh **38,447 baris** observasi mentah `Port 1` untuk `TAG #05` dari `12:55:00` hingga `15:02:20 WITA`.
@@ -15,14 +17,14 @@
 
 | ID | Kategori & Kondisi | $d$ (m) | Rentang Waktu (WITA) | $N_{\text{raw}}$ | $N_{\text{trim}}$ ($\alpha=0{,}20$) | Mean (dBm) | **Truncated Mean (dBm)** | Median (dBm) | Std Dev $\sigma$ (dB) | Min / Max (dBm) | Status | Alasan / Catatan |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
-| `O1` | 1.00 m — Rebah mendatar di atas flens part (sampel representatif 13:00–13:01) | `1.00` | `13:00:00–13:01:00` | `332` | `200` | `-76.25` | **`-75.74`** | `-75.60` | `1.60` | `-81.3` / `-74.3` | `TIDAK_DIGUNAKAN` | Tag rebah mendatar menghadap atas di flens besi; detuning logam & misorientasi (-76,26 dBm). |
+| `O1` | 1.00 m — Rebah mendatar di atas flens part | `1.00` | `13:00:00–13:01:00` | `332` | `200` | `-76.25` | **`-75.74`** | `-75.60` | `1.60` | `-81.3` / `-74.3` | `TIDAK_DIGUNAKAN` | Tag rebah mendatar menghadap atas di flens besi; detuning logam & misorientasi (mean `-76,25 dBm`). |
 | `O2` | 1.00 m — Dipegang vertikal bebas di udara (uji isolasi) | `1.00` | `13:18:20–13:18:59` | `264` | `160` | `-68.62` | **`-68.34`** | `-68.70` | `4.73` | `-82.4` / `-57.7` | `TIDAK_DIGUNAKAN` | Tag dipegang tangan bebas tanpa bodi part baja; tidak merepresentasikan kondisi operasional. |
 | `H1` | 1.00 m — Gantung vertikal di sisi part | `1.00` | `13:21:20–13:22:30` | `534` | `322` | `-71.60` | **`-71.56`** | `-71.40` | `2.48` | `-79.7` / `-65.2` | `TIDAK_DIGUNAKAN` | Digantikan Seri 2 (posisi atas part) agar visibilitas 360 derajat ke 3 antena terjaga. |
 | `H2` | 1.50 m — Gantung vertikal di sisi part | `1.50` | `13:26:56–13:27:28` | `245` | `147` | `-72.52` | **`-72.57`** | `-72.70` | `1.70` | `-76.4` / `-68.2` | `TIDAK_DIGUNAKAN` | Digantikan Seri 2 (posisi atas part). |
 | `H3` | 2.00 m — Gantung vertikal di sisi part | `2.00` | `13:31:53–13:32:25` | `232` | `140` | `-75.94` | **`-76.28`** | `-76.40` | `1.77` | `-80.0` / `-71.0` | `TIDAK_DIGUNAKAN` | Digantikan Seri 2 (posisi atas part). |
 | `H4` | 3.00 m — Gantung vertikal di sisi part (ganti part palet) | `3.00` | `13:44:04–13:44:39` | `154` | `94` | `-77.27` | **`-77.36`** | `-77.40` | `1.61` | `-82.5` / `-71.7` | `TIDAK_DIGUNAKAN` | Digantikan Seri 2 (posisi atas part); part awal diambil untuk proses bengkel. |
 | `H5` | 4.00 m — Gantung vertikal di sisi part | `4.00` | `13:51:13–13:53:20` | `11` | `7` | `-78.85` | **`-78.79`** | `-78.70` | `1.07` | `-81.0` / `-77.0` | `TIDAK_DIGUNAKAN` | Digantikan Seri 2; laju baca lambat (11 sampel/127 dtk) karena mendekati lantai sensitivitas. |
-| `H5_RAISE` | 4.00 m — Uji naik elevasi sedikit sambil vertikal | `4.00` | `13:56:50–13:57:20` | `1` | `1` | `-80.90` | **`-80.90`** | `-80.90` | `0.00` | `-80.9` / `-80.9` | `TIDAK_DIGUNAKAN` | Hanya 1 bacaan (-80,90 dBm) di batas sensitivitas. |
+| `H5_RAISE` | 4.00 m — Uji naik elevasi sedikit sambil vertikal | `4.00` | `13:56:50–13:57:20` | `1` | `1` | `-80.90` | **`-80.90`** | `-80.90` | `0.00` | `-80.9` / `-80.9` | `TIDAK_DIGUNAKAN` | Hanya 1 bacaan pada `13:57:10 WITA` (`-80,90 dBm`) di batas sensitivitas. |
 | `H6` | 6.00 m — Uji jangkauan maksimum gantung vertikal | `6.00` | `14:03:20–14:04:03` | `0` | `0` | — | — | — | — | — | `TIDAK_DIGUNAKAN` | 0 bacaan (out-of-range pada z_tag = 0,30 m). |
 | `F2.5_OLD` | 2.50 m (awal) — Posisi atas part menghadap ke atas | `2.50` | `14:11:13–14:12:46` | `257` | `155` | `-72.98` | **`-72.85`** | `-72.90` | `1.67` | `-79.7` / `-67.3` | `TIDAK_DIGUNAKAN` | Variansi tinggi (sigma = 1,67 dB) & rata-rata melambung (-72,85 dBm); digantikan pengambilan ulang F2.5. |
 | `F1.0` | 1.00 m — Posisi atas part menghadap ke atas | `1.00` | `14:18:45–14:19:18` | `286` | `172` | `-71.56` | **`-71.54`** | `-71.50` | `0.45` | `-72.9` / `-70.7` | `FINAL_KALIBRASI` | Masuk regresi OLS final Antena 1. |
@@ -31,7 +33,7 @@
 | `F3.0` | 3.00 m — Posisi atas part menghadap ke atas | `3.00` | `14:30:58–14:31:30` | `273` | `165` | `-74.89` | **`-74.90`** | `-74.90` | `0.34` | `-76.2` / `-73.5` | `FINAL_KALIBRASI` | Masuk regresi OLS final Antena 1. |
 | `F4.0` | 4.00 m — Posisi atas part menghadap ke atas | `4.00` | `14:34:24–14:34:56` | `153` | `93` | `-77.34` | **`-77.24`** | `-77.30` | `1.17` | `-81.2` / `-75.0` | `FINAL_KALIBRASI` | Masuk regresi OLS final Antena 1. |
 | `T1` | Uji Prediksi 1 (aktual ~1,75 m) | `1.75` | `14:42:09–14:42:24` | `132` | `80` | `-74.49` | **`-74.55`** | `-74.50` | `0.45` | `-75.5` / `-72.6` | `UJI_PREDIKSI_1D` | Validasi 1D out-of-sample pada jarak ~1,75 m. |
-| `F2.5` | 2.50 m (ulang) — Posisi atas part menghadap ke atas | `2.50` | `14:47:22–14:47:55` | `276` | `166` | `-74.87` | **`-74.84`** | `-74.90` | `0.75` | `-78.1` / `-73.5` | `FINAL_KALIBRASI` | Pengambilan ulang bersih (sigma = 0,74 dB); masuk regresi OLS final Antena 1. |
+| `F2.5` | 2.50 m (ulang) — Posisi atas part menghadap ke atas | `2.50` | `14:47:22–14:47:55` | `276` | `166` | `-74.87` | **`-74.84`** | `-74.90` | `0.75` | `-78.1` / `-73.5` | `FINAL_KALIBRASI` | Pengambilan ulang bersih (sigma = 0,75 dB); masuk regresi OLS final Antena 1. |
 | `T2` | Uji Prediksi 2 (diam di 2,50 m) | `2.50` | `14:48:57–14:49:12` | `130` | `78` | `-74.52` | **`-74.49`** | `-74.40` | `0.99` | `-76.3` / `-69.9` | `UJI_PREDIKSI_1D` | Validasi drift temporal statis pada jarak 2,50 m. |
 | `T3` | Uji Prediksi 3 (aktual ~3,25 m) | `3.25` | `14:54:56–14:55:11` | `134` | `82` | `-74.08` | **`-74.08`** | `-74.10` | `0.15` | `-74.6` / `-73.7` | `UJI_PREDIKSI_1D` | Validasi 1D out-of-sample pada jarak ~3,25 m (efek two-ray reflection). |
 
@@ -39,13 +41,135 @@
 
 ![Distribusi RSSI Mentah dan Truncated Mean](../charts/antena1_raw_rssi_boxplot_and_trimming.png)
 
+### Penurunan Perhitungan Statistik Deskriptif & *Truncated Mean* Per Segmen
+
+Seluruh angka ringkasan pada tabel di atas dihitung langsung dari data observasi mentah (`rssi_dbm`) mengikuti prosedur di `src/services/calibration.py` (`alpha = 0.20`, pemangkasan simetris `math.floor`, dan standar deviasi sampel `ddof = 1`):
+
+1. **Jumlah Pemangkasan & Sampel Inti**: $k = \lfloor N_{\text{raw}} \times 0.20 \rfloor$, sehingga $N_{\text{trim}} = N_{\text{raw}} - 2k$.
+2. **Rata-rata Aritmetika**: $\bar{r} = \frac{1}{N_{\text{raw}}} \sum_{j=1}^{N_{\text{raw}}} r_j$.
+3. ***Truncated Mean* ($\alpha = 0.20$)**: Mengurutkan seluruh sampel $r_{(1)} \le r_{(2)} \le \dots \le r_{(N_{\text{raw}})}$, membuang $k$ nilai terendah dan $k$ nilai tertinggi, lalu merata-ratakan $N_{\text{trim}}$ sampel inti: $\overline{\text{RSSI}} = \frac{1}{N_{\text{trim}}} \sum_{j=k+1}^{N_{\text{raw}}-k} r_{(j)}$.
+4. **Standar Deviasi Sampel**: $\sigma = \sqrt{\frac{\sum_{j=1}^{N_{\text{raw}}} (r_j - \bar{r})^2}{N_{\text{raw}} - 1}}$ (untuk $N_{\text{raw}} > 1$).
+
+Berikut penjabaran substitusi angka langkah demi langkah (nilai antara ditampilkan 4 desimal, hasil perhitungan menggunakan presisi penuh) untuk **seluruh segmen**:
+
+#### 1. Segmen `O1` (1.00 m — Rebah mendatar di atas flens part (13:00:00–13:01:00 WITA))
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 332 \times 0.20 \rfloor = \lfloor 66.40 \rfloor = 66$ sampel per ekor $\implies N_{\text{trim}} = 332 - 2(66) = 200$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -25314.2000\text{ dBm} \implies \bar{r} = \frac{-25314.2000}{332} = -76.2476\text{ dBm}$ (dibulatkan **`-76.25 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $66$ sampel terbawah ($\in [-81.3, -78.0]$) dan $66$ sampel teratas ($\in [-75.1, -74.3]$), rentang inti tersisa berada pada $[-78.0, -75.1]$ dBm dengan $\sum r_{\text{core}} = -15148.4000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-15148.4000}{200} = -75.7420\text{ dBm}$ (**`-75.74 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -75.60\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 843.0081\text{ dB}^2 \implies \sigma = \sqrt{\frac{843.0081}{332 - 1}} = \sqrt{2.5469} = 1.5959\text{ dB}$ (**`1.60 dB`**).
+
+#### 2. Segmen `O2` (1.00 m — Dipegang vertikal bebas di udara (uji isolasi))
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 264 \times 0.20 \rfloor = \lfloor 52.80 \rfloor = 52$ sampel per ekor $\implies N_{\text{trim}} = 264 - 2(52) = 160$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -18115.3000\text{ dBm} \implies \bar{r} = \frac{-18115.3000}{264} = -68.6186\text{ dBm}$ (dibulatkan **`-68.62 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $52$ sampel terbawah ($\in [-82.4, -72.4]$) dan $52$ sampel teratas ($\in [-64.0, -57.7]$), rentang inti tersisa berada pada $[-72.4, -64.0]$ dBm dengan $\sum r_{\text{core}} = -10934.8000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-10934.8000}{160} = -68.3425\text{ dBm}$ (**`-68.34 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -68.70\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 5874.0191\text{ dB}^2 \implies \sigma = \sqrt{\frac{5874.0191}{264 - 1}} = \sqrt{22.3347} = 4.7260\text{ dB}$ (**`4.73 dB`**).
+
+#### 3. Segmen `H1` (1.00 m — Gantung vertikal di sisi part)
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 534 \times 0.20 \rfloor = \lfloor 106.80 \rfloor = 106$ sampel per ekor $\implies N_{\text{trim}} = 534 - 2(106) = 322$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -38236.5000\text{ dBm} \implies \bar{r} = \frac{-38236.5000}{534} = -71.6039\text{ dBm}$ (dibulatkan **`-71.60 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $106$ sampel terbawah ($\in [-79.7, -74.2]$) dan $106$ sampel teratas ($\in [-69.2, -65.2]$), rentang inti tersisa berada pada $[-74.2, -69.2]$ dBm dengan $\sum r_{\text{core}} = -23042.4000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-23042.4000}{322} = -71.5602\text{ dBm}$ (**`-71.56 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -71.40\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 3289.0617\text{ dB}^2 \implies \sigma = \sqrt{\frac{3289.0617}{534 - 1}} = \sqrt{6.1708} = 2.4841\text{ dB}$ (**`2.48 dB`**).
+
+#### 4. Segmen `H2` (1.50 m — Gantung vertikal di sisi part)
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 245 \times 0.20 \rfloor = \lfloor 49.00 \rfloor = 49$ sampel per ekor $\implies N_{\text{trim}} = 245 - 2(49) = 147$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -17767.8000\text{ dBm} \implies \bar{r} = \frac{-17767.8000}{245} = -72.5216\text{ dBm}$ (dibulatkan **`-72.52 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $49$ sampel terbawah ($\in [-76.4, -74.0]$) dan $49$ sampel teratas ($\in [-71.1, -68.2]$), rentang inti tersisa berada pada $[-74.0, -71.1]$ dBm dengan $\sum r_{\text{core}} = -10667.3000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-10667.3000}{147} = -72.5667\text{ dBm}$ (**`-72.57 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -72.70\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 706.2353\text{ dB}^2 \implies \sigma = \sqrt{\frac{706.2353}{245 - 1}} = \sqrt{2.8944} = 1.7013\text{ dB}$ (**`1.70 dB`**).
+
+#### 5. Segmen `H3` (2.00 m — Gantung vertikal di sisi part)
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 232 \times 0.20 \rfloor = \lfloor 46.40 \rfloor = 46$ sampel per ekor $\implies N_{\text{trim}} = 232 - 2(46) = 140$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -17617.5000\text{ dBm} \implies \bar{r} = \frac{-17617.5000}{232} = -75.9375\text{ dBm}$ (dibulatkan **`-75.94 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $46$ sampel terbawah ($\in [-80.0, -77.2]$) dan $46$ sampel teratas ($\in [-74.5, -71.0]$), rentang inti tersisa berada pada $[-77.2, -74.5]$ dBm dengan $\sum r_{\text{core}} = -10679.0000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-10679.0000}{140} = -76.2786\text{ dBm}$ (**`-76.28 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -76.40\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 722.7038\text{ dB}^2 \implies \sigma = \sqrt{\frac{722.7038}{232 - 1}} = \sqrt{3.1286} = 1.7688\text{ dB}$ (**`1.77 dB`**).
+
+#### 6. Segmen `H4` (3.00 m — Gantung vertikal di sisi part (ganti part palet))
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 154 \times 0.20 \rfloor = \lfloor 30.80 \rfloor = 30$ sampel per ekor $\implies N_{\text{trim}} = 154 - 2(30) = 94$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -11899.9000\text{ dBm} \implies \bar{r} = \frac{-11899.9000}{154} = -77.2721\text{ dBm}$ (dibulatkan **`-77.27 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $30$ sampel terbawah ($\in [-82.5, -78.6]$) dan $30$ sampel teratas ($\in [-76.2, -71.7]$), rentang inti tersisa berada pada $[-78.6, -76.2]$ dBm dengan $\sum r_{\text{core}} = -7272.0000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-7272.0000}{94} = -77.3617\text{ dBm}$ (**`-77.36 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -77.40\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 394.6699\text{ dB}^2 \implies \sigma = \sqrt{\frac{394.6699}{154 - 1}} = \sqrt{2.5795} = 1.6061\text{ dB}$ (**`1.61 dB`**).
+
+#### 7. Segmen `H5` (4.00 m — Gantung vertikal di sisi part)
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 11 \times 0.20 \rfloor = \lfloor 2.20 \rfloor = 2$ sampel per ekor $\implies N_{\text{trim}} = 11 - 2(2) = 7$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -867.4000\text{ dBm} \implies \bar{r} = \frac{-867.4000}{11} = -78.8545\text{ dBm}$ (dibulatkan **`-78.85 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $2$ sampel terbawah ($\in [-81.0, -79.6]$) dan $2$ sampel teratas ($\in [-78.3, -77.0]$), rentang inti tersisa berada pada $[-79.6, -78.3]$ dBm dengan $\sum r_{\text{core}} = -551.5000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-551.5000}{7} = -78.7857\text{ dBm}$ (**`-78.79 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -78.70\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 11.5273\text{ dB}^2 \implies \sigma = \sqrt{\frac{11.5273}{11 - 1}} = \sqrt{1.1527} = 1.0737\text{ dB}$ (**`1.07 dB`**).
+
+#### 8. Segmen `H5_RAISE` (4.00 m — Uji naik elevasi sedikit sambil vertikal)
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 1 \times 0.20 \rfloor = \lfloor 0.20 \rfloor = 0$ sampel per ekor $\implies N_{\text{trim}} = 1 - 2(0) = 1$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -80.9000\text{ dBm} \implies \bar{r} = \frac{-80.9000}{1} = -80.9000\text{ dBm}$ (dibulatkan **`-80.90 dBm`**).
+- ***Truncated Mean* Inti**: Karena $k = 0$, seluruh $1$ sampel dipertahankan ($\sum r_{\text{core}} = -80.9000\text{ dBm}$), sehingga $\overline{\text{RSSI}} = \frac{-80.9000}{1} = -80.9000\text{ dBm}$ (**`-80.90 dBm`**).
+- **Median & Standar Deviasi Sampel**: Karena $N_{\text{raw}} = 1$, Median $= -80.90\text{ dBm}$ dan $\sigma = 0.00\text{ dB}$ (pembacaan tunggal).
+
+#### 9. Segmen `H6` (6.00 m — Uji jangkauan maksimum gantung vertikal)
+- Jumlah sampel $N_{\text{raw}} = 0$ (*out-of-range*, tidak ada pembacaan yang masuk ke basis data selama jendela `14:03:20–14:04:03 WITA`), sehingga seluruh statistik tidak terdefinisi (`—`).
+
+#### 10. Segmen `F2.5_OLD` (2.50 m (awal) — Posisi atas part menghadap ke atas)
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 257 \times 0.20 \rfloor = \lfloor 51.40 \rfloor = 51$ sampel per ekor $\implies N_{\text{trim}} = 257 - 2(51) = 155$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -18756.3000\text{ dBm} \implies \bar{r} = \frac{-18756.3000}{257} = -72.9817\text{ dBm}$ (dibulatkan **`-72.98 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $51$ sampel terbawah ($\in [-79.7, -73.9]$) dan $51$ sampel teratas ($\in [-71.8, -67.3]$), rentang inti tersisa berada pada $[-73.9, -71.8]$ dBm dengan $\sum r_{\text{core}} = -11292.4000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-11292.4000}{155} = -72.8542\text{ dBm}$ (**`-72.85 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -72.90\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 717.9040\text{ dB}^2 \implies \sigma = \sqrt{\frac{717.9040}{257 - 1}} = \sqrt{2.8043} = 1.6746\text{ dB}$ (**`1.67 dB`**).
+
+#### 11. Segmen `F1.0` (1.00 m — Posisi atas part menghadap ke atas)
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 286 \times 0.20 \rfloor = \lfloor 57.20 \rfloor = 57$ sampel per ekor $\implies N_{\text{trim}} = 286 - 2(57) = 172$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -20465.7000\text{ dBm} \implies \bar{r} = \frac{-20465.7000}{286} = -71.5584\text{ dBm}$ (dibulatkan **`-71.56 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $57$ sampel terbawah ($\in [-72.9, -71.9]$) dan $57$ sampel teratas ($\in [-71.1, -70.7]$), rentang inti tersisa berada pada $[-71.9, -71.1]$ dBm dengan $\sum r_{\text{core}} = -12304.8000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-12304.8000}{172} = -71.5395\text{ dBm}$ (**`-71.54 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -71.50\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 58.1949\text{ dB}^2 \implies \sigma = \sqrt{\frac{58.1949}{286 - 1}} = \sqrt{0.2042} = 0.4519\text{ dB}$ (**`0.45 dB`**).
+
+#### 12. Segmen `F1.5` (1.50 m — Posisi atas part menghadap ke atas)
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 281 \times 0.20 \rfloor = \lfloor 56.20 \rfloor = 56$ sampel per ekor $\implies N_{\text{trim}} = 281 - 2(56) = 169$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -20882.2000\text{ dBm} \implies \bar{r} = \frac{-20882.2000}{281} = -74.3139\text{ dBm}$ (dibulatkan **`-74.31 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $56$ sampel terbawah ($\in [-75.9, -74.5]$) dan $56$ sampel teratas ($\in [-74.2, -71.4]$), rentang inti tersisa berada pada $[-74.5, -74.2]$ dBm dengan $\sum r_{\text{core}} = -12562.8000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-12562.8000}{169} = -74.3361\text{ dBm}$ (**`-74.34 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -74.30\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 54.8559\text{ dB}^2 \implies \sigma = \sqrt{\frac{54.8559}{281 - 1}} = \sqrt{0.1959} = 0.4426\text{ dB}$ (**`0.44 dB`**).
+
+#### 13. Segmen `F2.0` (2.00 m — Posisi atas part menghadap ke atas)
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 259 \times 0.20 \rfloor = \lfloor 51.80 \rfloor = 51$ sampel per ekor $\implies N_{\text{trim}} = 259 - 2(51) = 157$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -19119.0000\text{ dBm} \implies \bar{r} = \frac{-19119.0000}{259} = -73.8185\text{ dBm}$ (dibulatkan **`-73.82 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $51$ sampel terbawah ($\in [-77.1, -75.4]$) dan $51$ sampel teratas ($\in [-72.4, -69.4]$), rentang inti tersisa berada pada $[-75.4, -72.4]$ dBm dengan $\sum r_{\text{core}} = -11617.3000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-11617.3000}{157} = -73.9955\text{ dBm}$ (**`-74.00 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -74.00\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 783.4110\text{ dB}^2 \implies \sigma = \sqrt{\frac{783.4110}{259 - 1}} = \sqrt{3.0365} = 1.7425\text{ dB}$ (**`1.74 dB`**).
+
+#### 14. Segmen `F3.0` (3.00 m — Posisi atas part menghadap ke atas)
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 273 \times 0.20 \rfloor = \lfloor 54.60 \rfloor = 54$ sampel per ekor $\implies N_{\text{trim}} = 273 - 2(54) = 165$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -20445.4000\text{ dBm} \implies \bar{r} = \frac{-20445.4000}{273} = -74.8916\text{ dBm}$ (dibulatkan **`-74.89 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $54$ sampel terbawah ($\in [-76.2, -75.1]$) dan $54$ sampel teratas ($\in [-74.7, -73.5]$), rentang inti tersisa berada pada $[-75.1, -74.7]$ dBm dengan $\sum r_{\text{core}} = -12358.0000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-12358.0000}{165} = -74.8970\text{ dBm}$ (**`-74.90 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -74.90\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 31.8906\text{ dB}^2 \implies \sigma = \sqrt{\frac{31.8906}{273 - 1}} = \sqrt{0.1172} = 0.3424\text{ dB}$ (**`0.34 dB`**).
+
+#### 15. Segmen `F4.0` (4.00 m — Posisi atas part menghadap ke atas)
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 153 \times 0.20 \rfloor = \lfloor 30.60 \rfloor = 30$ sampel per ekor $\implies N_{\text{trim}} = 153 - 2(30) = 93$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -11832.3000\text{ dBm} \implies \bar{r} = \frac{-11832.3000}{153} = -77.3353\text{ dBm}$ (dibulatkan **`-77.34 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $30$ sampel terbawah ($\in [-81.2, -78.3]$) dan $30$ sampel teratas ($\in [-76.4, -75.0]$), rentang inti tersisa berada pada $[-78.3, -76.4]$ dBm dengan $\sum r_{\text{core}} = -7183.0000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-7183.0000}{93} = -77.2366\text{ dBm}$ (**`-77.24 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -77.30\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 208.6494\text{ dB}^2 \implies \sigma = \sqrt{\frac{208.6494}{153 - 1}} = \sqrt{1.3727} = 1.1716\text{ dB}$ (**`1.17 dB`**).
+
+#### 16. Segmen `T1` (Uji Prediksi 1 (aktual ~1,75 m))
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 132 \times 0.20 \rfloor = \lfloor 26.40 \rfloor = 26$ sampel per ekor $\implies N_{\text{trim}} = 132 - 2(26) = 80$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -9833.3000\text{ dBm} \implies \bar{r} = \frac{-9833.3000}{132} = -74.4947\text{ dBm}$ (dibulatkan **`-74.49 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $26$ sampel terbawah ($\in [-75.5, -74.8]$) dan $26$ sampel teratas ($\in [-74.3, -72.6]$), rentang inti tersisa berada pada $[-74.8, -74.3]$ dBm dengan $\sum r_{\text{core}} = -5963.6000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-5963.6000}{80} = -74.5450\text{ dBm}$ (**`-74.55 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -74.50\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 27.0063\text{ dB}^2 \implies \sigma = \sqrt{\frac{27.0063}{132 - 1}} = \sqrt{0.2062} = 0.4540\text{ dB}$ (**`0.45 dB`**).
+
+#### 17. Segmen `F2.5` (2.50 m (ulang) — Posisi atas part menghadap ke atas)
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 276 \times 0.20 \rfloor = \lfloor 55.20 \rfloor = 55$ sampel per ekor $\implies N_{\text{trim}} = 276 - 2(55) = 166$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -20663.0000\text{ dBm} \implies \bar{r} = \frac{-20663.0000}{276} = -74.8659\text{ dBm}$ (dibulatkan **`-74.87 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $55$ sampel terbawah ($\in [-78.1, -75.5]$) dan $55$ sampel teratas ($\in [-74.0, -73.5]$), rentang inti tersisa berada pada $[-75.5, -74.0]$ dBm dengan $\sum r_{\text{core}} = -12422.7000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-12422.7000}{166} = -74.8355\text{ dBm}$ (**`-74.84 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -74.90\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 154.7599\text{ dB}^2 \implies \sigma = \sqrt{\frac{154.7599}{276 - 1}} = \sqrt{0.5628} = 0.7502\text{ dB}$ (**`0.75 dB`**).
+
+#### 18. Segmen `T2` (Uji Prediksi 2 (diam di 2,50 m))
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 130 \times 0.20 \rfloor = \lfloor 26.00 \rfloor = 26$ sampel per ekor $\implies N_{\text{trim}} = 130 - 2(26) = 78$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -9687.3000\text{ dBm} \implies \bar{r} = \frac{-9687.3000}{130} = -74.5177\text{ dBm}$ (dibulatkan **`-74.52 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $26$ sampel terbawah ($\in [-76.3, -75.5]$) dan $26$ sampel teratas ($\in [-73.8, -69.9]$), rentang inti tersisa berada pada $[-75.5, -73.8]$ dBm dengan $\sum r_{\text{core}} = -5810.6000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-5810.6000}{78} = -74.4949\text{ dBm}$ (**`-74.49 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -74.40\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 126.9293\text{ dB}^2 \implies \sigma = \sqrt{\frac{126.9293}{130 - 1}} = \sqrt{0.9839} = 0.9919\text{ dB}$ (**`0.99 dB`**).
+
+#### 19. Segmen `T3` (Uji Prediksi 3 (aktual ~3,25 m))
+- **Pemangkasan ($\alpha = 0.20$)**: $k = \lfloor 134 \times 0.20 \rfloor = \lfloor 26.80 \rfloor = 26$ sampel per ekor $\implies N_{\text{trim}} = 134 - 2(26) = 82$ sampel inti.
+- **Rata-rata Aritmetika**: $\sum r_j = -9926.8000\text{ dBm} \implies \bar{r} = \frac{-9926.8000}{134} = -74.0806\text{ dBm}$ (dibulatkan **`-74.08 dBm`**).
+- ***Truncated Mean* Inti**: Setelah membuang $26$ sampel terbawah ($\in [-74.6, -74.2]$) dan $26$ sampel teratas ($\in [-74.0, -73.7]$), rentang inti tersisa berada pada $[-74.2, -74.0]$ dBm dengan $\sum r_{\text{core}} = -6074.4000\text{ dBm}$, sehingga $\overline{\text{RSSI}} = \frac{-6074.4000}{82} = -74.0780\text{ dBm}$ (**`-74.08 dBm`**).
+- **Median & Standar Deviasi Sampel**: Median $= -74.10\text{ dBm}$; $\sum (r_j - \bar{r})^2 = 2.8696\text{ dB}^2 \implies \sigma = \sqrt{\frac{2.8696}{134 - 1}} = \sqrt{0.0216} = 0.1469\text{ dB}$ (**`0.15 dB`**).
+
 ## 3. Hasil Pemrosesan Model LDPL Terkalibrasi (OLS) & Perbandingan Varian
 
 Model Log-Distance Path Loss (LDPL) pada jarak acuan $d_0 = 1{,}00\text{ m}$ diformulasikan sebagai:
 
 $$\overline{\text{RSSI}}_1(d) = \text{RSSI}_{0,1} - 10 \cdot n_1 \cdot \log_{10}\left(\frac{d}{d_0}\right)$$
 
-dengan inversi estimasi jarak radial $\hat{d}_1 = 10^{(\text{RSSI}_{0,1} - \overline{\text{RSSI}}_1)/(10 \cdot n_1)}$. Berikut perbandingan seluruh kandidat model yang diproses dari data lapangan Antena 1:
+dengan inversi estimasi jarak radial $\hat{d}_1 = 10^{(\text{RSSI}_{0,1} - \overline{\text{RSSI}}_1)/(10 \cdot n_1)}$. Berikut perbandingan ringkas seluruh kandidat model yang diproses dari data lapangan Antena 1:
 
 | Varian Model | Sumber Titik | $\text{RSSI}_{0,1}$ (dBm) | Eksponen $n_1$ | $R^2$ | MAE Radial (m) | RMSE Radial (m) | Status Penggunaan |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -53,22 +177,214 @@ dengan inversi estimasi jarak radial $\hat{d}_1 = 10^{(\text{RSSI}_{0,1} - \over
 | Model Sebelum Ulang `2,50 m` | `F1.0, F1.5, F2.0, F2.5_OLD, F3.0, F4.0` | `-71.77` | `0.727` | `0.6628` | `0.647` | `0.870` | Tidak dipakai (tertarik outlier `F2.5_OLD`) |
 | Model 5 Titik (Tanpa `2,50 m`) | `F1.0, F1.5, F2.0, F3.0, F4.0` | `-71.92` | `0.796` | `0.8663` | `0.416` | `0.475` | Pembanding saat uji awal |
 | Model Seri 1 (Gantung Vertikal) | `H1, H2, H3, H4, H5` (`1,00–4,00 m`) | `-71.37` | `1.266` | `0.9394` | `0.182` | `0.239` | Tidak dipakai (orientasi diganti) |
-| *Baseline* Ruang Bebas ($n = 2{,}0$) | Referensi $1{,}00\text{ m}$ (`F1.0`) + $n = 2{,}0$ | `-71.54` | `2,000` | — | `0.906` | `1.168` | Pembanding Rumusan Masalah #2 |
+| *Baseline* Ruang Bebas ($n = 2{,}0$) | Referensi $1{,}00\text{ m}$ (`F1.0`) + $n = 2{,}0$ | `-71.54` | `2.000` | — | `0.906` | `1.168` | Pembanding Rumusan Masalah #2 |
 
 ![Regresi Linier LDPL dan Kurva Peluruhan](../charts/antena1_ldpl_regression_comparison.png)
 
-### Evaluasi Prediksi Jarak 1D *Real-Time* (Out-of-Sample & Stabilitas)
+### Penurunan Regresi OLS & Metrik Evaluasi Seluruh Varian Model (Step-by-Step)
+
+#### 3.1 Model Final (Atas *Part*, 6 Titik: `F1.0, F1.5, F2.0, F2.5, F3.0, F4.0`)
+Ini merupakan model acuan utama yang diadopsi untuk `Port 1` Antena 1.
+
+**Langkah 1 — Tabel Transformasi Logaritmik ($x_i = \log_{10}(d_i)$) dan Komponen Kuadrat Terkecil:**
+
+| Segmen | $d_i$ (m) | $x_i = \log_{10}(d_i)$ | $y_i = \overline{\text{RSSI}}_i$ (dBm) | $x_i^2$ | $x_i y_i$ | $\hat{y}_i$ (dBm) | $y_i - \hat{y}_i$ | $(y_i - \hat{y}_i)^2$ | $(y_i - \bar{y})^2$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `F1.0` | `1.00` | `0.0000` | `-71.5395` | `0.0000` | `-0.0000` | `-71.9053` | `+0.3657` | `0.1338` | `8.6074` |
+| `F1.5` | `1.50` | `0.1761` | `-74.3361` | `0.0310` | `-13.0899` | `-73.2937` | `-1.0424` | `1.0866` | `0.0188` |
+| `F2.0` | `2.00` | `0.3010` | `-73.9955` | `0.0906` | `-22.2749` | `-74.2788` | `+0.2833` | `0.0802` | `0.2283` |
+| `F2.5` | `2.50` | `0.3979` | `-74.8355` | `0.1584` | `-29.7801` | `-75.0429` | `+0.2074` | `0.0430` | `0.1312` |
+| `F3.0` | `3.00` | `0.4771` | `-74.8970` | `0.2276` | `-35.7349` | `-75.6672` | `+0.7703` | `0.5933` | `0.1794` |
+| `F4.0` | `4.00` | `0.6021` | `-77.2366` | `0.3625` | `-46.5010` | `-76.6523` | `-0.5842` | `0.3413` | `7.6352` |
+| **Total ($\sum$)** | — | **`1.9542`** | **`-446.8402`** | **`0.8701`** | **`-147.3808`** | — | **`+0.0000`** | **`2.2782`** | **`16.8004`** |
+
+**Langkah 2 — Substitusi Persamaan Normal OLS ($m$, $n$, $\text{RSSI}_0$, $R^2$, dan $\sigma_{\text{shadow}}$):**
+
+- Rata-rata koordinat ($N_d = 6$ titik): $\bar{x} = \frac{1.9542}{6} = 0.3257$, $\bar{y} = \frac{-446.8402}{6} = -74.4734\text{ dBm}$.
+- Kemiringan (*slope*) garis regresi:
+  $$m = \frac{N_d \sum x_i y_i - (\sum x_i)(\sum y_i)}{N_d \sum x_i^2 - (\sum x_i)^2} = \frac{(6)(-147.3808) - (1.9542)(-446.8402)}{(6)(0.8701) - (1.9542)^2} = \frac{-884.2851 - (-873.2342)}{5.2206 - 3.8191} = \frac{-11.0509}{1.4016} = -7.8847\text{ dB/dekade}$$
+- Eksponen *path loss*: $n = -\frac{m}{10} = -\frac{-7.8847}{10} = 0.7885$ (**`0.788`**).
+- Daya acuan pada $d_0 = 1{,}00\text{ m}$ (*intercept*): $\text{RSSI}_0 = \bar{y} - m\bar{x} = -74.4734 - (-7.8847)(0.3257) = -71.9053\text{ dBm}$ (**`-71.91 dBm`**).
+- Koefisien determinasi & simpangan *shadowing*: $R^2 = 1 - \frac{SS_{\text{res}}}{SS_{\text{tot}}} = 1 - \frac{2.2782}{16.8004} = 0.8644$; $\sigma_{\text{shadow}} = \sqrt{\frac{2.2782}{6 - 2}} = 0.7547\text{ dB}$.
+
+**Langkah 3 — Rekonstruksi Jarak Inversi ($\hat{d}_i$), Galat Absolut, MAE, dan RMSE:**
+
+| Segmen | $d_i$ (m) | $y_i$ (dBm) | Substitusi Eksponen $\frac{\text{RSSI}_0 - y_i}{10 n}$ | $\hat{d}_i = 10^{(\dots)}$ (m) | $e_i = \lvert \hat{d}_i - d_i \rvert$ (m) | $e_i^2$ (m$^2$) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `F1.0` | `1.00` | `-71.5395` | $(-71.9053 - (-71.5395)) / (10 \times 0.7885) = -0.0464$ | **`0.8987`** (`0.90`) | **`0.1013`** (`0.10`) | `0.0103` |
+| `F1.5` | `1.50` | `-74.3361` | $(-71.9053 - (-74.3361)) / (10 \times 0.7885) = 0.3083$ | **`2.0337`** (`2.03`) | **`0.5337`** (`0.53`) | `0.2849` |
+| `F2.0` | `2.00` | `-73.9955` | $(-71.9053 - (-73.9955)) / (10 \times 0.7885) = 0.2651$ | **`1.8412`** (`1.84`) | **`0.1588`** (`0.16`) | `0.0252` |
+| `F2.5` | `2.50` | `-74.8355` | $(-71.9053 - (-74.8355)) / (10 \times 0.7885) = 0.3716$ | **`2.3531`** (`2.35`) | **`0.1469`** (`0.15`) | `0.0216` |
+| `F3.0` | `3.00` | `-74.8970` | $(-71.9053 - (-74.8970)) / (10 \times 0.7885) = 0.3794$ | **`2.3957`** (`2.40`) | **`0.6043`** (`0.60`) | `0.3652` |
+| `F4.0` | `4.00` | `-77.2366` | $(-71.9053 - (-77.2366)) / (10 \times 0.7885) = 0.6762$ | **`4.7441`** (`4.74`) | **`0.7441`** (`0.74`) | `0.5537` |
+| **Total ($\sum$)** | — | — | — | — | **`2.2892`** | **`1.2608`** |
+
+- $\text{MAE} = \frac{\sum e_i}{N_d} = \frac{2.2892}{6} = 0.3815\text{ m}$ (**`0.382 m`**).
+- $\text{RMSE} = \sqrt{\frac{\sum e_i^2}{N_d}} = \sqrt{\frac{1.2608}{6}} = \sqrt{0.2101} = 0.4584\text{ m}$ (**`0.458 m`**).
+
+#### 3.2 Model Pembanding: Sebelum Pengambilan Ulang `2,50 m` (`F2.5_OLD`)
+Menggantikan `F2.5` bersih dengan segmen awal `F2.5_OLD` yang menyimpang naik ke `-72,8542 dBm`.
+
+**Langkah 1 — Tabel Transformasi Logaritmik ($x_i = \log_{10}(d_i)$) dan Komponen Kuadrat Terkecil:**
+
+| Segmen | $d_i$ (m) | $x_i = \log_{10}(d_i)$ | $y_i = \overline{\text{RSSI}}_i$ (dBm) | $x_i^2$ | $x_i y_i$ | $\hat{y}_i$ (dBm) | $y_i - \hat{y}_i$ | $(y_i - \hat{y}_i)^2$ | $(y_i - \bar{y})^2$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `F1.0` | `1.00` | `0.0000` | `-71.5395` | `0.0000` | `-0.0000` | `-71.7746` | `+0.2351` | `0.0553` | `6.7788` |
+| `F1.5` | `1.50` | `0.1761` | `-74.3361` | `0.0310` | `-13.0899` | `-73.0551` | `-1.2810` | `1.6408` | `0.0372` |
+| `F2.0` | `2.00` | `0.3010` | `-73.9955` | `0.0906` | `-22.2749` | `-73.9637` | `-0.0318` | `0.0010` | `0.0218` |
+| `F2.5_OLD` | `2.50` | `0.3979` | `-72.8542` | `0.1584` | `-28.9916` | `-74.6684` | `+1.8142` | `3.2914` | `1.6614` |
+| `F3.0` | `3.00` | `0.4771` | `-74.8970` | `0.2276` | `-35.7349` | `-75.2442` | `+0.3473` | `0.1206` | `0.5682` |
+| `F4.0` | `4.00` | `0.6021` | `-77.2366` | `0.3625` | `-46.5010` | `-76.1528` | `-1.0838` | `1.1746` | `9.5692` |
+| **Total ($\sum$)** | — | **`1.9542`** | **`-444.8589`** | **`0.8701`** | **`-146.5924`** | — | **`-0.0000`** | **`6.2837`** | **`18.6367`** |
+
+**Langkah 2 — Substitusi Persamaan Normal OLS ($m$, $n$, $\text{RSSI}_0$, $R^2$, dan $\sigma_{\text{shadow}}$):**
+
+- Rata-rata koordinat ($N_d = 6$ titik): $\bar{x} = \frac{1.9542}{6} = 0.3257$, $\bar{y} = \frac{-444.8589}{6} = -74.1431\text{ dBm}$.
+- Kemiringan (*slope*) garis regresi:
+  $$m = \frac{N_d \sum x_i y_i - (\sum x_i)(\sum y_i)}{N_d \sum x_i^2 - (\sum x_i)^2} = \frac{(6)(-146.5924) - (1.9542)(-444.8589)}{(6)(0.8701) - (1.9542)^2} = \frac{-879.5543 - (-869.3622)}{5.2206 - 3.8191} = \frac{-10.1922}{1.4016} = -7.2720\text{ dB/dekade}$$
+- Eksponen *path loss*: $n = -\frac{m}{10} = -\frac{-7.2720}{10} = 0.7272$ (**`0.727`**).
+- Daya acuan pada $d_0 = 1{,}00\text{ m}$ (*intercept*): $\text{RSSI}_0 = \bar{y} - m\bar{x} = -74.1431 - (-7.2720)(0.3257) = -71.7746\text{ dBm}$ (**`-71.77 dBm`**).
+- Koefisien determinasi & simpangan *shadowing*: $R^2 = 1 - \frac{SS_{\text{res}}}{SS_{\text{tot}}} = 1 - \frac{6.2837}{18.6367} = 0.6628$; $\sigma_{\text{shadow}} = \sqrt{\frac{6.2837}{6 - 2}} = 1.2534\text{ dB}$.
+
+**Langkah 3 — Rekonstruksi Jarak Inversi ($\hat{d}_i$), Galat Absolut, MAE, dan RMSE:**
+
+| Segmen | $d_i$ (m) | $y_i$ (dBm) | Substitusi Eksponen $\frac{\text{RSSI}_0 - y_i}{10 n}$ | $\hat{d}_i = 10^{(\dots)}$ (m) | $e_i = \lvert \hat{d}_i - d_i \rvert$ (m) | $e_i^2$ (m$^2$) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `F1.0` | `1.00` | `-71.5395` | $(-71.7746 - (-71.5395)) / (10 \times 0.7272) = -0.0323$ | **`0.9283`** (`0.93`) | **`0.0717`** (`0.07`) | `0.0051` |
+| `F1.5` | `1.50` | `-74.3361` | $(-71.7746 - (-74.3361)) / (10 \times 0.7272) = 0.3522$ | **`2.2503`** (`2.25`) | **`0.7503`** (`0.75`) | `0.5629` |
+| `F2.0` | `2.00` | `-73.9955` | $(-71.7746 - (-73.9955)) / (10 \times 0.7272) = 0.3054$ | **`2.0203`** (`2.02`) | **`0.0203`** (`0.02`) | `0.0004` |
+| `F2.5_OLD` | `2.50` | `-72.8542` | $(-71.7746 - (-72.8542)) / (10 \times 0.7272) = 0.1485$ | **`1.4075`** (`1.41`) | **`1.0925`** (`1.09`) | `1.1935` |
+| `F3.0` | `3.00` | `-74.8970` | $(-71.7746 - (-74.8970)) / (10 \times 0.7272) = 0.4294$ | **`2.6876`** (`2.69`) | **`0.3124`** (`0.31`) | `0.0976` |
+| `F4.0` | `4.00` | `-77.2366` | $(-71.7746 - (-77.2366)) / (10 \times 0.7272) = 0.7511$ | **`5.6376`** (`5.64`) | **`1.6376`** (`1.64`) | `2.6817` |
+| **Total ($\sum$)** | — | — | — | — | **`3.8847`** | **`4.5412`** |
+
+- $\text{MAE} = \frac{\sum e_i}{N_d} = \frac{3.8847}{6} = 0.6475\text{ m}$ (**`0.647 m`**).
+- $\text{RMSE} = \sqrt{\frac{\sum e_i^2}{N_d}} = \sqrt{\frac{4.5412}{6}} = \sqrt{0.7569} = 0.8700\text{ m}$ (**`0.870 m`**).
+
+#### 3.3 Model Pembanding: 5 Titik Tanpa `2,50 m` (`F1.0, F1.5, F2.0, F3.0, F4.0`)
+Digunakan sementara saat evaluasi lapangan awal sebelum titik ulang `F2.5` diambil.
+
+**Langkah 1 — Tabel Transformasi Logaritmik ($x_i = \log_{10}(d_i)$) dan Komponen Kuadrat Terkecil:**
+
+| Segmen | $d_i$ (m) | $x_i = \log_{10}(d_i)$ | $y_i = \overline{\text{RSSI}}_i$ (dBm) | $x_i^2$ | $x_i y_i$ | $\hat{y}_i$ (dBm) | $y_i - \hat{y}_i$ | $(y_i - \hat{y}_i)^2$ | $(y_i - \bar{y})^2$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `F1.0` | `1.00` | `0.0000` | `-71.5395` | `0.0000` | `-0.0000` | `-71.9221` | `+0.3826` | `0.1464` | `8.1876` |
+| `F1.5` | `1.50` | `0.1761` | `-74.3361` | `0.0310` | `-13.0899` | `-73.3245` | `-1.0116` | `1.0234` | `0.0042` |
+| `F2.0` | `2.00` | `0.3010` | `-73.9955` | `0.0906` | `-22.2749` | `-74.3195` | `+0.3239` | `0.1049` | `0.1643` |
+| `F3.0` | `3.00` | `0.4771` | `-74.8970` | `0.2276` | `-35.7349` | `-75.7218` | `+0.8248` | `0.6804` | `0.2460` |
+| `F4.0` | `4.00` | `0.6021` | `-77.2366` | `0.3625` | `-46.5010` | `-76.7168` | `-0.5198` | `0.2702` | `8.0407` |
+| **Total ($\sum$)** | — | **`1.5563`** | **`-372.0047`** | **`0.7117`** | **`-117.6008`** | — | **`+0.0000`** | **`2.2252`** | **`16.6430`** |
+
+**Langkah 2 — Substitusi Persamaan Normal OLS ($m$, $n$, $\text{RSSI}_0$, $R^2$, dan $\sigma_{\text{shadow}}$):**
+
+- Rata-rata koordinat ($N_d = 5$ titik): $\bar{x} = \frac{1.5563}{5} = 0.3113$, $\bar{y} = \frac{-372.0047}{5} = -74.4009\text{ dBm}$.
+- Kemiringan (*slope*) garis regresi:
+  $$m = \frac{N_d \sum x_i y_i - (\sum x_i)(\sum y_i)}{N_d \sum x_i^2 - (\sum x_i)^2} = \frac{(5)(-117.6008) - (1.5563)(-372.0047)}{(5)(0.7117) - (1.5563)^2} = \frac{-588.0040 - (-578.9518)}{3.5587 - 2.4221} = \frac{-9.0521}{1.1367} = -7.9638\text{ dB/dekade}$$
+- Eksponen *path loss*: $n = -\frac{m}{10} = -\frac{-7.9638}{10} = 0.7964$ (**`0.796`**).
+- Daya acuan pada $d_0 = 1{,}00\text{ m}$ (*intercept*): $\text{RSSI}_0 = \bar{y} - m\bar{x} = -74.4009 - (-7.9638)(0.3113) = -71.9221\text{ dBm}$ (**`-71.92 dBm`**).
+- Koefisien determinasi & simpangan *shadowing*: $R^2 = 1 - \frac{SS_{\text{res}}}{SS_{\text{tot}}} = 1 - \frac{2.2252}{16.6430} = 0.8663$; $\sigma_{\text{shadow}} = \sqrt{\frac{2.2252}{5 - 2}} = 0.8612\text{ dB}$.
+
+**Langkah 3 — Rekonstruksi Jarak Inversi ($\hat{d}_i$), Galat Absolut, MAE, dan RMSE:**
+
+| Segmen | $d_i$ (m) | $y_i$ (dBm) | Substitusi Eksponen $\frac{\text{RSSI}_0 - y_i}{10 n}$ | $\hat{d}_i = 10^{(\dots)}$ (m) | $e_i = \lvert \hat{d}_i - d_i \rvert$ (m) | $e_i^2$ (m$^2$) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `F1.0` | `1.00` | `-71.5395` | $(-71.9221 - (-71.5395)) / (10 \times 0.7964) = -0.0480$ | **`0.8953`** (`0.90`) | **`0.1047`** (`0.10`) | `0.0110` |
+| `F1.5` | `1.50` | `-74.3361` | $(-71.9221 - (-74.3361)) / (10 \times 0.7964) = 0.3031$ | **`2.0096`** (`2.01`) | **`0.5096`** (`0.51`) | `0.2597` |
+| `F2.0` | `2.00` | `-73.9955` | $(-71.9221 - (-73.9955)) / (10 \times 0.7964) = 0.2604$ | **`1.8212`** (`1.82`) | **`0.1788`** (`0.18`) | `0.0320` |
+| `F3.0` | `3.00` | `-74.8970` | $(-71.9221 - (-74.8970)) / (10 \times 0.7964) = 0.3735$ | **`2.3634`** (`2.36`) | **`0.6366`** (`0.64`) | `0.4052` |
+| `F4.0` | `4.00` | `-77.2366` | $(-71.9221 - (-77.2366)) / (10 \times 0.7964) = 0.6673$ | **`4.6486`** (`4.65`) | **`0.6486`** (`0.65`) | `0.4207` |
+| **Total ($\sum$)** | — | — | — | — | **`2.0784`** | **`1.1286`** |
+
+- $\text{MAE} = \frac{\sum e_i}{N_d} = \frac{2.0784}{5} = 0.4157\text{ m}$ (**`0.416 m`**).
+- $\text{RMSE} = \sqrt{\frac{\sum e_i^2}{N_d}} = \sqrt{\frac{1.1286}{5}} = \sqrt{0.2257} = 0.4751\text{ m}$ (**`0.475 m`**).
+
+#### 3.4 Model Seri 1: Gantung Vertikal di Sisi *Part* (`H1, H2, H3, H4, H5`)
+Diperoleh dari seri orientasi vertikal samping *part* sebelum dipindah ke permukaan atas *part*.
+
+**Langkah 1 — Tabel Transformasi Logaritmik ($x_i = \log_{10}(d_i)$) dan Komponen Kuadrat Terkecil:**
+
+| Segmen | $d_i$ (m) | $x_i = \log_{10}(d_i)$ | $y_i = \overline{\text{RSSI}}_i$ (dBm) | $x_i^2$ | $x_i y_i$ | $\hat{y}_i$ (dBm) | $y_i - \hat{y}_i$ | $(y_i - \hat{y}_i)^2$ | $(y_i - \bar{y})^2$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `H1` | `1.00` | `0.0000` | `-71.5602` | `0.0000` | `-0.0000` | `-71.3686` | `-0.1917` | `0.0367` | `14.0650` |
+| `H2` | `1.50` | `0.1761` | `-72.5667` | `0.0310` | `-12.7784` | `-73.5987` | `+1.0320` | `1.0651` | `7.5291` |
+| `H3` | `2.00` | `0.3010` | `-76.2786` | `0.0906` | `-22.9621` | `-75.1810` | `-1.0976` | `1.2046` | `0.9370` |
+| `H4` | `3.00` | `0.4771` | `-77.3617` | `0.2276` | `-36.9109` | `-77.4111` | `+0.0494` | `0.0024` | `4.2071` |
+| `H5` | `4.00` | `0.6021` | `-78.7857` | `0.3625` | `-47.4337` | `-78.9935` | `+0.2077` | `0.0432` | `12.0766` |
+| **Total ($\sum$)** | — | **`1.5563`** | **`-376.5529`** | **`0.7117`** | **`-120.0851`** | — | **`+0.0000`** | **`2.3521`** | **`38.8147`** |
+
+**Langkah 2 — Substitusi Persamaan Normal OLS ($m$, $n$, $\text{RSSI}_0$, $R^2$, dan $\sigma_{\text{shadow}}$):**
+
+- Rata-rata koordinat ($N_d = 5$ titik): $\bar{x} = \frac{1.5563}{5} = 0.3113$, $\bar{y} = \frac{-376.5529}{5} = -75.3106\text{ dBm}$.
+- Kemiringan (*slope*) garis regresi:
+  $$m = \frac{N_d \sum x_i y_i - (\sum x_i)(\sum y_i)}{N_d \sum x_i^2 - (\sum x_i)^2} = \frac{(5)(-120.0851) - (1.5563)(-376.5529)}{(5)(0.7117) - (1.5563)^2} = \frac{-600.4257 - (-586.0302)}{3.5587 - 2.4221} = \frac{-14.3954}{1.1367} = -12.6646\text{ dB/dekade}$$
+- Eksponen *path loss*: $n = -\frac{m}{10} = -\frac{-12.6646}{10} = 1.2665$ (**`1.266`**).
+- Daya acuan pada $d_0 = 1{,}00\text{ m}$ (*intercept*): $\text{RSSI}_0 = \bar{y} - m\bar{x} = -75.3106 - (-12.6646)(0.3113) = -71.3686\text{ dBm}$ (**`-71.37 dBm`**).
+- Koefisien determinasi & simpangan *shadowing*: $R^2 = 1 - \frac{SS_{\text{res}}}{SS_{\text{tot}}} = 1 - \frac{2.3521}{38.8147} = 0.9394$; $\sigma_{\text{shadow}} = \sqrt{\frac{2.3521}{5 - 2}} = 0.8855\text{ dB}$.
+
+**Langkah 3 — Rekonstruksi Jarak Inversi ($\hat{d}_i$), Galat Absolut, MAE, dan RMSE:**
+
+| Segmen | $d_i$ (m) | $y_i$ (dBm) | Substitusi Eksponen $\frac{\text{RSSI}_0 - y_i}{10 n}$ | $\hat{d}_i = 10^{(\dots)}$ (m) | $e_i = \lvert \hat{d}_i - d_i \rvert$ (m) | $e_i^2$ (m$^2$) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `H1` | `1.00` | `-71.5602` | $(-71.3686 - (-71.5602)) / (10 \times 1.2665) = 0.0151$ | **`1.0355`** (`1.04`) | **`0.0355`** (`0.04`) | `0.0013` |
+| `H2` | `1.50` | `-72.5667` | $(-71.3686 - (-72.5667)) / (10 \times 1.2665) = 0.0946$ | **`1.2434`** (`1.24`) | **`0.2566`** (`0.26`) | `0.0659` |
+| `H3` | `2.00` | `-76.2786` | $(-71.3686 - (-76.2786)) / (10 \times 1.2665) = 0.3877$ | **`2.4417`** (`2.44`) | **`0.4417`** (`0.44`) | `0.1951` |
+| `H4` | `3.00` | `-77.3617` | $(-71.3686 - (-77.3617)) / (10 \times 1.2665) = 0.4732$ | **`2.9732`** (`2.97`) | **`0.0268`** (`0.03`) | `0.0007` |
+| `H5` | `4.00` | `-78.7857` | $(-71.3686 - (-78.7857)) / (10 \times 1.2665) = 0.5857$ | **`3.8517`** (`3.85`) | **`0.1483`** (`0.15`) | `0.0220` |
+| **Total ($\sum$)** | — | — | — | — | **`0.9089`** | **`0.2849`** |
+
+- $\text{MAE} = \frac{\sum e_i}{N_d} = \frac{0.9089}{5} = 0.1818\text{ m}$ (**`0.182 m`**).
+- $\text{RMSE} = \sqrt{\frac{\sum e_i^2}{N_d}} = \sqrt{\frac{0.2849}{5}} = \sqrt{0.0570} = 0.2387\text{ m}$ (**`0.239 m`**).
+
+#### Model Pembanding *Baseline* Ruang Bebas ($n = 2{,}000$, Referensi $\text{RSSI}_0$ dari `F1.0`)
+Model ruang bebas menggunakan eksponen teoretis $n = 2.000$ dan jangkar $\text{RSSI}_0 = \overline{\text{RSSI}}_{\text{F1.0}} = -71.5395\text{ dBm}$ (**`-71.54 dBm`**), sehingga $\hat{d}_i = 10^{(-71.5395 - y_i)/(20.0)}$:
+
+| Segmen | $d_i$ (m) | $y_i$ (dBm) | Substitusi Eksponen $\frac{\text{RSSI}_0 - y_i}{20.0}$ | $\hat{d}_i$ (m) | $e_i = \lvert \hat{d}_i - d_i \rvert$ (m) | $e_i^2$ (m$^2$) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `F1.0` | `1.00` | `-71.5395` | $(-71.5395 - (-71.5395)) / 20.0 = 0.0000$ | `1.0000` (`1.00`) | `0.0000` (`0.00`) | `0.0000` |
+| `F1.5` | `1.50` | `-74.3361` | $(-71.5395 - (-74.3361)) / 20.0 = 0.1398$ | `1.3798` (`1.38`) | `0.1202` (`0.12`) | `0.0144` |
+| `F2.0` | `2.00` | `-73.9955` | $(-71.5395 - (-73.9955)) / 20.0 = 0.1228$ | `1.3268` (`1.33`) | `0.6732` (`0.67`) | `0.4532` |
+| `F2.5` | `2.50` | `-74.8355` | $(-71.5395 - (-74.8355)) / 20.0 = 0.1648$ | `1.4615` (`1.46`) | `1.0385` (`1.04`) | `1.0785` |
+| `F3.0` | `3.00` | `-74.8970` | $(-71.5395 - (-74.8970)) / 20.0 = 0.1679$ | `1.4719` (`1.47`) | `1.5281` (`1.53`) | `2.3352` |
+| `F4.0` | `4.00` | `-77.2366` | $(-71.5395 - (-77.2366)) / 20.0 = 0.2849$ | `1.9269` (`1.93`) | `2.0731` (`2.07`) | `4.2979` |
+| **Total ($\sum$)** | — | — | — | — | **`5.4331`** | **`8.1792`** |
+
+- $\text{MAE} = \frac{5.4331}{6} = 0.9055\text{ m}$ (**`0.906 m`**); $\text{RMSE} = \sqrt{\frac{8.1792}{6}} = \sqrt{1.3632} = 1.1676\text{ m}$ (**`1.168 m`**).
+
+### Evaluasi Prediksi Jarak *In-Sample* Per Titik Kalibrasi (Model Final vs Ruang Bebas)
+
+| ID Titik | Jarak Aktual $d$ (m) | *Truncated Mean* (dBm) | Prediksi LDPL Final (m) | Galat LDPL Final (m) | Prediksi Ruang Bebas $n=2{,}0$ (m) | Galat Ruang Bebas (m) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `F1.0` | `1.00` | `-71.54` | **`0.90`** | **`0.10`** | `1.00` | `0.00` |
+| `F1.5` | `1.50` | `-74.34` | **`2.03`** | **`0.53`** | `1.38` | `0.12` |
+| `F2.0` | `2.00` | `-74.00` | **`1.84`** | **`0.16`** | `1.33` | `0.67` |
+| `F2.5` | `2.50` | `-74.84` | **`2.35`** | **`0.15`** | `1.46` | `1.04` |
+| `F3.0` | `3.00` | `-74.90` | **`2.40`** | **`0.60`** | `1.47` | `1.53` |
+| `F4.0` | `4.00` | `-77.24` | **`4.74`** | **`0.74`** | `1.93` | `2.07` |
+
+### Evaluasi Prediksi Jarak 1D *Real-Time* (Out-of-Sample & Stabilitas) — Step-by-Step
 
 | ID Uji | Kondisi Aktual | $N_{\text{raw}}$ | *Truncated Mean* (dBm) | Prediksi LDPL Final (m) | Galat LDPL Final (m) | Prediksi Ruang Bebas $n=2{,}0$ (m) | Galat Ruang Bebas (m) | Analisis Fisik |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| `T1` | ~`1,75 m` (di antara `1,5–2,0 m`) | `132` | `-74.55` | **`2.16`** | **`0.41`** | `1.41` | `0.34` | Window tepat `14:42:09–14:42:24` memberi `tmean -74,55 dBm` → `2,16 m` (`galat 0,41 m`); pada slice `14:42:24–14:42:39` (`-74,37 dBm`) prediksi `1,93 m` (model 5-titik). |
-| `T2` | `2,50 m` (diam dari `F2.5`, 1 menit kemudian) | `130` | `-74.49` | **`2.13`** | **`0.37`** | `1.41` | `1.09` | Window `14:48:57–14:49:12` memberi `tmean -74,49 dBm` → `2,13 m` (`galat 0,37 m`); beberapa detik kemudian (`14:49:06–14:49:21`) sempat drift ke `-75,74 dBm` (`3,05 m`) karena kemiringan $n_1=0{,}788$ yang landai. |
+| `T1` | ~`1,75 m` (di antara `1,5–2,0 m`) | `132` | `-74.55` | **`2.16`** | **`0.41`** | `1.41` | `0.34` | Window tepat `14:42:09–14:42:24` memberi `tmean -74,55 dBm` → `2,16 m` (galat `0,41 m`); pada slice lanjutan `14:42:24–14:42:39` (`N=134`, `tmean = -74,43 dBm`) prediksi menjadi `2,09 m` (model final) atau `2,07 m` (model 5-titik). |
+| `T2` | `2,50 m` (diam dari `F2.5`, 1 menit kemudian) | `130` | `-74.49` | **`2.13`** | **`0.37`** | `1.41` | `1.09` | Window `14:48:57–14:49:12` memberi `tmean -74,49 dBm` → `2,13 m` (galat `0,37 m`); pada slice drift `14:49:06–14:49:21` (`N=134`, `tmean = -75,63 dBm`) prediksi bergeser ke `2,97 m` karena kemiringan $n_1=0{,}788$ yang landai. |
 | `T3` | ~`3,25 m` | `134` | `-74.08` | **`1.89`** | **`1.36`** | `1.34` | `1.91` | Efek pantulan dua-sinar lantai/logam (*two-ray reflection*) konstruktif pada elevasi rendah ($0{,}30\text{ m}$ vs $0{,}60\text{ m}$) memunculkan puncak RSSI lokal (`-74,08 dBm` pada `14:54:56–14:55:11`). |
+
+**Substitusi Step-by-Step Uji 1D (`T1`, `T2`, `T3`):**
+
+- **`T1` ($d = 1.75\text{ m}$, $\overline{\text{RSSI}} = -74.5450\text{ dBm}$)**:
+  - *Model Final* ($\text{RSSI}_{0,1} = -71.9053$, $n_1 = 0.7885$): $\hat{d} = 10^{(-71.9053 - (-74.5450)) / (10 \times 0.7885)} = 10^{0.3348} = 2.1617\text{ m}$ (**`2.16 m`**), galat $e = |2.1617 - 1.75| = 0.4117\text{ m}$ (**`0.41 m`**).
+  - *Ruang Bebas* ($\text{RSSI}_0 = -71.5395$, $n = 2.000$): $\hat{d} = 10^{(-71.5395 - (-74.5450)) / 20.0} = 10^{0.1503} = 1.4134\text{ m}$ (**`1.41 m`**), galat $e = |1.4134 - 1.75| = 0.3366\text{ m}$ (**`0.34 m`**).
+- **`T2` ($d = 2.50\text{ m}$, $\overline{\text{RSSI}} = -74.4949\text{ dBm}$)**:
+  - *Model Final* ($\text{RSSI}_{0,1} = -71.9053$, $n_1 = 0.7885$): $\hat{d} = 10^{(-71.9053 - (-74.4949)) / (10 \times 0.7885)} = 10^{0.3284} = 2.1303\text{ m}$ (**`2.13 m`**), galat $e = |2.1303 - 2.50| = 0.3697\text{ m}$ (**`0.37 m`**).
+  - *Ruang Bebas* ($\text{RSSI}_0 = -71.5395$, $n = 2.000$): $\hat{d} = 10^{(-71.5395 - (-74.4949)) / 20.0} = 10^{0.1478} = 1.4053\text{ m}$ (**`1.41 m`**), galat $e = |1.4053 - 2.50| = 1.0947\text{ m}$ (**`1.09 m`**).
+- **`T3` ($d = 3.25\text{ m}$, $\overline{\text{RSSI}} = -74.0780\text{ dBm}$)**:
+  - *Model Final* ($\text{RSSI}_{0,1} = -71.9053$, $n_1 = 0.7885$): $\hat{d} = 10^{(-71.9053 - (-74.0780)) / (10 \times 0.7885)} = 10^{0.2756} = 1.8861\text{ m}$ (**`1.89 m`**), galat $e = |1.8861 - 3.25| = 1.3639\text{ m}$ (**`1.36 m`**).
+  - *Ruang Bebas* ($\text{RSSI}_0 = -71.5395$, $n = 2.000$): $\hat{d} = 10^{(-71.5395 - (-74.0780)) / 20.0} = 10^{0.1269} = 1.3394\text{ m}$ (**`1.34 m`**), galat $e = |1.3394 - 3.25| = 1.9106\text{ m}$ (**`1.91 m`**).
 
 ![Perbandingan Jarak Prediksi vs Aktual dan Galat Radial](../charts/antena1_distance_prediction_and_1d_tests.png)
 
 ## 4. Implikasi Teknis untuk Tahap Selanjutnya (`calibrate_ldpl.py` & Antena 2–3)
-1. **Penyesuaian Batas Validasi `src/config.py` / `calibration.py`**: Dengan kabel koaksial $5\text{ m}$, posisi *tag* di atas *part* baja ($z_{\text{tag}} \approx 0{,}30\text{ m}$), dan lingkungan bengkel berlogam (*waveguide effect*), parameter terukur Antena 1 adalah $\text{RSSI}_{0,1} = -71{,}91\text{ dBm}$ dan $n_1 = 0{,}790$. Batas validasi keras di `src/config.py` (`n in [1.5, 4.0]`, `RSSI_0 in [-60.0, -25.0]`) perlu disesuaikan sebelum pembuatan bundle lapangan akhir.
+1. **Penyesuaian Batas Validasi `src/config.py` / `calibration.py`**: Dengan kabel koaksial $5\text{ m}$, posisi *tag* di atas *part* baja ($z_{\text{tag}} \approx 0{,}30\text{ m}$), dan lingkungan bengkel berlogam (*waveguide effect*), parameter terukur Antena 1 adalah $\text{RSSI}_{0,1} = -71{,}91\text{ dBm}$ (`-71.9053 dBm`) dan $n_1 = 0{,}788$ (`0.7885`). Batas validasi keras di `src/config.py` (`n in [1.5, 4.0]`, `RSSI_0 in [-60.0, -25.0]`) perlu disesuaikan sebelum pembuatan bundle lapangan akhir.
 2. **Konsistensi Antena 2 & 3**: Lanjutkan kalibrasi Antena 2 & Antena 3 menggunakan posisi *tag carrier* yang sama (di atas *part*, menghadap ke atas, $z_{\text{tag}} \approx 0{,}30\text{ m}$) pada 6 jarak (`1.00, 1.50, 2.00, 2.50, 3.00, 4.00 m`) setelah memastikan tripod Antena 3 kembali di `(3,60, 6,80)`.
 
 ## 5. Lampiran Data Mentah Lengkap Per Segmen Eksperimen & Kalibrasi
