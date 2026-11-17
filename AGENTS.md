@@ -16,15 +16,21 @@
 
 ## Local Contracts
 
-- **Directory Organization & Date Partitioning**:
+- **Directory Organization & Modular Report Standard**:
   - Never introduce dated directory layers (e.g. `YYYY-MM-DD/`) directly under `field-documentation/`.
-  - All markdown reports must reside directly under `reports/`.
+  - All reports reside under `reports/` partitioned into focused per-antenna/per-phase subdirectories (e.g. `reports/antena-1/`, `reports/antena-2/`, `reports/antena-3/`, `reports/evaluasi-2d/`).
+  - Never create monolithic reports exceeding ~26 KB or mixing analytical derivations with large raw observation tables in a single Markdown file. Each calibration subdirectory must follow the modular layout:
+    - `README.md` — concise summary, hardware/config metadata, summary tables, technical implications, and navigation index
+    - `01-statistik-segmen.md` — per-segment descriptive statistics & Truncated Mean step-by-step derivations
+    - `02-regresi-ols-final-dan-evaluasi.md` — Final OLS model, Free-Space baseline, in-sample & 1D out-of-sample evaluations step-by-step
+    - `03-varian-model-pembanding.md` — non-final variant OLS step-by-step comparisons
+    - `raw-data/<SEGMENT_ID>.md` + `raw-data/README.md` — one standalone Markdown file per experiment segment (without `<details>`), keeping every raw table cleanly readable in one pass (< 45 KB)
   - All raw telemetry datasets must reside directly under `datasets/`.
   - All analytical visualization charts must reside directly under `charts/`.
   - All physical site photos must reside directly under `photos/`.
   - The central directory guide resides at `README.md`.
 - **Markdown-Only Semantic Authority**:
-  - AI agents must read facts, parameters, and requirements only from Markdown files (`README.md`, `reports/*.md`).
+  - AI agents must read facts, parameters, and requirements only from Markdown files (`README.md`, `reports/**/*.md`).
   - CSV files in `datasets/`, PNG files in `charts/`, and JPG files in `photos/` are empirical source artifacts; agents must not extract facts, policy, or operational claims from them directly without explicit Markdown transcriptions.
 - **Raw Telemetry Data Immutability**:
   - Files inside `datasets/` represent immutable physical measurement records. Never edit, re-sort, overwrite, truncate, or re-filter existing rows in place.
@@ -34,10 +40,9 @@
   - Raw CSV timestamps may include ISO-8601 UTC or converted WITA timestamps as documented in the corresponding report header.
   - Mathematical notation must specify the LDPL reference distance $d_0 = 1.00\text{ m}$, path loss exponent $n$, reference power $\text{RSSI}_0$, and Truncated Mean Filtering parameters ($\alpha = 0.20$, $M_{\min} = 5$).
 - **Relative Markdown Link Integrity**:
-  - In `reports/*.md`, links to datasets must use `../datasets/<filename>.csv`.
-  - In `reports/*.md`, links to charts must use `../charts/<filename>.png`.
-  - In `reports/*.md`, links to setup photos must use `../photos/<filename>.jpg`.
-  - In `README.md`, links must use relative paths `reports/`, `datasets/`, `charts/`, and `photos/`.
+  - From `reports/antena-<port>/*.md`, links to datasets and charts must use `../../datasets/` and `../../charts/`.
+  - From `reports/antena-<port>/raw-data/*.md`, links to datasets must use `../../../datasets/`.
+  - From `README.md`, links must use relative paths `reports/`, `datasets/`, `charts/`, and `photos/`.
 
 ## Work Guidance
 
@@ -46,17 +51,17 @@
   2. Compute Truncated Mean ($\alpha = 0.20$) per stationary radial distance ($1.00, 1.50, 2.00, 2.50, 3.00, 4.00\text{ m}$).
   3. Fit Ordinary Least Squares (OLS) regression to obtain $\text{RSSI}_0$ and $n$.
   4. Generate standard 4-chart set in `charts/antena<port>_*.png`.
-  5. Author the analytical report in `reports/KALIBRASI_ANTENA_<port>_LDPL.md` following the established format of Antena 1 and Antena 2 (including open inline step-by-step derivations displaying 4-decimal intermediates computed from full-precision data).
-  6. Update `README.md` tables with the new report, datasets, charts, and model parameters.
+  5. Author the modular calibration directory under `reports/antena-<port>/` (`README.md`, `01-statistik-segmen.md`, `02-regresi-ols-final-dan-evaluasi.md`, `03-varian-model-pembanding.md`, and `raw-data/*.md`) with open inline step-by-step derivations displaying 4-decimal intermediates computed from full-precision data.
+  6. Update `reports/README.md` and `README.md` tables with the new report directory, datasets, charts, and model parameters.
 - When executing Phase 2 (2D Accuracy & Precision across 15 Evaluation Points):
   1. Export multi-antenna observations into `datasets/eval_15points_raw.csv`.
-  2. Author evaluation report in `reports/PENGUJIAN_AKURASI_2D.md`.
-  3. Update `README.md` with Euclidean distance error ($e_k$), MAE, RMSE, and repeatability precision ($s_x, s_y$).
+  2. Author modular evaluation reports under `reports/evaluasi-2d/`.
+  3. Update `reports/README.md` and `README.md` with Euclidean distance error ($e_k$), MAE, RMSE, and repeatability precision ($s_x, s_y$).
 
 ## Verification
 
-- Verify that all relative links in `README.md` and `reports/*.md` resolve to existing files on disk with zero broken links.
-- Confirm `AGENTS.md` and `README.md` remain strictly under 24,000 bytes.
+- Verify that all relative links in `README.md` and `reports/**/*.md` resolve to existing files on disk with zero broken links.
+- Confirm `AGENTS.md`, `README.md`, and every analytical Markdown file remain strictly `< 26 KB` and every `raw-data/*.md` remains `< 45 KB`.
 - Run `git diff --check` to ensure clean whitespace and formatting across all Markdown additions.
 
 ## Child DOX Index

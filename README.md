@@ -35,9 +35,10 @@ Direktori `field-documentation/` dikelompokkan secara terstruktur ke dalam 4 sub
 field-documentation/
 ├── AGENTS.md                               <- Kontrak kerja DOX lokal & integritas data
 ├── README.md                               <- Panduan utama & indeks navigasi ini
-├── reports/                                <- Laporan analisis teknis komprehensif (*.md)
-│   ├── KALIBRASI_ANTENA_1_LDPL.md
-│   └── KALIBRASI_ANTENA_2_LDPL.md
+├── reports/                                <- Laporan analisis modular per antena & tahap
+│   ├── README.md
+│   ├── antena-1/                           <- Hub, 3 modul analisis (<26 KB), & 19 raw-data/*.md
+│   └── antena-2/                           <- Hub, 3 modul analisis (<15 KB), & 9 raw-data/*.md
 ├── datasets/                               <- Dataset mentah telemetri RFID (*.csv)
 │   ├── raw_antena1_full_timeline_1255_1502_wita.csv
 │   ├── raw_antena1_experiment_segments.csv
@@ -68,10 +69,10 @@ field-documentation/
 
 | Dokumen Laporan | Objek Pengujian | Titik Jarak | Sampel Bersih | Parameter Terkalibrasi | Metrik Evaluasi | Status |
 | :--- | :--- | :---: | :---: | :--- | :--- | :---: |
-| [KALIBRASI_ANTENA_1_LDPL.md](reports/KALIBRASI_ANTENA_1_LDPL.md) | Antena 1 (`Port 1`) | 6 titik (`1,00–4,00 m`) | 1.528 sampel (dari 38.447 total) | $\text{RSSI}_{0,1} = -71{,}91\text{ dBm}$<br>$n_1 = 0{,}788$ | $R^2 = 0{,}8644$<br>$\text{MAE} = 0{,}382\text{ m}$<br>$\text{RMSE} = 0{,}458\text{ m}$ | **FINAL** |
-| [KALIBRASI_ANTENA_2_LDPL.md](reports/KALIBRASI_ANTENA_2_LDPL.md) | Antena 2 (`Port 2`) | 6 titik (`1,00–4,00 m`) | 1.109 sampel (dari 3.122 total) | $\text{RSSI}_{0,2} = -77{,}71\text{ dBm}$<br>$n_2 = 0{,}219$ | $R^2 = 0{,}5562$<br>$\text{MAE} = 0{,}772\text{ m}$<br>$\text{RMSE} = 1{,}006\text{ m}$ | **FINAL** |
-| *(Mendatang)* `KALIBRASI_ANTENA_3_LDPL.md` | Antena 3 (`Port 3`) | 6 titik (`1,00–4,00 m`) | *Menunggu data* | *TBD* | *TBD* | *Direncanakan* |
-| *(Mendatang)* `PENGUJIAN_AKURASI_2D.md` | Trilaterasi 2D (`T01–T15`) | 15 titik evaluasi | 2,5–3 mnt / titik | *Bundle 3-Antena Terkalibrasi* | Galat Euklides ($e_k$), MAE, RMSE, Presisi ($s_x, s_y$) | *Direncanakan* |
+| [antena-1/README.md](reports/antena-1/README.md) | Antena 1 (`Port 1`) | 6 titik (`1,00–4,00 m`) | 1.528 sampel (dari 38.447 total) | $\text{RSSI}_{0,1} = -71{,}91\text{ dBm}$<br>$n_1 = 0{,}788$ | $R^2 = 0{,}8644$<br>$\text{MAE} = 0{,}382\text{ m}$<br>$\text{RMSE} = 0{,}458\text{ m}$ | **FINAL** |
+| [antena-2/README.md](reports/antena-2/README.md) | Antena 2 (`Port 2`) | 6 titik (`1,00–4,00 m`) | 1.109 sampel (dari 3.122 total) | $\text{RSSI}_{0,2} = -77{,}71\text{ dBm}$<br>$n_2 = 0{,}219$ | $R^2 = 0{,}5562$<br>$\text{MAE} = 0{,}772\text{ m}$<br>$\text{RMSE} = 1{,}006\text{ m}$ | **FINAL** |
+| *(Mendatang)* `antena-3/README.md` | Antena 3 (`Port 3`) | 6 titik (`1,00–4,00 m`) | *Menunggu data* | *TBD* | *TBD* | *Direncanakan* |
+| *(Mendatang)* `evaluasi-2d/README.md` | Trilaterasi 2D (`T01–T15`) | 15 titik evaluasi | 2,5–3 mnt / titik | *Bundle 3-Antena Terkalibrasi* | Galat Euklides ($e_k$), MAE, RMSE, Presisi ($s_x, s_y$) | *Direncanakan* |
 
 ---
 
@@ -81,9 +82,9 @@ Seluruh data diekspor langsung dari tabel `rfid_raw_observations` basis data Pos
 
 | Nama File Dataset | Ukuran | Jumlah Baris | Rentang Waktu (WITA) | Cakupan & Keterangan |
 | :--- | :---: | :---: | :---: | :--- |
-| [raw_antena1_full_timeline_1255_1502_wita.csv](datasets/raw_antena1_full_timeline_1255_1502_wita.csv) | 4,54 MB | 38.447 baris | `12:55:00–15:02:20` | Rekaman lengkap tanpa filter Port 1 TAG #05 sepanjang sesi kalibrasi siang. |
+| [raw_antena1_full_timeline_1255_1502_wita.csv](datasets/raw_antena1_full_timeline_1255_1502_wita.csv) | 4,54 MB | 38.447 baris | `12:55:00–15:02:54` | Rekaman lengkap tanpa filter Port 1 TAG #05 sepanjang sesi kalibrasi siang. |
 | [raw_antena1_experiment_segments.csv](datasets/raw_antena1_experiment_segments.csv) | 538 KB | 3.954 baris | `13:00:00–14:55:11` | Data observasi yang telah dilabeli 19 `segment_id`, `status`, dan `distance_m`. |
-| [raw_antena1_transition_only.csv](datasets/raw_antena1_transition_only.csv) | 3,80 MB | 34.493 baris | `12:55:00–15:02:20` | Data observasi saat transisi, diskusi, dan pergeseran palet antar-titik ukur. |
+| [raw_antena1_transition_only.csv](datasets/raw_antena1_transition_only.csv) | 3,80 MB | 34.493 baris | `12:55:00–15:02:54` | Data observasi saat transisi, diskusi, dan pergeseran palet antar-titik ukur. |
 | [raw_antena2_full_timeline_1618_1702_wita.csv](datasets/raw_antena2_full_timeline_1618_1702_wita.csv) | 368 KB | 3.122 baris | `16:18:38–17:02:00` | Rekaman lengkap Port 2 TAG #05 sepanjang sesi kalibrasi sore (termasuk insiden URA4). |
 | [raw_antena2_experiment_segments.csv](datasets/raw_antena2_experiment_segments.csv) | 215 KB | 1.775 baris | `16:18:38–17:01:25` | Observasi Port 2 berlabel 9 segmen uji (`FINAL_KALIBRASI` dan `TIDAK_DIGUNAKAN`). |
 | [raw_antena2_transition_only.csv](datasets/raw_antena2_transition_only.csv) | 153 KB | 1.347 baris | `16:20:31–16:59:06` | Observasi Port 2 selama masa pemindahan part dan jeda antar-titik kalibrasi. |
