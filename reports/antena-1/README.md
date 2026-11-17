@@ -6,7 +6,7 @@
 - **EPC Target**: `E280689400004035E34544F1` (`TAG #05`), $z_{\text{tag}} \approx 0{,}30\text{ m}$
 - **Total Observasi Mentah Terekam (`12:55–15:02 WITA`)**: **38,447 baris** (`3,954` baris di 18 segmen eksperimen berisi data + 1 segmen `H6` bernilai 0 baris + `34,493` baris di segmen transisi/pergeseran palet)
 
-> **Konvensi Numerik & Reproduksibilitas**: Seluruh langkah antara (*intermediate*) dalam penurunan matematis di bawah ditampilkan hingga **4 angka di belakang koma**, sedangkan perhitungan akhir tetap menggunakan presisi *floating-point* penuh agar cocok 100% dengan keluaran skrip `calibration.py`. Angka pada tabel menggunakan pemisah titik (`.`) selaras dengan dataset CSV, sedangkan teks narasi memakai koma (`,`).
+> **Konvensi Numerik & Reproduksibilitas**: Seluruh langkah antara (*intermediate*) dalam penurunan matematis di bawah ditampilkan hingga **4 angka di belakang koma**, sedangkan perhitungan akhir tetap menggunakan presisi *floating-point* penuh agar cocok 100% dengan keluaran skrip `calibration.py`. Angka pada tabel menggunakan pemisah titik (`.`) selaras dengan dataset CSV, sedangkan teks narasi memakai koma (`,`). Seluruh data observasi mentah tersimpan eksklusif di CSV [`datasets/`](../../datasets/).
 
 ## Navigasi Dokumen Kalibrasi Modular
 
@@ -15,7 +15,6 @@
 | [01-statistik-segmen.md](01-statistik-segmen.md) | Penurunan *step-by-step* statistik deskriptif & *Truncated Mean* ($\alpha=0{,}20$) seluruh segmen + grafik *timeline* & *boxplot*. |
 | [02-regresi-ols-final-dan-evaluasi.md](02-regresi-ols-final-dan-evaluasi.md) | Penurunan OLS *step-by-step* **Model Final**, *Baseline* Ruang Bebas ($n=2{,}0$), prediksi *in-sample*, serta uji evaluasi 1D + grafik regresi. |
 | [03-varian-model-pembanding.md](03-varian-model-pembanding.md) | Penurunan OLS *step-by-step* lengkap seluruh varian model pembanding non-final. |
-| [raw-data/README.md](raw-data/README.md) | Indeks **100% baris data mentah** terpecah per segmen (`19` berkas Markdown mandiri). |
 
 ## 1. Tautan Dataset Mentah Lengkap (CSV)
 - [raw_antena1_full_timeline_1255_1502_wita.csv](../../datasets/raw_antena1_full_timeline_1255_1502_wita.csv) — seluruh **38,447 baris** observasi mentah `Port 1` untuk `TAG #05` dari `12:55:00` hingga `15:02:54 WITA`.
