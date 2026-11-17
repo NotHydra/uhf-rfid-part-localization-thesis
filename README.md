@@ -37,15 +37,19 @@ field-documentation/
 ├── README.md                               <- Panduan utama & indeks navigasi ini
 ├── reports/                                <- Laporan analisis modular per antena & tahap
 │   ├── README.md
-│   ├── antena-1/                           <- Hub, 3 modul analisis (<26 KB), & 19 raw-data/*.md
-│   └── antena-2/                           <- Hub, 3 modul analisis (<15 KB), & 9 raw-data/*.md
+│   ├── antena-1/                           <- Hub & 3 modul analisis (<26 KB); raw data eksklusif di datasets/
+│   ├── antena-2/                           <- Hub & 3 modul analisis (<15 KB); raw data eksklusif di datasets/
+│   └── antena-3/                           <- Hub & 3 modul analisis (<21 KB); raw data eksklusif di datasets/
 ├── datasets/                               <- Dataset mentah telemetri RFID (*.csv)
 │   ├── raw_antena1_full_timeline_1255_1502_wita.csv
 │   ├── raw_antena1_experiment_segments.csv
 │   ├── raw_antena1_transition_only.csv
 │   ├── raw_antena2_full_timeline_1618_1702_wita.csv
 │   ├── raw_antena2_experiment_segments.csv
-│   └── raw_antena2_transition_only.csv
+│   ├── raw_antena2_transition_only.csv
+│   ├── raw_antena3_full_timeline_1436_1632_wita.csv
+│   ├── raw_antena3_experiment_segments.csv
+│   └── raw_antena3_transition_only.csv
 ├── charts/                                 <- Grafik visualisasi analitis resolusi tinggi (*.png)
 │   ├── antena1_full_timeline_rssi.png
 │   ├── antena1_raw_rssi_boxplot_and_trimming.png
@@ -54,7 +58,11 @@ field-documentation/
 │   ├── antena2_full_timeline_rssi.png
 │   ├── antena2_raw_rssi_boxplot_and_trimming.png
 │   ├── antena2_ldpl_regression_comparison.png
-│   └── antena2_distance_prediction_and_1d_tests.png
+│   ├── antena2_distance_prediction_and_1d_tests.png
+│   ├── antena3_full_timeline_rssi.png
+│   ├── antena3_raw_rssi_boxplot_and_trimming.png
+│   ├── antena3_ldpl_regression_comparison.png
+│   └── antena3_distance_prediction_and_1d_tests.png
 └── photos/                                 <- Foto instrumen & dokumentasi fisik (*.jpg)
     ├── antena-1-setup-01..03.jpg
     ├── antena-2-setup-01..03.jpg
@@ -71,7 +79,7 @@ field-documentation/
 | :--- | :--- | :---: | :---: | :--- | :--- | :---: |
 | [antena-1/README.md](reports/antena-1/README.md) | Antena 1 (`Port 1`) | 6 titik (`1,00–4,00 m`) | 1.528 sampel (dari 38.447 total) | $\text{RSSI}_{0,1} = -71{,}91\text{ dBm}$<br>$n_1 = 0{,}788$ | $R^2 = 0{,}8644$<br>$\text{MAE} = 0{,}382\text{ m}$<br>$\text{RMSE} = 0{,}458\text{ m}$ | **FINAL** |
 | [antena-2/README.md](reports/antena-2/README.md) | Antena 2 (`Port 2`) | 6 titik (`1,00–4,00 m`) | 1.109 sampel (dari 3.122 total) | $\text{RSSI}_{0,2} = -77{,}71\text{ dBm}$<br>$n_2 = 0{,}219$ | $R^2 = 0{,}5562$<br>$\text{MAE} = 0{,}772\text{ m}$<br>$\text{RMSE} = 1{,}006\text{ m}$ | **FINAL** |
-| *(Mendatang)* `antena-3/README.md` | Antena 3 (`Port 3`) | 6 titik (`1,00–4,00 m`) | *Menunggu data* | *TBD* | *TBD* | *Direncanakan* |
+| [antena-3/README.md](reports/antena-3/README.md) | Antena 3 (`Port 3`) | 6 titik (`1,00–4,00 m`) + 3 uji 1D (`T1–T3`) | 23.091 sampel bersih (dari 94.968 total) | $\text{RSSI}_{0,3} = -75{,}09\text{ dBm}$<br>$n_3 = 0{,}315$ *(Model A)* | $R^2 = 0{,}1421$<br>$\text{MAE} = 2{,}826\text{ m}$<br>$\text{RMSE} = 4{,}871\text{ m}$ | **FINAL** |
 | *(Mendatang)* `evaluasi-2d/README.md` | Trilaterasi 2D (`T01–T15`) | 15 titik evaluasi | 2,5–3 mnt / titik | *Bundle 3-Antena Terkalibrasi* | Galat Euklides ($e_k$), MAE, RMSE, Presisi ($s_x, s_y$) | *Direncanakan* |
 
 ---
@@ -88,6 +96,9 @@ Seluruh data diekspor langsung dari tabel `rfid_raw_observations` basis data Pos
 | [raw_antena2_full_timeline_1618_1702_wita.csv](datasets/raw_antena2_full_timeline_1618_1702_wita.csv) | 368 KB | 3.122 baris | `16:18:38–17:02:00` | Rekaman lengkap Port 2 TAG #05 sepanjang sesi kalibrasi sore (termasuk insiden URA4). |
 | [raw_antena2_experiment_segments.csv](datasets/raw_antena2_experiment_segments.csv) | 215 KB | 1.775 baris | `16:18:38–17:01:25` | Observasi Port 2 berlabel 9 segmen uji (`FINAL_KALIBRASI` dan `TIDAK_DIGUNAKAN`). |
 | [raw_antena2_transition_only.csv](datasets/raw_antena2_transition_only.csv) | 153 KB | 1.347 baris | `16:20:31–16:59:06` | Observasi Port 2 selama masa pemindahan part dan jeda antar-titik kalibrasi. |
+| [raw_antena3_full_timeline_1436_1632_wita.csv](datasets/raw_antena3_full_timeline_1436_1632_wita.csv) | 10,83 MB | 94.968 baris | `14:36:12–16:32:48` | Rekaman lengkap Port 3 TAG #05 sepanjang sesi kalibrasi & uji 1D (`17 Nov 2026`). |
+| [raw_antena3_experiment_segments.csv](datasets/raw_antena3_experiment_segments.csv) | 8,96 MB | 62.762 baris | `14:36:12–16:32:29` | Observasi Port 3 berlabel 12 segmen (`FINAL_KALIBRASI`, `TIDAK_DIGUNAKAN`, `UJI_PREDIKSI_1D`). |
+| [raw_antena3_transition_only.csv](datasets/raw_antena3_transition_only.csv) | 3,67 MB | 32.206 baris | `15:26:41–16:32:48` | Observasi Port 3 selama perpindahan palet, jeda pengukuran, dan pasca-*pickup* akhir `T3`. |
 
 ---
 
@@ -103,6 +114,10 @@ Seluruh data diekspor langsung dari tabel `rfid_raw_observations` basis data Pos
 | [antena2_raw_rssi_boxplot_and_trimming.png](charts/antena2_raw_rssi_boxplot_and_trimming.png) | 75 KB | Antena 2 | *Boxplot* sebaran RSSI mentah, fase settling, insiden putus daya URA4, dan *truncated mean*. |
 | [antena2_ldpl_regression_comparison.png](charts/antena2_ldpl_regression_comparison.png) | 155 KB | Antena 2 | Fitting OLS LDPL Antena 2, visualisasi anomali pantulan konstruktif $2{,}50\text{ m}$, dan model komparasi. |
 | [antena2_distance_prediction_and_1d_tests.png](charts/antena2_distance_prediction_and_1d_tests.png) | 120 KB | Antena 2 | Rekonstruksi jarak prediksi in-sample 6 titik dan perbandingan galat absolut vs ruang bebas. |
+| [antena3_full_timeline_rssi.png](charts/antena3_full_timeline_rssi.png) | 263 KB | Antena 3 | Timeline kontinu 10-detik 94.968 baris Port 3 (`14:36–16:32 WITA`) mencakup `PRE_OUTAGE`, `F1.0–F4.0`, dan `T1–T3`. |
+| [antena3_raw_rssi_boxplot_and_trimming.png](charts/antena3_raw_rssi_boxplot_and_trimming.png) | 159 KB | Antena 3 | *Boxplot* sebaran RSSI mentah dan *truncated mean* ($\alpha=0{,}20$) seluruh 12 segmen Antena 3. |
+| [antena3_ldpl_regression_comparison.png](charts/antena3_ldpl_regression_comparison.png) | 224 KB | Antena 3 | Regresi Model A Final ($n=0{,}315$), 4 varian pembanding (`1,0–2,5m` $n=1{,}085$), Ruang Bebas, dan overlay `T1–T3`. |
+| [antena3_distance_prediction_and_1d_tests.png](charts/antena3_distance_prediction_and_1d_tests.png) | 150 KB | Antena 3 | Rekonstruksi jarak in-sample & uji buta 1D (`T1=3,25m`, `T2=2,75m`, `T3=1,75m`) serta galat absolut antar model. |
 
 ---
 
@@ -142,5 +157,5 @@ $$\hat{d}_i = d_0 \cdot 10^{\frac{\text{RSSI}_{0,i} - \overline{\text{RSSI}}_i}{
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Antena 1 (Port 1)** | $1{,}00\text{ m}$ | **`-71,91 dBm`** | **`0,788`** | `0,8644` | `0,382 m` | `0,458 m` | Efek *waveguide* logam moderat, peluruhan stabil. |
 | **Antena 2 (Port 2)** | $1{,}00\text{ m}$ | **`-77,71 dBm`** | **`0,219`** | `0,5562` | `0,772 m` | `1,006 m` | Interferensi konstruktif pantulan lantai di $2{,}50\text{ m}$. |
-| **Antena 3 (Port 3)** | $1{,}00\text{ m}$ | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *Menunggu eksekusi kalibrasi*. |
-| *Baseline* Ruang Bebas | $1{,}00\text{ m}$ | `-71,54 s.d. -77,79` | `2,000` | — | `0,906–1,255 m` | `1,168–1,562 m` | Pembanding teoritis (galat $2\times$ lebih besar). |
+| **Antena 3 (Port 3)** | $1{,}00\text{ m}$ | **`-75,09 dBm`** | **`0,315`** | `0,1421` | `2,826 m` | `4,871 m` | Model A (6 titik bersih); pantulan konstruktif kuat pada $2{,}75\text{–}4{,}00\text{ m}$ *(zona dekat `1,0–2,5m`: $n=1{,}085, R^2=0{,}9442$)*. |
+| *Baseline* Ruang Bebas | $1{,}00\text{ m}$ | `-71,54 s.d. -77,79` | `2,000` | — | `0,906–1,255 m` | `1,168–1,562 m` | Pembanding teoritis (under-predict akibat atenuasi non-bebas). |
