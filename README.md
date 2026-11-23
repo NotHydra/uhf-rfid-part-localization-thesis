@@ -63,12 +63,18 @@ field-documentation/
 │   ├── antena3_raw_rssi_boxplot_and_trimming.png
 │   ├── antena3_ldpl_regression_comparison.png
 │   └── antena3_distance_prediction_and_1d_tests.png
-└── photos/                                 <- Foto instrumen & dokumentasi fisik (*.jpg)
-    ├── antena-1-setup-01..03.jpg
-    ├── antena-2-setup-01..03.jpg
-    ├── antena-3-setup-01..03.jpg
-    ├── part-tag-carrier-setup-01.jpg
-    └── uji-baca-4-tag-lantai-01..03.jpg
+└── photos/                                 <- Foto instrumen, penandaan titik, & dokumentasi kalibrasi (49 file *.jpg)
+    ├── antena-1-setup-01..03.jpg           <- Setup fisik Antena 1 (Port 1)
+    ├── antena-1-penandaan-*.jpg            <- Penandaan meteran lantai Antena 1 (1; 1,5; 2; 3; 4; 6 m)
+    ├── antena-1-kalibrasi-*.jpg            <- Percobaan kalibrasi Antena 1 (1; 1,5; 2; 2,5; 3; 4 m)
+    ├── antena-2-setup-01..03.jpg           <- Setup fisik Antena 2 (Port 2)
+    ├── antena-2-penandaan-*.jpg            <- Penandaan meteran lantai Antena 2 (1; 1,5; 2; 2,5; 3; 4 m)
+    ├── antena-2-kalibrasi-*.jpg            <- Percobaan kalibrasi Antena 2 (1; 1,5; 2; 2,5; 3; 4 m)
+    ├── antena-3-setup-01..03.jpg           <- Setup fisik Antena 3 (Port 3)
+    ├── antena-3-penandaan-*.jpg            <- Penandaan meteran lantai Antena 3 (1; 1,5; 2; 2,5; 3; 4 m)
+    ├── antena-3-kalibrasi-*.jpg            <- Percobaan kalibrasi Antena 3 (1; 1,5; 2; 2,5; 3; 4 m)
+    ├── part-tag-carrier-setup-01.jpg       <- Pemasangan tag carrier di atas part baja
+    └── uji-baca-4-tag-lantai-01..03.jpg    <- Uji sensitivitas pembacaan awal 4 tag di lantai
 ```
 
 ---
@@ -123,6 +129,8 @@ Seluruh data diekspor langsung dari tabel `rfid_raw_observations` basis data Pos
 
 ## 6. Katalog Foto Dokumentasi Fisik (`photos/`)
 
+### 6.1 Setup Instrumen, *Tag Carrier*, & Uji Baca Awal (`13 Foto`)
+
 | File Foto | Ukuran | Objek & Perspektif | Keterangan Fisik |
 | :--- | :---: | :--- | :--- |
 | [antena-1-setup-01.jpg](photos/antena-1-setup-01.jpg) | 74 KB | Antena 1 pada tiang perimeter | Ketinggian $z = 0{,}60\text{ m}$, sudut elevasi datar, kabel koaksial $5\text{ m}$. |
@@ -138,6 +146,17 @@ Seluruh data diekspor langsung dari tabel `rfid_raw_observations` basis data Pos
 | [uji-baca-4-tag-lantai-01.jpg](photos/uji-baca-4-tag-lantai-01.jpg) | 151 KB | Uji baca 4 tag di lantai (jarak jauh) | Verifikasi pembacaan awal multi-tag di atas permukaan lantai beton. |
 | [uji-baca-4-tag-lantai-02.jpg](photos/uji-baca-4-tag-lantai-02.jpg) | 108 KB | Uji baca 4 tag di lantai (jarak sedang) | Distribusi spasial 4 tag uji saat pengujian sensitivitas reader URA4. |
 | [uji-baca-4-tag-lantai-03.jpg](photos/uji-baca-4-tag-lantai-03.jpg) | 69 KB | Uji baca 4 tag di lantai (jarak dekat) | Identifikasi EPC tag uji dan orientasi polarisasi antena. |
+
+### 6.2 Foto Penandaan & Percobaan Kalibrasi LDPL (`36 Foto`, `720×1280` Auto-Oriented)
+
+| Antena & Tahap | Titik 1 (`1,0 m`) | Titik 2 (`1,5 m`) | Titik 3 (`2,0 m`) | Titik 4 (`2,5 m` / `6,0 m`) | Titik 5 (`3,0 m`) | Titik 6 (`4,0 m`) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Antena 1 — Penandaan** | [1 m](photos/antena-1-penandaan-1m.jpg) | [1,5 m](photos/antena-1-penandaan-1-5m.jpg) | [2 m](photos/antena-1-penandaan-2m.jpg) | [6 m](photos/antena-1-penandaan-6m.jpg) | [3 m](photos/antena-1-penandaan-3m.jpg) | [4 m](photos/antena-1-penandaan-4m.jpg) |
+| **Antena 1 — Percobaan** | [1 m](photos/antena-1-kalibrasi-1m.jpg) | [1,5 m](photos/antena-1-kalibrasi-1-5m.jpg) | [2 m](photos/antena-1-kalibrasi-2m.jpg) | [2,5 m](photos/antena-1-kalibrasi-2-5m.jpg) | [3 m](photos/antena-1-kalibrasi-3m.jpg) | [4 m](photos/antena-1-kalibrasi-4m.jpg) |
+| **Antena 2 — Penandaan** | [1 m](photos/antena-2-penandaan-1m.jpg) | [1,5 m](photos/antena-2-penandaan-1-5m.jpg) | [2 m](photos/antena-2-penandaan-2m.jpg) | [2,5 m](photos/antena-2-penandaan-2-5m.jpg) | [3 m](photos/antena-2-penandaan-3m.jpg) | [4 m](photos/antena-2-penandaan-4m.jpg) |
+| **Antena 2 — Percobaan** | [1 m](photos/antena-2-kalibrasi-1m.jpg) | [1,5 m](photos/antena-2-kalibrasi-1-5m.jpg) | [2 m](photos/antena-2-kalibrasi-2m.jpg) | [2,5 m](photos/antena-2-kalibrasi-2-5m.jpg) | [3 m](photos/antena-2-kalibrasi-3m.jpg) | [4 m](photos/antena-2-kalibrasi-4m.jpg) |
+| **Antena 3 — Penandaan** | [1 m](photos/antena-3-penandaan-1m.jpg) | [1,5 m](photos/antena-3-penandaan-1-5m.jpg) | [2 m](photos/antena-3-penandaan-2m.jpg) | [2,5 m](photos/antena-3-penandaan-2-5m.jpg) | [3 m](photos/antena-3-penandaan-3m.jpg) | [4 m](photos/antena-3-penandaan-4m.jpg) |
+| **Antena 3 — Percobaan** | [1 m](photos/antena-3-kalibrasi-1m.jpg) | [1,5 m](photos/antena-3-kalibrasi-1-5m.jpg) | [2 m](photos/antena-3-kalibrasi-2m.jpg) | [2,5 m](photos/antena-3-kalibrasi-2-5m.jpg) | [3 m](photos/antena-3-kalibrasi-3m.jpg) | [4 m](photos/antena-3-kalibrasi-4m.jpg) |
 
 ---
 
