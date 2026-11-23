@@ -39,7 +39,7 @@
   - Raw CSV timestamps may include ISO-8601 UTC or converted WITA timestamps as documented in the corresponding report header.
   - Mathematical notation must specify the LDPL reference distance $d_0 = 1.00\text{ m}$, path loss exponent $n$, reference power $\text{RSSI}_0$, and Truncated Mean Filtering parameters ($\alpha = 0.20$, $M_{\min} = 5$).
 - **Relative Markdown Link Integrity**:
-  - From `reports/antena-<port>/*.md`, links to datasets and charts must use `../../datasets/` and `../../charts/`.
+  - From `reports/antena-<port>/*.md`, links to datasets, charts, and photos must use `../../datasets/`, `../../charts/`, and `../../photos/`.
   - From `README.md`, links must use relative paths `reports/`, `datasets/`, `charts/`, and `photos/`.
 
 ## Work Guidance
