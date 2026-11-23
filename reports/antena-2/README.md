@@ -56,6 +56,25 @@ dengan inversi estimasi jarak radial $\hat{d}_2 = 10^{(\text{RSSI}_{0,2} - \over
 2. **Ketahanan Pemulihan Power-Cycle**: Saat URA4 terputus daya pada persiapan `3,00 m`, jam sistem kembali ke `2026-03-17` dan Tailscale menolak sertifikat TLS hingga disinkronkan ulang dengan `adb shell cmd alarm set-time`, `SYNC_TIME`, dan `MQTT_CONNECT` tanpa kehilangan observasi outbox.
 3. **Lanjut ke Antena 3**: Lanjutkan kalibrasi Antena 3 (`(3,60 m, 6,80 m)`, azimut $225^\circ$) dengan posisi dan orientasi tag yang identik pada 6 jarak (`1.00, 1.50, 2.00, 2.50, 3.00, 4.00 m`).
 
+## 5. Dokumentasi Foto Lapangan (`../../photos/`)
+
+| Tahap / Jarak | Foto Dokumentasi | Waktu Tangkap (`WITA`) | Keterangan Fisik |
+| :--- | :--- | :---: | :--- |
+| Setup Antena 2 | [antena-2-setup-01.jpg](../../photos/antena-2-setup-01.jpg), [02](../../photos/antena-2-setup-02.jpg), [03](../../photos/antena-2-setup-03.jpg) | `16 Nov 2026` | Pemasangan tripod Antena 2 ($z=0{,}60\text{ m}$, $-45^\circ$), perspektif frontal, dan marka kuning. |
+| *Tag Carrier* | [part-tag-carrier-setup-01.jpg](../../photos/part-tag-carrier-setup-01.jpg) | `16 Nov 2026` | Posisi *part-associated tag carrier* di atas *part* baja menghadap ke atas. |
+| Penandaan `1,00 m` | [antena-2-penandaan-1m.jpg](../../photos/antena-2-penandaan-1m.jpg) | `16:15:57` | Penandaan titik ukur lantai pada jarak radial $1{,}00\text{ m}$ dari Antena 2. |
+| Penandaan `1,50 m` | [antena-2-penandaan-1-5m.jpg](../../photos/antena-2-penandaan-1-5m.jpg) | `16:16:08` | Penandaan titik ukur lantai pada jarak radial $1{,}50\text{ m}$ dari Antena 2. |
+| Penandaan `2,00 m` | [antena-2-penandaan-2m.jpg](../../photos/antena-2-penandaan-2m.jpg) | `16:16:18` | Penandaan titik ukur lantai pada jarak radial $2{,}00\text{ m}$ dari Antena 2. |
+| Penandaan `2,50 m` | [antena-2-penandaan-2-5m.jpg](../../photos/antena-2-penandaan-2-5m.jpg) | `16:16:28` | Penandaan titik ukur lantai pada jarak radial $2{,}50\text{ m}$ dari Antena 2. |
+| Penandaan `3,00 m` | [antena-2-penandaan-3m.jpg](../../photos/antena-2-penandaan-3m.jpg) | `16:16:38` | Penandaan titik ukur lantai pada jarak radial $3{,}00\text{ m}$ dari Antena 2. |
+| Penandaan `4,00 m` | [antena-2-penandaan-4m.jpg](../../photos/antena-2-penandaan-4m.jpg) | `16:16:52` | Penandaan titik ukur lantai pada jarak radial $4{,}00\text{ m}$ dari Antena 2. |
+| Percobaan `1,00 m` | [antena-2-kalibrasi-1m.jpg](../../photos/antena-2-kalibrasi-1m.jpg) | `16:19:40` | Posisi palet & *tag* pada titik kalibrasi $1{,}00\text{ m}$ Antena 2. |
+| Percobaan `1,50 m` | [antena-2-kalibrasi-1-5m.jpg](../../photos/antena-2-kalibrasi-1-5m.jpg) | `16:23:50` | Posisi palet & *tag* pada titik kalibrasi $1{,}50\text{ m}$ Antena 2. |
+| Percobaan `2,00 m` | [antena-2-kalibrasi-2m.jpg](../../photos/antena-2-kalibrasi-2m.jpg) | `16:28:10` | Posisi palet & *tag* pada titik kalibrasi $2{,}00\text{ m}$ Antena 2. |
+| Percobaan `2,50 m` | [antena-2-kalibrasi-2-5m.jpg](../../photos/antena-2-kalibrasi-2-5m.jpg) | `16:59:48` | Dokumentasi foto percobaan titik kalibrasi $2{,}50\text{ m}$ Antena 2. |
+| Percobaan `3,00 m` | [antena-2-kalibrasi-3m.jpg](../../photos/antena-2-kalibrasi-3m.jpg) | `16:32:56` | Dokumentasi foto percobaan titik kalibrasi $3{,}00\text{ m}$ Antena 2. |
+| Percobaan `4,00 m` | [antena-2-kalibrasi-4m.jpg](../../photos/antena-2-kalibrasi-4m.jpg) | `16:55:21` | Dokumentasi foto percobaan titik kalibrasi $4{,}00\text{ m}$ Antena 2. |
+
 ---
 
 Kembali ke: [Indeks Laporan (`reports/README.md`)](../README.md) | [Dokumentasi Lapangan Utama (`field-documentation/README.md`)](../../README.md)
