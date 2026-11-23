@@ -65,6 +65,25 @@ dengan inversi estimasi jarak radial $\hat{d}_1 = 10^{(\text{RSSI}_{0,1} - \over
 1. **Penyesuaian Batas Validasi `src/config.py` / `calibration.py`**: Dengan kabel koaksial $5\text{ m}$, posisi *tag* di atas *part* baja ($z_{\text{tag}} \approx 0{,}30\text{ m}$), dan lingkungan bengkel berlogam (*waveguide effect*), parameter terukur Antena 1 adalah $\text{RSSI}_{0,1} = -71{,}91\text{ dBm}$ (`-71.9053 dBm`) dan $n_1 = 0{,}788$ (`0.7885`). Batas validasi keras di `src/config.py` (`n in [1.5, 4.0]`, `RSSI_0 in [-60.0, -25.0]`) perlu disesuaikan sebelum pembuatan bundle lapangan akhir.
 2. **Konsistensi Antena 2 & 3**: Lanjutkan kalibrasi Antena 2 & Antena 3 menggunakan posisi *tag carrier* yang sama (di atas *part*, menghadap ke atas, $z_{\text{tag}} \approx 0{,}30\text{ m}$) pada 6 jarak (`1.00, 1.50, 2.00, 2.50, 3.00, 4.00 m`) setelah memastikan tripod Antena 3 kembali di `(3,60, 6,80)`.
 
+## 5. Dokumentasi Foto Lapangan (`../../photos/`)
+
+| Tahap / Jarak | Foto Dokumentasi | Waktu Tangkap (`WITA`) | Keterangan Fisik |
+| :--- | :--- | :---: | :--- |
+| Setup Antena 1 | [antena-1-setup-01.jpg](../../photos/antena-1-setup-01.jpg), [02](../../photos/antena-1-setup-02.jpg), [03](../../photos/antena-1-setup-03.jpg) | `16 Nov 2026` | Pemasangan tripod Antena 1 ($z=0{,}60\text{ m}$, $+45^\circ$), kabel koaksial $5\text{ m}$, dan konektor. |
+| *Tag Carrier* & Uji Lantai | [part-tag-carrier-setup-01.jpg](../../photos/part-tag-carrier-setup-01.jpg), [uji-01](../../photos/uji-baca-4-tag-lantai-01.jpg), [02](../../photos/uji-baca-4-tag-lantai-02.jpg), [03](../../photos/uji-baca-4-tag-lantai-03.jpg) | `16 Nov 2026` | Penempatan *part-associated tag carrier* di atas *part* baja dan uji baca 4 tag di lantai. |
+| Penandaan `1,00 m` | [antena-1-penandaan-1m.jpg](../../photos/antena-1-penandaan-1m.jpg) | `11:04:32` | Penandaan titik kapur & meteran pada jarak radial $1{,}00\text{ m}$. |
+| Penandaan `1,50 m` | [antena-1-penandaan-1-5m.jpg](../../photos/antena-1-penandaan-1-5m.jpg) | `11:04:47` | Penandaan titik kapur & meteran pada jarak radial $1{,}50\text{ m}$. |
+| Penandaan `2,00 m` | [antena-1-penandaan-2m.jpg](../../photos/antena-1-penandaan-2m.jpg) | `11:05:30` | Penandaan titik kapur & meteran pada jarak radial $2{,}00\text{ m}$. |
+| Penandaan `3,00 m` | [antena-1-penandaan-3m.jpg](../../photos/antena-1-penandaan-3m.jpg) | `11:05:42` | Penandaan titik kapur & meteran pada jarak radial $3{,}00\text{ m}$. |
+| Penandaan `4,00 m` | [antena-1-penandaan-4m.jpg](../../photos/antena-1-penandaan-4m.jpg) | `11:06:02` | Penandaan titik kapur & meteran pada jarak radial $4{,}00\text{ m}$. |
+| Penandaan `6,00 m` | [antena-1-penandaan-6m.jpg](../../photos/antena-1-penandaan-6m.jpg) | `11:06:27` | Penandaan titik kapur & meteran pada jarak radial $6{,}00\text{ m}$ (uji jangkauan `H6`). |
+| Percobaan `1,00 m` | [antena-1-kalibrasi-1m.jpg](../../photos/antena-1-kalibrasi-1m.jpg) | `14:21:15` | Posisi palet & *tag* pada titik kalibrasi $1{,}00\text{ m}$ Antena 1. |
+| Percobaan `1,50 m` | [antena-1-kalibrasi-1-5m.jpg](../../photos/antena-1-kalibrasi-1-5m.jpg) | `14:23:58` | Posisi palet & *tag* pada titik kalibrasi $1{,}50\text{ m}$ Antena 1. |
+| Percobaan `2,00 m` | [antena-1-kalibrasi-2m.jpg](../../photos/antena-1-kalibrasi-2m.jpg) | `14:28:26` | Posisi palet & *tag* pada titik kalibrasi $2{,}00\text{ m}$ Antena 1. |
+| Percobaan `2,50 m` | [antena-1-kalibrasi-2-5m.jpg](../../photos/antena-1-kalibrasi-2-5m.jpg) | `14:55:26` | Dokumentasi foto percobaan titik kalibrasi $2{,}50\text{ m}$ Antena 1. |
+| Percobaan `3,00 m` | [antena-1-kalibrasi-3m.jpg](../../photos/antena-1-kalibrasi-3m.jpg) | `14:31:40` | Posisi palet & *tag* pada titik kalibrasi $3{,}00\text{ m}$ Antena 1. |
+| Percobaan `4,00 m` | [antena-1-kalibrasi-4m.jpg](../../photos/antena-1-kalibrasi-4m.jpg) | `14:35:24` | Posisi palet & *tag* pada titik kalibrasi $4{,}00\text{ m}$ Antena 1. |
+
 ---
 
 Kembali ke: [Indeks Laporan (`reports/README.md`)](../README.md) | [Dokumentasi Lapangan Utama (`field-documentation/README.md`)](../../README.md)
