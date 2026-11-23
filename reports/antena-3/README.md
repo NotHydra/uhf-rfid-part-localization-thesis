@@ -59,6 +59,25 @@ dengan inversi estimasi jarak radial $\hat{d}_3 = 10^{(\text{RSSI}_{0,3} - \over
 1. **Validasi Parameter Bengkel Logam (`src/config.py` & `src/schemas/spatial.py`)**: Model A Final Antena 3 menghasilkan $\text{RSSI}_{0,3} = -75.09\text{ dBm}$ (`-75.0928 dBm`), $n_3 = 0.315$ (`0.3151`), dan $R^2 = 0.1421$ (`LOW_R2_WARNING`). Bersama Antena 1 ($\text{RSSI}_{0,1} = -71{,}91\text{ dBm}$, $n_1 = 0{,}788$) dan Antena 2 ($\text{RSSI}_{0,2} = -77{,}71\text{ dBm}$, $n_2 = 0{,}219$), batas validasi keras pada `traceability-inference-server` diperluas ke $n \in [0{,}15,\ 4{,}0]$ dan $\text{RSSI}_0 \in [-90{,}0,\ -25{,}0]\text{ dBm}$ lalu diaktifkan melalui `CALIB-PREMACHINING-FIELD-20261117`.
 2. **Zona *Standing Wave* (`2,75–4,00 m`)**: Di luar rentang linear `1,00–2,50 m` ($R^2 = 0{,}9442$, $\text{MAE} = 0{,}137\text{ m}$), pantulan konstruktif sisi barat jalur $225^\circ$ mengangkat RSSI di `2,75–3,00 m` melebihi `1,00 m`, sedangkan `4,00 m` menjadi batas aman terjauh sebelum koridor forklift. Pengujian 2D 3 antena akan mengevaluasi kemampuan LLS + ambang residual $\epsilon_{\max} = 2{,}5\text{ m}$ dalam meredam bias multi-antena.
 
+## 5. Dokumentasi Foto Lapangan (`../../photos/`)
+
+| Tahap / Jarak | Foto Dokumentasi | Waktu Tangkap (`WITA`) | Keterangan Fisik |
+| :--- | :--- | :---: | :--- |
+| Setup Antena 3 | [antena-3-setup-01.jpg](../../photos/antena-3-setup-01.jpg), [02](../../photos/antena-3-setup-02.jpg), [03](../../photos/antena-3-setup-03.jpg) | `16 Nov 2026` | Pemasangan tripod Antena 3 ($z=0{,}60\text{ m}$, $225^\circ$), geometri terhadap Antena 2, dan rute kabel URA4. |
+| *Tag Carrier* | [part-tag-carrier-setup-01.jpg](../../photos/part-tag-carrier-setup-01.jpg) | `16 Nov 2026` | Posisi *part-associated tag carrier* di atas *part* baja menghadap ke atas. |
+| Penandaan `1,00 m` | [antena-3-penandaan-1m.jpg](../../photos/antena-3-penandaan-1m.jpg) | `14:46:25` | Penandaan titik ukur & meteran pada jarak radial $1{,}00\text{ m}$ dari Antena 3. |
+| Penandaan `1,50 m` | [antena-3-penandaan-1-5m.jpg](../../photos/antena-3-penandaan-1-5m.jpg) | `14:46:41` | Penandaan titik ukur & meteran pada jarak radial $1{,}50\text{ m}$ dari Antena 3. |
+| Penandaan `2,00 m` | [antena-3-penandaan-2m.jpg](../../photos/antena-3-penandaan-2m.jpg) | `14:47:20` | Penandaan titik ukur & meteran pada jarak radial $2{,}00\text{ m}$ dari Antena 3. |
+| Penandaan `2,50 m` | [antena-3-penandaan-2-5m.jpg](../../photos/antena-3-penandaan-2-5m.jpg) | `14:47:32` | Penandaan titik ukur & meteran pada jarak radial $2{,}50\text{ m}$ dari Antena 3. |
+| Penandaan `3,00 m` | [antena-3-penandaan-3m.jpg](../../photos/antena-3-penandaan-3m.jpg) | `14:47:45` | Penandaan titik ukur & meteran pada jarak radial $3{,}00\text{ m}$ dari Antena 3. |
+| Penandaan `4,00 m` | [antena-3-penandaan-4m.jpg](../../photos/antena-3-penandaan-4m.jpg) | `14:47:59` | Penandaan titik ukur & meteran pada jarak radial $4{,}00\text{ m}$ dari Antena 3. |
+| Percobaan `1,00 m` | [antena-3-kalibrasi-1m.jpg](../../photos/antena-3-kalibrasi-1m.jpg) | `15:29:20` | Posisi palet & *tag* pada titik kalibrasi $1{,}00\text{ m}$ Antena 3. |
+| Percobaan `1,50 m` | [antena-3-kalibrasi-1-5m.jpg](../../photos/antena-3-kalibrasi-1-5m.jpg) | `15:34:10` | Posisi palet & *tag* pada titik kalibrasi $1{,}50\text{ m}$ Antena 3. |
+| Percobaan `2,00 m` | [antena-3-kalibrasi-2m.jpg](../../photos/antena-3-kalibrasi-2m.jpg) | `15:38:48` | Posisi palet & *tag* pada titik kalibrasi $2{,}00\text{ m}$ Antena 3. |
+| Percobaan `2,50 m` | [antena-3-kalibrasi-2-5m.jpg](../../photos/antena-3-kalibrasi-2-5m.jpg) | `15:46:39` | Posisi palet & *tag* pada titik kalibrasi $2{,}50\text{ m}$ Antena 3. |
+| Percobaan `3,00 m` | [antena-3-kalibrasi-3m.jpg](../../photos/antena-3-kalibrasi-3m.jpg) | `15:51:16` | Posisi palet & *tag* pada titik kalibrasi $3{,}00\text{ m}$ Antena 3. |
+| Percobaan `4,00 m` | [antena-3-kalibrasi-4m.jpg](../../photos/antena-3-kalibrasi-4m.jpg) | `16:02:27` | Posisi palet & *tag* pada titik kalibrasi $4{,}00\text{ m}$ Antena 3. |
+
 ---
 
 Kembali ke: [Indeks Laporan (`reports/README.md`)](../README.md) | [Dokumentasi Lapangan Utama (`field-documentation/README.md`)](../../README.md)
