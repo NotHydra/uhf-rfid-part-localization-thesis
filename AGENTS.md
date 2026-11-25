@@ -19,7 +19,7 @@
 
 - **Directory Organization & Modular Report Standard**:
   - Never introduce dated directory layers (e.g. `YYYY-MM-DD/`) directly under `field-documentation/`.
-  - Pre-Machining workshop reports reside under `reports/` partitioned into focused per-antenna/per-phase subdirectories (e.g. `reports/antena-1/`, `reports/antena-2/`, `reports/antena-3/`, `reports/evaluasi-2d/`).
+  - Pre-Machining workshop reports reside under `reports/` partitioned into focused per-antenna/per-phase subdirectories (e.g. `reports/antena-1/`, `reports/antena-2/`, `reports/antena-3/`, `reports/evaluasi-2d-diagnostik-20261124/` baseline diagnostic archive, and future `reports/evaluasi-2d/` post-recalibration validation).
   - Ad-hoc office-desk and non-workshop hardware diagnostics are quarantined strictly under [`office-experiments/`](office-experiments/AGENTS.md) and **must never** be cited in the undergraduate thesis (`2026-tugas-akhir`), merged into Pre-Machining `reports/` or `datasets/`, or treated as Pre-Machining calibration evidence.
   - Never create monolithic reports exceeding ~26 KB or transcribe raw observation tables into Markdown. Each calibration subdirectory must follow the concise modular layout:
     - `README.md` — concise summary, hardware/config metadata, summary tables, technical implications, and navigation index
@@ -53,10 +53,11 @@
   4. Generate standard 4-chart set in `charts/antena<port>_*.png`.
   5. Author the modular calibration directory under `reports/antena-<port>/` (`README.md`, `01-statistik-segmen.md`, `02-regresi-ols-final-dan-evaluasi.md`, `03-varian-model-pembanding.md`) with open inline step-by-step derivations displaying 4-decimal intermediates computed from full-precision CSV data.
   6. Update `reports/README.md` and `README.md` tables with the new report directory, datasets, charts, and model parameters.
-- When executing Phase 2 (2D Accuracy & Precision across 15 Evaluation Points):
-  1. Export multi-antenna observations into `datasets/eval_15points_raw.csv`.
-  2. Author modular evaluation reports under `reports/evaluasi-2d/`.
-  3. Update `reports/README.md` and `README.md` with Euclidean distance error ($e_k$), MAE, RMSE, and repeatability precision ($s_x, s_y$).
+- When executing Phase 2 (2D Accuracy & Precision across Evaluation Points):
+  1. Run a mandatory **pre-test 50 cm 3-tag coaxial port-swap isolation check** placing distinct test tags `~50 cm` in front of Antennas 1, 2, and 3 and verifying 1:1 `Port 1/2/3` mapping + symmetric read rates (`~6.6–7.8 Hz`) in URA4 `logcat`/PostgreSQL before recording grid data.
+  2. Export multi-antenna observations into `datasets/` (diagnostic baseline under distinct dated qualifiers; final post-recalibration run to `datasets/eval_15points_raw.csv` or approved `3×3` grid qualifier).
+  3. Author modular evaluation reports under `reports/evaluasi-2d/` (keeping diagnostic baseline runs isolated under `reports/evaluasi-2d-diagnostik-YYYYMMDD/` without claiming them as final post-recalibration validation).
+  4. Update `reports/README.md` and `README.md` with Euclidean distance error ($e_k$), MAE, RMSE, and repeatability precision ($s_x, s_y$).
 
 ## Verification
 
