@@ -111,4 +111,10 @@ Model ruang bebas menggunakan eksponen teoretis $n = 2.000$ dan jangkar $\text{R
   - *Zona Primer 1,0–2,5m* ($\text{RSSI}_0 = -74.0597$, $n = 1.0851$): $\hat{d} = 10^{(-74.0597 - (-75.7664)) / (10 \times 1.0851)} = 10^{0.1573} = 1.4365\text{ m}$ (**`1.44 m`**), galat $e = 0.3135\text{ m}$ (**`0.31 m`**).
   - *Ruang Bebas* ($\text{RSSI}_0 = -74.0291$, $n = 2.000$): $\hat{d} = 10^{(-74.0291 - (-75.7664)) / 20.0} = 10^{0.0869} = 1.2214\text{ m}$ (**`1.22 m`**), galat $e = 0.5286\text{ m}$ (**`0.53 m`**).
 
+### 4.1. Ringkasan Agregat Uji 1D Out-of-Sample (`T1–T3`) vs. Ruang Bebas
+
+- **Model A Final ($R^2 = 0{,}1421$, $n_3 = 0{,}3151$)**: $\text{MAE} = 1{,}379\text{ m}$, $\text{RMSE} = 1{,}668\text{ m}$ *(karena inversi ekstrem pada `T2 = 2,75 m` menghasilkan galat `2,36 m`, RMSE lebih buruk dibanding ruang bebas)*.
+- **Zona Dekat (`1,0–2,5 m`, $n = 1{,}0851$)**: $\text{MAE} = \mathbf{1{,}314\text{ m}}$, $\text{RMSE} = \mathbf{1{,}493\text{ m}}$.
+- **Baseline Ruang Bebas ($n = 2{,}000$, *anchor* `F1.0`)**: $\text{MAE} = 1{,}446\text{ m}$, $\text{RMSE} = 1{,}589\text{ m}$ *(galat per titik: `2,03 m`, `1,78 m`, `0,53 m`; evaluasi analitik **offline** pada dataset RSSI identik)*.
+
 ![Perbandingan Jarak Prediksi vs Aktual dan Galat Radial](../../charts/antena3_distance_prediction_and_1d_tests.png)

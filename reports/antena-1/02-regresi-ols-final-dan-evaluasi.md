@@ -107,4 +107,10 @@ Model ruang bebas menggunakan eksponen teoretis $n = 2.000$ dan jangkar $\text{R
   - *Model Final* ($\text{RSSI}_{0,1} = -71.9053$, $n_1 = 0.7885$): $\hat{d} = 10^{(-71.9053 - (-74.0780)) / (10 \times 0.7885)} = 10^{0.2756} = 1.8861\text{ m}$ (**`1.89 m`**), galat $e = |1.8861 - 3.25| = 1.3639\text{ m}$ (**`1.36 m`**).
   - *Ruang Bebas* ($\text{RSSI}_0 = -71.5395$, $n = 2.000$): $\hat{d} = 10^{(-71.5395 - (-74.0780)) / 20.0} = 10^{0.1269} = 1.3394\text{ m}$ (**`1.34 m`**), galat $e = |1.3394 - 3.25| = 1.9106\text{ m}$ (**`1.91 m`**).
 
+### 4.1. Ringkasan Agregat Uji 1D Out-of-Sample (`T1–T3`) vs. Ruang Bebas
+
+- **Model Final (OLS LDPL)**: $\text{MAE} = \mathbf{0{,}715\text{ m}}$, $\text{RMSE} = \mathbf{0{,}850\text{ m}}$ *(galat per titik: `0,41 m`, `0,37 m`, `1,36 m`)*.
+- **Baseline Ruang Bebas ($n = 2{,}000$, *anchor* `F1.0`)**: $\text{MAE} = 1{,}114\text{ m}$, $\text{RMSE} = 1{,}286\text{ m}$ *(galat per titik: `0,34 m`, `1,09 m`, `1,91 m`)*.
+- **Status Evaluasi *Offline* vs. *Live***: Perbandingan ruang bebas dijalankan secara **analitik *offline*** pada dataset RSSI mentah yang identik; pengujian *live* hanya menggunakan kurva LDPL terkalibrasi (`CALIB-PREMACHINING-FIELD-20261117`).
+
 ![Perbandingan Jarak Prediksi vs Aktual dan Galat Radial](../../charts/antena1_distance_prediction_and_1d_tests.png)
