@@ -75,6 +75,11 @@ field-documentation/
     ├── antena-3-kalibrasi-*.jpg            <- Percobaan kalibrasi Antena 3 (1; 1,5; 2; 2,5; 3; 4 m)
     ├── part-tag-carrier-setup-01.jpg       <- Pemasangan tag carrier di atas part baja
     └── uji-baca-4-tag-lantai-01..03.jpg    <- Uji sensitivitas pembacaan awal 4 tag di lantai
+office-experiments/                         <- Eksperimen meja kantor/bench (DIKECUALIKAN DARI SKRIPSI)
+├── AGENTS.md                               <- Guardrail eksklusi tesis (`NOT_FOR_THESIS`)
+├── README.md                               <- Indeks pengujian ad-hoc non-Pre-Machining
+├── 2026-11-24-ura4-port2-tag07-read-range.md
+└── datasets/                               <- Snapshot CSV telemetri uji meja kantor
 ```
 
 ---
@@ -178,3 +183,9 @@ $$\hat{d}_i = d_0 \cdot 10^{\frac{\text{RSSI}_{0,i} - \overline{\text{RSSI}}_i}{
 | **Antena 2 (Port 2)** | $1{,}00\text{ m}$ | **`-77,71 dBm`** | **`0,219`** | `0,5562` | `0,772 m` | `1,006 m` | Interferensi konstruktif pantulan lantai di $2{,}50\text{ m}$. |
 | **Antena 3 (Port 3)** | $1{,}00\text{ m}$ | **`-75,09 dBm`** | **`0,315`** | `0,1421` | `2,826 m` | `4,871 m` | Model A (6 titik bersih); pantulan konstruktif kuat pada $2{,}75\text{–}4{,}00\text{ m}$ *(zona dekat `1,0–2,5m`: $n=1{,}085, R^2=0{,}9442$)*. |
 | *Baseline* Ruang Bebas | $1{,}00\text{ m}$ | `-71,54 s.d. -77,79` | `2,000` | — | `0,906–1,255 m` | `1,168–1,562 m` | Pembanding teoritis (under-predict akibat atenuasi non-bebas). |
+
+---
+
+## 8. Eksperimen Meja Kantor / Non-Workshop (`office-experiments/`)
+
+Pengujian *ad-hoc* yang dilakukan di luar bengkel *Pre-Machining* (seperti uji jarak baca di area meja kantor) diarsipkan secara terpisah di [`office-experiments/README.md`](office-experiments/README.md) dan **dikecualikan secara ketat dari naskah Tugas Akhir (`NOT_FOR_THESIS`)** sehingga tidak tercampur dengan dataset maupun parameter kalibrasi *Pre-Machining*.
