@@ -7,7 +7,8 @@ Direktori ini menyimpan laporan analisis empiris yang terstruktur secara modular
 | [`antena-1/`](antena-1/README.md) | Kalibrasi LDPL Antena 1 (`Port 1`) | $\text{RSSI}_{0,1} = -71{,}91\text{ dBm}$, $n_1 = 0{,}788$ ($R^2 = 0{,}8644$) | [antena-1/README.md](antena-1/README.md) |
 | [`antena-2/`](antena-2/README.md) | Kalibrasi LDPL Antena 2 (`Port 2`) | $\text{RSSI}_{0,2} = -77{,}71\text{ dBm}$, $n_2 = 0{,}219$ ($R^2 = 0{,}5562$) | [antena-2/README.md](antena-2/README.md) |
 | [`antena-3/`](antena-3/README.md) | Kalibrasi LDPL Antena 3 (`Port 3`) | $\text{RSSI}_{0,3} = -75{,}09\text{ dBm}$, $n_3 = 0{,}315$ ($R^2 = 0{,}1421$) | [antena-3/README.md](antena-3/README.md) |
-| *(Direncanakan)* `evaluasi-2d/` | Pengujian Akurasi & Presisi 2D (`T01–T15`) | *Bundle 3-Antena* | — |
+| [`evaluasi-2d-diagnostik-20261124/`](evaluasi-2d-diagnostik-20261124/README.md) | Diagnostik Port & Grid 2D `3×3` (`2026-11-24`) | Arsip *baseline* (bukan validasi final): LDPL **MAE `64,045 m`** vs. Ruang Bebas **`1,481 m`** (`4` segmen 3-*port*) | [evaluasi-2d-diagnostik-20261124/README.md](evaluasi-2d-diagnostik-20261124/README.md) |
+| *(Direncanakan)* `evaluasi-2d/` | Validasi Final Akurasi & Presisi 2D | *Bundle 3-Antena Terkalibrasi Ulang* | — |
 
 ---
 Kembali ke: [Dokumentasi Lapangan Utama (`field-documentation/README.md`)](../README.md)
