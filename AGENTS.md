@@ -12,13 +12,15 @@
   - `datasets/` — immutable raw telemetry observation CSV files exported from the PostgreSQL database
   - `charts/` — high-resolution analytical plot PNG files generated from empirical datasets
   - `photos/` — site setup photography documenting physical reader, antenna, tag carrier, and floor test instrumentation
-- Direct child AGENTS.md: None. This directory operates as a flat four-folder functional evidence domain (`reports/`, `datasets/`, `charts/`, `photos/`).
+  - `office-experiments/` — informal office-desk and hardware bench diagnostics conducted outside the Pre-Machining workshop bay (**strictly excluded from the undergraduate thesis**)
+- Direct child AGENTS.md: [`office-experiments/AGENTS.md`](office-experiments/AGENTS.md). Pre-Machining workshop calibration and evaluation assets operate across the flat four-folder evidence domain (`reports/`, `datasets/`, `charts/`, `photos/`).
 
 ## Local Contracts
 
 - **Directory Organization & Modular Report Standard**:
   - Never introduce dated directory layers (e.g. `YYYY-MM-DD/`) directly under `field-documentation/`.
-  - All reports reside under `reports/` partitioned into focused per-antenna/per-phase subdirectories (e.g. `reports/antena-1/`, `reports/antena-2/`, `reports/antena-3/`, `reports/evaluasi-2d/`).
+  - Pre-Machining workshop reports reside under `reports/` partitioned into focused per-antenna/per-phase subdirectories (e.g. `reports/antena-1/`, `reports/antena-2/`, `reports/antena-3/`, `reports/evaluasi-2d/`).
+  - Ad-hoc office-desk and non-workshop hardware diagnostics are quarantined strictly under [`office-experiments/`](office-experiments/AGENTS.md) and **must never** be cited in the undergraduate thesis (`2026-tugas-akhir`), merged into Pre-Machining `reports/` or `datasets/`, or treated as Pre-Machining calibration evidence.
   - Never create monolithic reports exceeding ~26 KB or transcribe raw observation tables into Markdown. Each calibration subdirectory must follow the concise modular layout:
     - `README.md` — concise summary, hardware/config metadata, summary tables, technical implications, and navigation index
     - `01-statistik-segmen.md` — per-segment descriptive statistics & Truncated Mean step-by-step derivations
@@ -64,4 +66,5 @@
 
 ## Child DOX Index
 
-- None. Subdirectories `reports/`, `datasets/`, `charts/`, and `photos/` are owned directly by this contract.
+- [`office-experiments/AGENTS.md`](office-experiments/AGENTS.md) — non-thesis office-desk and hardware bench diagnostics explicitly excluded from Pre-Machining thesis evidence (`NOT_FOR_THESIS`)
+- Subdirectories `reports/`, `datasets/`, `charts/`, and `photos/` are owned directly by this contract.
