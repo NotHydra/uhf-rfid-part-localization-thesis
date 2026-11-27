@@ -9,13 +9,14 @@
 - This directory owns all empirical field testing artifacts for the $13.00\text{ m} \times 7.00\text{ m}$ Pre-Machining open workshop bay:
   - `README.md` — central field index, hardware summary, directory map, photo and dataset catalogs, and calibration cheat sheet
   - `RINGKASAN-ASISTENSI-DOSEN.md` — concise, visual thesis-advisor briefing digest curated strictly from verified Pre-Machining reports, charts, and setup photos
-  - `RANCANGAN-SETUP-REVISI-PROPOSED.md` — provisional post-consultation hardware revision proposal (`PROPOSED`, `27 Nov 2026`) detailing inward safe tripod geometry (`0.50 m` inset, URA4 outside at NW corner column, `3 m` Port 2 vs. `5 m` Port 1/3 cable constraints), `1.75 m` height with `30°–33°` downtilt for `z_tag ≈ 0.30 m`, top-of-part tag orientation tests, and Pak Adi's range-mapping + same-day/1-day LDPL–2D execution plan
+  - `RANCANGAN-SETUP-REVISI-PROPOSED.md` — provisional post-consultation hardware revision proposal (`PROPOSED`, `27 Nov 2026`) detailing `3.00 m × 3.00 m` inward tripod geometry (`0.50 m` margin), URA4 on the floor beneath `A2`, floor-to-pole cable routing (`3 m` Port 2 vs. `5 m` Port 1/3), `z_ant = 1.65 m` with `32°–35°` downtilt for `z_tag ≈ 0.30 m`, top-of-part tag orientation tests, 1D calibration rays (`F1.0–F3.5`), and same-day/1-day LDPL–2D execution plan
+  - `sop-pengukuran-setup-proposed/` — provisional 6-step field surveying, floor-marking, 1D LDPL calibration-ray marking (`F1.0–F3.5`), URA4 floor/cable routing, tripod alignment, and pre-test verification SOP (`README.md`, `AGENTS.md`, and 6 step illustrations under `images/`)
   - `reports/` — comprehensive markdown analytical calibration reports and 2D spatial accuracy/precision evaluations
   - `datasets/` — immutable raw telemetry observation CSV files exported from the PostgreSQL database
   - `charts/` — high-resolution analytical plot PNG files generated from empirical datasets
   - `photos/` — site setup photography documenting physical reader, antenna, tag carrier, and floor test instrumentation
   - `office-experiments/` — informal office-desk and hardware bench diagnostics conducted outside the Pre-Machining workshop bay (**strictly excluded from the undergraduate thesis**)
-- Direct child AGENTS.md: [`office-experiments/AGENTS.md`](office-experiments/AGENTS.md). Pre-Machining workshop calibration and evaluation assets operate across the flat four-folder evidence domain (`reports/`, `datasets/`, `charts/`, `photos/`).
+- Direct child AGENTS.md: [`office-experiments/AGENTS.md`](office-experiments/AGENTS.md) and [`sop-pengukuran-setup-proposed/AGENTS.md`](sop-pengukuran-setup-proposed/AGENTS.md). Pre-Machining workshop calibration and evaluation assets operate across the flat four-folder evidence domain (`reports/`, `datasets/`, `charts/`, `photos/`).
 
 ## Local Contracts
 
@@ -70,4 +71,5 @@
 ## Child DOX Index
 
 - [`office-experiments/AGENTS.md`](office-experiments/AGENTS.md) — non-thesis office-desk and hardware bench diagnostics explicitly excluded from Pre-Machining thesis evidence (`NOT_FOR_THESIS`)
+- [`sop-pengukuran-setup-proposed/AGENTS.md`](sop-pengukuran-setup-proposed/AGENTS.md) — provisional 6-step surveying, floor-marking, 1D calibration-ray marking, tripod/downtilt alignment, and pre-test isolation SOP (`PROPOSED`) with per-step illustrations
 - Subdirectories `reports/`, `datasets/`, `charts/`, and `photos/` are owned directly by this contract.
