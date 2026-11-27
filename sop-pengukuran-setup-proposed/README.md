@@ -1,0 +1,117 @@
+# SOP Sistematis Pengukuran, Penandaan Titik, Kalibrasi 1D, & Instalasi Setup *Pre-Machining* (`PROPOSED`)
+### Panduan Lapangan 6 Langkah Area `3,00×3,00 m` (URA4 Lantai Bawah `A2`, `z_ant = 1,65 m`) (`27 Nov 2026 WITA`)
+
+> [!IMPORTANT]
+> **Status Provenansi (`PROPOSED`)**: SOP ini adalah panduan teknis lapangan untuk mengeksekusi rancangan revisi di [`../RANCANGAN-SETUP-REVISI-PROPOSED.md`](../RANCANGAN-SETUP-REVISI-PROPOSED.md) (area segitiga **`L = 3,00 m`**, **URA4 di lantai bawah `A2`**, rute kabel menyusur lantai + tiang, **`z_ant = 1,65 m`**, **`z_tag ≈ 0,30 m`**, $\Delta h = 1{,}35\text{ m}$, *downtilt* **`32°–35°`**, Ant-RC05 resmi `HPBW 80° H / 70° E`). Seluruh penandaan memakai penutupan Pythagoras agar **bebas galat kumulatif meteran** pada lantai bengkel terbuka ($13{,}00\text{ m} \times 7{,}00\text{ m}$).
+
+---
+
+## 0. Persiapan di *Engineering Room* (Sebelum Turun ke *Pre-Machining*)
+
+1. **Ukur Geometri Fisik Tripod**: Bentangkan kaki tripod hingga stabil pada **`z_ant = 1,65 m`** *(tengah radome)*, lalu ukur **jari-jari bukaan kaki aktual ($r_{\text{tripod}}$)**. Dengan pusat `A2` masuk `0,70 m` dari garis kuning Barat & Utara, $r_{\text{tripod}} \le 0{,}50\text{ m}$ menyisakan *buffer* `20 cm` aman dari *forklift* *(bila $r_{\text{tripod}} > 0{,}55\text{ m}$, geser masuk seluruh koordinat seragam)*.
+2. **Alat Ukur & Kode Warna Wajib**: Dua meteran gulung (`5 m` / `10 m`), benang lurus `≥ 8 m`, *unting-unting* (*plumb bob*), *inclinometer* ponsel terkalibrasi (`0°` rata lantai), lakban pengaman kabel lantai, spidol permanen, dan **4 warna selotip/stiker berbeda** *(Kuning/Hitam = `U01–U09`; Biru = Kalibrasi `A1`; Merah = Kalibrasi `A2`; Hijau = Kalibrasi `A3`)*.
+3. **Kesiapan RF & Isolasi Tag**: Labeli kedua ujung kabel koaksial `P1 (5m)`, `P2 (3m)`, `P3 (5m)`; pastikan URA4 aktif `Port 1–3` (`Port 4` mati), **`+30,0 dBm`**, waktu **WITA** tersinkron, MQTT hijau; bawa hanya **`TAG #05`** (`E280689400004035E34544F1`) dan **3 tag cek terpisah** untuk isolasi `50 cm` *(tinggalkan `TAG #10` dan seluruh tag cadangan di ruang engineer)*.
+
+---
+
+## Langkah 1 — Penetapan Titik Nol (*Datum*) `O_NW`, Validasi Siku `90°` (`3–4–5`), & Titik URA4
+
+![Langkah 1: Penetapan Titik Nol O_NW, Validasi Siku 3-4-5, dan Titik URA4](images/step_01_datum_sumbu_dan_siku_345.png)
+
+1. **Tentukan $O_{\text{NW}} = (0{,}00;\; 7{,}00)\text{ m}$**: Ambil perpotongan **tepi dalam** garis cat kuning `9 cm` sisi Barat (`x = 0,00`) dan Utara (`y = 7,00`). Tempel lakban `+` di pojok ini.
+2. **Tarik Kaki Sumbu & Cek Pythagoras `3–4–5`**:
+   - Ukur **`3,00 m`** ke Selatan sepanjang tepi dalam Barat → tandai **Titik S `(0,00; 4,00)`**.
+   - Ukur **`4,00 m`** ke Timur sepanjang tepi dalam Utara → tandai **Titik E `(4,00; 7,00)`**.
+   - Ukur diagonal **S ↔ E**: wajib $\sqrt{3^2 + 4^2} = \mathbf{5{,}000\text{ m}}$ *(toleransi `±1,0 cm`)*. Bila meleset `> 1 cm`, bentangkan benang lurus baru dari $O_{\text{NW}}$ hingga **S ↔ E tepat `5,00 m`** dan jadikan benang itu sumbu resmi `X–Y`.
+3. **Tandai Lokasi URA4 di Lantai**: Reader URA4 akan diletakkan rata di lantai tepat di bawah **`A2 (0,70; 6,30; z = 0,00 m)`** pada Langkah 2.
+
+---
+
+## Langkah 2 — Penandaan Pusat Tripod (`A1, A2, A3`) & Validasi Penutupan Segitiga `L = 3,00 m`
+
+![Langkah 2: Penandaan Pusat Tripod A1, A2, A3, Validasi Hipotenusa 4,243 m, dan Radius Kaki](images/step_02_pusat_tripod_dan_segitiga_antena.png)
+
+1. **Tandai `A2 (Port 2) + URA4 Lantai` di `(0,70; 6,30) m`**: Ukur `0,70 m` dari tepi dalam Barat dan `0,70 m` dari tepi dalam Utara. Verifikasi jarak diagonal $O_{\text{NW}} \leftrightarrow \text{A2} = \mathbf{0{,}990\text{ m}}$ (`99,0 cm ± 0,5 cm`).
+2. **Tandai `A1 (Port 1)` di `(0,70; 3,30) m`**: Dari `A2`, ukur lurus ke Selatan sejauh **`L = 3,000 m`** dengan jarak ke garis Barat tetap `0,70 m`.
+3. **Tandai `A3 (Port 3)` di `(3,70; 6,30) m`**: Dari `A2`, ukur lurus ke Timur sejauh **`L = 3,000 m`** dengan jarak ke garis Utara tetap `0,70 m`.
+4. **Cek Hipotenusa & Arah Kaki Tripod**: Ukur langsung **`A1 ↔ A3`** → wajib $\sqrt{3{,}00^2 + 3{,}00^2} = \mathbf{4{,}243\text{ m}}$ (`±1,5 cm`). Pastikan kaki tripod tetap di dalam garis kuning dan arahkan **1 kaki pojok tripod ke luar sudut segitiga (`NW`, `SW`, `NE`)** agar bagian dalam tetap lega bagi sudut grid `U01`, `U03`, `U07`. Tempel tanda `+` **`A1`**, **`A2`**, **`A3`**.
+
+---
+
+## Langkah 3 — Penandaan Grid Uji 2D `3×3` (`U01–U09`, *Inset* `0,40 m`, `g = 1,10 m`) & *Checksum* Diagonal
+
+![Langkah 3: Penandaan Grid Uji 2D 3x3 U01-U09 dan Validasi Diagonal 3,111 m](images/step_03_grid_3x3_dan_checksum_diagonal.png)
+
+1. **Kunci 4 Sudut Kotak Grid (`2,20 × 2,20 m`)** berjarak *inset* **`0,40 m`** ke dalam dari garis `A1–A2` & `A2–A3`:
+   - **`U01 (1,10; 5,90)`**, **`U03 (3,30; 5,90)`**, **`U07 (1,10; 3,70)`**, dan **`U09 (3,30; 3,70)`** *(jarak sudut `A2→U01`, `A3→U03`, `A1→U07` = `0,566 m`)*.
+2. **Validasi Kedua Diagonal Wajib**: Ukur **`U01 ↔ U09`** dan **`U03 ↔ U07`** → keduanya wajib **`3,111 m`** (selisih `≤ 1,0 cm`).
+3. **Kunci Pusat `U05 (2,20; 4,80)`**: Perpotongan kedua benang diagonal (`1,556 m` dari tiap sudut). Verifikasi jarak **`A1–U05 = A2–U05 = A3–U05 = 2,121 m` (`±1,0 cm`)**.
+4. **Isi 4 Titik Tengah Sisi (`g = 1,10 m`)**: Tandai **`U02 (2,20; 5,90)`**, **`U04 (1,10; 4,80)`**, **`U06 (3,30; 4,80)`**, dan **`U08 (2,20; 3,70)`** di titik tengah tiap sisi kotak.
+
+---
+
+## Langkah 4 — Penandaan & Pengambilan 18 Titik Kalibrasi 1D LDPL per Antena (`F1.0–F3.5`)
+
+![Langkah 4: Penandaan Titik Kalibrasi 1D LDPL per Antena F1.0 hingga F3.5](images/step_04_titik_kalibrasi_ldpl_1d_per_antena.png)
+
+### 4.1 Cara Menandai 18 Titik Kalibrasi (`6` Titik per Antena) Bebas Benturan Tripod
+Karena **`U05 (2,20; 4,80)`** sudah divalidasi berjarak **`2,121 m`** pada azimut tepat **`0,0°` relatif** terhadap ketiga antena (**`A1 +45°`**, **`A2 -45°`**, **`A3 225°`**), cukup tarik meteran dari tanda silang `+` antena `A_i` **lurus melewati pusat `U05`** sampai **`3,50 m`** *(menyisakan **`0,743 m`** ruang aman di depan tripod lawan pada hipotenusa `4,243 m`, dan jarak antarstiker `A1` vs `A3` = **`24,3 cm`**)* serta beri **label warna per antena**:
+
+| Kode Kalibrasi | Jarak Horizontal di Meteran ($d_{xy}$) | Jarak Miring 3D $d_{3\text{D}}$ ($\Delta h = 1{,}35\text{ m}$) | Sudut Depresi ke Tag *(vs. tilt `32°`)* | Jalur `A1` *(Biru, `+45°`)* | Jalur `A2` *(Merah, `-45°`)* | Jalur `A3` *(Hijau, `225°`)* |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`F1.0`** | `1,00 m` | **`1,680 m`** | `53,5°` *(`+21,5°`)* | `(1,41; 4,01)` | `(1,41; 5,59)` | `(2,99; 5,59)` |
+| **`F1.5`** | `1,50 m` | **`2,018 m`** | `42,0°` *(`+10,0°`)* | `(1,76; 4,36)` | `(1,76; 5,24)` | `(2,64; 5,24)` |
+| **`F2.0`** | `2,00 m` | **`2,413 m`** | `34,0°` *(`+2,0°`)* | `(2,11; 4,71)` | `(2,11; 4,89)` | `(2,29; 4,89)` |
+| **`F2.5`** | `2,50 m` | **`2,841 m`** | `28,4°` *(`-3,6°`)* | `(2,47; 5,07)` | `(2,47; 4,53)` | `(1,93; 4,53)` |
+| **`F3.0`** | `3,00 m` | **`3,290 m`** | `24,2°` *(`-7,8°`)* | `(2,82; 5,42)` | `(2,82; 4,18)` | `(1,58; 4,18)` |
+| **`F3.5`** | `3,50 m` | **`3,751 m`** | `21,1°` *(`-10,9°`)* | `(3,17; 5,77)` | `(3,17; 3,83)` | `(1,23; 3,83)` |
+
+> [!TIP]
+> **Kebersihan Tanda Diagonal `A1 ↔ A3` (`4,243 m`)**: Meskipun jarak antarstiker `A1` dan `A3` sudah aman minimal **`24,3 cm`**, tetap tempel stiker **Biru (`A1-...`) di sisi kiri garis** dan stiker **Hijau (`A3-...`) di sisi kanan garis** agar saat membawa palet di lapangan tidak tertukar.
+
+### 4.2 Protokol Pengambilan Data Kalibrasi 1D LDPL (`Tahap 2` — Hari Sama / Maks. `+1 Hari`)
+1. **Jangan Ubah Posisi/Sudut Tripod Setelah `Tahap 1` Selesai**: Pastikan *downtilt*, tinggi `1,65 m`, dan orientasi `TAG #05` persis sama antara kalibrasi 1D dan uji 2D `U01–U09`.
+2. **Rekam Berurutan per Antena (`A1 → A2 → A3`)**:
+   - Letakkan palet + part baja ber-`TAG #05` berturut-turut di **`F1.0 → F1.5 → F2.0 → F2.5 → F3.0 → F3.5`**.
+   - Diamkan minimal **`60–90 detik`** per titik (target **`≥ 100` sampel**, jauh di atas $M_{\min} = 5$) dan catat jam **WITA** awal–akhir tiap titik *(pastikan konfigurasi `activeAnts` identik antara kalibrasi 1D dan uji 2D agar *duty cycle* tetap seragam)*.
+3. **Regresi 3D OLS + Evaluasi Syarat Terima**: Hitung *Truncated Mean* ($\alpha = 0{,}20$), lakukan OLS terhadap **$\log_{10}(d_{3\text{D}} / 1{,}00)$**, cek monotonitas penurunan RSSI dan $R^2$ (`≥ 0,85`) sebelum lanjut ke pengambilan data `U01–U09` pada hari yang sama.
+
+---
+
+## Langkah 5 — Instalasi Tripod (`z_ant = 1,65 m`), *Downtilt* (`32°–35°`), URA4 Lantai, & Rute Kabel
+
+![Langkah 5: Instalasi Tripod Tinggi 1,65 m, Downtilt 32-35 Derajat, dan Rute Kabel Lantai + Tiang](images/step_05_instalasi_tripod_downtilt_dan_kabel.png)
+
+1. **Sentralisasi Unting-Unting**: Gantung benang berbeban dari pusat belakang *radome* Ant-RC05 ke tanda silang `+` **`A1`**, **`A2`**, **`A3`** *(toleransi `±1,5 cm`)*.
+2. **Atur Tinggi `1,65 m` & Azimut ke `U05`**: Ukur dari lantai (`z = 0`) ke **tengah radome putih = `1,65 m` (`±1,0 cm`)**; bidik muka radome tegak lurus ke tongkat acuan di **`U05`**.
+3. **Atur *Downtilt* `32°–35°` (Target `32°–33°`)**: Tempel *inclinometer* ponsel di belakang/depan radome rata dan miringkan ke bawah hingga terbaca **`32°–33°`** *(tepat mengenai `U05` pada sudut geometris `32,5°` dengan `z_tag ≈ 0,30 m`)*. Kunci baut *pan-tilt* dengan kuat.
+4. **Pasang URA4 di Lantai Bawah `A2` & Rute Kabel Lantai + Tiang**:
+   - Letakkan **Chainway URA4** aman di atas alas isolator kering di bawah tripod **`A2 (0,70; 6,30; z = 0,00 m)`**.
+   - Sambungkan **`Port 2 (3,00 m)`** naik vertikal ke `A2` (`1,65 m`, **sisa `+1,35 m`**).
+   - Sambungkan **`Port 1 (5,00 m)`** menyusur lurus tepi lantai `A2 → A1` (`3,00 m`) lalu naik tiang (`1,65 m`) = **`4,65 m` (sisa `+0,35 m`)**, serta **`Port 3 (5,00 m)`** menyusur lurus tepi lantai `A2 → A3` (`3,00 m`) lalu naik tiang (`1,65 m`) = **`4,65 m` (sisa `+0,35 m`)**. Lakban kabel rapi di lantai agar tidak tersandung dan **tidak ada kabel menggantung di udara**.
+
+---
+
+## Langkah 6 — Penempatan *Part* & `TAG #05` (`z ≈ 0,30 m`), Uji Isolasi `50 cm`, & Urutan Eksekusi
+
+![Langkah 6: Penempatan Part dan 3 Variasi Orientasi Tag di Atas Part serta Uji Isolasi 50 cm](images/step_06_posisi_part_tag_dan_isolasi_50cm.png)
+
+1. **Selaraskan Pusat `TAG #05` di Atas `+` Lantai**: Pastikan pusat fisik tag (bukan tepi palet) tepat vertikal di atas titik `+` yang diuji dan ditaruh **di puncak paling atas & terbuka pada *part*** (`z_tag ≈ 0,30 m`, catat tinggi aktual `±1 cm`).
+2. **Wajib Uji Isolasi `50 cm` 3-Tag (`Tahap 0`)**: Letakkan 3 tag cek `50 cm` di depan `A1, A2, A3`; pastikan *logcat*/DB membaca **1:1 `Tag #1→Port 1`, `Tag #2→Port 2`, `Tag #3→Port 3`** pada laju merata `~6,6–7,8 Hz`, lalu **singkirkan ketiga tag cek & `TAG #10` jauh ke luar bay** agar hanya `TAG #05` yang terbaca.
+3. **Urutan Lapangan Final**: **`Tahap 1`** (uji 3 orientasi tag `0° / 30°–45° / 90°` di `U05` & `U07`, verifikasi keterbacaan `U01–U09` dan `F1.0–F3.5`, lalu kunci orientasi/sudut) → **`Tahap 2` di hari sama / maks. `+1 hari`** (ambil 18 titik kalibrasi 1D **`F1.0–F3.5`** pada Langkah 4 + ambil 9 titik grid 2D **`U01–U09`** masing-masing `2,5–3 menit` tanpa mengubah posisi tripod di antara keduanya).
+
+---
+
+## Ringkasan Cepat Tabel *Checksum* Lapangan
+
+| Pemeriksaan Geometri & Kalibrasi | Titik / Objek yang Diukur | Nilai Target Wajib | Toleransi | Cek |
+| :--- | :--- | :---: | :---: | :---: |
+| Siku Pojok `3–4–5` | `S (0,00; 4,00)` ↔ `E (4,00; 7,00)` | **`5,000 m`** | `±1,0 cm` | `[ ]` |
+| Offset Pojok `A2` & URA4 | `O_NW (0,00; 7,00)` ↔ `A2 (0,70; 6,30)` | **`0,990 m`** | `±0,5 cm` | `[ ]` |
+| Segitiga Antena (`L` & Hipotenusa) | `A1↔A2 = A2↔A3` dan `A1↔A3` | **`3,000 m` / `4,243 m`** | `±1,0 / ±1,5 cm` | `[ ]` |
+| Diagonal Kotak Grid `3×3` | `U01 ↔ U09` dan `U03 ↔ U07` | **`3,111 m`** | `±1,0 cm` | `[ ]` |
+| Simetri Pusat `U05` | `A1–U05`, `A2–U05`, `A3–U05` | **`2,121 m`** | `±1,0 cm` | `[ ]` |
+| Stiker Kalibrasi 1D (`F1.0–F3.5`) | Sumbu `A_i → U05` (warna terpisah `A1/A3`) | **`1,00–3,50 m`** (`d_3D 1,68–3,75 m`) | `±1,0 cm` | `[ ]` |
+| Tinggi, *Downtilt*, & `z_tag` | Tengah radome `A1–A3` / puncak *part* | **`1,65 m` / `32°–35°` / `0,30 m`** | `±1 cm / ±1°` | `[ ]` |
+| Kabel Lantai + Tiang (`0` Udara) | `A2→A1` & `A2→A3` (`5 m`), `A2` (`3 m`) | **`4,65 m (+0,35 m)` / `1,65 m (+1,35 m)`** | Bebas tegang | `[ ]` |
+| Isolasi 3-Tag `50 cm` & Spektrum | `P1 ↔ A1`, `P2 ↔ A2`, `P3 ↔ A3` | **1:1 (`~6,6–7,8 Hz`), hanya `TAG #05`** | `0` *swap* | `[ ]` |
