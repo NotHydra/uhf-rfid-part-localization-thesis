@@ -4,7 +4,7 @@
 Dokumentasi ini memuat seluruh data telemetri mentah, laporan analisis statistik, grafik peluruhan daya (*path loss*), foto instrumen fisik, dan model empiris Log-Distance Path Loss (LDPL) hasil pengujian langsung di bengkel *Pre-Machining* PT Komatsu Remanufacturing Asia (PT KRA).
 
 > [!TIP]
-> **Ringkasan Asistensi & Usulan Revisi**: Untuk penyampaian ringkas beserta grafik/foto inti saat bimbingan skripsi, lihat [`RINGKASAN-ASISTENSI-DOSEN.md`](RINGKASAN-ASISTENSI-DOSEN.md). Untuk usulan rancangan setup revisi pasca-arahan pembimbing 26 November (`PROPOSED`: *inward safe triangle*, `z_ant = 1,75 m`, *downtilt* `30°–33°` untuk `z_tag ≈ 0,30 m`, batas kabel `3 m` vs `5 m`), lihat [`RANCANGAN-SETUP-REVISI-PROPOSED.md`](RANCANGAN-SETUP-REVISI-PROPOSED.md).
+> **Ringkasan Asistensi & Usulan Revisi**: Untuk penyampaian ringkas beserta grafik/foto inti saat bimbingan skripsi, lihat [`RINGKASAN-ASISTENSI-DOSEN.md`](RINGKASAN-ASISTENSI-DOSEN.md). Untuk usulan rancangan setup revisi pasca-arahan pembimbing 26 November (`PROPOSED`: area `3,00×3,00 m`, URA4 di lantai bawah `A2`, `z_ant = 1,65 m`, *downtilt* `32°–35°` untuk `z_tag ≈ 0,30 m`, rute kabel lantai–tiang `3 m` vs `5 m`), lihat [`RANCANGAN-SETUP-REVISI-PROPOSED.md`](RANCANGAN-SETUP-REVISI-PROPOSED.md) beserta SOP pengukuran, penandaan grid, & titik kalibrasi 1D (6 langkah berilustrasi) di [`sop-pengukuran-setup-proposed/README.md`](sop-pengukuran-setup-proposed/README.md).
 
 ---
 
@@ -39,6 +39,10 @@ field-documentation/
 ├── AGENTS.md                               <- Kontrak kerja DOX lokal & integritas data
 ├── README.md                               <- Panduan utama & indeks navigasi ini
 ├── RANCANGAN-SETUP-REVISI-PROPOSED.md      <- Usulan rancangan revisi setup (PROPOSED, 27 Nov 2026)
+├── sop-pengukuran-setup-proposed/          <- SOP 6 langkah pengukuran, penandaan, kalibrasi 1D, & ilustrasi (PROPOSED)
+│   ├── AGENTS.md                           <- Kontrak DOX lokal SOP pengukuran
+│   ├── README.md                           <- Panduan step-by-step (Langkah 1–6) & tabel checksum
+│   └── images/                             <- 6 ilustrasi skematik resolusi tinggi (step_01..step_06)
 ├── RINGKASAN-ASISTENSI-DOSEN.md            <- Ringkasan eksekutif & visual inti untuk bimbingan TA
 ├── reports/                                <- Laporan analisis modular per antena & tahap
 │   ├── README.md
@@ -142,7 +146,7 @@ Seluruh data diekspor langsung dari tabel `rfid_raw_observations` basis data Pos
 | [asistensi_01_kalibrasi_1d_ringkas.png](charts/asistensi_01_kalibrasi_1d_ringkas.png) | 242 KB | 3 Antena | Grafik ringkas kalibrasi 1D (`Antena 1–3`) untuk presentasi asistensi dosen pembimbing. |
 | [asistensi_02_layout_grid_3x3.png](charts/asistensi_02_layout_grid_3x3.png) | 207 KB | 3 Antena | Peta ringkas zona aman `3×3`, jalur *forklift*, dan status keterbacaan `T01–T09` untuk asistensi. |
 | [asistensi_03_perbandingan_galat_2d.png](charts/asistensi_03_perbandingan_galat_2d.png) | 251 KB | 3 Antena | Peta posisi (Ruang Bebas & LDPL terkalibrasi) serta grafik galat 2D untuk asistensi. |
-| [setup_revisi_proposed_20261127.png](charts/setup_revisi_proposed_20261127.png) | 631 KB | 3 Antena | Cetak biru usulan revisi (`PROPOSED`): *inward triangle*, URA4 di luar area, `z = 1,75 m`, *downtilt* `30°–33°` (`z_tag ≈ 0,30 m`). |
+| [setup_revisi_proposed_20261127.png](charts/setup_revisi_proposed_20261127.png) | 612 KB | 3 Antena | Cetak biru usulan revisi (`PROPOSED`): `3,00×3,00 m`, URA4 lantai bawah `A2`, `z = 1,65 m`, *downtilt* `32°–35°` (`z_tag ≈ 0,30 m`). |
 
 ---
 
