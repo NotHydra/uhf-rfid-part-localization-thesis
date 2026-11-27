@@ -8,6 +8,7 @@
 
 - This directory owns all empirical field testing artifacts for the $13.00\text{ m} \times 7.00\text{ m}$ Pre-Machining open workshop bay:
   - `README.md` — central field index, hardware summary, directory map, photo and dataset catalogs, and calibration cheat sheet
+  - `RINGKASAN-ASISTENSI-DOSEN.md` — concise, visual thesis-advisor briefing digest curated strictly from verified Pre-Machining reports, charts, and setup photos
   - `reports/` — comprehensive markdown analytical calibration reports and 2D spatial accuracy/precision evaluations
   - `datasets/` — immutable raw telemetry observation CSV files exported from the PostgreSQL database
   - `charts/` — high-resolution analytical plot PNG files generated from empirical datasets

@@ -3,6 +3,9 @@
 
 Dokumentasi ini memuat seluruh data telemetri mentah, laporan analisis statistik, grafik peluruhan daya (*path loss*), foto instrumen fisik, dan model empiris Log-Distance Path Loss (LDPL) hasil pengujian langsung di bengkel *Pre-Machining* PT Komatsu Remanufacturing Asia (PT KRA).
 
+> [!TIP]
+> **Ringkasan Asistensi Dosen**: Untuk penyampaian ringkas beserta grafik/foto inti saat bimbingan skripsi, lihat [`RINGKASAN-ASISTENSI-DOSEN.md`](RINGKASAN-ASISTENSI-DOSEN.md).
+
 ---
 
 ## 1. Arsitektur & Parameter Fisik Lapangan
@@ -35,6 +38,7 @@ Direktori `field-documentation/` dikelompokkan secara terstruktur ke dalam 4 sub
 field-documentation/
 ├── AGENTS.md                               <- Kontrak kerja DOX lokal & integritas data
 ├── README.md                               <- Panduan utama & indeks navigasi ini
+├── RINGKASAN-ASISTENSI-DOSEN.md            <- Ringkasan eksekutif & visual inti untuk bimbingan TA
 ├── reports/                                <- Laporan analisis modular per antena & tahap
 │   ├── README.md
 │   ├── antena-1/                           <- Hub & 3 modul analisis (<26 KB); raw data eksklusif di datasets/
@@ -56,6 +60,7 @@ field-documentation/
 │   └── raw_eval2d_diagnostik_20261124_1445_1721_wita_pretest_all_epcs.csv
 ├── charts/                                 <- Grafik visualisasi analitis resolusi tinggi (*.png)
 │   ├── antena1_*.png / antena2_*.png / antena3_*.png  <- Set 4 grafik per antena (12 file PNG)
+│   ├── asistensi_01..03_*.png                         <- 3 grafik ringkas untuk presentasi asistensi dosen
 │   ├── eval2d_diagnostik_20261124_grid_3x3.png
 │   ├── eval2d_diagnostik_20261124_timeline_rssi.png
 │   └── eval2d_diagnostik_20261124_lls_vs_freespace.png
@@ -132,6 +137,9 @@ Seluruh data diekspor langsung dari tabel `rfid_raw_observations` basis data Pos
 | [eval2d_diagnostik_20261124_grid_3x3.png](charts/eval2d_diagnostik_20261124_grid_3x3.png) | 406 KB | 3 Antena | Tata letak optimal grid 9 titik simetris `3×3` ($g=1{,}20\text{ m}$) dalam zona observasi `3,40×3,40 m`. |
 | [eval2d_diagnostik_20261124_timeline_rssi.png](charts/eval2d_diagnostik_20261124_timeline_rssi.png) | 578 KB | 3 Antena | *Timeline* `7.646` observasi RSSI mentah `TAG #05` (`Port 1–3`) sepanjang `T01–T09` (`24 Nov 2026`). |
 | [eval2d_diagnostik_20261124_lls_vs_freespace.png](charts/eval2d_diagnostik_20261124_lls_vs_freespace.png) | 294 KB | 3 Antena | Peta LLS 2D *offline* & grafik logaritmik $e_k$ (`LDPL MAE 64,045 m` vs. `Ruang Bebas MAE 1,481 m`). |
+| [asistensi_01_kalibrasi_1d_ringkas.png](charts/asistensi_01_kalibrasi_1d_ringkas.png) | 242 KB | 3 Antena | Grafik ringkas kalibrasi 1D (`Antena 1–3`) untuk presentasi asistensi dosen pembimbing. |
+| [asistensi_02_layout_grid_3x3.png](charts/asistensi_02_layout_grid_3x3.png) | 207 KB | 3 Antena | Peta ringkas zona aman `3×3`, jalur *forklift*, dan status keterbacaan `T01–T09` untuk asistensi. |
+| [asistensi_03_perbandingan_galat_2d.png](charts/asistensi_03_perbandingan_galat_2d.png) | 251 KB | 3 Antena | Peta posisi (Ruang Bebas & LDPL terkalibrasi) serta grafik galat 2D untuk asistensi. |
 
 ---
 
