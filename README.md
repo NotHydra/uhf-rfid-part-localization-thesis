@@ -4,7 +4,7 @@
 Dokumentasi ini memuat seluruh data telemetri mentah, laporan analisis statistik, grafik peluruhan daya (*path loss*), foto instrumen fisik, dan model empiris Log-Distance Path Loss (LDPL) hasil pengujian langsung di bengkel *Pre-Machining* PT Komatsu Remanufacturing Asia (PT KRA).
 
 > [!TIP]
-> **Ringkasan Asistensi Dosen**: Untuk penyampaian ringkas beserta grafik/foto inti saat bimbingan skripsi, lihat [`RINGKASAN-ASISTENSI-DOSEN.md`](RINGKASAN-ASISTENSI-DOSEN.md).
+> **Ringkasan Asistensi & Usulan Revisi**: Untuk penyampaian ringkas beserta grafik/foto inti saat bimbingan skripsi, lihat [`RINGKASAN-ASISTENSI-DOSEN.md`](RINGKASAN-ASISTENSI-DOSEN.md). Untuk usulan rancangan setup revisi pasca-arahan pembimbing 26 November (`PROPOSED`: *inward safe triangle*, `z_ant = 1,75 m`, *downtilt* `30°–33°` untuk `z_tag ≈ 0,30 m`, batas kabel `3 m` vs `5 m`), lihat [`RANCANGAN-SETUP-REVISI-PROPOSED.md`](RANCANGAN-SETUP-REVISI-PROPOSED.md).
 
 ---
 
@@ -17,7 +17,7 @@ Pengujian lapangan ini mengimplementasikan **Profile A (Undergraduate Thesis / T
   - Daya RF: $30{,}0\text{ dBm}$ (maksimum regulasi Indonesia / ETSI/FCC).
   - Parameter Gen2: Sesi S1, *Dynamic* Q-value = 4, *Inventory Scan Interval* = 100 ms.
   - Antarmuka Jaringan: Tailscale VPN (`ip-lokal-ura4`) via Wi-Fi internal, MQTT 5 mTLS ke Mosquitto (`mqtt-broker-internal:8883`).
-- **Antena Pembaca**: 3 unit Chainway Ant-RC05 (5 dBi RHCP, *beamwidth* $\approx 70^\circ \times 70^\circ$) terpasang pada tiang perimeter/kolom baja barat laut:
+- **Antena Pembaca**: 3 unit Chainway Ant-RC05 (5 dBi RHCP, *beamwidth* resmi $80^\circ\text{ H} \times 70^\circ\text{ E}$) terpasang pada tiang perimeter/kolom baja barat laut:
   - Kabel: Koaksial *low-loss* $5\text{ m}$ ($L_{\text{cable}} = 5\text{ m}$) pada setiap port.
   - Elevasi Antena: $z_{\text{ant}} = 0{,}60\text{ m}$ seragam.
   - Segitiga Geometri Antena: Siku-siku sama kaki dengan panjang sisi siku-siku $L = 3{,}40\text{ m}$:
@@ -38,6 +38,7 @@ Direktori `field-documentation/` dikelompokkan secara terstruktur ke dalam 4 sub
 field-documentation/
 ├── AGENTS.md                               <- Kontrak kerja DOX lokal & integritas data
 ├── README.md                               <- Panduan utama & indeks navigasi ini
+├── RANCANGAN-SETUP-REVISI-PROPOSED.md      <- Usulan rancangan revisi setup (PROPOSED, 27 Nov 2026)
 ├── RINGKASAN-ASISTENSI-DOSEN.md            <- Ringkasan eksekutif & visual inti untuk bimbingan TA
 ├── reports/                                <- Laporan analisis modular per antena & tahap
 │   ├── README.md
@@ -63,7 +64,8 @@ field-documentation/
 │   ├── asistensi_01..03_*.png                         <- 3 grafik ringkas untuk presentasi asistensi dosen
 │   ├── eval2d_diagnostik_20261124_grid_3x3.png
 │   ├── eval2d_diagnostik_20261124_timeline_rssi.png
-│   └── eval2d_diagnostik_20261124_lls_vs_freespace.png
+│   ├── eval2d_diagnostik_20261124_lls_vs_freespace.png
+│   └── setup_revisi_proposed_20261127.png             <- Denah 2D aman & tampak samping Z usulan revisi (27 Nov)
 └── photos/                                 <- Foto instrumen, penandaan titik, & dokumentasi kalibrasi (49 file *.jpg)
     ├── antena-1-setup-01..03.jpg           <- Setup fisik Antena 1 (Port 1)
     ├── antena-1-penandaan-*.jpg            <- Penandaan meteran lantai Antena 1 (1; 1,5; 2; 3; 4; 6 m)
@@ -140,6 +142,7 @@ Seluruh data diekspor langsung dari tabel `rfid_raw_observations` basis data Pos
 | [asistensi_01_kalibrasi_1d_ringkas.png](charts/asistensi_01_kalibrasi_1d_ringkas.png) | 242 KB | 3 Antena | Grafik ringkas kalibrasi 1D (`Antena 1–3`) untuk presentasi asistensi dosen pembimbing. |
 | [asistensi_02_layout_grid_3x3.png](charts/asistensi_02_layout_grid_3x3.png) | 207 KB | 3 Antena | Peta ringkas zona aman `3×3`, jalur *forklift*, dan status keterbacaan `T01–T09` untuk asistensi. |
 | [asistensi_03_perbandingan_galat_2d.png](charts/asistensi_03_perbandingan_galat_2d.png) | 251 KB | 3 Antena | Peta posisi (Ruang Bebas & LDPL terkalibrasi) serta grafik galat 2D untuk asistensi. |
+| [setup_revisi_proposed_20261127.png](charts/setup_revisi_proposed_20261127.png) | 631 KB | 3 Antena | Cetak biru usulan revisi (`PROPOSED`): *inward triangle*, URA4 di luar area, `z = 1,75 m`, *downtilt* `30°–33°` (`z_tag ≈ 0,30 m`). |
 
 ---
 

@@ -9,6 +9,7 @@
 - This directory owns all empirical field testing artifacts for the $13.00\text{ m} \times 7.00\text{ m}$ Pre-Machining open workshop bay:
   - `README.md` — central field index, hardware summary, directory map, photo and dataset catalogs, and calibration cheat sheet
   - `RINGKASAN-ASISTENSI-DOSEN.md` — concise, visual thesis-advisor briefing digest curated strictly from verified Pre-Machining reports, charts, and setup photos
+  - `RANCANGAN-SETUP-REVISI-PROPOSED.md` — provisional post-consultation hardware revision proposal (`PROPOSED`, `27 Nov 2026`) detailing inward safe tripod geometry (`0.50 m` inset, URA4 outside at NW corner column, `3 m` Port 2 vs. `5 m` Port 1/3 cable constraints), `1.75 m` height with `30°–33°` downtilt for `z_tag ≈ 0.30 m`, top-of-part tag orientation tests, and Pak Adi's range-mapping + same-day/1-day LDPL–2D execution plan
   - `reports/` — comprehensive markdown analytical calibration reports and 2D spatial accuracy/precision evaluations
   - `datasets/` — immutable raw telemetry observation CSV files exported from the PostgreSQL database
   - `charts/` — high-resolution analytical plot PNG files generated from empirical datasets
