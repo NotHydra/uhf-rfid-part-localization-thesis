@@ -115,6 +115,7 @@ When KRA Traceability information was consumed, also record the consulted upstre
 - **Academic Proposal Phase Boundary**:
   - Adheres to the ITK 2025 Project scheme (`guide/Template_Laporan_TA_2025_PROYEK_FIX.md`). The current phase in this repository is strictly bounded to drafting and verifying the Proposal manuscript (Chapters 1, 2, and 3).
   - Partner Identity: **PT Komatsu Remanufacturing Asia** across the thesis title and manuscript text; unavailable quantitative business statistics are stated as `tidak disajikan dalam penelitian ini`.
+  - **Deferred Post-Field Synchronization Reminder (`After 1–3 Dec 2026`)**: By author decision (`28 Nov 2026`), edits to `proposal/` and new `reference/citation/` additions (removing the cancelled `20/50/100` multi-tag density test, adopting the approved `9`-point `3×3` safe-zone grid, and reconciling final validated antenna/downtilt/cable/3D-LDPL hardware geometry) are deferred until the clean `1–3 Dec 2026` field campaign finishes. Execute the full checklist in [`proposal/AGENTS.md`](proposal/AGENTS.md#deferred-post-field-synchronization-backlog-after-13-dec-2026) once `1–3 Dec` results are verified.
 
 <a id="design-evidence-status"></a>
 <a id="open-workshop-layout"></a>
