@@ -49,8 +49,9 @@ field-documentation/
 │   ├── antena-1/                           <- Hub & 3 modul analisis (<26 KB); raw data eksklusif di datasets/
 │   ├── antena-2/                           <- Hub & 3 modul analisis (<15 KB); raw data eksklusif di datasets/
 │   ├── antena-3/                           <- Hub & 3 modul analisis (<21 KB); raw data eksklusif di datasets/
-│   └── evaluasi-2d-diagnostik-20261124/    <- Arsip diagnostik port, OOM ingress & grid 3×3 (24 Nov 2026)
-├── datasets/                               <- Dataset mentah telemetri RFID (*.csv)
+│   ├── evaluasi-2d-diagnostik-20261124/    <- Arsip diagnostik port, OOM ingress & grid 3×3 (24 Nov 2026)
+│   └── evaluasi-2d-diagnostik-20261127/    <- Arsip diagnostik tripod TAG #04 & safety-net T01–T09 (27 Nov 2026)
+├── datasets/                               <- Dataset mentah & riwayat telemetri RFID (*.csv)
 │   ├── raw_antena1_full_timeline_1255_1502_wita.csv
 │   ├── raw_antena1_experiment_segments.csv
 │   ├── raw_antena1_transition_only.csv
@@ -62,30 +63,22 @@ field-documentation/
 │   ├── raw_antena3_transition_only.csv
 │   ├── raw_eval2d_diagnostik_20261124_1722_1745_wita_tag05.csv
 │   ├── raw_eval2d_diagnostik_20261124_1722_1745_wita_all_epcs.csv
-│   └── raw_eval2d_diagnostik_20261124_1445_1721_wita_pretest_all_epcs.csv
+│   ├── raw_eval2d_diagnostik_20261124_1445_1721_wita_pretest_all_epcs.csv
+│   └── ..._diagnostik_20261127_1440_1700_wita_*.csv  <- 4 CSV sesi 27 Nov (tag04, tag05, all_epcs, hist)
 ├── charts/                                 <- Grafik visualisasi analitis resolusi tinggi (*.png)
 │   ├── antena1_*.png / antena2_*.png / antena3_*.png  <- Set 4 grafik per antena (12 file PNG)
 │   ├── asistensi_01..03_*.png                         <- 3 grafik ringkas untuk presentasi asistensi dosen
-│   ├── eval2d_diagnostik_20261124_grid_3x3.png
-│   ├── eval2d_diagnostik_20261124_timeline_rssi.png
-│   ├── eval2d_diagnostik_20261124_lls_vs_freespace.png
+│   ├── eval2d_diagnostik_20261124_*.png               <- 3 grafik diagnostik 24 Nov 2026
+│   ├── eval2d_diagnostik_20261127_*.png               <- 3 grafik diagnostik tripod & part 27 Nov 2026
 │   └── setup_revisi_proposed_20261127.png             <- Denah 2D aman & tampak samping Z usulan revisi (27 Nov)
-└── photos/                                 <- Foto instrumen, penandaan titik, & dokumentasi kalibrasi (49 file *.jpg)
-    ├── antena-1-setup-01..03.jpg           <- Setup fisik Antena 1 (Port 1)
-    ├── antena-1-penandaan-*.jpg            <- Penandaan meteran lantai Antena 1 (1; 1,5; 2; 3; 4; 6 m)
-    ├── antena-1-kalibrasi-*.jpg            <- Percobaan kalibrasi Antena 1 (1; 1,5; 2; 2,5; 3; 4 m)
-    ├── antena-2-setup-01..03.jpg           <- Setup fisik Antena 2 (Port 2)
-    ├── antena-2-penandaan-*.jpg            <- Penandaan meteran lantai Antena 2 (1; 1,5; 2; 2,5; 3; 4 m)
-    ├── antena-2-kalibrasi-*.jpg            <- Percobaan kalibrasi Antena 2 (1; 1,5; 2; 2,5; 3; 4 m)
-    ├── antena-3-setup-01..03.jpg           <- Setup fisik Antena 3 (Port 3)
-    ├── antena-3-penandaan-*.jpg            <- Penandaan meteran lantai Antena 3 (1; 1,5; 2; 2,5; 3; 4 m)
-    ├── antena-3-kalibrasi-*.jpg            <- Percobaan kalibrasi Antena 3 (1; 1,5; 2; 2,5; 3; 4 m)
+└── photos/                                 <- Foto instrumen, penandaan, & kalibrasi (49 file *.jpg)
+    ├── antena-1..3-setup-01..03.jpg        <- Setup fisik Antena 1–3, konektor, & segitiga L = 3,40 m
+    ├── antena-1..3-penandaan-*.jpg         <- Penandaan meteran lantai kalibrasi Antena 1–3
+    ├── antena-1..3-kalibrasi-*.jpg         <- Uji penempatan titik kalibrasi Antena 1–3
     ├── part-tag-carrier-setup-01.jpg       <- Pemasangan tag carrier di atas part baja
     └── uji-baca-4-tag-lantai-01..03.jpg    <- Uji sensitivitas pembacaan awal 4 tag di lantai
-office-experiments/                         <- Eksperimen meja kantor/bench (DIKECUALIKAN DARI SKRIPSI)
-├── AGENTS.md                               <- Guardrail eksklusi tesis (`NOT_FOR_THESIS`)
-├── README.md                               <- Indeks pengujian ad-hoc non-Pre-Machining
-├── 2026-11-24-ura4-port2-tag07-read-range.md
+office-experiments/                         <- Eksperimen meja kantor/bench (NOT_FOR_THESIS)
+├── AGENTS.md / README.md / *.md            <- Guardrail eksklusi & indeks pengujian non-Pre-Machining
 └── datasets/                               <- Snapshot CSV telemetri uji meja kantor
 ```
 
@@ -99,6 +92,7 @@ office-experiments/                         <- Eksperimen meja kantor/bench (DIK
 | [antena-2/README.md](reports/antena-2/README.md) | Antena 2 (`Port 2`) | 6 titik (`1,00–4,00 m`) | 1.109 sampel (dari 3.122 total) | $\text{RSSI}_{0,2} = -77{,}71\text{ dBm}$<br>$n_2 = 0{,}219$ | $R^2 = 0{,}5562$<br>$\text{MAE} = 0{,}772\text{ m}$<br>$\text{RMSE} = 1{,}006\text{ m}$ | **FINAL** |
 | [antena-3/README.md](reports/antena-3/README.md) | Antena 3 (`Port 3`) | 6 titik (`1,00–4,00 m`) + 3 uji 1D (`T1–T3`) | 23.091 sampel bersih (dari 94.968 total) | $\text{RSSI}_{0,3} = -75{,}09\text{ dBm}$<br>$n_3 = 0{,}315$ *(Model A)* | $R^2 = 0{,}1421$<br>$\text{MAE} = 2{,}826\text{ m}$<br>$\text{RMSE} = 4{,}871\text{ m}$ | **FINAL** |
 | [evaluasi-2d-diagnostik-20261124/README.md](reports/evaluasi-2d-diagnostik-20261124/README.md) | Diagnostik Port & Grid 2D `3×3` (`24 Nov`) | 9 titik grid `3×3` (`3,40×3,40 m`, `T01–T09`) | 7.646 baris `TAG #05` (`4` segmen 3-*port*) | `CALIB-PREMACHINING-FIELD-20261117` vs. Ruang Bebas | LDPL MAE `64,045 m` / Free-Space **`1,481 m`** | **DIAGNOSTIK** |
+| [evaluasi-2d-diagnostik-20261127/README.md](reports/evaluasi-2d-diagnostik-20261127/README.md) | Diagnostik Tripod & `T01–T09` *Part* (`27 Nov`) | 6 titik tripod `TAG #04` + 9 titik `TAG #05` (`5 mnt T05`) | 75.229 *raw* sesi sore (`4` segmen 3-*port*) | `CALIB-PREMACHINING-FIELD-20261117` vs. Ruang Bebas | LDPL MAE `10,662 m` (`T04: 1,972 m`) / RB **`1,464 m`** | **DIAGNOSTIK** |
 | *(Mendatang)* `evaluasi-2d/README.md` | Validasi Final 2D | Grid `3×3` / `15` titik | 2,5–3 mnt / titik | *Bundle 3-Antena Terkalibrasi Ulang* | Galat Euklides ($e_k$), MAE, RMSE, Presisi ($s_x, s_y$) | *Direncanakan* |
 
 ---
@@ -121,6 +115,10 @@ Seluruh data diekspor langsung dari tabel `rfid_raw_observations` basis data Pos
 | [raw_eval2d_diagnostik_20261124_1722_1745_wita_tag05.csv](datasets/raw_eval2d_diagnostik_20261124_1722_1745_wita_tag05.csv) | 872 KB | 7.646 baris | `17:22:09–17:45:30` | Rekaman target `TAG #05` (`24 Nov 2026`) selama eksekusi diagnostik 9 titik `T01–T09`. |
 | [raw_eval2d_diagnostik_20261124_1722_1745_wita_all_epcs.csv](datasets/raw_eval2d_diagnostik_20261124_1722_1745_wita_all_epcs.csv) | 1,18 MB | 10.365 baris | `17:22:09–17:45:30` | Gabungan `TAG #05` (`7.646`) dan *background* `TAG #10` (`2.719` baris, mayoritas Port 3). |
 | [raw_eval2d_diagnostik_20261124_1445_1721_wita_pretest_all_epcs.csv](datasets/raw_eval2d_diagnostik_20261124_1445_1721_wita_pretest_all_epcs.csv) | 20,35 MB | 178.502 baris | `14:45:00–17:21:59` | Telemetri prapengujian: isolasi `50 cm`, tukar kabel `P1↔P3`, dan pelacakan `TAG #04`. |
+| [raw_eval2d_diagnostik_20261127_1440_1700_wita_tag04_tripod.csv](datasets/raw_eval2d_diagnostik_20261127_1440_1700_wita_tag04_tripod.csv) | 5,89 MB | 50.804 baris | `14:40:00–17:00:00` | Uji diagnostik ketinggian tripod `TAG #04` (`z ≈ 0,60 m`) pada `27 Nov 2026`. |
+| [raw_eval2d_diagnostik_20261127_1440_1700_wita_tag05_part.csv](datasets/raw_eval2d_diagnostik_20261127_1440_1700_wita_tag05_part.csv) | 2,20 MB | 18.980 baris | `14:40:00–17:00:00` | Rekaman *safety-net* `TAG #05` *part* logam `T01–T09` dan tahan statis `5 mnt T05`. |
+| [raw_eval2d_diagnostik_20261127_1440_1700_wita_all_epcs.csv](datasets/raw_eval2d_diagnostik_20261127_1440_1700_wita_all_epcs.csv) | 8,73 MB | 75.229 baris | `14:40:00–17:00:00` | Gabungan seluruh 9 EPC aktif sesi sore `27 Nov` (termasuk `3.604` `TAG #10`). |
+| [hist_eval2d_diagnostik_20261127_1440_1700_wita_all_epcs.csv](datasets/hist_eval2d_diagnostik_20261127_1440_1700_wita_all_epcs.csv) | 2,70 MB | 13.307 baris | `14:40:00–17:00:00` | Riwayat inferensi koordinat PostgreSQL sesi sore (`4.633 CURRENT` / `8.658 FAILED`). |
 
 ---
 
@@ -128,21 +126,24 @@ Seluruh data diekspor langsung dari tabel `rfid_raw_observations` basis data Pos
 
 | File Grafik | Ukuran | Antena | Tipe Visualisasi & Analisis |
 | :--- | :---: | :---: | :--- |
-| [antena1_full_timeline_rssi.png](charts/antena1_full_timeline_rssi.png) | 186 KB | Antena 1 | *Scatter plot* & *shading timeline* kontinu 38.447 baris telemetri Port 1 (`12:55–15:02 WITA`). |
-| [antena1_raw_rssi_boxplot_and_trimming.png](charts/antena1_raw_rssi_boxplot_and_trimming.png) | 105 KB | Antena 1 | *Boxplot* sebaran RSSI mentah, batas pemotongan $\alpha=0{,}20$, dan *truncated mean* 19 segmen. |
-| [antena1_ldpl_regression_comparison.png](charts/antena1_ldpl_regression_comparison.png) | 198 KB | Antena 1 | Fitting OLS LDPL vs $\log_{10}(d/d_0)$ serta perbandingan kurva peluruhan fisik terhadap ruang bebas. |
-| [antena1_distance_prediction_and_1d_tests.png](charts/antena1_distance_prediction_and_1d_tests.png) | 147 KB | Antena 1 | Evaluasi galat prediksi jarak in-sample 6 titik dan uji validasi 1D out-of-sample (`T1–T3`). |
-| [antena2_full_timeline_rssi.png](charts/antena2_full_timeline_rssi.png) | 141 KB | Antena 2 | *Scatter plot* & *shading timeline* kontinu 3.122 baris telemetri Port 2 (`16:18–17:02 WITA`). |
-| [antena2_raw_rssi_boxplot_and_trimming.png](charts/antena2_raw_rssi_boxplot_and_trimming.png) | 75 KB | Antena 2 | *Boxplot* sebaran RSSI mentah, fase settling, insiden putus daya URA4, dan *truncated mean*. |
-| [antena2_ldpl_regression_comparison.png](charts/antena2_ldpl_regression_comparison.png) | 155 KB | Antena 2 | Fitting OLS LDPL Antena 2, visualisasi anomali pantulan konstruktif $2{,}50\text{ m}$, dan model komparasi. |
-| [antena2_distance_prediction_and_1d_tests.png](charts/antena2_distance_prediction_and_1d_tests.png) | 120 KB | Antena 2 | Rekonstruksi jarak prediksi in-sample 6 titik dan perbandingan galat absolut vs ruang bebas. |
-| [antena3_full_timeline_rssi.png](charts/antena3_full_timeline_rssi.png) | 263 KB | Antena 3 | Timeline kontinu 10-detik 94.968 baris Port 3 (`14:36–16:32 WITA`) mencakup `PRE_OUTAGE`, `F1.0–F4.0`, dan `T1–T3`. |
-| [antena3_raw_rssi_boxplot_and_trimming.png](charts/antena3_raw_rssi_boxplot_and_trimming.png) | 159 KB | Antena 3 | *Boxplot* sebaran RSSI mentah dan *truncated mean* ($\alpha=0{,}20$) seluruh 12 segmen Antena 3. |
-| [antena3_ldpl_regression_comparison.png](charts/antena3_ldpl_regression_comparison.png) | 224 KB | Antena 3 | Regresi Model A Final ($n=0{,}315$), 4 varian pembanding (`1,0–2,5m` $n=1{,}085$), Ruang Bebas, dan overlay `T1–T3`. |
-| [antena3_distance_prediction_and_1d_tests.png](charts/antena3_distance_prediction_and_1d_tests.png) | 150 KB | Antena 3 | Rekonstruksi jarak in-sample & uji buta 1D (`T1=3,25m`, `T2=2,75m`, `T3=1,75m`) serta galat absolut antar model. |
+| [antena1_full_timeline_rssi.png](charts/antena1_full_timeline_rssi.png) | 186 KB | A1 | *Timeline* 38.447 baris Port 1 (`12:55–15:02 WITA`). |
+| [antena1_raw_rssi_boxplot_and_trimming.png](charts/antena1_raw_rssi_boxplot_and_trimming.png) | 105 KB | A1 | *Boxplot* RSSI mentah, batas $\alpha=0{,}20$, & *truncated mean* 19 segmen. |
+| [antena1_ldpl_regression_comparison.png](charts/antena1_ldpl_regression_comparison.png) | 198 KB | A1 | Fitting OLS LDPL vs $\log_{10}(d/d_0)$ dan kurva ruang bebas. |
+| [antena1_distance_prediction_and_1d_tests.png](charts/antena1_distance_prediction_and_1d_tests.png) | 147 KB | A1 | Galat prediksi jarak in-sample 6 titik & uji 1D `T1–T3`. |
+| [antena2_full_timeline_rssi.png](charts/antena2_full_timeline_rssi.png) | 141 KB | A2 | *Timeline* 3.122 baris Port 2 (`16:18–17:02 WITA`). |
+| [antena2_raw_rssi_boxplot_and_trimming.png](charts/antena2_raw_rssi_boxplot_and_trimming.png) | 75 KB | A2 | *Boxplot* RSSI mentah, insiden URA4, & *truncated mean*. |
+| [antena2_ldpl_regression_comparison.png](charts/antena2_ldpl_regression_comparison.png) | 155 KB | A2 | Fitting OLS LDPL A2 & anomali pantulan $2{,}50\text{ m}$. |
+| [antena2_distance_prediction_and_1d_tests.png](charts/antena2_distance_prediction_and_1d_tests.png) | 120 KB | A2 | Rekonstruksi jarak 6 titik & perbandingan galat vs ruang bebas. |
+| [antena3_full_timeline_rssi.png](charts/antena3_full_timeline_rssi.png) | 263 KB | A3 | *Timeline* 94.968 baris Port 3 (`14:36–16:32 WITA`) `F1.0–F4.0` & `T1–T3`. |
+| [antena3_raw_rssi_boxplot_and_trimming.png](charts/antena3_raw_rssi_boxplot_and_trimming.png) | 159 KB | A3 | *Boxplot* RSSI mentah & *truncated mean* 12 segmen Antena 3. |
+| [antena3_ldpl_regression_comparison.png](charts/antena3_ldpl_regression_comparison.png) | 224 KB | A3 | Regresi Model A ($n=0{,}315$), 4 varian pembanding, & overlay `T1–T3`. |
+| [antena3_distance_prediction_and_1d_tests.png](charts/antena3_distance_prediction_and_1d_tests.png) | 150 KB | A3 | Prediksi jarak & uji buta 1D (`T1=3,25 m`, `T2=2,75 m`, `T3=1,75 m`). |
 | [eval2d_diagnostik_20261124_grid_3x3.png](charts/eval2d_diagnostik_20261124_grid_3x3.png) | 406 KB | 3 Antena | Tata letak optimal grid 9 titik simetris `3×3` ($g=1{,}20\text{ m}$) dalam zona observasi `3,40×3,40 m`. |
 | [eval2d_diagnostik_20261124_timeline_rssi.png](charts/eval2d_diagnostik_20261124_timeline_rssi.png) | 578 KB | 3 Antena | *Timeline* `7.646` observasi RSSI mentah `TAG #05` (`Port 1–3`) sepanjang `T01–T09` (`24 Nov 2026`). |
 | [eval2d_diagnostik_20261124_lls_vs_freespace.png](charts/eval2d_diagnostik_20261124_lls_vs_freespace.png) | 294 KB | 3 Antena | Peta LLS 2D *offline* & grafik logaritmik $e_k$ (`LDPL MAE 64,045 m` vs. `Ruang Bebas MAE 1,481 m`). |
+| [eval2d_diagnostik_20261127_tag04_tripod_vs_tag05_coverage.png](charts/eval2d_diagnostik_20261127_tag04_tripod_vs_tag05_coverage.png) | 291 KB | 3 Antena | Komparasi keterbacaan `3×3` (`24 Nov` vs. `27 Nov` tripod `TAG #04` & *part* `TAG #05`). |
+| [eval2d_diagnostik_20261127_timeline_rssi.png](charts/eval2d_diagnostik_20261127_timeline_rssi.png) | 929 KB | 3 Antena | *Timeline* RSSI `27 Nov` sesi tripod `TAG #04` dan *part* `TAG #05` (`T01–T09` + `T05` 5 mnt). |
+| [eval2d_diagnostik_20261127_lls_vs_freespace_offline.png](charts/eval2d_diagnostik_20261127_lls_vs_freespace_offline.png) | 247 KB | 3 Antena | Peta & grafik galat $e_k$ LLS *offline* `27 Nov` (`LDPL MAE 10,662 m` vs. `Ruang Bebas 1,464 m`). |
 | [asistensi_01_kalibrasi_1d_ringkas.png](charts/asistensi_01_kalibrasi_1d_ringkas.png) | 242 KB | 3 Antena | Grafik ringkas kalibrasi 1D (`Antena 1–3`) untuk presentasi asistensi dosen pembimbing. |
 | [asistensi_02_layout_grid_3x3.png](charts/asistensi_02_layout_grid_3x3.png) | 207 KB | 3 Antena | Peta ringkas zona aman `3×3`, jalur *forklift*, dan status keterbacaan `T01–T09` untuk asistensi. |
 | [asistensi_03_perbandingan_galat_2d.png](charts/asistensi_03_perbandingan_galat_2d.png) | 251 KB | 3 Antena | Peta posisi (Ruang Bebas & LDPL terkalibrasi) serta grafik galat 2D untuk asistensi. |

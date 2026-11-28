@@ -22,7 +22,7 @@
 
 - **Directory Organization & Modular Report Standard**:
   - Never introduce dated directory layers (e.g. `YYYY-MM-DD/`) directly under `field-documentation/`.
-  - Pre-Machining workshop reports reside under `reports/` partitioned into focused per-antenna/per-phase subdirectories (e.g. `reports/antena-1/`, `reports/antena-2/`, `reports/antena-3/`, `reports/evaluasi-2d-diagnostik-20261124/` baseline diagnostic archive, and future `reports/evaluasi-2d/` post-recalibration validation).
+  - Pre-Machining workshop reports reside under `reports/` partitioned into focused per-antenna/per-phase subdirectories (e.g. `reports/antena-1/`, `reports/antena-2/`, `reports/antena-3/`, `reports/evaluasi-2d-diagnostik-20261124/` and `reports/evaluasi-2d-diagnostik-20261127/` baseline diagnostic archives, and future `reports/evaluasi-2d/` post-recalibration validation).
   - Ad-hoc office-desk and non-workshop hardware diagnostics are quarantined strictly under [`office-experiments/`](office-experiments/AGENTS.md) and **must never** be cited in the undergraduate thesis (`2026-tugas-akhir`), merged into Pre-Machining `reports/` or `datasets/`, or treated as Pre-Machining calibration evidence.
   - Never create monolithic reports exceeding ~26 KB or transcribe raw observation tables into Markdown. Each calibration subdirectory must follow the concise modular layout:
     - `README.md` — concise summary, hardware/config metadata, summary tables, technical implications, and navigation index
