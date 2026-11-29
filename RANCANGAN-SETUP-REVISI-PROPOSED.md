@@ -36,7 +36,7 @@ Seluruh perhitungan diverifikasi secara geometris dengan reader **Chainway URA4*
 
 ---
 
-## 3. Verifikasi Cakupan Berkas Vertikal, Variasi *Downtilt*, & Titik Uji (`U01–U09`, `F1.0–F3.5`)
+## 3. Verifikasi Cakupan Berkas Vertikal, Variasi *Downtilt*, & Titik Uji (`U01–U09`, `F1.00–F3.50`)
 
 ### 3.1 Profil Vertikal, Perkiraan Jangkauan, & Sensitivitas Variasi *Downtilt*
 Dengan `z_ant = 1,65 m`, **`z_tag ≈ 0,30 m`** ($\Delta h = 1{,}35\text{ m}$), serta lebar berkas resmi **Ant-RC05** (`HPBW E = 70°` / `±35°` vertikal, `HPBW H = 80°` / `±40°` horizontal), batas *forward-link* realistis *boresight* tag *on-metal* di bengkel diperkirakan **`4,3–5,8 m`** pada **Antena 2 (`Port 2`, kabel `3 m`)** dan **`3,8–5,4 m`** *(lebih pendek `~7–12%` akibat tambahan `2 m` kabel)* pada **Antena 1 & 3 (`Port 1/3`, kabel `5 m`)**:
@@ -46,7 +46,7 @@ Dengan `z_ant = 1,65 m`, **`z_tag ≈ 0,30 m`** ($\Delta h = 1{,}35\text{ m}$), 
 | **`0°`** *(datar)* | `1,93 m` | $\infty$ *(sejajar lantai)* | Non-monoton ($R^2 = 0{,}056$) | **Tidak valid pada `z_ant = 1,65 m`**: `1,0 m` (`53,5°`) dan `1,5 m` keluar jauh dari kerucut `-3 dB` sehingga RSSI justru naik saat menjauh. |
 | **`15°–20°`** | `0,95–1,13 m` | `3,71–5,04 m` | Non-monoton ($R^2 = 0{,}67\text{--}0{,}83$) | Hanya cocok untuk jarak `> 4 m`; pada `3,00×3,00 m` membuang berkas atas & meninggalkan sudut dekat `U01/U03/U07` (`0,57 m`) di luar `-3 dB`. |
 | **`28°–30°`** | `0,63–0,69 m` | `2,34–2,54 m` | Monoton ($R^2 = 0{,}94\text{--}0{,}95$) | Mendekati target, namun tepi dekat `-3 dB` (`0,63–0,69 m`) masih sedikit melewati sudut terdekat `0,57 m`. |
-| **`32°–35°`** *(utama, target `32°–33°`)* | **`0,49–0,57 m`** | **`1,93–2,16 m`** *(tepat di `U05`)* | **Monoton ($R^2 = 0{,}965\text{--}0{,}976$)** | **Optimal & seimbang**: seluruh `U01–U09` (`0,57–3,68 m`) dan `F1.0–F3.5` masuk penuh di kerucut utama `-3 dB`, dan *boresight* **`32,47°`** tepat mengenai pusat `U05` (`2,12 m`). |
+| **`32°–35°`** *(utama, target `32°–33°`)* | **`0,49–0,57 m`** | **`1,93–2,16 m`** *(tepat di `U05`)* | **Monoton ($R^2 = 0{,}965\text{--}0{,}976$)** | **Optimal & seimbang**: seluruh `U01–U09` (`0,57–3,68 m`) dan `F1.00–F3.50` masuk penuh di kerucut utama `-3 dB`, dan *boresight* **`32,47°`** tepat mengenai pusat `U05` (`2,12 m`). |
 | **`45°`** | `0,24 m` | `1,35 m` | Monoton ($R^2 = 0{,}994$) | Terlalu menukik: melemahkan pembacaan diagonal pojok terjauh `3,68 m`. |
 
 1. Pada kondisi **Ant-RC05 (`HPBW H = 80°` / `±40°`)** dan ***downtilt* `32°–35°`**, seluruh sudut grid `U01–U09` (`inset 0,40 m`) berada pada off-azimut maksimum `36,3°` (`≤ 40° H-plane`) dan jarak terdekat `0,57 m` (`≥ 0,49–0,57 m`).
@@ -67,17 +67,22 @@ Dengan *inset* `0,40 m` di dalam kotak `3,00 × 3,00 m`, ukuran kotak grid tetap
 | **`U08`** | `(2,20; 3,70) m` | `[1,55; 3,00; 3,00] m` | `[2,06; 3,29; 3,29] m` | `30,1°` | Re-verifikasi titik kritis setara `T08` (`24 Nov`) |
 | **`U09`** | `(3,30; 3,70) m` | `[2,63; 3,68; 2,63] m` | `[2,96; 3,92; 2,96] m` | `36,3°` *(≤ 40° H-plane)* | Sudut terluar Tenggara zona `3,00×3,00 m` |
 
-### 3.3 Titik Kalibrasi 1D LDPL (`F1.0–F3.5`) Sepanjang Sumbu `A_i → U05`
-Pada segitiga `L = 3,00 m` (hipotenusa `A1 ↔ A3 = 4,243 m`), titik terjauh kalibrasi 1D ditetapkan **`F3.5` (`3,50 m`)** agar berhenti aman **`0,743 m` di depan tripod lawan** (`A1`/`A3`) tanpa benturan kaki tripod maupun tumpang tindih stiker (selisih minimum antarstiker `A1` vs `A3` = **`24,3 cm`**):
+### 3.3 Titik Kalibrasi 1D LDPL (`F1.00–F3.50`, Interval `0,25 m`) Sepanjang Sumbu `A_i → U05`
+Pada segitiga `L = 3,00 m` (hipotenusa `A1 ↔ A3 = 4,243 m`), ditetapkan **`11` titik kalibrasi per antena (`33` titik total)** setiap **`0,25 m`** dari `1,00 m` hingga **`F3.50` (`3,50 m`)** agar berhenti aman **`0,743 m` di depan tripod lawan** (`A1`/`A3`). Pada sumbu berbagi `A1 ↔ A3`, `10` pasang titik berlawanan (`F1.00 A1 ↔ F3.25 A3`, dst.) berjarak memanjang hanya **`0,7 cm`** sehingga stiker **Biru (`A1`) wajib ditempel di sisi kiri garis** dan **Hijau (`A3`) di sisi kanan garis**:
 
 | Kode | $d_{xy}$ (m) | $d_{3\text{D}}$ ($\Delta h = 1{,}35\text{ m}$) | Jalur `A1` (`+45°`, Biru) | Jalur `A2` (`-45°`, Merah) | Jalur `A3` (`225°`, Hijau) | Catatan Teknis |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`F1.0`** | `1,00` | **`1,680 m`** | `(1,41; 4,01)` | `(1,41; 5,59)` | `(2,99; 5,59)` | Sudut depresi `53,5°`, batas dekat `-3 dB`. |
-| **`F1.5`** | `1,50` | **`2,018 m`** | `(1,76; 4,36)` | `(1,76; 5,24)` | `(2,64; 5,24)` | Terpisah `24,3 cm` dari tanda `A3`/`A1` terdekat. |
-| **`F2.0`** | `2,00` | **`2,413 m`** | `(2,11; 4,71)` | `(2,11; 4,89)` | `(2,29; 4,89)` | Dekat `U05` (`2,12 m`, tanpa tumpang tindih). |
-| **`F2.5`** | `2,50` | **`2,841 m`** | `(2,47; 5,07)` | `(2,47; 4,53)` | `(1,93; 4,53)` | Zona tengah linier (`28,4°`). |
-| **`F3.0`** | `3,00` | **`3,290 m`** | `(2,82; 5,42)` | `(2,82; 4,18)` | `(1,58; 4,18)` | Mencakup seluruh tepi non-diagonal `U01–U09` (`3,29 m`). |
-| **`F3.5`** | `3,50` | **`3,751 m`** | `(3,17; 5,77)` | `(3,17; 3,83)` | `(1,23; 3,83)` | Aman `0,74 m` di depan tripod lawan; mendekati `3,92 m`. |
+| **`F1.00`** | `1,00` | **`1,680 m`** | `(1,41; 4,01)` | `(1,41; 5,59)` | `(2,99; 5,59)` | Sudut depresi `53,5°`, batas dekat `-3 dB`. |
+| **`F1.25`** | `1,25` | **`1,840 m`** | `(1,58; 4,18)` | `(1,58; 5,42)` | `(2,82; 5,42)` | Sudut depresi `47,2°` (`+15,2°`). |
+| **`F1.50`** | `1,50` | **`2,018 m`** | `(1,76; 4,36)` | `(1,76; 5,24)` | `(2,64; 5,24)` | Sudut depresi `42,0°` (`+10,0°`). |
+| **`F1.75`** | `1,75` | **`2,210 m`** | `(1,94; 4,54)` | `(1,94; 5,06)` | `(2,46; 5,06)` | Sudut depresi `37,6°` (`+5,6°`). |
+| **`F2.00`** | `2,00` | **`2,413 m`** | `(2,11; 4,71)` | `(2,11; 4,89)` | `(2,29; 4,89)` | Mendekati `U05` (`2,12 m`, berjarak `12,1 cm`). |
+| **`F2.25`** | `2,25` | **`2,624 m`** | `(2,29; 4,89)` | `(2,29; 4,71)` | `(2,11; 4,71)` | Tepat setelah `U05` (`+12,9 cm`), depresi `31,0°`. |
+| **`F2.50`** | `2,50` | **`2,841 m`** | `(2,47; 5,07)` | `(2,47; 4,53)` | `(1,93; 4,53)` | Zona tengah linier (`28,4°`). |
+| **`F2.75`** | `2,75` | **`3,063 m`** | `(2,64; 5,24)` | `(2,64; 4,36)` | `(1,76; 4,36)` | Zona tengah linier (`26,1°`). |
+| **`F3.00`** | `3,00` | **`3,290 m`** | `(2,82; 5,42)` | `(2,82; 4,18)` | `(1,58; 4,18)` | Mencakup seluruh tepi non-diagonal `U01–U09` (`3,29 m`). |
+| **`F3.25`** | `3,25` | **`3,519 m`** | `(3,00; 5,60)` | `(3,00; 4,00)` | `(1,40; 4,00)` | Zona jauh terkalibrasi (`22,6°`). |
+| **`F3.50`** | `3,50` | **`3,751 m`** | `(3,17; 5,77)` | `(3,17; 3,83)` | `(1,23; 3,83)` | Aman `0,74 m` di depan tripod lawan; mendekati `3,92 m`. |
 
 ---
 
@@ -92,9 +97,9 @@ Pada segitiga `L = 3,00 m` (hipotenusa `A1 ↔ A3 = 4,243 m`), titik terjauh kal
      - **Orientasi A**: Datar (`0°`) menghadap lurus ke langit-langit di titik tertinggi *part*.
      - **Orientasi B**: Miring (`~30°–45°`) bersandar pada kontur atas *part* menghadap pusat area.
      - **Orientasi C**: Berdiri tegak (`90°`) pada dudukan non-konduktif/*tag carrier* di puncak *part*.
-   - Pastikan seluruh 9 titik `U01–U09` dan `F1.0–F3.5` terbaca oleh ketiga antena sebelum mengunci parameter ke `Tahap 2`.
+   - Pastikan seluruh 9 titik `U01–U09` dan 33 titik `F1.00–F3.50` terbaca oleh ketiga antena sebelum mengunci parameter ke `Tahap 2`.
 3. **Tahap 2 — Kalibrasi LDPL 3D & Pengujian Grid 2D di Hari Sama / Maksimal `+1 Hari`**:
-   - Tanpa mengubah posisi fisik tripod, tinggi `1,65 m`, atau sudut *downtilt*, jalankan kalibrasi 1D **`F1.0–F3.5`** masing-masing port **dan** pengujian grid 2D **`U01–U09`** (`2,5–3 menit` per titik) pada **hari yang sama** *(atau maksimal berselang `1 hari` sesuai arahan Pak Adi)*.
+   - Tanpa mengubah posisi fisik tripod, tinggi `1,65 m`, atau sudut *downtilt*, jalankan kalibrasi 1D **`F1.00–F3.50`** (`11` titik per antena, interval `0,25 m`, `60–90 detik` per titik ≈ `33–50 menit` total waktu diam) masing-masing port **dan** pengujian grid 2D **`U01–U09`** (`2,5–3 menit` per titik) pada **hari yang sama** *(atau maksimal berselang `1 hari` sesuai arahan Pak Adi)*.
    - Wajib lakukan *fitting* regresi OLS LDPL terhadap **jarak miring 3D ($d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$)**, lalu proyeksikan hasil inversi kembali ke bidang horizontal via $\hat{d}_{xy} = \sqrt{\max(0,\, \hat{d}_{3\text{D}}^2 - \Delta h^2)}$ sebelum masuk ke LLS 2D pada `calibration_bundle_field.json`.
 
 ---

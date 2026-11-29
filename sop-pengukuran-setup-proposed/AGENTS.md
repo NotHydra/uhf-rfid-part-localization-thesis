@@ -2,7 +2,7 @@
 
 ## Purpose
 
-- Govern the provisional 6-step physical surveying, floor-marking (`3,00 m × 3,00 m` area, 2D grid `U01–U09` at `0,40 m` inset / `g = 1,10 m`, and per-antenna 1D LDPL calibration rays `F1.0–F3.5`), URA4 floor placement beneath `A2`, floor-to-pole cable routing, tripod installation, antenna alignment, and pre-test verification Standard Operating Procedure (`SOP`) and per-step illustrations (`PROPOSED`, `27 Nov 2026`).
+- Govern the provisional 6-step physical surveying, floor-marking (`3,00 m × 3,00 m` area, 2D grid `U01–U09` at `0,40 m` inset / `g = 1,10 m`, and per-antenna 1D LDPL calibration rays `F1.00–F3.50` at `0,25 m` steps, `11` pts/antenna = `33` total), URA4 floor placement beneath `A2`, floor-to-pole cable routing, tripod installation, antenna alignment, and pre-test verification Standard Operating Procedure (`SOP`) and per-step illustrations (`PROPOSED`, `27 Nov 2026`).
 
 ## Ownership
 
@@ -15,7 +15,7 @@
 - Read [workspace root AGENTS.md](../../AGENTS.md) and [field-documentation/AGENTS.md](../AGENTS.md) before editing.
 - Preserve **`PROPOSED`** provenance: this SOP documents a provisional field setup plan pending empirical Stage 1/Stage 2 validation and does not supersede the `24 Nov 2026` baseline record in [`../README.md`](../README.md) until empirically validated.
 - Keep `AGENTS.md` strictly `< 24 KB` and `README.md` strictly `< 26 KB`; verify all relative links (`images/*.png`, `../RANCANGAN-SETUP-REVISI-PROPOSED.md`, `../README.md`) resolve with zero broken links.
-- Keep all geometric coordinates, Pythagorean checks (`5,000 m`, `0,990 m`, `4,243 m`, `3,111 m`, `2,121 m`), 1D calibration points (`F1.0–F3.5`), heights (`z_ant = 1,65 m`, `z_tag ≈ 0,30 m`, $\Delta h = 1{,}35\text{ m}$), downtilt angles (`32°–35°`, target `32°–33°`), floor+pole cable routing (`3 m` Port 2 / `5 m` Port 1 & 3 from URA4 beneath `A2`), and official Ant-RC05 beamwidths (`80° H / 70° E`) strictly synchronized with [`../RANCANGAN-SETUP-REVISI-PROPOSED.md`](../RANCANGAN-SETUP-REVISI-PROPOSED.md).
+- Keep all geometric coordinates, Pythagorean checks (`5,000 m`, `0,990 m`, `4,243 m`, `3,111 m`, `2,121 m`), 1D calibration points (`F1.00–F3.50`, `0,25 m` spacing, `11` pts/antenna = `33` total), heights (`z_ant = 1,65 m`, `z_tag ≈ 0,30 m`, $\Delta h = 1{,}35\text{ m}$), downtilt angles (`32°–35°`, target `32°–33°`), floor+pole cable routing (`3 m` Port 2 / `5 m` Port 1 & 3 from URA4 beneath `A2`), and official Ant-RC05 beamwidths (`80° H / 70° E`) strictly synchronized with [`../RANCANGAN-SETUP-REVISI-PROPOSED.md`](../RANCANGAN-SETUP-REVISI-PROPOSED.md).
 
 ## Work Guidance
 

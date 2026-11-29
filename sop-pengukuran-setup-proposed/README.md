@@ -50,30 +50,35 @@
 
 ---
 
-## Langkah 4 — Penandaan & Pengambilan 18 Titik Kalibrasi 1D LDPL per Antena (`F1.0–F3.5`)
+## Langkah 4 — Penandaan & Pengambilan 33 Titik Kalibrasi 1D LDPL per Antena (`F1.00–F3.50`, Interval `0,25 m`)
 
-![Langkah 4: Penandaan Titik Kalibrasi 1D LDPL per Antena F1.0 hingga F3.5](images/step_04_titik_kalibrasi_ldpl_1d_per_antena.png)
+![Langkah 4: Penandaan Titik Kalibrasi 1D LDPL per Antena F1.00 hingga F3.50 Interval 0,25 m](images/step_04_titik_kalibrasi_ldpl_1d_per_antena.png)
 
-### 4.1 Cara Menandai 18 Titik Kalibrasi (`6` Titik per Antena) Bebas Benturan Tripod
-Karena **`U05 (2,20; 4,80)`** sudah divalidasi berjarak **`2,121 m`** pada azimut tepat **`0,0°` relatif** terhadap ketiga antena (**`A1 +45°`**, **`A2 -45°`**, **`A3 225°`**), cukup tarik meteran dari tanda silang `+` antena `A_i` **lurus melewati pusat `U05`** sampai **`3,50 m`** *(menyisakan **`0,743 m`** ruang aman di depan tripod lawan pada hipotenusa `4,243 m`, dan jarak antarstiker `A1` vs `A3` = **`24,3 cm`**)* serta beri **label warna per antena**:
+### 4.1 Cara Menandai 33 Titik Kalibrasi (`11` Titik per Antena, Interval `0,25 m`) Bebas Benturan Tripod
+Karena **`U05 (2,20; 4,80)`** sudah divalidasi berjarak **`2,121 m`** pada azimut tepat **`0,0°` relatif** terhadap ketiga antena (**`A1 +45°`**, **`A2 -45°`**, **`A3 225°`**), cukup tarik meteran dari tanda silang `+` antena `A_i` **lurus melewati pusat `U05`** dari **`1,00 m` hingga `3,50 m` setiap `0,25 m`** *(menyisakan **`0,743 m`** ruang aman di depan tripod lawan pada hipotenusa `4,243 m`; pada sumbu berbagi `A1 ↔ A3`, pasangan berlawanan `F1.00 A1 ↔ F3.25 A3` s.d. `F3.25 A1 ↔ F1.00 A3` hanya berjarak memanjang **`0,7 cm`**)* serta beri **label warna per antena**:
 
 | Kode Kalibrasi | Jarak Horizontal di Meteran ($d_{xy}$) | Jarak Miring 3D $d_{3\text{D}}$ ($\Delta h = 1{,}35\text{ m}$) | Sudut Depresi ke Tag *(vs. tilt `32°`)* | Jalur `A1` *(Biru, `+45°`)* | Jalur `A2` *(Merah, `-45°`)* | Jalur `A3` *(Hijau, `225°`)* |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`F1.0`** | `1,00 m` | **`1,680 m`** | `53,5°` *(`+21,5°`)* | `(1,41; 4,01)` | `(1,41; 5,59)` | `(2,99; 5,59)` |
-| **`F1.5`** | `1,50 m` | **`2,018 m`** | `42,0°` *(`+10,0°`)* | `(1,76; 4,36)` | `(1,76; 5,24)` | `(2,64; 5,24)` |
-| **`F2.0`** | `2,00 m` | **`2,413 m`** | `34,0°` *(`+2,0°`)* | `(2,11; 4,71)` | `(2,11; 4,89)` | `(2,29; 4,89)` |
-| **`F2.5`** | `2,50 m` | **`2,841 m`** | `28,4°` *(`-3,6°`)* | `(2,47; 5,07)` | `(2,47; 4,53)` | `(1,93; 4,53)` |
-| **`F3.0`** | `3,00 m` | **`3,290 m`** | `24,2°` *(`-7,8°`)* | `(2,82; 5,42)` | `(2,82; 4,18)` | `(1,58; 4,18)` |
-| **`F3.5`** | `3,50 m` | **`3,751 m`** | `21,1°` *(`-10,9°`)* | `(3,17; 5,77)` | `(3,17; 3,83)` | `(1,23; 3,83)` |
+| **`F1.00`** | `1,00 m` | **`1,680 m`** | `53,5°` *(`+21,5°`)* | `(1,41; 4,01)` | `(1,41; 5,59)` | `(2,99; 5,59)` |
+| **`F1.25`** | `1,25 m` | **`1,840 m`** | `47,2°` *(`+15,2°`)* | `(1,58; 4,18)` | `(1,58; 5,42)` | `(2,82; 5,42)` |
+| **`F1.50`** | `1,50 m` | **`2,018 m`** | `42,0°` *(`+10,0°`)* | `(1,76; 4,36)` | `(1,76; 5,24)` | `(2,64; 5,24)` |
+| **`F1.75`** | `1,75 m` | **`2,210 m`** | `37,6°` *(`+5,6°`)* | `(1,94; 4,54)` | `(1,94; 5,06)` | `(2,46; 5,06)` |
+| **`F2.00`** | `2,00 m` | **`2,413 m`** | `34,0°` *(`+2,0°`)* | `(2,11; 4,71)` | `(2,11; 4,89)` | `(2,29; 4,89)` |
+| **`F2.25`** | `2,25 m` | **`2,624 m`** | `31,0°` *(`-1,0°`)* | `(2,29; 4,89)` | `(2,29; 4,71)` | `(2,11; 4,71)` |
+| **`F2.50`** | `2,50 m` | **`2,841 m`** | `28,4°` *(`-3,6°`)* | `(2,47; 5,07)` | `(2,47; 4,53)` | `(1,93; 4,53)` |
+| **`F2.75`** | `2,75 m` | **`3,063 m`** | `26,1°` *(`-5,9°`)* | `(2,64; 5,24)` | `(2,64; 4,36)` | `(1,76; 4,36)` |
+| **`F3.00`** | `3,00 m` | **`3,290 m`** | `24,2°` *(`-7,8°`)* | `(2,82; 5,42)` | `(2,82; 4,18)` | `(1,58; 4,18)` |
+| **`F3.25`** | `3,25 m` | **`3,519 m`** | `22,6°` *(`-9,4°`)* | `(3,00; 5,60)` | `(3,00; 4,00)` | `(1,40; 4,00)` |
+| **`F3.50`** | `3,50 m` | **`3,751 m`** | `21,1°` *(`-10,9°`)* | `(3,17; 5,77)` | `(3,17; 3,83)` | `(1,23; 3,83)` |
 
 > [!TIP]
-> **Kebersihan Tanda Diagonal `A1 ↔ A3` (`4,243 m`)**: Meskipun jarak antarstiker `A1` dan `A3` sudah aman minimal **`24,3 cm`**, tetap tempel stiker **Biru (`A1-...`) di sisi kiri garis** dan stiker **Hijau (`A3-...`) di sisi kanan garis** agar saat membawa palet di lapangan tidak tertukar.
+> **Kebersihan Tanda Diagonal `A1 ↔ A3` (`4,243 m`, Selisih `0,7 cm`)**: Dengan interval **`0,25 m`**, `10` pasang stiker `A1` dan `A3` (`F1.00 A1` vs `F3.25 A3`, `F1.25 A1` vs `F3.00 A3`, dst.) berjarak memanjang hanya **`0,7 cm` (`7,4 mm`)** sepanjang hipotenusa (`4,250 - 4,243 m`). **Wajib** tempel stiker **Biru (`A1-...`) di sisi KIRI (barat laut) garis** dan stiker **Hijau (`A3-...`) di sisi KANAN (tenggara) garis** agar tidak menumpuk maupun tertukar saat memindahkan palet, sementara pusat tag tetap diselaraskan tepat di garis tengah sumbu.
 
 ### 4.2 Protokol Pengambilan Data Kalibrasi 1D LDPL (`Tahap 2` — Hari Sama / Maks. `+1 Hari`)
 1. **Jangan Ubah Posisi/Sudut Tripod Setelah `Tahap 1` Selesai**: Pastikan *downtilt*, tinggi `1,65 m`, dan orientasi `TAG #05` persis sama antara kalibrasi 1D dan uji 2D `U01–U09`.
-2. **Rekam Berurutan per Antena (`A1 → A2 → A3`)**:
-   - Letakkan palet + part baja ber-`TAG #05` berturut-turut di **`F1.0 → F1.5 → F2.0 → F2.5 → F3.0 → F3.5`**.
-   - Diamkan minimal **`60–90 detik`** per titik (target **`≥ 100` sampel**, jauh di atas $M_{\min} = 5$) dan catat jam **WITA** awal–akhir tiap titik *(pastikan konfigurasi `activeAnts` identik antara kalibrasi 1D dan uji 2D agar *duty cycle* tetap seragam)*.
+2. **Rekam Berurutan per Antena (`A1 → A2 → A3`, Total `33` Titik)**:
+   - Letakkan palet + part baja ber-`TAG #05` berturut-turut di **`F1.00 → F1.25 → F1.50 → F1.75 → F2.00 → F2.25 → F2.50 → F2.75 → F3.00 → F3.25 → F3.50`**.
+   - Diamkan minimal **`60–90 detik`** per titik (target **`≥ 100` sampel**, jauh di atas $M_{\min} = 5$; estimasi waktu diam total **`~33–50 menit`** untuk `33` titik atau `~11–16,5 menit` per antena di luar jeda geser palet) dan catat jam **WITA** awal–akhir tiap titik *(pastikan konfigurasi `activeAnts` identik antara kalibrasi 1D dan uji 2D agar *duty cycle* tetap seragam)*.
 3. **Regresi 3D OLS + Evaluasi Syarat Terima**: Hitung *Truncated Mean* ($\alpha = 0{,}20$), lakukan OLS terhadap **$\log_{10}(d_{3\text{D}} / 1{,}00)$**, cek monotonitas penurunan RSSI dan $R^2$ (`≥ 0,85`) sebelum lanjut ke pengambilan data `U01–U09` pada hari yang sama.
 
 ---
@@ -98,7 +103,7 @@ Karena **`U05 (2,20; 4,80)`** sudah divalidasi berjarak **`2,121 m`** pada azimu
 
 1. **Selaraskan Pusat `TAG #05` di Atas `+` Lantai**: Pastikan pusat fisik tag (bukan tepi palet) tepat vertikal di atas titik `+` yang diuji dan ditaruh **di puncak paling atas & terbuka pada *part*** (`z_tag ≈ 0,30 m`, catat tinggi aktual `±1 cm`).
 2. **Wajib Uji Isolasi `50 cm` 3-Tag (`Tahap 0`)**: Letakkan 3 tag cek `50 cm` di depan `A1, A2, A3`; pastikan *logcat*/DB membaca **1:1 `Tag #1→Port 1`, `Tag #2→Port 2`, `Tag #3→Port 3`** pada laju merata `~6,6–7,8 Hz`, lalu **singkirkan ketiga tag cek & `TAG #10` jauh ke luar bay** agar hanya `TAG #05` yang terbaca.
-3. **Urutan Lapangan Final**: **`Tahap 1`** (uji 3 orientasi tag `0° / 30°–45° / 90°` di `U05` & `U07`, verifikasi keterbacaan `U01–U09` dan `F1.0–F3.5`, lalu kunci orientasi/sudut) → **`Tahap 2` di hari sama / maks. `+1 hari`** (ambil 18 titik kalibrasi 1D **`F1.0–F3.5`** pada Langkah 4 + ambil 9 titik grid 2D **`U01–U09`** masing-masing `2,5–3 menit` tanpa mengubah posisi tripod di antara keduanya).
+3. **Urutan Lapangan Final**: **`Tahap 1`** (uji 3 orientasi tag `0° / 30°–45° / 90°` di `U05` & `U07`, verifikasi keterbacaan `U01–U09` dan `F1.00–F3.50`, lalu kunci orientasi/sudut) → **`Tahap 2` di hari sama / maks. `+1 hari`** (ambil 33 titik kalibrasi 1D **`F1.00–F3.50`** interval `0,25 m` pada Langkah 4 + ambil 9 titik grid 2D **`U01–U09`** masing-masing `2,5–3 menit` tanpa mengubah posisi tripod di antara keduanya).
 
 ---
 
@@ -111,7 +116,7 @@ Karena **`U05 (2,20; 4,80)`** sudah divalidasi berjarak **`2,121 m`** pada azimu
 | Segitiga Antena (`L` & Hipotenusa) | `A1↔A2 = A2↔A3` dan `A1↔A3` | **`3,000 m` / `4,243 m`** | `±1,0 / ±1,5 cm` | `[ ]` |
 | Diagonal Kotak Grid `3×3` | `U01 ↔ U09` dan `U03 ↔ U07` | **`3,111 m`** | `±1,0 cm` | `[ ]` |
 | Simetri Pusat `U05` | `A1–U05`, `A2–U05`, `A3–U05` | **`2,121 m`** | `±1,0 cm` | `[ ]` |
-| Stiker Kalibrasi 1D (`F1.0–F3.5`) | Sumbu `A_i → U05` (warna terpisah `A1/A3`) | **`1,00–3,50 m`** (`d_3D 1,68–3,75 m`) | `±1,0 cm` | `[ ]` |
+| Stiker Kalibrasi 1D (`F1.00–F3.50`, Δ `0,25 m`) | Sumbu `A_i → U05` (`33` titik, Biru kiri / Hijau kanan) | **`1,00–3,50 m`** (`d_3D 1,68–3,75 m`) | `±0,5–1,0 cm` | `[ ]` |
 | Tinggi, *Downtilt*, & `z_tag` | Tengah radome `A1–A3` / puncak *part* | **`1,65 m` / `32°–35°` / `0,30 m`** | `±1 cm / ±1°` | `[ ]` |
 | Kabel Lantai + Tiang (`0` Udara) | `A2→A1` & `A2→A3` (`5 m`), `A2` (`3 m`) | **`4,65 m (+0,35 m)` / `1,65 m (+1,35 m)`** | Bebas tegang | `[ ]` |
 | Isolasi 3-Tag `50 cm` & Spektrum | `P1 ↔ A1`, `P2 ↔ A2`, `P3 ↔ A3` | **1:1 (`~6,6–7,8 Hz`), hanya `TAG #05`** | `0` *swap* | `[ ]` |
