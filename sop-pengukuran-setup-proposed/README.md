@@ -97,13 +97,13 @@ Karena **`U05 (2,20; 4,80)`** sudah divalidasi berjarak **`2,121 m`** pada azimu
 
 ---
 
-## Langkah 6 — Penempatan *Part* & `TAG #05` (`z ≈ 0,30 m`), Uji Isolasi `50 cm`, & Urutan Eksekusi
+## Langkah 6 — Penempatan *Part* & `TAG #05` Alami di Kontur Atas (`z ≈ 0,30 m`), Uji Isolasi `50 cm`, & Urutan Eksekusi
 
-![Langkah 6: Penempatan Part dan 3 Variasi Orientasi Tag di Atas Part serta Uji Isolasi 50 cm](images/step_06_posisi_part_tag_dan_isolasi_50cm.png)
+![Langkah 6: Penempatan Alami Part dan Tag Carrier di Puncak Terbuka Part serta Uji Isolasi 50 cm](images/step_06_posisi_part_tag_dan_isolasi_50cm.png)
 
-1. **Selaraskan Pusat `TAG #05` di Atas `+` Lantai**: Pastikan pusat fisik tag (bukan tepi palet) tepat vertikal di atas titik `+` yang diuji dan ditaruh **di puncak paling atas & terbuka pada *part*** (`z_tag ≈ 0,30 m`, catat tinggi aktual `±1 cm`).
+1. **Letakkan *Tag Carrier* Alami di Puncak Terbuka *Part* & Selaraskan di Atas `+`**: Pasang *tag carrier* berkawat pengikat di **bagian atas paling terbuka dan bebas bayangan punuk baja tengah** mengikuti kontur alami *part* (boleh **datar atau agak miring alami** tanpa dudukan artifisial, karena antena RHCP mendukung variasi kemiringan ringan). Pastikan **pusat fisik `TAG #05`** (bukan tepi palet) tepat vertikal di atas titik `+` yang diuji dan **catat `z_tag` aktual (`±1 cm`)**.
 2. **Wajib Uji Isolasi `50 cm` 3-Tag (`Tahap 0`)**: Letakkan 3 tag cek `50 cm` di depan `A1, A2, A3`; pastikan *logcat*/DB membaca **1:1 `Tag #1→Port 1`, `Tag #2→Port 2`, `Tag #3→Port 3`** pada laju merata `~6,6–7,8 Hz`, lalu **singkirkan ketiga tag cek & `TAG #10` jauh ke luar bay** agar hanya `TAG #05` yang terbaca.
-3. **Urutan Lapangan Final**: **`Tahap 1`** (uji 3 orientasi tag `0° / 30°–45° / 90°` di `U05` & `U07`, verifikasi keterbacaan `U01–U09` dan `F1.00–F3.50`, lalu kunci orientasi/sudut) → **`Tahap 2` di hari sama / maks. `+1 hari`** (ambil 33 titik kalibrasi 1D **`F1.00–F3.50`** interval `0,25 m` pada Langkah 4 + ambil 9 titik grid 2D **`U01–U09`** masing-masing `2,5–3 menit` tanpa mengubah posisi tripod di antara keduanya).
+3. **Urutan Lapangan Final**: **`Tahap 1`** (di `U05` & `U07`, uji **2 kondisi pasang alami *part***: [A] posisi puncak paling terbuka datar/agak miring alami vs [B] variasi letak alami/putar hadap *part* di atas palet untuk memastikan seluruh 3 antena tetap tembus tanpa *0 reads*, lalu verifikasi keterbacaan `U01–U09` & `F1.00–F3.50` dan **kunci satu posisi pasang paling stabil**) → **`Tahap 2` di hari sama / maks. `+1 hari`** (ambil 33 titik kalibrasi 1D **`F1.00–F3.50`** interval `0,25 m` pada Langkah 4 + ambil 9 titik grid 2D **`U01–U09`** masing-masing `2,5–3 menit` tanpa mengubah posisi tripod maupun letak ikatan tag di antara keduanya).
 
 ---
 
