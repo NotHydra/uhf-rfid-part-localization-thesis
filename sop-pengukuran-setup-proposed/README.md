@@ -27,10 +27,10 @@
 
 ![Langkah 2: Penandaan Pusat Tripod A1, A2, A3, Validasi Hipotenusa 4,243 m, dan Radius Kaki](images/step_02_pusat_tripod_dan_segitiga_antena.png)
 
-1. **Tandai `A2 (Port 2) + URA4 Lantai` di `(0,70; 6,30) m`**: Ukur `0,70 m` dari tepi dalam Barat dan `0,70 m` dari tepi dalam Utara. Verifikasi jarak diagonal $O_{\text{NW}} \leftrightarrow \text{A2} = \mathbf{0{,}990\text{ m}}$ (`99,0 cm ± 0,5 cm`).
+1. **Gunakan `A2 (Port 2) + URA4 Lantai` di `(0,70; 6,30) m` sebagai Titik Pangkal**: Pastikan kembali tanda `+` `A2` dari Langkah 1 berada `0,70 m` dari tepi dalam Barat dan Utara (`O_NW ↔ A2 = 0,990 m`).
 2. **Tandai `A1 (Port 1)` di `(0,70; 3,30) m`**: Dari `A2`, ukur lurus ke Selatan sejauh **`L = 3,000 m`** dengan jarak ke garis Barat tetap `0,70 m`.
 3. **Tandai `A3 (Port 3)` di `(3,70; 6,30) m`**: Dari `A2`, ukur lurus ke Timur sejauh **`L = 3,000 m`** dengan jarak ke garis Utara tetap `0,70 m`.
-4. **Cek Hipotenusa & Arah Kaki Tripod (Penguncian Siku `90°`)**: Ukur langsung **`A1 ↔ A3`** → wajib $\sqrt{3{,}00^2 + 3{,}00^2} = \mathbf{4{,}243\text{ m}}$ (`±1,5 cm`). Bila garis cat kuning bengkel agak miring sehingga `A1 ↔ A3` meleset `> 1,5 cm`, **prioritaskan menggeser sedikit `A1` atau `A3` hingga `A1 ↔ A3` tepat `4,243 m`** sambil menjaga jarak kaki tripod dari garis kuning tetap aman (`≥ 0,55 m`). Pastikan kaki tripod tetap di dalam garis kuning dan arahkan **1 kaki pojok tripod ke luar sudut segitiga (`NW`, `SW`, `NE`)** agar bagian dalam tetap lega bagi sudut grid `U01`, `U03`, `U07`. Tempel tanda `+` **`A1`**, **`A2`**, **`A3`**.
+4. **Cek Hipotenusa & Arah Kaki Tripod (Penguncian Siku `90°`)**: Ukur langsung **`A1 ↔ A3`** → wajib $\sqrt{3{,}00^2 + 3{,}00^2} = \mathbf{4{,}243\text{ m}}$ (`±1,5 cm`). Bila garis cat kuning bengkel agak miring sehingga `A1 ↔ A3` meleset `> 1,5 cm`, **prioritaskan menggeser sedikit `A1` atau `A3` hingga `A1 ↔ A3` tepat `4,243 m`** sambil menjaga jarak **pusat tripod** dari tepi dalam garis kuning tetap aman (`≥ 0,55 m` agar seluruh kaki tripod `r ≤ 0,50 m` tetap di dalam area). Pastikan kaki tripod tetap di dalam garis kuning dan arahkan **1 kaki pojok tripod ke luar sudut segitiga (`NW`, `SW`, `NE`)** agar bagian dalam tetap lega bagi sudut grid `U01`, `U03`, `U07`. Tempel tanda `+` **`A1`**, **`A2`**, **`A3`**.
 
 ---
 
