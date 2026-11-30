@@ -14,16 +14,12 @@
 
 ---
 
-## Langkah 1 — Penetapan Titik Nol (*Datum*) `O_NW`, Validasi Siku `90°` (`3–4–5`), & Titik URA4
+## Langkah 1 — Penetapan Titik Nol (*Datum*) `O_NW` & Titik URA4 (`A2` Lantai)
 
-![Langkah 1: Penetapan Titik Nol O_NW, Validasi Siku 3-4-5, dan Titik URA4](images/step_01_datum_sumbu_dan_siku_345.png)
+![Langkah 1: Penetapan Titik Nol O_NW dan Titik URA4 di Bawah A2](images/step_01_datum_dan_titik_ura4.png)
 
-1. **Tentukan $O_{\text{NW}} = (0{,}00;\; 7{,}00)\text{ m}$**: Ambil perpotongan **tepi dalam** garis cat kuning `9 cm` sisi Barat (`x = 0,00`) dan Utara (`y = 7,00`). Tempel lakban `+` di pojok ini.
-2. **Tarik Kaki Sumbu & Cek Pythagoras `3–4–5`**:
-   - Ukur **`3,00 m`** ke Selatan sepanjang tepi dalam Barat → tandai **Titik S `(0,00; 4,00)`**.
-   - Ukur **`4,00 m`** ke Timur sepanjang tepi dalam Utara → tandai **Titik E `(4,00; 7,00)`**.
-   - Ukur diagonal **S ↔ E**: wajib $\sqrt{3^2 + 4^2} = \mathbf{5{,}000\text{ m}}$ *(toleransi `±1,0 cm`)*. Bila meleset `> 1 cm`, bentangkan benang lurus baru dari $O_{\text{NW}}$ hingga **S ↔ E tepat `5,00 m`** dan jadikan benang itu sumbu resmi `X–Y`.
-3. **Tandai Lokasi URA4 di Lantai**: Reader URA4 akan diletakkan rata di lantai tepat di bawah **`A2 (0,70; 6,30; z = 0,00 m)`** pada Langkah 2.
+1. **Tentukan $O_{\text{NW}} = (0{,}00;\; 7{,}00)\text{ m}$**: Ambil perpotongan **tepi dalam** garis cat kuning `9 cm` sisi Barat (`x = 0,00`) dan Utara (`y = 7,00`). Tempel lakban `+` di pojok ini sebagai patokan awal *buffer* aman *forklift*.
+2. **Tandai `A2` / Lokasi URA4 di Lantai (`(0,70; 6,30; z = 0,00 m)`)**: Ukur masuk `0,70 m` dari tepi dalam Barat dan `0,70 m` dari tepi dalam Utara, lalu verifikasi diagonal $O_{\text{NW}} \leftrightarrow \text{A2} = \mathbf{0{,}990\text{ m}}$ (`99,0 cm ± 0,5 cm`). Reader URA4 akan diletakkan rata di lantai tepat di bawah pusat tripod **`A2`** ini pada Langkah 2 *(validasi siku `90°` segitiga antena dilakukan langsung pada Langkah 2 melalui hipotenusa `A1 ↔ A3 = 4,243 m`, sehingga tidak perlu cek `3–4–5` terpisah di pojok cat)*.
 
 ---
 
@@ -34,7 +30,7 @@
 1. **Tandai `A2 (Port 2) + URA4 Lantai` di `(0,70; 6,30) m`**: Ukur `0,70 m` dari tepi dalam Barat dan `0,70 m` dari tepi dalam Utara. Verifikasi jarak diagonal $O_{\text{NW}} \leftrightarrow \text{A2} = \mathbf{0{,}990\text{ m}}$ (`99,0 cm ± 0,5 cm`).
 2. **Tandai `A1 (Port 1)` di `(0,70; 3,30) m`**: Dari `A2`, ukur lurus ke Selatan sejauh **`L = 3,000 m`** dengan jarak ke garis Barat tetap `0,70 m`.
 3. **Tandai `A3 (Port 3)` di `(3,70; 6,30) m`**: Dari `A2`, ukur lurus ke Timur sejauh **`L = 3,000 m`** dengan jarak ke garis Utara tetap `0,70 m`.
-4. **Cek Hipotenusa & Arah Kaki Tripod**: Ukur langsung **`A1 ↔ A3`** → wajib $\sqrt{3{,}00^2 + 3{,}00^2} = \mathbf{4{,}243\text{ m}}$ (`±1,5 cm`). Pastikan kaki tripod tetap di dalam garis kuning dan arahkan **1 kaki pojok tripod ke luar sudut segitiga (`NW`, `SW`, `NE`)** agar bagian dalam tetap lega bagi sudut grid `U01`, `U03`, `U07`. Tempel tanda `+` **`A1`**, **`A2`**, **`A3`**.
+4. **Cek Hipotenusa & Arah Kaki Tripod (Penguncian Siku `90°`)**: Ukur langsung **`A1 ↔ A3`** → wajib $\sqrt{3{,}00^2 + 3{,}00^2} = \mathbf{4{,}243\text{ m}}$ (`±1,5 cm`). Bila garis cat kuning bengkel agak miring sehingga `A1 ↔ A3` meleset `> 1,5 cm`, **prioritaskan menggeser sedikit `A1` atau `A3` hingga `A1 ↔ A3` tepat `4,243 m`** sambil menjaga jarak kaki tripod dari garis kuning tetap aman (`≥ 0,55 m`). Pastikan kaki tripod tetap di dalam garis kuning dan arahkan **1 kaki pojok tripod ke luar sudut segitiga (`NW`, `SW`, `NE`)** agar bagian dalam tetap lega bagi sudut grid `U01`, `U03`, `U07`. Tempel tanda `+` **`A1`**, **`A2`**, **`A3`**.
 
 ---
 
@@ -111,7 +107,6 @@ Karena **`U05 (2,20; 4,80)`** sudah divalidasi berjarak **`2,121 m`** pada azimu
 
 | Pemeriksaan Geometri & Kalibrasi | Titik / Objek yang Diukur | Nilai Target Wajib | Toleransi | Cek |
 | :--- | :--- | :---: | :---: | :---: |
-| Siku Pojok `3–4–5` | `S (0,00; 4,00)` ↔ `E (4,00; 7,00)` | **`5,000 m`** | `±1,0 cm` | `[ ]` |
 | Offset Pojok `A2` & URA4 | `O_NW (0,00; 7,00)` ↔ `A2 (0,70; 6,30)` | **`0,990 m`** | `±0,5 cm` | `[ ]` |
 | Segitiga Antena (`L` & Hipotenusa) | `A1↔A2 = A2↔A3` dan `A1↔A3` | **`3,000 m` / `4,243 m`** | `±1,0 / ±1,5 cm` | `[ ]` |
 | Diagonal Kotak Grid `3×3` | `U01 ↔ U09` dan `U03 ↔ U07` | **`3,111 m`** | `±1,0 cm` | `[ ]` |
