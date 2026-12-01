@@ -9,7 +9,7 @@
 ## 0. Persiapan di *Engineering Room* (Sebelum Turun ke *Pre-Machining*)
 
 1. **Ukur Geometri Fisik Tripod**: Bentangkan kaki tripod hingga stabil pada **`z_ant = 1,65 m`** *(tengah radome)*, lalu ukur **jari-jari bukaan kaki aktual ($r_{\text{tripod}}$)**. Dengan pusat `A2` masuk `0,70 m` dari garis kuning Barat & Utara, $r_{\text{tripod}} \le 0{,}50\text{ m}$ menyisakan *buffer* `20 cm` aman dari *forklift* *(bila $r_{\text{tripod}} > 0{,}55\text{ m}$, geser masuk seluruh koordinat seragam)*.
-2. **Alat Ukur & Kode Warna Wajib**: Dua meteran gulung (`5 m` / `10 m`), benang lurus `≥ 8 m`, *unting-unting* (*plumb bob*), *inclinometer* ponsel terkalibrasi (`0°` rata lantai), lakban pengaman kabel lantai, spidol permanen, dan **4 warna selotip/stiker berbeda** *(Kuning/Hitam = `U01–U09`; Biru = Kalibrasi `A1`; Merah = Kalibrasi `A2`; Hijau = Kalibrasi `A3`)*.
+2. **Alat Ukur & Kode Warna Wajib**: Satu meteran gulung (minimal `5 m`), *unting-unting* (*plumb bob*), tongkat acuan (`U05`), *inclinometer* ponsel terkalibrasi (`0°` rata lantai), lakban pengaman kabel lantai, spidol permanen, dan **4 warna selotip/stiker berbeda** *(Kuning/Hitam = `U01–U09`; Biru = Kalibrasi `A1`; Merah = Kalibrasi `A2`; Hijau = Kalibrasi `A3`)*.
 3. **Kesiapan RF & Isolasi Tag**: Labeli kedua ujung kabel koaksial `P1 (5m)`, `P2 (3m)`, `P3 (5m)`; pastikan URA4 aktif `Port 1–3` (`Port 4` mati), **`+30,0 dBm`**, waktu **WITA** tersinkron, MQTT hijau; bawa hanya **`TAG #05`** (`E280689400004035E34544F1`) dan **3 tag cek terpisah** untuk isolasi `50 cm` *(tinggalkan `TAG #10` dan seluruh tag cadangan di ruang engineer)*.
 
 ---
@@ -41,8 +41,8 @@
 1. **Kunci 4 Sudut Kotak Grid (`2,20 × 2,20 m`)** berjarak *inset* **`0,40 m`** ke dalam dari garis `A1–A2` & `A2–A3`:
    - **`U01 (1,10; 5,90)`**, **`U03 (3,30; 5,90)`**, **`U07 (1,10; 3,70)`**, dan **`U09 (3,30; 3,70)`** *(jarak sudut `A2→U01`, `A3→U03`, `A1→U07` = `0,566 m`)*.
 2. **Validasi Kedua Diagonal Wajib**: Ukur **`U01 ↔ U09`** dan **`U03 ↔ U07`** → keduanya wajib **`3,111 m`** (selisih `≤ 1,0 cm`).
-3. **Kunci Pusat `U05 (2,20; 4,80)`**: Perpotongan kedua benang diagonal (`1,556 m` dari tiap sudut). Verifikasi jarak **`A1–U05 = A2–U05 = A3–U05 = 2,121 m` (`±1,0 cm`)**.
-4. **Isi 4 Titik Tengah Sisi (`g = 1,10 m`)**: Tandai **`U02 (2,20; 5,90)`**, **`U04 (1,10; 4,80)`**, **`U06 (3,30; 4,80)`**, dan **`U08 (2,20; 3,70)`** di titik tengah tiap sisi kotak.
+3. **Kunci Pusat `U05 (2,20; 4,80)`**: Bentangkan pita meteran lurus di lantai pada diagonal `U01 ↔ U09` (`3,111 m`) dan tandai titik tengahnya tepat di **`1,556 m`**, lalu bentangkan pada `U03 ↔ U07` (`3,111 m`) untuk memastikan angka **`1,556 m`** tepat berimpit di tanda `U05` tersebut; verifikasi pula jarak **`A1–U05 = A2–U05 = A3–U05 = 2,121 m` (`±1,0 cm`)**.
+4. **Isi 4 Titik Tengah Sisi (`g = 1,10 m`)**: Bentangkan meteran di sepanjang tiap sisi `2,20 m`, lalu tandai **`U02 (2,20; 5,90)`**, **`U04 (1,10; 4,80)`**, **`U06 (3,30; 4,80)`**, dan **`U08 (2,20; 3,70)`** tepat pada angka **`1,10 m`** dari sudut.
 
 ---
 
