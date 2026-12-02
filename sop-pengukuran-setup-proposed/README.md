@@ -9,7 +9,7 @@
 ## 0. Persiapan di *Engineering Room* (Sebelum Turun ke *Pre-Machining*)
 
 1. **Ukur Geometri Fisik Tripod**: Bentangkan kaki tripod hingga stabil pada tinggi seragam **`z_ant = 1,45 m`** *(tengah radome; `A1/A2` maks `145 cm` dengan $r_{\text{tripod}} = 0{,}50\text{ m}$, `A3` maks `150 cm` diturunkan ke `145 cm` dengan $r_{\text{tripod}} = 0{,}55\text{ m}$)*. Dengan pusat `A2` masuk `0,70 m` dari garis kuning Barat & Utara, kaki tripod menyisakan *buffer* **`15–20 cm`** aman dari *forklift*.
-2. **Alat Ukur & Kode Warna Wajib**: Satu meteran gulung (minimal `5 m`), *unting-unting* (*plumb bob*), tongkat acuan (`U05`), *inclinometer* ponsel terkalibrasi (`0°` rata lantai), lakban pengaman kabel lantai, spidol permanen, dan **4 warna selotip/stiker berbeda** *(Kuning/Hitam = `U01–U09`; Biru = Kalibrasi `A1`; Merah = Kalibrasi `A2`; Hijau = Kalibrasi `A3`)*.
+2. **Alat Ukur & Kode Warna Wajib**: **1 unit *Bosch GLM 40*** (*mode kontinu*, bidang acuan **tepi belakang**), **1 kotak/kardus target statis** (*muka depan tegak lurus lantai*), **1 meteran gulung** (minimal `5 m`), *unting-unting* (*plumb bob*), tongkat acuan (`U05`), *inclinometer* ponsel terkalibrasi (`0°` rata lantai), lakban pengaman kabel lantai, spidol permanen, dan **4 warna selotip/stiker berbeda** *(Kuning/Hitam = `U01–U09`; Biru = Kalibrasi `A1`; Merah = Kalibrasi `A2`; Hijau = Kalibrasi `A3`)*.
 3. **Kesiapan RF & Isolasi Tag**: Labeli kedua ujung kabel koaksial `P1 (5m)`, `P2 (3m)`, `P3 (5m)`; pastikan URA4 aktif `Port 1–3` (`Port 4` mati), **`+30,0 dBm`**, waktu **WITA** tersinkron, MQTT hijau; bawa hanya **`TAG #05`** (`E280689400004035E34544F1`) dan **3 tag cek terpisah** untuk isolasi `50 cm` *(tinggalkan `TAG #10` dan seluruh tag cadangan di ruang engineer)*.
 
 ---
@@ -27,10 +27,17 @@
 
 ![Langkah 2: Penandaan Pusat Tripod A1, A2, A3, Validasi Hipotenusa 4,243 m, dan Radius Kaki](images/step_02_pusat_tripod_dan_segitiga_antena.png)
 
-1. **Gunakan `A2 (Port 2) + URA4 Lantai` di `(0,70; 6,30) m` sebagai Titik Pangkal**: Pastikan kembali tanda `+` `A2` dari Langkah 1 berada `0,70 m` dari tepi dalam Barat dan Utara (`O_NW ↔ A2 = 0,990 m`).
-2. **Tandai `A1 (Port 1)` di `(0,70; 3,30) m`**: Dari `A2`, ukur lurus ke Selatan sejauh **`L = 3,000 m`** dengan jarak ke garis Barat tetap `0,70 m`.
-3. **Tandai `A3 (Port 3)` di `(3,70; 6,30) m`**: Dari `A2`, ukur lurus ke Timur sejauh **`L = 3,000 m`** dengan jarak ke garis Utara tetap `0,70 m`.
-4. **Cek Hipotenusa & Arah Kaki Tripod (Penguncian Siku `90°`)**: Ukur langsung **`A1 ↔ A3`** → wajib $\sqrt{3{,}00^2 + 3{,}00^2} = \mathbf{4{,}243\text{ m}}$ (`±1,5 cm`). Bila garis cat kuning bengkel agak miring sehingga `A1 ↔ A3` meleset `> 1,5 cm`, **prioritaskan menggeser sedikit `A1` atau `A3` hingga `A1 ↔ A3` tepat `4,243 m`** sambil menjaga jarak **pusat tripod** dari tepi dalam garis kuning tetap aman (`≥ 0,55 m` agar seluruh kaki tripod `r = 0,50–0,55 m` tetap di dalam area). Pastikan kaki tripod tetap di dalam garis kuning dan arahkan **1 kaki pojok tripod ke luar sudut segitiga (`NW`, `SW`, `NE`)** agar bagian dalam tetap lega bagi sudut grid `U01`, `U03`, `U07`. Tempel tanda `+` **`A1`**, **`A2`**, **`A3`**.
+### 2.1 Metode Solo (1 Orang): Triangulasi `1 Bosch GLM 40 + 1 Meteran + Kotak Target Statis`
+
+![Teknik Solo Bosch GLM 40 dan Meteran Gulung](images/teknik_solo_glm40_dan_meteran.png)
+
+1. **Aturan Dasar 1 Orang *(Target Diam di Pangkal, GLM 40 di Tangan)***: Letakkan **kotak/kardus target statis** dengan muka depan datar tegak lurus lantai tepat di atas silang `+` titik pangkal; sementara kamu berdiri di titik ukur sambil memegang pita meteran dan menempelkan **tepi belakang (*default reference*) `Bosch GLM 40`** tepat di angka meteran dengan **mode kontinu** aktif agar jarak terbaca langsung di tangan tanpa bolak-balik *(jangan pernah menaruh ujung depan bodi GLM 40 di titik ukur)*.
+2. **Kunci `A2 (0,70; 6,30) m` sebagai Pangkal**: Pastikan kembali silang `+` `A2` berada `0,70 m` dari tepi dalam Barat dan Utara (`O_NW ↔ A2 = 0,990 m`).
+3. **Tandai `A3 (3,70; 6,30) m` Sejajar Garis Lantai/*Bay* (Anti-Cat-Miring)**: Letakkan kotak target statis di `A2` menghadap ke Timur, lalu tarik **`Bosch GLM 40`** sejajar garis lantai/*bay* yang lurus sejauh **`L = 3,000 m`** sambil memastikan jarak tegak lurus dari `A3` ke tepi dalam garis cat kuning Utara tetap **`≥ 0,55 m`** *(wajib aman bagi radius kaki `r = 0,55 m` walau cat kuning bengkel agak melenceng)*; tempel lakban `+` **`A3`** tepat di tepi belakang GLM 40.
+4. **Kunci `A1 (0,70; 3,30) m` Siku `90°` Secara Bersamaan (`3,000 m` $\cap$ `4,243 m`)**:
+   - Pindahkan kotak target statis tepat ke tanda **`A3`** menghadap ke Barat Daya (`A1`), lalu lakban ujung **`0`** meteran gulung di **`A2`**.
+   - Bentangkan pita meteran ke arah Selatan tepat pada angka **`3,000 m`** (`≥ 0,55 m` di dalam garis cat kuning Barat) dan buat tanda busur pendek di lantai, kemudian tahan **tepi belakang `Bosch GLM 40`** tepat di angka **`3,000 m`** pita mengarah ke kotak di `A3` hingga layar kontinu tepat terbaca **`4,243 m` (`±1,0 cm`)** → tempel `+` **`A1`**.
+5. **Arah Kaki Tripod**: Pastikan kaki tripod `A1–A3` tetap di dalam garis kuning dan arahkan **1 kaki pojok tripod ke luar sudut segitiga (`NW`, `SW`, `NE`)** agar bagian dalam tetap lega bagi `U01`, `U03`, `U07`.
 
 ---
 
@@ -38,10 +45,19 @@
 
 ![Langkah 3: Penandaan Grid Uji 2D 3x3 U01-U09 dan Validasi Diagonal 3,111 m](images/step_03_grid_3x3_dan_checksum_diagonal.png)
 
-1. **Kunci 4 Sudut Kotak Grid (`2,20 × 2,20 m`)** berjarak *inset* **`0,40 m`** ke dalam dari garis `A1–A2` & `A2–A3`:
-   - **`U01 (1,10; 5,90)`**, **`U03 (3,30; 5,90)`**, **`U07 (1,10; 3,70)`**, dan **`U09 (3,30; 3,70)`** *(jarak sudut `A2→U01`, `A3→U03`, `A1→U07` = `0,566 m`)*.
-2. **Validasi Kedua Diagonal Wajib**: Ukur **`U01 ↔ U09`** dan **`U03 ↔ U07`** → keduanya wajib **`3,111 m`** (selisih `≤ 1,0 cm`).
-3. **Kunci Pusat `U05 (2,20; 4,80)`**: Bentangkan pita meteran lurus di lantai pada diagonal `U01 ↔ U09` (`3,111 m`) dan tandai titik tengahnya tepat di **`1,556 m`**, lalu bentangkan pada `U03 ↔ U07` (`3,111 m`) untuk memastikan angka **`1,556 m`** tepat berimpit di tanda `U05` tersebut; verifikasi pula jarak **`A1–U05 = A2–U05 = A3–U05 = 2,121 m` (`±1,0 cm`)**.
+![Teknik Solo Triangulasi Grid 3x3 Anti-Miring](images/teknik_solo_grid_3x3_glm40.png)
+
+1. **Kunci 4 Sudut Kotak Grid (`2,20 × 2,20 m`) dengan Triangulasi (Bukan Garis Kira-Kira `40+40 cm`)** agar sisi kotak bebas melenceng (`220 cm` tepat, bukan `227 cm`):
+
+| Urutan | Titik Target & Koordinat | Ujung `0` Meteran *(Lakban)* | Panjang Pita Meteran | Posisi Kotak Target Statis | Target Layar `Bosch GLM 40` | *Checksum* Instan |
+| :---: | :--- | :---: | :---: | :---: | :---: | :--- |
+| **1** | **`U01 (1,10; 5,90)`** | **`A2`** | **`0,566 m`** (`56,6 cm`) | **`A3`** | **`2,631 m`** | `A2↔U01 = 0,566 m` |
+| **2** | **`U07 (1,10; 3,70)`** | **`A1`** | **`0,566 m`** (`56,6 cm`) | **`A2`** | **`2,631 m`** | **`U01↔U07 = 2,200 m`** |
+| **3** | **`U03 (3,30; 5,90)`** | **`A3`** | **`0,566 m`** (`56,6 cm`) | **`A2`** | **`2,631 m`** | **`U01↔U03 = 2,200 m`** dan **`U03↔U07 = 3,111 m`** |
+| **4** | **`U09 (3,30; 3,70)`** | **`U03`** | **`2,200 m`** | **`U07`** | **`2,200 m`** | **`U01↔U09 = 3,111 m`** |
+
+2. **Validasi Kedua Diagonal Wajib**: Ukur ulang **`U01 ↔ U09`** dan **`U03 ↔ U07`** memakai `Bosch GLM 40` → keduanya wajib **`3,111 m`** (`±1,0 cm`), dan keempat sisi luar kotak tepat **`2,200 m`**.
+3. **Kunci Pusat `U05 (2,20; 4,80)`**: Bentangkan pita meteran lurus di lantai pada diagonal `U01 ↔ U09` (`3,111 m`) dan tandai titik tengahnya tepat di **`1,556 m`**, lalu bentangkan pada `U03 ↔ U07` (`3,111 m`) untuk memastikan angka **`1,556 m`** tepat berimpit di tanda `U05` tersebut; verifikasi pula jarak **`A1–U05 = A2–U05 = A3–U05 = 2,121 m` (`±1,0 cm`)** menggunakan `Bosch GLM 40`.
 4. **Isi 4 Titik Tengah Sisi (`g = 1,10 m`)**: Bentangkan meteran di sepanjang tiap sisi `2,20 m`, lalu tandai **`U02 (2,20; 5,90)`**, **`U04 (1,10; 4,80)`**, **`U06 (3,30; 4,80)`**, dan **`U08 (2,20; 3,70)`** tepat pada angka **`1,10 m`** dari sudut.
 
 ---
@@ -110,8 +126,8 @@ Karena **`U05 (2,20; 4,80)`** sudah divalidasi berjarak **`2,121 m`** pada azimu
 | Pemeriksaan Geometri & Kalibrasi | Titik / Objek yang Diukur | Nilai Target Wajib | Toleransi | Cek |
 | :--- | :--- | :---: | :---: | :---: |
 | Offset Pojok `A2` & URA4 | `O_NW (0,00; 7,00)` ↔ `A2 (0,70; 6,30)` | **`0,990 m`** | `±0,5 cm` | `[ ]` |
-| Segitiga Antena (`L` & Hipotenusa) | `A1↔A2 = A2↔A3` dan `A1↔A3` | **`3,000 m` / `4,243 m`** | `±1,0 / ±1,5 cm` | `[ ]` |
-| Diagonal Kotak Grid `3×3` | `U01 ↔ U09` dan `U03 ↔ U07` | **`3,111 m`** | `±1,0 cm` | `[ ]` |
+| Segitiga Antena (`L`, Hipotenusa, & Batas Kuning) | `A1↔A2 = A2↔A3`, `A1↔A3`, & jarak tepi dalam kuning | **`3,000 m` / `4,243 m` / `≥ 0,55 m`** | `±1,0 / ±1,5 cm` | `[ ]` |
+| Sisi Luar & Diagonal Grid `3×3` | `U01↔U07`, `U01↔U03`, `U03↔U09`, `U07↔U09` & diagonal | **`2,200 m` / `3,111 m`** | `±1,0 cm` | `[ ]` |
 | Simetri Pusat `U05` | `A1–U05`, `A2–U05`, `A3–U05` | **`2,121 m`** | `±1,0 cm` | `[ ]` |
 | Stiker Kalibrasi 1D (`F1.00–F3.50`, Δ `0,25 m`) | Sumbu `A_i → U05` (`33` titik, Biru kiri / Hijau kanan) | **`1,00–3,50 m`** (`d_3D 1,52–3,68 m`) | `±0,5–1,0 cm` | `[ ]` |
 | Tinggi, *Downtilt*, & `z_tag` | Tengah radome `A1–A3` / puncak *part* | **`1,45 m` / `30°` / `0,30 m`** | `±1 cm / ±1°` | `[ ]` |

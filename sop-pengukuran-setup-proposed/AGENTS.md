@@ -7,8 +7,9 @@
 ## Ownership
 
 - Own all SOP instructions and visual step diagrams inside `field-documentation/sop-pengukuran-setup-proposed/`:
-  - `README.md` — complete 6-step surveying, floor-marking, 1D calibration marking/protocol, alignment, and pre-test verification SOP (`WITA`)
+  - `README.md` — complete 6-step surveying, solo `Bosch GLM 40 + single tape measure` triangulation workflow, floor-marking, 1D calibration marking/protocol, alignment, and pre-test verification SOP (`WITA`)
   - `images/step_01_datum_dan_titik_ura4.png` through `images/step_06_posisi_part_tag_dan_isolasi_50cm.png` — 6 dedicated step schematics
+  - `images/teknik_solo_glm40_dan_meteran.png` and `images/teknik_solo_grid_3x3_glm40.png` — 2 standalone solo triangulation schematics (`1 Bosch GLM 40` rear-edge default reference + `1 tape measure >= 5 m` + static vertical target box; `A2 → A3` bay-aligned with `≥ 0,55 m` yellow-line clearance)
 
 ## Local Contracts
 
