@@ -10,7 +10,7 @@
 
 1. **Ukur Geometri Fisik Tripod**: Bentangkan kaki tripod hingga stabil pada tinggi seragam **`z_ant = 1,45 m`** *(tengah radome; `A1/A2` maks `145 cm` dengan $r_{\text{tripod}} = 0{,}50\text{ m}$, `A3` maks `150 cm` diturunkan ke `145 cm` dengan $r_{\text{tripod}} = 0{,}55\text{ m}$)*. Dengan pusat `A2` masuk `0,70 m` dari garis kuning Barat & Utara, kaki tripod menyisakan *buffer* **`15–20 cm`** aman dari *forklift*.
 2. **Alat Ukur & Kode Warna Wajib**: **1 unit *Bosch GLM 40*** (*mode kontinu*, bidang acuan **tepi belakang**), **1 kotak/kardus target statis** (*muka depan tegak lurus lantai*), **1 meteran gulung** (minimal `5 m`), *unting-unting* (*plumb bob*), tongkat acuan (`U05`), *inclinometer* ponsel terkalibrasi (`0°` rata lantai), lakban pengaman kabel lantai, spidol permanen, dan **4 warna selotip/stiker berbeda** *(Kuning/Hitam = `U01–U09`; Biru = Kalibrasi `A1`; Merah = Kalibrasi `A2`; Hijau = Kalibrasi `A3`)*.
-3. **Kesiapan RF & Isolasi Tag**: Labeli kedua ujung kabel koaksial `P1 (5m)`, `P2 (3m)`, `P3 (5m)`; pastikan URA4 aktif `Port 1–3` (`Port 4` mati), **`+30,0 dBm`**, waktu **WITA** tersinkron, MQTT hijau; bawa hanya **`TAG #05`** (`E280689400004035E34544F1`) dan **3 tag cek terpisah** untuk isolasi `50 cm` *(tinggalkan `TAG #10` dan seluruh tag cadangan di ruang engineer)*.
+3. **Kesiapan RF & Isolasi Tag**: Labeli kedua ujung kabel koaksial `P1 (5m)`, `P2 (3m)`, `P3 (5m)`; pastikan URA4 aktif `Port 1–3` (`Port 4` mati), **`+30,0 dBm`**, profil RF tervalidasi Cek 2 (**`freq_mode = 8`**, **`Miller-8` (`rf_link = 0`)**, **`Gen2 Session S0` (`target = 0`, `tagFocus = false`)**, **`phase_angle = ON`** — jangan pakai `freq_mode = 63` karena membutakan `Port 1/2`), waktu **WITA** tersinkron, MQTT hijau; bawa hanya **`TAG #05`** (`E280689400004035E34544F1`) dan **3 tag cek terpisah** untuk isolasi `50 cm` *(singkirkan `TAG #10` jauh ke luar bay)*.
 
 ---
 
@@ -119,6 +119,9 @@ Karena **`U05 (2,20; 4,80)`** sudah divalidasi berjarak **`2,121 m`** pada azimu
    - **`Tahap 1` (*Cek Cepat & Kunci Posisi*)**: Di `U05` & `U07`, uji **2 kondisi pasang alami *part*** (`[A]` puncak paling terbuka datar/agak miring alami vs `[B]` variasi letak alami/putar hadap *part* di atas palet) hingga seluruh 3 antena tetap tembus tanpa *0 reads* dan **kunci satu posisi pasang paling stabil**. Selanjutnya, jalankan verifikasi cepat `U01, U03, U05, U07, U09` (`1–2 menit/titik`) untuk memastikan ketiga *port* membaca serempak dengan laju **`≥ 2–3 Hz`** (*agar $M_{\min} = 5$ terpenuhi di jendela `2,5 dtk`*) dan RSSI rata-rata **`> -79 dBm`** *(pada *downtilt* `30°`; bila sudut dekat `U01/U03/U07` melemah, cek sekilas `32°` atau geser sedikit inset grid ke `~0,55 m`)*.
    - **`Tahap 2` (*Hari Sama / Maks. `+1 Hari`*)**: Tanpa mengubah posisi tripod, sudut *downtilt*, maupun letak ikatan tag, ambil kalibrasi 1D **`F1.00–F3.50`** pada Langkah 4.2 (`6` jarak inti `0,50 m` dulu → lengkapi `5` titik sela `0,25 m`) dan lanjutkan 9 titik grid 2D **`U01–U09`** masing-masing **`2,5–3 menit`**.
 
+> [!NOTE]
+> **Status Validasi `Tahap 1` (`2–3 Des 2026 WITA` — LULUS)**: Segitiga antena `L = 3,000 m` sudah tertutup presisi (`A2↔A1 = 3,0087 m`, `A2↔A3 = 3,000 m`, `A1↔A3 = 4,241 m`), kabel `Port 1 ↔ Port 3` sudah dibenahi 1:1, dan `TAG #05` datar (`+Z`) di atas *part* baja nyata (`z ≈ 0,30 m`) telah lulus uji cakupan 3-*port* (`5,40–6,50 Hz`, `> -78 dBm`, `SD 0,19–0,87 dB`). Temuan kritis `Tahap 1`: tepat di `U01` (*inset* `0,40 m`) `Port 1/3` sempat `0` hingga digeser masuk `~20–25 cm` (*inset* efektif `~0,55–0,60 m` → `129/130/130`) dan `U03` digeser masuk `~10–15 cm` (`128/127/126`), selaras opsi *fallback* di atas. Untuk `Tahap 2`, **wajib** jaga sisi lebar (`86 mm`) tag menghadap array/Utara (hindari sisi sempit `25 mm` menghadap `A1/A2`) dan singkirkan `TAG #10` keluar bay (laporan & `18` ilustrasi langkah: [`../reports/validasi-tahap1-setup-proposed-20261202-20261203/03-katalog-ilustrasi-langkah-uji.md`](../reports/validasi-tahap1-setup-proposed-20261202-20261203/03-katalog-ilustrasi-langkah-uji.md)).
+
 ---
 
 ## Ringkasan Cepat Tabel *Checksum* Lapangan
@@ -126,10 +129,10 @@ Karena **`U05 (2,20; 4,80)`** sudah divalidasi berjarak **`2,121 m`** pada azimu
 | Pemeriksaan Geometri & Kalibrasi | Titik / Objek yang Diukur | Nilai Target Wajib | Toleransi | Cek |
 | :--- | :--- | :---: | :---: | :---: |
 | Offset Pojok `A2` & URA4 | `O_NW (0,00; 7,00)` ↔ `A2 (0,70; 6,30)` | **`0,990 m`** | `±0,5 cm` | `[ ]` |
-| Segitiga Antena (`L`, Hipotenusa, & Batas Kuning) | `A1↔A2 = A2↔A3`, `A1↔A3`, & jarak tepi dalam kuning | **`3,000 m` / `4,243 m` / `≥ 0,55 m`** | `±1,0 / ±1,5 cm` | `[ ]` |
+| Segitiga Antena (`L`, Hipotenusa, & Batas Kuning) | `A1↔A2 = A2↔A3`, `A1↔A3`, & jarak tepi dalam kuning | **`3,000 m` / `4,243 m` / `≥ 0,55 m`** *(aktual: `3,0087 / 3,000 / 4,241 m`)* | `±1,0 / ±1,5 cm` | `[x]` |
 | Sisi Luar & Diagonal Grid `3×3` | `U01↔U07`, `U01↔U03`, `U03↔U09`, `U07↔U09` & diagonal | **`2,200 m` / `3,111 m`** | `±1,0 cm` | `[ ]` |
 | Simetri Pusat `U05` | `A1–U05`, `A2–U05`, `A3–U05` | **`2,121 m`** | `±1,0 cm` | `[ ]` |
 | Stiker Kalibrasi 1D (`F1.00–F3.50`, Δ `0,25 m`) | Sumbu `A_i → U05` (`33` titik, Biru kiri / Hijau kanan) | **`1,00–3,50 m`** (`d_3D 1,52–3,68 m`) | `±0,5–1,0 cm` | `[ ]` |
 | Tinggi, *Downtilt*, & `z_tag` | Tengah radome `A1–A3` / puncak *part* | **`1,45 m` / `30°` / `0,30 m`** | `±1 cm / ±1°` | `[ ]` |
 | Kabel Lantai + Tiang (`0` Udara) | `A2→A1` & `A2→A3` (`5 m`), `A2` (`3 m`) | **`4,45 m (+0,55 m)` / `1,45 m (+1,55 m)`** | Bebas tegang | `[ ]` |
-| Isolasi 3-Tag `50 cm` & Spektrum | `P1 ↔ A1`, `P2 ↔ A2`, `P3 ↔ A3` | **1:1 (`~6,6–7,8 Hz`), hanya `TAG #05`** | `0` *swap* | `[ ]` |
+| Isolasi 3-Tag `50 cm`, Profil RF Cek 2, & `Tahap 1` | `P1 ↔ A1`, `P2 ↔ A2`, `P3 ↔ A3`, `Mode 8 / Miller-8 / S0` | **1:1 (`5,40–6,50 Hz`), lulus `Tahap 1` (`2–3 Des`)** | `0` *swap* | `[x]` |

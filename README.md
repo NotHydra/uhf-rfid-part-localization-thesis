@@ -4,7 +4,7 @@
 Dokumentasi ini memuat seluruh data telemetri mentah, laporan analisis statistik, grafik peluruhan daya (*path loss*), foto instrumen fisik, dan model empiris Log-Distance Path Loss (LDPL) hasil pengujian langsung di bengkel *Pre-Machining* PT Komatsu Remanufacturing Asia (PT KRA).
 
 > [!TIP]
-> **Ringkasan Asistensi & Usulan Revisi**: Untuk penyampaian ringkas beserta grafik/foto inti saat bimbingan skripsi, lihat [`RINGKASAN-ASISTENSI-DOSEN.md`](RINGKASAN-ASISTENSI-DOSEN.md). Untuk usulan rancangan setup revisi pasca-arahan pembimbing 26 November (`PROPOSED`: area `3,00×3,00 m`, URA4 di lantai bawah `A2`, `z_ant = 1,65 m`, *downtilt* `32°–35°` untuk `z_tag ≈ 0,30 m`, rute kabel lantai–tiang `3 m` vs `5 m`), lihat [`RANCANGAN-SETUP-REVISI-PROPOSED.md`](RANCANGAN-SETUP-REVISI-PROPOSED.md) beserta SOP pengukuran, penandaan grid, & titik kalibrasi 1D (6 langkah berilustrasi) di [`sop-pengukuran-setup-proposed/README.md`](sop-pengukuran-setup-proposed/README.md).
+> **Ringkasan Asistensi & Usulan Revisi**: Ringkasan bimbingan: [`RINGKASAN-ASISTENSI-DOSEN.md`](RINGKASAN-ASISTENSI-DOSEN.md). Usulan revisi (`PROPOSED`: `3,00×3,00 m`, URA4 lantai bawah `A2`, `z_ant = 1,45 m`, *downtilt* `30°`, `z_tag ≈ 0,30 m`, kabel `3 m` vs `5 m`): [`RANCANGAN-SETUP-REVISI-PROPOSED.md`](RANCANGAN-SETUP-REVISI-PROPOSED.md) & SOP 6 langkah: [`sop-pengukuran-setup-proposed/README.md`](sop-pengukuran-setup-proposed/README.md).
 
 ---
 
@@ -50,27 +50,21 @@ field-documentation/
 │   ├── antena-2/                           <- Hub & 3 modul analisis (<15 KB); raw data eksklusif di datasets/
 │   ├── antena-3/                           <- Hub & 3 modul analisis (<21 KB); raw data eksklusif di datasets/
 │   ├── evaluasi-2d-diagnostik-20261124/    <- Arsip diagnostik port, OOM ingress & grid 3×3 (24 Nov 2026)
-│   └── evaluasi-2d-diagnostik-20261127/    <- Arsip diagnostik tripod TAG #04 & safety-net T01–T09 (27 Nov 2026)
+│   ├── evaluasi-2d-diagnostik-20261127/    <- Arsip diagnostik tripod TAG #04 & safety-net T01–T09 (27 Nov 2026)
+│   └── validasi-tahap1-setup-proposed-20261202-20261203/ <- Survei L=3,00 m, Cek 2 RF, & lulus Tahap 1 (2–3 Des)
 ├── datasets/                               <- Dataset mentah & riwayat telemetri RFID (*.csv)
-│   ├── raw_antena1_full_timeline_1255_1502_wita.csv
-│   ├── raw_antena1_experiment_segments.csv
-│   ├── raw_antena1_transition_only.csv
-│   ├── raw_antena2_full_timeline_1618_1702_wita.csv
-│   ├── raw_antena2_experiment_segments.csv
-│   ├── raw_antena2_transition_only.csv
-│   ├── raw_antena3_full_timeline_1436_1632_wita.csv
-│   ├── raw_antena3_experiment_segments.csv
-│   ├── raw_antena3_transition_only.csv
-│   ├── raw_eval2d_diagnostik_20261124_1722_1745_wita_tag05.csv
-│   ├── raw_eval2d_diagnostik_20261124_1722_1745_wita_all_epcs.csv
-│   ├── raw_eval2d_diagnostik_20261124_1445_1721_wita_pretest_all_epcs.csv
-│   └── ..._diagnostik_20261127_1440_1700_wita_*.csv  <- 4 CSV sesi 27 Nov (tag04, tag05, all_epcs, hist)
+│   ├── raw_antena1..3_*.csv                           <- 9 CSV kalibrasi 1D A1–A3 (full, segments, transition)
+│   ├── raw_eval2d_diagnostik_20261124_*.csv           <- 3 CSV diagnostik 24 Nov (tag05, all_epcs, pretest)
+│   ├── ..._diagnostik_20261127_1440_1700_wita_*.csv   <- 4 CSV sesi 27 Nov (tag04, tag05, all_epcs, hist)
+│   └── ..._validasi_tahap1_20261202..03_*.csv         <- 6 CSV sesi 2–3 Des (raw all_epcs/tag05 & hist)
 ├── charts/                                 <- Grafik visualisasi analitis resolusi tinggi (*.png)
 │   ├── antena1_*.png / antena2_*.png / antena3_*.png  <- Set 4 grafik per antena (12 file PNG)
 │   ├── asistensi_01..03_*.png                         <- 3 grafik ringkas untuk presentasi asistensi dosen
 │   ├── eval2d_diagnostik_20261124_*.png               <- 3 grafik diagnostik 24 Nov 2026
 │   ├── eval2d_diagnostik_20261127_*.png               <- 3 grafik diagnostik tripod & part 27 Nov 2026
-│   └── setup_revisi_proposed_20261127.png             <- Denah 2D aman & tampak samping Z usulan revisi (27 Nov)
+│   ├── setup_revisi_proposed_20261127.png             <- Denah 2D aman & tampak samping Z usulan revisi (27 Nov)
+│   ├── validasi_tahap1_2026120*.png                   <- 4 grafik/diagram RF Cek 2, part baja, & sudut Tahap 1 (2–3 Des)
+│   └── ilustrasi_langkah_01..18_2026120*.png          <- 18 skematik 2D per langkah uji Hari 1 & 2 (lihat subbab 03)
 └── photos/                                 <- Foto instrumen, penandaan, & kalibrasi (49 file *.jpg)
     ├── antena-1..3-setup-01..03.jpg        <- Setup fisik Antena 1–3, konektor, & segitiga L = 3,40 m
     ├── antena-1..3-penandaan-*.jpg         <- Penandaan meteran lantai kalibrasi Antena 1–3
@@ -93,6 +87,7 @@ office-experiments/                         <- Eksperimen meja kantor/bench (NOT
 | [antena-3/README.md](reports/antena-3/README.md) | Antena 3 (`Port 3`) | 6 titik (`1,00–4,00 m`) + 3 uji 1D (`T1–T3`) | 23.091 sampel bersih (dari 94.968 total) | $\text{RSSI}_{0,3} = -75{,}09\text{ dBm}$<br>$n_3 = 0{,}315$ *(Model A)* | $R^2 = 0{,}1421$<br>$\text{MAE} = 2{,}826\text{ m}$<br>$\text{RMSE} = 4{,}871\text{ m}$ | **FINAL** |
 | [evaluasi-2d-diagnostik-20261124/README.md](reports/evaluasi-2d-diagnostik-20261124/README.md) | Diagnostik Port & Grid 2D `3×3` (`24 Nov`) | 9 titik grid `3×3` (`3,40×3,40 m`, `T01–T09`) | 7.646 baris `TAG #05` (`4` segmen 3-*port*) | `CALIB-PREMACHINING-FIELD-20261117` vs. Ruang Bebas | LDPL MAE `64,045 m` / Free-Space **`1,481 m`** | **DIAGNOSTIK** |
 | [evaluasi-2d-diagnostik-20261127/README.md](reports/evaluasi-2d-diagnostik-20261127/README.md) | Diagnostik Tripod & `T01–T09` *Part* (`27 Nov`) | 6 titik tripod `TAG #04` + 9 titik `TAG #05` (`5 mnt T05`) | 75.229 *raw* sesi sore (`4` segmen 3-*port*) | `CALIB-PREMACHINING-FIELD-20261117` vs. Ruang Bebas | LDPL MAE `10,662 m` (`T04: 1,972 m`) / RB **`1,464 m`** | **DIAGNOSTIK** |
+| [validasi-tahap1-setup-proposed-20261202-20261203/README.md](reports/validasi-tahap1-setup-proposed-20261202-20261203/README.md) | Survei `L=3,00 m`, RF Cek 2, & `Tahap 1` (`2–3 Des`) | Segitiga `A1–A3` + `U05/U09/U07/U01/U03` | `147.948` *raw* (`37.577` `TAG #05`, `81.519` fase) | `Mode 8 / Miller-8 / S0`, `A1↔A3 = 4,241 m` | `5,40–6,50 Hz/port`, `SD 0,19–0,87 dB` | **TAHAP 1 LULUS** |
 | *(Mendatang)* `evaluasi-2d/README.md` | Validasi Final 2D | Grid `3×3` / `15` titik | 2,5–3 mnt / titik | *Bundle 3-Antena Terkalibrasi Ulang* | Galat Euklides ($e_k$), MAE, RMSE, Presisi ($s_x, s_y$) | *Direncanakan* |
 
 ---
@@ -119,6 +114,8 @@ Seluruh data diekspor langsung dari tabel `rfid_raw_observations` basis data Pos
 | [raw_eval2d_diagnostik_20261127_1440_1700_wita_tag05_part.csv](datasets/raw_eval2d_diagnostik_20261127_1440_1700_wita_tag05_part.csv) | 2,20 MB | 18.980 baris | `14:40:00–17:00:00` | Rekaman *safety-net* `TAG #05` *part* logam `T01–T09` dan tahan statis `5 mnt T05`. |
 | [raw_eval2d_diagnostik_20261127_1440_1700_wita_all_epcs.csv](datasets/raw_eval2d_diagnostik_20261127_1440_1700_wita_all_epcs.csv) | 8,73 MB | 75.229 baris | `14:40:00–17:00:00` | Gabungan seluruh 9 EPC aktif sesi sore `27 Nov` (termasuk `3.604` `TAG #10`). |
 | [hist_eval2d_diagnostik_20261127_1440_1700_wita_all_epcs.csv](datasets/hist_eval2d_diagnostik_20261127_1440_1700_wita_all_epcs.csv) | 2,70 MB | 13.307 baris | `14:40:00–17:00:00` | Riwayat inferensi koordinat PostgreSQL sesi sore (`4.633 CURRENT` / `8.658 FAILED`). |
+| [raw_validasi_tahap1_20261202_1129_1741_wita_all_epcs.csv](datasets/raw_validasi_tahap1_20261202_1129_1741_wita_all_epcs.csv) | 13,58 MB | 116.654 baris | `2 Des 11:29–17:41` | *Raw* Hari-1 (`12` EPC, `50.240` fase); subset [tag05_part](datasets/raw_validasi_tahap1_20261202_1129_1741_wita_tag05_part.csv) (`12.815`) & [hist](datasets/hist_validasi_tahap1_20261202_1129_1741_wita_all_epcs.csv) (`44.350`). |
+| [raw_validasi_tahap1_20261203_1104_1204_wita_all_epcs.csv](datasets/raw_validasi_tahap1_20261203_1104_1204_wita_all_epcs.csv) | 3,74 MB | 31.294 baris | `3 Des 11:04–12:04` | *Raw* `Tahap 1` (`31.279` fase); subset [tag05_part](datasets/raw_validasi_tahap1_20261203_1104_1204_wita_tag05_part.csv) (`24.762`) & [hist](datasets/hist_validasi_tahap1_20261203_1104_1204_wita_all_epcs.csv) (`7.857`). |
 
 ---
 
@@ -147,7 +144,9 @@ Seluruh data diekspor langsung dari tabel `rfid_raw_observations` basis data Pos
 | [asistensi_01_kalibrasi_1d_ringkas.png](charts/asistensi_01_kalibrasi_1d_ringkas.png) | 242 KB | 3 Antena | Grafik ringkas kalibrasi 1D (`Antena 1–3`) untuk presentasi asistensi dosen pembimbing. |
 | [asistensi_02_layout_grid_3x3.png](charts/asistensi_02_layout_grid_3x3.png) | 207 KB | 3 Antena | Peta ringkas zona aman `3×3`, jalur *forklift*, dan status keterbacaan `T01–T09` untuk asistensi. |
 | [asistensi_03_perbandingan_galat_2d.png](charts/asistensi_03_perbandingan_galat_2d.png) | 251 KB | 3 Antena | Peta posisi (Ruang Bebas & LDPL terkalibrasi) serta grafik galat 2D untuk asistensi. |
-| [setup_revisi_proposed_20261127.png](charts/setup_revisi_proposed_20261127.png) | 612 KB | 3 Antena | Cetak biru usulan revisi (`PROPOSED`): `3,00×3,00 m`, URA4 lantai bawah `A2`, `z = 1,65 m`, *downtilt* `32°–35°` (`z_tag ≈ 0,30 m`). |
+| [setup_revisi_proposed_20261127.png](charts/setup_revisi_proposed_20261127.png) | 612 KB | 3 Antena | Cetak biru usulan revisi (`PROPOSED`): `3,00×3,00 m`, URA4 lantai bawah `A2`, `z = 1,45 m`, *downtilt* `30°`. |
+| [validasi_tahap1_20261202_cek2_rf_tuning_dan_fase.png](charts/validasi_tahap1_20261202_cek2_rf_tuning_dan_fase.png) | 870 KB | 3 Antena | *Timeline* Hari-1 (`2 Des`), pemulihan `Port 2` pasca-Cek 2, & sudut fase `0–359°` ([pola radiasi](charts/validasi_tahap1_20261202_pola_radiasi_dan_orientasi_tag.png)). |
+| [validasi_tahap1_20261202_terobosan_part_baja_tag05.png](charts/validasi_tahap1_20261202_terobosan_part_baja_tag05.png) | 674 KB | 3 Antena | Terobosan *part* baja (`935/935/937`), [sudut `Tahap 1`](charts/validasi_tahap1_20261203_cakupan_sudut_dan_orientasi.png), & [18 skematik langkah](reports/validasi-tahap1-setup-proposed-20261202-20261203/03-katalog-ilustrasi-langkah-uji.md). |
 
 ---
 
