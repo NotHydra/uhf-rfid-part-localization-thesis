@@ -12,9 +12,9 @@
 
 | Dokumen | Cakupan & Isi |
 | :--- | :--- |
-| [01-statistik-segmen.md](01-statistik-segmen.md) | Penurunan *step-by-step* statistik deskriptif & *Truncated Mean* ($\alpha=0{,}20$) seluruh `12` segmen + grafik *timeline* & *boxplot*. |
-| [02-regresi-ols-final-dan-evaluasi.md](02-regresi-ols-final-dan-evaluasi.md) | Penurunan OLS *step-by-step* **Model A Final**, *Baseline* Ruang Bebas ($n=2{,}0$), prediksi *in-sample*, serta uji evaluasi 1D (`T1–T3`) + grafik regresi. |
-| [03-varian-model-pembanding.md](03-varian-model-pembanding.md) | Penurunan OLS *step-by-step* lengkap `4` varian model pembanding non-final (`F3.0_FORKLIFT`, `F4.0_PRE`, `5 Titik`, dan `Zona Primer 1,00–2,50 m`). |
+| [01-segment-statistics.md](01-segment-statistics.md) | Penurunan *step-by-step* statistik deskriptif & *Truncated Mean* ($\alpha=0{,}20$) seluruh `12` segmen + grafik *timeline* & *boxplot*. |
+| [02-final-ols-regression-and-evaluation.md](02-final-ols-regression-and-evaluation.md) | Penurunan OLS *step-by-step* **Model A Final**, *Baseline* Ruang Bebas ($n=2{,}0$), prediksi *in-sample*, serta uji evaluasi 1D (`T1–T3`) + grafik regresi. |
+| [03-comparison-model-variants.md](03-comparison-model-variants.md) | Penurunan OLS *step-by-step* lengkap `4` varian model pembanding non-final (`F3.0_FORKLIFT`, `F4.0_PRE`, `5 Titik`, dan `Zona Primer 1,00–2,50 m`). |
 
 ## 1. Tautan Dataset Mentah Lengkap (CSV)
 - [raw_antena3_full_timeline_1436_1632_wita.csv](../../datasets/raw_antena3_full_timeline_1436_1632_wita.csv) — seluruh **94,968 baris** observasi mentah `Port 3` untuk `TAG #05` dari `14:36:12` hingga `16:32:48 WITA`.
@@ -80,4 +80,4 @@ dengan inversi estimasi jarak radial $\hat{d}_3 = 10^{(\text{RSSI}_{0,3} - \over
 
 ---
 
-Kembali ke: [Indeks Laporan (`reports/README.md`)](../README.md) | [Dokumentasi Lapangan Utama (`field-documentation/README.md`)](../../README.md)
+Kembali ke: [Indeks Laporan v1 (`reports/README.md`)](../README.md) | [Kampanye 01 Baseline v1](../../README.md) | [Dokumentasi Lapangan Utama](../../../../README.md)

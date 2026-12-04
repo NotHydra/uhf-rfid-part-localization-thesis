@@ -1,6 +1,6 @@
 # Antena 2 — Penurunan Step-by-Step Varian Model Pembanding (Non-Final)
 
-> Kembali ke [Ringkasan Antena 2](README.md) | Lihat juga: [Regresi OLS Model Final & Evaluasi](02-regresi-ols-final-dan-evaluasi.md)
+> Kembali ke [Ringkasan Antena 2](README.md) | Lihat juga: [Regresi OLS Model Final & Evaluasi](02-final-ols-regression-and-evaluation.md)
 
 Dokumen ini memuat penjabaran lengkap langkah demi langkah (transformasi $\log_{10}(d_i)$, persamaan normal OLS, $R^2$, inversi jarak, MAE, dan RMSE) untuk seluruh varian kandidat non-final yang diuji selama eksperimen lapangan.
 

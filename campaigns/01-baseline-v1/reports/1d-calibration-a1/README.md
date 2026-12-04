@@ -12,9 +12,9 @@
 
 | Dokumen | Cakupan & Isi |
 | :--- | :--- |
-| [01-statistik-segmen.md](01-statistik-segmen.md) | Penurunan *step-by-step* statistik deskriptif & *Truncated Mean* ($\alpha=0{,}20$) seluruh segmen + grafik *timeline* & *boxplot*. |
-| [02-regresi-ols-final-dan-evaluasi.md](02-regresi-ols-final-dan-evaluasi.md) | Penurunan OLS *step-by-step* **Model Final**, *Baseline* Ruang Bebas ($n=2{,}0$), prediksi *in-sample*, serta uji evaluasi 1D + grafik regresi. |
-| [03-varian-model-pembanding.md](03-varian-model-pembanding.md) | Penurunan OLS *step-by-step* lengkap seluruh varian model pembanding non-final. |
+| [01-segment-statistics.md](01-segment-statistics.md) | Penurunan *step-by-step* statistik deskriptif & *Truncated Mean* ($\alpha=0{,}20$) seluruh segmen + grafik *timeline* & *boxplot*. |
+| [02-final-ols-regression-and-evaluation.md](02-final-ols-regression-and-evaluation.md) | Penurunan OLS *step-by-step* **Model Final**, *Baseline* Ruang Bebas ($n=2{,}0$), prediksi *in-sample*, serta uji evaluasi 1D + grafik regresi. |
+| [03-comparison-model-variants.md](03-comparison-model-variants.md) | Penurunan OLS *step-by-step* lengkap seluruh varian model pembanding non-final. |
 
 ## 1. Tautan Dataset Mentah Lengkap (CSV)
 - [raw_antena1_full_timeline_1255_1502_wita.csv](../../datasets/raw_antena1_full_timeline_1255_1502_wita.csv) — seluruh **38,447 baris** observasi mentah `Port 1` untuk `TAG #05` dari `12:55:00` hingga `15:02:54 WITA`.
@@ -86,4 +86,4 @@ dengan inversi estimasi jarak radial $\hat{d}_1 = 10^{(\text{RSSI}_{0,1} - \over
 
 ---
 
-Kembali ke: [Indeks Laporan (`reports/README.md`)](../README.md) | [Dokumentasi Lapangan Utama (`field-documentation/README.md`)](../../README.md)
+Kembali ke: [Indeks Laporan v1 (`reports/README.md`)](../README.md) | [Kampanye 01 Baseline v1](../../README.md) | [Dokumentasi Lapangan Utama](../../../../README.md)

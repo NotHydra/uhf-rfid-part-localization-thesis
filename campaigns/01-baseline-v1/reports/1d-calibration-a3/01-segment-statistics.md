@@ -1,6 +1,6 @@
 # Antena 3 — Statistik Deskriptif & *Truncated Mean* Per Segmen
 
-> Kembali ke [Ringkasan Antena 3](README.md) | Lanjut ke [Regresi OLS Final & Evaluasi](02-regresi-ols-final-dan-evaluasi.md) | Sumber Data Mentah: [`raw_antena3_experiment_segments.csv`](../../datasets/raw_antena3_experiment_segments.csv)
+> Kembali ke [Ringkasan Antena 3](README.md) | Lanjut ke [Regresi OLS Final & Evaluasi](02-final-ols-regression-and-evaluation.md) | Sumber Data Mentah: [`raw_antena3_experiment_segments.csv`](../../datasets/raw_antena3_experiment_segments.csv)
 
 ## 2. Ringkasan Seluruh Segmen Eksperimen & Kalibrasi (Final & Tidak Digunakan)
 

@@ -1,6 +1,6 @@
 # Antena 3 — Regresi OLS Model A Final, *Baseline* Ruang Bebas, & Evaluasi
 
-> Kembali ke [Ringkasan Antena 3](README.md) | Sebelumnya: [Statistik Segmen](01-statistik-segmen.md) | Selanjutnya: [Varian Model Pembanding](03-varian-model-pembanding.md)
+> Kembali ke [Ringkasan Antena 3](README.md) | Sebelumnya: [Statistik Segmen](01-segment-statistics.md) | Selanjutnya: [Varian Model Pembanding](03-comparison-model-variants.md)
 
 ## 3. Hasil Pemrosesan Model LDPL Terkalibrasi (OLS) & Perbandingan Varian
 
