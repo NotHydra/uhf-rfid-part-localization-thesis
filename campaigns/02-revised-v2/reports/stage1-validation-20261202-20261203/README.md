@@ -1,6 +1,6 @@
 # Validasi `Tahap 1` Setup `PROPOSED`: Survei Laser Segitiga, Tuning RF Cek 2, & Cakupan Sudut *Part* Baja (`2026-12-02 – 2026-12-03`)
 
-Dokumen induk ini mengarsipkan eksekusi lapangan dua hari pada **2 Desember 2026 (`08:41–17:41 WITA`)** dan **3 Desember 2026 (`11:04–12:04 WITA`)** di Area *Pre-Machining* PT Komatsu Remanufacturing Asia ($13{,}00\text{ m} \times 7{,}00\text{ m}$) untuk mengimplementasikan dan memvalidasi `Tahap 1` rancangan setup revisi [`RANCANGAN-SETUP-REVISI-PROPOSED.md`](../../RANCANGAN-SETUP-REVISI-PROPOSED.md) (`L = 3,000 m`, `z_ant = 1,45 m`, *downtilt* `30°`, URA4 di lantai bawah `A2`, kabel `5 m` Port 1/3 vs. `3 m` Port 2, *part* baja `z_tag ≈ 0,30 m`, $\Delta h = 1{,}15\text{ m}$).
+Dokumen induk ini mengarsipkan eksekusi lapangan dua hari pada **2 Desember 2026 (`08:41–17:41 WITA`)** dan **3 Desember 2026 (`11:04–12:04 WITA`)** di Area *Pre-Machining* PT Komatsu Remanufacturing Asia ($13{,}00\text{ m} \times 7{,}00\text{ m}$) untuk mengimplementasikan dan memvalidasi `Tahap 1` rancangan setup revisi [`setup-design-spec.md`](../../protocol/setup-design-spec.md) (`L = 3,000 m`, `z_ant = 1,45 m`, *downtilt* `30°`, URA4 di lantai bawah `A2`, kabel `5 m` Port 1/3 vs. `3 m` Port 2, *part* baja `z_tag ≈ 0,30 m`, $\Delta h = 1{,}15\text{ m}$).
 
 > [!IMPORTANT]
 > **Status Provenansi (`PROPOSED — LULUS TAHAP 1`)**:
@@ -13,9 +13,9 @@ Dokumen induk ini mengarsipkan eksekusi lapangan dua hari pada **2 Desember 2026
 
 | Berkas | Judul Subbab | Cakupan Teknis Utama |
 | :--- | :--- | :--- |
-| [`01-survei-laser-segitiga-dan-diagnostik-rf-cek2.md`](01-survei-laser-segitiga-dan-diagnostik-rf-cek2.md) | Survei Laser Segitiga `L = 3,000 m`, Perbaikan *Coax Swap*, & Tuning RF Cek 2 (`2 Des`) | Penutupan segitiga antena (`3,0087 m / 3,000 m / 4,241 m`, koreksi sudut `88,95°` via ayunan `5,5 cm`), perbaikan tertukarnya kabel `Port 1 ↔ Port 3` (`13:50:50 WITA`), uji klaster 7 tag lantai (`0/7` multi-*port*), audit akar masalah 5 lapis, uji A/B Cek 2 (`freq_mode = 8` vs `63`, `Miller-8 + Gen2 S0 + phase_angle`), dan pemantau *real-time* `/pre-machining/antennas`. |
-| [`02-terobosan-part-baja-dan-validasi-tahap1.md`](02-terobosan-part-baja-dan-validasi-tahap1.md) | Terobosan *Ground-Plane* Baja & Validasi Cakupan Sudut `Tahap 1` (`2–3 Des`) | Terobosan `TAG #05` datar (`+Z`) di atas *part* baja (`z ≈ 30 cm`: `935/935/937` dalam `146 dtk`, `241/240/240` `SD 0,32–0,34 dB`, pemulihan *yaw* 100%), matriks validasi sudut `U05/U09/U07/U01/U03` (disebut verbal `T01–T09`) beserta pergeseran *inset* `10–25 cm` (`U01` masuk `129/130/130`, `U03` masuk `128/127/126`), serta 4 aturan kunci `Tahap 2`. |
-| [`03-katalog-ilustrasi-langkah-uji.md`](03-katalog-ilustrasi-langkah-uji.md) | Katalog `18` Ilustrasi Skematik 2D Langkah Uji (`2–3 Des`) | Ilustrasi 2D terukur per langkah (`Langkah 01–07` Hari-1 & `Langkah 08–18` Hari-2 `Tahap 1`) lengkap dengan *zoom* tampak atas orientasi tag `+Z` (`sisi lebar 86 mm` vs. `sisi sempit 25 mm`), vektor arah antena, dan kartu statistik CSV. |
+| [`01-laser-triangle-survey-and-rf-cek2.md`](01-laser-triangle-survey-and-rf-cek2.md) | Survei Laser Segitiga `L = 3,000 m`, Perbaikan *Coax Swap*, & Tuning RF Cek 2 (`2 Des`) | Penutupan segitiga antena (`3,0087 m / 3,000 m / 4,241 m`, koreksi sudut `88,95°` via ayunan `5,5 cm`), perbaikan tertukarnya kabel `Port 1 ↔ Port 3` (`13:50:50 WITA`), uji klaster 7 tag lantai (`0/7` multi-*port*), audit akar masalah 5 lapis, uji A/B Cek 2 (`freq_mode = 8` vs `63`, `Miller-8 + Gen2 S0 + phase_angle`), dan pemantau *real-time* `/pre-machining/antennas`. |
+| [`02-steel-part-breakthrough-and-stage1-pass.md`](02-steel-part-breakthrough-and-stage1-pass.md) | Terobosan *Ground-Plane* Baja & Validasi Cakupan Sudut `Tahap 1` (`2–3 Des`) | Terobosan `TAG #05` datar (`+Z`) di atas *part* baja (`z ≈ 30 cm`: `935/935/937` dalam `146 dtk`, `241/240/240` `SD 0,32–0,34 dB`, pemulihan *yaw* 100%), matriks validasi sudut `U05/U09/U07/U01/U03` (disebut verbal `T01–T09`) beserta pergeseran *inset* `10–25 cm` (`U01` masuk `129/130/130`, `U03` masuk `128/127/126`), serta 4 aturan kunci `Tahap 2`. |
+| [`03-step-schematics-catalog.md`](03-step-schematics-catalog.md) | Katalog `18` Ilustrasi Skematik 2D Langkah Uji (`2–3 Des`) | Ilustrasi 2D terukur per langkah (`Langkah 01–07` Hari-1 & `Langkah 08–18` Hari-2 `Tahap 1`) lengkap dengan *zoom* tampak atas orientasi tag `+Z` (`sisi lebar 86 mm` vs. `sisi sempit 25 mm`), vektor arah antena, dan kartu statistik CSV. |
 
 ---
 
@@ -32,7 +32,7 @@ Dokumen induk ini mengarsipkan eksekusi lapangan dua hari pada **2 Desember 2026
 
 ## 3. Inventaris Dataset Imutabel & Grafik Analitis
 
-### Dataset PostgreSQL (`field-documentation/datasets/`)
+### Dataset PostgreSQL (`campaigns/02-revised-v2/datasets/`)
 
 | Berkas CSV | Ukuran | Baris | Rentang Waktu (`WITA`) | Cakupan |
 | :--- | :---: | :---: | :---: | :--- |
@@ -43,13 +43,13 @@ Dokumen induk ini mengarsipkan eksekusi lapangan dua hari pada **2 Desember 2026
 | [`raw_validasi_tahap1_20261203_1104_1204_wita_tag05_part.csv`](../../datasets/raw_validasi_tahap1_20261203_1104_1204_wita_tag05_part.csv) | `2,96 MB` | `24.762` | `3 Des 11:04:57–12:04:00` | Subset `TAG #05` uji sudut & *yaw* `Tahap 1` (`9.576` P1 / `8.163` P2 / `7.023` P3). |
 | [`hist_validasi_tahap1_20261203_1104_1204_wita_all_epcs.csv`](../../datasets/hist_validasi_tahap1_20261203_1104_1204_wita_all_epcs.csv) | `1,66 MB` | `7.857` | `3 Des 09:38:58–12:04:00` | Riwayat inferensi `Tahap 1` (`500 CURRENT`, `5.682 FAILED`, `1.675 OUT_OF_BOUNDS`). |
 
-### Grafik & Diagram (`field-documentation/charts/`)
+### Grafik & Diagram (`campaigns/02-revised-v2/charts/`)
 
 - [`validasi_tahap1_20261202_cek2_rf_tuning_dan_fase.png`](../../charts/validasi_tahap1_20261202_cek2_rf_tuning_dan_fase.png) — *Timeline* RSSI, pemulihan laju baca 3-*port* pasca-Cek 2, & aktivasi sudut fase `0–359°`.
 - [`validasi_tahap1_20261202_pola_radiasi_dan_orientasi_tag.png`](../../charts/validasi_tahap1_20261202_pola_radiasi_dan_orientasi_tag.png) — Diagram 3-panel pola radiasi *patch* *on-metal* (`E-plane`/`H-plane`), sudut elevasi `27,4°`, & *ground-plane* baja.
 - [`validasi_tahap1_20261202_terobosan_part_baja_tag05.png`](../../charts/validasi_tahap1_20261202_terobosan_part_baja_tag05.png) — Paritas `10 dtk` (`935/935/937`, `241/240/240`) & uji *yaw* A-B-A `TAG #05` di atas *part* baja.
 - [`validasi_tahap1_20261203_cakupan_sudut_dan_orientasi.png`](../../charts/validasi_tahap1_20261203_cakupan_sudut_dan_orientasi.png) — Komparasi laju baca (`Hz`) & RSSI (`±1 SD`) pada seluruh sudut uji `Tahap 1` terhadap ambang `2–3 Hz` & `-79 dBm`.
-- **`18` Skematik Langkah Uji (`ilustrasi_langkah_01..18_20261202..03_*.png`)**: Lihat katalog visual lengkap di [`03-katalog-ilustrasi-langkah-uji.md`](03-katalog-ilustrasi-langkah-uji.md).
+- **`18` Skematik Langkah Uji (`ilustrasi_langkah_01..18_20261202..03_*.png`)**: Lihat katalog visual lengkap di [`03-step-schematics-catalog.md`](03-step-schematics-catalog.md).
 
 ---
 

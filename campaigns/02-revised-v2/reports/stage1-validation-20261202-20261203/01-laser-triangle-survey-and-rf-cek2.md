@@ -61,4 +61,4 @@ Pada rentang `15:01–15:28 WITA`, `Port 2` konsisten tertinggal (`3–7 reads/m
 
 ---
 Dataset terkait: [`raw_validasi_tahap1_20261202_1129_1741_wita_all_epcs.csv`](../../datasets/raw_validasi_tahap1_20261202_1129_1741_wita_all_epcs.csv) | [`hist_validasi_tahap1_20261202_1129_1741_wita_all_epcs.csv`](../../datasets/hist_validasi_tahap1_20261202_1129_1741_wita_all_epcs.csv)  
-Lanjut ke: [`02-terobosan-part-baja-dan-validasi-tahap1.md`](02-terobosan-part-baja-dan-validasi-tahap1.md) | Indeks: [`README.md`](README.md)
+Lanjut ke: [`02-steel-part-breakthrough-and-stage1-pass.md`](02-steel-part-breakthrough-and-stage1-pass.md) | Indeks: [`README.md`](README.md)
