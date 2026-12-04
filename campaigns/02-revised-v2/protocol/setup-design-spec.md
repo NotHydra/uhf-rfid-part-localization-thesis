@@ -2,9 +2,9 @@
 ### Penyesuaian Area `3,00×3,00 m`, URA4 di Lantai Bawah `A2`, Rute Kabel Lantai–Tiang, Elevasi `1,45 m` & *Downtilt* `30°` (`27 Nov – 1 Des 2026`)
 
 > [!IMPORTANT]
-> **Status Provenansi (`PROPOSED`)**: Dokumen ini merupakan **usulan rancangan eksperimen lapangan** pasca-bimbingan dosen pembimbing (**Pak Boby Mugi Pratama** dan **Pak Adi Mahmud Jaya Marindra**, `26 Nov 2026 WITA`) serta klarifikasi kendala fisik bengkel (`27 Nov 2026 WITA`). Rancangan ini **belum menggantikan** konfigurasi baseline `24 Nov 2026` di [`README.md`](README.md) sampai seluruh parameter berhasil divalidasi melalui pengujian empiris baru (`Tahap 1` dan `Tahap 2`) serta kalibrasi ulang LDPL di hari yang sama (atau berselang maksimal 1 hari).
+> **Status Provenansi (`PROPOSED`)**: Dokumen ini merupakan **usulan rancangan eksperimen lapangan** pasca-bimbingan dosen pembimbing (**Pak Boby Mugi Pratama** dan **Pak Adi Mahmud Jaya Marindra**, `26 Nov 2026 WITA`) serta klarifikasi kendala fisik bengkel (`27 Nov 2026 WITA`). Rancangan ini **belum menggantikan** konfigurasi baseline `24 Nov 2026` di [`README.md`](../README.md) sampai seluruh parameter berhasil divalidasi melalui pengujian empiris baru (`Tahap 1` dan `Tahap 2`) serta kalibrasi ulang LDPL di hari yang sama (atau berselang maksimal 1 hari).
 
-![Usulan Revisi Setup Pre-Machining 27 Nov 2026: Denah 2D 3,00x3,00 m dan Tampak Samping Z](charts/setup_revisi_proposed_20261127.png)
+![Usulan Revisi Setup Pre-Machining 27 Nov 2026: Denah 2D 3,00x3,00 m dan Tampak Samping Z](../charts/setup_revisi_proposed_20261127.png)
 
 ---
 
@@ -104,6 +104,6 @@ Pada segitiga `L = 3,00 m` (hipotenusa `A1 ↔ A3 = 4,243 m`), ditetapkan **`11`
 
 ## 5. Keterkaitan Dokumen
 
-- SOP pengukuran, penandaan titik, & instalasi langkah demi langkah (6 ilustrasi): [`sop-pengukuran-setup-proposed/README.md`](sop-pengukuran-setup-proposed/README.md).
-- Rangkuman diagnostik kondisi lama (`24 Nov 2026`): [`RINGKASAN-ASISTENSI-DOSEN.md`](RINGKASAN-ASISTENSI-DOSEN.md) dan [`reports/evaluasi-2d-diagnostik-20261124/README.md`](reports/evaluasi-2d-diagnostik-20261124/README.md).
-- Indeks utama dokumentasi lapangan: [`README.md`](README.md).
+- SOP pengukuran, penandaan titik, & instalasi langkah demi langkah (`8` ilustrasi): [`measurement-sop/README.md`](measurement-sop/README.md).
+- Rangkuman diagnostik kondisi lama (`24 Nov 2026`): [`briefings/advisor-briefing-20261124.md`](../../../briefings/advisor-briefing-20261124.md) dan [`01-baseline-v1/reports/2d-diagnostic-20261124/README.md`](../../01-baseline-v1/reports/2d-diagnostic-20261124/README.md).
+- Indeks Kampanye 02 Revised v2: [`campaigns/02-revised-v2/README.md`](../README.md) | Indeks Utama: [`field-documentation/README.md`](../../../README.md).
