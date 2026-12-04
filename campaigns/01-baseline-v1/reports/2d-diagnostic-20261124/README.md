@@ -11,15 +11,15 @@ Dokumen induk ini mengarsipkan rangkaian pengujian diagnostik lapangan pada **24
 
 | Berkas | Judul Subbab | Ringkasan Cakupan Teknis |
 | :--- | :--- | :--- |
-| [`01-diagnostik-port-dan-tag04.md`](01-diagnostik-port-dan-tag04.md) | Diagnostik Port Koaksial, OOM *Ingress*, dan Uji Multi-Antena `TAG #04` | Tes isolasi 3-*tag* jarak `50 cm` yang mengungkap kabel `Port 1 ↔ Port 3` tertukar, pemulihan simetri baca `6,60–7,83 Hz`, analisis *off-boresight* tengah bay `(6,50; 3,50)`, remediasi *Telescope OOM 512 MB* pada `traceability-ingress`, serta pelacakan `TAG #04` (`128 CURRENT` / `388 FAILED`). |
-| [`02-eksekusi-9-titik-3x3-dan-audit-db.md`](02-eksekusi-9-titik-3x3-dan-audit-db.md) | Desain Grid Simetris `3×3`, Eksekusi `T01–T09`, dan Audit PostgreSQL | Landasan literatur *Gold Open Access* (Schyga *et al.*, 2022 $b < g/2$; Shi *et al.*, 2020; Pereira, 2025) untuk grid `3×3` dalam zona `3,40 × 3,40 m`, audit konektivitas pasca-mati listrik (`17:21 WITA`), log kronologis `T01 → T04 → T07 → T08 → T09 → T02 → T05 → T03 → T06` pada `TAG #05` (`7.646` baris), dan audit PostgreSQL menit ke menit. |
-| [`03-evaluasi-lls-vs-ruang-bebas-offline.md`](03-evaluasi-lls-vs-ruang-bebas-offline.md) | Rekap *Truncated Mean* & Evaluasi LLS Offline: LDPL vs. Ruang Bebas | Perhitungan ulang identik skema `solver.py` ($\alpha = 0{,}20$, `N_min = 5`) pada 9 segmen stasioner `TAG #05` dan komparasi LLS 2D *offline* pada 4 segmen 3-*port* (`T09, T05, T03, T06`): `CALIB-PREMACHINING-FIELD-20261117` (**MAE `64,045 m`**, **RMSE `108,661 m`**) vs. Ruang Bebas $n = 2{,}000$ (**MAE `1,481 m`**, **RMSE `1,615 m`**). |
+| [`01-port-and-tag04-diagnostics.md`](01-port-and-tag04-diagnostics.md) | Diagnostik Port Koaksial, OOM *Ingress*, dan Uji Multi-Antena `TAG #04` | Tes isolasi 3-*tag* jarak `50 cm` yang mengungkap kabel `Port 1 ↔ Port 3` tertukar, pemulihan simetri baca `6,60–7,83 Hz`, analisis *off-boresight* tengah bay `(6,50; 3,50)`, remediasi *Telescope OOM 512 MB* pada `traceability-ingress`, serta pelacakan `TAG #04` (`128 CURRENT` / `388 FAILED`). |
+| [`02-grid-3x3-execution-and-db-audit.md`](02-grid-3x3-execution-and-db-audit.md) | Desain Grid Simetris `3×3`, Eksekusi `T01–T09`, dan Audit PostgreSQL | Landasan literatur *Gold Open Access* (Schyga *et al.*, 2022 $b < g/2$; Shi *et al.*, 2020; Pereira, 2025) untuk grid `3×3` dalam zona `3,40 × 3,40 m`, audit konektivitas pasca-mati listrik (`17:21 WITA`), log kronologis `T01 → T04 → T07 → T08 → T09 → T02 → T05 → T03 → T06` pada `TAG #05` (`7.646` baris), dan audit PostgreSQL menit ke menit. |
+| [`03-offline-lls-vs-freespace.md`](03-offline-lls-vs-freespace.md) | Rekap *Truncated Mean* & Evaluasi LLS Offline: LDPL vs. Ruang Bebas | Perhitungan ulang identik skema `solver.py` ($\alpha = 0{,}20$, `N_min = 5`) pada 9 segmen stasioner `TAG #05` dan komparasi LLS 2D *offline* pada 4 segmen 3-*port* (`T09, T05, T03, T06`): `CALIB-PREMACHINING-FIELD-20261117` (**MAE `64,045 m`**, **RMSE `108,661 m`**) vs. Ruang Bebas $n = 2{,}000$ (**MAE `1,481 m`**, **RMSE `1,615 m`**). |
 
 ---
 
 ## 2. Inventaris Dataset CSV Imutabel & Grafik Diagnostik
 
-### Dataset Mentah PostgreSQL (`field-documentation/datasets/`)
+### Dataset Mentah PostgreSQL (`campaigns/01-baseline-v1/datasets/`)
 
 | Berkas Dataset | Jumlah Baris Data | Jendela Waktu (`WITA`) | Isi & Kegunaan Utama |
 | :--- | :---: | :---: | :--- |
@@ -27,7 +27,7 @@ Dokumen induk ini mengarsipkan rangkaian pengujian diagnostik lapangan pada **24
 | [`raw_eval2d_diagnostik_20261124_1722_1745_wita_all_epcs.csv`](../../datasets/raw_eval2d_diagnostik_20261124_1722_1745_wita_all_epcs.csv) | `10.365` *(+1 header)* | `17:22:09–17:45:30` | Gabungan `TAG #05` (`7.646` baris) + *background* `TAG #10` (`2.719` baris, mayoritas `Port 3`). |
 | [`raw_eval2d_diagnostik_20261124_1445_1721_wita_pretest_all_epcs.csv`](../../datasets/raw_eval2d_diagnostik_20261124_1445_1721_wita_pretest_all_epcs.csv) | `178.502` *(+1 header)* | `14:45:00–17:21:59` | Telemetri lengkap prapengujian: isolasi `50 cm` (`TAG #03/#07/#09`), penukaran kabel `Port 1 ↔ Port 3`, diagnostik tengah bay, dan pelacakan `TAG #04`. |
 
-### Visualisasi Lapangan (`field-documentation/charts/`)
+### Visualisasi Lapangan (`campaigns/01-baseline-v1/charts/`)
 
 | Berkas Grafik | Deskripsi Visual |
 | :--- | :--- |

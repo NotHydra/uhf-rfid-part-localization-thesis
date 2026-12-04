@@ -4,7 +4,7 @@ Dokumen induk ini mengarsipkan pengujian lapangan sesi kedua pada **27 November 
 
 > [!IMPORTANT]
 > **Status Arsip & Provenance Konfigurasi Sementara**:
-> 1. Sesi ini dijalankan sebagai **diagnostik pemisah akar masalah (*tripod* `TAG #04`) dan *baseline safety-net* (`TAG #05`)** sebelum pembongkaran menuju konfigurasi revisi `1–3 Desember 2026` ([`sop-pengukuran-setup-proposed/README.md`](../../sop-pengukuran-setup-proposed/README.md)). Angka galat sesi ini **bukan klaim akurasi final pasca-rekalibrasi**.
+> 1. Sesi ini dijalankan sebagai **diagnostik pemisah akar masalah (*tripod* `TAG #04`) dan *baseline safety-net* (`TAG #05`)** sebelum pembongkaran menuju konfigurasi revisi `1–3 Desember 2026` ([`protocol/measurement-sop/README.md`](../../../02-revised-v2/protocol/measurement-sop/README.md)). Angka galat sesi ini **bukan klaim akurasi final pasca-rekalibrasi**.
 > 2. Mulai pukul `15:39 WITA` selama sesi *live* berlangsung, kontainer `traceability-inference-server` sempat menjalankan nilai eksperimental sementara `DEFAULT_EPSILON_MAX_METERS = 5.0` m (sudah dikembalikan ke kanonik `2.5` m di `src/config.py`). Subbab `03` mengevaluasi ulang seluruh data secara *offline* pada kedua ambang (`2,5 m` dan `5,0 m`).
 > 3. Dataset sesi sore (`14:40–17:00 WITA`) mengekspor `75.229` baris *raw*; `456` baris *idle* pagi (`07:35–14:39 WITA`, melengkapi total harian `75.685` baris) terekam sebelum penonaktifan *mapping* Profile C dan dikeluarkan dari dataset uji.
 
@@ -14,9 +14,9 @@ Dokumen induk ini mengarsipkan pengujian lapangan sesi kedua pada **27 November 
 
 | Berkas | Judul Subbab | Cakupan Teknis Utama |
 | :--- | :--- | :--- |
-| [`01-diagnostik-tripod-tag04.md`](01-diagnostik-tripod-tag04.md) | Diagnostik Ketinggian Tripod (`TAG #04`, $z \approx 0{,}60\text{ m}$) | Uji 6 titik (`T09, T08, T07, T01, T04, T02`), pembuktian terselamatkannya `T07`/`T08` menjadi 3-*port*, pembuktian *blind spot* geometris tepi (`T01`, `T02`, `T04`) pada `z = 0,60 m` datar, serta temuan residual $\sqrt{f} = 2{,}752\text{ m}$. |
-| [`02-eksekusi-part-logam-tag05-dan-tahan-5-menit.md`](02-eksekusi-part-logam-tag05-dan-tahan-5-menit.md) | Eksekusi 9 Titik *Part* Logam (`TAG #05`) & Tahan Statis 5 Menit | Pemulihan *mapping* `ST-WIP-MACH-02 = false`, kronologi `T01 → T02 → T03 → T06 → T09 → T08 → T05 (5 mnt) → T07 → T04`, dampak rotasi orientasi *tag* di `T05`, dan audit PostgreSQL (`13.307` riwayat). |
-| [`03-evaluasi-lls-offline-vs-ruang-bebas.md`](03-evaluasi-lls-offline-vs-ruang-bebas.md) | Evaluasi LLS 2D *Offline*: LDPL (`17 Nov`) vs. Ruang Bebas ($n = 2{,}0$) | Komparasi `LdplTrilaterationSolver` pada $\epsilon_{\max} = 2{,}5\text{ m}$ dan `5,0 m`: Tripod `MAE 1,972 m` (LDPL) vs. `1,686 m` (RB); gabungan 4 segmen 3-*port* `MAE 10,662 m` (LDPL) vs. **`1,464 m`** (RB), plus analisis *sliding window*. |
+| [`01-tripod-tag04-diagnostics.md`](01-tripod-tag04-diagnostics.md) | Diagnostik Ketinggian Tripod (`TAG #04`, $z \approx 0{,}60\text{ m}$) | Uji 6 titik (`T09, T08, T07, T01, T04, T02`), pembuktian terselamatkannya `T07`/`T08` menjadi 3-*port*, pembuktian *blind spot* geometris tepi (`T01`, `T02`, `T04`) pada `z = 0,60 m` datar, serta temuan residual $\sqrt{f} = 2{,}752\text{ m}$. |
+| [`02-steel-part-tag05-and-5min-hold.md`](02-steel-part-tag05-and-5min-hold.md) | Eksekusi 9 Titik *Part* Logam (`TAG #05`) & Tahan Statis 5 Menit | Pemulihan *mapping* `ST-WIP-MACH-02 = false`, kronologi `T01 → T02 → T03 → T06 → T09 → T08 → T05 (5 mnt) → T07 → T04`, dampak rotasi orientasi *tag* di `T05`, dan audit PostgreSQL (`13.307` riwayat). |
+| [`03-offline-lls-vs-freespace.md`](03-offline-lls-vs-freespace.md) | Evaluasi LLS 2D *Offline*: LDPL (`17 Nov`) vs. Ruang Bebas ($n = 2{,}0$) | Komparasi `LdplTrilaterationSolver` pada $\epsilon_{\max} = 2{,}5\text{ m}$ dan `5,0 m`: Tripod `MAE 1,972 m` (LDPL) vs. `1,686 m` (RB); gabungan 4 segmen 3-*port* `MAE 10,662 m` (LDPL) vs. **`1,464 m`** (RB), plus analisis *sliding window*. |
 
 ---
 
@@ -30,7 +30,7 @@ Dokumen induk ini mengarsipkan pengujian lapangan sesi kedua pada **27 November 
 | [`raw_eval2d_diagnostik_20261127_1440_1700_wita_all_epcs.csv`](../../datasets/raw_eval2d_diagnostik_20261127_1440_1700_wita_all_epcs.csv) | `75.229` | Seluruh 9 EPC aktif sesi sore (termasuk `3.604` *stray reads* `TAG #10` & 6 *tag* latar). |
 | [`hist_eval2d_diagnostik_20261127_1440_1700_wita_all_epcs.csv`](../../datasets/hist_eval2d_diagnostik_20261127_1440_1700_wita_all_epcs.csv) | `13.307` | Rekaman `rfid_coordinates_history` (`4.633 CURRENT`, `8.658 FAILED`, `16 OUT_OF_BOUNDS`). |
 
-### Visualisasi (`field-documentation/charts/`)
+### Visualisasi (`campaigns/01-baseline-v1/charts/`)
 - [`eval2d_diagnostik_20261127_tag04_tripod_vs_tag05_coverage.png`](../../charts/eval2d_diagnostik_20261127_tag04_tripod_vs_tag05_coverage.png)
 - [`eval2d_diagnostik_20261127_timeline_rssi.png`](../../charts/eval2d_diagnostik_20261127_timeline_rssi.png)
 - [`eval2d_diagnostik_20261127_lls_vs_freespace_offline.png`](../../charts/eval2d_diagnostik_20261127_lls_vs_freespace_offline.png)
