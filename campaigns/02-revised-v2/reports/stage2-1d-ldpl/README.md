@@ -1,0 +1,63 @@
+# Kalibrasi 1D 3D-LDPL `Tahap 2` — Arsip Hari-1 (`2026-12-04 WITA`)
+
+Dokumen induk ini mengarsipkan eksekusi lapangan **Hari-1 `Tahap 2`** pada **4 Desember 2026 (`13:44–16:56 WITA`)** di Area *Pre-Machining* PT Komatsu Remanufacturing Asia ($13{,}00\text{ m} \times 7{,}00\text{ m}$) menggunakan konfigurasi **Revised Setup v2** (`L = 3,000 m`, `z_ant = 1,45 m`, *downtilt* `30°`, `Mode 8 / Miller-8 / Gen2 S0 / phase_angle ON`, `+30,0 dBm`, URA4 di lantai bawah `A2`, kabel `5 m / 3 m / 5 m`).
+
+> [!IMPORTANT]
+> **Status Provenansi (`TAHAP 2A — HARI-1 TERARSIP, LANJUTAN SENIN 7 DES 2026`)**:
+> 1. **Antena 2 (`Port 2`)** telah lulus kalibrasi 1D 3D-LDPL valid di bawah orientasi terkunci baru (**sisi lebar `86 mm` `TAG #05` menghadap `A2` / bisektor `-45°`**) pada elevasi aktual *part* baja **`z_tag ≈ 0,20 m` ($\Delta h = 1{,}25\text{ m}$)** dengan **`RSSI₀ = -71,94 dBm`**, **`n₂ = 1,021`**, **`R² = 0,8346`**, dan **`RMSE = 0,493 dB`**.
+> 2. Pengukuran **`A1` (`11` titik pra-kunci `Yaw 0°`)** dan **`A3` (`11` titik diagnostik *yaw* ad-hoc, kemiringan negatif `n₃ = -0,859`)** direkam **sebelum penguncian orientasi `A2`-facing**, sehingga disimpan sebagai kontrol sensitivitas orientasi dan **wajib diambil ulang pada Senin `7 Desember 2026`** bersama evaluasi 2D penuh `U01–U09`.
+> 3. Berkas `hist_*` pada arsip ini masih menghitung koordinat *real-time* memakai bundel *baseline* v1 (`CALIB-PREMACHINING-FIELD-20261117`, `32.472` baris + `10 UNKNOWN`), sehingga **bukan metrik akurasi final `Tahap 2`**. Aliran *idle* pasca-`Tahap 1` pada `3 Des 12:04–13:52 WITA` (`49.880` baris) tidak diekspor ke `datasets/` secara sengaja.
+
+---
+
+## 1. Struktur Laporan Modular
+
+| Berkas | Judul Subbab | Cakupan Teknis Utama |
+| :--- | :--- | :--- |
+| [`01-day1-orientation-diagnostics-and-a2-lock.md`](01-day1-orientation-diagnostics-and-a2-lock.md) | Diagnostik Orientasi `A1`/`A3` & Kalibrasi 3D-LDPL Terkunci `A2` (`4 Des`) | Bukti dampak *hand pallet mover* (`SD 1,77 → 0,81 dB`), landasan literatur *Gold Open Access* LDPL per jangkar, tabel penuh `A1` (`11` titik pra-kunci), `A3` (`11` titik *slope* negatif + bukti rotasi `3,50 m` `-4,80 dB`), penguncian orientasi `T05` (`618/641/620`), serta tabel regresi & residual `A2` (`6` titik terkunci). |
+| [`02-provisional-2d-lls-and-monday-handover.md`](02-provisional-2d-lls-and-monday-handover.md) | Evaluasi 2D Provisional (`T05`/`T01'`) & Daftar Lanjutan Senin (`7 Des`) | Catatan penyelesaian penandaan lantai (`33` titik 1D + sudut `T01/T03/T07/T09`), evaluasi 2D provisional *settled* `T05` (`803/803/803`, `E = 0,22 m`) & `T01' = 1,50 m A2` (`874/1321/333`, **`E = 0,29 m`** vs. Ruang Bebas `0,49 m`) beserta catatan rekonsiliasi *mid-stream*, matriks evaluasi TA, dan daftar eksekusi Senin. |
+| *(Mendatang)* `03-day2-locked-a3-a1-and-final-bundle.md` | Lanjutan Hari-2: Kalibrasi Terkunci `A3`/`A1` & Bundel Kalibrasi Final | Recalibrasi `6` titik inti `A3` dan `A1` menghadap `A2` (`7 Des 2026`), komparasi sebelum/sesudah penguncian, dan parameter final `calibration_bundle_field.json`. |
+
+---
+
+## 2. Invarian Fisik & Operasional Baru yang Dikunci (`4 Des 2026`)
+
+| Invarian | Nilai / Aturan Tervalidasi (`Tahap 2 Hari-1`) | Dasar Empiris & Pustaka |
+| :--- | :--- | :--- |
+| **Elevasi *Part* Baja & $\Delta h$** | **`z_tag ≈ 0,20 m`** → **$\Delta h = 1{,}45 - 0{,}20 = 1{,}25\text{ m}$**; proyeksi vertikal *boresight* `30°` di lantai $= 2{,}165\text{ m}$. | Ketinggian fisik *part* baja aktif `Tahap 2` (vs. `0,30 m` / $\Delta h = 1{,}15\text{ m}$ saat `Tahap 1`). |
+| **Orientasi Terkunci `TAG #05`** | **Datar `+Z` di puncak *part* baja, sisi lebar `86 mm` menghadap `A2` (`-45°` bisektor)**. | Menggantikan `Yaw 0°` Utara; memulihkan paritas `T05` (`618/641/620` → `803/803/803`) dan menurunkan galat `T01'` ke `0,29 m`. |
+| **Sterilisasi *Hand Pallet Mover*** | *Hand pallet mover* baja **wajib dikeluarkan** dari bay sebelum jendela ukur bersih dimulai. | Keberadaan *mover* menggandakan `SD` (`1,77 → 0,81 dB` di `A1 1,00 m`; `1,73 dB` di `A2 1,00 m`). |
+| **Integritas *On-Metal* Baja** | **Jangan melepas `EL-UHF-MT05`** dari *part* baja untuk menjangkau titik terhalang; substitusi jarak terdekat (mis. `2,75 m` menggantikan `3,50 m A2`). | Menjaga *tuning* impedansi *ground-plane* baja dan elevasi konstan `z_tag ≈ 0,20 m`. |
+| **Kalibrasi 1D Per Jangkar** | Kalibrasi 1D `(RSSI₀,ᵢ, nᵢ)` dievaluasi per antena sembari menjaga seluruh 3 *port* memindai (*TDMA duty cycle* konstan). | *Gold Open Access* *MDPI Sensors*: Pereira (2025, `10.3390/s25082542`), Souissi dkk. (2024, `10.3390/s24030802`), Jo & Kim (2018, `10.3390/s18113987`). |
+
+---
+
+## 3. Inventaris Dataset Imutabel & Grafik Analitis Hari-1
+
+### Dataset PostgreSQL (`campaigns/02-revised-v2/datasets/`)
+
+| Berkas CSV | Ukuran | Baris | Rentang (`WITA`) | Cakupan |
+| :--- | :---: | :---: | :---: | :--- |
+| [`raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_all_epcs.csv`](../../datasets/raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_all_epcs.csv) | `18,42 MB` | `138.348` | `4 Des 13:44:39–16:56:26` | Seluruh `4` EPC Hari-1 (`128.989` `TAG #05`, `9.349` `TAG #10`, `9` & `1` *stray* minor); memuat kolom `received_at_wita`. |
+| [`raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_tag05_part.csv`](../../datasets/raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_tag05_part.csv) | `17,17 MB` | `128.989` | `4 Des 13:45:48–16:56:26` | Subset `TAG #05` (`38.847` P1 / `43.784` P2 / `46.358` P3; `128.930` berfase = `99,95%`); sumber penuh grafik Hari-1. |
+| [`hist_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_all_epcs.csv`](../../datasets/hist_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_all_epcs.csv) | `6,54 MB` | `32.482` | `4 Des 13:44:39–16:56:26` | Riwayat inferensi *runtime* Hari-1 (`1.949 CURRENT`, `22.885 FAILED`, `7.648 OUT_OF_BOUNDS`; masih bundel v1 `20261117`). |
+
+### Grafik Analitis (`campaigns/02-revised-v2/charts/`)
+
+- [`kalibrasi_tahap2_hari1_20261204_a1_a3_diagnostik_orientasi.png`](../../charts/kalibrasi_tahap2_hari1_20261204_a1_a3_diagnostik_orientasi.png) — Perbandingan 3-panel `A1` (`11` titik pra-kunci), `A3` (`11` titik kemiringan negatif), dan bukti rotasi *yaw* `3,50 m A3` (`-4,80 dB`).
+- [`kalibrasi_tahap2_hari1_20261204_a2_ldpl_terkunci.png`](../../charts/kalibrasi_tahap2_hari1_20261204_a2_ldpl_terkunci.png) — Kurva OLS 3D-LDPL `A2` terkunci (`6` titik, `RSSI₀ = -71,94 dBm, n₂ = 1,021, R² = 0,8346`) beserta bukti kontrol *pallet mover* dan paritas `T05`.
+- [`eval2d_provisional_tahap2_hari1_20261204_t05_t01.png`](../../charts/eval2d_provisional_tahap2_hari1_20261204_t05_t01.png) — Peta vektor galat 2D & komparasi galat Euklidean `A2Cal (n = 1,021)` vs. Ruang Bebas (`n = 2,0`) di `T05` (`0,22 m`) dan `T01'` (`0,29 m`).
+
+---
+
+## 4. Ringkasan Skor Hari-1 & Gerbang Lanjutan Senin (`7 Des 2026`)
+
+| Antena / Uji | Kondisi Orientasi | Hasil OLS 3D-LDPL / 2D LLS (`Δh = 1,25 m`) | Status Validitas | Tindak Lanjut Senin (`7 Des`) |
+| :--- | :--- | :--- | :---: | :--- |
+| **`A1` (`Port 1`)** | `Yaw 0°` Utara (pra-kunci) | `ALL_11`: `RSSI₀ = -74,68`, `n₁ = 0,823`, `R² = 0,7048` (`CORE_6`: `0,816 / 0,8145`) | `PRE_LOCK_CONTROL` | Ulang `6` titik inti menghadap `A2`. |
+| **`A3` (`Port 3`)** | *Yaw* ad-hoc (`14:50`) | `ALL_11`: `RSSI₀ = -79,06`, `n₃ = -0,859`, `R² = 0,3538` (terbalik) | `DIAGNOSTIC_INVALID_YAW` | Ulang `6` titik inti menghadap `A2` *(prioritas 1)*. |
+| **`A2` (`Port 2`)** | **Terkunci menghadap `A2`** | **`6` titik (`1,00–3,00 m`)**: **`RSSI₀ = -71,94`**, **`n₂ = 1,021`**, **`R² = 0,8346`**, **`RMSE = 0,493 dB`** | **`VALID_LOCKED`** | Dipertahankan; verifikasi paritas `T05` sebelum mulai. |
+| **2D Provisional** | **Terkunci menghadap `A2`** | `T05`: `A2Cal 0,22 m` (`FS 0,03 m`); **`T01'` (`1,50 m A2`)**: **`A2Cal 0,29 m`** (`FS 0,49 m`) | **`VALID_PROVISIONAL`** | Lengkapi penuh `U01–U09` (`2,5–3 mnt/titik`) & foto fisik. |
+
+---
+Kembali ke: [Indeks Laporan Kampanye v2](../README.md) | [Kampanye 02 Revised v2](../../README.md)
