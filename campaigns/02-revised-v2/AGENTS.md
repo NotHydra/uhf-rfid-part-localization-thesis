@@ -2,17 +2,17 @@
 
 ## Purpose
 
-- Govern the active Pre-Machining UHF RFID empirical campaign (`2 Dec 2026+`) implementing the advisor-approved revised tripod geometry (`L = 3.000 m`, `z_ant = 1.45 m`, `30°` downtilt, `Mode 8 / Miller-8 / Gen2 S0 / phase_angle ON / +30.0 dBm`, `TAG #05` flat `+Z` atop a real steel *part* at `z_tag ≈ 0.30 m`, `Δh = 1.15 m`) across `Stage 1` validation (`PASSED`) and `Stage 2` 1D 3D-LDPL calibration + 2D `U01–U09` evaluation (`PENDING`).
+- Govern the active Pre-Machining UHF RFID empirical campaign (`2 Dec 2026+`) implementing the advisor-approved revised tripod geometry (`L = 3.000 m`, `z_ant = 1.45 m`, `30°` downtilt, `Mode 8 / Miller-8 / Gen2 S0 / phase_angle ON / +30.0 dBm`, `TAG #05` flat `+Z` atop a real steel *part*: `Stage 1 z_tag ≈ 0.30 m / Δh = 1.15 m`, active `Stage 2 z_tag ≈ 0.20 m / Δh = 1.25 m`, locked **`A2`-facing** orientation) across `Stage 1` validation (`PASSED`) and `Stage 2` 1D 3D-LDPL calibration + 2D `U01–U09` evaluation (`IN PROGRESS — Day 1 Archived 4 Dec 2026: A2 Locked Validated; A3/A1 & U01–U09 Scheduled Monday 7 Dec 2026`).
 
 ## Ownership
 
 - `README.md` — active campaign hub, stage checklist, locked physical/RF profile, protocol links, dataset catalog, and chart index
 - `protocol/` — setup specification and field execution SOP:
   - `protocol/setup-design-spec.md` — hardware geometry, 3D slant distances (`F1.00–F3.50`), and `U01–U09` safe-zone grid specification
-  - `protocol/measurement-sop/` — 6-step solo surveying (`Bosch GLM 40 + tape measure`), floor-marking, alignment, and pre-test verification SOP (`AGENTS.md`, `README.md`, 8 step schematics in `images/`)
-- `reports/` — modular empirical reports (`reports/README.md` + `stage1-validation-20261202-20261203/` + planned `stage2-1d-ldpl/` and `stage2-2d-evaluation/`)
-- `datasets/` — immutable PostgreSQL CSV exports for Setup v2 (`Stage 1` 6 CSVs + upcoming `Stage 2` CSVs)
-- `charts/` — Setup v2 blueprint & analytical PNG charts (`stage1-steps/` holds the 18 chronological step schematics)
+  - `protocol/measurement-sop/` — 6-step solo surveying (`Bosch GLM 40 + tape measure`), floor-marking, alignment, and pre-test verification SOP (`AGENTS.md`, `README.md`, `8` step schematics in `images/`)
+- `reports/` — modular empirical reports (`reports/README.md` + `stage1-validation-20261202-20261203/` + active `stage2-1d-ldpl/` Day-1 archive + planned `stage2-2d-evaluation/`)
+- `datasets/` — immutable PostgreSQL CSV exports for Setup v2 (`6` `Stage 1` CSVs + `3` `Stage 2 Day 1` CSVs = `9` total)
+- `charts/` — Setup v2 blueprint & analytical PNG charts (`8` main PNGs + `stage1-steps/` holding the `18` chronological step schematics)
 - `photos/` — Setup v2 physical site photography (`photos/README.md` placeholder until Stage 2 photos are added)
 
 ## Local Contracts
@@ -21,8 +21,9 @@
   - Antenna triangle (`L = 3.000 m`): `A2 ↔ A1 = 3.0087 m`, `A2 ↔ A3 = 3.000 m`, `A1 ↔ A3 = 4.241 m` (`-2 mm` vs. nominal `4.243 m`), clear of yellow floor borders by `74.2 cm` West / `~61.7 cm` North (`≥ 55 cm`).
   - Elevation & cabling: `z_ant = 1.45 m`, `30°` downtilt, Ant-RC05 (`5 dBi` RHCP, `80° H / 70° E`); URA4 on the floor under `A2` with verified 1:1 coax (`5 m` Port 1/3, `3 m` Port 2).
   - Locked URA4 RF profile: `freq_mode = 8` (`902–928 MHz`), `Miller-8` (`rf_link = 0`), `Gen2 Session S0` (`target = 0`, `tagFocus = false`), `+30.0 dBm`, `phase_angle = ON` (`0–359°`).
-  - Target placement discipline: `TAG #05` (`E280689400004035E34544F1`) flat `+Z` upward atop the real steel *part* (`z_tag ≈ 0.30 m`, `Δh = 1.15 m`), broad `86 mm` side facing North (`+Y`, the `13.00 m` yellow edge from `(0.00, 7.00)` toward `(13.00, 7.00)`) as `Yaw 0°`. `TAG #10` (`E280689400004035E344D0F1`) purged from the bay.
-  - Confirmed `Stage 1` corner inset adjustment: `U01` stabilizes `~20–25 cm` inward and `U03` `~10–15 cm` inward (`~0.55–0.60 m` effective inset).
+  - Target placement & Stage 2 Day-1 locked discipline (`4 Dec 2026`): `TAG #05` (`E280689400004035E34544F1`) flat `+Z` upward atop the active Stage 2 steel *part* (`z_tag ≈ 0.20 m`, `Δh = 1.25 m`, `30°` boresight at `2.165 m`; `Stage 1` used `0.30 m` / `1.15 m`) with its **broad `86 mm` side locked facing `A2` (`-45°` bisector)** (superseding provisional `Yaw 0°` North-facing after `A3` negative-slope diagnosis and `T05` 3-port parity lock `618/641/620` -> `803/803/803`). Remove steel hand pallet mover outside the observation bay before clean windows; never detach `EL-UHF-MT05` from the steel *part*; expel `TAG #10` (`E280689400004035E344D0F1`) outside the bay.
+  - Confirmed safe-zone insets & floor marking: all `33` 1D marks (`F1.00–F3.50`, `A1` left / `A3` right of hypotenuse) and outer corners (`T01/T03/T07/T09`) completed `3–4 Dec 2026`; `U01` stabilizes at `T01' = 1.50 m A2` (`1.761, 5.239`, provisional `A2Cal E = 0.29 m` vs. `FS 0.49 m`) and `U03` `~10–15 cm` inward.
+  - Validated Day-1 `A2` calibration (`4 Dec 2026`, `6` pts `1.00–3.00 m`, `2.75 m` substituting obstructed `3.50 m`): **`RSSI₀ = -71.94 dBm, n₂ = 1.021, R² = 0.8346, RMSE = 0.493 dB`**. `A1` (`11` pts pre-lock) & `A3` (`11` pts invalid yaw) are scheduled for locked `A2`-facing recalibration on Monday (`7 Dec 2026`).
 - **Live PostgreSQL Telemetry Contract**:
   - Query container `traceability-postgres` (`psql -U traceability -d traceability`), table `rfid_raw_observations`.
   - Filter strictly on `received_at` (or `source_timestamp`) and `epc = 'E280689400004035E34544F1'`. Never reference non-existent column `observed_at`.
