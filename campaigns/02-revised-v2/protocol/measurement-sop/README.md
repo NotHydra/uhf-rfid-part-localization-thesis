@@ -120,7 +120,13 @@ Karena **`U05 (2,20; 4,80)`** sudah divalidasi berjarak **`2,121 m`** pada azimu
    - **`Tahap 2` (*Hari Sama / Maks. `+1 Hari`*)**: Tanpa mengubah posisi tripod, sudut *downtilt*, maupun letak ikatan tag, ambil kalibrasi 1D **`F1.00–F3.50`** pada Langkah 4.2 (`6` jarak inti `0,50 m` dulu → lengkapi `5` titik sela `0,25 m`) dan lanjutkan 9 titik grid 2D **`U01–U09`** masing-masing **`2,5–3 menit`**.
 
 > [!NOTE]
-> **Status Validasi `Tahap 1` (`2–3 Des 2026 WITA` — LULUS)**: Segitiga antena `L = 3,000 m` sudah tertutup presisi (`A2↔A1 = 3,0087 m`, `A2↔A3 = 3,000 m`, `A1↔A3 = 4,241 m`), kabel `Port 1 ↔ Port 3` sudah dibenahi 1:1, dan `TAG #05` datar (`+Z`) di atas *part* baja nyata (`z ≈ 0,30 m`) telah lulus uji cakupan 3-*port* (`5,40–6,50 Hz`, `> -78 dBm`, `SD 0,19–0,87 dB`). Temuan kritis `Tahap 1`: tepat di `U01` (*inset* `0,40 m`) `Port 1/3` sempat `0` hingga digeser masuk `~20–25 cm` (*inset* efektif `~0,55–0,60 m` → `129/130/130`) dan `U03` digeser masuk `~10–15 cm` (`128/127/126`), selaras opsi *fallback* di atas. Untuk `Tahap 2`, **wajib** jaga sisi lebar (`86 mm`) tag menghadap array/Utara (hindari sisi sempit `25 mm` menghadap `A1/A2`) dan singkirkan `TAG #10` keluar bay (laporan & `18` ilustrasi langkah: [`03-step-schematics-catalog.md`](../../reports/stage1-validation-20261202-20261203/03-step-schematics-catalog.md)).
+> **Status Validasi `Tahap 1` (`2–3 Des 2026 WITA` — LULUS)**: Segitiga antena `L = 3,000 m` sudah tertutup presisi (`A2↔A1 = 3,0087 m`, `A2↔A3 = 3,000 m`, `A1↔A3 = 4,241 m`), kabel `Port 1 ↔ Port 3` sudah dibenahi 1:1, dan `TAG #05` datar (`+Z`) di atas *part* baja nyata (`z ≈ 0,30 m`) telah lulus uji cakupan 3-*port* (`5,40–6,50 Hz`, `> -78 dBm`, `SD 0,19–0,87 dB`). Temuan kritis `Tahap 1`: tepat di `U01` (*inset* `0,40 m`) `Port 1/3` sempat `0` hingga digeser masuk `~20–25 cm` (*inset* efektif `~0,55–0,60 m` → `129/130/130`) dan `U03` digeser masuk `~10–15 cm` (`128/127/126`), selaras opsi *fallback* di atas (laporan & `18` ilustrasi langkah: [`03-step-schematics-catalog.md`](../../reports/stage1-validation-20261202-20261203/03-step-schematics-catalog.md)).
+
+> [!IMPORTANT]
+> **Pembaruan Invarian Operasional `Tahap 2` Hari-1 (`4 Des 2026 WITA` — WAJIB UNTUK LANJUTAN SENIN `7 DES`)**:
+> 1. **Kunci Orientasi Menghadap `A2` (`-45°` Bisektor)**: Penguncian di `T05` membuktikan **sisi lebar `86 mm` `TAG #05` datar (`+Z`) menghadap `A2`** menghasilkan paritas 3-*port* (`618/641/620` → `803/803/803`) dan kurva `A2` valid (`RSSI₀ = -71,94 dBm, n₂ = 1,021`), menggantikan `Yaw 0°` Utara. Untuk mengecek sudut di bengkel baja, gunakan **Smart Protractor** atau **Phyphox** (giroskop), **bukan kompas magnetik**.
+> 2. **Elevasi Aktual *Part* Baja `Tahap 2` (`z_tag ≈ 0,20 m`, $\Delta h = 1{,}25\text{ m}$)**: Seluruh regresi 3D-LDPL dan LLS `Tahap 2` memakai $\Delta h = 1{,}25\text{ m}$ ($d_{3\text{D}} = 1{,}601\text{–}3{,}717\text{ m}$ untuk `1,00–3,50 m`).
+> 3. **Keluarkan *Hand Pallet Mover* & Jangan Lepas Tag dari Baja**: *Hand pallet mover* baja wajib keluar zona ukur sebelum jendela bersih (`SD` turun `1,77 → 0,81 dB`), dan `EL-UHF-MT05` tidak boleh dilepas dari *part* baja saat titik ujung terhalang fisik (lihat laporan lengkap di [`stage2-1d-ldpl/README.md`](../../reports/stage2-1d-ldpl/README.md)).
 
 ---
 
@@ -130,9 +136,9 @@ Karena **`U05 (2,20; 4,80)`** sudah divalidasi berjarak **`2,121 m`** pada azimu
 | :--- | :--- | :---: | :---: | :---: |
 | Offset Pojok `A2` & URA4 | `O_NW (0,00; 7,00)` ↔ `A2 (0,70; 6,30)` | **`0,990 m`** | `±0,5 cm` | `[ ]` |
 | Segitiga Antena (`L`, Hipotenusa, & Batas Kuning) | `A1↔A2 = A2↔A3`, `A1↔A3`, & jarak tepi dalam kuning | **`3,000 m` / `4,243 m` / `≥ 0,55 m`** *(aktual: `3,0087 / 3,000 / 4,241 m`)* | `±1,0 / ±1,5 cm` | `[x]` |
-| Sisi Luar & Diagonal Grid `3×3` | `U01↔U07`, `U01↔U03`, `U03↔U09`, `U07↔U09` & diagonal | **`2,200 m` / `3,111 m`** | `±1,0 cm` | `[ ]` |
-| Simetri Pusat `U05` | `A1–U05`, `A2–U05`, `A3–U05` | **`2,121 m`** | `±1,0 cm` | `[ ]` |
-| Stiker Kalibrasi 1D (`F1.00–F3.50`, Δ `0,25 m`) | Sumbu `A_i → U05` (`33` titik, Biru kiri / Hijau kanan) | **`1,00–3,50 m`** (`d_3D 1,52–3,68 m`) | `±0,5–1,0 cm` | `[ ]` |
-| Tinggi, *Downtilt*, & `z_tag` | Tengah radome `A1–A3` / puncak *part* | **`1,45 m` / `30°` / `0,30 m`** | `±1 cm / ±1°` | `[ ]` |
+| Sisi Luar & Diagonal Grid `3×3` | `U01↔U07`, `U01↔U03`, `U03↔U09`, `U07↔U09` & diagonal | **`2,200 m` / `3,111 m`** *(sudut `U01/U03/U07/U09` ditandai `3 Des`)* | `±1,0 cm` | `[x]` |
+| Simetri Pusat `U05` | `A1–U05`, `A2–U05`, `A3–U05` | **`2,121 m`** | `±1,0 cm` | `[x]` |
+| Stiker Kalibrasi 1D (`F1.00–F3.50`, Δ `0,25 m`) | Sumbu `A_i → U05` (`33` titik, Biru kiri / Hijau kanan) | **`1,00–3,50 m`** (`33/33` selesai `3–4 Des`; `d_3D 1,601–3,717 m` @ `Δh=1,25 m`) | `±0,5–1,0 cm` | `[x]` |
+| Tinggi, *Downtilt*, & `z_tag` (`Tahap 2`) | Tengah radome `A1–A3` / puncak *part* baja aktif | **`1,45 m` / `30°` / `0,20 m` (`Δh = 1,25 m`, hadap `A2`)** | `±1 cm / ±1°` | `[x]` |
 | Kabel Lantai + Tiang (`0` Udara) | `A2→A1` & `A2→A3` (`5 m`), `A2` (`3 m`) | **`4,45 m (+0,55 m)` / `1,45 m (+1,55 m)`** | Bebas tegang | `[ ]` |
 | Isolasi 3-Tag `50 cm`, Profil RF Cek 2, & `Tahap 1` | `P1 ↔ A1`, `P2 ↔ A2`, `P3 ↔ A3`, `Mode 8 / Miller-8 / S0` | **1:1 (`5,40–6,50 Hz`), lulus `Tahap 1` (`2–3 Des`)** | `0` *swap* | `[x]` |

@@ -54,22 +54,22 @@ Dengan `z_ant = 1,45 m`, **`z_tag ≈ 0,30 m`** ($\Delta h = 1{,}15\text{ m}$), 
 ### 3.2 Matriks Titik Eksplorasi Grid `3×3` Masuk (`U01–U09`, `inset = 0,40 m`, `g = 1,10 m`)
 Dengan *inset* `0,40 m` di dalam kotak `3,00 × 3,00 m`, ukuran kotak grid tetap `2,20 × 2,20 m` sehingga spasi antartitik **`g = 1,10 m`** menjaga syarat **Schyga dkk. (2022)** ($b < g/2$ untuk palet $1{,}00\text{ m}$ dengan $b = 0{,}50\text{ m} < 0{,}55\text{ m}$):
 
-| Kode Titik | Koordinat $(x, y)$ | Jarak Horizontal $d_{xy}$ `[A1, A2, A3]` | Jarak 3D $d_{3\text{D}}$ ($\Delta h = 1{,}35\text{ m}$) | Sudut *Off-Azimut* Maks | Catatan Tujuan Pengujian |
+| Kode Titik | Koordinat $(x, y)$ | Jarak Horizontal $d_{xy}$ `[A1, A2, A3]` | Jarak 3D $d_{3\text{D}}$ ($\Delta h = 1{,}25\text{ m}$, `Tahap 2`) | Sudut *Off-Azimut* Maks | Catatan Tujuan Pengujian |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`U01`** | `(1,10; 5,90) m` | `[2,63; 0,57; 2,63] m` | `[2,96; 1,46; 2,96] m` | `36,3°` *(≤ 40° H-plane)* | Uji tepi berkas dekat `Antena 2` *(arah kaki A2 ke pojok NW)* |
-| **`U02`** | `(2,20; 5,90) m` | `[3,00; 1,55; 1,55] m` | `[3,29; 2,06; 2,06] m` | `30,1°` | Uji paruh Utara antara `A2–A3` |
-| **`U03`** | `(3,30; 5,90) m` | `[3,68; 2,63; 0,57] m` | `[3,92; 2,96; 1,46] m` | `36,3°` *(≤ 40° H-plane)* | Uji tepi berkas dekat `Antena 3` |
-| **`U04`** | `(1,10; 4,80) m` | `[1,55; 1,55; 3,00] m` | `[2,06; 2,06; 3,29] m` | `30,1°` | Uji sisi Barat antara `A1–A2` |
-| **`U05`** | `(2,20; 4,80) m` | **`[2,12; 2,12; 2,12] m`** | **`[2,51; 2,51; 2,51] m`** | **`0,0°`** *(Pusat)* | **Pusat simetri (`32,5°`) & titik uji variasi orientasi tag** |
-| **`U06`** | `(3,30; 4,80) m` | `[3,00; 3,00; 1,55] m` | `[3,29; 3,29; 2,06] m` | `30,1°` | Uji sisi Timur searah hipotenusa |
-| **`U07`** | `(1,10; 3,70) m` | `[0,57; 2,63; 3,68] m` | `[1,46; 2,96; 3,92] m` | `36,3°` *(≤ 40° H-plane)* | Re-verifikasi titik kritis setara `T07` (`24 Nov`) |
-| **`U08`** | `(2,20; 3,70) m` | `[1,55; 3,00; 3,00] m` | `[2,06; 3,29; 3,29] m` | `30,1°` | Re-verifikasi titik kritis setara `T08` (`24 Nov`) |
-| **`U09`** | `(3,30; 3,70) m` | `[2,63; 3,68; 2,63] m` | `[2,96; 3,92; 2,96] m` | `36,3°` *(≤ 40° H-plane)* | Sudut terluar Tenggara zona `3,00×3,00 m` |
+| **`U01`** | `(1,10; 5,90) m` | `[2,63; 0,57; 2,63] m` | `[2,91; 1,37; 2,91] m` | `36,3°` *(≤ 40° H-plane)* | Uji tepi berkas dekat `Antena 2` *(aman di `T01' = 1,50 m A2` `(1,761; 5,239)`)* |
+| **`U02`** | `(2,20; 5,90) m` | `[3,00; 1,55; 1,55] m` | `[3,25; 1,99; 1,99] m` | `30,1°` | Uji paruh Utara antara `A2–A3` |
+| **`U03`** | `(3,30; 5,90) m` | `[3,68; 2,63; 0,57] m` | `[3,88; 2,91; 1,37] m` | `36,3°` *(≤ 40° H-plane)* | Uji tepi berkas dekat `Antena 3` *(inset efektif `10–15 cm`)* |
+| **`U04`** | `(1,10; 4,80) m` | `[1,55; 1,55; 3,00] m` | `[1,99; 1,99; 3,25] m` | `30,1°` | Uji sisi Barat antara `A1–A2` |
+| **`U05`** | `(2,20; 4,80) m` | **`[2,12; 2,12; 2,12] m`** | **`[2,46; 2,46; 2,46] m`** | **`0,0°`** *(Pusat)* | **Pusat simetri & titik kunci orientasi `A2`-facing** |
+| **`U06`** | `(3,30; 4,80) m` | `[3,00; 3,00; 1,55] m` | `[3,25; 3,25; 1,99] m` | `30,1°` | Uji sisi Timur searah hipotenusa |
+| **`U07`** | `(1,10; 3,70) m` | `[0,57; 2,63; 3,68] m` | `[1,37; 2,91; 3,88] m` | `36,3°` *(≤ 40° H-plane)* | Re-verifikasi titik kritis setara `T07` (`24 Nov`) |
+| **`U08`** | `(2,20; 3,70) m` | `[1,55; 3,00; 3,00] m` | `[1,99; 3,25; 3,25] m` | `30,1°` | Re-verifikasi titik kritis setara `T08` (`24 Nov`) |
+| **`U09`** | `(3,30; 3,70) m` | `[2,63; 3,68; 2,63] m` | `[2,91; 3,88; 2,91] m` | `36,3°` *(≤ 40° H-plane)* | Sudut terluar Tenggara zona `3,00×3,00 m` |
 
 ### 3.3 Titik Kalibrasi 1D LDPL (`F1.00–F3.50`, Interval `0,25 m`) Sepanjang Sumbu `A_i → U05`
-Pada segitiga `L = 3,00 m` (hipotenusa `A1 ↔ A3 = 4,243 m`), ditetapkan **`11` titik kalibrasi per antena (`33` titik total)** setiap **`0,25 m`** dari `1,00 m` hingga **`F3.50` (`3,50 m`)** agar berhenti aman **`0,743 m` di depan tripod lawan** (`A1`/`A3`). Pada sumbu berbagi `A1 ↔ A3`, `10` pasang titik berlawanan (`F1.00 A1 ↔ F3.25 A3`, dst.) berjarak memanjang hanya **`0,7 cm`** sehingga stiker **Biru (`A1`) wajib ditempel di sisi kiri garis** dan **Hijau (`A3`) di sisi kanan garis**:
+Pada segitiga `L = 3,00 m` (hipotenusa `A1 ↔ A3 = 4,243 m`), ditetapkan **`11` titik kalibrasi per antena (`33` titik total)** setiap **`0,25 m`** dari `1,00 m` hingga **`F3.50` (`3,50 m`)** agar berhenti aman **`0,743 m` di depan tripod lawan** (`A1`/`A3`). Pada sumbu berbagi `A1 ↔ A3`, `10` pasang titik berlawanan (`F1.00 A1 ↔ F3.25 A3`, dst.) berjarak memanjang hanya **`0,7 cm`** sehingga stiker **Biru (`A1`) wajib ditempel di sisi kiri garis** dan **Hijau (`A3`) di sisi kanan garis** *(tabel di bawah memakai acuan awal `Tahap 1` $\Delta h = 1{,}15\text{ m}$; untuk `Tahap 2` aktif $\Delta h = 1{,}25\text{ m}$, $d_{3\text{D}}$ bergeser ke `1,601–3,717 m`)*:
 
-| Kode | $d_{xy}$ (m) | $d_{3\text{D}}$ ($\Delta h = 1{,}15\text{ m}$) | Jalur `A1` (`+45°`, Biru) | Jalur `A2` (`-45°`, Merah) | Jalur `A3` (`225°`, Hijau) | Catatan Teknis |
+| Kode | $d_{xy}$ (m) | $d_{3\text{D}}$ (`Tahap 1`: $\Delta h = 1{,}15\text{ m}$) | Jalur `A1` (`+45°`, Biru) | Jalur `A2` (`-45°`, Merah) | Jalur `A3` (`225°`, Hijau) | Catatan Teknis |
 | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **`F1.00`** | `1,00` | **`1,524 m`** | `(1,41; 4,01)` | `(1,41; 5,59)` | `(2,99; 5,59)` | Sudut depresi `49,0°` (`+19,0°`), dalam `-3 dB`. |
 | **`F1.25`** | `1,25` | **`1,699 m`** | `(1,58; 4,18)` | `(1,58; 5,42)` | `(2,82; 5,42)` | Sudut depresi `42,6°` (`+12,6°`). |
@@ -99,6 +99,9 @@ Pada segitiga `L = 3,00 m` (hipotenusa `A1 ↔ A3 = 4,243 m`), ditetapkan **`11`
 3. **Tahap 2 — Kalibrasi LDPL 3D & Pengujian Grid 2D di Hari Sama / Maksimal `+1 Hari`**:
    - Tanpa mengubah posisi fisik tripod, tinggi `1,45 m`, atau sudut *downtilt* `30°`, jalankan kalibrasi 1D **`F1.00–F3.50`** (`11` titik per antena, interval `0,25 m`, `60–90 detik` per titik ≈ `33–50 menit` total waktu diam) masing-masing port **dan** pengujian grid 2D **`U01–U09`** (`2,5–3 menit` per titik) pada **hari yang sama** *(atau maksimal berselang `1 hari` sesuai arahan Pak Adi)*.
    - Wajib lakukan *fitting* regresi OLS LDPL terhadap **jarak miring 3D ($d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$)**, lalu proyeksikan hasil inversi kembali ke bidang horizontal via $\hat{d}_{xy} = \sqrt{\max(0,\, \hat{d}_{3\text{D}}^2 - \Delta h^2)}$ sebelum masuk ke LLS 2D pada `calibration_bundle_field.json`.
+
+> [!NOTE]
+> **Amandemen Empiris `Tahap 2` Hari-1 (`4 Des 2026 WITA`)**: Pada *part* baja aktif `Tahap 2`, elevasi aktual `TAG #05` adalah **`z_tag ≈ 0,20 m`** ($\Delta h = 1{,}25\text{ m}$, proyeksi *boresight* `30°` $= 2{,}165\text{ m}$, menggantikan `z_tag ≈ 0,30 m / Δh = 1,15 m` saat `Tahap 1`). Orientasi terkunci ditetapkan **sisi lebar `86 mm` menghadap `A2` (`-45°` bisektor)**, *hand pallet mover* baja wajib keluar bay sebelum jendela ukur bersih (`SD` turun `1,77 → 0,81 dB`), `EL-UHF-MT05` dilarang dilepas dari *part* baja (substitusi `2,75 m` bila `3,50 m` terhalang fisik), dan kalibrasi 1D diverifikasi sah per jangkar sambil menjaga ketiga *port* tetap memindai — lihat [`reports/stage2-1d-ldpl/README.md`](../reports/stage2-1d-ldpl/README.md).
 
 ---
 
