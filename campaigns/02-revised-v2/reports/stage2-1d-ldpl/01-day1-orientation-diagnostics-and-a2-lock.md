@@ -13,6 +13,8 @@ Seluruh statistik pada subbab ini dihitung langsung dari data *settled* PostgreS
 3. **Verifikasi Metodologi *Gold Open Access* (`13:58–14:01 WITA`)**: Rujukan *Gold Open Access* untuk UHF RFID — **Pereira (2025)** (`10.3390/s25082542`), **El-Absi dkk. (2020)** (`10.3390/s20143933`), dan **El-Absi dkk. (2023)** (`10.1109/ACCESS.2023.3317892`) — membedakan pemodelan peluruhan *backscatter* dua arah ($\gamma = 4{,}0$ di ruang bebas teoretis, bukan $n = 2{,}0$ satu arah) dan menegaskan kalibrasi 1D (`RSSI₀,ᵢ`, `nᵢ`) dievaluasi **per jangkar (*per-anchor*)** sambil menjaga seluruh 3 *port* memindai agar *TDMA duty cycle* identik dengan tahap 2D (sedangkan **Jo & Kim, 2018** `10.3390/s18113987` khusus menjadi dasar perumusan matriks linier LLS).
 4. **Ketinggian Aktual *Part* Baja (`14:02:40 WITA`)**: *Part* baja aktif untuk `Tahap 2` menempatkan `TAG #05` pada **`z_tag ≈ 0,20 m`** ($\Delta h = 1{,}25\text{ m}$), menggeser titik proyeksi *boresight* vertikal `30°` ke $1{,}25 / \tan(30^\circ) \approx 2{,}165\text{ m}$.
 
+![Full Timeline Kronologis RSSI Seluruh Sesi Tahap 2 Hari-1](../../charts/stage2-day1/tahap2_hari1_20261204_full_timeline_rssi.png)
+
 ---
 
 ## 2. Pengukuran `A1` `11` Titik Pra-Kunci (`Yaw 0°` Utara, `14:04 – 14:46 WITA`)
@@ -38,6 +40,14 @@ Seluruh `11` titik `F1.00–F3.50` direkam pada `Port 1` dengan orientasi awal `
   - **`CORE_6` (`0,50 m` inti)**: **`RSSI₀ = -74,80 dBm`**, **`n₁ = 0,816`**, **`R² = 0,8145`**, **`RMSE = 0,489 dB`**.
 - **Catatan *Stray* Minor**: Selama rentang `14:33:54` dan `14:41:33–14:48:29 WITA`, tercatat `1` baris `E280689400004035E34454D0` (`Port 1`) dan `9` baris `5236303136323535` (`Port 2`), keduanya tereksklusi otomatis oleh filter `TAG #05`.
 - **Kesimpulan `A1`**: Penurunan RSSI monoton bersih, namun `n₁ = 0,823 < 1,1` dan `R² < 0,85` mencerminkan efek pandu gelombang logam serta orientasi `Yaw 0°` pra-kunci; wajib diulang `6` titik inti menghadap `A2` pada Senin (`7 Des 2026`).
+
+![Timeline Kronologis RSSI Antena 1 Pra-Kunci](../../charts/stage2-day1/a1_full_timeline_rssi.png)
+
+![Boxplot Distribusi RSSI dan Truncated Mean Antena 1](../../charts/stage2-day1/a1_rssi_boxplot_and_trimming.png)
+
+![Regresi OLS 3D-LDPL vs Dual Baseline Antena 1](../../charts/stage2-day1/a1_ldpl_3d_regression.png)
+
+![Pengujian Titik 1D Estimasi Jarak vs Aktual Antena 1](../../charts/stage2-day1/a1_1d_distance_prediction_test.png)
 
 ---
 
@@ -67,6 +77,14 @@ Setelah bacaan awal `1,00 m A3` lemah (`14:48:30–14:49:15`: `P1 = 20 @ -81,08`
   2. Putar *yaw* `TAG #05` (`15:35:00–15:36:00`): `Port 3` seketika turun **`-4,80 dB`** (`-72,73 → -77,53 dBm`) dan `Port 1` bangkit (`6 → 334 @ -74,89 dBm`).
   3. Stabilisasi akhir (`15:43:30–15:46:00`): `P1 = 965 @ -77,28`, `P2 = 0`, `P3 = 736 @ -77,45 dBm`. Bukti ini memicu keputusan mengunci orientasi simetris 3-*port* terlebih dahulu di pusat `T05`.
 
+![Timeline Kronologis RSSI Antena 3 Diagnostik Yaw](../../charts/stage2-day1/a3_full_timeline_rssi.png)
+
+![Boxplot Distribusi RSSI dan Truncated Mean Antena 3](../../charts/stage2-day1/a3_rssi_boxplot_and_trimming.png)
+
+![Regresi OLS 3D-LDPL Diagnostik Kemiringan Negatif Antena 3](../../charts/stage2-day1/a3_ldpl_3d_regression.png)
+
+![Pengujian Titik Diagnostik Rotasi Yaw 3,50 m Antena 3](../../charts/stage2-day1/a3_yaw_rotation_diagnostic_test.png)
+
 ---
 
 ## 4. Penguncian Orientasi `T05` & Kalibrasi Valid `A2` `6` Titik (`16:04 – 16:42 WITA`)
@@ -91,6 +109,14 @@ Setelah bacaan awal `1,00 m A3` lemah (`14:48:30–14:49:15`: `P1 = 20 @ -81,08`
   1. **Bias *Left-Censoring* di Ambang Lantai Derau (`3,00 m A2`)**: Laju baca `Port 2` turun `-86,4%` dari `617` (`1,00 m`) ke `163` (`2,75 m`) dan **`84` (`3,00 m`)** disertai rata-rata RSSI memantul naik `+0,95 dB` (`-77,27 → -76,32 dBm`, `SD 2,50 dB`) karena sampel lemah gagal melewati ambang sensitivitas (`~ -79` s.d. `-82 dBm`). Sesuai **Karttunen, Valkama, & Talvitie (2021)** (`10.3390/s21030987`), OLS pada titik tersensor kiri dengan `df = 4` menekan kemiringan `n₂` menjadi terlalu datar.
   2. **Amplifikasi Galat Jarak Eksponensial**: Pada `n₂ = 1,0213` (setara `10,2 dB/dekade` bolak-balik dibanding ruang bebas *backscatter* $\gamma = 4{,}0$ / `40 dB/dekade`), deviasi `1,0 dB` menggelembungkan $\hat{d}_{3\text{D}}$ sebesar **`+25,3%`** dan `2,0 dB` sebesar **`+57,0%`** (vs. `+5,9%/dB` pada $\gamma = 4{,}0$); bias *single-sample* pertidaksamaan Jensen pada `SD = 2,50 dB` mencapai `+17,2%` (diredam sebagian oleh *Truncated Mean* `2–3 dtk`, namun tetap sensitif).
   3. **Singularitas *Clamping* Proyeksi 3D ($\Delta h = 1{,}25\text{ m}$)**: Dengan `A2Cal`, setiap bacaan lebih kuat dari `-72,93 dBm` menghasilkan $\hat{d}_{3\text{D}} < 1{,}25\text{ m}$ sehingga proyeksi $\hat{d}_{xy}$ terjepit ke nol (terbukti di `T01` `-66,35 dBm`, $\hat{d}_{3\text{D}} = 0{,}284\text{ m}$). Karena itu, Hari-2 (`7 Des`) mengutamakan `11` titik `0,25 m` bila waktu bengkel mencukupi dan menandai titik dengan *drop* bacaan `> 50%`.
+
+![Timeline Kronologis RSSI Antena 2 Terkunci](../../charts/stage2-day1/a2_full_timeline_rssi.png)
+
+![Boxplot Distribusi RSSI dan Truncated Mean Antena 2 Terkunci](../../charts/stage2-day1/a2_rssi_boxplot_and_trimming.png)
+
+![Regresi OLS 3D-LDPL Valid vs Dual Baseline Antena 2](../../charts/stage2-day1/a2_ldpl_3d_regression.png)
+
+![Pengujian Titik 1D Estimasi Jarak vs Aktual Antena 2](../../charts/stage2-day1/a2_1d_distance_prediction_test.png)
 
 ---
 Lanjut ke: [Subbab 2 — Evaluasi 2D Provisional & Daftar Lanjutan Senin](02-provisional-2d-lls-and-monday-handover.md) | Kembali ke: [Hub Laporan Tahap 2A](README.md)
