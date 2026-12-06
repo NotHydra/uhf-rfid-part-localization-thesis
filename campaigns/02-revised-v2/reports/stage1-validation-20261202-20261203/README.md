@@ -50,6 +50,9 @@ Dokumen induk ini mengarsipkan eksekusi lapangan dua hari pada **2 Desember 2026
 - [`validasi_tahap1_20261202_terobosan_part_baja_tag05.png`](../../charts/validasi_tahap1_20261202_terobosan_part_baja_tag05.png) — Paritas `10 dtk` (`935/935/937`, `241/240/240`) & uji *yaw* A-B-A `TAG #05` di atas *part* baja.
 - [`validasi_tahap1_20261203_cakupan_sudut_dan_orientasi.png`](../../charts/validasi_tahap1_20261203_cakupan_sudut_dan_orientasi.png) — Komparasi laju baca (`Hz`) & RSSI (`±1 SD`) pada seluruh sudut uji `Tahap 1` terhadap ambang `2–3 Hz` & `-79 dBm`.
 - **`18` Skematik Langkah Uji (`ilustrasi_langkah_01..18_20261202..03_*.png`)**: Lihat katalog visual lengkap di [`03-step-schematics-catalog.md`](03-step-schematics-catalog.md).
+- **Grafik Terpisah `1 Chart = 1 Topik` (`charts/stage1-analytics/`, `6` PNG)**:
+  - **Hari-1 (`2 Des`)**: [`full timeline semua EPC`](../../charts/stage1-analytics/tahap1_20261202_full_timeline_rssi.png) · [`timeline part baja`](../../charts/stage1-analytics/tahap1_20261202_steel_part_timeline_rssi.png) · [`boxplot part baja`](../../charts/stage1-analytics/tahap1_20261202_steel_part_rssi_boxplot.png)
+  - **Hari-2 (`3 Des`)**: [`full timeline uji sudut`](../../charts/stage1-analytics/tahap1_20261203_full_timeline_rssi.png) · [`boxplot sudut kunci`](../../charts/stage1-analytics/tahap1_20261203_corner_tests_rssi_boxplot.png) · [`laju baca 16 titik`](../../charts/stage1-analytics/tahap1_20261203_corner_tests_read_rate.png)
 
 ---
 
