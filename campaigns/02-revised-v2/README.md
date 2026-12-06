@@ -19,9 +19,9 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 
 - **Segitiga Antena (`L = 3,000 m`)**: `A2 ↔ A1 = 3,0087 m`, `A2 ↔ A3 = 3,000 m`, `A1 ↔ A3 = 4,241 m` (`-2 mm` vs. nominal `4,243 m`); jarak tepi marka cat kuning Barat `74,2 cm` dan Utara `~61,7 cm` (`≥ 55 cm`).
 - **Elevasi, *Downtilt*, & Kabel**: `z_ant = 1,45 m`, *downtilt* `30°`, Ant-RC05 (`5 dBi` RHCP, `80° H / 70° E`); Chainway URA4 di lantai bawah `A2` dengan kabel terverifikasi 1:1 (`5 m` Port 1/3, `3 m` Port 2).
-- **Profil RF URA4 (Cek 2)**: `freq_mode = 8` (`902–928 MHz`), `Miller-8` (`rf_link = 0`), `Gen2 Session S0` (`target = 0`, `tagFocus = false`), daya `+30,0 dBm`, `phase_angle = ON` (`0–359°`).
+- **Profil RF URA4 (Cek 2)**: `freq_mode = 8` (`902–928 MHz`), `Miller-8` (`rf_link = 0`), `Gen2 Session S0` (`target = 0`, `tagFocus = false`), daya `+30,0 dBm`, `phase_angle = ON` (`0–359°`), dan kolom `frequency_mhz` diaktifkan pra-Hari-2 *(dipertahankan untuk kontinuitas riset karena `0x3F` di URA4 memancarkan `923,75–924,75 MHz`, dengan catatan batasan eksperimental terhadap KEPMEN KOMINFO No. 260/2024 pita `920–923 MHz`)*.
 - **Disiplin Target `TAG #05` (Terkunci Pasca-Hari-1 `4 Des`)**: EPC `E280689400004035E34544F1` datar `+Z` di atas *part* baja aktif **`Tahap 2` (`z_tag ≈ 0,20 m`, $\Delta h = 1{,}25\text{ m}$**; `Tahap 1` memakai `0,30 m` / `1,15 m`), **sisi lebar `86 mm` terkunci menghadap `A2` (`-45°` bisektor)**; *hand pallet mover* baja wajib keluar bay sebelum jendela bersih; `EL-UHF-MT05` dilarang dilepas dari *part* baja; `33` stiker 1D & sudut `T01/T03/T07/T09` telah selesai ditandai (`T01'` aman di `1,50 m A2` `(1,761; 5,239)`).
-- **Kalibrasi `A2` Tervalidasi Hari-1**: **`RSSI₀ = -71,94 dBm, n₂ = 1,021, R² = 0,8346, RMSE = 0,493 dB`** (`6` titik terkunci `1,00–3,00 m`), menghasilkan galat 2D provisional **`0,22 m` (`T05`)** & **`0,29 m` (`T01'`)** vs. `0,49 m` Ruang Bebas.
+- **Kalibrasi `A2` Tervalidasi Hari-1**: **`RSSI₀ = -71,94 dBm, n₂ = 1,021, R² = 0,8346, RMSE = 0,493 dB`** (`6` titik terkunci `1,00–3,00 m`, tersensor di `3,00 m`), menghasilkan galat 2D provisional **`0,22 m` (`T05`)** & **`0,29 m` (`T01'`)** vs. `0,49 m` `Baseline 1-Arah (n = 2,0)` (tidak digeneralisasikan sebelum uji penuh `U01–U09` dan pembanding *backscatter* $\gamma = 4{,}0$ pada Senin `7 Des`).
 
 ---
 
