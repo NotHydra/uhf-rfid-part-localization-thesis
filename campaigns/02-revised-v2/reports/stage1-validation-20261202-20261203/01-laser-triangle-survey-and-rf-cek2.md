@@ -56,6 +56,8 @@ Pada rentang `15:01–15:28 WITA`, `Port 2` konsisten tertinggal (`3–7 reads/m
 
 ![Diagnostik RF Hari-1 Setup PROPOSED: Coax Swap, Cek 2 RF Tuning, dan Aktivasi Sudut Fase](../../charts/validasi_tahap1_20261202_cek2_rf_tuning_dan_fase.png)
 
+![Full Timeline Kronologis RSSI Tahap 1 Hari-1 2 Des 2026 Seluruh EPC](../../charts/stage1-analytics/tahap1_20261202_full_timeline_rssi.png)
+
 ### 3.2 Ketidakstabilan Dudukan Non-Logam & Instrumen Pemantau *Real-Time* (`16:05 – 16:47 WITA`)
 - Meski Cek 2 telah menyeimbangkan laju baca, pemutaran horizontal `TAG #09` di atas **dudukan non-logam** (`16:05–16:26 WITA`) tetap membuat salah satu *port* anjlok ke `0` (mis. `16:10`: `P1=2, P2=18, P3=35`; `16:12`: `P1=0, P2=0, P3=4` `-81,15 dBm`). Fenomena ini disebabkan anisotropi bidang-E/bidang-H *patch* linier pada sudut elevasi landai (`27,4°`) dan hilangnya bidang pantul logam yang diperlukan antena *on-metal* (ilustrasi 3-panel di bawah).
 - Untuk mempercepat verifikasi lapangan, pemantau *real-time* berbasis WebSocket **`/pre-machining/antennas`** (`10 s` *sliding window* lintas 3 *port*) diaktifkan pada `16:47 WITA` dan digunakan langsung pada pengujian *part* baja serta `Tahap 1` Hari-2.
