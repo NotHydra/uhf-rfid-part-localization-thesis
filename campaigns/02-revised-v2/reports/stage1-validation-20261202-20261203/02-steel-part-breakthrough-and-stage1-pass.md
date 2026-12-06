@@ -18,6 +18,10 @@ Mengembalikan *tag* *on-metal* ke atas bidang pantul *part* baja nyata (menggant
 
 ![Terobosan Ground-Plane Part Baja TAG #05: Paritas 6,4 Hz per Port dan Pemulihan Yaw 100%](../../charts/validasi_tahap1_20261202_terobosan_part_baja_tag05.png)
 
+![Timeline Kronologis Terobosan Part Baja TAG #05 2 Des 2026](../../charts/stage1-analytics/tahap1_20261202_steel_part_timeline_rssi.png)
+
+![Boxplot Distribusi RSSI 3-Port Part Baja TAG #05 2 Des 2026](../../charts/stage1-analytics/tahap1_20261202_steel_part_rssi_boxplot.png)
+
 ---
 
 ## 2. Validasi Cakupan Sudut & Sensitivitas *Yaw* `Tahap 1` (`3 Desember 2026, 11:26 – 12:03 WITA`)
@@ -44,6 +48,12 @@ Seluruh metrik pada `3 Desember 2026` dihitung ulang secara reproduksibel langsu
 | **`12:02:20–12:02:39`** (`20 dtk`) | **Posisi masuk `U03`** (sempit `~247°` kiri `A1`, lebar `~157°` kiri `A2`) | **`128 / 6,40 / -77,73 (0,84)`** | **`126 / 6,30 / -77,92 (0,87)`** | **`112 / 5,60 / -78,00 (0,79)`** | **LULUS FINAL**: sudut ortogonal `90°`, seluruh sudut `≥ 5,40 Hz`. |
 
 ![Validasi Tahap 1 Setup PROPOSED 3 Des 2026: Laju Baca dan RSSI per Port pada Seluruh Sudut Uji](../../charts/validasi_tahap1_20261203_cakupan_sudut_dan_orientasi.png)
+
+![Full Timeline Kronologis RSSI Uji Cakupan Sudut Tahap 1 3 Des 2026](../../charts/stage1-analytics/tahap1_20261203_full_timeline_rssi.png)
+
+![Boxplot Distribusi RSSI 3-Port Kondisi Uji Sudut Kunci Tahap 1 3 Des 2026](../../charts/stage1-analytics/tahap1_20261203_corner_tests_rssi_boxplot.png)
+
+![Pengujian Titik Sudut Tahap 1: Laju Baca 3-Port pada 16 Kondisi Uji](../../charts/stage1-analytics/tahap1_20261203_corner_tests_read_rate.png)
 
 ---
 
