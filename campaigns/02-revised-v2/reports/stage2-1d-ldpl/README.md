@@ -44,9 +44,16 @@ Dokumen induk ini mengarsipkan eksekusi lapangan **Hari-1 `Tahap 2`** pada **4 D
 
 ### Grafik Analitis (`campaigns/02-revised-v2/charts/`)
 
-- [`kalibrasi_tahap2_hari1_20261204_a1_a3_diagnostik_orientasi.png`](../../charts/kalibrasi_tahap2_hari1_20261204_a1_a3_diagnostik_orientasi.png) — Perbandingan 3-panel `A1` (`11` titik pra-kunci), `A3` (`11` titik kemiringan negatif), dan bukti rotasi *yaw* `3,50 m A3` (`-4,80 dB`).
-- [`kalibrasi_tahap2_hari1_20261204_a2_ldpl_terkunci.png`](../../charts/kalibrasi_tahap2_hari1_20261204_a2_ldpl_terkunci.png) — Kurva OLS 3D-LDPL `A2` terkunci (`6` titik, `RSSI₀ = -71,94 dBm, n₂ = 1,021, R² = 0,8346`) beserta bukti kontrol *pallet mover* dan paritas `T05`.
-- [`eval2d_provisional_tahap2_hari1_20261204_t05_t01.png`](../../charts/eval2d_provisional_tahap2_hari1_20261204_t05_t01.png) — Peta vektor galat 2D & komparasi galat Euklidean `A2Cal (n = 1,021)` vs. Ruang Bebas (`n = 2,0`) di `T05` (`0,22 m`) dan `T01'` (`0,29 m`).
+- **Grafik Ringkasan Multi-Panel (`3` PNG)**:
+  - [`kalibrasi_tahap2_hari1_20261204_a1_a3_diagnostik_orientasi.png`](../../charts/kalibrasi_tahap2_hari1_20261204_a1_a3_diagnostik_orientasi.png) — Ringkasan 3-panel `A1` (`11` titik pra-kunci), `A3` (`11` titik kemiringan negatif), dan bukti rotasi *yaw* `3,50 m A3` (`-4,80 dB`).
+  - [`kalibrasi_tahap2_hari1_20261204_a2_ldpl_terkunci.png`](../../charts/kalibrasi_tahap2_hari1_20261204_a2_ldpl_terkunci.png) — Ringkasan OLS 3D-LDPL `A2` terkunci (`6` titik, `RSSI₀ = -71,94 dBm, n₂ = 1,021, R² = 0,8346`), kontrol *pallet mover*, dan paritas `T05`.
+  - [`eval2d_provisional_tahap2_hari1_20261204_t05_t01.png`](../../charts/eval2d_provisional_tahap2_hari1_20261204_t05_t01.png) — Ringkasan peta vektor galat 2D & komparasi galat Euklidean di `T05` (`0,22 m`) dan `T01'` (`0,29 m`).
+- **Grafik Terpisah `1 Chart = 1 Topik` (`charts/stage2-day1/`, `17` PNG, dibangkitkan oleh `scripts/generate_v2_separated_charts.py`)**:
+  - **Sesi Penuh**: [`tahap2_hari1_20261204_full_timeline_rssi.png`](../../charts/stage2-day1/tahap2_hari1_20261204_full_timeline_rssi.png)
+  - **Antena 1 (`PRE_LOCK_CONTROL`)**: [`timeline`](../../charts/stage2-day1/a1_full_timeline_rssi.png) · [`boxplot`](../../charts/stage2-day1/a1_rssi_boxplot_and_trimming.png) · [`regresi 3D-LDPL`](../../charts/stage2-day1/a1_ldpl_3d_regression.png) · [`uji jarak 1D`](../../charts/stage2-day1/a1_1d_distance_prediction_test.png)
+  - **Antena 2 (`VALID_LOCKED`)**: [`timeline`](../../charts/stage2-day1/a2_full_timeline_rssi.png) · [`boxplot`](../../charts/stage2-day1/a2_rssi_boxplot_and_trimming.png) · [`regresi 3D-LDPL`](../../charts/stage2-day1/a2_ldpl_3d_regression.png) · [`uji jarak 1D`](../../charts/stage2-day1/a2_1d_distance_prediction_test.png)
+  - **Antena 3 (`DIAGNOSTIC_INVALID_YAW`)**: [`timeline`](../../charts/stage2-day1/a3_full_timeline_rssi.png) · [`boxplot`](../../charts/stage2-day1/a3_rssi_boxplot_and_trimming.png) · [`regresi 3D-LDPL`](../../charts/stage2-day1/a3_ldpl_3d_regression.png) · [`uji rotasi yaw`](../../charts/stage2-day1/a3_yaw_rotation_diagnostic_test.png)
+  - **Evaluasi 2D Provisional (`T05`/`T01'`)**: [`timeline 2D`](../../charts/stage2-day1/eval2d_provisional_timeline_rssi.png) · [`boxplot 2D`](../../charts/stage2-day1/eval2d_provisional_rssi_boxplot.png) · [`peta vektor 2D`](../../charts/stage2-day1/eval2d_provisional_2d_vector_map.png) · [`bar galat`](../../charts/stage2-day1/eval2d_provisional_error_comparison.png)
 
 ---
 
