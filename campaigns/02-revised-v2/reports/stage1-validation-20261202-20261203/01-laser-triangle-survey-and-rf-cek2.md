@@ -7,7 +7,7 @@ Subbab ini mendokumentasikan tahapan survei geometris lapangan, verifikasi pemet
 ## 1. Survei Laser & Penutupan Geometri Segitiga Antena (`08:41 – 10:08 WITA`)
 
 ### 1.1 Dasar Metodologis Penutupan 2D (Literatur *Gold Open Access*)
-Pada pukul `08:41 WITA`, pengukuran laser 1D awal `(0,0) → A1` dan `A1 → T01` telah mencapai galat `< 1 cm`, namun `A3` belum ditarik. Berdasarkan **Wang dkk. (2016)** ([`10.3390/s16071041`](https://doi.org/10.3390/s16071041)) dan **MDPI *Applied Sciences* (2026)** ([`10.3390/app16042142`](https://doi.org/10.3390/app16042142)), kecocokan jarak 1D tunggal tidak mengunci sudut azimut $\theta$ pada bidang 2D sehingga berisiko menimbulkan bias titik jangkar dan degradasi GDOP. Oleh karena itu, `A2` dikunci sebagai datum pangkal dan penutupan sudut siku-siku `90°` wajib diverifikasi langsung lewat hipotenusa `A1 ↔ A3 = 4,243 m` (mentoleransi rotasi global terhadap garis cat kuning bengkel yang sedikit miring selama jarak aman tepi tetap `≥ 0,55 m`).
+Pada pukul `08:41 WITA`, pengukuran laser 1D awal `(0,0) → A1` dan `A1 → T01` telah mencapai galat `< 1 cm`, namun `A3` belum ditarik. Berdasarkan **Bartoszek dkk. (2026)** ([`10.3390/app16042142`](https://doi.org/10.3390/app16042142)), kecocokan jarak 1D tunggal tidak mengunci sudut azimut $\theta$ pada bidang 2D sehingga berisiko menimbulkan bias koordinat jangkar dan degradasi GDOP. Oleh karena itu, `A2` dikunci sebagai datum pangkal dan penutupan sudut siku-siku `90°` wajib diverifikasi langsung lewat hipotenusa `A1 ↔ A3 = 4,243 m` (mentoleransi rotasi global terhadap garis cat kuning bengkel yang sedikit miring selama jarak aman tepi tetap `≥ 0,55 m`).
 
 ### 1.2 Log Pengukuran *Bosch GLM 40* & Koreksi Sudut `A3`
 
@@ -49,7 +49,10 @@ Pada rentang `15:01–15:28 WITA`, `Port 2` konsisten tertinggal (`3–7 reads/m
 | :--- | :---: | :--- | :---: |
 | `freq_mode = 63` + `Miller-4` / `Miller-8` | `923,75–924,75 MHz` | Membutakan **`Port 1` & `Port 2` (`0 reads`)**. | **Ditolak** |
 | `freq_mode = 8` + `Miller-4` | `902–928 MHz` | Memulihkan `Port 1` (`56`), namun `Port 2` tetap lemah (`2`). | **Ditolak** |
-| **`freq_mode = 8` + `Miller-8` (`rf_link = 0`) + `Gen2 S0` (`target = 0`, `tagFocus = false`) + `phaseFreq = true`** | **`902–928 MHz`** | **Ketiga *port* seimbang `5–7 Hz` (`346–384 reads/mnt/port`, `-77,71` s.d. `-78,07 dBm`, `15:59–16:01 WITA`) + `100% phase_angle` (`0–359°`)**. | **DIKUNCI** |
+| **`freq_mode = 8` + `Miller-8` (`rf_link = 0`) + `Gen2 S0` (`target = 0`, `tagFocus = false`) + `phaseFreq = true`** | **`902–928 MHz`** | **Ketiga *port* seimbang `5–7 Hz` (`346–384 reads/mnt/port`, `-77,71` s.d. `-78,07 dBm`, `15:59–16:01 WITA`) + `100% phase_angle` (`0–359°`)**. | **DIKUNCI** *(Batasan Riset Pra-Produksi)* |
+
+> [!WARNING]
+> **Catatan Kepatuhan Spektrum (KEPMEN KOMINFO No. 260 Tahun 2024)**: Profil `freq_mode = 8` (`902–928 MHz`, `+30,0 dBm` + `5 dBi` dikurangi rugi kabel) dipertahankan sementara untuk kontinuitas eksperimen pra-produksi `Tahap 2` karena profil `0x3F` pada *firmware* SDK Chainway URA4 secara empiris memancarkan `923,75–924,75 MHz` (rentan terhadap *multipath dead spot* sempit di atas beton dan membutakan `Port 1/2`), sedangkan regulasi resmi Indonesia **KEPMEN KOMINFO No. 260 Tahun 2024** membatasi RFID *Short Range Devices* pada pita **`920–923 MHz`** (izin kelas umum `≤ 26,02 dBm` EIRP). Selain itu, sebelum Hari-2 `Tahap 2` (`7 Des 2026`), kolom nullable `frequency_mhz` ditambahkan ke `rfid_raw_observations` agar kanal FHSS tiap bacaan terekam untuk audit selektivitas frekuensi (**Motroni, Buffi, & Nepa, 2021** `10.1109/ACCESS.2021.3052316`).
 
 ![Diagnostik RF Hari-1 Setup PROPOSED: Coax Swap, Cek 2 RF Tuning, dan Aktivasi Sudut Fase](../../charts/validasi_tahap1_20261202_cek2_rf_tuning_dan_fase.png)
 

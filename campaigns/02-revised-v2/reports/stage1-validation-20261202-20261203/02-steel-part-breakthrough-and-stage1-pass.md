@@ -6,7 +6,7 @@ Subbab ini mendokumentasikan pembuktian *ground-plane* *part* baja pada sore **2
 
 ## 1. Terobosan *Ground-Plane* *Part* Baja (`2 Desember 2026, 17:24 – 17:36 WITA`)
 
-Mengembalikan *tag* *on-metal* ke atas bidang pantul *part* baja nyata (menggantikan lantai beton dan dudukan non-logam) langsung menghilangkan ketimpangan 3-*port* dan menurunkan standar deviasi RSSI hingga `0,32–0,34 dB`:
+Mengembalikan *tag* *on-metal* ke atas bidang pantul *part* baja nyata (menggantikan lantai beton dan dudukan non-logam) langsung menghilangkan ketimpangan 3-*port* dan menurunkan standar deviasi RSSI hingga `0,32–0,34 dB`, konsisten dengan prinsip elektromagnetik antena *patch*/*PIFA* *on-metal* yang memanfaatkan bidang logam sebagai *ground plane* pemulih resonansi (**Byondi & Chung, 2019** `10.3390/s19245460`):
 
 | Rentang Waktu (`WITA`, Inklusif) | Kondisi Penempatan `TAG #05` (`z ≈ 30 cm`) | `Port 1 (A1)` | `Port 2 (A2)` | `Port 3 (A3)` | Temuan Empiris (Audit CSV Penuh) |
 | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -50,7 +50,7 @@ Seluruh metrik pada `3 Desember 2026` dihitung ulang secara reproduksibel langsu
 ## 3. Empat Aturan Operasional Terkunci untuk Eksekusi `Tahap 2`
 
 1. **Wajib *Ground-Plane* *Part* Baja Nyata (`z ≈ 0,30 m`)**: Kalibrasi 1D (`F1.00–F3.50`) dan evaluasi 2D (`U01–U09`) wajib menggunakan `TAG #05` datar (`+Z`) di atas *part* baja operasional—tidak boleh di lantai beton (`0/7` multi-*port*) maupun dudukan non-logam (rentan putus `Port 2`).
-2. **Disiplin Orientasi *Yaw* Konstan**: Pertahankan permukaan lebar *tag* menghadap arah array antena/Utara (hindari menghadapkan sisi sempit *tag* ke `A1` atau `A2`, yang terbukti menurunkan laju baca menjadi `0–0,15 Hz`). Orientasi *yaw* antara kalibrasi 1D dan uji 2D `U01–U09` harus dijaga identik.
+2. **Disiplin Orientasi *Yaw* Konstan (Bukti Eksperimental Terkendali Orientasi)**: Pertahankan permukaan lebar *tag* menghadap arah array antena/Utara pada uji terstandar (hindari menghadapkan sisi sempit `25 mm` ke `A1` atau `A2`, yang terbukti menurunkan laju baca menjadi `0–0,15 Hz` akibat anisotropi pola E-plane/H-plane *patch* linier ditambah rugi ketidaksesuaian polarisasi bolak-balik `~6 dB` terhadap `Ant-RC05` RHCP; **Althobaiti dkk., 2020** `10.1109/ACCESS.2020.2999256`). Karena pengiriman forklift nyata menghasilkan sudut acak, sesi Senin (`7 Des`) wajib menyertakan mini-uji sensitivitas *yaw* acak (`0°/45°/90°/135°`) untuk membatasi klaim validitas bengkel secara jujur.
 3. **Batas *Inset* Efektif Sudut Dekat (`U01` & `U03`)**: Tepat di `U01` (*inset* `0,40 m`, `36,3°` *off-azimut*), `Port 1` dan `Port 3` masih `0` *reads* sampai *part* digeser masuk `~20–25 cm` (*inset* efektif `~0,55–0,60 m` → `129/130/130`, `SD 0,19–0,22 dB`), dan `U03` memerlukan geser masuk `~10–15 cm` (`128/127/126`) — memvalidasi secara empiris opsi *fallback* SOP `Langkah 6` (*geser inset grid ke ~0,55 m*).
 4. **Sterilisasi *Stray Tag* (`TAG #10`)**: Sepanjang `3 Desember 2026` (`11:04–12:04 WITA`), `TAG #10` (`E280689400004035E344D0F1`) masih terekam `6.532` baris (`20,9%` total `31.294` observasi) dan wajib disingkirkan jauh ke luar bay sebelum perekaman dataset `Tahap 2` dimulai.
 
