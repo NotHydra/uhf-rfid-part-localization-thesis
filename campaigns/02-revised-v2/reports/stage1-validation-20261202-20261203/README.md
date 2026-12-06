@@ -16,6 +16,7 @@ Dokumen induk ini mengarsipkan eksekusi lapangan dua hari pada **2 Desember 2026
 | [`01-laser-triangle-survey-and-rf-cek2.md`](01-laser-triangle-survey-and-rf-cek2.md) | Survei Laser Segitiga `L = 3,000 m`, Perbaikan *Coax Swap*, & Tuning RF Cek 2 (`2 Des`) | Penutupan segitiga antena (`3,0087 m / 3,000 m / 4,241 m`, koreksi sudut `88,95°` via ayunan `5,5 cm`), perbaikan tertukarnya kabel `Port 1 ↔ Port 3` (`13:50:50 WITA`), uji klaster 7 tag lantai (`0/7` multi-*port*), audit akar masalah 5 lapis, uji A/B Cek 2 (`freq_mode = 8` vs `63`, `Miller-8 + Gen2 S0 + phase_angle`), dan pemantau *real-time* `/pre-machining/antennas`. |
 | [`02-steel-part-breakthrough-and-stage1-pass.md`](02-steel-part-breakthrough-and-stage1-pass.md) | Terobosan *Ground-Plane* Baja & Validasi Cakupan Sudut `Tahap 1` (`2–3 Des`) | Terobosan `TAG #05` datar (`+Z`) di atas *part* baja (`z ≈ 30 cm`: `935/935/937` dalam `146 dtk`, `241/240/240` `SD 0,32–0,34 dB`, pemulihan *yaw* 100%), matriks validasi sudut `U05/U09/U07/U01/U03` (disebut verbal `T01–T09`) beserta pergeseran *inset* `10–25 cm` (`U01` masuk `129/130/130`, `U03` masuk `128/127/126`), serta 4 aturan kunci `Tahap 2`. |
 | [`03-step-schematics-catalog.md`](03-step-schematics-catalog.md) | Katalog `18` Ilustrasi Skematik 2D Langkah Uji (`2–3 Des`) | Ilustrasi 2D terukur per langkah (`Langkah 01–07` Hari-1 & `Langkah 08–18` Hari-2 `Tahap 1`) lengkap dengan *zoom* tampak atas orientasi tag `+Z` (`sisi lebar 86 mm` vs. `sisi sempit 25 mm`), vektor arah antena, dan kartu statistik CSV. |
+| [`04-per-port-charts-catalog.md`](04-per-port-charts-catalog.md) | Katalog `18` Grafik Terpisah Per-Port (`1 Chart = 1 Antena/Port`) | Pratinjau penuh `6` topik analitis `Tahap 1` (`2–3 Des`) yang dipisah per antena (`A1/P1`, `A2/P2`, `A3/P3`) dengan *raw scatter* + skala sumbu Y seragam. |
 
 ---
 
@@ -53,6 +54,7 @@ Dokumen induk ini mengarsipkan eksekusi lapangan dua hari pada **2 Desember 2026
 - **Grafik Terpisah `1 Chart = 1 Topik` (`charts/stage1-analytics/`, `6` PNG)**:
   - **Hari-1 (`2 Des`)**: [`full timeline semua EPC`](../../charts/stage1-analytics/tahap1_20261202_full_timeline_rssi.png) · [`timeline part baja`](../../charts/stage1-analytics/tahap1_20261202_steel_part_timeline_rssi.png) · [`boxplot part baja`](../../charts/stage1-analytics/tahap1_20261202_steel_part_rssi_boxplot.png)
   - **Hari-2 (`3 Des`)**: [`full timeline uji sudut`](../../charts/stage1-analytics/tahap1_20261203_full_timeline_rssi.png) · [`boxplot sudut kunci`](../../charts/stage1-analytics/tahap1_20261203_corner_tests_rssi_boxplot.png) · [`laju baca 16 titik`](../../charts/stage1-analytics/tahap1_20261203_corner_tests_read_rate.png)
+  - **Versi Per-Port (`charts/stage1-analytics/per-port/`, `18` PNG)**: Lihat katalog pratinjau lengkap di [`04-per-port-charts-catalog.md`](04-per-port-charts-catalog.md).
 
 ---
 
