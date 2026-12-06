@@ -29,6 +29,14 @@ Menjelang penutupan bengkel `17:00 WITA`, kalibrasi ulang `A3`/`A1` dijadwalkan 
 
 ![Evaluasi 2D Provisional Tahap 2 Hari-1 A2Cal vs Ruang Bebas di T05 dan T01 Aks](../../charts/eval2d_provisional_tahap2_hari1_20261204_t05_t01.png)
 
+![Timeline Kronologis RSSI Pengujian Titik 2D Provisional](../../charts/stage2-day1/eval2d_provisional_timeline_rssi.png)
+
+![Boxplot Distribusi RSSI 3-Port Pengujian Titik 2D Provisional](../../charts/stage2-day1/eval2d_provisional_rssi_boxplot.png)
+
+![Peta Vektor Galat 2D Provisional A2Cal vs Dual Baseline](../../charts/stage2-day1/eval2d_provisional_2d_vector_map.png)
+
+![Perbandingan Galat Euklidean 2D Provisional A2Cal vs Dual Baseline](../../charts/stage2-day1/eval2d_provisional_error_comparison.png)
+
 > [!NOTE]
 > **Catatan Rekonsiliasi Data *Settled* vs. *Mid-Stream* Lapangan (`4 Des 2026`)**:
 > 1. **`T05` Awal `25 dtk` vs. *Settled* `125 dtk`**: Pengecekan *live* `25 dtk` terakhir saat *streaming* (`16:45:35 WITA`) sempat menunjukkan galat `0,01 m` (FS) / `0,07 m` (`A2Cal`), lalu konvergen ke **`0,22 m` (`A2Cal`)** vs. `0,03 m` (FS) pada jendela *settled* penuh `803/803/803` (`16:44:30–16:46:35 WITA`). Model `n = 2,0` tampak sangat dekat di `T05` semata-mata karena simetri geometris tepat di tengah segitiga (`d₁ = d₂ = d₃`), sedangkan pada titik asimetris **`T01'`**, `A2Cal` memangkas galat **`-41%`** (`0,49 m → 0,29 m`).
