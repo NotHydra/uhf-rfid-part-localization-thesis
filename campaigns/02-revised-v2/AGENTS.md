@@ -12,7 +12,7 @@
   - `protocol/measurement-sop/` — 6-step solo surveying (`Bosch GLM 40 + tape measure`), floor-marking, alignment, and pre-test verification SOP (`AGENTS.md`, `README.md`, `8` step schematics in `images/`)
 - `reports/` — modular empirical reports (`reports/README.md` + `stage1-validation-20261202-20261203/` + active `stage2-1d-ldpl/` Day-1 archive + planned `stage2-2d-evaluation/`)
 - `datasets/` — immutable PostgreSQL CSV exports for Setup v2 (`6` `Stage 1` CSVs + `3` `Stage 2 Day 1` CSVs = `9` total)
-- `charts/` — Setup v2 blueprint & analytical PNG charts (`8` main PNGs + `stage1-steps/` holding the `18` chronological step schematics)
+- `charts/` — Setup v2 blueprint & analytical PNG charts (`8` main summary PNGs + `stage1-steps/` holding `18` chronological step schematics + `stage1-analytics/` holding `6` separated Stage 1 charts + `stage2-day1/` holding `17` separated Stage 2 Day-1 charts)
 - `photos/` — Setup v2 physical site photography (`photos/README.md` placeholder until Stage 2 photos are added)
 
 ## Local Contracts
@@ -36,7 +36,7 @@
 ## Work Guidance
 
 - Before executing any Stage 2 measurement, verify `rfid_raw_observations` live ingestion on `TAG #05` across Ports 1, 2, and 3, confirm non-null `frequency_mhz` alongside `phase_angle`, and confirm zero `TAG #10` interference.
-- Store step-by-step schematics inside dedicated subfolders under `charts/` (e.g., `charts/stage1-steps/`, `charts/stage2-steps/`) so top-level `charts/` stays uncluttered.
+- Store step-by-step schematics and separated single-topic analytical chart bundles inside dedicated subfolders under `charts/` (e.g., `charts/stage1-steps/`, `charts/stage1-analytics/`, `charts/stage2-day1/`, `charts/stage2-day2/`) so top-level `charts/` stays uncluttered.
 
 ## Verification
 
