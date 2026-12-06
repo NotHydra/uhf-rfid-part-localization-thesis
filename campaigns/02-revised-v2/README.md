@@ -51,7 +51,7 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 
 ---
 
-## 5. Katalog Grafik & Skematik (`charts/`, `8` Ringkasan Utama + `23` Grafik Terpisah + `18` Langkah)
+## 5. Katalog Grafik & Skematik (`charts/`, `8` Ringkasan Utama + `50` Grafik Terpisah + `18` Langkah)
 
 | Berkas Grafik | Cakupan |
 | :--- | :--- |
@@ -74,13 +74,15 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 | **Antena 2 (`4`, `VALID_LOCKED`)** | [`timeline`](charts/stage2-day1/a2_full_timeline_rssi.png) · [`boxplot`](charts/stage2-day1/a2_rssi_boxplot_and_trimming.png) · [`regresi 3D-LDPL`](charts/stage2-day1/a2_ldpl_3d_regression.png) · [`uji jarak 1D`](charts/stage2-day1/a2_1d_distance_prediction_test.png) |
 | **Antena 3 (`4`, `DIAGNOSTIC_INVALID_YAW`)** | [`timeline`](charts/stage2-day1/a3_full_timeline_rssi.png) · [`boxplot`](charts/stage2-day1/a3_rssi_boxplot_and_trimming.png) · [`regresi 3D-LDPL`](charts/stage2-day1/a3_ldpl_3d_regression.png) · [`uji rotasi yaw`](charts/stage2-day1/a3_yaw_rotation_diagnostic_test.png) |
 | **Uji Titik 2D Provisional (`4`)** | [`timeline 2D`](charts/stage2-day1/eval2d_provisional_timeline_rssi.png) · [`boxplot 2D`](charts/stage2-day1/eval2d_provisional_rssi_boxplot.png) · [`peta vektor 2D`](charts/stage2-day1/eval2d_provisional_2d_vector_map.png) · [`komparasi galat`](charts/stage2-day1/eval2d_provisional_error_comparison.png) |
+| **Versi `1 Chart = 1 Port` (`per-port/`, `9`)** | Full timeline (`A1`/`A2`/`A3`), timeline 2D, & boxplot 2D per-port — lihat pratinjau lengkap di [`02b-day1-per-port-charts-catalog.md`](reports/stage2-1d-ldpl/02b-day1-per-port-charts-catalog.md). |
 
-### 5.2 Grafik Terpisah `Tahap 1` (`charts/stage1-analytics/`, `6` PNG — `1 Chart = 1 Topik`)
+### 5.2 Grafik Terpisah `Tahap 1` (`charts/stage1-analytics/`, `6` Gabungan + `18` `per-port/`)
 
 | Sesi `Tahap 1` | Berkas Grafik Terpisah |
 | :--- | :--- |
 | **Hari-1 (`2 Des 2026`, `3`)** | [`full timeline semua EPC`](charts/stage1-analytics/tahap1_20261202_full_timeline_rssi.png) · [`timeline part baja`](charts/stage1-analytics/tahap1_20261202_steel_part_timeline_rssi.png) · [`boxplot part baja`](charts/stage1-analytics/tahap1_20261202_steel_part_rssi_boxplot.png) |
 | **Hari-2 (`3 Des 2026`, `3`)** | [`full timeline uji sudut`](charts/stage1-analytics/tahap1_20261203_full_timeline_rssi.png) · [`boxplot sudut kunci`](charts/stage1-analytics/tahap1_20261203_corner_tests_rssi_boxplot.png) · [`laju baca 16 titik`](charts/stage1-analytics/tahap1_20261203_corner_tests_read_rate.png) |
+| **Versi `1 Chart = 1 Port` (`per-port/`, `18`)** | Seluruh `6` topik `2–3 Des` dipecah per antena (`A1/P1`, `A2/P2`, `A3/P3`) — lihat pratinjau lengkap di [`04-per-port-charts-catalog.md`](reports/stage1-validation-20261202-20261203/04-per-port-charts-catalog.md). |
 
 ## 6. Dokumentasi Foto Setup v2 (`photos/`)
 
