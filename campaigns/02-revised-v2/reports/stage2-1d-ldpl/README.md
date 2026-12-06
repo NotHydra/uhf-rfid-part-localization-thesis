@@ -15,8 +15,8 @@ Dokumen induk ini mengarsipkan eksekusi lapangan **Hari-1 `Tahap 2`** pada **4 D
 | Berkas | Judul Subbab | Cakupan Teknis Utama |
 | :--- | :--- | :--- |
 | [`01-day1-orientation-diagnostics-and-a2-lock.md`](01-day1-orientation-diagnostics-and-a2-lock.md) | Diagnostik Orientasi `A1`/`A3` & Kalibrasi 3D-LDPL Terkunci `A2` (`4 Des`) | Bukti dampak *hand pallet mover* (`SD 1,77 → 0,81 dB`), landasan literatur *Gold Open Access* LDPL per jangkar, tabel penuh `A1` (`11` titik pra-kunci), `A3` (`11` titik *slope* negatif + bukti rotasi `3,50 m` `-4,80 dB`), penguncian orientasi `T05` (`618/641/620`), serta tabel regresi & residual `A2` (`6` titik terkunci). |
-| [`02-provisional-2d-lls-and-monday-handover.md`](02-provisional-2d-lls-and-monday-handover.md) | Evaluasi 2D Provisional (`T05`/`T01'`) & Daftar Lanjutan Senin (`7 Des`) | Catatan penyelesaian penandaan lantai (`33` titik 1D + sudut `T01/T03/T07/T09`), evaluasi 2D provisional *settled* `T05` (`803/803/803`, `E = 0,22 m`) & `T01' = 1,50 m A2` (`874/1321/333`, **`E = 0,29 m`** vs. Ruang Bebas `0,49 m`) beserta catatan rekonsiliasi *mid-stream*, matriks evaluasi TA, dan daftar eksekusi Senin. |
-| *(Mendatang)* `03-day2-locked-a3-a1-and-final-bundle.md` | Lanjutan Hari-2: Kalibrasi Terkunci `A3`/`A1` & Bundel Kalibrasi Final | Recalibrasi `6` titik inti `A3` dan `A1` menghadap `A2` (`7 Des 2026`), komparasi sebelum/sesudah penguncian, dan parameter final `calibration_bundle_field.json`. |
+| [`02-provisional-2d-lls-and-monday-handover.md`](02-provisional-2d-lls-and-monday-handover.md) | Evaluasi 2D Provisional (`T05`/`T01'`) & Daftar Lanjutan Senin (`7 Des`) | Catatan penyelesaian penandaan lantai (`33` titik 1D + sudut `T01/T03/T07/T09`), evaluasi 2D provisional *settled* `T05` (`803/803/803`, `E = 0,22 m`) & `T01' = 1,50 m A2` (`874/1321/333`, **`E = 0,29 m`** vs. `Baseline 1-Arah n = 2,0` `0,49 m`) beserta batas generalisasi, matriks evaluasi TA (dual baseline `γ = 4,0` & `n = 2,0`, *censoring*, mini-uji *yaw*/tinggi/*off-azimuth*), dan daftar eksekusi Senin. |
+| *(Mendatang)* `03-day2-locked-a3-a1-and-final-bundle.md` | Lanjutan Hari-2: Kalibrasi Terkunci `A3`/`A1` & Bundel Kalibrasi Final | Recalibrasi bertahap `6 → 11` titik `A3` dan `A1` menghadap `A2` (`7 Des 2026`, penandaan *censoring* `> 50%` *drop*), komparasi sebelum/sesudah penguncian, dan parameter final `calibration_bundle_field.json`. |
 
 ---
 
@@ -28,7 +28,7 @@ Dokumen induk ini mengarsipkan eksekusi lapangan **Hari-1 `Tahap 2`** pada **4 D
 | **Orientasi Terkunci `TAG #05`** | **Datar `+Z` di puncak *part* baja, sisi lebar `86 mm` menghadap `A2` (`-45°` bisektor)**. | Menggantikan `Yaw 0°` Utara; memulihkan paritas `T05` (`618/641/620` → `803/803/803`) dan menurunkan galat `T01'` ke `0,29 m`. |
 | **Sterilisasi *Hand Pallet Mover*** | *Hand pallet mover* baja **wajib dikeluarkan** dari bay sebelum jendela ukur bersih dimulai. | Keberadaan *mover* menggandakan `SD` (`1,77 → 0,81 dB` di `A1 1,00 m`; `1,73 dB` di `A2 1,00 m`). |
 | **Integritas *On-Metal* Baja** | **Jangan melepas `EL-UHF-MT05`** dari *part* baja untuk menjangkau titik terhalang; substitusi jarak terdekat (mis. `2,75 m` menggantikan `3,50 m A2`). | Menjaga *tuning* impedansi *ground-plane* baja dan elevasi konstan `z_tag ≈ 0,20 m`. |
-| **Kalibrasi 1D Per Jangkar** | Kalibrasi 1D `(RSSI₀,ᵢ, nᵢ)` dievaluasi per antena sembari menjaga seluruh 3 *port* memindai (*TDMA duty cycle* konstan). | *Gold Open Access* *MDPI Sensors*: Pereira (2025, `10.3390/s25082542`), Souissi dkk. (2024, `10.3390/s24030802`), Jo & Kim (2018, `10.3390/s18113987`). |
+| **Kalibrasi 1D Per Jangkar** | Kalibrasi 1D `(RSSI₀,ᵢ, nᵢ)` dievaluasi per antena sembari menjaga seluruh 3 *port* memindai (*TDMA duty cycle* konstan), dengan penandaan titik tersensor kiri (`> 50%` *drop* bacaan). | *Gold Open Access*: Pereira (2025, `10.3390/s25082542`), El-Absi dkk. (2020, `10.3390/s20143933`; 2023, `10.1109/ACCESS.2023.3317892`), Karttunen dkk. (2021, `10.3390/s21030987`); Jo & Kim (2018, `10.3390/s18113987`) untuk LLS. |
 
 ---
 
@@ -54,10 +54,10 @@ Dokumen induk ini mengarsipkan eksekusi lapangan **Hari-1 `Tahap 2`** pada **4 D
 
 | Antena / Uji | Kondisi Orientasi | Hasil OLS 3D-LDPL / 2D LLS (`Δh = 1,25 m`) | Status Validitas | Tindak Lanjut Senin (`7 Des`) |
 | :--- | :--- | :--- | :---: | :--- |
-| **`A1` (`Port 1`)** | `Yaw 0°` Utara (pra-kunci) | `ALL_11`: `RSSI₀ = -74,68`, `n₁ = 0,823`, `R² = 0,7048` (`CORE_6`: `0,816 / 0,8145`) | `PRE_LOCK_CONTROL` | Ulang `6` titik inti menghadap `A2`. |
-| **`A3` (`Port 3`)** | *Yaw* ad-hoc (`14:50`) | `ALL_11`: `RSSI₀ = -79,06`, `n₃ = -0,859`, `R² = 0,3538` (terbalik) | `DIAGNOSTIC_INVALID_YAW` | Ulang `6` titik inti menghadap `A2` *(prioritas 1)*. |
-| **`A2` (`Port 2`)** | **Terkunci menghadap `A2`** | **`6` titik (`1,00–3,00 m`)**: **`RSSI₀ = -71,94`**, **`n₂ = 1,021`**, **`R² = 0,8346`**, **`RMSE = 0,493 dB`** | **`VALID_LOCKED`** | Dipertahankan; verifikasi paritas `T05` sebelum mulai. |
-| **2D Provisional** | **Terkunci menghadap `A2`** | `T05`: `A2Cal 0,22 m` (`FS 0,03 m`); **`T01'` (`1,50 m A2`)**: **`A2Cal 0,29 m`** (`FS 0,49 m`) | **`VALID_PROVISIONAL`** | Lengkapi penuh `U01–U09` (`2,5–3 mnt/titik`) & foto fisik. |
+| **`A1` (`Port 1`)** | `Yaw 0°` Utara (pra-kunci) | `ALL_11`: `RSSI₀ = -74,68`, `n₁ = 0,823`, `R² = 0,7048` (`CORE_6`: `0,816 / 0,8145`) | `PRE_LOCK_CONTROL` | Ulang `6` titik inti (lanjut `11` jika cukup waktu) menghadap `A2`; tandai *drop* `> 50%`. |
+| **`A3` (`Port 3`)** | *Yaw* ad-hoc (`14:50`) | `ALL_11`: `RSSI₀ = -79,06`, `n₃ = -0,859`, `R² = 0,3538` (terbalik) | `DIAGNOSTIC_INVALID_YAW` | Ulang `6` titik inti (lanjut `11` jika cukup waktu) menghadap `A2` *(prioritas 1)*; tandai *drop* `> 50%`. |
+| **`A2` (`Port 2`)** | **Terkunci menghadap `A2`** | **`6` titik (`1,00–3,00 m`)**: **`RSSI₀ = -71,94`**, **`n₂ = 1,021`**, **`R² = 0,8346`**, **`RMSE = 0,493 dB`** *(tersensor `3,00 m`: `84` bacaan)* | **`VALID_LOCKED`** | Pertahankan; lengkapi `5` titik sela jika waktu cukup & cek paritas `T05`. |
+| **2D Provisional** | **Terkunci menghadap `A2`** | `T05`: `A2Cal 0,22 m` (`1-arah 0,03 m`); **`T01'` (`1,50 m A2`)**: **`A2Cal 0,29 m`** (`1-arah 0,49 m`) | **`VALID_PROVISIONAL`** *(Jangan digeneralisasi)* | Uji penuh `U01–U09` independen, mini-uji *yaw*/tinggi/`±30°`, `FR-01..FR-11`, & foto fisik. |
 
 ---
 Kembali ke: [Indeks Laporan Kampanye v2](../README.md) | [Kampanye 02 Revised v2](../../README.md)
