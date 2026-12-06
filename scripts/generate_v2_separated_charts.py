@@ -38,7 +38,9 @@ FIELD_ROOT = Path(__file__).resolve().parent.parent
 CAMPAIGN_DIR = FIELD_ROOT / "campaigns" / "02-revised-v2"
 DATASETS_DIR = CAMPAIGN_DIR / "datasets"
 CHARTS_STAGE1_DIR = CAMPAIGN_DIR / "charts" / "stage1-analytics"
+CHARTS_STAGE1_PER_PORT_DIR = CHARTS_STAGE1_DIR / "per-port"
 CHARTS_STAGE2_DIR = CAMPAIGN_DIR / "charts" / "stage2-day1"
+CHARTS_STAGE2_PER_PORT_DIR = CHARTS_STAGE2_DIR / "per-port"
 
 TAG05_EPC = "E280689400004035E34544F1"
 DELTA_H_STAGE2 = 1.25  # z_ant = 1.45 m, z_tag = 0.20 m
@@ -1697,9 +1699,561 @@ def plot_stage1_dec3_corner_read_rate(rows_dec3: list, out_path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
+# Per-Port (1 Chart = 1 Antenna/Port) Reusable Generators (27 PNGs)
+# ---------------------------------------------------------------------------
+def plot_single_port_timeline(
+    rows: list,
+    port: int,
+    start_s: str,
+    end_s: str,
+    xlim_start_s: str,
+    xlim_end_s: str,
+    phases: list[tuple[str, str, str, str]],
+    bin_sec: int,
+    ymin: float,
+    ymax: float,
+    title: str,
+    subtitle: str,
+    xlabel: str,
+    ylabel: str,
+    badge_text: str,
+    badge_bg: str,
+    out_path: Path,
+    major_interval_min: int | None = None,
+    ts_fmt: str = "%H:%M",
+    stagger_phases: bool = False,
+    threshold_dbm: float | None = -79.0,
+) -> None:
+    fig, ax = plt.subplots(figsize=(13.2, 6.1))
+    p_rows = [(dt, rssi) for ts_s, dt, p, rssi, _ in rows if p == port and start_s <= ts_s <= end_s]
+    raw_x = [r[0] for r in p_rows]
+    raw_y = [r[1] for r in p_rows]
+
+    step = max(1, len(raw_x) // 7500)
+    if raw_x:
+        ax.scatter(
+            raw_x[::step],
+            raw_y[::step],
+            s=7,
+            alpha=0.22,
+            color=PORT_COLORS[port],
+            edgecolors="none",
+            label=f"Sampel mentah {PORT_LABELS[port]} (N = {fmt_int_id(len(raw_x))})",
+            zorder=2,
+        )
+    bx, by = bin_series(rows, port, start_s, end_s, bin_sec=bin_sec)
+    if bx:
+        ax.plot(bx, by, color="#111827", lw=1.45, alpha=0.90, label=f"Median bergulir {bin_sec} dtk", zorder=4)
+
+    for idx, (s, e, lbl, col) in enumerate(phases):
+        ds, de = parse_ts(s), parse_ts(e)
+        cnt = len(filter_window(rows, s, e, port=port))
+        ax.axvspan(ds, de, color=col, alpha=0.46, zorder=0)
+        mid = ds + (de - ds) / 2
+        y_lbl = (ymax - 0.45) if (not stagger_phases or idx % 2 == 0) else (ymax - 2.65)
+        cnt_tag = f"n={fmt_int_id(cnt)}" if cnt > 0 else "n=0 (putus)"
+        txt_col = "#991b1b" if cnt == 0 else "#0f172a"
+        edge_col = "#dc2626" if cnt == 0 else "#94a3b8"
+        ax.text(
+            mid,
+            y_lbl,
+            f"{lbl}\n[{cnt_tag}]",
+            ha="center",
+            va="top",
+            fontsize=7.6,
+            fontweight="bold",
+            color=txt_col,
+            bbox=dict(boxstyle="round,pad=0.17", facecolor="white", edgecolor=edge_col, lw=0.75, alpha=0.93),
+            zorder=6,
+        )
+
+    if threshold_dbm is not None:
+        ax.axhline(
+            threshold_dbm,
+            color="#6c757d",
+            ls=":",
+            lw=1.15,
+            label=f"Ambang praktis ({fmt_id(threshold_dbm, 1)} dBm)",
+            zorder=3,
+        )
+
+    ax.set_ylim(ymin, ymax)
+    ax.set_xlim(parse_ts(xlim_start_s), parse_ts(xlim_end_s))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter(ts_fmt))
+    if major_interval_min is not None:
+        ax.xaxis.set_major_locator(mdates.MinuteLocator(interval=major_interval_min))
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.14),
+        ncol=3,
+        frameon=True,
+        facecolor="white",
+        framealpha=0.95,
+    )
+    add_header_and_badge(fig, title, subtitle, badge_text, badge_bg)
+    fig.subplots_adjust(top=0.85, bottom=0.21)
+    save_fig(fig, out_path)
+
+
+def plot_single_port_window_boxplot(
+    rows: list,
+    port: int,
+    windows: list[tuple[str, str, str]],
+    ymin: float,
+    ymax: float,
+    title: str,
+    subtitle: str,
+    xlabel: str,
+    ylabel: str,
+    badge_text: str,
+    badge_bg: str,
+    out_path: Path,
+    threshold_dbm: float | None = None,
+    use_tmean: bool = True,
+) -> None:
+    fig_w = 13.8 if len(windows) >= 7 else 12.8
+    fig, ax = plt.subplots(figsize=(fig_w, 6.2))
+    positions = np.arange(1, len(windows) + 1)
+    labels = [w[0] for w in windows]
+
+    trend_x: list[float] = []
+    trend_y: list[float] = []
+    mean_x: list[float] = []
+    mean_y: list[float] = []
+    has_zero = False
+
+    for idx, (lbl, s, e) in enumerate(windows):
+        pos = float(positions[idx])
+        vals = filter_window(rows, s, e, port=port)
+        if not vals:
+            has_zero = True
+            ax.text(
+                pos,
+                ymin + (ymax - ymin) * 0.22,
+                "0 reads\n(blind / null)",
+                ha="center",
+                va="center",
+                fontsize=8.1,
+                fontweight="bold",
+                color="#991b1b",
+                bbox=dict(boxstyle="round,pad=0.25", facecolor="#fee2e2", edgecolor="#dc2626"),
+                zorder=6,
+            )
+            continue
+
+        bp = ax.boxplot(
+            [vals],
+            positions=[pos],
+            widths=0.50,
+            patch_artist=True,
+            showfliers=True,
+            flierprops=dict(marker="o", markersize=2.6, alpha=0.35, markerfacecolor="#64748b", markeredgecolor="none"),
+            medianprops=dict(color="#111827", lw=1.8),
+            whiskerprops=dict(color="#475569", lw=1.1),
+            capprops=dict(color="#475569", lw=1.1),
+        )
+        bp["boxes"][0].set_facecolor(PORT_COLORS[port])
+        bp["boxes"][0].set_alpha(0.48)
+        bp["boxes"][0].set_edgecolor("#0f172a")
+
+        mu = float(np.mean(vals))
+        tm = truncated_mean_ceil(vals)
+        sd = sample_std(vals)
+        mean_x.append(pos)
+        mean_y.append(mu)
+        trend_x.append(pos)
+        trend_y.append(tm if use_tmean else mu)
+
+        top_val = tm if use_tmean else mu
+        top_prefix = "tm" if use_tmean else "μ"
+        ax.text(
+            pos,
+            max(vals) + 0.35,
+            f"{top_prefix} {fmt_id(top_val, 2)}",
+            ha="center",
+            va="bottom",
+            fontsize=8.0,
+            fontweight="bold",
+            color="#0f172a",
+            bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.88),
+            zorder=7,
+        )
+        ax.text(
+            pos,
+            min(vals) - 0.38,
+            f"n={len(vals)}\nσ={fmt_id(sd, 2)}",
+            ha="center",
+            va="top",
+            fontsize=7.6,
+            color="#334155",
+            bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.90),
+            zorder=7,
+        )
+
+    if mean_x:
+        ax.plot(
+            mean_x,
+            mean_y,
+            marker="s",
+            markersize=5.2,
+            ls="none",
+            color="#f59e0b",
+            markeredgecolor="#78350f",
+            label="Mean mentah",
+            zorder=5,
+        )
+    if trend_x and use_tmean:
+        ax.plot(
+            trend_x,
+            trend_y,
+            marker="D",
+            markersize=6.0,
+            ls="-",
+            lw=1.55,
+            color="#111827",
+            markerfacecolor=PORT_COLORS[port],
+            label="Truncated Mean (α = 0,20; ceil)",
+            zorder=6,
+        )
+
+    if threshold_dbm is not None:
+        ax.axhline(
+            threshold_dbm,
+            color="#b91c1c",
+            ls="--",
+            lw=1.25,
+            label=f"Ambang RSSI ({fmt_id(threshold_dbm, 1)} dBm)",
+            zorder=2,
+        )
+
+    ax.set_xticks(positions)
+    ax.set_xticklabels(labels, fontsize=8.1 if len(windows) >= 7 else 8.8, fontweight="bold")
+    ax.set_xlim(0.35, len(windows) + 0.65)
+    ax.set_ylim(ymin, ymax)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+
+    handles, _ = ax.get_legend_handles_labels()
+    handles.insert(0, mpatches.Patch(facecolor=PORT_COLORS[port], alpha=0.55, edgecolor="#0f172a", label=f"IQR & Whisker {PORT_LABELS[port]}"))
+    if has_zero:
+        handles.append(mpatches.Patch(facecolor="#fee2e2", edgecolor="#dc2626", label="0 reads (blind spot / null)"))
+    ax.legend(
+        handles=handles,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.16),
+        ncol=min(4, len(handles)),
+        frameon=True,
+        facecolor="white",
+        framealpha=0.95,
+    )
+    add_header_and_badge(fig, title, subtitle, badge_text, badge_bg)
+    fig.subplots_adjust(top=0.85, bottom=0.23)
+    save_fig(fig, out_path)
+
+
+def plot_single_port_read_rate(rows_dec3: list, port: int, out_path: Path) -> None:
+    fig, ax = plt.subplots(figsize=(13.6, 6.5))
+    x = np.arange(len(STAGE1_DEC3_WINDOWS))
+    hz_vals: list[float] = []
+    cnts: list[int] = []
+    for _, s, e, dur_s, _, _ in STAGE1_DEC3_WINDOWS:
+        c = len(filter_window(rows_dec3, s, e, port=port))
+        cnts.append(c)
+        hz_vals.append(c / float(dur_s))
+
+    bar_colors = [PORT_COLORS[port] if h >= 2.0 else "#f87171" for h in hz_vals]
+    bars = ax.bar(x, hz_vals, width=0.62, color=bar_colors, alpha=0.88, edgecolor="#0f172a", lw=0.75, zorder=3)
+
+    ax.axhspan(2.0, 3.0, color="#fef3c7", alpha=0.45, zorder=1, label="Rentang ambang kelulusan Tahap 1 (2–3 Hz)")
+    ax.axhline(2.0, color="#d97706", ls="--", lw=1.1, zorder=2)
+    ax.axhline(3.0, color="#15803d", ls="--", lw=1.1, zorder=2)
+
+    for b, hz, cnt in zip(bars, hz_vals, cnts):
+        cx = b.get_x() + b.get_width() / 2.0
+        col = "#991b1b" if hz < 2.0 else "#0f172a"
+        ax.text(
+            cx,
+            hz + 0.16,
+            f"{fmt_id(hz, 2)}\n(n={cnt})",
+            ha="center",
+            va="bottom",
+            fontsize=7.3,
+            fontweight="bold",
+            color=col,
+            bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.90),
+            zorder=7,
+        )
+
+    ax.set_xticks(x)
+    ax.set_xticklabels([w[0].replace("\n", " ") for w in STAGE1_DEC3_WINDOWS], rotation=28, ha="right", fontsize=8.0)
+    ax.set_ylim(0.0, 8.9)
+    ax.set_ylabel(f"Laju Baca {PORT_LABELS[port]} (Hz = bacaan / detik)")
+    ax.set_xlabel("Seluruh 16 Jendela Pengujian Titik Sudut & Sensitivitas Yaw (3 Desember 2026)")
+
+    handles = [
+        mpatches.Patch(facecolor=PORT_COLORS[port], alpha=0.88, edgecolor="#0f172a", label=f"{PORT_LABELS[port]} ≥ 2,0 Hz (memenuhi ambang)"),
+        mpatches.Patch(facecolor="#f87171", alpha=0.88, edgecolor="#0f172a", label=f"{PORT_LABELS[port]} < 2,0 Hz (drop / null / blind spot)"),
+        mpatches.Patch(facecolor="#fef3c7", alpha=0.65, edgecolor="#d97706", label="Rentang ambang Tahap 1 (2–3 Hz)"),
+    ]
+    ax.legend(handles=handles, loc="upper right", frameon=True, facecolor="white", framealpha=0.95)
+    add_header_and_badge(
+        fig,
+        f"Pengujian Titik Sudut Tahap 1 ({PORT_LABELS[port]}): Laju Baca 16 Kondisi Uji",
+        f"3 Desember 2026 (TAG #05, z ≈ 0,30 m, Δh = 1,15 m) | Skala Y seragam 0–8,9 Hz antar-port",
+        f"TAHAP 1 — A{port} (PORT {port})",
+        PORT_COLORS[port],
+    )
+    fig.subplots_adjust(top=0.85, bottom=0.22)
+    save_fig(fig, out_path)
+
+
+def generate_stage2_per_port(rows: list) -> list[Path]:
+    out: list[Path] = []
+    full_phases = [
+        ("2026-12-04 13:45:48", "2026-12-04 14:02:00", "Bring-up &\nMover", "#e9ecef"),
+        ("2026-12-04 14:03:30", "2026-12-04 14:43:30", "A1: 11 Titik\n(Pra-Kunci)", "#dbeafe"),
+        ("2026-12-04 14:48:00", "2026-12-04 15:25:30", "A3: 11 Titik\n(Yaw Ad-hoc)", "#dcfce7"),
+        ("2026-12-04 15:29:00", "2026-12-04 15:46:30", "Uji Yaw\n3,50 m", "#fef3c7"),
+        ("2026-12-04 16:04:00", "2026-12-04 16:07:00", "Kunci\nT05", "#ede9fe"),
+        ("2026-12-04 16:10:00", "2026-12-04 16:42:00", "A2: 6 Titik\n(Terkunci)", "#fee2e2"),
+        ("2026-12-04 16:44:00", "2026-12-04 16:56:30", "Uji 2D\nProvisional", "#e0f2fe"),
+    ]
+    eval2d_phases = [
+        (s, e, short_lbl, col)
+        for (_, short_lbl, _, s, e), col in zip(
+            EVAL2D_WINDOWS, ["#dbeafe", "#fee2e2", "#fef3c7", "#e0e7ff", "#dcfce7"]
+        )
+    ]
+    eval2d_box_wins = [(full_lbl, s, e) for full_lbl, _, _, s, e in EVAL2D_WINDOWS]
+
+    for port in (1, 2, 3):
+        suf = f"a{port}_p{port}"
+
+        p = CHARTS_STAGE2_PER_PORT_DIR / f"tahap2_hari1_20261204_full_timeline_rssi_{suf}.png"
+        plot_single_port_timeline(
+            rows=rows,
+            port=port,
+            start_s="2026-12-04 13:45:00",
+            end_s="2026-12-04 16:57:00",
+            xlim_start_s="2026-12-04 13:42:00",
+            xlim_end_s="2026-12-04 17:00:00",
+            phases=full_phases,
+            bin_sec=10,
+            ymin=-86.0,
+            ymax=-61.0,
+            title=f"Full Timeline Kronologis RSSI Tahap 2 Hari-1 — {PORT_LABELS[port]} (TAG #05)",
+            subtitle="Setup v2 (4 Des 2026, Δh = 1,25 m, received_at_wita) | Raw scatter + median 10 dtk, skala Y seragam antar-port",
+            xlabel="Waktu Lokal Bengkel (WITA, 4 Desember 2026)",
+            ylabel=f"RSSI {PORT_LABELS[port]} (dBm)",
+            badge_text=f"TAHAP 2A — A{port} (PORT {port})",
+            badge_bg=PORT_COLORS[port],
+            out_path=p,
+            major_interval_min=15,
+            ts_fmt="%H:%M",
+            stagger_phases=False,
+        )
+        out.append(p)
+
+        p = CHARTS_STAGE2_PER_PORT_DIR / f"eval2d_provisional_timeline_rssi_{suf}.png"
+        plot_single_port_timeline(
+            rows=rows,
+            port=port,
+            start_s="2026-12-04 16:43:30",
+            end_s="2026-12-04 16:56:40",
+            xlim_start_s="2026-12-04 16:43:00",
+            xlim_end_s="2026-12-04 16:57:05",
+            phases=eval2d_phases,
+            bin_sec=3,
+            ymin=-85.5,
+            ymax=-58.5,
+            title=f"Timeline Kronologis Pengujian Titik 2D Provisional — {PORT_LABELS[port]}",
+            subtitle="Orientasi terkunci menghadap A2 (4 Des 16:43–16:56 WITA) | Raw scatter + median 3 dtk, skala Y seragam antar-port",
+            xlabel="Waktu Lokal Bengkel (WITA, 4 Desember 2026)",
+            ylabel=f"RSSI {PORT_LABELS[port]} (dBm)",
+            badge_text=f"PROVISIONAL 2D — A{port} (PORT {port})",
+            badge_bg=PORT_COLORS[port],
+            out_path=p,
+            major_interval_min=None,
+            ts_fmt="%H:%M:%S",
+            stagger_phases=True,
+        )
+        out.append(p)
+
+        p = CHARTS_STAGE2_PER_PORT_DIR / f"eval2d_provisional_rssi_boxplot_{suf}.png"
+        plot_single_port_window_boxplot(
+            rows=rows,
+            port=port,
+            windows=eval2d_box_wins,
+            ymin=-88.8,
+            ymax=-61.8,
+            title=f"Boxplot Distribusi RSSI Pengujian Titik 2D Provisional — {PORT_LABELS[port]}",
+            subtitle="4 Des 2026 (orientasi terkunci A2-facing, Δh = 1,25 m) | Skala Y seragam antar-port dengan Truncated Mean α=0,20",
+            xlabel="Titik Uji 2D Provisional (T05 → T01 nominal → geser → T01' settled)",
+            ylabel=f"Distribusi RSSI {PORT_LABELS[port]} (dBm)",
+            badge_text=f"PROVISIONAL 2D — A{port} (PORT {port})",
+            badge_bg=PORT_COLORS[port],
+            out_path=p,
+            threshold_dbm=-79.0,
+            use_tmean=True,
+        )
+        out.append(p)
+
+    return out
+
+
+def generate_stage1_per_port(rows_dec2_all: list, rows_dec2_t05: list, rows_dec3_t05: list) -> list[Path]:
+    out: list[Path] = []
+    dec2_phases = [
+        ("2026-12-02 13:01:00", "2026-12-02 13:52:00", "Audit &\nCoax Swap", "#fee2e2"),
+        ("2026-12-02 13:54:00", "2026-12-02 14:30:00", "Klaster 7 Tag\nLantai z=0", "#e9ecef"),
+        ("2026-12-02 14:32:00", "2026-12-02 15:28:00", "U05 Non-Logam\n(P2 Tercekik)", "#fef3c7"),
+        ("2026-12-02 15:30:00", "2026-12-02 16:26:00", "Cek 2 RF\n(Mode 8/M8/S0)", "#dbeafe"),
+        ("2026-12-02 17:24:00", "2026-12-02 17:38:00", "Part Baja\nTAG #05", "#dcfce7"),
+    ]
+    dec2_steel_phases = [
+        ("2026-12-02 17:27:10", "2026-12-02 17:29:35", "Statis 146 dtk", "#dcfce7"),
+        ("2026-12-02 17:33:20", "2026-12-02 17:33:57", "Geser Titik", "#dbeafe"),
+        ("2026-12-02 17:34:25", "2026-12-02 17:34:46", "Putar Yaw", "#fee2e2"),
+        ("2026-12-02 17:35:40", "2026-12-02 17:35:52", "Pulih 100%", "#dcfce7"),
+    ]
+    dec3_phases = [
+        ("2026-12-03 11:25:50", "2026-12-03 11:27:00", "U05\nTengah", "#dcfce7"),
+        ("2026-12-03 11:28:30", "2026-12-03 11:36:30", "U09 Pojok Jauh\n(Lebar/Sempit)", "#fef3c7"),
+        ("2026-12-03 11:39:00", "2026-12-03 11:45:30", "U07 Uji A-B-A\n(Sempit–Lebar)", "#dbeafe"),
+        ("2026-12-03 11:47:20", "2026-12-03 11:56:40", "U01 Blind →\nMasuk Tenang", "#fee2e2"),
+        ("2026-12-03 12:01:00", "2026-12-03 12:03:00", "U03 Masuk\n10–15 cm", "#e0e7ff"),
+    ]
+    dec3_key_box_wins = [(w[0], w[1], w[2]) for w in STAGE1_DEC3_WINDOWS if w[5]]
+
+    for port in (1, 2, 3):
+        suf = f"a{port}_p{port}"
+
+        p = CHARTS_STAGE1_PER_PORT_DIR / f"tahap1_20261202_full_timeline_rssi_{suf}.png"
+        plot_single_port_timeline(
+            rows=rows_dec2_all,
+            port=port,
+            start_s="2026-12-02 11:29:00",
+            end_s="2026-12-02 17:42:00",
+            xlim_start_s="2026-12-02 11:24:00",
+            xlim_end_s="2026-12-02 17:48:00",
+            phases=dec2_phases,
+            bin_sec=15,
+            ymin=-86.0,
+            ymax=-56.0,
+            title=f"Full Timeline Kronologis RSSI Tahap 1 Hari-1 (2 Des) — {PORT_LABELS[port]}",
+            subtitle="Setup v2 (2 Des 2026, seluruh EPC, wita_timestamp) | Raw scatter + median 15 dtk, skala Y seragam antar-port",
+            xlabel="Waktu Lokal Bengkel (WITA, 2 Desember 2026)",
+            ylabel=f"RSSI {PORT_LABELS[port]} (dBm)",
+            badge_text=f"TAHAP 1 — A{port} (PORT {port})",
+            badge_bg=PORT_COLORS[port],
+            out_path=p,
+            major_interval_min=30,
+            ts_fmt="%H:%M",
+            stagger_phases=False,
+        )
+        out.append(p)
+
+        p = CHARTS_STAGE1_PER_PORT_DIR / f"tahap1_20261202_steel_part_timeline_rssi_{suf}.png"
+        plot_single_port_timeline(
+            rows=rows_dec2_t05,
+            port=port,
+            start_s="2026-12-02 17:26:45",
+            end_s="2026-12-02 17:36:15",
+            xlim_start_s="2026-12-02 17:26:25",
+            xlim_end_s="2026-12-02 17:36:35",
+            phases=dec2_steel_phases,
+            bin_sec=2,
+            ymin=-83.0,
+            ymax=-68.0,
+            title=f"Timeline Terobosan Ground-Plane Part Baja TAG #05 (2 Des) — {PORT_LABELS[port]}",
+            subtitle="TAG #05 datar (+Z) di atas part baja (z ≈ 0,30 m, Δh = 1,15 m) | Raw scatter + median 2 dtk, skala Y seragam",
+            xlabel="Waktu Lokal Bengkel (WITA, 2 Desember 2026)",
+            ylabel=f"RSSI {PORT_LABELS[port]} (dBm)",
+            badge_text=f"TAHAP 1 — A{port} (PORT {port})",
+            badge_bg=PORT_COLORS[port],
+            out_path=p,
+            major_interval_min=None,
+            ts_fmt="%H:%M:%S",
+            stagger_phases=False,
+        )
+        out.append(p)
+
+        p = CHARTS_STAGE1_PER_PORT_DIR / f"tahap1_20261202_steel_part_rssi_boxplot_{suf}.png"
+        plot_single_port_window_boxplot(
+            rows=rows_dec2_t05,
+            port=port,
+            windows=STAGE1_DEC2_STEEL_WINDOWS,
+            ymin=-83.5,
+            ymax=-69.5,
+            title=f"Boxplot Distribusi RSSI Terobosan Part Baja TAG #05 (2 Des) — {PORT_LABELS[port]}",
+            subtitle="5 jendela uji part baja (z ≈ 0,30 m, Δh = 1,15 m) | Skala Y seragam antar-port",
+            xlabel="Jendela Uji Part Baja TAG #05 (2 Desember 2026)",
+            ylabel=f"Distribusi RSSI {PORT_LABELS[port]} (dBm)",
+            badge_text=f"TAHAP 1 — A{port} (PORT {port})",
+            badge_bg=PORT_COLORS[port],
+            out_path=p,
+            threshold_dbm=-79.0,
+            use_tmean=False,
+        )
+        out.append(p)
+
+        p = CHARTS_STAGE1_PER_PORT_DIR / f"tahap1_20261203_full_timeline_rssi_{suf}.png"
+        plot_single_port_timeline(
+            rows=rows_dec3_t05,
+            port=port,
+            start_s="2026-12-03 11:25:00",
+            end_s="2026-12-03 12:04:00",
+            xlim_start_s="2026-12-03 11:24:00",
+            xlim_end_s="2026-12-03 12:05:00",
+            phases=dec3_phases,
+            bin_sec=4,
+            ymin=-84.5,
+            ymax=-60.0,
+            title=f"Full Timeline Kronologis Uji Cakupan Sudut Tahap 1 (3 Des) — {PORT_LABELS[port]}",
+            subtitle="TAG #05 di atas part baja (z ≈ 0,30 m, wita_timestamp) | Raw scatter + median 4 dtk, skala Y seragam",
+            xlabel="Waktu Lokal Bengkel (WITA, 3 Desember 2026)",
+            ylabel=f"RSSI {PORT_LABELS[port]} (dBm)",
+            badge_text=f"TAHAP 1 — A{port} (PORT {port})",
+            badge_bg=PORT_COLORS[port],
+            out_path=p,
+            major_interval_min=5,
+            ts_fmt="%H:%M",
+            stagger_phases=False,
+        )
+        out.append(p)
+
+        p = CHARTS_STAGE1_PER_PORT_DIR / f"tahap1_20261203_corner_tests_rssi_boxplot_{suf}.png"
+        plot_single_port_window_boxplot(
+            rows=rows_dec3_t05,
+            port=port,
+            windows=dec3_key_box_wins,
+            ymin=-84.5,
+            ymax=-63.5,
+            title=f"Boxplot RSSI Kondisi Uji Sudut Kunci Tahap 1 (3 Des) — {PORT_LABELS[port]}",
+            subtitle="8 kondisi uji sudut kunci (jendela 20–30 dtk) | Menampilkan kontras LULUS vs. NULL/BLIND SPOT spesifik port",
+            xlabel="Kondisi Uji Sudut Kunci Tahap 1 (3 Desember 2026)",
+            ylabel=f"Distribusi RSSI {PORT_LABELS[port]} (dBm)",
+            badge_text=f"TAHAP 1 — A{port} (PORT {port})",
+            badge_bg=PORT_COLORS[port],
+            out_path=p,
+            threshold_dbm=-79.0,
+            use_tmean=False,
+        )
+        out.append(p)
+
+        p = CHARTS_STAGE1_PER_PORT_DIR / f"tahap1_20261203_corner_tests_read_rate_{suf}.png"
+        plot_single_port_read_rate(rows_dec3_t05, port=port, out_path=p)
+        out.append(p)
+
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Main Orchestration & Parity Verification
 # ---------------------------------------------------------------------------
-def run_stage2(verify_stats: bool) -> list[Path]:
+def run_stage2(verify_stats: bool, per_port_only: bool = False) -> list[Path]:
     csv_path = DATASETS_DIR / "raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_tag05_part.csv"
     rows = load_csv_rows(csv_path, ts_col="received_at_wita", epc_filter=TAG05_EPC)
 
@@ -1746,8 +2300,10 @@ def run_stage2(verify_stats: bool) -> list[Path]:
         assert abs(eval2d_res[0]["models"]["A2Cal"]["err"] - 0.22) < 0.015
         assert abs(eval2d_res[4]["models"]["A2Cal"]["err"] - 0.29) < 0.015
 
-    generated: list[Path] = []
+    if per_port_only:
+        return generate_stage2_per_port(rows)
 
+    generated: list[Path] = []
     # 1. Full session timeline
     p = CHARTS_STAGE2_DIR / "tahap2_hari1_20261204_full_timeline_rssi.png"
     plot_stage2_full_session_timeline(rows, p)
@@ -1966,10 +2522,11 @@ def run_stage2(verify_stats: bool) -> list[Path]:
     plot_eval2d_error_bars(eval2d_res, p)
     generated.append(p)
 
+    generated.extend(generate_stage2_per_port(rows))
     return generated
 
 
-def run_stage1(verify_stats: bool) -> list[Path]:
+def run_stage1(verify_stats: bool, per_port_only: bool = False) -> list[Path]:
     rows_dec2_all = load_csv_rows(
         DATASETS_DIR / "raw_validasi_tahap1_20261202_1129_1741_wita_all_epcs.csv",
         ts_col="wita_timestamp",
@@ -1998,47 +2555,49 @@ def run_stage1(verify_stats: bool) -> list[Path]:
         assert c_u03_ok == [128, 127, 126]
 
     generated: list[Path] = []
+    if not per_port_only:
+        p = CHARTS_STAGE1_DIR / "tahap1_20261202_full_timeline_rssi.png"
+        plot_stage1_dec2_full_timeline(rows_dec2_all, p)
+        generated.append(p)
 
-    p = CHARTS_STAGE1_DIR / "tahap1_20261202_full_timeline_rssi.png"
-    plot_stage1_dec2_full_timeline(rows_dec2_all, p)
-    generated.append(p)
+        p = CHARTS_STAGE1_DIR / "tahap1_20261202_steel_part_timeline_rssi.png"
+        plot_stage1_dec2_steel_timeline(rows_dec2_t05, p)
+        generated.append(p)
 
-    p = CHARTS_STAGE1_DIR / "tahap1_20261202_steel_part_timeline_rssi.png"
-    plot_stage1_dec2_steel_timeline(rows_dec2_t05, p)
-    generated.append(p)
+        p = CHARTS_STAGE1_DIR / "tahap1_20261202_steel_part_rssi_boxplot.png"
+        plot_stage1_dec2_steel_boxplot(rows_dec2_t05, p)
+        generated.append(p)
 
-    p = CHARTS_STAGE1_DIR / "tahap1_20261202_steel_part_rssi_boxplot.png"
-    plot_stage1_dec2_steel_boxplot(rows_dec2_t05, p)
-    generated.append(p)
+        p = CHARTS_STAGE1_DIR / "tahap1_20261203_full_timeline_rssi.png"
+        plot_stage1_dec3_full_timeline(rows_dec3_t05, p)
+        generated.append(p)
 
-    p = CHARTS_STAGE1_DIR / "tahap1_20261203_full_timeline_rssi.png"
-    plot_stage1_dec3_full_timeline(rows_dec3_t05, p)
-    generated.append(p)
+        p = CHARTS_STAGE1_DIR / "tahap1_20261203_corner_tests_rssi_boxplot.png"
+        plot_stage1_dec3_corner_boxplot(rows_dec3_t05, p)
+        generated.append(p)
 
-    p = CHARTS_STAGE1_DIR / "tahap1_20261203_corner_tests_rssi_boxplot.png"
-    plot_stage1_dec3_corner_boxplot(rows_dec3_t05, p)
-    generated.append(p)
+        p = CHARTS_STAGE1_DIR / "tahap1_20261203_corner_tests_read_rate.png"
+        plot_stage1_dec3_corner_read_rate(rows_dec3_t05, p)
+        generated.append(p)
 
-    p = CHARTS_STAGE1_DIR / "tahap1_20261203_corner_tests_read_rate.png"
-    plot_stage1_dec3_corner_read_rate(rows_dec3_t05, p)
-    generated.append(p)
-
+    generated.extend(generate_stage1_per_port(rows_dec2_all, rows_dec2_t05, rows_dec3_t05))
     return generated
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate separated 1-chart-per-topic PNGs for Setup v2.")
-    parser.add_argument("--stage1-only", action="store_true", help="Only generate Stage 1 analytical charts (6 PNGs).")
-    parser.add_argument("--stage2-only", action="store_true", help="Only generate Stage 2 Day-1 charts (17 PNGs).")
+    parser = argparse.ArgumentParser(description="Generate separated 1-chart-per-topic & per-port PNGs for Setup v2.")
+    parser.add_argument("--stage1-only", action="store_true", help="Only generate Stage 1 analytical charts (6 + 18 PNGs).")
+    parser.add_argument("--stage2-only", action="store_true", help="Only generate Stage 2 Day-1 charts (17 + 9 PNGs).")
+    parser.add_argument("--per-port-only", action="store_true", help="Only generate the 27 per-port charts (18 Stage 1 + 9 Stage 2).")
     parser.add_argument("--verify-stats", action="store_true", help="Print and assert numerical parity against reports.")
     args = parser.parse_args()
 
     configure_mpl()
     outputs: list[Path] = []
     if not args.stage2_only:
-        outputs.extend(run_stage1(verify_stats=args.verify_stats))
+        outputs.extend(run_stage1(verify_stats=args.verify_stats, per_port_only=args.per_port_only))
     if not args.stage1_only:
-        outputs.extend(run_stage2(verify_stats=args.verify_stats))
+        outputs.extend(run_stage2(verify_stats=args.verify_stats, per_port_only=args.per_port_only))
 
     print(f"Generated {len(outputs)} separated PNG charts:")
     for out in outputs:
