@@ -51,7 +51,7 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 
 ---
 
-## 5. Katalog Grafik & Skematik (`charts/`, `8` Utama + `18` Langkah)
+## 5. Katalog Grafik & Skematik (`charts/`, `8` Ringkasan Utama + `23` Grafik Terpisah + `18` Langkah)
 
 | Berkas Grafik | Cakupan |
 | :--- | :--- |
@@ -60,10 +60,27 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 | [`validasi_tahap1_20261202_pola_radiasi_dan_orientasi_tag.png`](charts/validasi_tahap1_20261202_pola_radiasi_dan_orientasi_tag.png) | Diagram pola radiasi *patch* *on-metal*, sudut elevasi `27,4°`, & *ground-plane* baja. |
 | [`validasi_tahap1_20261202_terobosan_part_baja_tag05.png`](charts/validasi_tahap1_20261202_terobosan_part_baja_tag05.png) | Paritas `10 dtk` (`935/935/937`, `241/240/240`) & uji *yaw* A-B-A `TAG #05` di atas *part* baja. |
 | [`validasi_tahap1_20261203_cakupan_sudut_dan_orientasi.png`](charts/validasi_tahap1_20261203_cakupan_sudut_dan_orientasi.png) | Laju baca (`Hz`) & RSSI (`±1 SD`) seluruh sudut uji `Tahap 1` (`3 Des`). |
-| [`kalibrasi_tahap2_hari1_20261204_a1_a3_diagnostik_orientasi.png`](charts/kalibrasi_tahap2_hari1_20261204_a1_a3_diagnostik_orientasi.png) | Diagnostik orientasi Hari-1 (`4 Des`): `A1` `11` titik pra-kunci, `A3` *slope* negatif, & bukti rotasi *yaw* `3,50 m` (`-4,80 dB`). |
-| [`kalibrasi_tahap2_hari1_20261204_a2_ldpl_terkunci.png`](charts/kalibrasi_tahap2_hari1_20261204_a2_ldpl_terkunci.png) | Regresi 3D-LDPL valid `A2` terkunci (`RSSI₀ = -71,94 dBm, n₂ = 1,021, R² = 0,8346`) & kontrol *pallet mover* / paritas `T05`. |
-| [`eval2d_provisional_tahap2_hari1_20261204_t05_t01.png`](charts/eval2d_provisional_tahap2_hari1_20261204_t05_t01.png) | Peta vektor galat & komparasi 2D provisional `A2Cal (n = 1,021)` vs. Ruang Bebas (`n = 2,0`) di `T05` (`0,22 m`) dan `T01'` (`0,29 m`). |
+| [`kalibrasi_tahap2_hari1_20261204_a1_a3_diagnostik_orientasi.png`](charts/kalibrasi_tahap2_hari1_20261204_a1_a3_diagnostik_orientasi.png) | Ringkasan multi-panel `A1` (`11` titik pra-kunci), `A3` *slope* negatif, & rotasi *yaw* `3,50 m`. |
+| [`kalibrasi_tahap2_hari1_20261204_a2_ldpl_terkunci.png`](charts/kalibrasi_tahap2_hari1_20261204_a2_ldpl_terkunci.png) | Ringkasan multi-panel 3D-LDPL `A2` terkunci (`n₂ = 1,021, R² = 0,8346`), *pallet mover*, & `T05`. |
+| [`eval2d_provisional_tahap2_hari1_20261204_t05_t01.png`](charts/eval2d_provisional_tahap2_hari1_20261204_t05_t01.png) | Ringkasan multi-panel peta vektor & galat 2D provisional di `T05` (`0,22 m`) dan `T01'` (`0,29 m`). |
 | **`charts/stage1-steps/` (`18` PNG)** | Skematik 2D `ilustrasi_langkah_01..18_2026120*.png`; lihat katalog beranotasi di [`03-step-schematics-catalog.md`](reports/stage1-validation-20261202-20261203/03-step-schematics-catalog.md). |
+
+### 5.1 Grafik Terpisah `Tahap 2 Hari-1` (`charts/stage2-day1/`, `17` PNG — `1 Chart = 1 Topik`)
+
+| Grup | Berkas Grafik Terpisah |
+| :--- | :--- |
+| **Sesi Penuh (`1`)** | [`full timeline 3-port`](charts/stage2-day1/tahap2_hari1_20261204_full_timeline_rssi.png) |
+| **Antena 1 (`4`, `PRE_LOCK_CONTROL`)** | [`timeline`](charts/stage2-day1/a1_full_timeline_rssi.png) · [`boxplot`](charts/stage2-day1/a1_rssi_boxplot_and_trimming.png) · [`regresi 3D-LDPL`](charts/stage2-day1/a1_ldpl_3d_regression.png) · [`uji jarak 1D`](charts/stage2-day1/a1_1d_distance_prediction_test.png) |
+| **Antena 2 (`4`, `VALID_LOCKED`)** | [`timeline`](charts/stage2-day1/a2_full_timeline_rssi.png) · [`boxplot`](charts/stage2-day1/a2_rssi_boxplot_and_trimming.png) · [`regresi 3D-LDPL`](charts/stage2-day1/a2_ldpl_3d_regression.png) · [`uji jarak 1D`](charts/stage2-day1/a2_1d_distance_prediction_test.png) |
+| **Antena 3 (`4`, `DIAGNOSTIC_INVALID_YAW`)** | [`timeline`](charts/stage2-day1/a3_full_timeline_rssi.png) · [`boxplot`](charts/stage2-day1/a3_rssi_boxplot_and_trimming.png) · [`regresi 3D-LDPL`](charts/stage2-day1/a3_ldpl_3d_regression.png) · [`uji rotasi yaw`](charts/stage2-day1/a3_yaw_rotation_diagnostic_test.png) |
+| **Uji Titik 2D Provisional (`4`)** | [`timeline 2D`](charts/stage2-day1/eval2d_provisional_timeline_rssi.png) · [`boxplot 2D`](charts/stage2-day1/eval2d_provisional_rssi_boxplot.png) · [`peta vektor 2D`](charts/stage2-day1/eval2d_provisional_2d_vector_map.png) · [`komparasi galat`](charts/stage2-day1/eval2d_provisional_error_comparison.png) |
+
+### 5.2 Grafik Terpisah `Tahap 1` (`charts/stage1-analytics/`, `6` PNG — `1 Chart = 1 Topik`)
+
+| Sesi `Tahap 1` | Berkas Grafik Terpisah |
+| :--- | :--- |
+| **Hari-1 (`2 Des 2026`, `3`)** | [`full timeline semua EPC`](charts/stage1-analytics/tahap1_20261202_full_timeline_rssi.png) · [`timeline part baja`](charts/stage1-analytics/tahap1_20261202_steel_part_timeline_rssi.png) · [`boxplot part baja`](charts/stage1-analytics/tahap1_20261202_steel_part_rssi_boxplot.png) |
+| **Hari-2 (`3 Des 2026`, `3`)** | [`full timeline uji sudut`](charts/stage1-analytics/tahap1_20261203_full_timeline_rssi.png) · [`boxplot sudut kunci`](charts/stage1-analytics/tahap1_20261203_corner_tests_rssi_boxplot.png) · [`laju baca 16 titik`](charts/stage1-analytics/tahap1_20261203_corner_tests_read_rate.png) |
 
 ## 6. Dokumentasi Foto Setup v2 (`photos/`)
 
