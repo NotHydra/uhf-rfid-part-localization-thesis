@@ -12,7 +12,7 @@
   - `protocol/measurement-sop/` — 6-step solo surveying (`Bosch GLM 40 + tape measure`), floor-marking, alignment, and pre-test verification SOP (`AGENTS.md`, `README.md`, `8` step schematics in `images/`)
 - `reports/` — modular empirical reports (`reports/README.md` + `stage1-validation-20261202-20261203/` + active `stage2-1d-ldpl/` Day-1 archive + planned `stage2-2d-evaluation/`)
 - `datasets/` — immutable PostgreSQL CSV exports for Setup v2 (`6` `Stage 1` CSVs + `3` `Stage 2 Day 1` CSVs = `9` total)
-- `charts/` — Setup v2 blueprint & analytical PNG charts (`8` main summary PNGs + `stage1-steps/` holding `18` chronological step schematics + `stage1-analytics/` holding `6` separated + `18` `per-port/` Stage 1 charts + `stage2-day1/` holding `17` separated + `9` `per-port/` Stage 2 Day-1 charts)
+- `charts/` — Setup v2 blueprint & analytical PNG charts (`8` main summary PNGs + `stage1-steps/` holding `18` chronological step schematics + `stage1-analytics/` holding `6` separated + `18` `per-port/` Stage 1 charts + `stage2-day1/` holding `17` separated + `9` `per-port/` + `5` `per-test-point/` + `33` `per-model/` Stage 2 Day-1 charts)
 - `photos/` — Setup v2 physical site photography (`photos/README.md` placeholder until Stage 2 photos are added)
 
 ## Local Contracts
