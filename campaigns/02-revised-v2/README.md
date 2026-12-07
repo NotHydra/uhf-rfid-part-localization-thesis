@@ -30,7 +30,7 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 - **Spesifikasi Setup**: [`protocol/setup-design-spec.md`](protocol/setup-design-spec.md)
 - **SOP Pengukuran Solo (6 Langkah + 8 Ilustrasi)**: [`protocol/measurement-sop/README.md`](protocol/measurement-sop/README.md)
 - **Laporan `Tahap 1` (`2–3 Des 2026`)**: [`reports/stage1-validation-20261202-20261203/README.md`](reports/stage1-validation-20261202-20261203/README.md) (ringkasan & 4 subbab modular termasuk katalog 18 skematik langkah & 18 grafik per-port)
-- **Laporan `Tahap 2A` Hari-1 (`4 Des 2026`)**: [`reports/stage2-1d-ldpl/README.md`](reports/stage2-1d-ldpl/README.md) (diagnostik `A1`/`A3`, kalibrasi terkunci `A2`, 2D provisional `T05`/`T01'`, katalog 9 grafik per-port, & daftar lanjutan Senin `7 Des`)
+- **Laporan `Tahap 2A` Hari-1 (`4 Des 2026`)**: [`reports/stage2-1d-ldpl/README.md`](reports/stage2-1d-ldpl/README.md) (diagnostik `A1`/`A3`, kalibrasi terkunci `A2`, 2D provisional `T05`/`T01'`, katalog 9 grafik per-port, 5 peta per-titik 2D, & 33 grafik per-model, serta daftar lanjutan Senin `7 Des`)
 - **Indeks Laporan Kampanye v2**: [`reports/README.md`](reports/README.md)
 
 ---
@@ -51,7 +51,7 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 
 ---
 
-## 5. Katalog Grafik & Skematik (`charts/`, `8` Ringkasan Utama + `50` Grafik Terpisah + `18` Langkah)
+## 5. Katalog Grafik & Skematik (`charts/`, `8` Ringkasan Utama + `88` Grafik Terpisah + `18` Langkah)
 
 | Berkas Grafik | Cakupan |
 | :--- | :--- |
@@ -65,7 +65,7 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 | [`eval2d_provisional_tahap2_hari1_20261204_t05_t01.png`](charts/eval2d_provisional_tahap2_hari1_20261204_t05_t01.png) | Ringkasan multi-panel peta vektor & galat 2D provisional di `T05` (`0,22 m`) dan `T01'` (`0,29 m`). |
 | **`charts/stage1-steps/` (`18` PNG)** | Skematik 2D `ilustrasi_langkah_01..18_2026120*.png`; lihat katalog beranotasi di [`03-step-schematics-catalog.md`](reports/stage1-validation-20261202-20261203/03-step-schematics-catalog.md). |
 
-### 5.1 Grafik Terpisah `Tahap 2 Hari-1` (`charts/stage2-day1/`, `17` Topik + `9` `per-port/`)
+### 5.1 Grafik Terpisah `Tahap 2 Hari-1` (`charts/stage2-day1/`, `17` Topik + `9` `per-port/` + `5` `per-test-point/` + `33` `per-model/`)
 
 | Grup | Berkas Grafik Terpisah |
 | :--- | :--- |
@@ -75,6 +75,8 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 | **Antena 3 (`4`, `DIAGNOSTIC_INVALID_YAW`)** | [`timeline`](charts/stage2-day1/a3_full_timeline_rssi.png) · [`boxplot`](charts/stage2-day1/a3_rssi_boxplot_and_trimming.png) · [`regresi 3D-LDPL`](charts/stage2-day1/a3_ldpl_3d_regression.png) · [`uji rotasi yaw`](charts/stage2-day1/a3_yaw_rotation_diagnostic_test.png) |
 | **Uji Titik 2D Provisional (`4`)** | [`timeline 2D`](charts/stage2-day1/eval2d_provisional_timeline_rssi.png) · [`boxplot 2D`](charts/stage2-day1/eval2d_provisional_rssi_boxplot.png) · [`peta vektor 2D`](charts/stage2-day1/eval2d_provisional_2d_vector_map.png) · [`komparasi galat`](charts/stage2-day1/eval2d_provisional_error_comparison.png) |
 | **Versi `1 Chart = 1 Port` (`per-port/`, `9`)** | Full timeline (`A1`/`A2`/`A3`), timeline 2D, & boxplot 2D per-port — lihat pratinjau lengkap di [`02b-day1-per-port-charts-catalog.md`](reports/stage2-1d-ldpl/02b-day1-per-port-charts-catalog.md). |
+| **Versi `1 Titik = 1 Chart` (`per-test-point/`, `5`)** | Peta trilaterasi spasial & vektor galat per titik uji (`T05`, `T01` nominal, `T01 ~20–25 cm`, `T01 ~10–15 cm`, `T01'`) — lihat pratinjau lengkap di [`02c-day1-per-point-2d-charts-catalog.md`](reports/stage2-1d-ldpl/02c-day1-per-point-2d-charts-catalog.md). |
+| **Versi `1 Model = 1 Chart` (`per-model/`, `33`)** | Pemisahan `Terkalibrasi`, `Baseline 1-Arah (n=2,0)`, & `Backscatter (γ=4,0)` lintas peta 2D per-titik, vektor agregat, galat bar, serta kurva 1D `A1`/`A2` — lihat [`02d-day1-per-model-charts-catalog.md`](reports/stage2-1d-ldpl/02d-day1-per-model-charts-catalog.md). |
 
 ### 5.2 Grafik Terpisah `Tahap 1` (`charts/stage1-analytics/`, `6` Gabungan + `18` `per-port/`)
 
