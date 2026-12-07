@@ -20,7 +20,7 @@
   - `README.md` — concise executive map and active vs. superseded configuration summary (`< 8 KB`)
   - `briefings/` — advisor/stakeholder summary digests and derived briefing charts
   - `scripts/verify_field_docs.py` — zero-dependency integrity checker (links, byte caps, asset cataloging, quarantine/campaign isolation)
-  - `scripts/generate_v2_separated_charts.py` — reproducible Python generator (`csv` + `numpy` + `matplotlib`, zero `pandas`) producing `50` single-topic & per-port PNG charts for `campaigns/02-revised-v2/` (`charts/stage1-analytics/` + `per-port/` and `charts/stage2-day1/` + `per-port/`)
+  - `scripts/generate_v2_separated_charts.py` — reproducible Python generator (`csv` + `numpy` + `matplotlib`, zero `pandas`) producing `88` single-topic, per-port, per-test-point & per-model PNG charts for `campaigns/02-revised-v2/` (`charts/stage1-analytics/` + `per-port/` and `charts/stage2-day1/` + `per-port/` + `per-test-point/` + `per-model/`)
 - Direct child `AGENTS.md` files own the three self-contained empirical domains listed in the Child DOX Index (`campaigns/01-baseline-v1/`, `campaigns/02-revised-v2/`, `office-experiments/`).
 
 ## Local Contracts
