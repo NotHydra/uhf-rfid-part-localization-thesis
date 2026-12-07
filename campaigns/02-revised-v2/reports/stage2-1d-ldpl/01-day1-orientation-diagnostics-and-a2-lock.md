@@ -118,5 +118,7 @@ Setelah bacaan awal `1,00 m A3` lemah (`14:48:30–14:49:15`: `P1 = 20 @ -81,08`
 
 ![Pengujian Titik 1D Estimasi Jarak vs Aktual Antena 2](../../charts/stage2-day1/a2_1d_distance_prediction_test.png)
 
+- Katalog versi terpisah **1 model propagasi per grafik** (`Terkalibrasi`, `1-Arah n = 2,0`, dan `Backscatter γ = 4,0`) untuk regresi 3D-LDPL serta prediksi jarak 1D `A1` & `A2` tersedia pada [`02d-day1-per-model-charts-catalog.md`](02d-day1-per-model-charts-catalog.md).
+
 ---
-Lanjut ke: [Subbab 2 — Evaluasi 2D Provisional & Daftar Lanjutan Senin](02-provisional-2d-lls-and-monday-handover.md) | Kembali ke: [Hub Laporan Tahap 2A](README.md)
+Lanjut ke: [Subbab 2 — Evaluasi 2D Provisional & Daftar Lanjutan Senin](02-provisional-2d-lls-and-monday-handover.md) · [Subbab 2d — Katalog Grafik Per-Model](02d-day1-per-model-charts-catalog.md) | Kembali ke: [Hub Laporan Tahap 2A](README.md)
