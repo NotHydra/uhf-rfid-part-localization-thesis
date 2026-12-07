@@ -49,13 +49,13 @@ field-documentation/
 │       ├── protocol/                        <- setup-design-spec.md & measurement-sop/ (SOP 6 langkah + 8 ilustrasi)
 │       ├── reports/                         <- stage1-validation-20261202-20261203/ & stage2-1d-ldpl/ (+ slot stage2-2d-eval)
 │       ├── datasets/                        <- 9 CSV imutabel (6 Tahap 1 + 3 Tahap 2 Hari-1)
-│       ├── charts/                          <- 8 PNG ringkasan + stage1-steps/ (18) + stage1-analytics/ (6+18) + stage2-day1/ (17+9)
+│       ├── charts/                          <- 8 PNG ringkasan + stage1-steps/ (18) + stage1-analytics/ (6+18) + stage2-day1/ (17+9+5+33)
 │       └── photos/                          <- Slot dokumentasi foto setup v2
 ├── briefings/                               <- Ringkasan asistensi dosen (advisor-briefing-20261124.md + 3 grafik)
 ├── office-experiments/                      <- KARANTINA NOT_FOR_THESIS (uji meja kantor / non-workshop)
 └── scripts/
     ├── verify_field_docs.py                 <- Verifikator otomatis tautan, batas ukuran DOX, katalog aset, & isolasi
-    └── generate_v2_separated_charts.py      <- Generator reproduksibel 50 grafik terpisah & per-port Setup v2 (nol pandas)
+    └── generate_v2_separated_charts.py      <- Generator reproduksibel 88 grafik terpisah, per-port, per-titik & per-model Setup v2 (nol pandas)
 ```
 
 ---
