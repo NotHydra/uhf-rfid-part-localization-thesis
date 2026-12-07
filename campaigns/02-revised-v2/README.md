@@ -29,8 +29,8 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 
 - **Spesifikasi Setup**: [`protocol/setup-design-spec.md`](protocol/setup-design-spec.md)
 - **SOP Pengukuran Solo (6 Langkah + 8 Ilustrasi)**: [`protocol/measurement-sop/README.md`](protocol/measurement-sop/README.md)
-- **Laporan `Tahap 1` (`2–3 Des 2026`)**: [`reports/stage1-validation-20261202-20261203/README.md`](reports/stage1-validation-20261202-20261203/README.md) (ringkasan & 3 subbab modular termasuk katalog 18 skematik langkah)
-- **Laporan `Tahap 2A` Hari-1 (`4 Des 2026`)**: [`reports/stage2-1d-ldpl/README.md`](reports/stage2-1d-ldpl/README.md) (diagnostik `A1`/`A3`, kalibrasi terkunci `A2`, 2D provisional `T05`/`T01'`, & daftar lanjutan Senin `7 Des`)
+- **Laporan `Tahap 1` (`2–3 Des 2026`)**: [`reports/stage1-validation-20261202-20261203/README.md`](reports/stage1-validation-20261202-20261203/README.md) (ringkasan & 4 subbab modular termasuk katalog 18 skematik langkah & 18 grafik per-port)
+- **Laporan `Tahap 2A` Hari-1 (`4 Des 2026`)**: [`reports/stage2-1d-ldpl/README.md`](reports/stage2-1d-ldpl/README.md) (diagnostik `A1`/`A3`, kalibrasi terkunci `A2`, 2D provisional `T05`/`T01'`, katalog 9 grafik per-port, & daftar lanjutan Senin `7 Des`)
 - **Indeks Laporan Kampanye v2**: [`reports/README.md`](reports/README.md)
 
 ---
@@ -65,7 +65,7 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 | [`eval2d_provisional_tahap2_hari1_20261204_t05_t01.png`](charts/eval2d_provisional_tahap2_hari1_20261204_t05_t01.png) | Ringkasan multi-panel peta vektor & galat 2D provisional di `T05` (`0,22 m`) dan `T01'` (`0,29 m`). |
 | **`charts/stage1-steps/` (`18` PNG)** | Skematik 2D `ilustrasi_langkah_01..18_2026120*.png`; lihat katalog beranotasi di [`03-step-schematics-catalog.md`](reports/stage1-validation-20261202-20261203/03-step-schematics-catalog.md). |
 
-### 5.1 Grafik Terpisah `Tahap 2 Hari-1` (`charts/stage2-day1/`, `17` PNG — `1 Chart = 1 Topik`)
+### 5.1 Grafik Terpisah `Tahap 2 Hari-1` (`charts/stage2-day1/`, `17` Topik + `9` `per-port/`)
 
 | Grup | Berkas Grafik Terpisah |
 | :--- | :--- |
