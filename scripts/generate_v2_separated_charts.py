@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Generate separated (1 chart = 1 topic) analytical PNG charts for Campaign 02 (Revised Setup v2).
+"""Generate separated (1 chart = 1 topic & 1 chart = 1 antenna/port) analytical PNG charts for Campaign 02 (Revised Setup v2).
 
-Produces:
-- 17 single-axes charts under campaigns/02-revised-v2/charts/stage2-day1/
--  6 single-axes charts under campaigns/02-revised-v2/charts/stage1-analytics/
+Produces 50 PNG charts total:
+- 17 single-axes topic charts under campaigns/02-revised-v2/charts/stage2-day1/
+-  9 single-port charts under campaigns/02-revised-v2/charts/stage2-day1/per-port/
+-  6 single-axes topic charts under campaigns/02-revised-v2/charts/stage1-analytics/
+- 18 single-port charts under campaigns/02-revised-v2/charts/stage1-analytics/per-port/
 
 Preserves all existing immutable CSVs and legacy multi-panel PNGs untouched.
 Dependencies: Python standard library + numpy + matplotlib (zero pandas).
@@ -1541,7 +1543,7 @@ def plot_stage1_dec2_steel_boxplot(rows_t05: list, out_path: Path) -> None:
     add_header_and_badge(
         fig,
         "Boxplot Distribusi RSSI 3-Port — Terobosan Part Baja TAG #05 (2 Des 2026)",
-        "Penyempitan fluktuasi ke SD 0,29–0,34 dB di posisi seimbang vs. lonjakan deviasi & drop Port 3 saat rotasi yaw",
+        "Penyempitan fluktuasi ke SD 0,28–0,34 dB di posisi seimbang vs. lonjakan deviasi & drop Port 3 saat rotasi yaw",
         "TAHAP 1 LULUS",
         COLOR_OK,
     )
