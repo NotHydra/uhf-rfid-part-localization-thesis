@@ -65,4 +65,4 @@ Menjelang penutupan bengkel `17:00 WITA`, kalibrasi ulang `A3`/`A1` dijadwalkan 
 4. **Pengambilan Foto Fisik (`Gap 0 Foto`), Ekspor CSV, Backup DB, & Sinkronisasi TA**: Ambil foto `.jpg` tripod, `33` marka lantai, *part* baja `z_tag ≈ 0,20 m` menghadap `A2`, dan grid `U01–U09` ke [`photos/README.md`](../../photos/README.md); ekspor CSV Hari-2 (termasuk `phase_angle` & `frequency_mhz`), lengkapi `stage2-1d-ldpl/` & `stage2-2d-evaluation/`, jalankan `verify_field_docs.py`, ambil *backup* PostgreSQL via `traceability-postgres`, lalu jalankan sinkronisasi tertunda pada `2026-tugas-akhir/proposal/`.
 
 ---
-Kembali ke: [Subbab 1 — Diagnostik Orientasi & A2 Terkunci](01-day1-orientation-diagnostics-and-a2-lock.md) | [Hub Laporan Tahap 2A](README.md)
+Kembali ke: [Subbab 1 — Diagnostik Orientasi & A2 Terkunci](01-day1-orientation-diagnostics-and-a2-lock.md) | Lanjut ke: [Subbab 2b — Katalog Grafik Per-Port Hari-1](02b-day1-per-port-charts-catalog.md) | [Hub Laporan Tahap 2A](README.md)
