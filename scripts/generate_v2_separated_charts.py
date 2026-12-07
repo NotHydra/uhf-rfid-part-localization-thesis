@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Generate separated (1 chart = 1 topic & 1 chart = 1 antenna/port) analytical PNG charts for Campaign 02 (Revised Setup v2).
+"""Generate separated (1 chart = 1 topic, 1 chart = 1 antenna/port, 1 test point, & 1 model) analytical PNG charts for Campaign 02 (Revised Setup v2).
 
-Produces 50 PNG charts total:
+Produces 88 PNG charts total:
 - 17 single-axes topic charts under campaigns/02-revised-v2/charts/stage2-day1/
 -  9 single-port charts under campaigns/02-revised-v2/charts/stage2-day1/per-port/
+-  5 single-test-point 2D prediction maps under campaigns/02-revised-v2/charts/stage2-day1/per-test-point/
+- 33 single-model separated charts under campaigns/02-revised-v2/charts/stage2-day1/per-model/
 -  6 single-axes topic charts under campaigns/02-revised-v2/charts/stage1-analytics/
 - 18 single-port charts under campaigns/02-revised-v2/charts/stage1-analytics/per-port/
 
@@ -43,6 +45,8 @@ CHARTS_STAGE1_DIR = CAMPAIGN_DIR / "charts" / "stage1-analytics"
 CHARTS_STAGE1_PER_PORT_DIR = CHARTS_STAGE1_DIR / "per-port"
 CHARTS_STAGE2_DIR = CAMPAIGN_DIR / "charts" / "stage2-day1"
 CHARTS_STAGE2_PER_PORT_DIR = CHARTS_STAGE2_DIR / "per-port"
+CHARTS_STAGE2_PER_POINT_DIR = CHARTS_STAGE2_DIR / "per-test-point"
+CHARTS_STAGE2_PER_MODEL_DIR = CHARTS_STAGE2_DIR / "per-model"
 
 TAG05_EPC = "E280689400004035E34544F1"
 DELTA_H_STAGE2 = 1.25  # z_ant = 1.45 m, z_tag = 0.20 m
@@ -1154,26 +1158,58 @@ def compute_eval2d_results(rows: list, a2_ols: OlsResult) -> list[dict]:
     results = []
     for full_lbl, short_lbl, (gx, gy), s, e in EVAL2D_WINDOWS:
         tms = []
+        sds = []
         cnts = []
+        a2cal_inv = []
         for port in (1, 2, 3):
             vals = filter_window(rows, s, e, port=port)
             cnts.append(len(vals))
-            tms.append(truncated_mean_ceil(vals) if len(vals) > 0 else None)
+            if len(vals) > 0:
+                tm = truncated_mean_ceil(vals)
+                tms.append(tm)
+                sds.append(sample_std(vals))
+                a2cal_inv.append(invert_3d_ldpl_to_dxy(tm, a2_ols.rssi0, a2_ols.n_exp))
+            else:
+                tms.append(None)
+                sds.append(None)
+                a2cal_inv.append(None)
+        d_xy_true = [math.hypot(gx - ANCHORS_2D[p][0], gy - ANCHORS_2D[p][1]) for p in (1, 2, 3)]
         entry = {
             "full_lbl": full_lbl,
             "short_lbl": short_lbl,
             "gt": (gx, gy),
+            "window": (s, e),
             "cnts": cnts,
             "tms": tms,
+            "sds": sds,
+            "d_xy_true": d_xy_true,
+            "a2cal_inv": a2cal_inv,
+            "model_invs": {
+                mkey: [
+                    invert_3d_ldpl_to_dxy(v, a2_ols.rssi0, n_val) if v is not None else None
+                    for v in tms
+                ]
+                for mkey, n_val in [("A2Cal", a2_ols.n_exp), ("1-Arah", 2.0), ("Backscatter", 4.0)]
+            },
             "models": {},
         }
         if all(v is not None for v in tms):
             for mkey, n_val in [("A2Cal", a2_ols.n_exp), ("1-Arah", 2.0), ("Backscatter", 4.0)]:
-                d_xys = tuple(invert_3d_ldpl_to_dxy(v, a2_ols.rssi0, n_val)[0] for v in tms)  # type: ignore[arg-type]
-                clamped_cnt = sum(1 for v in tms if invert_3d_ldpl_to_dxy(v, a2_ols.rssi0, n_val)[2])  # type: ignore[arg-type]
+                invs = entry["model_invs"][mkey]  # type: ignore[index]
+                d_xys = tuple(inv[0] for inv in invs)  # type: ignore[misc]
+                d_3ds = tuple(inv[1] for inv in invs)  # type: ignore[misc]
+                clamped_flags = tuple(inv[2] for inv in invs)  # type: ignore[misc]
+                clamped_cnt = sum(1 for cl in clamped_flags if cl)
                 px, py = solve_2d_lls(d_xys)
                 err = math.hypot(px - gx, py - gy)
-                entry["models"][mkey] = {"est": (px, py), "err": err, "clamped": clamped_cnt}
+                entry["models"][mkey] = {
+                    "est": (px, py),
+                    "err": err,
+                    "clamped": clamped_cnt,
+                    "clamped_flags": clamped_flags,
+                    "d_xys": d_xys,
+                    "d_3ds": d_3ds,
+                }
         results.append(entry)
     return results
 
@@ -1371,6 +1407,1427 @@ def plot_eval2d_error_bars(eval_results: list[dict], out_path: Path) -> None:
     )
     fig.subplots_adjust(top=0.85)
     save_fig(fig, out_path)
+
+
+def plot_single_point_2d_trilateration(
+    res: dict,
+    a2_ols: OlsResult,
+    title_name: str,
+    subtitle: str,
+    badge_text: str,
+    badge_bg: str,
+    circle_label_angles: dict[int, float],
+    marker_offsets: dict[str, tuple[float, float]],
+    out_path: Path,
+) -> None:
+    """Render a reusable 1-test-point-per-chart 2D trilateration range-circle & vector map with a docked telemetry card."""
+    fig = plt.figure(figsize=(13.6, 7.6))
+    ax = fig.add_axes([0.055, 0.165, 0.525, 0.675])
+    ax_card = fig.add_axes([0.605, 0.165, 0.375, 0.675])
+    ax_card.axis("off")
+
+    # 1. Fixed uniform 4.00 x 4.00 m viewport around the 3.00 x 3.00 m observation bay
+    tri_x = [ANCHORS_2D[1][0], ANCHORS_2D[2][0], ANCHORS_2D[3][0], ANCHORS_2D[1][0]]
+    tri_y = [ANCHORS_2D[1][1], ANCHORS_2D[2][1], ANCHORS_2D[3][1], ANCHORS_2D[1][1]]
+    ax.fill(tri_x, tri_y, color="#dbeafe", alpha=0.22, zorder=1, label="Convex hull A1–A2–A3")
+    ax.plot(tri_x, tri_y, color="#1e40af", lw=1.6, ls="--", zorder=2)
+
+    bay_box = mpatches.Rectangle((0.70, 3.30), 3.00, 3.00, fill=False, edgecolor="#64748b", lw=1.2, ls=":", zorder=2, label="Zona observasi 3,00×3,00 m")
+    ax.add_patch(bay_box)
+
+    for p, (ax_x, ax_y) in ANCHORS_2D.items():
+        ax.scatter([ax_x], [ax_y], s=175, marker="^", color=PORT_COLORS[p], edgecolor="#0f172a", lw=1.1, zorder=8)
+        dy_anchor = 0.14 if p != 1 else -0.22
+        ax.text(
+            ax_x,
+            ax_y + dy_anchor,
+            f"A{p} ({fmt_id(ax_x, 2)}; {fmt_id(ax_y, 2)})",
+            ha="center",
+            fontsize=8.6,
+            fontweight="bold",
+            color=PORT_COLORS[p],
+            zorder=9,
+        )
+
+    # 2. Plot A2Cal range circles d_xy,i (or clamping / dropout indicator)
+    a2_inv = res["a2cal_inv"]
+    for p in (1, 2, 3):
+        inv = a2_inv[p - 1]
+        ax_x, ax_y = ANCHORS_2D[p]
+        if inv is None:
+            ax.annotate(
+                f"A{p}: 0 reads\n(blind spot)",
+                xy=(ax_x, ax_y),
+                xytext=(3.40, 5.72),
+                ha="center",
+                fontsize=8.2,
+                fontweight="bold",
+                color="#991b1b",
+                bbox=dict(boxstyle="round,pad=0.24", facecolor="#fee2e2", edgecolor="#dc2626"),
+                arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.1),
+                zorder=10,
+            )
+            continue
+        r_xy, _, clamped = inv
+        if clamped or r_xy <= 1e-3:
+            ring = mpatches.Circle((ax_x, ax_y), 0.14, fill=False, ls=":", lw=1.9, edgecolor=PORT_COLORS[p], zorder=6)
+            ax.add_patch(ring)
+            clamp_txt_xy = {1: (1.58, 3.68), 2: (1.62, 6.08), 3: (3.12, 6.02)}[p]
+            ax.annotate(
+                f"P{p} terjepit\n(d̂_xy=0,00 m)",
+                xy=(ax_x, ax_y),
+                xytext=clamp_txt_xy,
+                ha="center",
+                fontsize=7.6,
+                fontweight="bold",
+                color=PORT_COLORS[p],
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=PORT_COLORS[p], alpha=0.94),
+                arrowprops=dict(arrowstyle="->", color=PORT_COLORS[p], lw=0.9),
+                zorder=9,
+            )
+            continue
+
+        circ = mpatches.Circle(
+            (ax_x, ax_y),
+            r_xy,
+            fill=False,
+            ls="--",
+            lw=1.55,
+            edgecolor=PORT_COLORS[p],
+            alpha=0.80,
+            clip_on=True,
+            zorder=4,
+            label=f"Lingkaran A2Cal P{p} (d̂={fmt_id(r_xy, 2)} m)",
+        )
+        ax.add_patch(circ)
+        ang_rad = math.radians(circle_label_angles[p])
+        tx = max(0.55, min(3.95, ax_x + r_xy * math.cos(ang_rad)))
+        ty = max(2.95, min(6.48, ax_y + r_xy * math.sin(ang_rad)))
+        ax.text(
+            tx,
+            ty,
+            f"d̂{p}={fmt_id(r_xy, 2)} m",
+            ha="center",
+            va="center",
+            fontsize=7.5,
+            fontweight="bold",
+            color=PORT_COLORS[p],
+            bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor=PORT_COLORS[p], lw=0.85, alpha=0.93),
+            zorder=7,
+        )
+
+    # 3. Ground truth & 3 model estimates + error vectors
+    gx, gy = res["gt"]
+    gt_xy_txt = marker_offsets["GT"]
+    if not res["models"]:
+        ax.scatter([gx], [gy], s=140, marker="x", color="#991b1b", lw=2.5, zorder=9, label="Titik uji (P3 = 0 → N/A)")
+        ax.annotate(
+            f"{title_name}\n({fmt_id(gx, 2)}; {fmt_id(gy, 2)})\n[NON-TRILATERABLE]",
+            xy=(gx, gy),
+            xytext=gt_xy_txt,
+            ha="center",
+            fontsize=8.3,
+            fontweight="bold",
+            color="#991b1b",
+            bbox=dict(boxstyle="round,pad=0.22", facecolor="#fee2e2", edgecolor="#dc2626", alpha=0.95),
+            arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.1),
+            zorder=10,
+        )
+    else:
+        ax.scatter([gx], [gy], s=165, marker="*", color="#111827", zorder=10, label="Ground truth (GT)")
+        ax.annotate(
+            f"GT {title_name}\n({fmt_id(gx, 2)}; {fmt_id(gy, 2)})",
+            xy=(gx, gy),
+            xytext=gt_xy_txt,
+            ha="center",
+            fontsize=8.3,
+            fontweight="bold",
+            color="#111827",
+            bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#475569", alpha=0.95),
+            arrowprops=dict(arrowstyle="->", color="#475569", lw=1.0),
+            zorder=11,
+        )
+        model_specs = [
+            ("A2Cal", "#d62728", "o", f"A2Cal (n={fmt_id(a2_ols.n_exp, 3)})"),
+            ("1-Arah", COLOR_BASELINE_1WAY, "s", "1-Arah (n=2,0)"),
+            ("Backscatter", COLOR_BASELINE_2WAY, "D", "Backscatter (γ=4,0)"),
+        ]
+        for mkey, col, mk, leg_lbl in model_specs:
+            px, py = res["models"][mkey]["est"]
+            err = res["models"][mkey]["err"]
+            ax.scatter([px], [py], s=78, marker=mk, color=col, edgecolor="#0f172a", lw=0.9, zorder=9, label=leg_lbl)
+            if math.hypot(px - gx, py - gy) > 0.04:
+                ax.annotate(
+                    "",
+                    xy=(px, py),
+                    xytext=(gx, gy),
+                    arrowprops=dict(arrowstyle="->", color=col, lw=1.75, shrinkA=4, shrinkB=4),
+                    zorder=8,
+                )
+            short_m = "γ=4,0" if mkey == "Backscatter" else mkey
+            ax.annotate(
+                f"{short_m}: e={fmt_id(err, 2)} m",
+                xy=(px, py),
+                xytext=marker_offsets[mkey],
+                ha="center",
+                fontsize=7.9,
+                fontweight="bold",
+                color=col,
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=col, lw=0.9, alpha=0.95),
+                arrowprops=dict(arrowstyle="->", color=col, lw=1.0, shrinkA=2, shrinkB=4),
+                zorder=11,
+            )
+
+    ax.set_aspect("equal", adjustable="box")
+    ax.set_xlim(0.25, 4.25)
+    ax.set_ylim(2.75, 6.75)
+    ax.set_xlabel("Koordinat Lokal X (meter)")
+    ax.set_ylabel("Koordinat Lokal Y (meter)")
+    ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.115),
+        ncol=3,
+        frameon=True,
+        facecolor="white",
+        framealpha=0.95,
+        fontsize=8.1,
+    )
+
+    # 4. Docked Right Telemetry & Trilateration Card
+    card_bg = mpatches.FancyBboxPatch(
+        (0.01, 0.01),
+        0.98,
+        0.98,
+        boxstyle="round,pad=0.02,rounding_size=0.025",
+        facecolor="#f8fafc",
+        edgecolor="#cbd5e1",
+        lw=1.1,
+        transform=ax_card.transAxes,
+    )
+    ax_card.add_patch(card_bg)
+
+    s_wita, e_wita = res["window"]
+    dt_true = res["d_xy_true"]
+    gt_fmt_x = fmt_id(gx, 3) if abs(gx - 1.761) < 1e-4 else fmt_id(gx, 2)
+    gt_fmt_y = fmt_id(gy, 3) if abs(gy - 5.239) < 1e-4 else fmt_id(gy, 2)
+    lines_hdr = [
+        "1. JENDELA & GROUND TRUTH",
+        f"  • Waktu : {s_wita[11:]}–{e_wita[11:]} WITA",
+        f"  • GT    : ({gt_fmt_x}; {gt_fmt_y}) m",
+        "  • d_xy aktual [A1; A2; A3]:",
+        f"    [{fmt_id(dt_true[0], 2)}; {fmt_id(dt_true[1], 2)}; {fmt_id(dt_true[2], 2)}] m",
+    ]
+
+    lines_tel = ["2. TELEMETRI & TRUNCATED MEAN (α=0,20)"]
+    for p in (1, 2, 3):
+        cnt = res["cnts"][p - 1]
+        tm = res["tms"][p - 1]
+        sd = res["sds"][p - 1]
+        if cnt == 0 or tm is None:
+            lines_tel.append(f"  • P{p}:   0 reads | PUTUS (blind spot)")
+        else:
+            lines_tel.append(f"  • P{p}: {cnt:4d} reads | tm={fmt_id(tm, 2)} dBm | SD={fmt_id(sd, 2)}")
+
+    lines_inv = ["3. INVERSI JARAK 3D→2D (A2Cal, Δh=1,25 m)"]
+    for p in (1, 2, 3):
+        inv = a2_inv[p - 1]
+        if inv is None:
+            lines_inv.append(f"  • P{p}: Tidak tersedia (0 bacaan)")
+        else:
+            rxy, r3d, cl = inv
+            st_str = "TERJEPIT → 0,00" if cl else "valid"
+            lines_inv.append(f"  • P{p}: d̂_3D={fmt_id(r3d, 2)} m → d̂_xy={fmt_id(rxy, 2)} m ({st_str})")
+
+    lines_mod = ["4. ESTIMASI LLS 2D & KOMPARASI BASELINE"]
+    if not res["models"]:
+        lines_mod.extend(
+            [
+                "  • Status : NON-TRILATERABLE (P3 = 0 reads)",
+                "  • Catatan: T01 pada inset 0,40 m di luar berkas",
+                "    A3; P1/P2 > -72,93 dBm memicu clamping 0,00 m.",
+                "  • Pemulihan: Geser masuk ~20–25 cm hingga",
+                "    stiker aman T01' (1,761; 5,239).",
+            ]
+        )
+    else:
+        for mkey, lbl_m in [("A2Cal", "A2Cal (n=1,021)"), ("1-Arah", "1-Arah (n=2,0)"), ("Backscatter", "Backsc. (γ=4,0)")]:
+            m = res["models"][mkey]
+            px, py = m["est"]
+            cl_str = f" [cl {m['clamped']}/3]" if m["clamped"] > 0 else ""
+            lines_mod.append(f"  • {lbl_m:15s}: ({fmt_id(px, 2)}; {fmt_id(py, 2)}) | e={fmt_id(m['err'], 2)} m{cl_str}")
+        if res["short_lbl"] == "T05":
+            lines_mod.append("  • Simetri T05: d₁=d₂=d₃ meniadakan bias n di LLS.")
+        elif res["short_lbl"] == "T01'":
+            lines_mod.append("  • T01' asimetris: A2Cal -41% vs n=2,0; -51% vs γ=4,0.")
+        elif "20–25" in res["short_lbl"]:
+            lines_mod.append("  • Catatan: P1 hanya 3 bacaan; γ=4,0 clamp 3/3.")
+
+    card_sections = [
+        (0.95, lines_hdr),
+        (0.71, lines_tel),
+        (0.49, lines_inv),
+        (0.27, lines_mod),
+    ]
+    for y_top, sec_lines in card_sections:
+        ax_card.text(
+            0.05,
+            y_top,
+            sec_lines[0],
+            transform=ax_card.transAxes,
+            ha="left",
+            va="top",
+            fontsize=8.6,
+            fontweight="bold",
+            color="#1e3a8a",
+        )
+        ax_card.text(
+            0.05,
+            y_top - 0.048,
+            "\n".join(sec_lines[1:]),
+            transform=ax_card.transAxes,
+            ha="left",
+            va="top",
+            fontsize=8.0,
+            fontfamily="DejaVu Sans Mono",
+            color="#0f172a",
+            linespacing=1.32,
+        )
+
+    add_header_and_badge(
+        fig,
+        f"Pengujian Prediksi 2D Titik {title_name} — Lingkaran Jarak 3D-LDPL & Vektor Galat",
+        subtitle,
+        badge_text,
+        badge_bg,
+    )
+    save_fig(fig, out_path)
+
+
+def generate_stage2_per_test_point(eval2d_res: list[dict], a2_ols: OlsResult) -> list[Path]:
+    """Generate 5 dedicated 1-test-point-per-chart 2D trilateration maps for Stage 2 Day-1."""
+    specs = [
+        (
+            "eval2d_t05_2d_trilateration_map.png",
+            "T05 (Pusat Simetri)",
+            "Orientasi terkunci menghadap A2 | 803/803/803 bacaan, d̂_xy ≈ 3,92–4,05 m simetris sehingga galat LLS 0,22 m",
+            "VALID_PROVISIONAL",
+            "#0369a1",
+            {1: 38.0, 2: -46.0, 3: -135.0},
+            {"GT": (1.15, 5.20), "A2Cal": (3.12, 4.18), "1-Arah": (3.08, 5.18), "Backscatter": (3.15, 4.70)},
+        ),
+        (
+            "eval2d_t01_nominal_2d_trilateration_map.png",
+            "T01 Nominal (Blind Spot)",
+            "Inset 0,40 m tepat di tepi berkas A1/A3 | Port 3 putus (0 bacaan) & P1/P2 terjepit clamping 0,00 m",
+            "BLIND_SPOT (P3=0)",
+            "#b91c1c",
+            {1: 0.0, 2: 0.0, 3: 0.0},
+            {"GT": (1.65, 5.30)},
+        ),
+        (
+            "eval2d_t01_geser_20_25cm_2d_trilateration_map.png",
+            "T01 Geser ~20–25 cm",
+            "Jendela transisi pertama pasca-geser dari T01 | Port 1 baru pulih 3 bacaan; Backscatter γ=4,0 terjepit 3/3",
+            "TRANSISI_GESER",
+            "#b45309",
+            {1: 42.0, 2: -38.0, 3: -145.0},
+            {"GT": (1.05, 5.18), "A2Cal": (2.92, 5.38), "1-Arah": (3.05, 4.92), "Backscatter": (3.02, 4.35)},
+        ),
+        (
+            "eval2d_t01_geser_10_15cm_2d_trilateration_map.png",
+            "T01 Geser ~10–15 cm",
+            "Jendela transisi kedua mendekati T01' | Ketiga port aktif (81/138/69), A2Cal memangkas galat separuh baseline",
+            "TRANSISI_GESER",
+            "#b45309",
+            {1: 12.0, 2: -72.0, 3: -148.0},
+            {"GT": (1.12, 6.08), "A2Cal": (2.32, 5.62), "1-Arah": (3.12, 5.15), "Backscatter": (3.12, 4.55)},
+        ),
+        (
+            "eval2d_t01_prime_settled_2d_trilateration_map.png",
+            "T01' = 1,50 m A2 (Settled)",
+            "Titik aman settled (1,761; 5,239) | A2Cal e=0,29 m (-41% vs 1-Arah 0,49 m; -51% vs Backscatter γ=4,0 0,59 m)",
+            "VALID_PROVISIONAL",
+            "#0369a1",
+            {1: 38.0, 2: -45.0, 3: -140.0},
+            {"GT": (1.76, 5.90), "A2Cal": (1.08, 4.65), "1-Arah": (2.96, 5.05), "Backscatter": (3.02, 4.48)},
+        ),
+    ]
+    out: list[Path] = []
+    for res, (fname, tname, sub, btxt, bbg, c_angs, m_offs) in zip(eval2d_res, specs):
+        p = CHARTS_STAGE2_PER_POINT_DIR / fname
+        plot_single_point_2d_trilateration(
+            res=res,
+            a2_ols=a2_ols,
+            title_name=tname,
+            subtitle=sub,
+            badge_text=btxt,
+            badge_bg=bbg,
+            circle_label_angles=c_angs,
+            marker_offsets=m_offs,
+            out_path=p,
+        )
+        out.append(p)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Per-Model Separated Stage 2 Day-1 Chart Generators (33 Charts)
+# ---------------------------------------------------------------------------
+MODEL_2D_META = {
+    "A2Cal": {
+        "slug": "terkalibrasi",
+        "title_tag": "Model Terkalibrasi A2Cal (n = 1,021)",
+        "short_tag": "A2Cal (n=1,021)",
+        "color": "#d62728",
+        "marker": "o",
+        "ls": "-",
+    },
+    "1-Arah": {
+        "slug": "1arah_n2",
+        "title_tag": "Baseline Ruang Bebas 1-Arah (n = 2,0)",
+        "short_tag": "1-Arah (n=2,0)",
+        "color": COLOR_BASELINE_1WAY,
+        "marker": "s",
+        "ls": "--",
+    },
+    "Backscatter": {
+        "slug": "backscatter_g4",
+        "title_tag": "Baseline Backscatter 2-Arah (γ = 4,0)",
+        "short_tag": "Backscatter (γ=4,0)",
+        "color": COLOR_BASELINE_2WAY,
+        "marker": "D",
+        "ls": "-.",
+    },
+}
+
+
+def plot_single_point_2d_trilateration_single_model(
+    res: dict,
+    a2_ols: OlsResult,
+    mkey: str,
+    title_name: str,
+    subtitle: str,
+    badge_text: str,
+    badge_bg: str,
+    circle_label_angles: dict[int, float],
+    gt_offset: tuple[float, float],
+    est_offset: tuple[float, float] | None,
+    clamp_offsets: dict[int, tuple[float, float]] | None,
+    out_path: Path,
+) -> None:
+    """Render a 1-test-point, 1-model 2D trilateration range-circle & vector map."""
+    meta = MODEL_2D_META[mkey]
+    m_color = str(meta["color"])
+    m_marker = str(meta["marker"])
+    m_short = str(meta["short_tag"])
+    n_used = a2_ols.n_exp if mkey == "A2Cal" else (2.0 if mkey == "1-Arah" else 4.0)
+    exp_sym = "n" if mkey != "Backscatter" else "γ"
+
+    fig = plt.figure(figsize=(13.6, 7.6))
+    ax = fig.add_axes([0.055, 0.165, 0.525, 0.675])
+    ax_card = fig.add_axes([0.605, 0.165, 0.375, 0.675])
+    ax_card.axis("off")
+
+    tri_x = [ANCHORS_2D[1][0], ANCHORS_2D[2][0], ANCHORS_2D[3][0], ANCHORS_2D[1][0]]
+    tri_y = [ANCHORS_2D[1][1], ANCHORS_2D[2][1], ANCHORS_2D[3][1], ANCHORS_2D[1][1]]
+    ax.fill(tri_x, tri_y, color="#dbeafe", alpha=0.22, zorder=1, label="Convex hull A1–A2–A3")
+    ax.plot(tri_x, tri_y, color="#1e40af", lw=1.6, ls="--", zorder=2)
+
+    bay_box = mpatches.Rectangle(
+        (0.70, 3.30), 3.00, 3.00, fill=False, edgecolor="#64748b", lw=1.2, ls=":", zorder=2, label="Zona observasi 3,00×3,00 m"
+    )
+    ax.add_patch(bay_box)
+
+    for p, (ax_x, ax_y) in ANCHORS_2D.items():
+        ax.scatter([ax_x], [ax_y], s=175, marker="^", color=PORT_COLORS[p], edgecolor="#0f172a", lw=1.1, zorder=8)
+        dy_anchor = 0.22 if p != 1 else -0.25
+        ax.text(
+            ax_x,
+            ax_y + dy_anchor,
+            f"A{p} ({fmt_id(ax_x, 2)}; {fmt_id(ax_y, 2)})",
+            ha="center",
+            va="center",
+            fontsize=8.5,
+            fontweight="bold",
+            color=PORT_COLORS[p],
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor=PORT_COLORS[p], lw=0.65, alpha=0.92),
+            zorder=10,
+        )
+
+    m_invs = res["model_invs"][mkey]
+    default_clamp_xy = {1: (1.58, 3.68), 2: (1.62, 6.08), 3: (3.12, 6.02)}
+    if clamp_offsets:
+        default_clamp_xy.update(clamp_offsets)
+
+    for p in (1, 2, 3):
+        inv = m_invs[p - 1]
+        ax_x, ax_y = ANCHORS_2D[p]
+        if inv is None:
+            ax.annotate(
+                f"A{p}: 0 reads\n(blind spot)",
+                xy=(ax_x, ax_y),
+                xytext=(3.38, 5.72),
+                ha="center",
+                fontsize=8.2,
+                fontweight="bold",
+                color="#991b1b",
+                bbox=dict(boxstyle="round,pad=0.24", facecolor="#fee2e2", edgecolor="#dc2626"),
+                arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.1),
+                zorder=10,
+            )
+            continue
+        r_xy, _, clamped = inv
+        if clamped or r_xy <= 1e-3:
+            ring = mpatches.Circle((ax_x, ax_y), 0.14, fill=False, ls=":", lw=1.9, edgecolor=PORT_COLORS[p], zorder=6)
+            ax.add_patch(ring)
+            ax.annotate(
+                f"P{p} terjepit\n(d̂_xy=0,00 m)",
+                xy=(ax_x, ax_y),
+                xytext=default_clamp_xy[p],
+                ha="center",
+                fontsize=7.6,
+                fontweight="bold",
+                color=PORT_COLORS[p],
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=PORT_COLORS[p], alpha=0.94),
+                arrowprops=dict(arrowstyle="->", color=PORT_COLORS[p], lw=0.9),
+                zorder=9,
+            )
+            continue
+
+        circ = mpatches.Circle(
+            (ax_x, ax_y),
+            r_xy,
+            fill=False,
+            ls="--",
+            lw=1.6,
+            edgecolor=PORT_COLORS[p],
+            alpha=0.82,
+            clip_on=True,
+            zorder=4,
+            label=f"Lingkaran {mkey} P{p} (d̂={fmt_id(r_xy, 2)} m)",
+        )
+        ax.add_patch(circ)
+        ang_rad = math.radians(circle_label_angles[p])
+        tx = max(0.55, min(3.95, ax_x + r_xy * math.cos(ang_rad)))
+        ty = max(2.95, min(6.48, ax_y + r_xy * math.sin(ang_rad)))
+        ax.text(
+            tx,
+            ty,
+            f"d̂{p}={fmt_id(r_xy, 2)} m",
+            ha="center",
+            va="center",
+            fontsize=7.6,
+            fontweight="bold",
+            color=PORT_COLORS[p],
+            bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor=PORT_COLORS[p], lw=0.85, alpha=0.93),
+            zorder=7,
+        )
+
+    gx, gy = res["gt"]
+    if not res["models"]:
+        ax.scatter([gx], [gy], s=140, marker="x", color="#991b1b", lw=2.5, zorder=9, label="Titik uji (P3 = 0 → N/A)")
+        ax.annotate(
+            f"{title_name}\n({fmt_id(gx, 2)}; {fmt_id(gy, 2)})\n[NON-TRILATERABLE]",
+            xy=(gx, gy),
+            xytext=gt_offset,
+            ha="center",
+            fontsize=8.3,
+            fontweight="bold",
+            color="#991b1b",
+            bbox=dict(boxstyle="round,pad=0.22", facecolor="#fee2e2", edgecolor="#dc2626", alpha=0.95),
+            arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.1),
+            zorder=10,
+        )
+    else:
+        ax.scatter([gx], [gy], s=165, marker="*", color="#111827", zorder=10, label="Ground truth (GT)")
+        ax.annotate(
+            f"GT {title_name}\n({fmt_id(gx, 2)}; {fmt_id(gy, 2)})",
+            xy=(gx, gy),
+            xytext=gt_offset,
+            ha="center",
+            fontsize=8.3,
+            fontweight="bold",
+            color="#111827",
+            bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#475569", alpha=0.95),
+            arrowprops=dict(arrowstyle="->", color="#475569", lw=1.0),
+            zorder=11,
+        )
+        m = res["models"][mkey]
+        px, py = m["est"]
+        err = m["err"]
+        ax.scatter([px], [py], s=92, marker=m_marker, color=m_color, edgecolor="#0f172a", lw=1.0, zorder=9, label=m_short)
+        if math.hypot(px - gx, py - gy) > 0.03:
+            ax.annotate(
+                "",
+                xy=(px, py),
+                xytext=(gx, gy),
+                arrowprops=dict(arrowstyle="->", color=m_color, lw=2.0, shrinkA=4, shrinkB=4),
+                zorder=8,
+            )
+        cl_tag = f"\n[clamp {m['clamped']}/3]" if m["clamped"] > 0 else ""
+        ax.annotate(
+            f"Est {mkey}: ({fmt_id(px, 2)}; {fmt_id(py, 2)})\nGalat e_k = {fmt_id(err, 2)} m{cl_tag}",
+            xy=(px, py),
+            xytext=est_offset if est_offset is not None else (px + 0.65, py - 0.35),
+            ha="center",
+            fontsize=8.0,
+            fontweight="bold",
+            color=m_color,
+            bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor=m_color, lw=1.0, alpha=0.95),
+            arrowprops=dict(arrowstyle="->", color=m_color, lw=1.1, shrinkA=2, shrinkB=4),
+            zorder=11,
+        )
+
+    ax.set_aspect("equal", adjustable="box")
+    ax.set_xlim(0.25, 4.25)
+    ax.set_ylim(2.70, 6.82)
+    ax.set_xlabel("Koordinat Lokal X (meter)")
+    ax.set_ylabel("Koordinat Lokal Y (meter)")
+    ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.115),
+        ncol=2,
+        frameon=True,
+        facecolor="white",
+        framealpha=0.95,
+        fontsize=8.1,
+    )
+
+    card_bg = mpatches.FancyBboxPatch(
+        (0.01, 0.01),
+        0.98,
+        0.98,
+        boxstyle="round,pad=0.02,rounding_size=0.025",
+        facecolor="#f8fafc",
+        edgecolor="#cbd5e1",
+        lw=1.1,
+        transform=ax_card.transAxes,
+    )
+    ax_card.add_patch(card_bg)
+
+    s_wita, e_wita = res["window"]
+    dt_true = res["d_xy_true"]
+    gt_fmt_x = fmt_id(gx, 3) if abs(gx - 1.761) < 1e-4 else fmt_id(gx, 2)
+    gt_fmt_y = fmt_id(gy, 3) if abs(gy - 5.239) < 1e-4 else fmt_id(gy, 2)
+    lines_hdr = [
+        "1. JENDELA & GROUND TRUTH",
+        f"  • Waktu : {s_wita[11:]}–{e_wita[11:]} WITA",
+        f"  • GT    : ({gt_fmt_x}; {gt_fmt_y}) m",
+        "  • d_xy aktual [A1; A2; A3]:",
+        f"    [{fmt_id(dt_true[0], 2)}; {fmt_id(dt_true[1], 2)}; {fmt_id(dt_true[2], 2)}] m",
+    ]
+
+    lines_tel = ["2. TELEMETRI & TRUNCATED MEAN (α=0,20)"]
+    for p in (1, 2, 3):
+        cnt = res["cnts"][p - 1]
+        tm = res["tms"][p - 1]
+        sd = res["sds"][p - 1]
+        if cnt == 0 or tm is None:
+            lines_tel.append(f"  • P{p}:   0 reads | PUTUS (blind spot)")
+        else:
+            lines_tel.append(f"  • P{p}: {cnt:4d} reads | tm={fmt_id(tm, 2)} dBm | SD={fmt_id(sd, 2)}")
+
+    clamp_thresh = a2_ols.rssi0 - 10.0 * n_used * math.log10(DELTA_H_STAGE2)
+    lines_inv = [f"3. INVERSI 3D→2D ({m_short}, Δh=1,25 m)"]
+    for p in (1, 2, 3):
+        inv = m_invs[p - 1]
+        if inv is None:
+            lines_inv.append(f"  • P{p}: Tidak tersedia (0 bacaan)")
+        else:
+            rxy, r3d, cl = inv
+            st_str = "TERJEPIT → 0,00" if cl else "valid"
+            lines_inv.append(f"  • P{p}: d̂_3D={fmt_id(r3d, 2)} m → d̂_xy={fmt_id(rxy, 2)} m ({st_str})")
+
+    lines_mod = [f"4. ESTIMASI LLS 2D — {mkey.upper()}"]
+    if not res["models"]:
+        lines_mod.extend(
+            [
+                "  • Status : NON-TRILATERABLE (P3 = 0 reads)",
+                f"  • Parameter: RSSI₀ = {fmt_id(a2_ols.rssi0, 2)} dBm, {exp_sym} = {fmt_id(n_used, 3)}",
+                f"  • Ambang clamping: RSSI > {fmt_id(clamp_thresh, 2)} dBm",
+                "  • P1/P2 melampaui ambang → d̂_xy terjepit 0,00 m.",
+            ]
+        )
+    else:
+        m = res["models"][mkey]
+        px, py = m["est"]
+        lines_mod.extend(
+            [
+                f"  • Parameter  : RSSI₀ = {fmt_id(a2_ols.rssi0, 2)} dBm, {exp_sym} = {fmt_id(n_used, 3)}",
+                f"  • Estimasi   : ({fmt_id(px, 2)}; {fmt_id(py, 2)}) m",
+                f"  • Galat e_k  : {fmt_id(m['err'], 2)} m (clamp {m['clamped']}/3 port)",
+                f"  • Ambang 3D  : RSSI > {fmt_id(clamp_thresh, 2)} dBm → d̂_xy = 0,00 m",
+            ]
+        )
+        if res["short_lbl"] == "T05":
+            lines_mod.append("  • Simetri T05: d₁=d₂=d₃ meredam pengaruh eksponen.")
+        elif res["short_lbl"] == "T01'" and mkey == "A2Cal":
+            lines_mod.append("  • T01' asimetris: -41% vs 1-Arah; -51% vs γ=4,0.")
+        elif m["clamped"] == 3:
+            lines_mod.append("  • Clamping 3/3 mengunci LLS ke pusat segitiga (2,20;4,80).")
+        elif m["clamped"] > 0:
+            lines_mod.append("  • Sebagian port terjepit → bias jarak berlebih di LLS.")
+
+    card_sections = [
+        (0.95, lines_hdr),
+        (0.71, lines_tel),
+        (0.49, lines_inv),
+        (0.27, lines_mod),
+    ]
+    for y_top, sec_lines in card_sections:
+        ax_card.text(
+            0.05,
+            y_top,
+            sec_lines[0],
+            transform=ax_card.transAxes,
+            ha="left",
+            va="top",
+            fontsize=8.6,
+            fontweight="bold",
+            color="#1e3a8a",
+        )
+        ax_card.text(
+            0.05,
+            y_top - 0.048,
+            "\n".join(sec_lines[1:]),
+            transform=ax_card.transAxes,
+            ha="left",
+            va="top",
+            fontsize=7.95,
+            fontfamily="DejaVu Sans Mono",
+            color="#0f172a",
+            linespacing=1.30,
+        )
+
+    add_header_and_badge(
+        fig,
+        f"Prediksi 2D Titik {title_name} — {meta['title_tag']}",
+        subtitle,
+        badge_text,
+        badge_bg,
+    )
+    save_fig(fig, out_path)
+
+
+def plot_eval2d_vector_map_single_model(eval_results: list[dict], mkey: str, a2_ols: OlsResult, out_path: Path) -> None:
+    """Render an aggregate 2D error vector map (T05, T01 nominal, T01') for a single propagation model."""
+    meta = MODEL_2D_META[mkey]
+    m_color = str(meta["color"])
+    m_marker = str(meta["marker"])
+    m_short = str(meta["short_tag"])
+
+    fig, ax = plt.subplots(figsize=(9.8, 8.6))
+    tri_x = [ANCHORS_2D[1][0], ANCHORS_2D[2][0], ANCHORS_2D[3][0], ANCHORS_2D[1][0]]
+    tri_y = [ANCHORS_2D[1][1], ANCHORS_2D[2][1], ANCHORS_2D[3][1], ANCHORS_2D[1][1]]
+    ax.fill(tri_x, tri_y, color="#dbeafe", alpha=0.25, label="Convex hull segitiga jangkar (A1–A2–A3)")
+    ax.plot(tri_x, tri_y, color="#1e40af", lw=1.8, ls="--")
+
+    box = mpatches.Rectangle((0.70, 3.30), 3.00, 3.00, fill=False, edgecolor="#64748b", lw=1.2, ls=":", label="Zona observasi 3,00 × 3,00 m")
+    ax.add_patch(box)
+
+    for p, (ax_x, ax_y) in ANCHORS_2D.items():
+        ax.scatter([ax_x], [ax_y], s=190, marker="^", color=PORT_COLORS[p], edgecolor="#0f172a", lw=1.2, zorder=8)
+        dy = 0.19 if p != 1 else 0.18
+        ax.text(
+            ax_x,
+            ax_y + dy,
+            f"A{p} ({fmt_id(ax_x, 2)}; {fmt_id(ax_y, 2)})",
+            ha="center",
+            va="center",
+            fontsize=8.8,
+            fontweight="bold",
+            color=PORT_COLORS[p],
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor=PORT_COLORS[p], lw=0.65, alpha=0.92),
+            zorder=10,
+        )
+
+    focus_keys = {"T05", "T01 nom", "T01'"}
+    plotted_labels: set[str] = set()
+    for res in eval_results:
+        if res["short_lbl"] not in focus_keys:
+            continue
+        gx, gy = res["gt"]
+        if res["short_lbl"] == "T01 nom":
+            ax.scatter([gx], [gy], s=110, marker="x", color="#991b1b", lw=2.2, zorder=7, label="T01 nominal (P3 = 0, blind spot)")
+            ax.text(gx + 0.08, gy + 0.07, "T01 nominal (1,10; 5,90)\n[P3 = 0 → N/A]", fontsize=8.4, fontweight="bold", color="#991b1b")
+            continue
+
+        gt_lbl = "Ground truth titik uji (T05 & T01')" if "GT" not in plotted_labels else None
+        plotted_labels.add("GT")
+        ax.scatter([gx], [gy], s=155, marker="*", color="#111827", zorder=9, label=gt_lbl)
+        if res["short_lbl"] == "T05":
+            ax.annotate(
+                f"T05 ({fmt_id(gx, 2)}; {fmt_id(gy, 2)})",
+                xy=(gx, gy),
+                xytext=(1.05, 4.32),
+                fontsize=8.9,
+                fontweight="bold",
+                color="#111827",
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="#475569", alpha=0.94),
+                arrowprops=dict(arrowstyle="->", color="#475569", lw=1.0),
+                zorder=10,
+            )
+        else:
+            ax.annotate(
+                f"T01' ({fmt_id(gx, 2)}; {fmt_id(gy, 2)})",
+                xy=(gx, gy),
+                xytext=(1.60, 5.82),
+                fontsize=8.9,
+                fontweight="bold",
+                color="#111827",
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="#475569", alpha=0.94),
+                arrowprops=dict(arrowstyle="->", color="#475569", lw=1.0),
+                zorder=10,
+            )
+
+        m = res["models"][mkey]
+        px, py = m["est"]
+        err = m["err"]
+        lbl = f"Estimasi {m_short}" if mkey not in plotted_labels else None
+        plotted_labels.add(mkey)
+        ax.scatter([px], [py], s=86, marker=m_marker, color=m_color, edgecolor="#0f172a", lw=0.95, zorder=8, label=lbl)
+        if math.hypot(px - gx, py - gy) > 0.03:
+            ax.annotate(
+                "",
+                xy=(px, py),
+                xytext=(gx, gy),
+                arrowprops=dict(arrowstyle="->", color=m_color, lw=2.0, shrinkA=4, shrinkB=4),
+                zorder=7,
+            )
+
+        if res["short_lbl"] == "T05":
+            target_t05 = (2.68, 4.22)
+            ax.annotate(
+                f"T05 {mkey}: ({fmt_id(px, 2)}; {fmt_id(py, 2)})\ne = {fmt_id(err, 2)} m",
+                xy=(px, py),
+                xytext=target_t05,
+                fontsize=8.2,
+                fontweight="bold",
+                color=m_color,
+                bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor=m_color, alpha=0.94),
+                arrowprops=dict(arrowstyle="->", color=m_color, lw=1.0, shrinkA=2, shrinkB=4),
+                zorder=10,
+            )
+        else:
+            target_t01p = (0.48, 5.10) if mkey == "A2Cal" else (2.56, 5.16)
+            cl_str = f" [cl {m['clamped']}/3]" if m["clamped"] > 0 else ""
+            ax.annotate(
+                f"T01' {mkey}: ({fmt_id(px, 2)}; {fmt_id(py, 2)})\ne = {fmt_id(err, 2)} m{cl_str}",
+                xy=(px, py),
+                xytext=target_t01p,
+                fontsize=8.2,
+                fontweight="bold",
+                color=m_color,
+                bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor=m_color, alpha=0.94),
+                arrowprops=dict(arrowstyle="->", color=m_color, lw=1.0, shrinkA=2, shrinkB=4),
+                zorder=10,
+            )
+
+    note_txt = (
+        "*Batas generalisasi: T05 berada di pusat simetri (d₁=d₂=d₃) sehingga n saling meniadakan;\n"
+        "T01' = 1,50 m A2 bersifat in-sample & pada boresight (φ=0°). Uji penuh U01–U09 dilakukan Hari-2."
+    )
+    ax.text(
+        0.02,
+        0.02,
+        note_txt,
+        transform=ax.transAxes,
+        ha="left",
+        va="bottom",
+        fontsize=8.1,
+        color="#334155",
+        bbox=dict(boxstyle="round,pad=0.3", facecolor="#fffbeb", edgecolor="#d97706"),
+    )
+
+    ax.set_aspect("equal", adjustable="box")
+    ax.set_xlim(0.30, 4.10)
+    ax.set_ylim(2.90, 6.70)
+    ax.set_xlabel("Koordinat Lokal X (meter)")
+    ax.set_ylabel("Koordinat Lokal Y (meter)")
+    ax.legend(loc="lower right", bbox_to_anchor=(0.99, 0.11), frameon=True, facecolor="white", framealpha=0.95, fontsize=8.4)
+    add_header_and_badge(
+        fig,
+        f"Peta Vektor Galat 2D Provisional — {meta['title_tag']}",
+        f"Setup v2 (L = 3,000 m, Δh = 1,25 m) | Trilaterasi LLS khusus {m_short} pada data settled 4 Des 2026",
+        "VALID_PROVISIONAL",
+        "#0369a1",
+    )
+    fig.subplots_adjust(top=0.87)
+    save_fig(fig, out_path)
+
+
+def plot_eval2d_error_bars_single_model(eval_results: list[dict], mkey: str, out_path: Path) -> None:
+    """Render a single-model 2D Euclidean error bar chart across all 4 valid provisional windows."""
+    meta = MODEL_2D_META[mkey]
+    m_color = str(meta["color"])
+    m_short = str(meta["short_tag"])
+
+    valid_res = [r for r in eval_results if r["models"]]
+    errs = np.array([r["models"][mkey]["err"] for r in valid_res], dtype=float)
+    clamps = [r["models"][mkey]["clamped"] for r in valid_res]
+    mae = float(np.mean(errs))
+    rmse = float(np.sqrt(np.mean(errs**2)))
+
+    fig, ax = plt.subplots(figsize=(10.6, 5.8))
+    x = np.arange(len(valid_res))
+    bars = ax.bar(x, errs, width=0.52, color=m_color, alpha=0.88, edgecolor="#0f172a", lw=0.9, label=m_short, zorder=3)
+    for b, ev, cl in zip(bars, errs, clamps):
+        note = f"{fmt_id(ev, 2)} m" + (f"\n(cl {cl}/3)" if cl > 0 else "")
+        ax.text(
+            b.get_x() + b.get_width() / 2.0,
+            ev + 0.03,
+            note,
+            ha="center",
+            va="bottom",
+            fontsize=8.3,
+            fontweight="bold",
+            color="#0f172a",
+        )
+
+    ax.axhline(mae, color="#0f172a", ls="--", lw=1.4, label=f"MAE (4 jendela) = {fmt_id(mae, 2)} m | RMSE = {fmt_id(rmse, 2)} m", zorder=4)
+
+    if mkey == "A2Cal":
+        ax.annotate(
+            "Titik asimetris T01':\nA2Cal pangkas galat ke 0,29 m\n(-41% vs n=2,0 | -51% vs γ=4,0)",
+            xy=(x[3], errs[3]),
+            xytext=(x[3] - 0.55, 1.32),
+            fontsize=8.3,
+            fontweight="bold",
+            color="#166534",
+            bbox=dict(boxstyle="round,pad=0.3", facecolor="#dcfce7", edgecolor="#16a34a"),
+            arrowprops=dict(arrowstyle="->", color="#16a34a", lw=1.35, connectionstyle="arc3,rad=0.20"),
+            zorder=8,
+        )
+    elif mkey == "Backscatter":
+        ax.annotate(
+            "γ=4,0 terjepit clamping 3/3\npada T01 ~20–25 cm → jatuh ke\npusat segitiga (e = 1,33 m)",
+            xy=(x[1], errs[1]),
+            xytext=(x[2] + 0.05, 1.48),
+            fontsize=8.3,
+            fontweight="bold",
+            color="#6b21a8",
+            bbox=dict(boxstyle="round,pad=0.3", facecolor="#f3e8ff", edgecolor=m_color),
+            arrowprops=dict(arrowstyle="->", color=m_color, lw=1.3, connectionstyle="arc3,rad=-0.18"),
+            zorder=8,
+        )
+    else:
+        ax.annotate(
+            "Baseline n=2,0 menarik estimasi\nke arah pusat pada T01' (e = 0,49 m)\ndan terjepit 1/3 di transisi awal",
+            xy=(x[3], errs[3]),
+            xytext=(x[2] + 0.02, 1.44),
+            fontsize=8.3,
+            fontweight="bold",
+            color="#9a3412",
+            bbox=dict(boxstyle="round,pad=0.3", facecolor="#ffedd5", edgecolor=m_color),
+            arrowprops=dict(arrowstyle="->", color=m_color, lw=1.3, connectionstyle="arc3,rad=0.18"),
+            zorder=8,
+        )
+
+    ax.set_xticks(x)
+    ax.set_xticklabels([r["full_lbl"] for r in valid_res], fontsize=9.2, fontweight="bold")
+    ax.set_ylim(0.0, 1.85)
+    ax.set_ylabel("Galat Euklidean 2D e_k (meter)")
+    ax.set_xlabel("Titik Uji 2D Provisional dengan Cakupan Penuh 3-Port (cl = jumlah port terjepit clamping 3D→2D)")
+    ax.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.95)
+    add_header_and_badge(
+        fig,
+        f"Galat Euklidean 2D Provisional — {meta['title_tag']}",
+        f"MAE = {fmt_id(mae, 2)} m, RMSE = {fmt_id(rmse, 2)} m pada 4 jendela 3-port valid (4 Des 2026)",
+        "VALID_PROVISIONAL",
+        "#0369a1",
+    )
+    fig.subplots_adjust(top=0.85)
+    save_fig(fig, out_path)
+
+
+def plot_antenna_1d_prediction_single_model(
+    antenna_name: str,
+    port: int,
+    d_xy_all: list[float],
+    tm_all: list[float],
+    ols_all: OlsResult,
+    mkey: str,
+    subtitle: str,
+    badge_text: str,
+    badge_bg: str,
+    out_path: Path,
+) -> None:
+    """Render 1-model 1D predicted vs actual horizontal distance plot with uniform per-antenna y-limits."""
+    d_act = np.asarray(d_xy_all, dtype=float)
+    d3d_0 = math.hypot(d_xy_all[0], DELTA_H_STAGE2)
+    est_ols = np.array([invert_3d_ldpl_to_dxy(r, ols_all.rssi0, ols_all.n_exp)[0] for r in tm_all])
+    max_lim = max(float(np.max(d_act)), float(np.max(est_ols))) + 0.65
+
+    if mkey == "A2Cal":
+        rssi0_m = ols_all.rssi0
+        n_m = ols_all.n_exp
+        est = est_ols
+        col = PORT_COLORS[port]
+        mk = "o"
+        ls = "-"
+        exp_lbl = f"Terkalibrasi A{port}Cal (n_{port}={fmt_id(n_m, 3)})"
+        exp_short = f"n_{port} = {fmt_id(n_m, 3)}"
+    elif mkey == "1-Arah":
+        n_m = 2.0
+        rssi0_m = tm_all[0] + 10.0 * n_m * math.log10(d3d_0)
+        est = np.array([invert_3d_ldpl_to_dxy(r, rssi0_m, n_m)[0] for r in tm_all])
+        col = COLOR_BASELINE_1WAY
+        mk = "s"
+        ls = "--"
+        exp_lbl = "Baseline 1-Arah (n = 2,0)"
+        exp_short = "n = 2,0"
+    else:
+        n_m = 4.0
+        rssi0_m = tm_all[0] + 10.0 * n_m * math.log10(d3d_0)
+        est = np.array([invert_3d_ldpl_to_dxy(r, rssi0_m, n_m)[0] for r in tm_all])
+        col = COLOR_BASELINE_2WAY
+        mk = "^"
+        ls = "-."
+        exp_lbl = "Backscatter 2-Arah (γ = 4,0)"
+        exp_short = "γ = 4,0"
+
+    err_arr = np.abs(est - d_act)
+    mae = float(np.mean(err_arr))
+    rmse = float(np.sqrt(np.mean(err_arr**2)))
+
+    fig, ax = plt.subplots(figsize=(10.8, 6.2))
+    ax.plot([0.2, max_lim], [0.2, max_lim], color="#111827", ls=":", lw=1.5, label="Garis ideal y = x (galat 0,00 m)")
+    ax.fill_between([0.2, max_lim], [-0.3, max_lim - 0.5], [0.7, max_lim + 0.5], color="#e2e8f0", alpha=0.35, label="Pita toleransi ±0,50 m")
+    ax.plot(
+        d_act,
+        est,
+        marker=mk,
+        markersize=7.8,
+        lw=2.2,
+        ls=ls,
+        color=col,
+        markeredgecolor="#0f172a",
+        label=f"{exp_lbl} (MAE={fmt_id(mae, 2)} m, RMSE={fmt_id(rmse, 2)} m)",
+        zorder=6,
+    )
+
+    for idx, (xv, yv) in enumerate(zip(d_act, est)):
+        err = abs(yv - xv)
+        if mkey == "A2Cal":
+            if port == 2:
+                offsets_map = {1.00: (6, -26), 1.50: (-18, 22), 2.00: (-12, 20), 2.50: (-18, 22), 2.75: (0, 20), 3.00: (8, -28)}
+                dx_pt, dy_pt = offsets_map.get(round(float(xv), 2), (0, 16))
+            else:
+                offsets_map_a1 = {
+                    1.00: (24, -22),
+                    1.25: (18, -22),
+                    1.50: (-16, 22),
+                    1.75: (-12, 24),
+                    2.00: (6, 22),
+                    2.25: (22, -26),
+                    2.50: (-6, 22),
+                    2.75: (16, -24),
+                    3.00: (18, -22),
+                    3.25: (-14, 22),
+                    3.50: (0, 20),
+                }
+                dx_pt, dy_pt = offsets_map_a1.get(round(float(xv), 2), (0, 18))
+        else:
+            if len(d_xy_all) <= 6:
+                dx_pt = 0
+                dy_pt = 24 if idx % 2 == 0 else -28
+                if round(float(xv), 2) == 2.75:
+                    dx_pt, dy_pt = (-12, 26)
+                elif round(float(xv), 2) == 3.00:
+                    dx_pt, dy_pt = (10, -28)
+            else:
+                baseline_a1_offsets = {
+                    0: (-6, 26),
+                    1: (0, -26),
+                    2: (0, 32),
+                    3: (0, -32),
+                    4: (0, 26),
+                    5: (-10, -26),
+                    6: (0, 22),
+                    7: (0, 48),
+                    8: (0, 22),
+                    9: (0, 48),
+                    10: (0, 22),
+                }
+                dx_pt, dy_pt = baseline_a1_offsets.get(idx, (0, 24))
+
+        ax.annotate(
+            f"{fmt_id(yv, 2)} m\n(|e|={fmt_id(err, 2)})",
+            xy=(xv, yv),
+            xytext=(dx_pt, dy_pt),
+            textcoords="offset points",
+            ha="center",
+            va="center",
+            fontsize=7.2,
+            fontweight="bold",
+            color="#0f172a",
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="#cbd5e1", lw=0.6, alpha=0.92),
+            arrowprops=dict(arrowstyle="-", color="#64748b", lw=0.75, shrinkA=2, shrinkB=4),
+            zorder=8,
+        )
+
+    clamp_rssi = rssi0_m - 10.0 * n_m * math.log10(DELTA_H_STAGE2)
+    amp_pct = (10.0 ** (1.0 / (10.0 * n_m)) - 1.0) * 100.0
+    anchor_note = f"RSSI₀ OLS = {fmt_id(rssi0_m, 2)} dBm" if mkey == "A2Cal" else f"Jangkar 1,00 m → RSSI₀ eff = {fmt_id(rssi0_m, 2)} dBm"
+    ax.text(
+        0.98,
+        0.04,
+        (
+            f"Sensitivitas inversi ({exp_short}):\n"
+            f"• {anchor_note}\n"
+            f"• Deviasi +1,0 dB → +{fmt_id(amp_pct, 1)}% pada d̂_3D\n"
+            f"• Ambang clamping 3D→2D: RSSI > {fmt_id(clamp_rssi, 2)} dBm"
+        ),
+        transform=ax.transAxes,
+        ha="right",
+        va="bottom",
+        fontsize=8.2,
+        color="#1e293b",
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="#f8fafc", edgecolor="#94a3b8"),
+        zorder=9,
+    )
+
+    ax.set_xlim(0.75, max(d_act) + 0.42)
+    ax.set_ylim(0.15, max_lim)
+    ax.set_xlabel("Jarak Horizontal Aktual d_xy (meter)")
+    ax.set_ylabel("Jarak Horizontal Terestimasi d̂_xy (meter)")
+    ax.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=8.5)
+    add_header_and_badge(
+        fig,
+        f"Uji Jarak 1D {antenna_name} ({PORT_LABELS[port]}) — {exp_lbl}",
+        subtitle,
+        badge_text,
+        badge_bg,
+    )
+    fig.subplots_adjust(top=0.85)
+    save_fig(fig, out_path)
+
+
+def plot_antenna_ldpl_regression_single_model(
+    antenna_name: str,
+    port: int,
+    d_xy_all: list[float],
+    tm_all: list[float],
+    ols_all: OlsResult,
+    ols_core: OlsResult | None,
+    core_distances: set[float] | None,
+    mkey: str,
+    subtitle: str,
+    badge_text: str,
+    badge_bg: str,
+    out_path: Path,
+    censor_dxy: float | None = None,
+) -> None:
+    """Render 1-model 3D-LDPL observed vs model curve & vertical residuals plot with uniform per-antenna y-limits."""
+    fig, ax = plt.subplots(figsize=(11.0, 6.4))
+    d3d_all = np.sqrt(np.asarray(d_xy_all) ** 2 + DELTA_H_STAGE2**2)
+    x_all = np.log10(d3d_all)
+    y_all = np.asarray(tm_all)
+
+    x_grid = np.linspace(min(x_all) - 0.03, max(x_all) + 0.03, 120)
+    x_ref = x_all[0]
+    y_ref = y_all[0]
+    y_2way_grid = y_ref - 10.0 * 4.0 * (x_grid - x_ref)
+
+    if mkey == "A2Cal":
+        n_m = ols_all.n_exp
+        y_grid_model = ols_all.rssi0 - 10.0 * n_m * x_grid
+        y_at_obs = ols_all.y_pred
+        resids = ols_all.residuals
+        rmse_db = ols_all.rmse_db
+        line_color = PORT_COLORS[port]
+        line_ls = "-"
+        line_lbl = (
+            f"OLS 3D-LDPL A{port} ({len(d_xy_all)} titik): "
+            f"RSSI₀={fmt_id(ols_all.rssi0, 2)} dBm, n={fmt_id(n_m, 3)}, "
+            f"R²={fmt_id(ols_all.r2, 4)}, RMSE={fmt_id(rmse_db, 3)} dB"
+        )
+        hdr_model = f"OLS Terkalibrasi A{port}Cal (n={fmt_id(n_m, 3)})"
+    elif mkey == "1-Arah":
+        n_m = 2.0
+        y_grid_model = y_ref - 10.0 * n_m * (x_grid - x_ref)
+        y_at_obs = y_ref - 10.0 * n_m * (x_all - x_ref)
+        resids = y_all - y_at_obs
+        rmse_db = float(np.sqrt(np.mean(resids**2)))
+        line_color = COLOR_BASELINE_1WAY
+        line_ls = "--"
+        line_lbl = f"Baseline 1-Arah (n = 2,0; 20 dB/dekade, jangkar 1,00 m) | RMSE vs obs = {fmt_id(rmse_db, 3)} dB"
+        hdr_model = "Baseline 1-Arah (n = 2,0)"
+    else:
+        n_m = 4.0
+        y_grid_model = y_2way_grid
+        y_at_obs = y_ref - 10.0 * n_m * (x_all - x_ref)
+        resids = y_all - y_at_obs
+        rmse_db = float(np.sqrt(np.mean(resids**2)))
+        line_color = COLOR_BASELINE_2WAY
+        line_ls = "-."
+        line_lbl = f"Backscatter 2-Arah (γ = 4,0; 40 dB/dekade, jangkar 1,00 m) | RMSE vs obs = {fmt_id(rmse_db, 3)} dB"
+        hdr_model = "Backscatter 2-Arah (γ = 4,0)"
+
+    for idx, (xv, yv, dxy) in enumerate(zip(x_all, y_all, d_xy_all)):
+        is_censor = censor_dxy is not None and math.isclose(dxy, censor_dxy, abs_tol=1e-3)
+        is_core = core_distances is None or any(math.isclose(dxy, cd, abs_tol=1e-3) for cd in core_distances)
+        if is_censor:
+            ax.scatter(
+                [xv],
+                [yv],
+                s=110,
+                marker="o",
+                facecolor="#fde68a",
+                edgecolor="#b45309",
+                lw=2.0,
+                zorder=7,
+                label="Titik tersensor kiri (3,00 m; n=84)" if idx == len(x_all) - 1 else None,
+            )
+        elif is_core:
+            ax.scatter(
+                [xv],
+                [yv],
+                s=85,
+                marker="o",
+                color=PORT_COLORS[port],
+                edgecolor="#0f172a",
+                lw=1.1,
+                zorder=6,
+                label="Truncated Mean titik inti" if idx == 0 else None,
+            )
+        else:
+            ax.scatter(
+                [xv],
+                [yv],
+                s=72,
+                marker="^",
+                facecolor="white",
+                edgecolor=PORT_COLORS[port],
+                lw=1.6,
+                zorder=5,
+                label="Truncated Mean titik sela (0,25 m)" if idx == 1 else None,
+            )
+
+        ax.vlines(xv, float(y_at_obs[idx]), yv, color="#94a3b8", lw=1.05, ls=":", zorder=3)
+        dy_pts = (14 if idx % 2 == 0 else 30) if len(d_xy_all) > 7 else 13
+        ax.annotate(
+            f"{fmt_id(dxy, 2)} m\n({resids[idx]:+.2f})".replace(".", ","),
+            xy=(xv, yv),
+            xytext=(0, dy_pts),
+            textcoords="offset points",
+            ha="center",
+            va="bottom",
+            fontsize=7.3,
+            color="#1e293b",
+            bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.84),
+            arrowprops=dict(arrowstyle="-", color="#94a3b8", lw=0.65) if abs(dy_pts) >= 22 else None,
+            zorder=8,
+        )
+
+    ax.plot(x_grid, y_grid_model, color=line_color, lw=2.4, ls=line_ls, label=line_lbl, zorder=4)
+    if mkey == "A2Cal" and ols_core is not None:
+        y_fit_core = ols_core.rssi0 - 10.0 * ols_core.n_exp * x_grid
+        ax.plot(
+            x_grid,
+            y_fit_core,
+            color="#0f172a",
+            lw=1.8,
+            ls="--",
+            label=(
+                f"OLS CORE_6 (0,50 m): RSSI₀={fmt_id(ols_core.rssi0, 2)} dBm, "
+                f"n={fmt_id(ols_core.n_exp, 3)}, R²={fmt_id(ols_core.r2, 4)}"
+            ),
+            zorder=4,
+        )
+
+    ax_top = ax.secondary_xaxis("top", functions=(lambda x: 10.0**x, lambda d: np.log10(np.maximum(d, 1e-6))))
+    ax_top.set_xlabel("Jarak Miring 3D Aktual d_3D = √(d_xy² + 1,25²) (meter)", fontsize=9.8, labelpad=6)
+    ax_top.set_xticks([1.60, 2.00, 2.40, 2.80, 3.25, 3.72])
+    ax_top.set_xticklabels([fmt_id(v, 2) for v in [1.60, 2.00, 2.40, 2.80, 3.25, 3.72]])
+
+    y_low = max(-95.0, min(float(np.min(y_all)) - 2.6, float(np.min(y_2way_grid)) - 2.0))
+    y_high = max(float(np.max(y_all)) + 4.2, -68.5)
+    ax.set_ylim(y_low, y_high)
+    ax.set_xlabel("log₁₀(d_3D / d₀) dengan d₀ = 1,00 m dan Δh = 1,25 m")
+    ax.set_ylabel(f"Truncated Mean RSSI {PORT_LABELS[port]} (dBm)")
+    ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.14),
+        ncol=2,
+        frameon=True,
+        facecolor="white",
+        framealpha=0.95,
+        fontsize=8.4,
+    )
+    add_header_and_badge(
+        fig,
+        f"Kurva 3D-LDPL {antenna_name} ({PORT_LABELS[port]}) — {hdr_model}",
+        subtitle,
+        badge_text,
+        badge_bg,
+    )
+    fig.subplots_adjust(top=0.80, bottom=0.25)
+    save_fig(fig, out_path)
+
+
+def generate_stage2_per_model(
+    a1_d: list[float],
+    a1_tm: list[float],
+    a1_ols_all: OlsResult,
+    a1_ols_core: OlsResult,
+    core_set: set[float],
+    a2_d: list[float],
+    a2_tm: list[float],
+    a2_ols: OlsResult,
+    eval2d_res: list[dict],
+) -> list[Path]:
+    """Generate all 33 model-separated Stage 2 Day-1 charts under charts/stage2-day1/per-model/."""
+    out: list[Path] = []
+    model_order = ["A2Cal", "1-Arah", "Backscatter"]
+
+    pt_specs = [
+        (
+            "eval2d_t05_2d_trilateration_map",
+            "T05 (Pusat Simetri)",
+            "Orientasi terkunci menghadap A2 | Simetri d₁=d₂=d₃ pada 803/803/803 bacaan",
+            "VALID_PROVISIONAL",
+            "#0369a1",
+            {
+                "A2Cal": ({1: 38.0, 2: -46.0, 3: -135.0}, (1.15, 5.20), (3.08, 4.32), {}),
+                "1-Arah": ({1: 72.0, 2: -18.0, 3: -115.0}, (1.15, 5.22), (3.06, 4.46), {}),
+                "Backscatter": ({1: 45.0, 2: -45.0, 3: -135.0}, (1.15, 5.20), (3.06, 4.50), {}),
+            },
+        ),
+        (
+            "eval2d_t01_nominal_2d_trilateration_map",
+            "T01 Nominal (Blind Spot)",
+            "Inset 0,40 m di tepi berkas A1/A3 | Port 3 putus (0 bacaan) & P1/P2 terjepit clamping",
+            "BLIND_SPOT (P3=0)",
+            "#b91c1c",
+            {
+                "A2Cal": ({1: 0.0, 2: 0.0, 3: 0.0}, (1.65, 5.30), None, {}),
+                "1-Arah": ({1: 0.0, 2: 0.0, 3: 0.0}, (1.65, 5.30), None, {}),
+                "Backscatter": ({1: 0.0, 2: 0.0, 3: 0.0}, (1.65, 5.30), None, {}),
+            },
+        ),
+        (
+            "eval2d_t01_geser_20_25cm_2d_trilateration_map",
+            "T01 Geser ~20–25 cm",
+            "Jendela transisi pertama pasca-geser T01 | P1 baru pulih 3 bacaan",
+            "TRANSISI_GESER",
+            "#b45309",
+            {
+                "A2Cal": ({1: 42.0, 2: -38.0, 3: -145.0}, (1.05, 5.18), (3.00, 5.26), {}),
+                "1-Arah": ({1: 25.0, 2: 0.0, 3: -135.0}, (1.05, 5.18), (3.02, 4.78), {2: (1.72, 6.08)}),
+                "Backscatter": ({1: 0.0, 2: 0.0, 3: 0.0}, (1.05, 5.18), (3.02, 4.75), {1: (1.58, 3.68), 2: (1.72, 6.08), 3: (3.12, 6.02)}),
+            },
+        ),
+        (
+            "eval2d_t01_geser_10_15cm_2d_trilateration_map",
+            "T01 Geser ~10–15 cm",
+            "Jendela transisi kedua mendekati T01' | Ketiga port aktif (81/138/69 bacaan)",
+            "TRANSISI_GESER",
+            "#b45309",
+            {
+                "A2Cal": ({1: 12.0, 2: -72.0, 3: -148.0}, (2.08, 5.88), (2.82, 5.20), {}),
+                "1-Arah": ({1: 68.0, 2: -15.0, 3: -118.0}, (1.25, 5.18), (3.02, 4.65), {}),
+                "Backscatter": ({1: 45.0, 2: -45.0, 3: -135.0}, (2.15, 5.75), (3.02, 4.65), {}),
+            },
+        ),
+        (
+            "eval2d_t01_prime_settled_2d_trilateration_map",
+            "T01' = 1,50 m A2 (Settled)",
+            "Titik aman settled asimetris (1,761; 5,239) | Data 874/1321/333 bacaan",
+            "VALID_PROVISIONAL",
+            "#0369a1",
+            {
+                "A2Cal": ({1: 38.0, 2: -45.0, 3: -140.0}, (1.76, 5.90), (1.08, 4.58), {}),
+                "1-Arah": ({1: 28.0, 2: -75.0, 3: -115.0}, (1.76, 5.92), (3.02, 4.55), {}),
+                "Backscatter": ({1: 45.0, 2: 0.0, 3: -135.0}, (2.48, 5.60), (3.02, 4.52), {2: (1.58, 6.08)}),
+            },
+        ),
+    ]
+    for res, (stem, tname, sub, btxt, bbg, per_model_cfg) in zip(eval2d_res, pt_specs):
+        for mkey in model_order:
+            slug = MODEL_2D_META[mkey]["slug"]
+            c_angs, gt_off, est_off, clamp_offs = per_model_cfg[mkey]
+            p = CHARTS_STAGE2_PER_MODEL_DIR / f"{stem}_{slug}.png"
+            plot_single_point_2d_trilateration_single_model(
+                res=res,
+                a2_ols=a2_ols,
+                mkey=mkey,
+                title_name=tname,
+                subtitle=sub,
+                badge_text=btxt,
+                badge_bg=bbg,
+                circle_label_angles=c_angs,
+                gt_offset=gt_off,
+                est_offset=est_off,
+                clamp_offsets=clamp_offs,
+                out_path=p,
+            )
+            out.append(p)
+
+    for mkey in model_order:
+        slug = MODEL_2D_META[mkey]["slug"]
+        p = CHARTS_STAGE2_PER_MODEL_DIR / f"eval2d_provisional_2d_vector_map_{slug}.png"
+        plot_eval2d_vector_map_single_model(eval2d_res, mkey, a2_ols, p)
+        out.append(p)
+
+    for mkey in model_order:
+        slug = MODEL_2D_META[mkey]["slug"]
+        p = CHARTS_STAGE2_PER_MODEL_DIR / f"eval2d_provisional_error_comparison_{slug}.png"
+        plot_eval2d_error_bars_single_model(eval2d_res, mkey, p)
+        out.append(p)
+
+    a1_sub = "Evaluasi inversi jarak 1D (in-sample) pada 11 titik F1.00–F3.50 (Yaw 0° pra-kunci)"
+    a2_sub = "Evaluasi inversi jarak 1D (in-sample) pada 6 titik terkunci A2-facing (Δh = 1,25 m)"
+    for ant_name, port, d_list, tm_list, ols_res, sub, btxt, bbg in [
+        ("Antena 1", 1, a1_d, a1_tm, a1_ols_all, a1_sub, "PRE_LOCK_CONTROL", "#475569"),
+        ("Antena 2", 2, a2_d, a2_tm, a2_ols, a2_sub, "VALID_LOCKED", COLOR_OK),
+    ]:
+        prefix = f"a{port}"
+        for mkey in model_order:
+            slug = MODEL_2D_META[mkey]["slug"]
+            p = CHARTS_STAGE2_PER_MODEL_DIR / f"{prefix}_1d_distance_prediction_test_{slug}.png"
+            plot_antenna_1d_prediction_single_model(
+                antenna_name=ant_name,
+                port=port,
+                d_xy_all=d_list,
+                tm_all=tm_list,
+                ols_all=ols_res,
+                mkey=mkey,
+                subtitle=sub,
+                badge_text=btxt,
+                badge_bg=bbg,
+                out_path=p,
+            )
+            out.append(p)
+
+    a1_reg_sub = "Orientasi Yaw 0° Utara (pra-kunci) | Analisis per-model pada 11 titik F1.00–F3.50"
+    a2_reg_sub = "Orientasi terkunci menghadap A2 (6 titik, 1,00–3,00 m) | Analisis per-model"
+    for ant_name, port, d_list, tm_list, ols_res, ols_c, c_set, c_dxy, sub, btxt, bbg in [
+        ("Antena 1", 1, a1_d, a1_tm, a1_ols_all, a1_ols_core, core_set, None, a1_reg_sub, "PRE_LOCK_CONTROL", "#475569"),
+        ("Antena 2", 2, a2_d, a2_tm, a2_ols, None, None, 3.00, a2_reg_sub, "VALID_LOCKED", COLOR_OK),
+    ]:
+        prefix = f"a{port}"
+        for mkey in model_order:
+            slug = MODEL_2D_META[mkey]["slug"]
+            p = CHARTS_STAGE2_PER_MODEL_DIR / f"{prefix}_ldpl_3d_regression_{slug}.png"
+            plot_antenna_ldpl_regression_single_model(
+                antenna_name=ant_name,
+                port=port,
+                d_xy_all=d_list,
+                tm_all=tm_list,
+                ols_all=ols_res,
+                ols_core=ols_c,
+                core_distances=c_set,
+                mkey=mkey,
+                subtitle=sub,
+                badge_text=btxt,
+                badge_bg=bbg,
+                out_path=p,
+                censor_dxy=c_dxy,
+            )
+            out.append(p)
+
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -2255,7 +3712,12 @@ def generate_stage1_per_port(rows_dec2_all: list, rows_dec2_t05: list, rows_dec3
 # ---------------------------------------------------------------------------
 # Main Orchestration & Parity Verification
 # ---------------------------------------------------------------------------
-def run_stage2(verify_stats: bool, per_port_only: bool = False) -> list[Path]:
+def run_stage2(
+    verify_stats: bool,
+    per_port_only: bool = False,
+    per_test_point_only: bool = False,
+    per_model_only: bool = False,
+) -> list[Path]:
     csv_path = DATASETS_DIR / "raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_tag05_part.csv"
     rows = load_csv_rows(csv_path, ts_col="received_at_wita", epc_filter=TAG05_EPC)
 
@@ -2304,6 +3766,10 @@ def run_stage2(verify_stats: bool, per_port_only: bool = False) -> list[Path]:
 
     if per_port_only:
         return generate_stage2_per_port(rows)
+    if per_test_point_only:
+        return generate_stage2_per_test_point(eval2d_res, a2_ols)
+    if per_model_only:
+        return generate_stage2_per_model(a1_d, a1_tm, a1_ols_all, a1_ols_core, core_set, a2_d, a2_tm, a2_ols, eval2d_res)
 
     generated: list[Path] = []
     # 1. Full session timeline
@@ -2525,6 +3991,8 @@ def run_stage2(verify_stats: bool, per_port_only: bool = False) -> list[Path]:
     generated.append(p)
 
     generated.extend(generate_stage2_per_port(rows))
+    generated.extend(generate_stage2_per_test_point(eval2d_res, a2_ols))
+    generated.extend(generate_stage2_per_model(a1_d, a1_tm, a1_ols_all, a1_ols_core, core_set, a2_d, a2_tm, a2_ols, eval2d_res))
     return generated
 
 
@@ -2587,19 +4055,28 @@ def run_stage1(verify_stats: bool, per_port_only: bool = False) -> list[Path]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate separated 1-chart-per-topic & per-port PNGs for Setup v2.")
+    parser = argparse.ArgumentParser(description="Generate separated 1-chart-per-topic, per-port, per-test-point & per-model PNGs for Setup v2.")
     parser.add_argument("--stage1-only", action="store_true", help="Only generate Stage 1 analytical charts (6 + 18 PNGs).")
-    parser.add_argument("--stage2-only", action="store_true", help="Only generate Stage 2 Day-1 charts (17 + 9 PNGs).")
+    parser.add_argument("--stage2-only", action="store_true", help="Only generate Stage 2 Day-1 charts (17 + 9 + 5 + 33 PNGs).")
     parser.add_argument("--per-port-only", action="store_true", help="Only generate the 27 per-port charts (18 Stage 1 + 9 Stage 2).")
+    parser.add_argument("--per-test-point-only", action="store_true", help="Only generate the 5 per-test-point 2D prediction charts.")
+    parser.add_argument("--per-model-only", action="store_true", help="Only generate the 33 model-separated charts.")
     parser.add_argument("--verify-stats", action="store_true", help="Print and assert numerical parity against reports.")
     args = parser.parse_args()
 
     configure_mpl()
     outputs: list[Path] = []
-    if not args.stage2_only:
+    if not args.stage2_only and not args.per_test_point_only and not args.per_model_only:
         outputs.extend(run_stage1(verify_stats=args.verify_stats, per_port_only=args.per_port_only))
     if not args.stage1_only:
-        outputs.extend(run_stage2(verify_stats=args.verify_stats, per_port_only=args.per_port_only))
+        outputs.extend(
+            run_stage2(
+                verify_stats=args.verify_stats,
+                per_port_only=args.per_port_only,
+                per_test_point_only=args.per_test_point_only,
+                per_model_only=args.per_model_only,
+            )
+        )
 
     print(f"Generated {len(outputs)} separated PNG charts:")
     for out in outputs:
