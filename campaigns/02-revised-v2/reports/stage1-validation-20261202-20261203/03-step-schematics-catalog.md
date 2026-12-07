@@ -70,4 +70,4 @@ Dokumen ini menyajikan ilustrasi skematik rekayasa 2D resolusi tinggi untuk **se
 ![Langkah 18: Uji Sudut Terakhir U03 Geser Masuk 10-15 cm](../../charts/stage1-steps/ilustrasi_langkah_18_20261203_u03_geser_masuk_10_15cm_lulus.png)
 
 ---
-Sebelumnya: [`02-steel-part-breakthrough-and-stage1-pass.md`](02-steel-part-breakthrough-and-stage1-pass.md) | Indeks: [`README.md`](README.md)
+Sebelumnya: [`02-steel-part-breakthrough-and-stage1-pass.md`](02-steel-part-breakthrough-and-stage1-pass.md) | Lanjut ke: [`04-per-port-charts-catalog.md`](04-per-port-charts-catalog.md) | Indeks: [`README.md`](README.md)
