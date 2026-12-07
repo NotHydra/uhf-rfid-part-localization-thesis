@@ -37,6 +37,9 @@ Menjelang penutupan bengkel `17:00 WITA`, kalibrasi ulang `A3`/`A1` dijadwalkan 
 
 ![Perbandingan Galat Euklidean 2D Provisional A2Cal vs Dual Baseline](../../charts/stage2-day1/eval2d_provisional_error_comparison.png)
 
+- Katalog versi **`1 titik uji = 1 chart`** (lingkaran jarak $\hat{d}_{xy,i}$ `A2Cal`, vektor galat ketiga model, & kartu telemetri lengkap untuk seluruh `5` jendela uji): [`02c-day1-per-point-2d-charts-catalog.md`](02c-day1-per-point-2d-charts-catalog.md).
+- Katalog versi **`1 model = 1 chart`** (`Terkalibrasi`, `Baseline 1-Arah n = 2,0`, & `Backscatter γ = 4,0` dipisah masing-masing menjadi grafik tersendiri untuk peta 2D per-titik, vektor agregat, galat bar, serta kurva 1D `A1`/`A2`, `33` PNG): [`02d-day1-per-model-charts-catalog.md`](02d-day1-per-model-charts-catalog.md).
+
 > [!NOTE]
 > **Catatan Rekonsiliasi Data *Settled* vs. *Mid-Stream* Lapangan (`4 Des 2026`)**:
 > 1. **`T05` Awal `25 dtk` vs. *Settled* `125 dtk`**: Pengecekan *live* `25 dtk` terakhir saat *streaming* (`16:45:35 WITA`) sempat menunjukkan galat `0,01 m` (FS) / `0,07 m` (`A2Cal`), lalu konvergen ke **`0,22 m` (`A2Cal`)** vs. `0,03 m` (FS) pada jendela *settled* penuh `803/803/803` (`16:44:30–16:46:35 WITA`). Model `n = 2,0` tampak sangat dekat di `T05` semata-mata karena simetri geometris tepat di tengah segitiga (`d₁ = d₂ = d₃`), sedangkan pada titik asimetris **`T01'`**, `A2Cal` memangkas galat **`-41%`** (`0,49 m → 0,29 m`).
@@ -65,4 +68,4 @@ Menjelang penutupan bengkel `17:00 WITA`, kalibrasi ulang `A3`/`A1` dijadwalkan 
 4. **Pengambilan Foto Fisik (`Gap 0 Foto`), Ekspor CSV, Backup DB, & Sinkronisasi TA**: Ambil foto `.jpg` tripod, `33` marka lantai, *part* baja `z_tag ≈ 0,20 m` menghadap `A2`, dan grid `U01–U09` ke [`photos/README.md`](../../photos/README.md); ekspor CSV Hari-2 (termasuk `phase_angle` & `frequency_mhz`), lengkapi `stage2-1d-ldpl/` & `stage2-2d-evaluation/`, jalankan `verify_field_docs.py`, ambil *backup* PostgreSQL via `traceability-postgres`, lalu jalankan sinkronisasi tertunda pada `2026-tugas-akhir/proposal/`.
 
 ---
-Kembali ke: [Subbab 1 — Diagnostik Orientasi & A2 Terkunci](01-day1-orientation-diagnostics-and-a2-lock.md) | Lanjut ke: [Subbab 2b — Katalog Grafik Per-Port Hari-1](02b-day1-per-port-charts-catalog.md) | [Hub Laporan Tahap 2A](README.md)
+Kembali ke: [Subbab 1 — Diagnostik Orientasi & A2 Terkunci](01-day1-orientation-diagnostics-and-a2-lock.md) | Lanjut ke: [Subbab 2b — Katalog Grafik Per-Port Hari-1](02b-day1-per-port-charts-catalog.md) · [Subbab 2c — Katalog Grafik Per-Titik 2D](02c-day1-per-point-2d-charts-catalog.md) · [Subbab 2d — Katalog Grafik Per-Model](02d-day1-per-model-charts-catalog.md) | [Hub Laporan Tahap 2A](README.md)
