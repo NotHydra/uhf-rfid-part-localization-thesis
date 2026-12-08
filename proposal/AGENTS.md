@@ -7,7 +7,7 @@
 ## Ownership
 
 - Own the modular front matter, navigation indices, 20 subchapter Markdown files, and bibliography in `proposal/`:
-  - Front Matter & Navigation Indices: [`LEMBAR_PERSETUJUAN.md`](LEMBAR_PERSETUJUAN.md), [`KATA_PENGANTAR.md`](KATA_PENGANTAR.md), [`ABSTRAK.md`](ABSTRAK.md), [`ABSTRACT.md`](ABSTRACT.md), [`DAFTAR_ISI.md`](DAFTAR_ISI.md), [`DAFTAR_GAMBAR.md`](DAFTAR_GAMBAR.md), [`DAFTAR_TABEL.md`](DAFTAR_TABEL.md), [`DAFTAR_NOTASI.md`](DAFTAR_NOTASI.md), [`BAB_1.md`](BAB_1.md), [`BAB_2.md`](BAB_2.md), [`BAB_3.md`](BAB_3.md)
+  - Front Matter & Navigation Indices: [`PERNYATAAN_ORISINALITAS.md`](PERNYATAAN_ORISINALITAS.md), [`PERNYATAAN_PUBLIKASI.md`](PERNYATAAN_PUBLIKASI.md), [`LEMBAR_PENGESAHAN.md`](LEMBAR_PENGESAHAN.md), [`LEMBAR_PERSETUJUAN.md`](LEMBAR_PERSETUJUAN.md), [`KATA_PENGANTAR.md`](KATA_PENGANTAR.md), [`ABSTRAK.md`](ABSTRAK.md), [`ABSTRACT.md`](ABSTRACT.md), [`DAFTAR_ISI.md`](DAFTAR_ISI.md), [`DAFTAR_GAMBAR.md`](DAFTAR_GAMBAR.md), [`DAFTAR_TABEL.md`](DAFTAR_TABEL.md), [`DAFTAR_NOTASI.md`](DAFTAR_NOTASI.md), [`BAB_1.md`](BAB_1.md), [`BAB_2.md`](BAB_2.md), [`BAB_3.md`](BAB_3.md)
   - Bab I Pendahuluan (8 subchapters): [`1.1_Latar_Belakang.md`](1.1_Latar_Belakang.md), [`1.2_Rumusan_Masalah.md`](1.2_Rumusan_Masalah.md), [`1.3_Tujuan.md`](1.3_Tujuan.md), [`1.4_Batasan_Proyek.md`](1.4_Batasan_Proyek.md), [`1.5_Urgensi.md`](1.5_Urgensi.md), [`1.6_Relevansi_dengan_Industri_atau_Akademik.md`](1.6_Relevansi_dengan_Industri_atau_Akademik.md), [`1.7_Kerangka_Penelitian.md`](1.7_Kerangka_Penelitian.md), [`1.8_Mitra.md`](1.8_Mitra.md)
   - Bab II Tinjauan Pustaka (6 subchapters): [`2.1_Penelitian_Terdahulu.md`](2.1_Penelitian_Terdahulu.md), [`2.2_Teknologi_UHF_RFID.md`](2.2_Teknologi_UHF_RFID.md), [`2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md`](2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md), [`2.4_Objek_dan_Lingkungan_Lokalisasi.md`](2.4_Objek_dan_Lingkungan_Lokalisasi.md), [`2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md`](2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md), [`2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md`](2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md)
   - Bab III Metodologi Penelitian (6 subchapters): [`3.1_Garis_Besar_Proyek.md`](3.1_Garis_Besar_Proyek.md), [`3.2_Diagram_Alir_atau_Flowchart.md`](3.2_Diagram_Alir_atau_Flowchart.md), [`3.3_Prosedur.md`](3.3_Prosedur.md), [`3.4_Desain.md`](3.4_Desain.md), [`3.5_Sumber_Daya.md`](3.5_Sumber_Daya.md), [`3.6_Rencana_Jadwal.md`](3.6_Rencana_Jadwal.md)
@@ -27,11 +27,12 @@
    - Maintain the exact 20 modular subchapter files across Bab I (`1.1`–`1.8`), Bab II (`2.1`–`2.6`), and Bab III (`3.1`–`3.6`) along with chapter index files (`BAB_1.md`, `BAB_2.md`, `BAB_3.md`) and front-matter indices (`DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, `DAFTAR_TABEL.md`, `DAFTAR_NOTASI.md`).
    - Whenever equations, figures, tables, or section headings change in any subchapter, synchronize `ABSTRAK.md`, `ABSTRACT.md`, `DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, `DAFTAR_TABEL.md`, `DAFTAR_NOTASI.md`, and `DAFTAR_PUSTAKA.md`.
 
-3. **Front Matter Contracts (`LEMBAR_PERSETUJUAN.md`, `ABSTRAK.md`, `ABSTRACT.md`)**:
+3. **Front Matter Contracts (`PERNYATAAN_ORISINALITAS.md`, `PERNYATAAN_PUBLIKASI.md`, `LEMBAR_PENGESAHAN.md`, `LEMBAR_PERSETUJUAN.md`, `ABSTRAK.md`, `ABSTRACT.md`)**:
    - Title: `"Rancang Bangun Sistem Lokalisasi Part Alat Berat Berbasis UHF RFID Menggunakan Trilaterasi dan Model Log-Distance Path Loss pada Area Pre-Machining PT Komatsu Remanufacturing Asia"`.
-   - Author: `Rizky Irswanda Ramadhana`, NIM `11231089`, Study Program `Informatika`, Department `Jurusan Sains, Teknologi Pangan, dan Kemaritiman`, `Institut Teknologi Kalimantan`.
+   - Author: `Rizky Irswanda Ramadhana`, NIM `11231089`, Study Program `Informatika` (`S-1 Informatika`), Department `Jurusan Teknik Elektro, Informatika, dan Bisnis`, Faculty `Fakultas Sains dan Teknologi Informasi`, `Institut Teknologi Kalimantan`.
    - Approval place/date: `Balikpapan, 15 September 2026`.
-   - Advisors: Primary Advisor `Boby Mugi Pratama, S.Si., M.Han.`; Secondary Advisor `Adi Mahmud Jaya Marindra, S.T., M.Eng., Ph.D.`.
+   - Advisors: Primary Advisor `Boby Mugi Pratama, S.Si., M.Han.` (`[REDACTED-NIP]`); Secondary Advisor `Adi Mahmud Jaya Marindra, S.T., M.Eng., Ph.D.` (`[REDACTED-NIP]`).
+   - Examiners (`LEMBAR_PENGESAHAN.md`): Penguji I `Aninditya Anggari Nuryono, S.T., M.Eng.`; Penguji II `Bima Prihasto, S.Si., M.Si., Ph.D.`.
    - Keywords: `UHF RFID, RSSI, lokalisasi part, trilaterasi, Log-Distance Path Loss` (Indonesian) and `UHF RFID, RSSI, part localization, trilateration, Log-Distance Path Loss` (English).
 
 4. **Bab I Contracts (`1.1_Latar_Belakang.md` – `1.8_Mitra.md`)**:
