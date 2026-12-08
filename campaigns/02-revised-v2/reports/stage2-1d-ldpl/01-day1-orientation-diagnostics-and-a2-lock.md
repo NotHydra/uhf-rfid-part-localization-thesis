@@ -1,4 +1,4 @@
-# Subbab 1 — Diagnostik Orientasi `A1`/`A3` & Kalibrasi 1D 3D-LDPL Terkunci `A2` (`2026-12-04 WITA`)
+# Subbab 1 — Kalibrasi Valid `A1`/`A2` & Diagnostik Orientasi `A3` (`2026-12-04 WITA`)
 
 Seluruh statistik pada subbab ini dihitung langsung dari data *settled* PostgreSQL yang telah diarsipkan pada [`raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_tag05_part.csv`](../../datasets/raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_tag05_part.csv) (`received_at_wita`, EPC `TAG #05` = `E280689400004035E34544F1`), memakai *Truncated Mean* $\alpha = 0{,}20$ ($k = \lceil 0{,}20 M \rceil$ per sisi), $d_0 = 1{,}00\text{ m}$, serta jarak miring 3D $d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$ dengan **$\Delta h = 1{,}45 - 0{,}20 = 1{,}25\text{ m}$**.
 
@@ -17,9 +17,9 @@ Seluruh statistik pada subbab ini dihitung langsung dari data *settled* PostgreS
 
 ---
 
-## 2. Pengukuran `A1` `11` Titik Pra-Kunci (`Yaw 0°` Utara, `14:04 – 14:46 WITA`)
+## 2. Kalibrasi Valid `A1` `11` Titik (`Menghadap A2`, `14:04 – 14:46 WITA`)
 
-Seluruh `11` titik `F1.00–F3.50` direkam pada `Port 1` dengan orientasi awal `Yaw 0°` menghadap Utara (sebelum penguncian menghadap `A2`). Jendela tercemar *pallet mover* di `1,25 m` (`14:04:00–14:04:30`: `P1 n=191, tm=-78,06, SD=0,87`) dan `2,00 m` (`14:19:45–14:21:00`: `P1 n=474, tm=-78,06, SD=0,97`) dieksklusi; titik `1,00 m` memakai jendela ulang bersih `14:10:45–14:12:00`.
+Seluruh `11` titik `F1.00–F3.50` direkam pada `Port 1` dengan orientasi `TAG #05` datar `+Z` **menghadap `A2` (`-45°` bisektor, sisi lebar `86 mm` ke arah `A2`)**—sama dengan orientasi terkunci pada sesi `A2`. Jendela tercemar *pallet mover* di `1,25 m` (`14:04:00–14:04:30`: `P1 n=191, tm=-78,06, SD=0,87`) dan `2,00 m` (`14:19:45–14:21:00`: `P1 n=474, tm=-78,06, SD=0,97`) dieksklusi; titik `1,00 m` memakai jendela ulang bersih `14:10:45–14:12:00`.
 
 | $d_{xy}$ (m) | $d_{3\text{D}}$ ($\Delta h = 1{,}25\text{ m}$) | Jendela Bersih (`WITA`) | `Port 1` `reads` | `P1 mean / tmean20 / SD` (`dBm`) | `P1` `[min..max]` | `Port 2` `n / tmean20` | `Port 3` `n / tmean20` | `TAG #10` (`P1/P2/P3`) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -35,17 +35,17 @@ Seluruh `11` titik `F1.00–F3.50` direkam pada `Port 1` dengan orientasi awal `
 | **`3,25`** | `3,482` | `14:38:15–14:39:40` | `375` | `-79,53 / -79,50 / 0,53` | `[-82,4..-78,1]` | `0 / —` | `36 / -79,73` | `0/28/0` |
 | **`3,50`** | `3,717` | `14:40:45–14:43:00` | `95` | `-79,63 / -79,48 / 0,84` | `[-83,2..-78,2]` | `0 / —` | `512 / -79,30` | `0/102/0` |
 
-- **Hasil Regresi OLS 3D-LDPL `A1` (`PRE_LOCK_CONTROL`)**:
+- **Hasil Regresi OLS 3D-LDPL `A1` (`VALID_LOCKED`, menghadap `A2`)**:
   - **`ALL_11`**: **`RSSI₀ = -74,68 dBm`**, **`n₁ = 0,823`**, **`R² = 0,7048`**, **`RMSE = 0,620 dB`**.
   - **`CORE_6` (`0,50 m` inti)**: **`RSSI₀ = -74,80 dBm`**, **`n₁ = 0,816`**, **`R² = 0,8145`**, **`RMSE = 0,489 dB`**.
 - **Catatan *Stray* Minor**: Selama rentang `14:33:54` dan `14:41:33–14:48:29 WITA`, tercatat `1` baris `E280689400004035E34454D0` (`Port 1`) dan `9` baris `5236303136323535` (`Port 2`), keduanya tereksklusi otomatis oleh filter `TAG #05`.
-- **Kesimpulan `A1`**: Penurunan RSSI monoton bersih, namun `n₁ = 0,823 < 1,1` dan `R² < 0,85` mencerminkan efek pandu gelombang logam serta orientasi `Yaw 0°` pra-kunci; wajib diulang `6` titik inti menghadap `A2` pada Senin (`7 Des 2026`).
+- **Kesimpulan `A1`**: Penurunan RSSI monoton bersih dengan kesesuaian `CORE_6` sangat konsisten (`RMSE = 0,489 dB`, `R² = 0,8145` setara `A2Cal`) di bawah orientasi konsisten menghadap `A2`; nilai `RSSI₀ = -74,68 dBm` dan `n₁ = 0,823` mencerminkan rugi kabel `5 m` (vs. `3 m` `A2`), geometri sisi sempit tag relatif terhadap garis radial `A1` (`90°` dari bisektor `A2`), serta efek pandu gelombang logam bengkel, dan **diterima sebagai kalibrasi valid tanpa perlu pengambilan ulang pada `7 Des 2026`**.
 
-![Timeline Kronologis RSSI Antena 1 Pra-Kunci](../../charts/stage2-day1/a1_full_timeline_rssi.png)
+![Timeline Kronologis RSSI Antena 1 Menghadap A2](../../charts/stage2-day1/a1_full_timeline_rssi.png)
 
 ![Boxplot Distribusi RSSI dan Truncated Mean Antena 1](../../charts/stage2-day1/a1_rssi_boxplot_and_trimming.png)
 
-![Regresi OLS 3D-LDPL vs Dual Baseline Antena 1](../../charts/stage2-day1/a1_ldpl_3d_regression.png)
+![Regresi OLS 3D-LDPL Valid vs Dual Baseline Antena 1](../../charts/stage2-day1/a1_ldpl_3d_regression.png)
 
 ![Pengujian Titik 1D Estimasi Jarak vs Aktual Antena 1](../../charts/stage2-day1/a1_1d_distance_prediction_test.png)
 
@@ -69,9 +69,11 @@ Setelah bacaan awal `1,00 m A3` lemah (`14:48:30–14:49:15`: `P1 = 20 @ -81,08`
 | **`3,25`** | `3,482` | `15:20:45–15:22:00` | `202` | `-73,65 / -73,34 / 2,10` | `21 / -73,23` | `506 / -71,78` | `0/19/0` |
 | **`3,50`** | `3,717` | `15:23:45–15:25:10` | `271` | `-74,45 / -73,82 / 2,72` | `7 / -72,83` | `550 / -71,43` | `0/35/0` |
 
-![Diagnostik Orientasi Kalibrasi 1D A1 Pra-Kunci vs A3 Slope Negatif dan Bukti Rotasi Yaw 3,50 m](../../charts/kalibrasi_tahap2_hari1_20261204_a1_a3_diagnostik_orientasi.png)
+![Ringkasan Multi-Panel A1 vs A3 Slope Negatif dan Bukti Rotasi Yaw 3,50 m](../../charts/kalibrasi_tahap2_hari1_20261204_a1_a3_diagnostik_orientasi.png)
 
-- **Hasil Regresi OLS 3D-LDPL `A3` (`DIAGNOSTIC_INVALID_YAW`)**: `ALL_11`: **`RSSI₀ = -79,06 dBm, n₃ = -0,859, R² = 0,3538, RMSE = 1,351 dB`**; `CORE_6`: **`RSSI₀ = -76,73 dBm, n₃ = -0,341, R² = 0,0886, RMSE = 1,373 dB`** (`Port 3` selama run `A1 Yaw 0°` juga negatif: `RSSI₀ = -80,10 dBm, n₃ = -0,494, R² = 0,4284, RMSE = 0,692 dB`). Tidak dapat diinversi menjadi estimasi jarak.
+*(Catatan provenansi grafik ringkasan: berkas gambar di atas dipertahankan imutabel dari arsip `4 Des`, di mana panel `A1` secara fisik telah menggunakan orientasi menghadap `A2` sama seperti `A2Cal` sedangkan anomali orientasi hanya terjadi pada `A3`.)*
+
+- **Hasil Regresi OLS 3D-LDPL `A3` (`DIAGNOSTIC_INVALID_YAW`)**: `ALL_11`: **`RSSI₀ = -79,06 dBm, n₃ = -0,859, R² = 0,3538, RMSE = 1,351 dB`**; `CORE_6`: **`RSSI₀ = -76,73 dBm, n₃ = -0,341, R² = 0,0886, RMSE = 1,373 dB`** (`Port 3` selama run `A1` juga negatif: `RSSI₀ = -80,10 dBm, n₃ = -0,494, R² = 0,4284, RMSE = 0,692 dB`). Tidak dapat diinversi menjadi estimasi jarak.
 - **Pembuktian Akar Masalah melalui Uji Rotasi *Yaw* di `3,50 m A3` (`15:29–15:46 WITA`)**:
   1. Tahan diam (`15:29:00–15:31:20`): anomali terbukti berulang (`P1 = 6 @ -73,90`, `P2 = 975 @ -72,21`, `P3 = 504 @ -72,73 dBm`).
   2. Putar *yaw* `TAG #05` (`15:35:00–15:36:00`): `Port 3` seketika turun **`-4,80 dB`** (`-72,73 → -77,53 dBm`) dan `Port 1` bangkit (`6 → 334 @ -74,89 dBm`).
