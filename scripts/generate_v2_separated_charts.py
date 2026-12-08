@@ -351,7 +351,7 @@ def plot_stage2_full_session_timeline(rows: list, out_path: Path) -> None:
 
     phases = [
         ("2026-12-04 13:45:48", "2026-12-04 14:02:00", "Bring-up &\nMover", "#e9ecef"),
-        ("2026-12-04 14:03:30", "2026-12-04 14:43:30", "A1: 11 Titik\n(Yaw 0° Pra-Kunci)", "#dbeafe"),
+        ("2026-12-04 14:03:30", "2026-12-04 14:43:30", "A1: 11 Titik\n(A2-Facing VALID)", "#dbeafe"),
         ("2026-12-04 14:48:00", "2026-12-04 15:25:30", "A3: 11 Titik\n(Yaw Ad-hoc / Negatif)", "#dcfce7"),
         ("2026-12-04 15:29:00", "2026-12-04 15:46:30", "Uji Yaw\n3,50 m A3", "#fef3c7"),
         ("2026-12-04 16:04:00", "2026-12-04 16:07:00", "Kunci\nT05", "#ede9fe"),
@@ -2776,10 +2776,10 @@ def generate_stage2_per_model(
         plot_eval2d_error_bars_single_model(eval2d_res, mkey, p)
         out.append(p)
 
-    a1_sub = "Evaluasi inversi jarak 1D (in-sample) pada 11 titik F1.00–F3.50 (Yaw 0° pra-kunci)"
+    a1_sub = "Evaluasi inversi jarak 1D (in-sample) pada 11 titik F1.00–F3.50 (menghadap A2, Δh = 1,25 m)"
     a2_sub = "Evaluasi inversi jarak 1D (in-sample) pada 6 titik terkunci A2-facing (Δh = 1,25 m)"
     for ant_name, port, d_list, tm_list, ols_res, sub, btxt, bbg in [
-        ("Antena 1", 1, a1_d, a1_tm, a1_ols_all, a1_sub, "PRE_LOCK_CONTROL", "#475569"),
+        ("Antena 1", 1, a1_d, a1_tm, a1_ols_all, a1_sub, "VALID_LOCKED", COLOR_OK),
         ("Antena 2", 2, a2_d, a2_tm, a2_ols, a2_sub, "VALID_LOCKED", COLOR_OK),
     ]:
         prefix = f"a{port}"
@@ -2800,10 +2800,10 @@ def generate_stage2_per_model(
             )
             out.append(p)
 
-    a1_reg_sub = "Orientasi Yaw 0° Utara (pra-kunci) | Analisis per-model pada 11 titik F1.00–F3.50"
+    a1_reg_sub = "Orientasi terkunci menghadap A2 (11 titik, 1,00–3,50 m) | Analisis per-model"
     a2_reg_sub = "Orientasi terkunci menghadap A2 (6 titik, 1,00–3,00 m) | Analisis per-model"
     for ant_name, port, d_list, tm_list, ols_res, ols_c, c_set, c_dxy, sub, btxt, bbg in [
-        ("Antena 1", 1, a1_d, a1_tm, a1_ols_all, a1_ols_core, core_set, None, a1_reg_sub, "PRE_LOCK_CONTROL", "#475569"),
+        ("Antena 1", 1, a1_d, a1_tm, a1_ols_all, a1_ols_core, core_set, None, a1_reg_sub, "VALID_LOCKED", COLOR_OK),
         ("Antena 2", 2, a2_d, a2_tm, a2_ols, None, None, 3.00, a2_reg_sub, "VALID_LOCKED", COLOR_OK),
     ]:
         prefix = f"a{port}"
@@ -3472,7 +3472,7 @@ def generate_stage2_per_port(rows: list) -> list[Path]:
     out: list[Path] = []
     full_phases = [
         ("2026-12-04 13:45:48", "2026-12-04 14:02:00", "Bring-up &\nMover", "#e9ecef"),
-        ("2026-12-04 14:03:30", "2026-12-04 14:43:30", "A1: 11 Titik\n(Pra-Kunci)", "#dbeafe"),
+        ("2026-12-04 14:03:30", "2026-12-04 14:43:30", "A1: 11 Titik\n(A2-Facing)", "#dbeafe"),
         ("2026-12-04 14:48:00", "2026-12-04 15:25:30", "A3: 11 Titik\n(Yaw Ad-hoc)", "#dcfce7"),
         ("2026-12-04 15:29:00", "2026-12-04 15:46:30", "Uji Yaw\n3,50 m", "#fef3c7"),
         ("2026-12-04 16:04:00", "2026-12-04 16:07:00", "Kunci\nT05", "#ede9fe"),
@@ -3791,9 +3791,9 @@ def run_stage2(
             ("+Mover\n1,25 m", "2026-12-04 14:04:00", "2026-12-04 14:04:30", "#fecaca"),
             ("+Mover\n2,00 m", "2026-12-04 14:19:45", "2026-12-04 14:21:00", "#fecaca"),
         ],
-        subtitle="11 titik F1.00–F3.50 (Yaw 0° Utara pra-kunci) + 3 jendela pallet mover dieksklusi | Δh = 1,25 m",
-        badge_text="PRE_LOCK_CONTROL",
-        badge_bg="#475569",
+        subtitle="11 titik F1.00–F3.50 (menghadap A2, -45° bisektor) + 3 jendela pallet mover dieksklusi | Δh = 1,25 m",
+        badge_text="VALID_LOCKED",
+        badge_bg=COLOR_OK,
         out_path=p,
         ymin=-84.0,
         ymax=-65.8,
@@ -3809,9 +3809,9 @@ def run_stage2(
         port=1,
         antenna_name="Antena 1",
         segments=a1_box_segs,
-        subtitle="Kontrol pallet mover (SD 1,77 dB) vs. 11 titik bersih F1.00–F3.50 (Yaw 0° pra-kunci, Δh = 1,25 m)",
-        badge_text="PRE_LOCK_CONTROL",
-        badge_bg="#475569",
+        subtitle="Kontrol pallet mover (SD 1,77 dB) vs. 11 titik bersih F1.00–F3.50 (menghadap A2, Δh = 1,25 m)",
+        badge_text="VALID_LOCKED",
+        badge_bg=COLOR_OK,
         out_path=p,
     )
     generated.append(p)
@@ -3825,9 +3825,9 @@ def run_stage2(
         ols_all=a1_ols_all,
         ols_core=a1_ols_core,
         core_distances=core_set,
-        subtitle="Orientasi Yaw 0° Utara (pra-kunci) | Penurunan monoton bersih namun n₁ = 0,823 < 1,1; wajib ulang menghadap A2",
-        badge_text="PRE_LOCK_CONTROL",
-        badge_bg="#475569",
+        subtitle="Orientasi terkunci menghadap A2 (11 titik, 1,00–3,50 m) | CORE_6: n₁ = 0,816, R² = 0,8145, RMSE = 0,489 dB",
+        badge_text="VALID_LOCKED",
+        badge_bg=COLOR_OK,
         out_path=p,
     )
     generated.append(p)
@@ -3839,9 +3839,9 @@ def run_stage2(
         d_xy_all=a1_d,
         tm_all=a1_tm,
         ols_all=a1_ols_all,
-        subtitle="Evaluasi inversi jarak 1D (in-sample) pada 11 titik F1.00–F3.50 (Yaw 0° pra-kunci) vs. dual baseline",
-        badge_text="PRE_LOCK_CONTROL",
-        badge_bg="#475569",
+        subtitle="Evaluasi inversi jarak 1D (in-sample) pada 11 titik F1.00–F3.50 (menghadap A2) vs. dual baseline",
+        badge_text="VALID_LOCKED",
+        badge_bg=COLOR_OK,
         out_path=p,
     )
     generated.append(p)
