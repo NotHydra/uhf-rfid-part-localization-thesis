@@ -59,7 +59,7 @@ globs: "proposal/**/*.md"
 
 3. **Canonical Hardware & Carrier Nomenclature**:
    - Fixed UHF RFID reader: **Chainway URA4** running Android 13 (never append the synthetic suffix `(A13)`).
-   - Directional reader antennas: **3 unit antena direksional Ant-RC05** (5 dBi RHCP, $902\text{--}928\text{ MHz}$) connected via **5 m coaxial feeder cables** ($L_{\text{cable}} = 5\text{ m}$ each).
+   - Directional reader antennas: **3 unit antena direksional Ant-RC05** (5 dBi RHCP, $902\text{--}928\text{ MHz}$) mounted on portable tripods ($z_{\text{ant}} = 1{,}45\text{ m}$, $30^\circ$ downtilt) connected via **$5{,}00\text{ m}$ coaxial feeder cables on Ports 1 and 3** and a **$3{,}00\text{ m}$ coaxial feeder cable on Port 2** (attenuation difference absorbed by independent per-antenna LDPL calibration).
    - Handheld registration device: **Zebra TC21** paired via BLE with **Chainway R6** UHF RFID sled (used strictly for initial *part* registration and *tag* linking, not continuous coordinate inference).
    - Tag attachment medium: Always write `*part-associated tag carrier*` in plain italics (never bolded). Describe it accurately based on field evidence as an industrial laminated card with a yellow border attached to heavy steel *parts* via a wire tie (*kawat pengikat*), carrying two thermal salvage stickers (Work Order barcode and Routing/repair details with QR codes) and an *on-metal* passive UHF RFID *tag*. Avoid over-specifying mechanical minutiae (`laminated hang-tag`, `chamfered corners`, `metal eyelet / mata ayam`, `twist wire / kawat pilin fleksibel`).
 
@@ -85,5 +85,5 @@ globs: "proposal/**/*.md"
 3. **Balanced Engineering Compromise Analysis (Anti-Silver-Bullet Rule)**:
    - Present the Log-Distance Path Loss (LDPL) and Linear Least Squares (LLS) trilateration method objectively alongside its physical limitations:
      - Sensitivity of UHF RSSI to metallic *multipath fading* and *non-line-of-sight* (NLOS) obstruction by heavy steel engine blocks, forklifts, or overhead crane hooks.
-     - Geometric dilution of precision (GDOP) and spatial decoupling caused by mounting the three Ant-RC05 antennas on the existing northwestern structural building columns ($L = 3{,}40\text{ m}$ equilateral triangle) outside the $13{,}00\text{ m} \times 7{,}00\text{ m}$ painted floor boundary.
+     - Geometric dilution of precision (GDOP) and spatial decoupling caused by the right-angled isosceles tripod antenna triangle ($L = 3{,}00\text{ m}$, $z_{\text{ant}} = 1{,}45\text{ m}$, $30^\circ$ downtilt) in the northwestern quadrant, especially for test points outside the triangle *convex hull* (`U06`, `U08`, `U09`).
      - Mandatory empirical comparison against the unfiltered raw-RSSI LLS baseline in Chapter 3 to quantify the actual contribution of *Truncated Mean Filtering*.
