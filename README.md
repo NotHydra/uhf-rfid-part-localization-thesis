@@ -11,7 +11,7 @@ Untuk mencegah pencampuran data antar-konfigurasi perangkat keras, seluruh artef
 
 | Kampanye / Domain | Status | Rentang Waktu | Ringkasan Cakupan & Kelayakan Skripsi | Titik Masuk |
 | :--- | :---: | :---: | :--- | :--- |
-| **`02-revised-v2`** | **AKTIF (`Tahap 1 LULUS`, `Tahap 2A Hari-1 TERARSIP`)** | `2 Des 2026 – sekarang` | Setup revisi tervalidasi (`L = 3,000 m`, `z_ant = 1,45 m`, *downtilt* `30°`, `Mode 8 / Miller-8 / S0`; Hari-1 `4 Des`: `A1` & `A2` tervalidasi menghadap `A2`, `A3` & `U01–U09` Senin `7 Des`). **Sumber data final Bab IV TA.** | [`campaigns/02-revised-v2/README.md`](campaigns/02-revised-v2/README.md) |
+| **`02-revised-v2`** | **AKTIF (`Tahap 1 LULUS`, `Tahap 2A & 2B TERARSIP`)** | `2 Des 2026 – sekarang` | Setup revisi tervalidasi (`L = 3,000 m`, `z_ant = 1,45 m`, *downtilt* `30°`, `Mode 8 / Miller-8 / S0`; Hari-1 `4 Des`: `A1`/`A2` valid; Hari-2 `7 Des`: `A3` `4-pt` vs. `6-pt`, cek `A2`, & grid `U01–U09` *offline*). **Sumber data final Bab IV TA.** | [`campaigns/02-revised-v2/README.md`](campaigns/02-revised-v2/README.md) |
 | **`01-baseline-v1`** | **DIGANTIKAN / DIAGNOSTIK** | `16–27 Nov 2026` | Setup awal (`L = 3,40 m`, `z_ant = 0,60 m`, `0°` datar, `S1`). Arsip kalibrasi *baseline* (`CALIB-PREMACHINING-FIELD-20261117`) & diagnostik akar masalah `24/27 Nov`. | [`campaigns/01-baseline-v1/README.md`](campaigns/01-baseline-v1/README.md) |
 | **`briefings/`** | **ARSIP RINGKASAN** | `24 Nov 2026` | Ringkasan eksekutif & grafik asistensi dosen pembimbing (*snapshot* pasca-diagnostik `v1`). | [`briefings/README.md`](briefings/README.md) |
 | **`office-experiments/`** | **KARANTINA (`NOT_FOR_THESIS`)** | `24 Nov 2026` | Eksperimen meja kantor / *bench* di luar bengkel *Pre-Machining*. **Dilarang dikutip di naskah TA.** | [`office-experiments/README.md`](office-experiments/README.md) |
@@ -26,7 +26,7 @@ Untuk mencegah pencampuran data antar-konfigurasi perangkat keras, seluruh artef
 | **Elevasi & *Downtilt* Antena** | `z_ant = 0,60 m`, elevasi `0°` datar | **`z_ant = 1,45 m`**, ***downtilt* `30°`** (`Ant-RC05` `80° H / 70° E`) |
 | **Posisi URA4 & Kabel Koaksial** | Tiang/sisi perimeter (`5 m` A1/A3, indikasi `3 m` A2) | **Lantai di bawah `A2`** (`5 m` Port 1 & 3, **`3 m` Port 2** terverifikasi 1:1) |
 | **Profil RF Chainway URA4** | `Gen2 S1`, *Dynamic Q=4*, `+30,0 dBm`, tanpa fase | **`freq_mode = 8`, `Miller-8 (rf_link=0)`, `Gen2 S0`, `+30,0 dBm`, `phase_angle ON`** |
-| **Penempatan Target `TAG #05`** | Di samping *hub* baja (`z ≈ 0,30 m`, *self-shadowing*) | **Datar `+Z` di atas *part* baja** (`Tahap 1`: `z ≈ 0,30 m`; **`Tahap 2`: `z ≈ 0,20 m`, `Δh = 1,25 m`, sisi lebar `86 mm` terkunci menghadap `A2`**; *pallet mover* di luar bay) |
+| **Penempatan Target `TAG #05`** | Di samping *hub* baja (`z ≈ 0,30 m`, *self-shadowing*) | **Datar `+Z` di atas *part* baja** (`Tahap 1`: `0,30 m`; `Hari-1`: `0,20 m, Δh = 1,25 m`, hadap `A2`; `Hari-2`: *part* pengganti `0,25 m, Δh = 1,20 m`, `50` kanal `frequency_mhz`) |
 | **Kinerja Pembacaan 3-Port** | Hanya `4/9` titik terbaca 3 antena; `SD` tinggi | **`5,40–6,50 Hz/port`**, `SD 0,19–0,87 dB` di seluruh sudut aman `Tahap 1` |
 
 ---
@@ -47,15 +47,16 @@ field-documentation/
 │   └── 02-revised-v2/                       <- KAMPANYE AKTIF (Des 2026+, L=3,000 m, z=1,45 m, 30° downtilt)
 │       ├── AGENTS.md & README.md            <- Kontrak operasional Tahap 2 & katalog aktif
 │       ├── protocol/                        <- setup-design-spec.md & measurement-sop/ (SOP 6 langkah + 8 ilustrasi)
-│       ├── reports/                         <- stage1-validation-20261202-20261203/ & stage2-1d-ldpl/ (+ slot stage2-2d-eval)
-│       ├── datasets/                        <- 9 CSV imutabel (6 Tahap 1 + 3 Tahap 2 Hari-1)
-│       ├── charts/                          <- 8 PNG ringkasan + stage1-steps/ (18) + stage1-analytics/ (6+18) + stage2-day1/ (17+9+5+33)
-│       └── photos/                          <- Slot dokumentasi foto setup v2
+│       ├── reports/                         <- stage1-validation-20261202-20261203/, stage2-1d-ldpl/, & stage2-2d-evaluation/
+│       ├── datasets/                        <- 12 CSV imutabel (6 Tahap 1 + 3 Hari-1 + 3 Hari-2)
+│       ├── charts/                          <- 8 PNG ringkasan + stage1-steps/ (18) + stage1-analytics/ (24) + stage2-day1/ (64) + stage2-day2/ (83)
+│       └── photos/                          <- Slot dokumentasi foto setup v2 (0 JPG menunggu unggah)
 ├── briefings/                               <- Ringkasan asistensi dosen (advisor-briefing-20261124.md + 3 grafik)
 ├── office-experiments/                      <- KARANTINA NOT_FOR_THESIS (uji meja kantor / non-workshop)
 └── scripts/
     ├── verify_field_docs.py                 <- Verifikator otomatis tautan, batas ukuran DOX, katalog aset, & isolasi
-    └── generate_v2_separated_charts.py      <- Generator reproduksibel 88 grafik terpisah, per-port, per-titik & per-model Setup v2 (nol pandas)
+    ├── generate_v2_separated_charts.py      <- Generator reproduksibel 88 grafik Tahap 1 & Tahap 2 Hari-1 (nol pandas)
+    └── generate_v2_day2_charts.py           <- Generator reproduksibel 83 grafik Tahap 2 Hari-2 7 Des 2026 (nol pandas)
 ```
 
 ---
