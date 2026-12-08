@@ -11,7 +11,7 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 | **Protokol** | Rancangan revisi geometri 3D & SOP 6 langkah survei solo | **TERKUNCI** | [`setup-design-spec.md`](protocol/setup-design-spec.md) · [`measurement-sop/README.md`](protocol/measurement-sop/README.md) |
 | **Tahap 0–1** | Survei segitiga `L = 3,000 m`, *tuning* RF Cek 2, terobosan *part* baja, & cek sudut `U05/U09/U07/U01/U03` (`2–3 Des 2026`) | **LULUS** | [`stage1-validation-20261202-20261203/README.md`](reports/stage1-validation-20261202-20261203/README.md) |
 | **Tahap 2A** | Kalibrasi 1D 3D-LDPL 3 antena (Hari-1 `4 Des`: `A1`/`A2` `VALID_LOCKED` `z_tag ≈ 0,20 m`; Hari-2 `7 Des`: `A3` `z_tag ≈ 0,25 m` `4-pt` `n₃ = 1,733, R² = 0,9674` vs. `6-pt` `n₃ = 0,386`, cek `A2`, & audit `50` kanal FHSS) | **TERARSIP (`4 & 7 Des`)** | [`stage2-1d-ldpl/README.md`](reports/stage2-1d-ldpl/README.md) |
-| **Tahap 2B** | Evaluasi 2D grid penuh `3×3` (`U01–U09`, `7 Des 2026`), akurasi multi-model (`MAE 1,183–1,455 m`), presisi `2,5 dtk` ($s_{xy}$), *fallback* `TERTAHAN`, *convex hull*, & *backup* PostgreSQL `63 MB` *(uji pergerakan periodik, `FR-01..FR-11`, & foto ditunda)* | **TERARSIP (`7 Des`, *OFFLINE*)** | [`stage2-2d-evaluation/README.md`](reports/stage2-2d-evaluation/README.md) |
+| **Tahap 2B** | Evaluasi 2D grid penuh `3×3` (`U01–U09`, `7 Des 2026`), akurasi multi-model (`MAE 1,183–1,455 m`), presisi `2,5 dtk` ($s_{xy}$), *fallback* `TERTAHAN`, *convex hull*, & *backup* PostgreSQL `63 MB` *(`FR-01..FR-11` & foto tertunda; uji pergerakan periodik dibatalkan `8 Des 2026`)* | **TERARSIP (`7 Des`, *OFFLINE*)** | [`stage2-2d-evaluation/README.md`](reports/stage2-2d-evaluation/README.md) |
 
 ---
 
