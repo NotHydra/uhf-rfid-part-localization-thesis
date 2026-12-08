@@ -51,7 +51,7 @@ Dokumen ini menyajikan `33` grafik analitis versi **1 model propagasi per gambar
 
 ## 4. Uji Prediksi Jarak 1D (`A1` & `A2`) Per-Model (`2 × 3 = 6` Grafik)
 
-### 4.1 Antena 1 (`Port 1`, `PRE_LOCK_CONTROL` `11` Titik)
+### 4.1 Antena 1 (`Port 1`, `VALID_LOCKED` `11` Titik — Menghadap `A2`)
 ![Uji Jarak 1D A1 Terkalibrasi](../../charts/stage2-day1/per-model/a1_1d_distance_prediction_test_terkalibrasi.png)
 ![Uji Jarak 1D A1 Baseline 1-Arah](../../charts/stage2-day1/per-model/a1_1d_distance_prediction_test_1arah_n2.png)
 ![Uji Jarak 1D A1 Backscatter 2-Arah](../../charts/stage2-day1/per-model/a1_1d_distance_prediction_test_backscatter_g4.png)
@@ -65,7 +65,7 @@ Dokumen ini menyajikan `33` grafik analitis versi **1 model propagasi per gambar
 
 ## 5. Kurva 3D-LDPL 1D (`A1` & `A2`) Per-Model (`2 × 3 = 6` Grafik)
 
-### 5.1 Antena 1 (`Port 1`, `PRE_LOCK_CONTROL` `11` Titik)
+### 5.1 Antena 1 (`Port 1`, `VALID_LOCKED` `11` Titik — Menghadap `A2`)
 ![Kurva 3D-LDPL A1 Terkalibrasi](../../charts/stage2-day1/per-model/a1_ldpl_3d_regression_terkalibrasi.png)
 ![Kurva 3D-LDPL A1 Baseline 1-Arah](../../charts/stage2-day1/per-model/a1_ldpl_3d_regression_1arah_n2.png)
 ![Kurva 3D-LDPL A1 Backscatter 2-Arah](../../charts/stage2-day1/per-model/a1_ldpl_3d_regression_backscatter_g4.png)
