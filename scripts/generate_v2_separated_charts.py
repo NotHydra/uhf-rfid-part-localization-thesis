@@ -74,6 +74,8 @@ COLOR_OK = "#1b7f3b"
 COLOR_NEUTRAL = "#495057"
 
 DPI = 180
+MAP_DPI = 220
+MAP_FIGSIZE = (8.8, 4.2)  # exact 1936x924 px (w/h = 2.10) — HiDPI crisp & compact in Markdown preview
 
 
 def fmt_id(val: float, dec: int = 2) -> str:
@@ -220,6 +222,36 @@ def add_header_and_badge(
 def save_fig(fig: plt.Figure, out_path: Path) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI, bbox_inches="tight", pad_inches=0.22)
+    plt.close(fig)
+
+
+def add_compact_map_header(
+    fig: plt.Figure,
+    title: str,
+    subtitle: str,
+    badge_text: str,
+    badge_bg: str,
+    badge_fg: str = "white",
+) -> None:
+    title_fs = 10.0 if len(title) <= 62 else (9.0 if len(title) <= 76 else 8.2)
+    fig.suptitle(title, fontsize=title_fs, fontweight="bold", x=0.015, y=0.978, ha="left", va="top")
+    fig.text(0.015, 0.916, subtitle, fontsize=7.3, color="#495057", ha="left", va="top")
+    fig.text(
+        0.985,
+        0.970,
+        f"  {badge_text}  ",
+        fontsize=7.2,
+        fontweight="bold",
+        color=badge_fg,
+        ha="right",
+        va="top",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor=badge_bg, edgecolor="none"),
+    )
+
+
+def save_map_fig(fig: plt.Figure, out_path: Path) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=MAP_DPI)
     plt.close(fig)
 
 
@@ -1215,25 +1247,25 @@ def compute_eval2d_results(rows: list, a2_ols: OlsResult) -> list[dict]:
 
 
 def plot_eval2d_vector_map(eval_results: list[dict], out_path: Path) -> None:
-    fig, ax = plt.subplots(figsize=(9.8, 8.6))
+    fig = plt.figure(figsize=MAP_FIGSIZE)
+    ax = fig.add_axes([0.072, 0.135, 0.365, 0.720])
+    ax_side = fig.add_axes([0.460, 0.055, 0.522, 0.805])
+    ax_side.axis("off")
 
-    # Antenna triangle & convex hull
     tri_x = [ANCHORS_2D[1][0], ANCHORS_2D[2][0], ANCHORS_2D[3][0], ANCHORS_2D[1][0]]
     tri_y = [ANCHORS_2D[1][1], ANCHORS_2D[2][1], ANCHORS_2D[3][1], ANCHORS_2D[1][1]]
-    ax.fill(tri_x, tri_y, color="#dbeafe", alpha=0.25, label="Convex hull segitiga jangkar (A1–A2–A3)")
-    ax.plot(tri_x, tri_y, color="#1e40af", lw=1.8, ls="--")
+    ax.fill(tri_x, tri_y, color="#dbeafe", alpha=0.25, label="Convex hull segitiga (A1–A2–A3)")
+    ax.plot(tri_x, tri_y, color="#1e40af", lw=1.3, ls="--")
 
-    # Observation box 3.00 x 3.00 m
-    box = mpatches.Rectangle((0.70, 3.30), 3.00, 3.00, fill=False, edgecolor="#64748b", lw=1.2, ls=":", label="Zona observasi 3,00 × 3,00 m")
+    box = mpatches.Rectangle((0.70, 3.30), 3.00, 3.00, fill=False, edgecolor="#64748b", lw=1.0, ls=":", label="Zona observasi 3,00 × 3,00 m")
     ax.add_patch(box)
 
-    # Plot anchors
     for p, (ax_x, ax_y) in ANCHORS_2D.items():
-        ax.scatter([ax_x], [ax_y], s=190, marker="^", color=PORT_COLORS[p], edgecolor="#0f172a", lw=1.2, zorder=8)
-        dy = 0.14 if p != 1 else -0.22
-        ax.text(ax_x, ax_y + dy, f"A{p} ({fmt_id(ax_x, 2)}; {fmt_id(ax_y, 2)})", ha="center", fontsize=9.0, fontweight="bold", color=PORT_COLORS[p])
+        ax.scatter([ax_x], [ax_y], s=95, marker="^", color=PORT_COLORS[p], edgecolor="#0f172a", lw=0.9, zorder=8)
+        dy = 0.20 if p != 1 else -0.24
+        tx, ha = (0.36, "left") if p in (1, 2) else (4.12, "right")
+        ax.text(tx, ax_y + dy, f"A{p} ({fmt_id(ax_x, 2)}; {fmt_id(ax_y, 2)})", ha=ha, fontsize=6.6, fontweight="bold", color=PORT_COLORS[p])
 
-    # Plot primary provisional points: T05, T01 nominal (blind), and T01' (settled)
     focus_keys = {"T05", "T01 nom", "T01'"}
     model_styles = {
         "A2Cal": ("#d62728", "o", "Estimasi A2Cal (n = 1,021)"),
@@ -1241,114 +1273,80 @@ def plot_eval2d_vector_map(eval_results: list[dict], out_path: Path) -> None:
         "Backscatter": (COLOR_BASELINE_2WAY, "D", "Estimasi Backscatter 2-Arah (γ = 4,0)"),
     }
     plotted_labels: set[str] = set()
+    summary_lines = ["RINGKASAN GALAT 2D PROVISIONAL (4 DES 2026)"]
 
     for res in eval_results:
         if res["short_lbl"] not in focus_keys:
             continue
         gx, gy = res["gt"]
         if res["short_lbl"] == "T01 nom":
-            ax.scatter([gx], [gy], s=110, marker="x", color="#991b1b", lw=2.2, zorder=7, label="T01 nominal (P3 = 0, blind spot)")
-            ax.text(gx + 0.08, gy + 0.07, "T01 nominal (1,10; 5,90)\n[P3 = 0 → N/A]", fontsize=8.4, fontweight="bold", color="#991b1b")
+            ax.scatter([gx], [gy], s=60, marker="x", color="#991b1b", lw=1.6, zorder=7, label="T01 nominal (P3 = 0, blind spot)")
+            ax.text(gx + 0.08, gy + 0.08, "T01 nom\n[P3=0]", fontsize=6.3, fontweight="bold", color="#991b1b")
             continue
 
-        gt_lbl = "Ground truth titik uji (T05 & T01')" if "GT" not in plotted_labels else None
+        gt_lbl = "Ground truth (T05 & T01')" if "GT" not in plotted_labels else None
         plotted_labels.add("GT")
-        ax.scatter([gx], [gy], s=150, marker="*", color="#111827", zorder=9, label=gt_lbl)
-        if res["short_lbl"] == "T05":
-            ax.annotate(
-                f"T05 ({fmt_id(gx, 2)}; {fmt_id(gy, 2)})",
-                xy=(gx, gy),
-                xytext=(1.10, 4.30),
-                fontsize=8.9,
-                fontweight="bold",
-                color="#111827",
-                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="#475569", alpha=0.94),
-                arrowprops=dict(arrowstyle="->", color="#475569", lw=1.0),
-                zorder=10,
-            )
-        else:
-            ax.annotate(
-                f"T01' ({fmt_id(gx, 2)}; {fmt_id(gy, 2)})",
-                xy=(gx, gy),
-                xytext=(1.60, 5.82),
-                fontsize=8.9,
-                fontweight="bold",
-                color="#111827",
-                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="#475569", alpha=0.94),
-                arrowprops=dict(arrowstyle="->", color="#475569", lw=1.0),
-                zorder=10,
-            )
+        ax.scatter([gx], [gy], s=85, marker="*", color="#111827", zorder=9, label=gt_lbl)
+        lbl_pos = (1.15, 4.35) if res["short_lbl"] == "T05" else (1.72, 5.88)
+        ax.annotate(
+            res["short_lbl"],
+            xy=(gx, gy), xytext=lbl_pos,
+            fontsize=6.8, fontweight="bold", color="#111827",
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="#475569", alpha=0.94),
+            arrowprops=dict(arrowstyle="->", color="#475569", lw=0.8),
+            zorder=10,
+        )
+        m_a2 = res["models"]["A2Cal"]["err"]
+        m_1w = res["models"]["1-Arah"]["err"]
+        m_2w = res["models"]["Backscatter"]["err"]
+        summary_lines.append(f"• {res['short_lbl']:4s}: A2Cal={fmt_id(m_a2)} m | 1-Arah={fmt_id(m_1w)} m | γ=4={fmt_id(m_2w)} m")
 
         for mkey, (col, mk, leg_txt) in model_styles.items():
             px, py = res["models"][mkey]["est"]
-            err = res["models"][mkey]["err"]
             lbl = leg_txt if mkey not in plotted_labels else None
             plotted_labels.add(mkey)
-            ax.scatter([px], [py], s=75, marker=mk, color=col, edgecolor="#0f172a", lw=0.9, zorder=8, label=lbl)
-            ax.annotate(
-                "",
-                xy=(px, py),
-                xytext=(gx, gy),
-                arrowprops=dict(arrowstyle="->", color=col, lw=1.7, shrinkA=4, shrinkB=4),
-                zorder=7,
-            )
-            if res["short_lbl"] == "T01'":
-                target_xy = {
-                    "A2Cal": (0.42, 5.20),
-                    "1-Arah": (2.52, 5.56),
-                    "Backscatter": (2.78, 5.02),
-                }[mkey]
-                ax.annotate(
-                    f"T01' {mkey}: e={fmt_id(err, 2)} m",
-                    xy=(px, py),
-                    xytext=target_xy,
-                    fontsize=8.1,
-                    fontweight="bold",
-                    color=col,
-                    bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=col, alpha=0.94),
-                    arrowprops=dict(arrowstyle="->", color=col, lw=1.0, shrinkA=2, shrinkB=4),
-                    zorder=10,
-                )
-            elif res["short_lbl"] == "T05" and mkey == "A2Cal":
-                ax.annotate(
-                    f"T05 A2Cal: e={fmt_id(err, 2)} m\n(1-Arah 0,03 | γ=4 0,01 m*)",
-                    xy=(px, py),
-                    xytext=(2.58, 4.18),
-                    fontsize=8.0,
-                    fontweight="bold",
-                    color=col,
-                    bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor=col, alpha=0.94),
-                    arrowprops=dict(arrowstyle="->", color=col, lw=1.0, shrinkA=2, shrinkB=4),
-                    zorder=10,
-                )
-
-    ax.text(
-        0.02,
-        0.02,
-        "*Catatan batas generalisasi: T05 berada tepat di pusat simetri (d₁=d₂=d₃) sehingga n saling meniadakan;\nT01' = 1,50 m A2 bersifat in-sample & pada sumbu boresight (φ=0°). Uji penuh U01–U09 dilaksanakan Hari-2.",
-        transform=ax.transAxes,
-        ha="left",
-        va="bottom",
-        fontsize=8.1,
-        color="#334155",
-        bbox=dict(boxstyle="round,pad=0.3", facecolor="#fffbeb", edgecolor="#d97706"),
-    )
+            ax.scatter([px], [py], s=44, marker=mk, color=col, edgecolor="#0f172a", lw=0.7, zorder=8, label=lbl)
+            ax.annotate("", xy=(px, py), xytext=(gx, gy), arrowprops=dict(arrowstyle="->", color=col, lw=1.3, shrinkA=3, shrinkB=3), zorder=7)
 
     ax.set_aspect("equal", adjustable="box")
-    ax.set_xlim(0.30, 4.10)
-    ax.set_ylim(2.90, 6.70)
-    ax.set_xlabel("Koordinat Lokal X (meter)")
-    ax.set_ylabel("Koordinat Lokal Y (meter)")
-    ax.legend(loc="lower right", bbox_to_anchor=(0.99, 0.11), frameon=True, facecolor="white", framealpha=0.95, fontsize=8.4)
-    add_header_and_badge(
+    ax.set_xlim(0.25, 4.25)
+    ax.set_ylim(2.75, 6.75)
+    ax.set_xlabel("Koordinat Lokal X (m)", fontsize=8.4)
+    ax.set_ylabel("Koordinat Lokal Y (m)", fontsize=8.4)
+    ax.tick_params(labelsize=7.6)
+
+    card_bg = mpatches.FancyBboxPatch(
+        (0.01, 0.01), 0.98, 0.98,
+        boxstyle="round,pad=0.018,rounding_size=0.025",
+        facecolor="#f8fafc", edgecolor="#cbd5e1", lw=1.0,
+        transform=ax_side.transAxes,
+    )
+    ax_side.add_patch(card_bg)
+    handles, labels = ax.get_legend_handles_labels()
+    ax_side.legend(
+        handles, labels,
+        loc="upper left", bbox_to_anchor=(0.03, 0.97),
+        frameon=True, facecolor="white", edgecolor="#e2e8f0",
+        fontsize=6.6, handlelength=1.7, labelspacing=0.28,
+    )
+    ax_side.text(0.04, 0.44, summary_lines[0], transform=ax_side.transAxes, ha="left", va="top", fontsize=7.0, fontweight="bold", color="#1e3a8a")
+    ax_side.text(0.04, 0.38, "\n".join(summary_lines[1:]), transform=ax_side.transAxes, ha="left", va="top", fontsize=6.4, fontfamily="DejaVu Sans Mono", color="#0f172a", linespacing=1.32)
+    ax_side.text(
+        0.04, 0.04,
+        "*Batas generalisasi: T05 berada tepat di pusat simetri (d₁=d₂=d₃)\nsehingga n saling meniadakan; T01' = 1,50 m A2 bersifat in-sample & φ=0°.",
+        transform=ax_side.transAxes, ha="left", va="bottom",
+        fontsize=6.2, color="#334155",
+        bbox=dict(boxstyle="round,pad=0.26", facecolor="#fffbeb", edgecolor="#d97706", lw=0.8),
+    )
+
+    add_compact_map_header(
         fig,
         "Peta Vektor Galat 2D Provisional — A2Cal vs. Dual Baseline (T05 & T01')",
-        "Setup v2 (L = 3,000 m, Δh = 1,25 m) | Trilaterasi LLS (Jo & Kim, 2018) pada data settled 4 Des 2026",
+        "Setup v2 (L = 3,000 m, Δh = 1,25 m) | Trilaterasi LLS pada data settled 4 Des 2026",
         "VALID_PROVISIONAL",
         "#0369a1",
     )
-    fig.subplots_adjust(top=0.87)
-    save_fig(fig, out_path)
+    save_map_fig(fig, out_path)
 
 
 def plot_eval2d_error_bars(eval_results: list[dict], out_path: Path) -> None:
@@ -1421,29 +1419,30 @@ def plot_single_point_2d_trilateration(
     out_path: Path,
 ) -> None:
     """Render a reusable 1-test-point-per-chart 2D trilateration range-circle & vector map with a docked telemetry card."""
-    fig = plt.figure(figsize=(13.6, 7.6))
-    ax = fig.add_axes([0.055, 0.165, 0.525, 0.675])
-    ax_card = fig.add_axes([0.605, 0.165, 0.375, 0.675])
+    fig = plt.figure(figsize=MAP_FIGSIZE)
+    ax = fig.add_axes([0.072, 0.135, 0.365, 0.720])
+    ax_card = fig.add_axes([0.460, 0.055, 0.522, 0.805])
     ax_card.axis("off")
 
     # 1. Fixed uniform 4.00 x 4.00 m viewport around the 3.00 x 3.00 m observation bay
     tri_x = [ANCHORS_2D[1][0], ANCHORS_2D[2][0], ANCHORS_2D[3][0], ANCHORS_2D[1][0]]
     tri_y = [ANCHORS_2D[1][1], ANCHORS_2D[2][1], ANCHORS_2D[3][1], ANCHORS_2D[1][1]]
     ax.fill(tri_x, tri_y, color="#dbeafe", alpha=0.22, zorder=1, label="Convex hull A1–A2–A3")
-    ax.plot(tri_x, tri_y, color="#1e40af", lw=1.6, ls="--", zorder=2)
+    ax.plot(tri_x, tri_y, color="#1e40af", lw=1.3, ls="--", zorder=2)
 
-    bay_box = mpatches.Rectangle((0.70, 3.30), 3.00, 3.00, fill=False, edgecolor="#64748b", lw=1.2, ls=":", zorder=2, label="Zona observasi 3,00×3,00 m")
+    bay_box = mpatches.Rectangle((0.70, 3.30), 3.00, 3.00, fill=False, edgecolor="#64748b", lw=1.0, ls=":", zorder=2, label="Zona observasi 3,00×3,00 m")
     ax.add_patch(bay_box)
 
     for p, (ax_x, ax_y) in ANCHORS_2D.items():
-        ax.scatter([ax_x], [ax_y], s=175, marker="^", color=PORT_COLORS[p], edgecolor="#0f172a", lw=1.1, zorder=8)
-        dy_anchor = 0.14 if p != 1 else -0.22
+        ax.scatter([ax_x], [ax_y], s=90, marker="^", color=PORT_COLORS[p], edgecolor="#0f172a", lw=0.85, zorder=8)
+        dy_anchor = 0.20 if p != 1 else -0.24
+        tx, ha = (0.36, "left") if p in (1, 2) else (4.12, "right")
         ax.text(
-            ax_x,
+            tx,
             ax_y + dy_anchor,
             f"A{p} ({fmt_id(ax_x, 2)}; {fmt_id(ax_y, 2)})",
-            ha="center",
-            fontsize=8.6,
+            ha=ha,
+            fontsize=6.6,
             fontweight="bold",
             color=PORT_COLORS[p],
             zorder=9,
@@ -1458,31 +1457,31 @@ def plot_single_point_2d_trilateration(
             ax.annotate(
                 f"A{p}: 0 reads\n(blind spot)",
                 xy=(ax_x, ax_y),
-                xytext=(3.40, 5.72),
+                xytext=(3.35, 5.65),
                 ha="center",
-                fontsize=8.2,
+                fontsize=6.4,
                 fontweight="bold",
                 color="#991b1b",
-                bbox=dict(boxstyle="round,pad=0.24", facecolor="#fee2e2", edgecolor="#dc2626"),
-                arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.1),
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="#fee2e2", edgecolor="#dc2626"),
+                arrowprops=dict(arrowstyle="->", color="#dc2626", lw=0.9),
                 zorder=10,
             )
             continue
         r_xy, _, clamped = inv
         if clamped or r_xy <= 1e-3:
-            ring = mpatches.Circle((ax_x, ax_y), 0.14, fill=False, ls=":", lw=1.9, edgecolor=PORT_COLORS[p], zorder=6)
+            ring = mpatches.Circle((ax_x, ax_y), 0.14, fill=False, ls=":", lw=1.5, edgecolor=PORT_COLORS[p], zorder=6)
             ax.add_patch(ring)
             clamp_txt_xy = {1: (1.58, 3.68), 2: (1.62, 6.08), 3: (3.12, 6.02)}[p]
             ax.annotate(
-                f"P{p} terjepit\n(d̂_xy=0,00 m)",
+                f"P{p} clamp 0,00",
                 xy=(ax_x, ax_y),
                 xytext=clamp_txt_xy,
                 ha="center",
-                fontsize=7.6,
+                fontsize=6.0,
                 fontweight="bold",
                 color=PORT_COLORS[p],
-                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=PORT_COLORS[p], alpha=0.94),
-                arrowprops=dict(arrowstyle="->", color=PORT_COLORS[p], lw=0.9),
+                bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor=PORT_COLORS[p], alpha=0.94),
+                arrowprops=dict(arrowstyle="->", color=PORT_COLORS[p], lw=0.8),
                 zorder=9,
             )
             continue
@@ -1492,12 +1491,12 @@ def plot_single_point_2d_trilateration(
             r_xy,
             fill=False,
             ls="--",
-            lw=1.55,
+            lw=1.25,
             edgecolor=PORT_COLORS[p],
             alpha=0.80,
             clip_on=True,
             zorder=4,
-            label=f"Lingkaran A2Cal P{p} (d̂={fmt_id(r_xy, 2)} m)",
+            label=f"A2Cal P{p} (d̂={fmt_id(r_xy, 2)} m)",
         )
         ax.add_patch(circ)
         ang_rad = math.radians(circle_label_angles[p])
@@ -1506,13 +1505,13 @@ def plot_single_point_2d_trilateration(
         ax.text(
             tx,
             ty,
-            f"d̂{p}={fmt_id(r_xy, 2)} m",
+            f"d̂{p}={fmt_id(r_xy, 2)}",
             ha="center",
             va="center",
-            fontsize=7.5,
+            fontsize=6.0,
             fontweight="bold",
             color=PORT_COLORS[p],
-            bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor=PORT_COLORS[p], lw=0.85, alpha=0.93),
+            bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor=PORT_COLORS[p], lw=0.7, alpha=0.92),
             zorder=7,
         )
 
@@ -1520,31 +1519,31 @@ def plot_single_point_2d_trilateration(
     gx, gy = res["gt"]
     gt_xy_txt = marker_offsets["GT"]
     if not res["models"]:
-        ax.scatter([gx], [gy], s=140, marker="x", color="#991b1b", lw=2.5, zorder=9, label="Titik uji (P3 = 0 → N/A)")
+        ax.scatter([gx], [gy], s=85, marker="x", color="#991b1b", lw=1.8, zorder=9, label="Titik uji (P3 = 0 → N/A)")
         ax.annotate(
-            f"{title_name}\n({fmt_id(gx, 2)}; {fmt_id(gy, 2)})\n[NON-TRILATERABLE]",
+            f"{title_name}\n[NON-TRILATERABLE]",
             xy=(gx, gy),
             xytext=gt_xy_txt,
             ha="center",
-            fontsize=8.3,
+            fontsize=6.5,
             fontweight="bold",
             color="#991b1b",
-            bbox=dict(boxstyle="round,pad=0.22", facecolor="#fee2e2", edgecolor="#dc2626", alpha=0.95),
-            arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.1),
+            bbox=dict(boxstyle="round,pad=0.16", facecolor="#fee2e2", edgecolor="#dc2626", alpha=0.95),
+            arrowprops=dict(arrowstyle="->", color="#dc2626", lw=0.9),
             zorder=10,
         )
     else:
-        ax.scatter([gx], [gy], s=165, marker="*", color="#111827", zorder=10, label="Ground truth (GT)")
+        ax.scatter([gx], [gy], s=95, marker="*", color="#111827", zorder=10, label="Ground truth (GT)")
         ax.annotate(
-            f"GT {title_name}\n({fmt_id(gx, 2)}; {fmt_id(gy, 2)})",
+            f"GT {title_name}",
             xy=(gx, gy),
             xytext=gt_xy_txt,
             ha="center",
-            fontsize=8.3,
+            fontsize=6.5,
             fontweight="bold",
             color="#111827",
-            bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#475569", alpha=0.95),
-            arrowprops=dict(arrowstyle="->", color="#475569", lw=1.0),
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="#475569", alpha=0.95),
+            arrowprops=dict(arrowstyle="->", color="#475569", lw=0.8),
             zorder=11,
         )
         model_specs = [
@@ -1555,53 +1554,45 @@ def plot_single_point_2d_trilateration(
         for mkey, col, mk, leg_lbl in model_specs:
             px, py = res["models"][mkey]["est"]
             err = res["models"][mkey]["err"]
-            ax.scatter([px], [py], s=78, marker=mk, color=col, edgecolor="#0f172a", lw=0.9, zorder=9, label=leg_lbl)
+            ax.scatter([px], [py], s=48, marker=mk, color=col, edgecolor="#0f172a", lw=0.75, zorder=9, label=leg_lbl)
             if math.hypot(px - gx, py - gy) > 0.04:
                 ax.annotate(
                     "",
                     xy=(px, py),
                     xytext=(gx, gy),
-                    arrowprops=dict(arrowstyle="->", color=col, lw=1.75, shrinkA=4, shrinkB=4),
+                    arrowprops=dict(arrowstyle="->", color=col, lw=1.35, shrinkA=3, shrinkB=3),
                     zorder=8,
                 )
             short_m = "γ=4,0" if mkey == "Backscatter" else mkey
             ax.annotate(
-                f"{short_m}: e={fmt_id(err, 2)} m",
+                f"{short_m}: {fmt_id(err, 2)}m",
                 xy=(px, py),
                 xytext=marker_offsets[mkey],
                 ha="center",
-                fontsize=7.9,
+                fontsize=6.1,
                 fontweight="bold",
                 color=col,
-                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=col, lw=0.9, alpha=0.95),
-                arrowprops=dict(arrowstyle="->", color=col, lw=1.0, shrinkA=2, shrinkB=4),
+                bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor=col, lw=0.75, alpha=0.94),
+                arrowprops=dict(arrowstyle="->", color=col, lw=0.8, shrinkA=2, shrinkB=3),
                 zorder=11,
             )
 
     ax.set_aspect("equal", adjustable="box")
     ax.set_xlim(0.25, 4.25)
     ax.set_ylim(2.75, 6.75)
-    ax.set_xlabel("Koordinat Lokal X (meter)")
-    ax.set_ylabel("Koordinat Lokal Y (meter)")
-    ax.legend(
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.115),
-        ncol=3,
-        frameon=True,
-        facecolor="white",
-        framealpha=0.95,
-        fontsize=8.1,
-    )
+    ax.set_xlabel("Koordinat Lokal X (m)", fontsize=8.4)
+    ax.set_ylabel("Koordinat Lokal Y (m)", fontsize=8.4)
+    ax.tick_params(labelsize=7.6)
 
-    # 4. Docked Right Telemetry & Trilateration Card
+    # 4. Docked Right Telemetry & Trilateration Card + Compact Legend
     card_bg = mpatches.FancyBboxPatch(
         (0.01, 0.01),
         0.98,
         0.98,
-        boxstyle="round,pad=0.02,rounding_size=0.025",
+        boxstyle="round,pad=0.018,rounding_size=0.025",
         facecolor="#f8fafc",
         edgecolor="#cbd5e1",
-        lw=1.1,
+        lw=1.0,
         transform=ax_card.transAxes,
     )
     ax_card.add_patch(card_bg)
@@ -1612,10 +1603,8 @@ def plot_single_point_2d_trilateration(
     gt_fmt_y = fmt_id(gy, 3) if abs(gy - 5.239) < 1e-4 else fmt_id(gy, 2)
     lines_hdr = [
         "1. JENDELA & GROUND TRUTH",
-        f"  • Waktu : {s_wita[11:]}–{e_wita[11:]} WITA",
-        f"  • GT    : ({gt_fmt_x}; {gt_fmt_y}) m",
-        "  • d_xy aktual [A1; A2; A3]:",
-        f"    [{fmt_id(dt_true[0], 2)}; {fmt_id(dt_true[1], 2)}; {fmt_id(dt_true[2], 2)}] m",
+        f"• Waktu: {s_wita[11:]}–{e_wita[11:]} WITA | GT: ({gt_fmt_x}; {gt_fmt_y}) m",
+        f"• d_xy aktual [A1;A2;A3]: [{fmt_id(dt_true[0], 2)}; {fmt_id(dt_true[1], 2)}; {fmt_id(dt_true[2], 2)}] m",
     ]
 
     lines_tel = ["2. TELEMETRI & TRUNCATED MEAN (α=0,20)"]
@@ -1624,29 +1613,27 @@ def plot_single_point_2d_trilateration(
         tm = res["tms"][p - 1]
         sd = res["sds"][p - 1]
         if cnt == 0 or tm is None:
-            lines_tel.append(f"  • P{p}:   0 reads | PUTUS (blind spot)")
+            lines_tel.append(f"• P{p}:    0 reads | PUTUS (blind spot)")
         else:
-            lines_tel.append(f"  • P{p}: {cnt:4d} reads | tm={fmt_id(tm, 2)} dBm | SD={fmt_id(sd, 2)}")
+            lines_tel.append(f"• P{p}: {cnt:4d} reads | tm={fmt_id(tm, 2)} dBm | SD={fmt_id(sd, 2)}")
 
     lines_inv = ["3. INVERSI JARAK 3D→2D (A2Cal, Δh=1,25 m)"]
     for p in (1, 2, 3):
         inv = a2_inv[p - 1]
         if inv is None:
-            lines_inv.append(f"  • P{p}: Tidak tersedia (0 bacaan)")
+            lines_inv.append(f"• P{p}: Tidak tersedia (0 bacaan)")
         else:
             rxy, r3d, cl = inv
-            st_str = "TERJEPIT → 0,00" if cl else "valid"
-            lines_inv.append(f"  • P{p}: d̂_3D={fmt_id(r3d, 2)} m → d̂_xy={fmt_id(rxy, 2)} m ({st_str})")
+            st_str = "CLAMP → 0,00" if cl else "valid"
+            lines_inv.append(f"• P{p}: d̂_3D={fmt_id(r3d, 2)} m → d̂_xy={fmt_id(rxy, 2)} m ({st_str})")
 
     lines_mod = ["4. ESTIMASI LLS 2D & KOMPARASI BASELINE"]
     if not res["models"]:
         lines_mod.extend(
             [
-                "  • Status : NON-TRILATERABLE (P3 = 0 reads)",
-                "  • Catatan: T01 pada inset 0,40 m di luar berkas",
-                "    A3; P1/P2 > -72,93 dBm memicu clamping 0,00 m.",
-                "  • Pemulihan: Geser masuk ~20–25 cm hingga",
-                "    stiker aman T01' (1,761; 5,239).",
+                "• Status : NON-TRILATERABLE (P3 = 0 reads)",
+                "• T01 inset 0,40 m di luar berkas A3; P1/P2 clamp 0,00 m.",
+                "• Pemulihan: Geser masuk ~20–25 cm ke T01' (1,761; 5,239).",
             ]
         )
     else:
@@ -1654,53 +1641,42 @@ def plot_single_point_2d_trilateration(
             m = res["models"][mkey]
             px, py = m["est"]
             cl_str = f" [cl {m['clamped']}/3]" if m["clamped"] > 0 else ""
-            lines_mod.append(f"  • {lbl_m:15s}: ({fmt_id(px, 2)}; {fmt_id(py, 2)}) | e={fmt_id(m['err'], 2)} m{cl_str}")
-        if res["short_lbl"] == "T05":
-            lines_mod.append("  • Simetri T05: d₁=d₂=d₃ meniadakan bias n di LLS.")
-        elif res["short_lbl"] == "T01'":
-            lines_mod.append("  • T01' asimetris: A2Cal -41% vs n=2,0; -51% vs γ=4,0.")
-        elif "20–25" in res["short_lbl"]:
-            lines_mod.append("  • Catatan: P1 hanya 3 bacaan; γ=4,0 clamp 3/3.")
+            lines_mod.append(f"• {lbl_m:15s}: ({fmt_id(px, 2)}; {fmt_id(py, 2)}) | e={fmt_id(m['err'], 2)} m{cl_str}")
 
     card_sections = [
-        (0.95, lines_hdr),
-        (0.71, lines_tel),
-        (0.49, lines_inv),
-        (0.27, lines_mod),
+        (0.96, lines_hdr),
+        (0.79, lines_tel),
+        (0.58, lines_inv),
+        (0.37, lines_mod),
     ]
     for y_top, sec_lines in card_sections:
         ax_card.text(
-            0.05,
-            y_top,
-            sec_lines[0],
-            transform=ax_card.transAxes,
-            ha="left",
-            va="top",
-            fontsize=8.6,
-            fontweight="bold",
-            color="#1e3a8a",
+            0.04, y_top, sec_lines[0],
+            transform=ax_card.transAxes, ha="left", va="top",
+            fontsize=6.7, fontweight="bold", color="#1e3a8a",
         )
         ax_card.text(
-            0.05,
-            y_top - 0.048,
-            "\n".join(sec_lines[1:]),
-            transform=ax_card.transAxes,
-            ha="left",
-            va="top",
-            fontsize=8.0,
-            fontfamily="DejaVu Sans Mono",
-            color="#0f172a",
-            linespacing=1.32,
+            0.04, y_top - 0.048, "\n".join(sec_lines[1:]),
+            transform=ax_card.transAxes, ha="left", va="top",
+            fontsize=6.0, fontfamily="DejaVu Sans Mono", color="#0f172a", linespacing=1.18,
         )
 
-    add_header_and_badge(
+    handles, labels = ax.get_legend_handles_labels()
+    ax_card.legend(
+        handles, labels,
+        loc="lower left", bbox_to_anchor=(0.025, 0.02),
+        ncol=2, frameon=True, facecolor="white", edgecolor="#e2e8f0",
+        fontsize=5.8, handlelength=1.4, columnspacing=0.8, labelspacing=0.22,
+    )
+
+    add_compact_map_header(
         fig,
-        f"Pengujian Prediksi 2D Titik {title_name} — Lingkaran Jarak 3D-LDPL & Vektor Galat",
+        f"Uji 2D {title_name} — Lingkaran 3D-LDPL & Vektor Galat",
         subtitle,
         badge_text,
         badge_bg,
     )
-    save_fig(fig, out_path)
+    save_map_fig(fig, out_path)
 
 
 def generate_stage2_per_test_point(eval2d_res: list[dict], a2_ols: OlsResult) -> list[Path]:
@@ -1823,34 +1799,34 @@ def plot_single_point_2d_trilateration_single_model(
     n_used = a2_ols.n_exp if mkey == "A2Cal" else (2.0 if mkey == "1-Arah" else 4.0)
     exp_sym = "n" if mkey != "Backscatter" else "γ"
 
-    fig = plt.figure(figsize=(13.6, 7.6))
-    ax = fig.add_axes([0.055, 0.165, 0.525, 0.675])
-    ax_card = fig.add_axes([0.605, 0.165, 0.375, 0.675])
+    fig = plt.figure(figsize=MAP_FIGSIZE)
+    ax = fig.add_axes([0.072, 0.135, 0.365, 0.720])
+    ax_card = fig.add_axes([0.460, 0.055, 0.522, 0.805])
     ax_card.axis("off")
 
     tri_x = [ANCHORS_2D[1][0], ANCHORS_2D[2][0], ANCHORS_2D[3][0], ANCHORS_2D[1][0]]
     tri_y = [ANCHORS_2D[1][1], ANCHORS_2D[2][1], ANCHORS_2D[3][1], ANCHORS_2D[1][1]]
     ax.fill(tri_x, tri_y, color="#dbeafe", alpha=0.22, zorder=1, label="Convex hull A1–A2–A3")
-    ax.plot(tri_x, tri_y, color="#1e40af", lw=1.6, ls="--", zorder=2)
+    ax.plot(tri_x, tri_y, color="#1e40af", lw=1.3, ls="--", zorder=2)
 
     bay_box = mpatches.Rectangle(
-        (0.70, 3.30), 3.00, 3.00, fill=False, edgecolor="#64748b", lw=1.2, ls=":", zorder=2, label="Zona observasi 3,00×3,00 m"
+        (0.70, 3.30), 3.00, 3.00, fill=False, edgecolor="#64748b", lw=1.0, ls=":", zorder=2, label="Zona observasi 3,00×3,00 m"
     )
     ax.add_patch(bay_box)
 
     for p, (ax_x, ax_y) in ANCHORS_2D.items():
-        ax.scatter([ax_x], [ax_y], s=175, marker="^", color=PORT_COLORS[p], edgecolor="#0f172a", lw=1.1, zorder=8)
-        dy_anchor = 0.22 if p != 1 else -0.25
+        ax.scatter([ax_x], [ax_y], s=90, marker="^", color=PORT_COLORS[p], edgecolor="#0f172a", lw=0.85, zorder=8)
+        dy_anchor = 0.20 if p != 1 else -0.24
+        tx, ha = (0.36, "left") if p in (1, 2) else (4.12, "right")
         ax.text(
-            ax_x,
+            tx,
             ax_y + dy_anchor,
             f"A{p} ({fmt_id(ax_x, 2)}; {fmt_id(ax_y, 2)})",
-            ha="center",
+            ha=ha,
             va="center",
-            fontsize=8.5,
+            fontsize=6.6,
             fontweight="bold",
             color=PORT_COLORS[p],
-            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor=PORT_COLORS[p], lw=0.65, alpha=0.92),
             zorder=10,
         )
 
@@ -1866,30 +1842,30 @@ def plot_single_point_2d_trilateration_single_model(
             ax.annotate(
                 f"A{p}: 0 reads\n(blind spot)",
                 xy=(ax_x, ax_y),
-                xytext=(3.38, 5.72),
+                xytext=(3.35, 5.65),
                 ha="center",
-                fontsize=8.2,
+                fontsize=6.4,
                 fontweight="bold",
                 color="#991b1b",
-                bbox=dict(boxstyle="round,pad=0.24", facecolor="#fee2e2", edgecolor="#dc2626"),
-                arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.1),
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="#fee2e2", edgecolor="#dc2626"),
+                arrowprops=dict(arrowstyle="->", color="#dc2626", lw=0.9),
                 zorder=10,
             )
             continue
         r_xy, _, clamped = inv
         if clamped or r_xy <= 1e-3:
-            ring = mpatches.Circle((ax_x, ax_y), 0.14, fill=False, ls=":", lw=1.9, edgecolor=PORT_COLORS[p], zorder=6)
+            ring = mpatches.Circle((ax_x, ax_y), 0.14, fill=False, ls=":", lw=1.5, edgecolor=PORT_COLORS[p], zorder=6)
             ax.add_patch(ring)
             ax.annotate(
-                f"P{p} terjepit\n(d̂_xy=0,00 m)",
+                f"P{p} clamp 0,00",
                 xy=(ax_x, ax_y),
                 xytext=default_clamp_xy[p],
                 ha="center",
-                fontsize=7.6,
+                fontsize=6.0,
                 fontweight="bold",
                 color=PORT_COLORS[p],
-                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=PORT_COLORS[p], alpha=0.94),
-                arrowprops=dict(arrowstyle="->", color=PORT_COLORS[p], lw=0.9),
+                bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor=PORT_COLORS[p], alpha=0.94),
+                arrowprops=dict(arrowstyle="->", color=PORT_COLORS[p], lw=0.8),
                 zorder=9,
             )
             continue
@@ -1899,12 +1875,12 @@ def plot_single_point_2d_trilateration_single_model(
             r_xy,
             fill=False,
             ls="--",
-            lw=1.6,
+            lw=1.3,
             edgecolor=PORT_COLORS[p],
             alpha=0.82,
             clip_on=True,
             zorder=4,
-            label=f"Lingkaran {mkey} P{p} (d̂={fmt_id(r_xy, 2)} m)",
+            label=f"{mkey} P{p} (d̂={fmt_id(r_xy, 2)} m)",
         )
         ax.add_patch(circ)
         ang_rad = math.radians(circle_label_angles[p])
@@ -1913,94 +1889,86 @@ def plot_single_point_2d_trilateration_single_model(
         ax.text(
             tx,
             ty,
-            f"d̂{p}={fmt_id(r_xy, 2)} m",
+            f"d̂{p}={fmt_id(r_xy, 2)}",
             ha="center",
             va="center",
-            fontsize=7.6,
+            fontsize=6.0,
             fontweight="bold",
             color=PORT_COLORS[p],
-            bbox=dict(boxstyle="round,pad=0.15", facecolor="white", edgecolor=PORT_COLORS[p], lw=0.85, alpha=0.93),
+            bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor=PORT_COLORS[p], lw=0.7, alpha=0.92),
             zorder=7,
         )
 
     gx, gy = res["gt"]
     if not res["models"]:
-        ax.scatter([gx], [gy], s=140, marker="x", color="#991b1b", lw=2.5, zorder=9, label="Titik uji (P3 = 0 → N/A)")
+        ax.scatter([gx], [gy], s=85, marker="x", color="#991b1b", lw=1.8, zorder=9, label="Titik uji (P3 = 0 → N/A)")
         ax.annotate(
-            f"{title_name}\n({fmt_id(gx, 2)}; {fmt_id(gy, 2)})\n[NON-TRILATERABLE]",
+            f"{title_name}\n[NON-TRILATERABLE]",
             xy=(gx, gy),
             xytext=gt_offset,
             ha="center",
-            fontsize=8.3,
+            fontsize=6.5,
             fontweight="bold",
             color="#991b1b",
-            bbox=dict(boxstyle="round,pad=0.22", facecolor="#fee2e2", edgecolor="#dc2626", alpha=0.95),
-            arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.1),
+            bbox=dict(boxstyle="round,pad=0.16", facecolor="#fee2e2", edgecolor="#dc2626", alpha=0.95),
+            arrowprops=dict(arrowstyle="->", color="#dc2626", lw=0.9),
             zorder=10,
         )
     else:
-        ax.scatter([gx], [gy], s=165, marker="*", color="#111827", zorder=10, label="Ground truth (GT)")
+        ax.scatter([gx], [gy], s=95, marker="*", color="#111827", zorder=10, label="Ground truth (GT)")
         ax.annotate(
-            f"GT {title_name}\n({fmt_id(gx, 2)}; {fmt_id(gy, 2)})",
+            f"GT {title_name}",
             xy=(gx, gy),
             xytext=gt_offset,
             ha="center",
-            fontsize=8.3,
+            fontsize=6.5,
             fontweight="bold",
             color="#111827",
-            bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#475569", alpha=0.95),
-            arrowprops=dict(arrowstyle="->", color="#475569", lw=1.0),
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="#475569", alpha=0.95),
+            arrowprops=dict(arrowstyle="->", color="#475569", lw=0.8),
             zorder=11,
         )
         m = res["models"][mkey]
         px, py = m["est"]
         err = m["err"]
-        ax.scatter([px], [py], s=92, marker=m_marker, color=m_color, edgecolor="#0f172a", lw=1.0, zorder=9, label=m_short)
+        ax.scatter([px], [py], s=55, marker=m_marker, color=m_color, edgecolor="#0f172a", lw=0.8, zorder=9, label=m_short)
         if math.hypot(px - gx, py - gy) > 0.03:
             ax.annotate(
                 "",
                 xy=(px, py),
                 xytext=(gx, gy),
-                arrowprops=dict(arrowstyle="->", color=m_color, lw=2.0, shrinkA=4, shrinkB=4),
+                arrowprops=dict(arrowstyle="->", color=m_color, lw=1.5, shrinkA=3, shrinkB=3),
                 zorder=8,
             )
-        cl_tag = f"\n[clamp {m['clamped']}/3]" if m["clamped"] > 0 else ""
+        cl_tag = f" [cl {m['clamped']}/3]" if m["clamped"] > 0 else ""
         ax.annotate(
-            f"Est {mkey}: ({fmt_id(px, 2)}; {fmt_id(py, 2)})\nGalat e_k = {fmt_id(err, 2)} m{cl_tag}",
+            f"Est: e={fmt_id(err, 2)} m{cl_tag}",
             xy=(px, py),
             xytext=est_offset if est_offset is not None else (px + 0.65, py - 0.35),
             ha="center",
-            fontsize=8.0,
+            fontsize=6.2,
             fontweight="bold",
             color=m_color,
-            bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor=m_color, lw=1.0, alpha=0.95),
-            arrowprops=dict(arrowstyle="->", color=m_color, lw=1.1, shrinkA=2, shrinkB=4),
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor=m_color, lw=0.8, alpha=0.94),
+            arrowprops=dict(arrowstyle="->", color=m_color, lw=0.9, shrinkA=2, shrinkB=3),
             zorder=11,
         )
 
     ax.set_aspect("equal", adjustable="box")
     ax.set_xlim(0.25, 4.25)
-    ax.set_ylim(2.70, 6.82)
-    ax.set_xlabel("Koordinat Lokal X (meter)")
-    ax.set_ylabel("Koordinat Lokal Y (meter)")
-    ax.legend(
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.115),
-        ncol=2,
-        frameon=True,
-        facecolor="white",
-        framealpha=0.95,
-        fontsize=8.1,
-    )
+    ax.set_ylim(2.75, 6.75)
+    ax.set_xlabel("Koordinat Lokal X (m)", fontsize=8.4)
+    ax.set_ylabel("Koordinat Lokal Y (m)", fontsize=8.4)
+    ax.tick_params(labelsize=7.6)
 
     card_bg = mpatches.FancyBboxPatch(
         (0.01, 0.01),
         0.98,
         0.98,
-        boxstyle="round,pad=0.02,rounding_size=0.025",
+        boxstyle="round,pad=0.018,rounding_size=0.025",
         facecolor="#f8fafc",
         edgecolor="#cbd5e1",
-        lw=1.1,
+        lw=1.0,
         transform=ax_card.transAxes,
     )
     ax_card.add_patch(card_bg)
@@ -2011,10 +1979,8 @@ def plot_single_point_2d_trilateration_single_model(
     gt_fmt_y = fmt_id(gy, 3) if abs(gy - 5.239) < 1e-4 else fmt_id(gy, 2)
     lines_hdr = [
         "1. JENDELA & GROUND TRUTH",
-        f"  • Waktu : {s_wita[11:]}–{e_wita[11:]} WITA",
-        f"  • GT    : ({gt_fmt_x}; {gt_fmt_y}) m",
-        "  • d_xy aktual [A1; A2; A3]:",
-        f"    [{fmt_id(dt_true[0], 2)}; {fmt_id(dt_true[1], 2)}; {fmt_id(dt_true[2], 2)}] m",
+        f"• Waktu: {s_wita[11:]}–{e_wita[11:]} WITA | GT: ({gt_fmt_x}; {gt_fmt_y}) m",
+        f"• d_xy aktual [A1;A2;A3]: [{fmt_id(dt_true[0], 2)}; {fmt_id(dt_true[1], 2)}; {fmt_id(dt_true[2], 2)}] m",
     ]
 
     lines_tel = ["2. TELEMETRI & TRUNCATED MEAN (α=0,20)"]
@@ -2023,29 +1989,28 @@ def plot_single_point_2d_trilateration_single_model(
         tm = res["tms"][p - 1]
         sd = res["sds"][p - 1]
         if cnt == 0 or tm is None:
-            lines_tel.append(f"  • P{p}:   0 reads | PUTUS (blind spot)")
+            lines_tel.append(f"• P{p}:    0 reads | PUTUS (blind spot)")
         else:
-            lines_tel.append(f"  • P{p}: {cnt:4d} reads | tm={fmt_id(tm, 2)} dBm | SD={fmt_id(sd, 2)}")
+            lines_tel.append(f"• P{p}: {cnt:4d} reads | tm={fmt_id(tm, 2)} dBm | SD={fmt_id(sd, 2)}")
 
     clamp_thresh = a2_ols.rssi0 - 10.0 * n_used * math.log10(DELTA_H_STAGE2)
     lines_inv = [f"3. INVERSI 3D→2D ({m_short}, Δh=1,25 m)"]
     for p in (1, 2, 3):
         inv = m_invs[p - 1]
         if inv is None:
-            lines_inv.append(f"  • P{p}: Tidak tersedia (0 bacaan)")
+            lines_inv.append(f"• P{p}: Tidak tersedia (0 bacaan)")
         else:
             rxy, r3d, cl = inv
-            st_str = "TERJEPIT → 0,00" if cl else "valid"
-            lines_inv.append(f"  • P{p}: d̂_3D={fmt_id(r3d, 2)} m → d̂_xy={fmt_id(rxy, 2)} m ({st_str})")
+            st_str = "CLAMP → 0,00" if cl else "valid"
+            lines_inv.append(f"• P{p}: d̂_3D={fmt_id(r3d, 2)} m → d̂_xy={fmt_id(rxy, 2)} m ({st_str})")
 
     lines_mod = [f"4. ESTIMASI LLS 2D — {mkey.upper()}"]
     if not res["models"]:
         lines_mod.extend(
             [
-                "  • Status : NON-TRILATERABLE (P3 = 0 reads)",
-                f"  • Parameter: RSSI₀ = {fmt_id(a2_ols.rssi0, 2)} dBm, {exp_sym} = {fmt_id(n_used, 3)}",
-                f"  • Ambang clamping: RSSI > {fmt_id(clamp_thresh, 2)} dBm",
-                "  • P1/P2 melampaui ambang → d̂_xy terjepit 0,00 m.",
+                "• Status : NON-TRILATERABLE (P3 = 0 reads)",
+                f"• Param  : RSSI₀={fmt_id(a2_ols.rssi0, 2)} dBm, {exp_sym}={fmt_id(n_used, 3)}",
+                f"• Ambang : RSSI > {fmt_id(clamp_thresh, 2)} dBm → clamp 0,00 m",
             ]
         )
     else:
@@ -2053,60 +2018,46 @@ def plot_single_point_2d_trilateration_single_model(
         px, py = m["est"]
         lines_mod.extend(
             [
-                f"  • Parameter  : RSSI₀ = {fmt_id(a2_ols.rssi0, 2)} dBm, {exp_sym} = {fmt_id(n_used, 3)}",
-                f"  • Estimasi   : ({fmt_id(px, 2)}; {fmt_id(py, 2)}) m",
-                f"  • Galat e_k  : {fmt_id(m['err'], 2)} m (clamp {m['clamped']}/3 port)",
-                f"  • Ambang 3D  : RSSI > {fmt_id(clamp_thresh, 2)} dBm → d̂_xy = 0,00 m",
+                f"• Param    : RSSI₀={fmt_id(a2_ols.rssi0, 2)} dBm, {exp_sym}={fmt_id(n_used, 3)}",
+                f"• Estimasi : ({fmt_id(px, 2)}; {fmt_id(py, 2)}) m | e={fmt_id(m['err'], 2)} m (cl {m['clamped']}/3)",
+                f"• Ambang 3D: RSSI > {fmt_id(clamp_thresh, 2)} dBm → d̂_xy=0,00 m",
             ]
         )
-        if res["short_lbl"] == "T05":
-            lines_mod.append("  • Simetri T05: d₁=d₂=d₃ meredam pengaruh eksponen.")
-        elif res["short_lbl"] == "T01'" and mkey == "A2Cal":
-            lines_mod.append("  • T01' asimetris: -41% vs 1-Arah; -51% vs γ=4,0.")
-        elif m["clamped"] == 3:
-            lines_mod.append("  • Clamping 3/3 mengunci LLS ke pusat segitiga (2,20;4,80).")
-        elif m["clamped"] > 0:
-            lines_mod.append("  • Sebagian port terjepit → bias jarak berlebih di LLS.")
 
     card_sections = [
-        (0.95, lines_hdr),
-        (0.71, lines_tel),
-        (0.49, lines_inv),
-        (0.27, lines_mod),
+        (0.96, lines_hdr),
+        (0.79, lines_tel),
+        (0.58, lines_inv),
+        (0.37, lines_mod),
     ]
     for y_top, sec_lines in card_sections:
         ax_card.text(
-            0.05,
-            y_top,
-            sec_lines[0],
-            transform=ax_card.transAxes,
-            ha="left",
-            va="top",
-            fontsize=8.6,
-            fontweight="bold",
-            color="#1e3a8a",
+            0.04, y_top, sec_lines[0],
+            transform=ax_card.transAxes, ha="left", va="top",
+            fontsize=6.7, fontweight="bold", color="#1e3a8a",
         )
         ax_card.text(
-            0.05,
-            y_top - 0.048,
-            "\n".join(sec_lines[1:]),
-            transform=ax_card.transAxes,
-            ha="left",
-            va="top",
-            fontsize=7.95,
-            fontfamily="DejaVu Sans Mono",
-            color="#0f172a",
-            linespacing=1.30,
+            0.04, y_top - 0.048, "\n".join(sec_lines[1:]),
+            transform=ax_card.transAxes, ha="left", va="top",
+            fontsize=6.0, fontfamily="DejaVu Sans Mono", color="#0f172a", linespacing=1.18,
         )
 
-    add_header_and_badge(
+    handles, labels = ax.get_legend_handles_labels()
+    ax_card.legend(
+        handles, labels,
+        loc="lower left", bbox_to_anchor=(0.025, 0.02),
+        ncol=2, frameon=True, facecolor="white", edgecolor="#e2e8f0",
+        fontsize=5.8, handlelength=1.4, columnspacing=0.8, labelspacing=0.22,
+    )
+
+    add_compact_map_header(
         fig,
         f"Prediksi 2D Titik {title_name} — {meta['title_tag']}",
         subtitle,
         badge_text,
         badge_bg,
     )
-    save_fig(fig, out_path)
+    save_map_fig(fig, out_path)
 
 
 def plot_eval2d_vector_map_single_model(eval_results: list[dict], mkey: str, a2_ols: OlsResult, out_path: Path) -> None:
@@ -2116,144 +2067,100 @@ def plot_eval2d_vector_map_single_model(eval_results: list[dict], mkey: str, a2_
     m_marker = str(meta["marker"])
     m_short = str(meta["short_tag"])
 
-    fig, ax = plt.subplots(figsize=(9.8, 8.6))
+    fig = plt.figure(figsize=MAP_FIGSIZE)
+    ax = fig.add_axes([0.072, 0.135, 0.365, 0.720])
+    ax_side = fig.add_axes([0.460, 0.055, 0.522, 0.805])
+    ax_side.axis("off")
+
     tri_x = [ANCHORS_2D[1][0], ANCHORS_2D[2][0], ANCHORS_2D[3][0], ANCHORS_2D[1][0]]
     tri_y = [ANCHORS_2D[1][1], ANCHORS_2D[2][1], ANCHORS_2D[3][1], ANCHORS_2D[1][1]]
-    ax.fill(tri_x, tri_y, color="#dbeafe", alpha=0.25, label="Convex hull segitiga jangkar (A1–A2–A3)")
-    ax.plot(tri_x, tri_y, color="#1e40af", lw=1.8, ls="--")
+    ax.fill(tri_x, tri_y, color="#dbeafe", alpha=0.25, label="Convex hull segitiga (A1–A2–A3)")
+    ax.plot(tri_x, tri_y, color="#1e40af", lw=1.3, ls="--")
 
-    box = mpatches.Rectangle((0.70, 3.30), 3.00, 3.00, fill=False, edgecolor="#64748b", lw=1.2, ls=":", label="Zona observasi 3,00 × 3,00 m")
+    box = mpatches.Rectangle((0.70, 3.30), 3.00, 3.00, fill=False, edgecolor="#64748b", lw=1.0, ls=":", label="Zona observasi 3,00 × 3,00 m")
     ax.add_patch(box)
 
     for p, (ax_x, ax_y) in ANCHORS_2D.items():
-        ax.scatter([ax_x], [ax_y], s=190, marker="^", color=PORT_COLORS[p], edgecolor="#0f172a", lw=1.2, zorder=8)
-        dy = 0.19 if p != 1 else 0.18
-        ax.text(
-            ax_x,
-            ax_y + dy,
-            f"A{p} ({fmt_id(ax_x, 2)}; {fmt_id(ax_y, 2)})",
-            ha="center",
-            va="center",
-            fontsize=8.8,
-            fontweight="bold",
-            color=PORT_COLORS[p],
-            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor=PORT_COLORS[p], lw=0.65, alpha=0.92),
-            zorder=10,
-        )
+        ax.scatter([ax_x], [ax_y], s=90, marker="^", color=PORT_COLORS[p], edgecolor="#0f172a", lw=0.85, zorder=8)
+        dy = 0.20 if p != 1 else -0.24
+        tx, ha = (0.36, "left") if p in (1, 2) else (4.12, "right")
+        ax.text(tx, ax_y + dy, f"A{p} ({fmt_id(ax_x, 2)}; {fmt_id(ax_y, 2)})", ha=ha, va="center", fontsize=6.6, fontweight="bold", color=PORT_COLORS[p], zorder=10)
 
     focus_keys = {"T05", "T01 nom", "T01'"}
     plotted_labels: set[str] = set()
+    summary_lines = [f"RINGKASAN MODEL — {m_short.upper()}"]
     for res in eval_results:
         if res["short_lbl"] not in focus_keys:
             continue
         gx, gy = res["gt"]
         if res["short_lbl"] == "T01 nom":
-            ax.scatter([gx], [gy], s=110, marker="x", color="#991b1b", lw=2.2, zorder=7, label="T01 nominal (P3 = 0, blind spot)")
-            ax.text(gx + 0.08, gy + 0.07, "T01 nominal (1,10; 5,90)\n[P3 = 0 → N/A]", fontsize=8.4, fontweight="bold", color="#991b1b")
+            ax.scatter([gx], [gy], s=60, marker="x", color="#991b1b", lw=1.6, zorder=7, label="T01 nominal (P3 = 0, blind spot)")
+            ax.text(gx + 0.08, gy + 0.08, "T01 nom\n[P3=0]", fontsize=6.3, fontweight="bold", color="#991b1b")
             continue
 
-        gt_lbl = "Ground truth titik uji (T05 & T01')" if "GT" not in plotted_labels else None
+        gt_lbl = "Ground truth (T05 & T01')" if "GT" not in plotted_labels else None
         plotted_labels.add("GT")
-        ax.scatter([gx], [gy], s=155, marker="*", color="#111827", zorder=9, label=gt_lbl)
-        if res["short_lbl"] == "T05":
-            ax.annotate(
-                f"T05 ({fmt_id(gx, 2)}; {fmt_id(gy, 2)})",
-                xy=(gx, gy),
-                xytext=(1.05, 4.32),
-                fontsize=8.9,
-                fontweight="bold",
-                color="#111827",
-                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="#475569", alpha=0.94),
-                arrowprops=dict(arrowstyle="->", color="#475569", lw=1.0),
-                zorder=10,
-            )
-        else:
-            ax.annotate(
-                f"T01' ({fmt_id(gx, 2)}; {fmt_id(gy, 2)})",
-                xy=(gx, gy),
-                xytext=(1.60, 5.82),
-                fontsize=8.9,
-                fontweight="bold",
-                color="#111827",
-                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="#475569", alpha=0.94),
-                arrowprops=dict(arrowstyle="->", color="#475569", lw=1.0),
-                zorder=10,
-            )
+        ax.scatter([gx], [gy], s=85, marker="*", color="#111827", zorder=9, label=gt_lbl)
+        lbl_pos = (1.15, 4.35) if res["short_lbl"] == "T05" else (1.72, 5.88)
+        ax.annotate(
+            res["short_lbl"],
+            xy=(gx, gy), xytext=lbl_pos,
+            fontsize=6.8, fontweight="bold", color="#111827",
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="#475569", alpha=0.94),
+            arrowprops=dict(arrowstyle="->", color="#475569", lw=0.8),
+            zorder=10,
+        )
 
         m = res["models"][mkey]
         px, py = m["est"]
         err = m["err"]
         lbl = f"Estimasi {m_short}" if mkey not in plotted_labels else None
         plotted_labels.add(mkey)
-        ax.scatter([px], [py], s=86, marker=m_marker, color=m_color, edgecolor="#0f172a", lw=0.95, zorder=8, label=lbl)
+        ax.scatter([px], [py], s=50, marker=m_marker, color=m_color, edgecolor="#0f172a", lw=0.75, zorder=8, label=lbl)
         if math.hypot(px - gx, py - gy) > 0.03:
-            ax.annotate(
-                "",
-                xy=(px, py),
-                xytext=(gx, gy),
-                arrowprops=dict(arrowstyle="->", color=m_color, lw=2.0, shrinkA=4, shrinkB=4),
-                zorder=7,
-            )
-
-        if res["short_lbl"] == "T05":
-            target_t05 = (2.68, 4.22)
-            ax.annotate(
-                f"T05 {mkey}: ({fmt_id(px, 2)}; {fmt_id(py, 2)})\ne = {fmt_id(err, 2)} m",
-                xy=(px, py),
-                xytext=target_t05,
-                fontsize=8.2,
-                fontweight="bold",
-                color=m_color,
-                bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor=m_color, alpha=0.94),
-                arrowprops=dict(arrowstyle="->", color=m_color, lw=1.0, shrinkA=2, shrinkB=4),
-                zorder=10,
-            )
-        else:
-            target_t01p = (0.48, 5.10) if mkey == "A2Cal" else (2.56, 5.16)
-            cl_str = f" [cl {m['clamped']}/3]" if m["clamped"] > 0 else ""
-            ax.annotate(
-                f"T01' {mkey}: ({fmt_id(px, 2)}; {fmt_id(py, 2)})\ne = {fmt_id(err, 2)} m{cl_str}",
-                xy=(px, py),
-                xytext=target_t01p,
-                fontsize=8.2,
-                fontweight="bold",
-                color=m_color,
-                bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor=m_color, alpha=0.94),
-                arrowprops=dict(arrowstyle="->", color=m_color, lw=1.0, shrinkA=2, shrinkB=4),
-                zorder=10,
-            )
-
-    note_txt = (
-        "*Batas generalisasi: T05 berada di pusat simetri (d₁=d₂=d₃) sehingga n saling meniadakan;\n"
-        "T01' = 1,50 m A2 bersifat in-sample & pada boresight (φ=0°). Uji penuh U01–U09 dilakukan Hari-2."
-    )
-    ax.text(
-        0.02,
-        0.02,
-        note_txt,
-        transform=ax.transAxes,
-        ha="left",
-        va="bottom",
-        fontsize=8.1,
-        color="#334155",
-        bbox=dict(boxstyle="round,pad=0.3", facecolor="#fffbeb", edgecolor="#d97706"),
-    )
+            ax.annotate("", xy=(px, py), xytext=(gx, gy), arrowprops=dict(arrowstyle="->", color=m_color, lw=1.5, shrinkA=3, shrinkB=3), zorder=7)
+        cl_str = f" [cl {m['clamped']}/3]" if m["clamped"] > 0 else ""
+        summary_lines.append(f"• {res['short_lbl']:4s}: ({fmt_id(px, 2)}; {fmt_id(py, 2)}) m | e={fmt_id(err, 2)} m{cl_str}")
 
     ax.set_aspect("equal", adjustable="box")
-    ax.set_xlim(0.30, 4.10)
-    ax.set_ylim(2.90, 6.70)
-    ax.set_xlabel("Koordinat Lokal X (meter)")
-    ax.set_ylabel("Koordinat Lokal Y (meter)")
-    ax.legend(loc="lower right", bbox_to_anchor=(0.99, 0.11), frameon=True, facecolor="white", framealpha=0.95, fontsize=8.4)
-    add_header_and_badge(
+    ax.set_xlim(0.25, 4.25)
+    ax.set_ylim(2.75, 6.75)
+    ax.set_xlabel("Koordinat Lokal X (m)", fontsize=8.4)
+    ax.set_ylabel("Koordinat Lokal Y (m)", fontsize=8.4)
+    ax.tick_params(labelsize=7.6)
+
+    card_bg = mpatches.FancyBboxPatch(
+        (0.01, 0.01), 0.98, 0.98,
+        boxstyle="round,pad=0.018,rounding_size=0.025",
+        facecolor="#f8fafc", edgecolor="#cbd5e1", lw=1.0,
+        transform=ax_side.transAxes,
+    )
+    ax_side.add_patch(card_bg)
+    handles, labels = ax.get_legend_handles_labels()
+    ax_side.legend(
+        handles, labels,
+        loc="upper left", bbox_to_anchor=(0.03, 0.97),
+        frameon=True, facecolor="white", edgecolor="#e2e8f0",
+        fontsize=6.7, handlelength=1.7, labelspacing=0.30,
+    )
+    ax_side.text(0.04, 0.48, summary_lines[0], transform=ax_side.transAxes, ha="left", va="top", fontsize=7.0, fontweight="bold", color="#1e3a8a")
+    ax_side.text(0.04, 0.42, "\n".join(summary_lines[1:]), transform=ax_side.transAxes, ha="left", va="top", fontsize=6.4, fontfamily="DejaVu Sans Mono", color="#0f172a", linespacing=1.32)
+    ax_side.text(
+        0.04, 0.04,
+        "*Batas generalisasi: T05 di pusat simetri (d₁=d₂=d₃) sehingga n saling\nmeniadakan; T01' = 1,50 m A2 bersifat in-sample & boresight φ=0°.",
+        transform=ax_side.transAxes, ha="left", va="bottom",
+        fontsize=6.2, color="#334155",
+        bbox=dict(boxstyle="round,pad=0.26", facecolor="#fffbeb", edgecolor="#d97706", lw=0.8),
+    )
+
+    add_compact_map_header(
         fig,
         f"Peta Vektor Galat 2D Provisional — {meta['title_tag']}",
         f"Setup v2 (L = 3,000 m, Δh = 1,25 m) | Trilaterasi LLS khusus {m_short} pada data settled 4 Des 2026",
         "VALID_PROVISIONAL",
         "#0369a1",
     )
-    fig.subplots_adjust(top=0.87)
-    save_fig(fig, out_path)
+    save_map_fig(fig, out_path)
 
 
 def plot_eval2d_error_bars_single_model(eval_results: list[dict], mkey: str, out_path: Path) -> None:
