@@ -77,7 +77,7 @@ When auditing the proposal manuscript against newly curated academic advisor coa
    - **Title & Scope**: Locked Indonesian title naming `PT Komatsu Remanufacturing Asia`, `Trilaterasi`, and `Model Log-Distance Path Loss`; zero Machine Learning in thesis scope; zero passive reference tags; CDF metric excluded.
    - **Physical Layout & Hardware**: $13{,}00\text{ m} \times 7{,}00\text{ m}$ ($91{,}00\text{ m}^2$) Pre-Machining open workshop bay; 3 directional Ant-RC05 antennas (5 dBi RHCP) on northwestern structural columns ($L = 3{,}40\text{ m}$ at $(-1{,}50, 8{,}50)$, $(1{,}90, 8{,}50)$, $(0{,}20, 5{,}56)$) connected to Chainway URA4 running Android 13 via **$5\text{ m}$ coaxial cables** ($L_{\text{cable}} = 5\text{ m}$).
    - **Mathematical Attribution**: Jo and Kim (2018) owns the linearized matrix $\mathbf{A}\mathbf{p} = \mathbf{b}$ and LLS normal equation; Stefanoni et al. (2025) owns the nonlinear residual cost function $f(\hat{x},\hat{y})$ ($\epsilon_{\max} = 2{,}5\text{ m}$).
-   - **Tag Density & Carrier**: Tiered multi-tag density stress test (20, 50, up to 100 active tags on $1 \times 1\text{ m}$ pallets) and *part-associated tag carrier* (plain italics, yellow-bordered laminated card attached with wire tie).
+   - **Tag Carrier**: *part-associated tag carrier* (plain italics, yellow-bordered laminated card attached with wire tie); EPCglobal Gen2 DFSA Q-algorithm anti-collision remains architectural background only.
 
 ---
 

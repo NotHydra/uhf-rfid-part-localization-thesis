@@ -65,7 +65,7 @@ All text, equations, tables, and diagrams across Chapters 1, 2, and 3 must maint
    - **`Tabel 3.2`**: Spesifikasi Perangkat Lunak dan Lingkungan Pengembangan (*Software & Development Environment*).
    - **`Tabel 3.3`**: Daftar Kebutuhan Perangkat Keras dan Bahan Penelitian (*Bill of Materials* — strictly excludes passive reference tags and strictly excludes the Main Gate `Electron HW-VX6346KL-V1` reader).
    - **`Tabel 3.4`**: Struktur Kontrak *Payload* JSON dan Skema Penyimpanan Koordinat Spasial.
-   - **`Tabel 3.5`**: Skenario Pengujian Kalibrasi LDPL, Akurasi Statis, Presisi *Repeatability*, Pergerakan Periodik, dan Uji Beban Kepadatan *Tag* (20, 50, hingga 100 *tag* aktif pada palet $1 \times 1\text{ m}$).
+   - **`Tabel 3.5`**: Skenario Pengujian Kalibrasi LDPL, Akurasi Statis, Presisi *Repeatability*, dan Pergerakan Periodik.
 
 ---
 
