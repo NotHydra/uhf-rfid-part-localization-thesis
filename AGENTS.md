@@ -8,7 +8,7 @@
 
 | Domain / Campaign | Path | Lifecycle Status | Hardware & RF Regime | Thesis Eligibility |
 | :--- | :--- | :---: | :--- | :---: |
-| **Revised Setup v2** | [`campaigns/02-revised-v2/`](campaigns/02-revised-v2/AGENTS.md) | **ACTIVE** (`Stage 1 PASSED`, `Stage 2 IN PROGRESS — Day 1 Archived 4 Dec`) | `L = 3.000 m`, `z_ant = 1.45 m`, `30°` downtilt, URA4 under `A2` (`5 m` P1/P3, `3 m` P2), `Mode 8 / Miller-8 / Gen2 S0 / phase_angle ON / +30.0 dBm`, `TAG #05` flat `+Z` atop steel *part* (`Stage 2: z_tag ≈ 0.20 m, Δh = 1.25 m`, locked **`A2`-facing**; `Stage 1: 0.30 m`) | **PRIMARY THESIS TARGET** |
+| **Revised Setup v2** | [`campaigns/02-revised-v2/`](campaigns/02-revised-v2/AGENTS.md) | **ACTIVE** (`Stage 1 PASSED`, `Stage 2 Day 1 & Day 2 Archived 4 & 7 Dec`) | `L = 3.000 m`, `z_ant = 1.45 m`, `30°` downtilt, URA4 under `A2` (`5 m` P1/P3, `3 m` P2), `Mode 8 / Miller-8 / Gen2 S0 / phase_angle ON / +30.0 dBm`, `50`-ch `frequency_mhz`, `TAG #05` flat `+Z` atop steel *part* (`Day 1: 0.20 m / Δh 1.25 m`; `Day 2: 0.25 m / Δh 1.20 m`) | **PRIMARY THESIS TARGET** |
 | **Baseline Setup v1** | [`campaigns/01-baseline-v1/`](campaigns/01-baseline-v1/AGENTS.md) | **SUPERSEDED / DIAGNOSTIC** (`16–27 Nov 2026`) | `L = 3.40 m`, `z_ant = 0.60 m`, `0°` flat, `Gen2 S1`, `CALIB-PREMACHINING-FIELD-20261117` | **DIAGNOSTIC BASELINE ONLY** (never claim as final model) |
 | **Briefings** | [`briefings/`](briefings/README.md) | **DERIVED DIGEST** | Advisor/stakeholder snapshots derived from campaign reports | **DERIVED ONLY** (cite campaign reports instead) |
 | **Office Experiments** | [`office-experiments/`](office-experiments/AGENTS.md) | **QUARANTINED** | Informal office-desk / non-workshop hardware bench checks | **`NOT_FOR_THESIS` (STRICTLY EXCLUDED)** |
@@ -20,7 +20,8 @@
   - `README.md` — concise executive map and active vs. superseded configuration summary (`< 8 KB`)
   - `briefings/` — advisor/stakeholder summary digests and derived briefing charts
   - `scripts/verify_field_docs.py` — zero-dependency integrity checker (links, byte caps, asset cataloging, quarantine/campaign isolation)
-  - `scripts/generate_v2_separated_charts.py` — reproducible Python generator (`csv` + `numpy` + `matplotlib`, zero `pandas`) producing `88` single-topic, per-port, per-test-point & per-model PNG charts for `campaigns/02-revised-v2/` (`charts/stage1-analytics/` + `per-port/` and `charts/stage2-day1/` + `per-port/` + `per-test-point/` + `per-model/`)
+  - `scripts/generate_v2_separated_charts.py` — reproducible Python generator (`csv` + `numpy` + `matplotlib`, zero `pandas`) producing `88` single-topic, per-port, per-test-point & per-model PNG charts for `Stage 1` and `Stage 2 Day 1` (`charts/stage1-analytics/` + `per-port/` and `charts/stage2-day1/` + `per-port/` + `per-test-point/` + `per-model/`)
+  - `scripts/generate_v2_day2_charts.py` — reproducible Python generator (`csv` + `numpy` + `matplotlib`, zero `pandas`) producing `83` full-parity PNG charts for `Stage 2 Day 2 (7 Dec 2026)` under `campaigns/02-revised-v2/charts/stage2-day2/` (`13` single-topic + `9` `per-port/` + `9` `per-test-point/` + `52` `per-model/`)
 - Direct child `AGENTS.md` files own the three self-contained empirical domains listed in the Child DOX Index (`campaigns/01-baseline-v1/`, `campaigns/02-revised-v2/`, `office-experiments/`).
 
 ## Local Contracts
@@ -57,6 +58,6 @@
 ## Child DOX Index
 
 - [`campaigns/01-baseline-v1/AGENTS.md`](campaigns/01-baseline-v1/AGENTS.md) — `SUPERSEDED / DIAGNOSTIC` baseline campaign (`16–27 Nov 2026`: `L = 3.40 m`, `z_ant = 0.60 m`, `0°` flat, Gen2 S1)
-- [`campaigns/02-revised-v2/AGENTS.md`](campaigns/02-revised-v2/AGENTS.md) — `ACTIVE` thesis campaign (`Dec 2026+`: `L = 3.000 m`, `z_ant = 1.45 m`, `30°` downtilt, `Mode 8 / Miller-8 / S0`, `Stage 1 PASSED`, `Stage 2 IN PROGRESS — Day 1 Archived 4 Dec`)
+- [`campaigns/02-revised-v2/AGENTS.md`](campaigns/02-revised-v2/AGENTS.md) — `ACTIVE` thesis campaign (`Dec 2026+`: `L = 3.000 m`, `z_ant = 1.45 m`, `30°` downtilt, `Mode 8 / Miller-8 / S0`, `Stage 1 PASSED`, `Stage 2 Day 1 & Day 2 Archived 4 & 7 Dec`)
 - [`office-experiments/AGENTS.md`](office-experiments/AGENTS.md) — `QUARANTINED (NOT_FOR_THESIS)` office-desk and non-workshop bench diagnostics
 - Subdirectories `briefings/` and `scripts/` are owned directly by this contract.
