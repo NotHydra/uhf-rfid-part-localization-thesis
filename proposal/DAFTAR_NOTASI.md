@@ -29,8 +29,8 @@
 | $N$ | Jumlah total titik pengujian evaluasi atau observasi | - |
 | $p$ | Nilai koordinat posisi hasil estimasi pengamatan | $\text{m}$ |
 | $\mathbf{p}$ | Vektor posisi koordinat dua dimensi aktual $[x, y]^T$ | $\text{m}$ |
-| $\hat{\mathbf{p}}$ | Vektor estimasi posisi koordinat dua dimensi $[\hat{x}, \hat{y}]^T$ | $\text{m}$ |
 | $\bar{p}$ | Nilai rata-rata koordinat posisi dari seluruh pengulangan pengamatan | $\text{m}$ |
+| $\hat{\mathbf{p}}$ | Vektor estimasi posisi koordinat dua dimensi $[\hat{x}, \hat{y}]^T$ | $\text{m}$ |
 | $P_r$ | Daya sinyal pantulan balik (*backscatter*) yang diterima antena *reader* | $\text{dBm}$ |
 | $P_t$ | Daya pancar sinyal radio dari antena *reader* | $\text{dBm}$ |
 | $q$ | Jumlah pembacaan observasi RSSI dalam satu interval jendela waktu | - |
