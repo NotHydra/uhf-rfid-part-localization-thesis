@@ -86,6 +86,8 @@ COLOR_OK = "#1b7f3b"
 COLOR_NEUTRAL = "#495057"
 COLOR_BLUE = "#0077b6"
 DPI = 175
+MAP_DPI = 220
+MAP_FIGSIZE = (8.8, 4.2)  # exact 1936x924 px (w/h = 2.10) — HiDPI crisp & compact in Markdown preview
 
 # Canonical Day-2 Clean Windows (received_at_wita, UTC+8)
 T05_INIT_WIN = ("2026-12-07 13:25:20", "2026-12-07 13:25:55")
@@ -268,6 +270,31 @@ def add_header_and_badge(
 def save_fig(fig: plt.Figure, out_path: Path) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI, bbox_inches="tight", pad_inches=0.20)
+    plt.close(fig)
+
+
+def add_compact_map_header(
+    fig: plt.Figure, title: str, subtitle: str, badge_text: str, badge_bg: str, badge_fg: str = "white"
+) -> None:
+    title_fs = 10.2 if len(title) <= 62 else (9.2 if len(title) <= 76 else 8.4)
+    fig.suptitle(title, fontsize=title_fs, fontweight="bold", x=0.015, y=0.978, ha="left", va="top")
+    fig.text(0.015, 0.916, subtitle, fontsize=7.4, color="#495057", ha="left", va="top")
+    fig.text(
+        0.985,
+        0.970,
+        f"  {badge_text}  ",
+        fontsize=7.2,
+        fontweight="bold",
+        color=badge_fg,
+        ha="right",
+        va="top",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor=badge_bg, edgecolor="none"),
+    )
+
+
+def save_map_fig(fig: plt.Figure, out_path: Path) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=MAP_DPI)
     plt.close(fig)
 
 
@@ -845,37 +872,57 @@ def plot_eval2d_boxplot(rows: list[RawRow], out_path: Path, single_port: int | N
 
 
 def draw_bay_base(ax: plt.Axes) -> None:
-    # Antenna triangle
     tri = [ANCHORS_2D[1], ANCHORS_2D[2], ANCHORS_2D[3], ANCHORS_2D[1]]
-    ax.plot([p[0] for p in tri], [p[1] for p in tri], "k--", lw=1.2, alpha=0.55, label="Segitiga Antena (L = 3,000 m)")
-    # Safe-zone 3x3 box
+    ax.fill([p[0] for p in tri], [p[1] for p in tri], color="#dbeafe", alpha=0.22, zorder=1)
+    ax.plot([p[0] for p in tri], [p[1] for p in tri], "k--", lw=1.0, alpha=0.55, label="Segitiga Antena (L = 3,000 m)")
     box = [(1.10, 3.70), (3.30, 3.70), (3.30, 5.90), (1.10, 5.90), (1.10, 3.70)]
-    ax.plot([p[0] for p in box], [p[1] for p in box], color="#94a3b8", ls=":", lw=1.2)
+    ax.plot([p[0] for p in box], [p[1] for p in box], color="#94a3b8", ls=":", lw=1.0)
     for p, (ax_x, ax_y) in ANCHORS_2D.items():
-        ax.scatter([ax_x], [ax_y], s=130, marker="^", color=PORT_COLORS[p], edgecolor="black", lw=1.0, zorder=8)
-        dy = -0.18 if p == 1 else 0.14
-        ax.text(ax_x, ax_y + dy, f"A{p} ({fmt_id(ax_x)}, {fmt_id(ax_y)})", ha="center", va="center", fontsize=8.3, fontweight="bold", color=PORT_COLORS[p])
-    ax.set_xlim(0.2, 4.2)
-    ax.set_ylim(2.9, 6.8)
+        ax.scatter([ax_x], [ax_y], s=85, marker="^", color=PORT_COLORS[p], edgecolor="black", lw=0.85, zorder=8)
+        dy = -0.22 if p == 1 else 0.19
+        tx, ha = (0.34, "left") if p in (1, 2) else (4.06, "right")
+        ax.text(tx, ax_y + dy, f"A{p} ({fmt_id(ax_x)}; {fmt_id(ax_y)})", ha=ha, va="center", fontsize=6.6, fontweight="bold", color=PORT_COLORS[p])
+    ax.set_xlim(0.20, 4.20)
+    ax.set_ylim(2.85, 6.85)
     ax.set_aspect("equal", adjustable="box")
-    ax.set_xlabel("Koordinat Lokal X (m)")
-    ax.set_ylabel("Koordinat Lokal Y (m)")
+    ax.set_xlabel("Koordinat Lokal X (m)", fontsize=8.4)
+    ax.set_ylabel("Koordinat Lokal Y (m)", fontsize=8.4)
+    ax.tick_params(labelsize=7.6)
 
 
 def plot_eval2d_vector_map(stats: dict, out_path: Path, single_model: str | None = None) -> None:
-    fig, ax = plt.subplots(figsize=(8.6, 8.2))
+    fig = plt.figure(figsize=MAP_FIGSIZE)
+    ax = fig.add_axes([0.072, 0.135, 0.365, 0.720])
+    ax_side = fig.add_axes([0.460, 0.055, 0.522, 0.805])
+    ax_side.axis("off")
+
     draw_bay_base(ax)
     keys = [single_model] if single_model else ["a2cal", "per_anchor_4pt", "1arah_n2", "backscatter_g4"]
     markers = {"a2cal": "o", "per_anchor_4pt": "s", "1arah_n2": "^", "backscatter_g4": "D"}
 
-    for g in stats["grid"]:
+    label_offsets = {
+        "U05": (0.15, 0.13, "left", "bottom"),
+        "U08": (0.00, -0.15, "center", "top"),
+    }
+    for idx_g, g in enumerate(stats["grid"]):
         gx, gy = g["gt"]
-        ax.scatter([gx], [gy], s=85, color="#111827", zorder=6)
-        ax.text(gx + 0.06, gy + 0.07, g["name"], fontsize=8.5, fontweight="bold", color="#111827")
+        ax.scatter([gx], [gy], s=48, color="#111827", zorder=6, label="Ground Truth U01–U09" if idx_g == 0 else None)
+        dx, dy, ha_lbl, va_lbl = label_offsets.get(g["name"], (0.08, 0.08, "left", "bottom"))
+        ax.text(
+            gx + dx, gy + dy, g["name"],
+            ha=ha_lbl, va=va_lbl, fontsize=6.8, fontweight="bold", color="#111827",
+            bbox=dict(boxstyle="round,pad=0.08", facecolor="white", edgecolor="none", alpha=0.85),
+            zorder=11,
+        )
 
+    summary_lines = ["RINGKASAN GALAT 9 TITIK (U01–U09, Δh = 1,20 m)"]
     for k in keys:
         errs = [g["models"][k]["err"] for g in stats["grid"]]
         mae = float(np.mean(errs))
+        rmse = math.sqrt(float(np.mean(np.square(errs))))
+        cl = sum(sum(1 for c in g["models"][k]["clamped"] if c) for g in stats["grid"])
+        summary_lines.append(f"• {MODEL_LABELS_2D[k]}")
+        summary_lines.append(f"  MAE={fmt_id(mae, 3)} m | RMSE={fmt_id(rmse, 3)} m | clamp={cl}/27")
         for idx, g in enumerate(stats["grid"]):
             gx, gy = g["gt"]
             ex, ey = g["models"][k]["est"]
@@ -883,36 +930,66 @@ def plot_eval2d_vector_map(stats: dict, out_path: Path, single_model: str | None
                 "",
                 xy=(ex, ey),
                 xytext=(gx, gy),
-                arrowprops=dict(arrowstyle="->", color=MODEL_COLORS[k], lw=1.4, alpha=0.75),
+                arrowprops=dict(arrowstyle="->", color=MODEL_COLORS[k], lw=1.15, alpha=0.78),
                 zorder=4,
             )
             ax.scatter(
                 [ex],
                 [ey],
-                s=52,
+                s=34,
                 marker=markers[k],
                 color=MODEL_COLORS[k],
                 edgecolor="white",
-                lw=0.7,
+                lw=0.6,
                 zorder=7,
-                label=f"{MODEL_LABELS_2D[k]} (MAE = {fmt_id(mae, 3)} m)" if idx == 0 else None,
+                label=f"{MODEL_LABELS_2D[k]} (MAE {fmt_id(mae, 2)} m)" if idx == 0 else None,
             )
 
-    ax.legend(loc="lower right", frameon=True, facecolor="white", fontsize=8.3)
+    card_bg = mpatches.FancyBboxPatch(
+        (0.01, 0.01), 0.98, 0.98,
+        boxstyle="round,pad=0.018,rounding_size=0.025",
+        facecolor="#f8fafc", edgecolor="#cbd5e1", lw=1.0,
+        transform=ax_side.transAxes,
+    )
+    ax_side.add_patch(card_bg)
+    handles, labels = ax.get_legend_handles_labels()
+    ax_side.legend(
+        handles, labels,
+        loc="upper left", bbox_to_anchor=(0.03, 0.97),
+        frameon=True, facecolor="white", edgecolor="#e2e8f0",
+        fontsize=6.9, handlelength=1.8, labelspacing=0.35,
+    )
+    ax_side.text(
+        0.04, 0.50, summary_lines[0],
+        transform=ax_side.transAxes, ha="left", va="top",
+        fontsize=7.2, fontweight="bold", color="#1e3a8a",
+    )
+    ax_side.text(
+        0.04, 0.44, "\n".join(summary_lines[1:]),
+        transform=ax_side.transAxes, ha="left", va="top",
+        fontsize=6.4, fontfamily="DejaVu Sans Mono", color="#0f172a", linespacing=1.24,
+    )
+    ax_side.text(
+        0.04, 0.04,
+        "Catatan: Estimasi seluruh model mengumpul di pusat (2,20; 4,80) akibat\nkompresi ΔRSSI antar-port < 0,7 dB pasca-penyesuaian yaw part 0,25 m.",
+        transform=ax_side.transAxes, ha="left", va="bottom",
+        fontsize=6.3, color="#334155",
+        bbox=dict(boxstyle="round,pad=0.28", facecolor="#fffbeb", edgecolor="#d97706", lw=0.8),
+    )
+
     title = (
         f"Peta Vektor Galat 2D U01–U09 — {MODEL_LABELS_2D[single_model]}"
         if single_model
         else "Peta Vektor Galat 2D Agregat U01–U09 (Fenomena Kolaps Sentroid)"
     )
-    add_header_and_badge(
+    add_compact_map_header(
         fig,
         title,
-        "Titik hitam = ground truth U01–U09 | Estimasi seluruh model mengumpul ke pusat (2,20; 4,80) akibat ΔRSSI antar-port < 0,7 dB",
+        "Evaluasi offline 9 titik grid (7 Des 2026, Δh = 1,20 m) | Bidang pandang seragam 4,00 × 4,00 m",
         single_model.upper() if single_model else "MULTI-MODEL 2D",
         MODEL_COLORS[single_model] if single_model else COLOR_BLUE,
     )
-    fig.subplots_adjust(top=0.88)
-    save_fig(fig, out_path)
+    save_map_fig(fig, out_path)
 
 
 def plot_eval2d_error_bars(stats: dict, out_path: Path, single_model: str | None = None) -> None:
@@ -1049,11 +1126,15 @@ def plot_convex_hull_and_clamping(stats: dict, out_path: Path) -> None:
 # Plotting — Per-Test-Point 2D Trilateration Maps (9 combined + 36 per-model)
 # ---------------------------------------------------------------------------
 def plot_single_point_map(g: dict, out_path: Path, single_model: str | None = None) -> None:
-    fig, ax = plt.subplots(figsize=(8.6, 8.2))
+    fig = plt.figure(figsize=MAP_FIGSIZE)
+    ax = fig.add_axes([0.072, 0.135, 0.365, 0.720])
+    ax_side = fig.add_axes([0.460, 0.055, 0.522, 0.805])
+    ax_side.axis("off")
+
     draw_bay_base(ax)
 
     gx, gy = g["gt"]
-    ax.scatter([gx], [gy], s=130, color="#111827", zorder=9, label=f"Ground Truth {g['name']} ({fmt_id(gx)}, {fmt_id(gy)})")
+    ax.scatter([gx], [gy], s=85, marker="*", color="#111827", zorder=9, label=f"Ground Truth {g['name']} ({fmt_id(gx)}; {fmt_id(gy)})")
 
     circle_model = single_model if single_model else "a2cal"
     m_c = g["models"][circle_model]
@@ -1062,63 +1143,78 @@ def plot_single_point_map(g: dict, out_path: Path, single_model: str | None = No
         rad = m_c["dxy"][p - 1]
         is_cl = m_c["clamped"][p - 1]
         if rad > 0.02:
-            circ = mpatches.Circle((ax_x, ax_y), rad, fill=False, edgecolor=PORT_COLORS[p], ls="--" if not is_cl else ":", lw=1.4, alpha=0.65)
+            circ = mpatches.Circle((ax_x, ax_y), rad, fill=False, edgecolor=PORT_COLORS[p], ls="--" if not is_cl else ":", lw=1.2, alpha=0.70, clip_on=True)
             ax.add_patch(circ)
         else:
-            ax.scatter([ax_x], [ax_y], s=260, facecolors="none", edgecolors=PORT_COLORS[p], lw=2.0, ls=":", zorder=7)
+            ax.scatter([ax_x], [ax_y], s=160, facecolors="none", edgecolors=PORT_COLORS[p], lw=1.6, ls=":", zorder=7)
 
     keys = [single_model] if single_model else ["a2cal", "per_anchor_4pt", "1arah_n2", "backscatter_g4"]
     markers = {"a2cal": "o", "per_anchor_4pt": "s", "1arah_n2": "^", "backscatter_g4": "D"}
     for k in keys:
         ex, ey = g["models"][k]["est"]
         err = g["models"][k]["err"]
-        ax.annotate("", xy=(ex, ey), xytext=(gx, gy), arrowprops=dict(arrowstyle="->", color=MODEL_COLORS[k], lw=1.8), zorder=8)
+        ax.annotate("", xy=(ex, ey), xytext=(gx, gy), arrowprops=dict(arrowstyle="->", color=MODEL_COLORS[k], lw=1.4), zorder=8)
         ax.scatter(
             [ex],
             [ey],
-            s=95,
+            s=58,
             marker=markers[k],
             color=MODEL_COLORS[k],
             edgecolor="white",
-            lw=0.9,
+            lw=0.7,
             zorder=10,
-            label=f"{MODEL_LABELS_2D[k]}: ({fmt_id(ex)}, {fmt_id(ey)}) | e = {fmt_id(err)} m",
+            label=f"{MODEL_LABELS_2D[k]}: e = {fmt_id(err)} m",
         )
 
-    card_lines = [
-        f"Titik: {g['name']} ({g['zone']}) | Urutan #{g['order']}",
-        f"WITA: {g['start'][11:]}–{g['end'][11:]}",
-        f"Orientasi: {g['orient']}",
-        f"Reads P1/P2/P3: {g['n'][1]} / {g['n'][2]} / {g['n'][3]}",
-        f"tmean20: {fmt_id(g['tm'][1])} / {fmt_id(g['tm'][2])} / {fmt_id(g['tm'][3])} dBm",
-        f"s_xy (2,5 dtk A2Cal): {fmt_id(g['tm_sxy'], 3)} m",
-    ]
-    ax.text(
-        0.02,
-        0.02,
-        "\n".join(card_lines),
-        transform=ax.transAxes,
-        fontsize=8.0,
-        va="bottom",
-        ha="left",
-        bbox=dict(boxstyle="round,pad=0.45", facecolor="white", edgecolor="#cbd5e1", alpha=0.94),
+    card_bg = mpatches.FancyBboxPatch(
+        (0.01, 0.01), 0.98, 0.98,
+        boxstyle="round,pad=0.018,rounding_size=0.025",
+        facecolor="#f8fafc", edgecolor="#cbd5e1", lw=1.0,
+        transform=ax_side.transAxes,
+    )
+    ax_side.add_patch(card_bg)
+    handles, labels = ax.get_legend_handles_labels()
+    ax_side.legend(
+        handles, labels,
+        loc="upper left", bbox_to_anchor=(0.03, 0.97),
+        frameon=True, facecolor="white", edgecolor="#e2e8f0",
+        fontsize=6.7, handlelength=1.7, labelspacing=0.30,
     )
 
-    ax.legend(loc="upper right", frameon=True, facecolor="white", fontsize=8.0)
+    sec1 = [
+        f"1. TELEMETRI & KONDISI TITIK {g['name']}",
+        f"• Zona / Urutan : {g['zone']} (#{g['order']}) | {g['start'][11:]}–{g['end'][11:]} WITA",
+        f"• Orientasi Tag : {g['orient']}",
+        f"• Reads P1/2/3  : {g['n'][1]} / {g['n'][2]} / {g['n'][3]}",
+        f"• tmean20 (dBm) : {fmt_id(g['tm'][1])} / {fmt_id(g['tm'][2])} / {fmt_id(g['tm'][3])}",
+        f"• Presisi s_xy  : {fmt_id(g['tm_sxy'], 3)} m (2,5 dtk A2Cal; anom {g['win_anom']}/{g['win_valid']})",
+    ]
+    sec2 = [f"2. INVERSI d̂_xy ({MODEL_LABELS_2D[circle_model]}) & ESTIMASI"]
+    for p in (1, 2, 3):
+        st = "CLAMP 0,00" if m_c["clamped"][p - 1] else f"{fmt_id(m_c['dxy'][p - 1])} m"
+        sec2.append(f"• P{p}: d̂_3D={fmt_id(m_c['d3d'][p - 1])} m → d̂_xy={st}")
+    for k in keys:
+        ex, ey = g["models"][k]["est"]
+        sec2.append(f"• {k:14s}: ({fmt_id(ex)}; {fmt_id(ey)}) | e={fmt_id(g['models'][k]['err'])} m")
+
+    ax_side.text(0.04, 0.56, sec1[0], transform=ax_side.transAxes, ha="left", va="top", fontsize=7.0, fontweight="bold", color="#1e3a8a")
+    ax_side.text(0.04, 0.505, "\n".join(sec1[1:]), transform=ax_side.transAxes, ha="left", va="top", fontsize=6.2, fontfamily="DejaVu Sans Mono", color="#0f172a", linespacing=1.22)
+    ax_side.text(0.04, 0.28, sec2[0], transform=ax_side.transAxes, ha="left", va="top", fontsize=7.0, fontweight="bold", color="#1e3a8a")
+    ax_side.text(0.04, 0.225, "\n".join(sec2[1:]), transform=ax_side.transAxes, ha="left", va="top", fontsize=6.1, fontfamily="DejaVu Sans Mono", color="#0f172a", linespacing=1.18)
+
     title = (
         f"Peta Trilaterasi 2D {g['name']} — {MODEL_LABELS_2D[single_model]}"
         if single_model
         else f"Peta Trilaterasi 2D Titik Uji {g['name']} ({fmt_id(gx)}; {fmt_id(gy)})"
     )
-    add_header_and_badge(
+    add_compact_map_header(
         fig,
         title,
         f"Lingkaran jarak d̂_xy model {MODEL_LABELS_2D[circle_model]} | Δh = 1,20 m (z_tag ≈ 0,25 m)",
         f"{g['name']} ({g['zone'].upper()})",
         MODEL_COLORS[single_model] if single_model else COLOR_BLUE,
     )
-    fig.subplots_adjust(top=0.88)
-    save_fig(fig, out_path)
+    save_map_fig(fig, out_path)
 
 
 # ---------------------------------------------------------------------------
