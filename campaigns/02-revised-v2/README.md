@@ -1,4 +1,4 @@
-# Kampanye 02 — Revised Setup v2 (`AKTIF — TAHAP 1 LULUS, TAHAP 2A HARI-1 TERARSIP`)
+# Kampanye 02 — Revised Setup v2 (`AKTIF — TAHAP 1 LULUS, TAHAP 2A & 2B HARI-2 TERARSIP`)
 
 Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Machining* PT Komatsu Remanufacturing Asia ($13{,}00\text{ m} \times 7{,}00\text{ m}$) menggunakan rancangan revisi tervalidasi (`L = 3,000 m`, `z_ant = 1,45 m`, *downtilt* `30°`, `Mode 8 / Miller-8 / Gen2 S0 / phase_angle ON`).
 
@@ -10,8 +10,8 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 | :--- | :--- | :---: | :--- |
 | **Protokol** | Rancangan revisi geometri 3D & SOP 6 langkah survei solo | **TERKUNCI** | [`setup-design-spec.md`](protocol/setup-design-spec.md) · [`measurement-sop/README.md`](protocol/measurement-sop/README.md) |
 | **Tahap 0–1** | Survei segitiga `L = 3,000 m`, *tuning* RF Cek 2, terobosan *part* baja, & cek sudut `U05/U09/U07/U01/U03` (`2–3 Des 2026`) | **LULUS** | [`stage1-validation-20261202-20261203/README.md`](reports/stage1-validation-20261202-20261203/README.md) |
-| **Tahap 2A** | Kalibrasi 1D 3D-LDPL 3 antena (`A1`, `A2`, `A3`; Hari-1 `4 Des`: `A1` `n₁ = 0,823` & `A2` `n₂ = 1,021` tervalidasi menghadap `A2`, diagnostik `A3`, 2D provisional `T05`/`T01'`; lanjutan `A3` Senin `7 Des`) | **HARI-1 TERARSIP (`A1` & `A2` VALID)** | [`stage2-1d-ldpl/README.md`](reports/stage2-1d-ldpl/README.md) |
-| **Tahap 2B** | Evaluasi 2D grid `3×3` (`U01–U09`, `2,5–3 mnt/titik`), akurasi (`E`, MAE, RMSE), presisi ($s_x, s_y, s_{xy}$), tahan statis, pergerakan, & `FR-01..FR-11` (`Senin 7 Des`) | **MENUNGGU LANJUTAN 2A** | *(Mendatang)* `reports/stage2-2d-evaluation/` |
+| **Tahap 2A** | Kalibrasi 1D 3D-LDPL 3 antena (Hari-1 `4 Des`: `A1`/`A2` `VALID_LOCKED` `z_tag ≈ 0,20 m`; Hari-2 `7 Des`: `A3` `z_tag ≈ 0,25 m` `4-pt` `n₃ = 1,733, R² = 0,9674` vs. `6-pt` `n₃ = 0,386`, cek `A2`, & audit `50` kanal FHSS) | **TERARSIP (`4 & 7 Des`)** | [`stage2-1d-ldpl/README.md`](reports/stage2-1d-ldpl/README.md) |
+| **Tahap 2B** | Evaluasi 2D grid penuh `3×3` (`U01–U09`, `7 Des 2026`), akurasi multi-model (`MAE 1,183–1,455 m`), presisi `2,5 dtk` ($s_{xy}$), *fallback* `TERTAHAN`, *convex hull*, & *backup* PostgreSQL `63 MB` *(uji pergerakan periodik, `FR-01..FR-11`, & foto ditunda)* | **TERARSIP (`7 Des`, *OFFLINE*)** | [`stage2-2d-evaluation/README.md`](reports/stage2-2d-evaluation/README.md) |
 
 ---
 
@@ -20,8 +20,8 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 - **Segitiga Antena (`L = 3,000 m`)**: `A2 ↔ A1 = 3,0087 m`, `A2 ↔ A3 = 3,000 m`, `A1 ↔ A3 = 4,241 m` (`-2 mm` vs. nominal `4,243 m`); jarak tepi marka cat kuning Barat `74,2 cm` dan Utara `~61,7 cm` (`≥ 55 cm`).
 - **Elevasi, *Downtilt*, & Kabel**: `z_ant = 1,45 m`, *downtilt* `30°`, Ant-RC05 (`5 dBi` RHCP, `80° H / 70° E`); Chainway URA4 di lantai bawah `A2` dengan kabel terverifikasi 1:1 (`5 m` Port 1/3, `3 m` Port 2).
 - **Profil RF URA4 (Cek 2)**: `freq_mode = 8` (`902–928 MHz`), `Miller-8` (`rf_link = 0`), `Gen2 Session S0` (`target = 0`, `tagFocus = false`), daya `+30,0 dBm`, `phase_angle = ON` (`0–359°`), dan kolom `frequency_mhz` diaktifkan pra-Hari-2 *(dipertahankan untuk kontinuitas riset karena `0x3F` di URA4 memancarkan `923,75–924,75 MHz`, dengan catatan batasan eksperimental terhadap KEPMEN KOMINFO No. 260/2024 pita `920–923 MHz`)*.
-- **Disiplin Target `TAG #05` (Terkunci Pasca-Hari-1 `4 Des`)**: EPC `E280689400004035E34544F1` datar `+Z` di atas *part* baja aktif **`Tahap 2` (`z_tag ≈ 0,20 m`, $\Delta h = 1{,}25\text{ m}$**; `Tahap 1` memakai `0,30 m` / `1,15 m`), **sisi lebar `86 mm` terkunci menghadap `A2` (`-45°` bisektor)**; *hand pallet mover* baja wajib keluar bay sebelum jendela bersih; `EL-UHF-MT05` dilarang dilepas dari *part* baja; `33` stiker 1D & sudut `T01/T03/T07/T09` telah selesai ditandai (`T01'` aman di `1,50 m A2` `(1,761; 5,239)`).
-- **Kalibrasi `A2` Tervalidasi Hari-1**: **`RSSI₀ = -71,94 dBm, n₂ = 1,021, R² = 0,8346, RMSE = 0,493 dB`** (`6` titik terkunci `1,00–3,00 m`, tersensor di `3,00 m`), menghasilkan galat 2D provisional **`0,22 m` (`T05`)** & **`0,29 m` (`T01'`)** vs. `0,49 m` `Baseline 1-Arah (n = 2,0)` (tidak digeneralisasikan sebelum uji penuh `U01–U09` dan pembanding *backscatter* $\gamma = 4{,}0$ pada Senin `7 Des`).
+- **Disiplin Target `TAG #05` (`Tahap 2` Hari-1 vs. Hari-2)**: EPC `E280689400004035E34544F1` datar `+Z` di atas *part* baja aktif (**Hari-1 `4 Des`**: `z_tag ≈ 0,20 m`, $\Delta h = 1{,}25\text{ m}$, menghadap `A2`; **Hari-2 `7 Des`**: *part* pengganti `z_tag ≈ 0,25 m`, $\Delta h = 1{,}20\text{ m}$, `100%` `frequency_mhz` pada `50` kanal `902,750–927,250 MHz`, dengan penyesuaian *yaw* per-titik pada `U07/U06/U03/U02/U04` demi konsistensi 3-*port*); *hand pallet mover* wajib keluar bay.
+- **Ringkasan Hasil `Tahap 2` & *Backup* DB**: Kalibrasi Hari-1 `A2` (`n₂ = 1,021, R² = 0,8346`) & `A1` (`n₁ = 0,823`); Hari-2 `A3` `4-pt` (`n₃ = 1,733, R² = 0,9674`) vs. `6-pt` (`n₃ = 0,386`, pantulan logam `3,00–3,50 m`); evaluasi 2D `U01–U09` (`A2Cal MAE = 1,288 m`, `Per-Jangkar 4-pt = 1,455 m`, `1-Arah = 1,198 m`, `Backscatter = 1,183 m`, `A3 6-pt = 8,077 m`). *Backup* penuh PostgreSQL `18.6` tersimpan di `repository/traceability-application-server/storage/app/backups/backup_traceability_20261207_075610_manual.dump` (`63 MB`, `sha256sum OK`, `467.093` baris).
 
 ---
 
@@ -30,12 +30,13 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 - **Spesifikasi Setup**: [`protocol/setup-design-spec.md`](protocol/setup-design-spec.md)
 - **SOP Pengukuran Solo (6 Langkah + 8 Ilustrasi)**: [`protocol/measurement-sop/README.md`](protocol/measurement-sop/README.md)
 - **Laporan `Tahap 1` (`2–3 Des 2026`)**: [`reports/stage1-validation-20261202-20261203/README.md`](reports/stage1-validation-20261202-20261203/README.md) (ringkasan & 4 subbab modular termasuk katalog 18 skematik langkah & 18 grafik per-port)
-- **Laporan `Tahap 2A` Hari-1 (`4 Des 2026`)**: [`reports/stage2-1d-ldpl/README.md`](reports/stage2-1d-ldpl/README.md) (diagnostik `A1`/`A3`, kalibrasi terkunci `A2`, 2D provisional `T05`/`T01'`, katalog 9 grafik per-port, 5 peta per-titik 2D, & 33 grafik per-model, serta daftar lanjutan Senin `7 Des`)
+- **Laporan `Tahap 2A` (`4 & 7 Des 2026`)**: [`reports/stage2-1d-ldpl/README.md`](reports/stage2-1d-ldpl/README.md) (Hari-1 `A1`/`A2`/`A3` + `T05`/`T01'`, serta Hari-2 `03-day2-a3-recalibration-and-a2-check.md`)
+- **Laporan `Tahap 2B` (`7 Des 2026`, `U01–U09`)**: [`reports/stage2-2d-evaluation/README.md`](reports/stage2-2d-evaluation/README.md) (telemetri & log orientasi `U01–U09`, evaluasi multi-model/presisi/*fallback*/*convex hull*, plus katalog `02b`/`02c`/`02d` untuk `83` grafik Hari-2)
 - **Indeks Laporan Kampanye v2**: [`reports/README.md`](reports/README.md)
 
 ---
 
-## 4. Katalog Dataset Imutabel (`datasets/`, `9` CSV: `6` Tahap 1 + `3` Tahap 2 Hari-1)
+## 4. Katalog Dataset Imutabel (`datasets/`, `12` CSV: `6` Tahap 1 + `3` Hari-1 + `3` Hari-2)
 
 | Berkas CSV | Ukuran | Baris | Rentang (`WITA`) | Keterangan |
 | :--- | :---: | :---: | :---: | :--- |
@@ -48,10 +49,13 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 | [`raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_all_epcs.csv`](datasets/raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_all_epcs.csv) | `18,42 MB` | `138.348` | `4 Des 13:44–16:56` | Seluruh `4` EPC `Tahap 2` Hari-1 (`128.989` `TAG #05`, `9.349` `TAG #10`, `10` *stray* minor). |
 | [`raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_tag05_part.csv`](datasets/raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_tag05_part.csv) | `17,17 MB` | `128.989` | `4 Des 13:45–16:56` | Subset `TAG #05` Hari-1 (`38.847` P1 / `43.784` P2 / `46.358` P3; `99,95%` berfase). |
 | [`hist_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_all_epcs.csv`](datasets/hist_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_all_epcs.csv) | `6,54 MB` | `32.482` | `4 Des 13:44–16:56` | Riwayat inferensi Hari-1 (masih bundel v1 `20261117`; bukan evaluasi 2D final). |
+| [`raw_kalibrasi_dan_eval_tahap2_hari2_20261207_1302_1533_wita_all_epcs.csv`](datasets/raw_kalibrasi_dan_eval_tahap2_hari2_20261207_1302_1533_wita_all_epcs.csv) | `18,42 MiB` | `130.897` | `7 Des 13:02–15:33` | Seluruh `6` EPC Hari-2 (`119.540` `TAG #05`, `11.331` `TAG #10`, `26` *stray*; `100%` `frequency_mhz`). |
+| [`raw_kalibrasi_dan_eval_tahap2_hari2_20261207_1302_1533_wita_tag05_part.csv`](datasets/raw_kalibrasi_dan_eval_tahap2_hari2_20261207_1302_1533_wita_tag05_part.csv) | `16,83 MiB` | `119.540` | `7 Des 13:02–15:33` | Subset `TAG #05` Hari-2 (`37.360` P1 / `36.969` P2 / `45.211` P3; `50` kanal FHSS, `99,95%` berfase). |
+| [`hist_kalibrasi_dan_eval_tahap2_hari2_20261207_1302_1533_wita_all_epcs.csv`](datasets/hist_kalibrasi_dan_eval_tahap2_hari2_20261207_1302_1533_wita_all_epcs.csv) | `5,27 MiB` | `26.351` | `7 Des 13:02–15:33` | Riwayat inferensi Hari-2 (masih bundel v1 `20261117`; evaluasi 2D *offline* di `stage2-2d-evaluation/`). |
 
 ---
 
-## 5. Katalog Grafik & Skematik (`charts/`, `8` Ringkasan Utama + `88` Grafik Terpisah + `18` Langkah)
+## 5. Katalog Grafik & Skematik (`charts/`, `8` Ringkasan Utama + `171` Grafik Terpisah + `18` Langkah)
 
 | Berkas Grafik | Cakupan |
 | :--- | :--- |
@@ -78,7 +82,16 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 | **Versi `1 Titik = 1 Chart` (`per-test-point/`, `5`)** | Peta trilaterasi spasial & vektor galat per titik uji (`T05`, `T01` nominal, `T01 ~20–25 cm`, `T01 ~10–15 cm`, `T01'`) — lihat pratinjau lengkap di [`02c-day1-per-point-2d-charts-catalog.md`](reports/stage2-1d-ldpl/02c-day1-per-point-2d-charts-catalog.md). |
 | **Versi `1 Model = 1 Chart` (`per-model/`, `33`)** | Pemisahan `Terkalibrasi`, `Baseline 1-Arah (n=2,0)`, & `Backscatter (γ=4,0)` lintas peta 2D per-titik, vektor agregat, galat bar, serta kurva 1D `A1`/`A2` — lihat [`02d-day1-per-model-charts-catalog.md`](reports/stage2-1d-ldpl/02d-day1-per-model-charts-catalog.md). |
 
-### 5.2 Grafik Terpisah `Tahap 1` (`charts/stage1-analytics/`, `6` Gabungan + `18` `per-port/`)
+### 5.2 Grafik Terpisah `Tahap 2 Hari-2` (`charts/stage2-day2/`, `13` Topik + `9` `per-port/` + `9` `per-test-point/` + `52` `per-model/` = `83` PNG)
+
+| Grup | Berkas Grafik Terpisah |
+| :--- | :--- |
+| **Sesi Penuh & FHSS (`2`)** | [`full timeline Hari-2`](charts/stage2-day2/tahap2_hari2_20261207_full_timeline_rssi.png) · [`audit FHSS & fase`](charts/stage2-day2/a3_day2_fhss_frequency_and_phase_audit.png) |
+| **Kalibrasi Ulang `A3` & Cek `A2` (`5`)** | [`timeline A3`](charts/stage2-day2/a3_day2_full_timeline_rssi.png) · [`boxplot A3`](charts/stage2-day2/a3_day2_rssi_boxplot_and_trimming.png) · [`regresi 3D-LDPL A3`](charts/stage2-day2/a3_day2_ldpl_3d_regression.png) · [`uji jarak 1D A3`](charts/stage2-day2/a3_day2_1d_distance_prediction_test.png) · [`cek 2-titik A2`](charts/stage2-day2/a2_day2_diagnostic_timeline_and_boxplot.png) |
+| **Evaluasi Grid 2D `U01–U09` (`6`)** | [`timeline 2D`](charts/stage2-day2/eval2d_grid_timeline_rssi.png) · [`boxplot 2D`](charts/stage2-day2/eval2d_grid_rssi_boxplot.png) · [`peta vektor 2D`](charts/stage2-day2/eval2d_grid_2d_vector_map.png) · [`komparasi galat`](charts/stage2-day2/eval2d_grid_error_comparison.png) · [`presisi & fallback`](charts/stage2-day2/eval2d_grid_repeatability_and_fallback.png) · [`convex hull & clamping`](charts/stage2-day2/eval2d_grid_convex_hull_and_clamping.png) |
+| **Katalog Pecahan Hari-2 (`70`)** | `9` `per-port/` di [`02b`](reports/stage2-2d-evaluation/02b-day2-per-port-charts-catalog.md) · `9` `per-test-point/` (`U01–U09`) di [`02c`](reports/stage2-2d-evaluation/02c-day2-per-point-2d-charts-catalog.md) · `52` `per-model/` di [`02d`](reports/stage2-2d-evaluation/02d-day2-per-model-charts-catalog.md). |
+
+### 5.3 Grafik Terpisah `Tahap 1` (`charts/stage1-analytics/`, `6` Gabungan + `18` `per-port/`)
 
 | Sesi `Tahap 1` | Berkas Grafik Terpisah |
 | :--- | :--- |
