@@ -208,7 +208,7 @@ for file_path in md_files:
                     if "DAFTAR_PUSTAKA.md" in file_path and term == "transponder":
                         continue
                     prohibited_found.append((file_path, line_idx + 1, term, line.strip()))
-    if re.search(r'[/\\]2\.\d+_', file_path) or "BAB_2.md" in file_path:
+    if re.search(r'[/\\]2\.\d+(?:\.\d+)?_', file_path) or "BAB_2.md" in file_path:
         for term in prohibited_bab2:
             if term in content:
                 for line_idx, line in enumerate(raw_lines):
@@ -229,11 +229,14 @@ if prohibited_found:
 else:
     print("PASSED: Zero mentions of prohibited terms (Global & Bab 2 Strict).")
 
-# 3. Check Subchapter Structure (20 modular subchapters across Bab 1, Bab 2, Bab 3)
-print("\n[3] Checking Proposal Subchapter Structure (20 Modular Subchapters)...")
+# 3. Check Modular Proposal Structure (20 subchapters + 29 sub-subchapters across Bab 1, Bab 2, Bab 3)
+print("\n[3] Checking Modular Proposal Structure (20 Subchapters + 29 Sub-Subchapters)...")
 bab1_files = [f for f in md_files if re.search(r'[/\\]1\.\d+_', f)]
 bab2_files = [f for f in md_files if re.search(r'[/\\]2\.\d+_', f)]
 bab3_files = [f for f in md_files if re.search(r'[/\\]3\.\d+_', f)]
+bab1_subfiles = [f for f in md_files if re.search(r'[/\\]1\.\d+\.\d+_', f)]
+bab2_subfiles = [f for f in md_files if re.search(r'[/\\]2\.\d+\.\d+_', f)]
+bab3_subfiles = [f for f in md_files if re.search(r'[/\\]3\.\d+\.\d+_', f)]
 
 structure_errors = []
 if len(bab1_files) != 8:
@@ -242,6 +245,12 @@ if len(bab2_files) != 6:
     structure_errors.append(f"Bab 2 expected 6 subchapters, found {len(bab2_files)}")
 if len(bab3_files) != 6:
     structure_errors.append(f"Bab 3 expected 6 subchapters, found {len(bab3_files)}")
+if len(bab1_subfiles) != 2:
+    structure_errors.append(f"Bab 1 expected 2 sub-subchapters, found {len(bab1_subfiles)}")
+if len(bab2_subfiles) != 16:
+    structure_errors.append(f"Bab 2 expected 16 sub-subchapters, found {len(bab2_subfiles)}")
+if len(bab3_subfiles) != 11:
+    structure_errors.append(f"Bab 3 expected 11 sub-subchapters, found {len(bab3_subfiles)}")
 
 for ch in [
     "BAB_1.md", "BAB_2.md", "BAB_3.md",
@@ -254,11 +263,12 @@ for ch in [
         structure_errors.append(f"Required file {ch} is missing from {proposal_dir}")
 
 total_subchapters = len(bab1_files) + len(bab2_files) + len(bab3_files)
-if structure_errors or total_subchapters != 20:
+total_subsubchapters = len(bab1_subfiles) + len(bab2_subfiles) + len(bab3_subfiles)
+if structure_errors or total_subchapters != 20 or total_subsubchapters != 29:
     print(f"FAILED: Proposal structure mismatch: {structure_errors}")
     sys.exit(1)
 else:
-    print(f"PASSED: Exactly 20 subchapters present (Bab 1: 8, Bab 2: 6, Bab 3: 6) + Navigation Indices.")
+    print("PASSED: Exactly 20 subchapters (8+6+6) and 29 sub-subchapters (2+16+11) present + Navigation Indices.")
 
 # 4. Check Citations and Bi-Directional Parity with DAFTAR_PUSTAKA.md
 print("\n[4] Verifying In-Text Citations & Bi-Directional Parity with DAFTAR_PUSTAKA.md...")
@@ -428,8 +438,14 @@ else:
 
 # 7. Check Sequential Gapless Figure Numbering in Bab 2
 print("\n[7] Checking Sequential Gapless Figure Numbering in Bab 2...")
+def _section_sort_key(path):
+    m = re.search(r'[/\\](\d+)\.(\d+)(?:\.(\d+))?_', path)
+    if not m:
+        return (999, 999, 999, path)
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3) or 0), path)
+
 bab2_figs = []
-for file_path in sorted(bab2_files):
+for file_path in sorted(bab2_files + bab2_subfiles, key=_section_sort_key):
     with open(file_path, "r", encoding="utf-8") as f:
         text = f.read()
     matches = re.findall(r'\*\*Gambar 2\.(\d+)\.\*\*', text)
@@ -523,8 +539,12 @@ for root_dir, dirs, files in os.walk(workspace_root):
             if not txt.startswith("---\n") or "\n---\n" not in txt[4:]:
                 frontmatter_errors.append(f"{rel_path}: Missing valid YAML frontmatter block")
 
-        # Check relative Markdown links in AGENTS.md, README.md, and .agents/**/*.md
-        if fname in ("AGENTS.md", "README.md") or rel_path.startswith(".agents/"):
+        # Check relative Markdown links in AGENTS.md, README.md, .agents/**/*.md, and proposal/**/*.md
+        is_proposal_checked = (
+            rel_path.startswith("proposal/")
+            and not rel_path.startswith("proposal/correspondence/")
+        )
+        if fname in ("AGENTS.md", "README.md") or rel_path.startswith(".agents/") or is_proposal_checked:
             with open(fpath, "r", encoding="utf-8") as f:
                 txt = f.read()
             cleaned_txt = re.sub(r"```.*?```", "", txt, flags=re.DOTALL)

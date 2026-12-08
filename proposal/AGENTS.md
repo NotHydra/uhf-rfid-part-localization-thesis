@@ -6,11 +6,11 @@
 
 ## Ownership
 
-- Own the modular front matter, navigation indices, 20 subchapter Markdown files, and bibliography in `proposal/`:
+- Own the modular front matter, navigation indices, 20 parent subchapter Markdown files, 29 standalone flat sub-subchapter Markdown files (`X.Y.Z_*.md`), and bibliography in `proposal/`:
   - Front Matter & Navigation Indices: [`PERNYATAAN_ORISINALITAS.md`](PERNYATAAN_ORISINALITAS.md), [`PERNYATAAN_PUBLIKASI.md`](PERNYATAAN_PUBLIKASI.md), [`LEMBAR_PENGESAHAN.md`](LEMBAR_PENGESAHAN.md), [`LEMBAR_PERSETUJUAN.md`](LEMBAR_PERSETUJUAN.md), [`KATA_PENGANTAR.md`](KATA_PENGANTAR.md), [`ABSTRAK.md`](ABSTRAK.md), [`ABSTRACT.md`](ABSTRACT.md), [`DAFTAR_ISI.md`](DAFTAR_ISI.md), [`DAFTAR_GAMBAR.md`](DAFTAR_GAMBAR.md), [`DAFTAR_TABEL.md`](DAFTAR_TABEL.md), [`DAFTAR_NOTASI.md`](DAFTAR_NOTASI.md), [`BAB_1.md`](BAB_1.md), [`BAB_2.md`](BAB_2.md), [`BAB_3.md`](BAB_3.md)
-  - Bab I Pendahuluan (8 subchapters): [`1.1_Latar_Belakang.md`](1.1_Latar_Belakang.md), [`1.2_Rumusan_Masalah.md`](1.2_Rumusan_Masalah.md), [`1.3_Tujuan.md`](1.3_Tujuan.md), [`1.4_Batasan_Proyek.md`](1.4_Batasan_Proyek.md), [`1.5_Urgensi.md`](1.5_Urgensi.md), [`1.6_Relevansi_dengan_Industri_atau_Akademik.md`](1.6_Relevansi_dengan_Industri_atau_Akademik.md), [`1.7_Kerangka_Penelitian.md`](1.7_Kerangka_Penelitian.md), [`1.8_Mitra.md`](1.8_Mitra.md)
-  - Bab II Tinjauan Pustaka (6 subchapters): [`2.1_Penelitian_Terdahulu.md`](2.1_Penelitian_Terdahulu.md), [`2.2_Teknologi_UHF_RFID.md`](2.2_Teknologi_UHF_RFID.md), [`2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md`](2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md), [`2.4_Objek_dan_Lingkungan_Lokalisasi.md`](2.4_Objek_dan_Lingkungan_Lokalisasi.md), [`2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md`](2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md), [`2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md`](2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md)
-  - Bab III Metodologi Penelitian (6 subchapters): [`3.1_Garis_Besar_Proyek.md`](3.1_Garis_Besar_Proyek.md), [`3.2_Diagram_Alir_atau_Flowchart.md`](3.2_Diagram_Alir_atau_Flowchart.md), [`3.3_Prosedur.md`](3.3_Prosedur.md), [`3.4_Desain.md`](3.4_Desain.md), [`3.5_Sumber_Daya.md`](3.5_Sumber_Daya.md), [`3.6_Rencana_Jadwal.md`](3.6_Rencana_Jadwal.md)
+  - Bab I Pendahuluan (8 subchapters + 2 sub-subchapters): [`1.1_Latar_Belakang.md`](1.1_Latar_Belakang.md), [`1.2_Rumusan_Masalah.md`](1.2_Rumusan_Masalah.md), [`1.3_Tujuan.md`](1.3_Tujuan.md), [`1.4_Batasan_Proyek.md`](1.4_Batasan_Proyek.md), [`1.5_Urgensi.md`](1.5_Urgensi.md), [`1.6_Relevansi_dengan_Industri_atau_Akademik.md`](1.6_Relevansi_dengan_Industri_atau_Akademik.md) (`1.6.1`–`1.6.2`), [`1.7_Kerangka_Penelitian.md`](1.7_Kerangka_Penelitian.md), [`1.8_Mitra.md`](1.8_Mitra.md)
+  - Bab II Tinjauan Pustaka (6 subchapters + 16 sub-subchapters): [`2.1_Penelitian_Terdahulu.md`](2.1_Penelitian_Terdahulu.md), [`2.2_Teknologi_UHF_RFID.md`](2.2_Teknologi_UHF_RFID.md) (`2.2.1`–`2.2.4`), [`2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md`](2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md) (`2.3.1`–`2.3.2`), [`2.4_Objek_dan_Lingkungan_Lokalisasi.md`](2.4_Objek_dan_Lingkungan_Lokalisasi.md) (`2.4.1`–`2.4.2`), [`2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md`](2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md) (`2.5.1`–`2.5.5`), [`2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md`](2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md) (`2.6.1`–`2.6.3`)
+  - Bab III Metodologi Penelitian (6 subchapters + 11 sub-subchapters): [`3.1_Garis_Besar_Proyek.md`](3.1_Garis_Besar_Proyek.md), [`3.2_Diagram_Alir_atau_Flowchart.md`](3.2_Diagram_Alir_atau_Flowchart.md), [`3.3_Prosedur.md`](3.3_Prosedur.md) (`3.3.1`–`3.3.3`), [`3.4_Desain.md`](3.4_Desain.md) (`3.4.1`–`3.4.5`), [`3.5_Sumber_Daya.md`](3.5_Sumber_Daya.md) (`3.5.1`–`3.5.3`), [`3.6_Rencana_Jadwal.md`](3.6_Rencana_Jadwal.md)
   - Bibliography: [`DAFTAR_PUSTAKA.md`](DAFTAR_PUSTAKA.md)
 - Own visual and archival subdirectories: `proposal/images/`, `proposal/diagrams/`, `proposal/ppt/`, `proposal/explanation/`, `proposal/submit/`, and advisor/examiner correspondence in `proposal/correspondence/` ([`DRAFT_EMAIL_PAK_AAN.md`](correspondence/DRAFT_EMAIL_PAK_AAN.md), [`DRAFT_EMAIL_PAK_BIMA.md`](correspondence/DRAFT_EMAIL_PAK_BIMA.md)).
 
@@ -23,9 +23,10 @@
      - [`../.agents/rules/manuscript-visuals-and-tables.md`](../.agents/rules/manuscript-visuals-and-tables.md)
    - Use [`../.agents/skills/proposal-drafting-ops/SKILL.md`](../.agents/skills/proposal-drafting-ops/SKILL.md) for drafting, compilation, and verification workflows.
 
-2. **20-Subchapter Modular Architecture & Index Synchronization**:
-   - Maintain the exact 20 modular subchapter files across Bab I (`1.1`–`1.8`), Bab II (`2.1`–`2.6`), and Bab III (`3.1`–`3.6`) along with chapter index files (`BAB_1.md`, `BAB_2.md`, `BAB_3.md`) and front-matter indices (`DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, `DAFTAR_TABEL.md`, `DAFTAR_NOTASI.md`).
-   - Whenever equations, figures, tables, or section headings change in any subchapter, synchronize `ABSTRAK.md`, `ABSTRACT.md`, `DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, `DAFTAR_TABEL.md`, `DAFTAR_NOTASI.md`, and `DAFTAR_PUSTAKA.md`.
+2. **Modular Subchapter & Sub-Subchapter Architecture (`20 + 29` Files) & Index Synchronization**:
+   - Maintain all 20 parent subchapter files across Bab I (`1.1`–`1.8`), Bab II (`2.1`–`2.6`), and Bab III (`3.1`–`3.6`) together with 29 standalone flat sub-subchapter files (`1.6.1`–`1.6.2`, `2.2.1`–`2.2.4`, `2.3.1`–`2.3.2`, `2.4.1`–`2.4.2`, `2.5.1`–`2.5.5`, `2.6.1`–`2.6.3`, `3.3.1`–`3.3.3`, `3.4.1`–`3.4.5`, `3.5.1`–`3.5.3`) inside `proposal/` so relative `images/...` paths remain intact.
+   - The 9 parent subchapter files with split children retain strictly pure introductory prose (`## X.Y.` + overview paragraph); nested navigation links reside in `BAB_1.md`–`BAB_3.md` and direct links reside in `DAFTAR_ISI.md`.
+   - Whenever equations, figures, tables, or section headings change in any subchapter or sub-subchapter, synchronize `ABSTRAK.md`, `ABSTRACT.md`, `BAB_1.md`–`BAB_3.md`, `DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, `DAFTAR_TABEL.md`, `DAFTAR_NOTASI.md`, and `DAFTAR_PUSTAKA.md`.
 
 3. **Front Matter Contracts (`PERNYATAAN_ORISINALITAS.md`, `PERNYATAAN_PUBLIKASI.md`, `LEMBAR_PENGESAHAN.md`, `LEMBAR_PERSETUJUAN.md`, `ABSTRAK.md`, `ABSTRACT.md`)**:
    - Title: `"Rancang Bangun Sistem Lokalisasi Part Alat Berat Berbasis UHF RFID Menggunakan Trilaterasi dan Model Log-Distance Path Loss pada Area Pre-Machining PT Komatsu Remanufacturing Asia"`.
@@ -59,7 +60,7 @@
 
 ## Work Guidance
 
-- Edit the modular subchapter files (`1.1_...` through `3.6_...`) directly and keep all index files (`BAB_1.md`–`BAB_3.md`, `DAFTAR_*.md`) synchronized.
+- Edit the modular subchapter and sub-subchapter files (`1.1_...` through `3.6_...`, including `X.Y.Z_*.md`) directly and keep all index files (`BAB_1.md`–`BAB_3.md`, `DAFTAR_*.md`) synchronized.
 - Keep advisor/examiner email drafts in `proposal/correspondence/` aligned with the current manuscript structure and partner nomenclature (`PT Komatsu Remanufacturing Asia`).
 
 ## Verification
@@ -68,7 +69,7 @@
   ```bash
   python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py
   ```
-- Confirm 0 errors across control characters, prohibited terms, 20-subchapter structure, 1:1 bidirectional citation parity with `DAFTAR_PUSTAKA.md`, single-source citation invariant, Mermaid syntax, sequential `Gambar 2.1`–`2.8` numbering, zero narrative semicolons, `< 24,000` byte DOX/rule/skill limits, relative Markdown links, and `git diff --check`.
+- Confirm 0 errors across control characters, prohibited terms (including Bab II strict rules across both `2.X_*.md` and `2.X.Y_*.md`), `20 + 29` modular structure, 1:1 bidirectional citation parity with `DAFTAR_PUSTAKA.md`, single-source citation invariant, Mermaid syntax, sequential `Gambar 2.1`–`2.8` numbering, zero narrative semicolons, `< 24,000` byte DOX/rule/skill limits, relative Markdown/image links, and `git diff --check`.
 
 ## Deferred Post-Field Synchronization Backlog (After 1–3 Dec 2026)
 

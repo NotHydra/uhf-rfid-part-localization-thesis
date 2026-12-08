@@ -1,10 +1,10 @@
 ---
 name: proposal-drafting-ops
 description: >-
-  Operational runbook and standards for drafting modular proposal subchapters (20 subchapters across
-  Bab I, Bab II, and Bab III), enforcing academic Indonesian prose style, auditing advisor coaching
-  transcripts against manuscript claims, and executing automated integrity verifications
-  (verify_proposal.py) for the Tugas Akhir project.
+  Operational runbook and standards for drafting modular proposal sections (20 subchapters and 29
+  sub-subchapters across Bab I, Bab II, and Bab III), enforcing academic Indonesian prose style,
+  auditing advisor coaching transcripts against manuscript claims, and executing automated integrity
+  verifications (verify_proposal.py) for the Tugas Akhir project.
 ---
 
 # Proposal Drafting & Verification Runbook (`proposal-drafting-ops`)
@@ -22,22 +22,22 @@ Before executing any workflow in this skill, read:
 
 ---
 
-## 1. Modular 20-Subchapter Manuscript Architecture
+## 1. Modular Proposal Manuscript Architecture (`20` Subchapters + `29` Sub-Subchapters)
 
-The undergraduate thesis Proposal in `proposal/` is organized into front matter, chapter navigation indices, 20 modular subchapter files, and `DAFTAR_PUSTAKA.md`:
+The undergraduate thesis Proposal in `proposal/` is organized into front matter, chapter navigation indices, `20` parent subchapter files (`1.1`–`3.6`), `29` standalone flat sub-subchapter files (`X.Y.Z_*.md`, preserving `images/...` paths), and `DAFTAR_PUSTAKA.md`. The `9` split parent files (`1.6`, `2.2`–`2.6`, `3.3`–`3.5`) hold pure introductory prose while `BAB_1.md`–`BAB_3.md` and `DAFTAR_ISI.md` provide full navigation links:
 
 | Group | Files in `proposal/` | Scope & Responsibility |
 | :--- | :--- | :--- |
 | **Front Matter & Indices** | `LEMBAR_PERSETUJUAN.md`, `KATA_PENGANTAR.md`, `ABSTRAK.md`, `ABSTRACT.md`, `DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, `DAFTAR_TABEL.md`, `DAFTAR_NOTASI.md` | Endorsement (`Balikpapan, 15 September 2026`), Indonesian & English abstracts, and master lists of contents, figures, tables, and mathematical symbols |
-| **Chapter Indices** | `BAB_1.md`, `BAB_2.md`, `BAB_3.md` | Chapter entrypoints linking the modular subchapters |
-| **Bab I (8 files)** | `1.1_Latar_Belakang.md` – `1.8_Mitra.md` | Background, problem formulation, objectives, project boundaries, urgency, industrial/academic relevance, research framework, and PT Komatsu Remanufacturing Asia profile |
-| **Bab II (6 files)** | `2.1_Penelitian_Terdahulu.md` – `2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md` | Prior research (`Tabel 2.1`), UHF RFID & hardware (`Gambar 2.1`–`2.4`), IoT integration (`Gambar 2.5`), Pre-Machining environment & *part-associated tag carrier* (`Gambar 2.6`–`2.7`), LDPL + LLS trilateration (`Gambar 2.8`, Equations `(2.1)`–`(2.8)`), and evaluation metrics (Equations `(2.9)`–`(2.10)`) |
-| **Bab III (6 files)** | `3.1_Garis_Besar_Proyek.md` – `3.6_Rencana_Jadwal.md` | Project overview, flowcharts (`Gambar 3.1`), 3D-LDPL calibration & `U01–U09` testing procedures, architecture & physical layout ($13{,}00\text{ m} \times 7{,}00\text{ m}$, $L = 3{,}00\text{ m}$ Setup v2 tripod antenna triangle, `Gambar 3.2`–`3.7`), software/hardware resources (`Tabel 3.3`–`3.4`), and schedule (`Tabel 3.5`) |
+| **Chapter Indices** | `BAB_1.md`, `BAB_2.md`, `BAB_3.md` | Chapter entrypoints linking all parent subchapters and nested sub-subchapters |
+| **Bab I (`8 + 2` files)** | `1.1_Latar_Belakang.md` – `1.8_Mitra.md`, plus `1.6.1`–`1.6.2` | Background, problem formulation, objectives, project boundaries, urgency, industrial/academic relevance (`1.6.1`–`1.6.2`), research framework, and PT Komatsu Remanufacturing Asia profile |
+| **Bab II (`6 + 16` files)** | `2.1_Penelitian_Terdahulu.md` – `2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md`, plus `2.2.1`–`2.6.3` | Prior research (`Tabel 2.1`), UHF RFID & hardware (`2.2.1`–`2.2.4`, `Gambar 2.1`–`2.3`), IoT integration (`2.3.1`–`2.3.2`, `Gambar 2.4`), Pre-Machining environment & *part-associated tag carrier* (`2.4.1`–`2.4.2`, `Gambar 2.5`), LDPL + LLS trilateration (`2.5.1`–`2.5.5`, `Gambar 2.6`–`2.8`, Equations `(2.1)`–`(2.6)`), and evaluation metrics (`2.6.1`–`2.6.3`, Equations `(2.7)`–`(2.10)`) |
+| **Bab III (`6 + 11` files)** | `3.1_Garis_Besar_Proyek.md` – `3.6_Rencana_Jadwal.md`, plus `3.3.1`–`3.5.3` | Project overview, flowcharts (`Gambar 3.1`), requirements & 3D-LDPL / `U01–U09` procedures (`3.3.1`–`3.3.3`), architecture, physical layout ($13{,}00\text{ m} \times 7{,}00\text{ m}$, $L = 3{,}00\text{ m}$ Setup v2 tripod antenna triangle), schema, API, and UI (`3.4.1`–`3.4.5`, `Gambar 3.2`–`3.7`), resources (`3.5.1`–`3.5.3`, `Tabel 3.3`–`3.4`), and schedule (`Tabel 3.5`) |
 | **Bibliography** | `DAFTAR_PUSTAKA.md` | Alphabetical ITK Harvard bibliography (100% 1:1 bidirectional parity with in-text citations) |
 
 ### Standard Editing & Synchronization Sequence
-1. **Edit Modular Subchapters First**: Apply all prose, mathematical, visual, or citation edits directly to the owning subchapter files (`1.1_...` through `3.6_...`).
-2. **Synchronize Front Matter & Lists**: Update `ABSTRAK.md`, `ABSTRACT.md`, `DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, `DAFTAR_TABEL.md`, `DAFTAR_NOTASI.md`, and `DAFTAR_PUSTAKA.md` whenever headings, captions, symbols, or citations change.
+1. **Edit Modular Sections First**: Apply all prose, mathematical, visual, or citation edits directly to the owning subchapter (`X.Y_*.md`) or sub-subchapter (`X.Y.Z_*.md`) files.
+2. **Synchronize Front Matter & Lists**: Update `ABSTRAK.md`, `ABSTRACT.md`, `BAB_1.md`–`BAB_3.md`, `DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, `DAFTAR_TABEL.md`, `DAFTAR_NOTASI.md`, and `DAFTAR_PUSTAKA.md` whenever headings, captions, symbols, or citations change.
 3. **Run Automated Verification**:
    ```bash
    python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py
@@ -68,7 +68,7 @@ When generating or updating binary submission documents (`ODT` / `DOCX`) upon ex
 When auditing the proposal manuscript against newly curated academic advisor coaching or defense examination transcripts from `../kra-traceability-workspace/information/`:
 
 1. Extract every concrete advisor directive, examiner question, or scope ruling from the curated transcript record.
-2. Classify each item against the current 20 modular proposal subchapters using the **Four-Status Manuscript Audit Matrix**:
+2. Classify each item against the current modular proposal files (`20` subchapters + `29` sub-subchapters) using the **Four-Status Manuscript Audit Matrix**:
    - **`ALIGNED`**: Manuscript prose, equations, tables, and diagrams already satisfy the directive completely.
    - **`PARTIAL`**: Addressed in one subchapter (e.g., Bab III) but missing corresponding synchronization in another section (e.g., `1.4_Batasan_Proyek.md` or `ABSTRAK.md`).
    - **`CONFLICTING`**: Manuscript text contradicts the advisor's ruling and requires immediate remediation.
@@ -85,8 +85,8 @@ When auditing the proposal manuscript against newly curated academic advisor coa
 
 Always run `python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py` before closing out any edit in `2026-tugas-akhir`. The verifier enforces:
 
-1. **Control Character & Banned Diction Check**: Scans `proposal/*.md` for illegal control characters, banned informal/colloquial words, raw English database status enums (`CURRENT`, `STALE`, `UNOBSERVED`), and Bab II strict diction rules.
-2. **20-Subchapter Structural Check**: Verifies all 8 Bab I subchapters, 6 Bab II subchapters, 6 Bab III subchapters, chapter indices, front matter, and `DAFTAR_PUSTAKA.md`.
+1. **Control Character & Banned Diction Check**: Scans `proposal/*.md` for illegal control characters, banned informal/colloquial words, raw English database status enums (`CURRENT`, `STALE`, `UNOBSERVED`), and Bab II strict diction rules across both `2.X_*.md` and `2.X.Y_*.md`.
+2. **Modular Structure Check (`20 + 29` Files)**: Verifies all 8 Bab I subchapters (`+ 2` sub-subchapters), 6 Bab II subchapters (`+ 16` sub-subchapters), 6 Bab III subchapters (`+ 11` sub-subchapters), chapter indices, front matter, and `DAFTAR_PUSTAKA.md`.
 3. **1:1 Bidirectional Citation Parity & Single-Source Invariant**: Verifies that every in-text citation matches `DAFTAR_PUSTAKA.md`, zero orphaned bibliography entries exist, author conjunctions use `dan` (never `and`), and zero multi-source semicolon citations appear in prose.
-4. **Mermaid Cleanliness, Sequential `Gambar 2.1`–`2.8` & Zero Narrative Semicolons**: Validates Mermaid sequence diagram syntax, gapless `Gambar 2.1` to `Gambar 2.8` numbering in Bab II, and zero semicolons in narrative prose.
-5. **DOX, Rule & Skill Size (< 24,000 B), Frontmatter & Link Integrity**: Verifies that every `AGENTS.md`, `.agents/rules/*.md`, and `.agents/skills/*/SKILL.md` in `2026-tugas-akhir` is strictly under **24,000 bytes**, has valid YAML frontmatter, and has 0 broken relative Markdown links.
+4. **Mermaid Cleanliness, Sequential `Gambar 2.1`–`2.8` & Zero Narrative Semicolons**: Validates Mermaid sequence diagram syntax, gapless `Gambar 2.1` to `Gambar 2.8` numbering in numeric reading order across Bab II (`2.X` and `2.X.Y`), and zero semicolons in narrative prose.
+5. **DOX, Rule & Skill Size (< 24,000 B), Frontmatter & Link Integrity**: Verifies that every `AGENTS.md`, `.agents/rules/*.md`, and `.agents/skills/*/SKILL.md` in `2026-tugas-akhir` is strictly under **24,000 bytes**, has valid YAML frontmatter, and has 0 broken relative Markdown/image links across DOX, `README.md`, `.agents/`, and `proposal/`.

@@ -9,5 +9,7 @@ Pada bab ini akan memberikan gambaran komprehensif mengenai latar belakang perma
 - [1.4. Batasan Proyek](1.4_Batasan_Proyek.md)
 - [1.5. Urgensi](1.5_Urgensi.md)
 - [1.6. Relevansi dengan Industri atau Akademik](1.6_Relevansi_dengan_Industri_atau_Akademik.md)
+  - [1.6.1. Relevansi dengan Industri Manufaktur](1.6.1_Relevansi_dengan_Industri_Manufaktur.md)
+  - [1.6.2. Relevansi dengan Pengembangan Akademik](1.6.2_Relevansi_dengan_Pengembangan_Akademik.md)
 - [1.7. Kerangka Penelitian](1.7_Kerangka_Penelitian.md)
 - [1.8. Mitra](1.8_Mitra.md)
