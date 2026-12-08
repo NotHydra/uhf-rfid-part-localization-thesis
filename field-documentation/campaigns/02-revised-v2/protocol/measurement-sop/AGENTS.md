@@ -23,7 +23,7 @@
 
 ## Verification
 
-- Covered by `python3 <external-workspace>/field-documentation/scripts/verify_field_docs.py` and `git -C <external-workspace> diff --check`.
+- Covered by `python3 <repo-root>/field-documentation/scripts/verify_field_docs.py` and `git -C <repo-root> diff --check`.
 
 ## Child DOX Index
 

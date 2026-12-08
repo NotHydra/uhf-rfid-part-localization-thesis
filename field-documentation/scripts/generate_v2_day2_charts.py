@@ -10,7 +10,7 @@ Produces 83 PNG charts total under campaigns/02-revised-v2/charts/stage2-day2/:
 Dependencies: Python standard library + numpy + matplotlib (zero pandas).
 Run with:
   <external-workspace>/repository/traceability-inference-server/.venv/bin/python \
-    <external-workspace>/field-documentation/scripts/generate_v2_day2_charts.py --verify-stats
+    <repo-root>/field-documentation/scripts/generate_v2_day2_charts.py --verify-stats
 """
 
 from __future__ import annotations

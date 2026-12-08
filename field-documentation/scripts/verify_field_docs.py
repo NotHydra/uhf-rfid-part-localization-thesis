@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency integrity verifier for kra-traceability-workspace/field-documentation."""
+"""Zero-dependency integrity verifier for 2026-tugas-akhir/field-documentation."""
 
 from __future__ import annotations
 
@@ -83,7 +83,8 @@ def extract_local_links(md_path: Path) -> list[tuple[str, str]]:
 def main() -> int:
     field_root = Path(__file__).resolve().parent.parent
     repo_root = field_root.parent
-    info_root = repo_root / "information"
+    kra_root = repo_root.parent / "kra-traceability-workspace"
+    info_root = kra_root / "information"
 
     errors: list[str] = []
     referenced_files: set[Path] = set()
@@ -125,11 +126,11 @@ def main() -> int:
                 if resolved == v1_datasets or v1_datasets in resolved.parents:
                     errors.append(f"[CROSS-CAMPAIGN DATASET LEAK] {rel} -> {path_part}")
 
-    # Check cross-links and stale references from information/*.md
+    # Check cross-links and stale references from ../kra-traceability-workspace/information/*.md
     info_links_checked = 0
     if info_root.exists():
         for md in sorted(info_root.rglob("*.md")):
-            rel = md.relative_to(repo_root)
+            rel = f"../kra-traceability-workspace/{md.relative_to(kra_root)}"
             text = md.read_text(encoding="utf-8")
             for idx, line in enumerate(text.splitlines(), 1):
                 stale = STALE_LEGACY_RE.search(line)

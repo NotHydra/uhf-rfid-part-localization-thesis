@@ -52,8 +52,8 @@
 
 ## Verification
 
-- Run `python3 <external-workspace>/field-documentation/scripts/verify_field_docs.py` after any change (must report `0` broken links, `0` byte-limit breaches, `0` orphan CSV/PNG/JPG assets, and `0` isolation breaches).
-- Run `git -C <external-workspace> diff --check` to ensure clean whitespace across modified Markdown files.
+- Run `python3 <repo-root>/field-documentation/scripts/verify_field_docs.py` after any change (must report `0` broken links, `0` byte-limit breaches, `0` orphan CSV/PNG/JPG assets, and `0` isolation breaches).
+- Run `git -C <repo-root> diff --check` to ensure clean whitespace across modified Markdown files.
 
 ## Child DOX Index
 

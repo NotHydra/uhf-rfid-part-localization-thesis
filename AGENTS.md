@@ -18,7 +18,7 @@
 - Use `../kra-traceability-workspace/repository/traceability-docs/architecture/system-design/` for technical architecture; use `architecture/api-contract/` as contract authority only after it contains substantive contract Markdown in addition to its `AGENTS.md`
 - Preserve upstream identifiers, anchors, ownership, claim statuses, named gates, negative boundaries, and conflicts exactly; missing, gated, contradictory, or unresolved authority remains blocked and must not be inferred or promoted
 - `guide/` Markdown governs academic TA rules, writing, and report structure; KRA Traceability Markdown governs project facts; `reference/` materials are supplementary and cannot override either owning authority
-- Materials in `reference/temp/`, `reference/itk-students/`, and `reference/other-students/` are strictly excluded and quarantined; agents must not extract facts, requirements, methodology, structure, or citations from them
+- Materials in `reference/temp/`, `reference/itk-students/`, `reference/other-students/`, and `field-documentation/office-experiments/` are strictly excluded and quarantined; agents must not extract facts, requirements, methodology, structure, or citations from them
 
 ## Ownership
 
@@ -27,7 +27,7 @@
   - [`.agents/rules/manuscript-prose-and-terminology.md`](.agents/rules/manuscript-prose-and-terminology.md) — academic Indonesian prose style, KBBI V lexical discipline, localization status terminology (`TERKINI`, `TERTAHAN`, `BELUM_TERAMATI`), and pre-implementation framing
   - [`.agents/rules/manuscript-math-and-citations.md`](.agents/rules/manuscript-math-and-citations.md) — LaTeX formulations, Equations `(2.1)`–`(2.10)`, Indonesian decimal commas, ITK Harvard citations, and Gold Open Access literature rules
   - [`.agents/rules/manuscript-visuals-and-tables.md`](.agents/rules/manuscript-visuals-and-tables.md) — `Gambar`/`Tabel` numbering, Mermaid diagrams, locked Pre-Machining spatial coordinates ($13{,}00\text{ m} \times 7{,}00\text{ m}$), and $L = 3{,}40\text{ m}$ antenna triangle geometry
-- Direct child `AGENTS.md` files own the four domain subtrees listed in the Child DOX Index (`proposal/`, `guide/`, `reference/`, `.agents/`)
+- Direct child `AGENTS.md` files own the five domain subtrees listed in the Child DOX Index (`proposal/`, `guide/`, `reference/`, `field-documentation/`, `.agents/`)
 
 ## Read Before Editing
 
@@ -68,7 +68,7 @@ Update parent docs when parent-level structure, ownership, workflow, or child in
 2. Update nearest owning docs and any affected parents or children
 3. Refresh every affected Child DOX Index
 4. Remove stale or contradictory text
-5. Run existing verification when relevant (`python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py` and `git diff --check`)
+5. Run existing verification when relevant (`python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py`, `python3 field-documentation/scripts/verify_field_docs.py`, and `git diff --check`)
 6. Report any docs intentionally left unchanged and why
 
 When KRA Traceability information was consumed, also record the consulted upstream Git revision, working-tree state, and consultation date in the owning citation or provenance record.
@@ -116,7 +116,7 @@ When KRA Traceability information was consumed, also record the consulted upstre
 - **Academic Proposal Phase Boundary**:
   - Adheres to the ITK 2025 Project scheme (`guide/Template_Laporan_TA_2025_PROYEK_FIX.md`). The current phase in this repository is strictly bounded to drafting and verifying the Proposal manuscript (Chapters 1, 2, and 3).
   - Partner Identity: **PT Komatsu Remanufacturing Asia** across the thesis title and manuscript text; unavailable quantitative business statistics are stated as `tidak disajikan dalam penelitian ini`.
-  - **Deferred Post-Field Synchronization Reminder (`Stage 2 Day 1 & Day 2 Archived 4 & 7 Dec 2026`)**: Empirical Setup v2 data for `Stage 1` (`2–3 Dec`), `Stage 2 Day 1` (`4 Dec`: `A1`/`A2` `VALID_LOCKED`, `z_tag ≈ 0.20 m`), and `Stage 2 Day 2` (`7 Dec`: `A3` 4-pt vs. 6-pt, `A2` check, `9`-point `U01–U09` offline evaluation, `z_tag ≈ 0.25 m`, `50`-ch `frequency_mhz`, verified PostgreSQL backup `backup_traceability_20261207_075610_manual.dump`) are now archived in `../kra-traceability-workspace/field-documentation/campaigns/02-revised-v2/` (`FR-01..FR-11` and `.jpg` photo upload remain pending; periodic movement test cancelled `8 Dec 2026`). Multi-tag density removal, periodic movement removal, safe-zone `9`-point `U01–U09` grid, and Setup v2 geometry/3D-LDPL synchronization in `proposal/` were completed `8 Dec 2026`; only new post-2018 Gold Open Access literature, dual free-space baseline framing ($\gamma = 4{,}0$ & $n = 2{,}0$), and KEPMEN KOMINFO No. 260/2024 notes remain deferred in [`proposal/AGENTS.md`](proposal/AGENTS.md#deferred-post-field-synchronization-backlog-after-13-dec-2026) until explicitly requested.
+  - **Deferred Post-Field Synchronization Reminder (`Stage 2 Day 1 & Day 2 Archived 4 & 7 Dec 2026`)**: Empirical Setup v2 data for `Stage 1` (`2–3 Dec`), `Stage 2 Day 1` (`4 Dec`: `A1`/`A2` `VALID_LOCKED`, `z_tag ≈ 0.20 m`), and `Stage 2 Day 2` (`7 Dec`: `A3` 4-pt vs. 6-pt, `A2` check, `9`-point `U01–U09` offline evaluation, `z_tag ≈ 0.25 m`, `50`-ch `frequency_mhz`, verified PostgreSQL backup `backup_traceability_20261207_075610_manual.dump`) are now archived in `field-documentation/campaigns/02-revised-v2/` (`FR-01..FR-11` and `.jpg` photo upload remain pending; periodic movement test cancelled `8 Dec 2026`). Multi-tag density removal, periodic movement removal, safe-zone `9`-point `U01–U09` grid, and Setup v2 geometry/3D-LDPL synchronization in `proposal/` were completed `8 Dec 2026`; only new post-2018 Gold Open Access literature, dual free-space baseline framing ($\gamma = 4{,}0$ & $n = 2{,}0$), and KEPMEN KOMINFO No. 260/2024 notes remain deferred in [`proposal/AGENTS.md`](proposal/AGENTS.md#deferred-post-field-synchronization-backlog-after-13-dec-2026) until explicitly requested.
 
 <a id="design-evidence-status"></a>
 <a id="open-workshop-layout"></a>
@@ -134,13 +134,14 @@ Agents must never violate the following core guardrails:
 8. Introducing dynamic moving-part, periodic movement, or continuous trajectory reconstruction tests into the undergraduate thesis evaluation scope (evaluation is strictly bounded to stationary/quasistatic part placement).
 9. Presenting LDPL + LLS trilateration as an infallible silver bullet without analyzing metallic multipath/NLOS limitations, northwestern perimeter GDOP, and the unfiltered raw-RSSI LLS baseline comparison.
 10. Attributing the linearized matrix equation $\mathbf{A}\mathbf{p} = \mathbf{b}$ to Stefanoni et al. (2025) instead of Jo and Kim (2018) (see [`.agents/rules/manuscript-math-and-citations.md`](.agents/rules/manuscript-math-and-citations.md)).
-11. Citing literature published prior to 2018, citing paywalled/non-Open-Access sources, or extracting any content from quarantined folders (`reference/temp/`, `reference/itk-students/`, `reference/other-students/`).
+11. Citing literature published prior to 2018, citing paywalled/non-Open-Access sources, or extracting any content from quarantined folders (`reference/temp/`, `reference/itk-students/`, `reference/other-students/`, `field-documentation/office-experiments/`).
 12. Violating prose, terminology, LaTeX decimal comma, or visual rules defined in [`.agents/rules/manuscript-prose-and-terminology.md`](.agents/rules/manuscript-prose-and-terminology.md), [`.agents/rules/manuscript-math-and-citations.md`](.agents/rules/manuscript-math-and-citations.md), and [`.agents/rules/manuscript-visuals-and-tables.md`](.agents/rules/manuscript-visuals-and-tables.md).
 13. Executing `git add`, `git stage`, `git restore --staged`, `git reset`, `git commit`, or `git push` without explicit user instruction in the current turn.
 
 ## Child DOX Index
 
 - [`.agents/AGENTS.md`](.agents/AGENTS.md) — local manuscript rules (`.agents/rules/*.md`), skill discovery manifest (`.agents/skills.json`), and operational skills (`proposal-drafting-ops`, `citation-ops`)
+- [`field-documentation/AGENTS.md`](field-documentation/AGENTS.md) — empirical UHF RFID field testing evidence, physical antenna calibration records, raw telemetry datasets, analytical charts, measurement SOPs, site photography, and quarantined office bench diagnostics for the Pre-Machining Area
 - [`guide/AGENTS.md`](guide/AGENTS.md) — official ITK Tugas Akhir writing guidelines and project report structure templates
 - [`proposal/AGENTS.md`](proposal/AGENTS.md) — modular proposal chapters (Bab I–III), front matter, bibliography, compiled manuscripts, and advisor/examiner correspondence
 - [`reference/AGENTS.md`](reference/AGENTS.md) — verified Gold Open Access literature (`reference/citation/`), technical calculation guides (`reference/guides/`), and quarantined student archives

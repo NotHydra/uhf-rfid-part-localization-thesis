@@ -41,7 +41,7 @@
 
 ## Verification
 
-- Run `python3 <external-workspace>/field-documentation/scripts/verify_field_docs.py` after adding any Stage 2 report, CSV, chart, or photo.
+- Run `python3 <repo-root>/field-documentation/scripts/verify_field_docs.py` after adding any Stage 2 report, CSV, chart, or photo.
 
 ## Child DOX Index
 

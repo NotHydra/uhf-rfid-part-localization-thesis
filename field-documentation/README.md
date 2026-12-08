@@ -66,7 +66,7 @@ field-documentation/
 Jalankan perintah berikut setiap selesai menambah laporan, dataset, atau grafik baru:
 
 ```bash
-python3 <external-workspace>/field-documentation/scripts/verify_field_docs.py
+python3 <repo-root>/field-documentation/scripts/verify_field_docs.py
 ```
 
 Pemeriksaan otomatis memastikan `0` tautan rusak, seluruh `AGENTS.md < 24 KB` dan laporan `< 26 KB`, tidak ada CSV/PNG/JPG yatim (*uncataloged*), serta isolasi penuh terhadap `office-experiments/` dan dataset antar-kampanye.

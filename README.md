@@ -54,7 +54,11 @@ Sistem mengintegrasikan **1 unit *fixed reader* Chainway URA4** (Android 13) den
   - [`reference/guides/KALIBRASI_PATH_LOSS_EXPONENT_LDPL.md`](reference/guides/KALIBRASI_PATH_LOSS_EXPONENT_LDPL.md) — Panduan kalibrasi empiris OLS parameter $\text{RSSI}_{0,i}$ dan eksponen *path loss* $n_i$
   - [`reference/guides/PRAKTIK_TRILATERASI_DAN_LLS.md`](reference/guides/PRAKTIK_TRILATERASI_DAN_LLS.md) — Panduan perhitungan *Truncated Mean Filtering*, inversi jarak LDPL, dan trilaterasi matriks LLS
 
-### 3. Tata Kelola Kontrak DOX, Aturan & Verifikasi Otomatis ([`.agents/AGENTS.md`](.agents/AGENTS.md))
+### 3. Dokumentasi Pengujian Empiris Lapangan ([`field-documentation/`](field-documentation/AGENTS.md))
+- [`field-documentation/README.md`](field-documentation/README.md) — Indeks kampanye empiris lapangan UHF RFID Area *Pre-Machining* (`02-revised-v2` aktif, `01-baseline-v1` diagnostik, ringkasan bimbingan `briefings/`, dan `office-experiments/` karantina `NOT_FOR_THESIS`)
+- [`field-documentation/campaigns/02-revised-v2/README.md`](field-documentation/campaigns/02-revised-v2/README.md) — Kampanye aktif *Setup v2* (`Tahap 1` & `Tahap 2` kalibrasi 1D 3D-LDPL serta evaluasi grid 2D `U01–U09`)
+
+### 4. Tata Kelola Kontrak DOX, Aturan & Verifikasi Otomatis ([`.agents/AGENTS.md`](.agents/AGENTS.md))
 - **Kontrak Utama**: [`AGENTS.md`](AGENTS.md)
 - **Aturan Penulisan Naskah Modular (`.agents/rules/`)**:
   - [`.agents/rules/manuscript-prose-and-terminology.md`](.agents/rules/manuscript-prose-and-terminology.md)
@@ -72,5 +76,6 @@ Jalankan skrip verifikasi otomatis berikut dari direktori akar repositori untuk 
 
 ```bash
 python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py
+python3 field-documentation/scripts/verify_field_docs.py
 git diff --check
 ```
