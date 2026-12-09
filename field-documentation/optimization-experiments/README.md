@@ -39,6 +39,8 @@ Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documen
    Kompensasi bias resonansi *tag* `Huber/Bias-NLS` (`0,639 m SAFE` / `0,681 m FULL_BAY`), fusi koheren `Joint 2D + 3D-LDPL` (`0,558 m SAFE` / `0,625 m FULL_BAY`, `5/9 < 0,5 m`), kurva *dwell* 3-lapis (`60 dtk → 0,850 m`, `120 dtk → 0,519 m / 9/9`), batas fisika Rayleigh–Oracle, **Matriks Kepatuhan Judul Skripsi**, dan **Peta Perombakan Bab I–III (`thesis/manuscript/`)**.
 5. [**Subbab 5 — Ablasi Kalibrasi 3D-LDPL Tanpa *Pre-Processing* RSSI (`Raw-Pooled` & `Raw-Mean` vs. `TM20`)**](reports/05-raw-rssi-ldpl-calibration-ablation.md)
    Verifikasi empiris masukan pembimbing (Pak Adi): `21` model kalibrasi 1D (`A1/A2/A3`), `48` evaluasi 2D *settled*, dan `96` evaluasi *sliding window* (`2,5–3,0 s`) yang membuktikan penghapusan `TM20` di tahap kalibrasi justru meluluskan `A2_6PT` (`n₂ 1,021 → 1,162 / 1,306`), menurunkan `MAE` `A2Cal LLS` (`1,288 → 1,256 m`) dan $s_{xy}$ (`0,144 → 0,097 m`, `-32,7%`), sementara `TM20` tetap efektif melindungi presisi titik dinamis (`U05`/`U08`) pada inferensi jendela pendek.
+6. [**Subbab 6 — Verifikasi Pra-Laporan Pak Adi: LDPL Sampel Mentah Penuh, Diagnostik Polinomial, & Evaluasi Kanonis `LLS_2D`**](reports/06-pak-adi-raw-ldpl-lls-verification.md)
+   Paket verifikasi pra-Bab IV sesuai `DIR-001`, `DIR-002`, dan `DIR-004` (`HOLD`, khusus **`LLS_2D` kanonis**): `72` model 1D (persamaan logaritmik eksplisit, polinomial diagnostik Deg-2/3, uji kewarasan $d_{3\text{D}}$ vs. $d_{xy}$, & kontrol durasi diam seragam `60 dtk`), `40` evaluasi 2D *settled* (termasuk pembuktian nol-eksklusi `PERANC_ALL_RAW` `MAE = 8,680 m` serta rekor kanonis `PERANC_UNCENS_T05H2 + RAW_POOLED_EQ60S` `MAE = 1,220 m`, `4/9 < 1,0 m`), dan `64` evaluasi jendela `2,5–3,0 s`.
 
 ---
 
@@ -55,6 +57,11 @@ Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documen
   <external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \
     <repo-root>/field-documentation/optimization-experiments/scripts/run_raw_ldpl_calibration_ablation.py --verify-stats --audit-reports
   ```
+- [`scripts/run_pak_adi_raw_ldpl_lls_experiment.py`](scripts/run_pak_adi_raw_ldpl_lls_experiment.py) — skrip verifikasi pra-Bab IV Pak Adi khusus **`LLS_2D` kanonis** (`72` model 1D logaritmik vs. polinomial & $d_{3\text{D}}$/$d_{xy}$ + kontrol `60 dtk`, `40` *settled* termasuk `PERANC_ALL_RAW`, `64` *sliding-window*, 3 CSV `09–11`, 3 grafik `11–13`, `--audit-reports`):
+  ```bash
+  <external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \
+    <repo-root>/field-documentation/optimization-experiments/scripts/run_pak_adi_raw_ldpl_lls_experiment.py --verify-stats --audit-reports
+  ```
 
 ### 3.2 Tabel Hasil Terstruktur (`results/`)
 - [`results/01_calibration_1d_matrix.csv`](results/01_calibration_1d_matrix.csv) — `10` varian regresi kalibrasi 1D `A1`, `A2`, dan `A3` (*OLS*, eksklusi *left-censoring*, dan *WLS*).
@@ -66,6 +73,9 @@ Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documen
 - [`results/06_raw_vs_tm20_calibration_1d.csv`](results/06_raw_vs_tm20_calibration_1d.csv) — `21` model kalibrasi 1D (`7` cakupan `A1/A2/A3` × `3` metode: `TM20_OLS`, `RAW_MEAN_OLS`, `RAW_POOLED_OLS`) lengkap dengan metrik tingkat titik ($R^2_{\text{pt}}$) dan tingkat sampel mentah ($\sigma_{\text{sample}}$).
 - [`results/07_raw_cal_2d_settled_matrix.csv`](results/07_raw_cal_2d_settled_matrix.csv) — `48` evaluasi 2D *settled* `U01–U09` (`4` konfigurasi kalibrasi × `3` metode × `2` inferensi `TM20`/`RAW_MEAN` × `2` *solver* `LLS_2D`/`NLS_3D_BOUNDED`).
 - [`results/08_raw_cal_2d_sliding_window_matrix.csv`](results/08_raw_cal_2d_sliding_window_matrix.csv) — `96` evaluasi *sliding window* waktu nyata (`2,5 s` & `3,0 s`, $M_{\min} = 5$, `NONE` vs. `KALMAN_1D`) lintas Rezim A/B/C termasuk presisi titik dinamis `U05` dan `U08`.
+- [`results/09_pak_adi_1d_raw_log_vs_poly_and_dxy.csv`](results/09_pak_adi_1d_raw_log_vs_poly_and_dxy.csv) — `72` model diagnostik 1D (`6` cakupan × `2` metrik jarak $d_{3\text{D}}$/$d_{xy}$ × `6` famili model: `TM20`, `RAW_MEAN`, `RAW_POOLED`, `RAW_POOLED_EQ60S`, `POLY_DEG2_RAW`, `POLY_DEG3_RAW`) beserta persamaan eksplisit & uji kemonotonan.
+- [`results/10_pak_adi_2d_lls_settled_matrix.csv`](results/10_pak_adi_2d_lls_settled_matrix.csv) — `40` evaluasi 2D *settled* `U01–U09` **khusus `LLS_2D` kanonis** (`5` konfigurasi termasuk nol-eksklusi `PERANC_ALL_RAW` × `4` metode kalibrasi × `2` agregator inferensi).
+- [`results/11_pak_adi_2d_lls_sliding_window_matrix.csv`](results/11_pak_adi_2d_lls_sliding_window_matrix.csv) — `64` evaluasi *sliding window* waktu nyata (`2,5 s` & `3,0 s`, $M_{\min} = 5$, `NONE`) **khusus `LLS_2D` kanonis**.
 
 ### 3.3 Grafik Perbandingan *Before vs. After* (`charts/`)
 - [`charts/01_cal1d_a2_left_censoring_and_t05_offset.png`](charts/01_cal1d_a2_left_censoring_and_t05_offset.png) — Perbaikan kurva 1D `A2` pasca-eksklusi *left-censoring* & pergeseran *offset* `T05` Hari-1 vs Hari-2.
@@ -78,6 +88,9 @@ Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documen
 - [`charts/08_tier3_dwell_convergence_and_physical_floor.png`](charts/08_tier3_dwell_convergence_and_physical_floor.png) — Kurva konvergensi *dwell time* 3-lapis (`60 dtk < 1 m`, `120 dtk 9/9 < 1 m`) & perbandingan MAE empiris terhadap batas *Oracle* diagnostik.
 - [`charts/09_raw_vs_tm20_1d_ldpl_scatter_and_curves.png`](charts/09_raw_vs_tm20_1d_ldpl_scatter_and_curves.png) — Awan *scatter* seluruh sampel RSSI mentah valid & perbandingan kurva logaritmik 3D-LDPL (`RAW_POOLED_OLS`, `RAW_MEAN_OLS`, `TM20_OLS`) terhadap jarak miring linear $d_{3\text{D}}$ pada `A1`, `A2`, dan `A3`.
 - [`charts/10_raw_vs_tm20_2d_accuracy_and_window_precision.png`](charts/10_raw_vs_tm20_2d_accuracy_and_window_precision.png) — Perbandingan `MAE` 2D *settled* `U01–U09` & dispersi presisi jendela waktu nyata ($s_{xy}$ agregat, `U05`, `U08`) lintas Rezim A (Baseline `TM20`), Rezim B (Hibrida Kalibrasi Raw + Inferensi `TM20`), dan Rezim C (`100% Raw`).
+- [`charts/11_pak_adi_1d_all_points_raw_scatter_log_vs_poly.png`](charts/11_pak_adi_1d_all_points_raw_scatter_log_vs_poly.png) — Grid `2×3` seluruh awan *scatter* RSSI mentah + *error bar* (`mean ± 1 SD`) + persamaan eksplisit `RAW_POOLED_LDPL` vs. diagnostik `POLY_DEG2`/`POLY_DEG3` untuk cakupan nol-eksklusi (`A1_11PT`, `A2_6PT`, `A3_6PT_FULL`) dan zona bersih.
+- [`charts/12_pak_adi_1d_d3d_vs_dxy_and_equal_dwell_audit.png`](charts/12_pak_adi_1d_d3d_vs_dxy_and_equal_dwell_audit.png) — Audit sensitivitas 1D: jarak miring kanonis $d_{3\text{D}}$ vs. $d_{xy}$ serta kontrol durasi diam seragam `60 dtk` (`RAW_POOLED_EQ60S`) untuk bobot sampel `A1`.
+- [`charts/13_pak_adi_2d_lls_before_after_vector_maps_and_per_point.png`](charts/13_pak_adi_2d_lls_before_after_vector_maps_and_per_point.png) — Peta vektor galat 2D berdampingan & grafik batang per-titik `U01–U09` khusus **`LLS_2D` kanonis** (`PERANC_MIX` baseline vs. nol-eksklusi `PERANC_ALL_RAW` vs. `A2CAL_6PT_H1` & `PERANC_UNCENS_T05H2 RAW_POOLED_EQ60S`).
 
 ---
 
