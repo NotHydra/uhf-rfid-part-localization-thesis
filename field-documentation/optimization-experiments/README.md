@@ -14,12 +14,14 @@ Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documen
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Baseline Awal: `Per-Jangkar` (Mix H1+H2) + `LLS 2D`** | RSSI-Only (Awal) | `1,454` | `1,505` | `2,284` | `1 / 9` | `7/27` (`25,9%`) |
 | **Baseline Awal: `A2Cal` (`6-pt`, H1) + `LLS 2D`** | RSSI-Only (Awal) | `1,288` | `1,358` | `1,907` | `1 / 9` | `3/27` (`11,1%`) · `ANOM 20,8%` |
-| **Tingkat 1 (Kanonis LLS): `Per-Jangkar Uncensored + T05 H2` + `LLS 2D`** | **RSSI-Only (`Profile A`)** | **`1,265`** | **`1,342`** | `2,315` | `1 / 9` | **`0/27` (`0,0%`)** |
+| **Tingkat 1 (Kanonis LLS): `Per-Jangkar Uncensored + T05 H2` + `LLS 2D`** | **RSSI-Only (`Profile A`)** | **`1,265`** | **`1,342`** | `2,315` | **`4 / 9`** | **`0/27` (`0,0%`)** |
 | **Tingkat 1 (RSSI Terbaik): `Backscatter γ=4,0 + T05 H2` + `DRSS-ML`** | **RSSI-Only (Berbatas)** | **`1,205`** | **`1,294`** | `1,669` | `1 / 9` | **`0/27` (`0,0%`)** |
-| **Tingkat 1 (Presisi & *Availability*): `A2 5-pt T05` + `3D-NLS` (`3,0 s`, `M≥5`, `Kalman`)** | **Jendela Cepat (`3,0 s`)** | `1,467` | `1,470` | — | — | **`ANOM 0,0%` · `TERKINI 86,3%` · $s_{xy} = 0{,}108\text{ m}$** |
-| **Tingkat 1 (Presisi & *Availability* Terbaik): `Backscatter T05` + `3D-NLS` (`3,0 s`, `M≥3`, `Kalman`)** | **Jendela Cepat (`3,0 s`)** | `1,236` | `1,237` | — | — | **`ANOM 0,0%` · `TERKINI 91,2%` · $s_{xy} = 0{,}054\text{ m}$** |
+| **Tingkat 1 (Presisi & *Availability*): `A2 5-pt T05` + `3D-NLS` (`3,0 s`, `M≥5`, `Kalman`)** | **Jendela Cepat (`3,0 s`)** | `1,467` | `1,596`\* | — | — | **`ANOM 0,0%` · `TERKINI 86,3%` · $s_{xy} = 0{,}108\text{ m}$** |
+| **Tingkat 1 (Presisi & *Availability* Terbaik): `Backscatter T05` + `3D-NLS` (`3,0 s`, `M≥3`, `Kalman`)** | **Jendela Cepat (`3,0 s`)** | `1,236` | `1,283`\* | — | — | **`ANOM 0,0%` · `TERKINI 91,2%` · $s_{xy} = 0{,}054\text{ m}$** |
 | **Tingkat 2 (*Gate* Ketat): `Hybrid LDPL + FD-PDoA` (`BW ≥ 10–15 MHz`, `PH1_RS05`, `3D-NLS`)** | **Hibrida Statis** | **`0,857`** | **`0,996`** | `2,060` | **`7 / 9`** | **`0/27` · `-33,5%` MAE** |
 | **Tingkat 2 (Pemenang Utama): `Hybrid LDPL + FD-PDoA` (`BW ≥ 8,0 MHz`, `PH1_RS025`, `3D-NLS`)** | **Hibrida Statis** | **`0,672`** | **`0,724`** | **`1,273`** | **`8 / 9`** | **`0/27` · `-47,8%` MAE · Nol Kolaps Sentroid** |
+
+*\*Catatan metrik `RMSE` jendela geser (`win_rmse_m`): dihitung sebagai akar rata-rata MSE spasial-temporal berbobot titik setara $\sqrt{\frac{1}{9}\sum_{p=1}^{9} \overline{e_p^2}}$ agar sebanding langsung dengan `RMSE` jendela *settled* lintas 9 titik (`pooled_win_rmse_m` juga tersimpan pada CSV `03`).*
 
 ---
 
@@ -37,17 +39,17 @@ Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documen
 ## 3. Katalog Aset Reproduksibel
 
 ### 3.1 Skrip Eksperimen (`scripts/`)
-- [`scripts/run_offline_optimization.py`](scripts/run_offline_optimization.py) — generator deterministik (`csv`, `numpy`, `scipy`, `matplotlib`; nol `pandas`) untuk mereproduksi seluruh `1.002` kombinasi, 4 berkas CSV hasil, dan 6 grafik PNG:
+- [`scripts/run_offline_optimization.py`](scripts/run_offline_optimization.py) — generator deterministik (`csv`, `numpy`, `scipy`, `matplotlib`; nol `pandas`) untuk mereproduksi `10` varian kalibrasi 1D, `1.002` kombinasi lokalisasi 2D, 4 berkas CSV hasil, 6 grafik PNG, serta audit otomatis CSV↔Markdown (`--audit-reports`):
   ```bash
   <external-workspace>/repository/traceability-inference-server/.venv/bin/python \
-    <repo-root>/field-documentation/optimization-experiments/scripts/run_offline_optimization.py --verify-stats
+    <repo-root>/field-documentation/optimization-experiments/scripts/run_offline_optimization.py --verify-stats --audit-reports
   ```
 
 ### 3.2 Tabel Hasil Terstruktur (`results/`)
 - [`results/01_calibration_1d_matrix.csv`](results/01_calibration_1d_matrix.csv) — `10` varian regresi kalibrasi 1D `A1`, `A2`, dan `A3` (*OLS*, eksklusi *left-censoring*, dan *WLS*).
 - [`results/02_tier1_rssi_settled_matrix.csv`](results/02_tier1_rssi_settled_matrix.csv) — `336` kombinasi Tingkat 1 RSSI-Only (`8` kalibrasi × `7` agregator × `6` *solver*) pada *settled window* `U01–U09`.
-- [`results/03_tier1_sliding_window_matrix.csv`](results/03_tier1_sliding_window_matrix.csv) — `216` kombinasi evaluasi jendela geser (`2,5 / 3,0 / 5,0 s` × `M_min 5 / 3` × `6` *filter* temporal kausal).
-- [`results/04_tier2_hybrid_pdoa_matrix.csv`](results/04_tier2_hybrid_pdoa_matrix.csv) — `450` kombinasi Tingkat 2 Hibrida `3D-LDPL + FD-PDoA` (`3` metode fase × `2` *fallback* RSSI × `5` *gate* BW × `3` *gate* koherensi × `4` pembobotan × `2` *solver*).
+- [`results/03_tier1_sliding_window_matrix.csv`](results/03_tier1_sliding_window_matrix.csv) — `216` kombinasi evaluasi jendela geser (`6` pasangan kalibrasi/*solver* × `3` durasi `2,5 / 3,0 / 5,0 s` × `2` ambang `M_min 5 / 3` × `6` *filter* temporal kausal).
+- [`results/04_tier2_hybrid_pdoa_matrix.csv`](results/04_tier2_hybrid_pdoa_matrix.csv) — `450` kombinasi Tingkat 2 Hibrida `3D-LDPL + FD-PDoA` (`3` metode fase × `2` *fallback* RSSI × `5` *gate* BW × `3` *gate* koherensi × `[4 bobot 3D-NLS + 1 LLS seragam]`).
 
 ### 3.3 Grafik Perbandingan *Before vs. After* (`charts/`)
 - [`charts/01_cal1d_a2_left_censoring_and_t05_offset.png`](charts/01_cal1d_a2_left_censoring_and_t05_offset.png) — Perbaikan kurva 1D `A2` pasca-eksklusi *left-censoring* & pergeseran *offset* `T05` Hari-1 vs Hari-2.

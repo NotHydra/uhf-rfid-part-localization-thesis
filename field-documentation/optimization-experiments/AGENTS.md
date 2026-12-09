@@ -7,7 +7,7 @@
 ## Ownership
 
 - `README.md` — academic Indonesian executive hub, before-vs-after leaderboard, and complete catalog of all scripts, summary CSV matrices (`results/*.csv`), modular reports (`reports/*.md`), and charts (`charts/*.png`)
-- `scripts/run_offline_optimization.py` — reproducible Python runner (`csv`, `numpy`, `scipy`, `matplotlib`; zero `pandas`) executing `1,002` deterministic combinations (`10` 1D calibrations + `336` Tier 1 RSSI settled + `216` Tier 1 sliding-window + `450` Tier 2 Hybrid `3D-LDPL + FD-PDoA` + stationary dwell-time convergence curve)
+- `scripts/run_offline_optimization.py` — reproducible Python runner (`csv`, `numpy`, `scipy`, `matplotlib`; zero `pandas`) executing `10` 1D calibration variants and `1,002` 2D localization combinations (`336` Tier 1 RSSI settled + `216` Tier 1 sliding-window + `450` Tier 2 Hybrid `3D-LDPL + FD-PDoA`), stationary dwell-time convergence curve, `FULL_BAY`/`UNBOUNDED` bounding-box sensitivity check, and automated CSV-to-Markdown report auditing (`--audit-reports`)
 - `results/` — machine-readable benchmark summary CSVs (`01_calibration_1d_matrix.csv`, `02_tier1_rssi_settled_matrix.csv`, `03_tier1_sliding_window_matrix.csv`, `04_tier2_hybrid_pdoa_matrix.csv`)
 - `reports/` — concise modular academic Indonesian reports (`01-tier1-ldpl-rssi-optimization.md`, `02-tier2-hybrid-ldpl-fdpdoa.md`, `03-leaderboard-and-recommendations.md`)
 - `charts/` — `6` publication-grade before-vs-after comparison PNG charts (`01_cal1d_a2_left_censoring_and_t05_offset.png` through `06_grand_pareto_accuracy_vs_precision.png`)
@@ -28,12 +28,12 @@
 
 ## Work Guidance
 
-- Execute the benchmark using `<external-workspace>/repository/traceability-inference-server/.venv/bin/python scripts/run_offline_optimization.py` (pass `--verify-stats` to verify numbers without regenerating PNGs).
+- Execute the benchmark using `<external-workspace>/repository/traceability-inference-server/.venv/bin/python scripts/run_offline_optimization.py` (pass `--verify-stats --audit-reports` to verify numbers and assert 0 CSV-to-Markdown drift without regenerating PNGs).
 - Update `results/*.csv`, `charts/*.png`, and `reports/*.md` together whenever adding a new deterministic variant so every reported table matches CSV outputs verbatim.
 
 ## Verification
 
-- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python <repo-root>/field-documentation/optimization-experiments/scripts/run_offline_optimization.py --verify-stats`.
+- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python <repo-root>/field-documentation/optimization-experiments/scripts/run_offline_optimization.py --verify-stats --audit-reports`.
 - Run `python3 <repo-root>/field-documentation/scripts/verify_field_docs.py` (must report `0` broken links, `0` byte-limit breaches, `0` orphan CSV/PNG/JPG assets, and `0` isolation breaches).
 
 ## Child DOX Index

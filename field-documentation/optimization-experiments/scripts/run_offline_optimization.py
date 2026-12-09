@@ -55,6 +55,7 @@ CHARTS_DIR = OPT_ROOT / "charts"
 
 CSV_DAY1 = V2_DATASETS / "raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_tag05_part.csv"
 CSV_DAY2 = V2_DATASETS / "raw_kalibrasi_dan_eval_tahap2_hari2_20261207_1302_1533_wita_tag05_part.csv"
+TAG05_EPC = "E280689400004035E34544F1"
 
 ANCHORS_2D = {
     1: (0.70, 3.30),
@@ -62,6 +63,7 @@ ANCHORS_2D = {
     3: (3.70, 6.30),
 }
 OBS_BOUNDS = ((0.70, 3.70), (3.30, 6.30))  # 3.00 m x 3.00 m active safe observation zone
+FULL_BAY_BOUNDS = ((0.00, 13.00), (0.00, 7.00))  # Full 13.00 m x 7.00 m Pre-Machining bay floor
 DH_DAY1 = 1.25  # z_ant = 1.45 m, Day-1 steel part z_tag ~= 0.20 m
 DH_DAY2 = 1.20  # z_ant = 1.45 m, Day-2 replacement steel part z_tag ~= 0.25 m
 C_LIGHT = 299_792_458.0
@@ -229,8 +231,9 @@ def solve_3d_nls_bounded(
     d3d_hat: list[float],
     weights: list[float] | None = None,
     delta_h: float = DH_DAY2,
+    bounds: tuple[tuple[float, float], tuple[float, float]] | None = OBS_BOUNDS,
 ) -> tuple[float, float]:
-    """Bounded 3D Nonlinear Least Squares directly in slant-distance space (0% clamping)."""
+    """3D Nonlinear Least Squares directly in slant-distance space (0% clamping)."""
     if weights is None:
         weights = [1.0, 1.0, 1.0]
 
@@ -243,7 +246,10 @@ def solve_3d_nls_bounded(
             total += weights[p - 1] * (d_pred - d3d_hat[p - 1]) ** 2
         return total
 
-    res = minimize(loss, [2.20, 4.80], bounds=OBS_BOUNDS, method="L-BFGS-B")
+    if bounds is None:
+        res = minimize(loss, [2.20, 4.80], method="BFGS")
+    else:
+        res = minimize(loss, [2.20, 4.80], bounds=bounds, method="L-BFGS-B")
     return float(res.x[0]), float(res.x[1])
 
 
@@ -389,15 +395,18 @@ def apply_temporal_filter(coords: list[tuple[float, float]], mode: str) -> list[
 # ---------------------------------------------------------------------------
 # Main Experiment Pipeline
 # ---------------------------------------------------------------------------
-def load_csv(path: Path) -> list[dict[str, str]]:
+def load_csv(path: Path, filter_epc: str | None = None) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.DictReader(f))
+    if filter_epc is not None:
+        rows = [r for r in rows if r.get("epc", "").strip() == filter_epc]
+    return rows
 
 
 def write_csv(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         for r in rows:
             writer.writerow(r)
@@ -426,12 +435,12 @@ def configure_mpl() -> None:
     )
 
 
-def run_all(verify_only: bool = False) -> None:
+def run_all(verify_only: bool = False, audit_reports: bool = False) -> None:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     CHARTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    rows_d1 = load_csv(CSV_DAY1)
-    rows_d2 = load_csv(CSV_DAY2)
+    rows_d1 = load_csv(CSV_DAY1, filter_epc=TAG05_EPC)
+    rows_d2 = load_csv(CSV_DAY2, filter_epc=TAG05_EPC)
 
     # =========================================================================
     # AXIS 1: Pre-Evaluation 1D Calibration & T05 Cross-Day Offset
@@ -517,7 +526,7 @@ def run_all(verify_only: bool = False) -> None:
         p: truncated_mean([float(r["rssi_dbm"]) for r in sub_t05_d2 if int(r["antenna_port"]) == p], 0.20)
         for p in (1, 2, 3)
     }
-    d3d_t05_d2 = math.hypot(math.hypot(2.20 - 0.70, 4.80 - 3.30), DH_DAY2)  # 2.4375 m
+    d3d_t05_d2 = math.hypot(math.hypot(2.20 - 0.70, 4.80 - 3.30), DH_DAY2)  # 2.4372 m
 
     def reanchor_t05(n_by_port: dict[int, float]) -> dict[int, tuple[float, float]]:
         return {p: (t05_d2[p] + 10.0 * n_by_port[p] * math.log10(d3d_t05_d2), n_by_port[p]) for p in (1, 2, 3)}
@@ -735,7 +744,7 @@ def run_all(verify_only: bool = False) -> None:
                     raw_seq_by_pt[name] = seq
 
                 for tf in temp_filters:
-                    sx_l, sy_l, sxy_l, mae_l, rmse_l = [], [], [], [], []
+                    sx_l, sy_l, sxy_l, mae_l, pt_mse_l, pt_rmse_l, all_es = [], [], [], [], [], [], []
                     for name, gt, _, _, _ in U_GRID:
                         filt = apply_temporal_filter(raw_seq_by_pt[name], tf)
                         if len(filt) >= 2:
@@ -748,7 +757,10 @@ def run_all(verify_only: bool = False) -> None:
                             sxy_l.append(math.hypot(sx, sy))
                             es = np.hypot(xs - gt[0], ys - gt[1])
                             mae_l.append(float(np.mean(es)))
-                            rmse_l.append(float(np.sqrt(np.mean(es**2))))
+                            mse_pt = float(np.mean(es**2))
+                            pt_mse_l.append(mse_pt)
+                            pt_rmse_l.append(math.sqrt(mse_pt))
+                            all_es.extend(es.tolist())
                     win_csv_rows.append(
                         {
                             "cal_id": cal_id,
@@ -768,7 +780,9 @@ def run_all(verify_only: bool = False) -> None:
                             "mean_sy_m": f"{float(np.mean(sy_l)):.4f}",
                             "mean_sxy_m": f"{float(np.mean(sxy_l)):.4f}",
                             "mean_win_mae_m": f"{float(np.mean(mae_l)):.4f}",
-                            "mean_win_rmse_m": f"{float(np.mean(rmse_l)):.4f}",
+                            "win_rmse_m": f"{math.sqrt(float(np.mean(pt_mse_l))):.4f}",
+                            "pooled_win_rmse_m": f"{math.sqrt(float(np.mean(np.square(all_es)))):.4f}",
+                            "mean_pt_rmse_m": f"{float(np.mean(pt_rmse_l)):.4f}",
                         }
                     )
 
@@ -792,7 +806,9 @@ def run_all(verify_only: bool = False) -> None:
             "mean_sy_m",
             "mean_sxy_m",
             "mean_win_mae_m",
-            "mean_win_rmse_m",
+            "win_rmse_m",
+            "pooled_win_rmse_m",
+            "mean_pt_rmse_m",
         ],
         win_csv_rows,
     )
@@ -805,12 +821,12 @@ def run_all(verify_only: bool = False) -> None:
     phase_methods = ["MODPI_COH", "MODPI_WCOH", "UNWRAP_OLS"]
     cable_offsets = {}
     for pm in phase_methods:
-        off_p1 = estimate_fd_pdoa([r for r in sub_t05_d2 if int(r["antenna_port"]) == 1], 14.0, 21.0, pm)["d_tot"] - d3d_t05_d2
-        off_p2 = estimate_fd_pdoa([r for r in sub_t05_d2 if int(r["antenna_port"]) == 2], 10.0, 17.0, pm)["d_tot"] - d3d_t05_d2
+        off_p1 = estimate_fd_pdoa([r for r in sub_t05_d2 if int(r["antenna_port"]) == 1], *d_bounds_port[1], pm)["d_tot"] - d3d_t05_d2
+        off_p2 = estimate_fd_pdoa([r for r in sub_t05_d2 if int(r["antenna_port"]) == 2], *d_bounds_port[2], pm)["d_tot"] - d3d_t05_d2
         p3_offs = []
         for dxy, t0, t1 in A3_DAY2_WINDOWS[:3]:  # 1.00, 1.50, 2.00 m (24-45 FHSS channels)
             sub_a3 = [r for r in rows_d2 if t0 <= r["received_at_wita"][:19] <= t1 and int(r["antenna_port"]) == 3]
-            est = estimate_fd_pdoa(sub_a3, 14.0, 21.0, pm)
+            est = estimate_fd_pdoa(sub_a3, *d_bounds_port[3], pm)
             p3_offs.append(est["d_tot"] - math.hypot(dxy, DH_DAY2))
         off_p3 = float(np.median(p3_offs))
         cable_offsets[pm] = {1: off_p1, 2: off_p2, 3: off_p3}
@@ -959,7 +975,7 @@ def run_all(verify_only: bool = False) -> None:
                     if (parse_ts(r["received_at_wita"]) - dt0).total_seconds() <= dsec
                 ]
                 if not sub_p:
-                    sub_p = u_data[name]["rows"][p][:5]
+                    raise RuntimeError(f"Causal dwell violation: no reads for {name} P{p} within {dsec}s")
                 rssi = truncated_mean([float(r["rssi_dbm"]) for r in sub_p], 0.20)
                 dxy_r, d3d_r, _ = invert_3d_ldpl(rssi, fb_params[p][0], fb_params[p][1], DH_DAY2)
                 dxy_r_l.append(dxy_r)
@@ -984,6 +1000,49 @@ def run_all(verify_only: bool = False) -> None:
         dwell_mae_rssi.append(float(np.mean(e_rs)))
         dwell_ph_pct.append(100.0 * ph_used / total_p)
 
+    # =========================================================================
+    # Bounding-Box Sensitivity Audit (Safe Box vs Full Bay vs Unbounded BFGS)
+    # =========================================================================
+    def eval_tier2_bounds(bounds_arg, coh_override: float = best_coh) -> dict[str, float]:
+        es = []
+        wall_hits = []
+        for name, gt, _, _, _ in U_GRID:
+            d3d_l, w_l = [], []
+            for p in (1, 2, 3):
+                pd = u_pdoa[best_pm][name][p]
+                dmin, dmax = d_bounds_port[p]
+                rssi = u_data[name]["aggs"]["TM20"][p]
+                _, d3d_rs, _ = invert_3d_ldpl(rssi, fb_params[p][0], fb_params[p][1], DH_DAY2)
+                in_int = not math.isnan(pd["d_tot"]) and (dmin + 0.05 < pd["d_tot"] < dmax - 0.05)
+                if pd["bw_mhz"] >= best_bw and pd["coh"] >= coh_override and in_int:
+                    d3d_l.append(max(DH_DAY2, pd["d_tot"] - best_offs[p]))
+                    w_l.append(1.0)
+                else:
+                    d3d_l.append(d3d_rs)
+                    w_l.append(0.25 if best_wm == "PH1_RS025" else 0.50)
+            xh, yh = solve_3d_nls_bounded(d3d_l, weights=w_l, delta_h=DH_DAY2, bounds=bounds_arg)
+            es.append(math.hypot(xh - gt[0], yh - gt[1]))
+            if bounds_arg is not None and (
+                abs(xh - bounds_arg[0][0]) < 1e-3
+                or abs(xh - bounds_arg[0][1]) < 1e-3
+                or abs(yh - bounds_arg[1][0]) < 1e-3
+                or abs(yh - bounds_arg[1][1]) < 1e-3
+            ):
+                wall_hits.append(name)
+        arr = np.asarray(es, dtype=float)
+        return {
+            "mae": float(np.mean(arr)),
+            "rmse": float(np.sqrt(np.mean(arr**2))),
+            "max": float(np.max(arr)),
+            "sub1m": int(np.sum(arr < 1.0)),
+            "wall_hits": wall_hits,
+        }
+
+    sens_safe = eval_tier2_bounds(OBS_BOUNDS, coh_override=0.50)
+    sens_full_bay = eval_tier2_bounds(FULL_BAY_BOUNDS, coh_override=0.50)
+    sens_unbounded = eval_tier2_bounds(None, coh_override=0.50)
+    sens_full_bay_c65 = eval_tier2_bounds(FULL_BAY_BOUNDS, coh_override=0.65)
+
     # Print verification summary
     base_a2_rec = next(r for r in t1_rows if r["cal_id"] == "BASE_A2CAL_H1" and r["agg_id"] == "TM20" and r["solver_id"] == "LLS_2D")
     base_pa_rec = next(r for r in t1_rows if r["cal_id"] == "BASE_PERANC_MIX" and r["agg_id"] == "TM20" and r["solver_id"] == "LLS_2D")
@@ -1003,8 +1062,22 @@ def run_all(verify_only: bool = False) -> None:
     print(f"Tier 1 Window combos       : {len(win_csv_rows)}")
     print(f"Tier 2 Hybrid combos       : {len(t2_rows)}")
     print(f"  Best Tier 2 Hybrid       : {best_t2['phase_method']} + {best_t2['rssi_fallback']} + BW>={best_t2['bw_thr_mhz']} + coh>={best_t2['coh_thr']} + {best_t2['weight_mode']} + {best_t2['solver_id']}")
-    print(f"    -> MAE={best_t2['mae_m']} m | RMSE={best_t2['rmse_m']} m | max={best_t2['max_err_m']} m | <1m={best_t2['sub1m_count']}/9")
+    print(f"    -> SAFE_BOX (3x3m)     : MAE={sens_safe['mae']:.4f} m | RMSE={sens_safe['rmse']:.4f} m | max={sens_safe['max']:.4f} m | <1m={sens_safe['sub1m']}/9 | wall_hits={sens_safe['wall_hits']}")
+    print(f"    -> FULL_BAY (13x7m)    : MAE={sens_full_bay['mae']:.4f} m | RMSE={sens_full_bay['rmse']:.4f} m | max={sens_full_bay['max']:.4f} m | <1m={sens_full_bay['sub1m']}/9 | wall_hits={sens_full_bay['wall_hits']}")
+    print(f"    -> UNBOUNDED (BFGS)    : MAE={sens_unbounded['mae']:.4f} m | RMSE={sens_unbounded['rmse']:.4f} m | max={sens_unbounded['max']:.4f} m | <1m={sens_unbounded['sub1m']}/9")
+    print(f"    -> FULL_BAY (coh>=0.65): MAE={sens_full_bay_c65['mae']:.4f} m | RMSE={sens_full_bay_c65['rmse']:.4f} m | max={sens_full_bay_c65['max']:.4f} m | <1m={sens_full_bay_c65['sub1m']}/9")
     print("  Dwell curve (Hybrid MAE) :", [(lbl, round(m, 3), f"{pct:.0f}% ph") for lbl, m, pct in zip(dwell_labels, dwell_mae_hyb, dwell_ph_pct)])
+
+    if audit_reports:
+        run_report_audit(
+            cal_csv_rows=cal_csv_rows,
+            t1_rows=t1_rows,
+            win_csv_rows=win_csv_rows,
+            t2_rows=t2_rows,
+            sens_full_bay=sens_full_bay,
+            sens_full_bay_c65=sens_full_bay_c65,
+            dwell_mae_hyb=dwell_mae_hyb,
+        )
 
     if verify_only:
         return
@@ -1214,7 +1287,16 @@ def run_all(verify_only: bool = False) -> None:
             ax.scatter([gx], [gy], s=48, facecolor="white", edgecolor="#212529", lw=1.5, zorder=7)
             ax.scatter([xh], [yh], s=52, color=col, zorder=8)
             ax.annotate("", xy=(xh, yh), xytext=(gx, gy), arrowprops=dict(arrowstyle="->", color=col, lw=1.3, alpha=0.85))
-            ax.text(gx + 0.06, gy + 0.08, name, fontsize=7.6, fontweight="bold", color="#212529")
+            ax.text(
+                gx + 0.07,
+                gy + 0.09,
+                name,
+                fontsize=7.6,
+                fontweight="bold",
+                color="#212529",
+                zorder=9,
+                bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.78),
+            )
         ax.set_xlim(0.35, 4.10)
         ax.set_ylim(2.95, 6.70)
         ax.set_aspect("equal")
@@ -1223,10 +1305,12 @@ def run_all(verify_only: bool = False) -> None:
     axes[0].set_ylabel("Y (m)")
     legend_handles = [
         plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="white", markeredgecolor="#212529", markeredgewidth=1.5, markersize=7, label="Ground Truth (U01–U09)"),
-        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#1b7f3b", markersize=7, label="Estimasi Koordinat"),
+        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#c1121f", markersize=7, label="Est. Baseline"),
+        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#0077b6", markersize=7, label="Est. Tingkat 1"),
+        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#1b7f3b", markersize=7, label="Est. Tingkat 2"),
         plt.Line2D([0], [0], marker="^", color="w", markerfacecolor="#212529", markersize=8, label="Antena Ant-RC05 (A1–A3)"),
     ]
-    fig.legend(handles=legend_handles, loc="lower center", ncol=3, frameon=True, bbox_to_anchor=(0.5, 0.01))
+    fig.legend(handles=legend_handles, loc="lower center", ncol=5, fontsize=8.3, frameon=True, bbox_to_anchor=(0.5, 0.01))
     fig.tight_layout(rect=(0, 0.13, 1, 0.96))
     fig.savefig(CHARTS_DIR / "04_tier2_hybrid_before_after_2d_map.png", dpi=DPI)
     plt.close(fig)
@@ -1246,7 +1330,18 @@ def run_all(verify_only: bool = False) -> None:
     ax1.bar(xp + wb, e_t2_arr, wb, color="#1b7f3b", alpha=0.92, label=f"Tingkat 2: Hybrid LDPL+FD-PDoA (MAE {fmt_id(float(best_t2['mae_m']),3)} m)")
     ax1.axhline(1.0, color="#495057", ls=":", lw=1.3, label="Batas Sub-Meter (1,00 m)")
     for i in range(len(pts)):
-        ax1.text(xp[i] + wb, e_t2_arr[i] + 0.04, fmt_id(e_t2_arr[i], 2), ha="center", va="bottom", fontsize=7.4, fontweight="bold", color="#1b7f3b")
+        ax1.text(
+            xp[i] + wb + 0.02,
+            e_t2_arr[i] + 0.045,
+            fmt_id(e_t2_arr[i], 2),
+            ha="center",
+            va="bottom",
+            fontsize=6.9,
+            fontweight="bold",
+            color="#1b7f3b",
+            zorder=9,
+            bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.88),
+        )
     ax1.set_xticks(xp)
     ax1.set_xticklabels(pts)
     ax1.set_ylim(0, 2.65)
@@ -1276,12 +1371,22 @@ def run_all(verify_only: bool = False) -> None:
     # -------------------------------------------------------------------------
     # Chart 06: Grand Summary Comparison (Accuracy, Max Error & Precision)
     # -------------------------------------------------------------------------
-    best_t2_strict = next(r for r in t2_rows if float(r["bw_thr_mhz"]) >= 10.0)
+    best_t1_drss_tm20 = lookup_t1[("FS_BACKSCAT_G4_T05H2", "TM20", "DRSS_ML_BOUNDED")]
+    best_t2_strict = next(
+        r
+        for r in t2_rows
+        if r["phase_method"] == "MODPI_COH"
+        and r["rssi_fallback"] == "PERANC_UNCENS_T05H2"
+        and float(r["bw_thr_mhz"]) >= 10.0
+        and float(r["coh_thr"]) == 0.50
+        and r["weight_mode"] == "PH1_RS05"
+        and r["solver_id"] == "NLS_3D_BOUNDED"
+    )
     grand_items = [
         ("Baseline\nPer-Jangkar\n(Mix H1/H2)", float(base_pa_rec["mae_m"]), float(base_pa_rec["rmse_m"]), float(base_pa_rec["max_err_m"]), "#adb5bd"),
         ("Baseline\nA2Cal\n(LLS 2D)", float(base_a2_rec["mae_m"]), float(base_a2_rec["rmse_m"]), float(base_a2_rec["max_err_m"]), "#c1121f"),
         ("Tingkat 1\nPer-Jangkar T05\n(LLS 2D)", float(best_t1_emp_lls["mae_m"]), float(best_t1_emp_lls["rmse_m"]), float(best_t1_emp_lls["max_err_m"]), "#0077b6"),
-        ("Tingkat 1\nBackscatter T05\n(3D-NLS)", float(lookup_t1[("FS_BACKSCAT_G4_T05H2", "TM20", "NLS_3D_BOUNDED")]["mae_m"]), float(lookup_t1[("FS_BACKSCAT_G4_T05H2", "TM20", "NLS_3D_BOUNDED")]["rmse_m"]), float(lookup_t1[("FS_BACKSCAT_G4_T05H2", "TM20", "NLS_3D_BOUNDED")]["max_err_m"]), "#7b2cbf"),
+        ("Tingkat 1\nBackscatter T05\n(DRSS-ML)", float(best_t1_drss_tm20["mae_m"]), float(best_t1_drss_tm20["rmse_m"]), float(best_t1_drss_tm20["max_err_m"]), "#7b2cbf"),
         (f"Tingkat 2\nHybrid Ketat\n(BW≥{fmt_id(float(best_t2_strict['bw_thr_mhz']),0)} MHz)", float(best_t2_strict["mae_m"]), float(best_t2_strict["rmse_m"]), float(best_t2_strict["max_err_m"]), "#2a9d8f"),
         (f"Tingkat 2\nHybrid Optimal\n(BW≥{fmt_id(float(best_t2['bw_thr_mhz']),0)} MHz)", float(best_t2["mae_m"]), float(best_t2["rmse_m"]), float(best_t2["max_err_m"]), "#1b7f3b"),
     ]
@@ -1311,11 +1416,139 @@ def run_all(verify_only: bool = False) -> None:
     print("Generated 4 result CSVs and 6 PNG charts cleanly.")
 
 
+def run_report_audit(
+    cal_csv_rows: list[dict],
+    t1_rows: list[dict],
+    win_csv_rows: list[dict],
+    t2_rows: list[dict],
+    sens_full_bay: dict[str, float],
+    sens_full_bay_c65: dict[str, float],
+    dwell_mae_hyb: list[float],
+) -> None:
+    """Programmatically verify that Markdown tables match generated CSV matrices with 0 drift."""
+    readme = (OPT_ROOT / "README.md").read_text(encoding="utf-8")
+    r1 = (OPT_ROOT / "reports" / "01-tier1-ldpl-rssi-optimization.md").read_text(encoding="utf-8")
+    r2 = (OPT_ROOT / "reports" / "02-tier2-hybrid-ldpl-fdpdoa.md").read_text(encoding="utf-8")
+    r3 = (OPT_ROOT / "reports" / "03-leaderboard-and-recommendations.md").read_text(encoding="utf-8")
+
+    failures: list[str] = []
+
+    def expect(doc_name: str, text: str, token: str) -> None:
+        if token not in text:
+            failures.append(f"[{doc_name}] missing exact token: {token}")
+
+    # 1. Verify all 10 1D calibration rows appear accurately in Report 01
+    for r in cal_csv_rows:
+        expect("01-tier1", r1, f"`{r['cal_id']}`")
+        expect("01-tier1", r1, f"`{fmt_id(float(r['rssi0_dbm']), 2)}`")
+        expect("01-tier1", r1, f"`{fmt_id(float(r['n_exp']), 3)}`")
+        expect("01-tier1", r1, f"`{fmt_id(float(r['r2']), 4)}`")
+        expect("01-tier1", r1, f"`{fmt_id(float(r['rmse_db']), 3)}`")
+
+    # 2. Verify key Tier 1 rows in Report 01 and README
+    lut1 = {(r["cal_id"], r["agg_id"], r["solver_id"]): r for r in t1_rows}
+    for k in [
+        ("BASE_PERANC_MIX", "TM20", "LLS_2D"),
+        ("BASE_A2CAL_H1", "TM20", "LLS_2D"),
+        ("PERANC_UNCENS_T05H2", "TM20", "LLS_2D"),
+        ("PERANC_UNCENS_T05H2", "TM20", "DRSS_ML_BOUNDED"),
+        ("A2_5PT_H1", "TM20", "NLS_3D_BOUNDED"),
+        ("PERANC_UNCENS_T05H2", "CH_P75_ENV", "LLS_2D"),
+        ("FS_1WAY_N2_T05H2", "TM20", "DRSS_ML_BOUNDED"),
+        ("FS_BACKSCAT_G4_T05H2", "TM20", "DRSS_ML_BOUNDED"),
+        ("FS_BACKSCAT_G4_T05H2", "RAW_MEAN", "DRSS_ML_BOUNDED"),
+    ]:
+        rec = lut1[k]
+        expect("01-tier1", r1, f"`{fmt_id(float(rec['mae_m']), 3)}`")
+        expect("01-tier1", r1, f"`{fmt_id(float(rec['rmse_m']), 3)}`")
+        expect("01-tier1", r1, f"`{fmt_id(float(rec['max_err_m']), 3)}`")
+
+    pa_t05 = lut1[("PERANC_UNCENS_T05H2", "TM20", "LLS_2D")]
+    pa_sub1 = sum(1 for n, *_ in U_GRID if float(pa_t05[f"e_{n}"]) < 1.0)
+    expect("README", readme, f"`{pa_sub1} / 9`")
+    expect("03-leaderboard", r3, f"`{pa_sub1}/9 < 1 m`")
+
+    # Verify CH_P75_ENV I/B/O explicitly
+    p75 = lut1[("PERANC_UNCENS_T05H2", "CH_P75_ENV", "LLS_2D")]
+    expect(
+        "01-tier1",
+        r1,
+        f"`{fmt_id(float(p75['inside_mae_m']), 3)} / {fmt_id(float(p75['boundary_mae_m']), 3)} / {fmt_id(float(p75['outside_mae_m']), 3)}`",
+    )
+
+    # 3. Verify true equal-point-weight sliding-window RMSE across README, Report 01, Report 03
+    lut3 = {(r["cal_id"], r["solver_id"], float(r["win_sec"]), int(r["m_min"]), r["temporal_filter"]): r for r in win_csv_rows}
+    w_a2 = lut3[("A2_5PT_T05H2", "NLS_3D_BOUNDED", 3.0, 5, "KALMAN_1D")]
+    w_fs = lut3[("FS_BACKSCAT_G4_T05H2", "NLS_3D_BOUNDED", 3.0, 3, "KALMAN_1D")]
+    expect("README", readme, f"`{fmt_id(float(w_a2['win_rmse_m']), 3)}`")
+    expect("README", readme, f"`{fmt_id(float(w_fs['win_rmse_m']), 3)}`")
+    expect("03-leaderboard", r3, f"`{fmt_id(float(w_a2['mean_win_mae_m']), 3)} / {fmt_id(float(w_a2['win_rmse_m']), 3)} m`")
+    expect("03-leaderboard", r3, f"`{fmt_id(float(w_fs['mean_win_mae_m']), 3)} / {fmt_id(float(w_fs['win_rmse_m']), 3)} m`")
+    for wk in [
+        ("BASE_A2CAL_H1", "LLS_2D", 2.5, 5, "NONE"),
+        ("A2_5PT_T05H2", "NLS_3D_BOUNDED", 3.0, 5, "KALMAN_1D"),
+        ("FS_BACKSCAT_G4_T05H2", "NLS_3D_BOUNDED", 3.0, 3, "KALMAN_1D"),
+        ("FS_BACKSCAT_G4_T05H2", "NLS_3D_BOUNDED", 5.0, 3, "KALMAN_1D"),
+    ]:
+        wr = lut3[wk]
+        expect("01-tier1", r1, f"`{fmt_id(float(wr['mean_win_mae_m']), 3)} / {fmt_id(float(wr['win_rmse_m']), 3)}`")
+
+    # 4. Verify Tier 2 matrix rows, all 9 per-point errors, and FULL_BAY sensitivity in Report 02
+    base_a2 = lut1[("BASE_A2CAL_H1", "TM20", "LLS_2D")]
+    best_t2 = t2_rows[0]
+    for n, *_ in U_GRID:
+        eb = float(base_a2[f"e_{n}"])
+        e1 = float(pa_t05[f"e_{n}"])
+        e2 = float(best_t2[f"e_{n}"])
+        pct = (e2 - eb) / eb * 100.0
+        pct_s = f"{pct:+.1f}%".replace(".", ",")
+        expect("02-tier2", r2, f"`{fmt_id(eb, 3)}`")
+        expect("02-tier2", r2, f"`{fmt_id(e1, 3)}`")
+        expect("02-tier2", r2, f"`{fmt_id(e2, 3)}`")
+        expect("02-tier2", r2, f"`{pct_s}`")
+
+    unwrap_rec = next(
+        r
+        for r in t2_rows
+        if r["phase_method"] == "UNWRAP_OLS"
+        and r["rssi_fallback"] == "PERANC_UNCENS_T05H2"
+        and r["bw_thr_mhz"] == "8.0"
+        and r["coh_thr"] == "0.50"
+        and r["weight_mode"] == "PH1_RS025"
+        and r["solver_id"] == "NLS_3D_BOUNDED"
+    )
+    expect("02-tier2", r2, f"| `{unwrap_rec['phase_ports_27']}` | `{fmt_id(float(unwrap_rec['mae_m']), 3)}` |")
+
+    strict_a2 = next(
+        r
+        for r in t2_rows
+        if r["phase_method"] == "MODPI_COH"
+        and r["rssi_fallback"] == "BASE_A2CAL_H1"
+        and r["bw_thr_mhz"] == "10.0"
+        and r["coh_thr"] == "0.50"
+        and r["weight_mode"] == "CONT_BW_COH2"
+        and r["solver_id"] == "NLS_3D_BOUNDED"
+    )
+    expect("02-tier2", r2, f"`{fmt_id(float(strict_a2['mae_m']), 3)}`")
+    expect("02-tier2", r2, f"`{fmt_id(float(strict_a2['rmse_m']), 3)}`")
+    expect("02-tier2", r2, f"`MAE = {fmt_id(sens_full_bay['mae'], 3)} m`")
+    expect("02-tier2", r2, f"`RMSE = {fmt_id(sens_full_bay['rmse'], 3)} m`")
+    expect("02-tier2", r2, f"`{fmt_id(sens_full_bay_c65['mae'], 3)} m`")
+    expect("02-tier2", r2, f"`MAE = {fmt_id(dwell_mae_hyb[0], 3)} m`")
+    expect("02-tier2", r2, f"`MAE = {fmt_id(dwell_mae_hyb[5], 3)} m`")
+    expect("02-tier2", r2, f"`MAE = {fmt_id(dwell_mae_hyb[6], 3)} m`")
+
+    if failures:
+        raise AssertionError("REPORT AUDIT FAILED:\n  - " + "\n  - ".join(failures))
+    print("REPORT AUDIT PASSED: 0 numeric mismatches across README.md and reports/01..03.")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run offline deterministic optimization benchmark on Setup v2 CSVs.")
     parser.add_argument("--verify-stats", action="store_true", help="Print verified stats without rewriting PNG charts.")
+    parser.add_argument("--audit-reports", action="store_true", help="Assert Markdown reports match generated CSVs verbatim.")
     args = parser.parse_args()
-    run_all(verify_only=args.verify_stats)
+    run_all(verify_only=args.verify_stats, audit_reports=args.audit_reports)
     return 0
 
 
