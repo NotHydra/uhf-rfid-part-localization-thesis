@@ -57,7 +57,7 @@ Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documen
   <external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \
     <repo-root>/field-documentation/optimization-experiments/scripts/run_raw_ldpl_calibration_ablation.py --verify-stats --audit-reports
   ```
-- [`scripts/run_pak_adi_raw_ldpl_lls_experiment.py`](scripts/run_pak_adi_raw_ldpl_lls_experiment.py) — skrip verifikasi pra-Bab IV Pak Adi khusus **`LLS_2D` kanonis** (`72` model 1D logaritmik vs. polinomial & $d_{3\text{D}}$/$d_{xy}$ + kontrol `60 dtk`, `40` *settled* termasuk `PERANC_ALL_RAW`, `64` *sliding-window*, 3 CSV `09–11`, 3 grafik `11–13`, `--audit-reports`):
+- [`scripts/run_pak_adi_raw_ldpl_lls_experiment.py`](scripts/run_pak_adi_raw_ldpl_lls_experiment.py) — skrip verifikasi pra-Bab IV Pak Adi khusus **`LLS_2D` kanonis** (`72` model 1D logaritmik vs. polinomial & $d_{3\text{D}}$/$d_{xy}$ + kontrol `60 dtk`, `40` *settled* termasuk `PERANC_ALL_RAW`, `64` *sliding-window*, 3 CSV `09–11`, 4 grafik `11–14`, `--audit-reports`):
   ```bash
   <external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \
     <repo-root>/field-documentation/optimization-experiments/scripts/run_pak_adi_raw_ldpl_lls_experiment.py --verify-stats --audit-reports
@@ -91,6 +91,7 @@ Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documen
 - [`charts/11_pak_adi_1d_all_points_raw_scatter_log_vs_poly.png`](charts/11_pak_adi_1d_all_points_raw_scatter_log_vs_poly.png) — Grid `2×3` seluruh awan *scatter* RSSI mentah + *error bar* (`mean ± 1 SD`) + persamaan eksplisit `RAW_POOLED_LDPL` vs. diagnostik `POLY_DEG2`/`POLY_DEG3` untuk cakupan nol-eksklusi (`A1_11PT`, `A2_6PT`, `A3_6PT_FULL`) dan zona bersih.
 - [`charts/12_pak_adi_1d_d3d_vs_dxy_and_equal_dwell_audit.png`](charts/12_pak_adi_1d_d3d_vs_dxy_and_equal_dwell_audit.png) — Audit sensitivitas 1D: jarak miring kanonis $d_{3\text{D}}$ vs. $d_{xy}$ serta kontrol durasi diam seragam `60 dtk` (`RAW_POOLED_EQ60S`) untuk bobot sampel `A1`.
 - [`charts/13_pak_adi_2d_lls_before_after_vector_maps_and_per_point.png`](charts/13_pak_adi_2d_lls_before_after_vector_maps_and_per_point.png) — Peta vektor galat 2D berdampingan & grafik batang per-titik `U01–U09` khusus **`LLS_2D` kanonis** (`PERANC_MIX` baseline vs. nol-eksklusi `PERANC_ALL_RAW` vs. `A2CAL_6PT_H1` & `PERANC_UNCENS_T05H2 RAW_POOLED_EQ60S`).
+- [`charts/14_pak_adi_1d_pure_raw_scatter_ldpl_curve.png`](charts/14_pak_adi_1d_pure_raw_scatter_ldpl_curve.png) — Tampilan bersih 1D LDPL pada sumbu jarak titik kalibrasi lantai $d_{xy}$ (`1,00–3,50 m`) dengan model kanonis 3D-LDPL ($d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$): **murni awan *scatter* seluruh sampel RSSI mentah valid** (tanpa titik rata-rata, tanpa *error bar*, tanpa *overlay* `TM20`/polinomial) + **1 kurva `RAW_POOLED_LDPL`** + persamaan eksplisit & $R^2_{\text{smp}}$.
 
 ---
 

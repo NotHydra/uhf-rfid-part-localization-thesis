@@ -17,6 +17,10 @@ Seluruh `72` model 1D dihitung pada dataset imutabel Setup v2 (`TAG #05`) tanpa 
 | **`A3_6PT_FULL`** *(Nol Eksklusi)* | `3.187` | $\text{RSSI}(d) = -72{,}49 - 3{,}97\log_{10}(d)$ | `0,397` | `0,437` | **`0,1265`** | `0,1221` | `1,39` | **`0,7492`** | **`0,7510`** | **`TIDAK / TIDAK`** |
 | **`A3_4PT_NEAR`** (`1,00–2,50 m`) | `2.117` | $\text{RSSI}(d) = -68{,}82 - 17{,}21\log_{10}(d)$ | **`1,721`** | **`1,764`** | **`0,8553`** | **`0,9659`** | **`0,67`** | `0,8637` | `0,8848` | `YA / YA` |
 
+![Model 1D LDPL Murni dari Seluruh Sampel RSSI Mentah Tanpa Rata-Rata dan Tanpa Pre-Processing](../charts/14_pak_adi_1d_pure_raw_scatter_ldpl_curve.png)
+
+*Catatan tampilan*: Grafik di atas menampilkan versi bersih pada sumbu jarak titik kalibrasi lantai $d_{xy}$ (`1,00–3,50 m`) dengan kurva kanonis 3D-LDPL ($d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$; **murni awan *scatter* sampel mentah valid + 1 kurva `RAW_POOLED_LDPL` + persamaan & $R^2$**, tanpa titik rata-rata, tanpa *error bar*, dan tanpa garis pembanding), sedangkan grafik komparatif berikut memetakan terhadap $d_{3\text{D}}$ serta menambahkan lapisan diagnostik `TM20`, polinomial Deg-2/3, dan *mean ± 1 SD*:
+
 ![Verifikasi 1D Pak Adi Kurva Logaritmik LDPL vs Diagnostik Polinomial pada Awan Sampel RSSI Mentah](../charts/11_pak_adi_1d_all_points_raw_scatter_log_vs_poly.png)
 
 **Pembuktian kuantitatif hipotesis polinomial Pak Adi (`00:34:13–00:35:45`):**

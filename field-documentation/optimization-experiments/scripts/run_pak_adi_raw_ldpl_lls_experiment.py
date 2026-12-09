@@ -20,6 +20,7 @@ Outputs:
   - charts/11_pak_adi_1d_all_points_raw_scatter_log_vs_poly.png
   - charts/12_pak_adi_1d_d3d_vs_dxy_and_equal_dwell_audit.png
   - charts/13_pak_adi_2d_lls_before_after_vector_maps_and_per_point.png
+  - charts/14_pak_adi_1d_pure_raw_scatter_ldpl_curve.png
 
 Dependencies: Python stdlib + numpy + matplotlib (zero pandas, zero scipy, zero ML, zero leakage).
 """
@@ -38,7 +39,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.ticker import FuncFormatter
+from matplotlib.ticker import FuncFormatter, MultipleLocator
 import numpy as np
 
 # ---------------------------------------------------------------------------
@@ -864,6 +865,7 @@ def generate_charts(
         ax.set_xlabel("Jarak Miring 3D, $d_{3\\mathrm{D}}$ (m)")
         ax.set_ylabel("RSSI (dBm)")
         ax.xaxis.set_major_formatter(comma_axis(1))
+        ax.yaxis.set_major_locator(MultipleLocator(2))
         ax.yaxis.set_major_formatter(comma_axis(0))
         y_lo = min(float(np.min(np.concatenate(ys_sc))) - 3.8, -84.8)
         y_hi = float(np.max(np.concatenate(ys_sc))) + 1.4
@@ -1195,7 +1197,122 @@ def generate_charts(
     fig.subplots_adjust(left=0.055, right=0.985, top=0.862, bottom=0.058)
     fig.savefig(CHARTS_DIR / "13_pak_adi_2d_lls_before_after_vector_maps_and_per_point.png", dpi=DPI)
     plt.close(fig)
-    print("Generated charts 11, 12, 13 cleanly.")
+
+    # -----------------------------------------------------------------------
+    # Chart 14: Clean Pure Raw Scatter + Single LDPL Curve
+    #           (Zero Mean Dots, Zero Error Bars, Zero TM20/Poly Overlays)
+    # -----------------------------------------------------------------------
+    grid_order_clean = [
+        ("A1_11PT", "A1 (Port 1) — Semua 11 Titik (1,00–3,50 m)"),
+        ("A2_6PT", "A2 (Port 2) — Semua 6 Titik (1,00–3,00 m)"),
+        ("A3_6PT_FULL", "A3 (Port 3) — Semua 6 Titik (1,00–3,50 m)"),
+        ("A1_10PT_UNCENS", "A1 (Port 1) — 10 Titik Uncensored (1,00–3,25 m)"),
+        ("A2_5PT_UNCENS", "A2 (Port 2) — 5 Titik Uncensored (1,00–2,75 m)"),
+        ("A3_4PT_NEAR", "A3 (Port 3) — 4 Titik Zona Dekat (1,00–2,50 m)"),
+    ]
+    rng_clean = np.random.default_rng(101)
+    fig, axes = plt.subplots(2, 3, figsize=(16.5, 9.6), dpi=DPI)
+    for ax, (sid, panel_title) in zip(axes.flat, grid_order_clean):
+        _, _, _, dh, dxy_s, full_s, _ = scope_by_id[sid]
+        dxy_pts = np.asarray(dxy_s, dtype=float)
+        rp = fit_cache[(sid, "d_3D")]["RAW_POOLED_LDPL"]
+
+        ax.set_facecolor("#ffffff")
+        ax.grid(True, color="#cbd5e1", alpha=0.45, linestyle="--", linewidth=0.7)
+
+        xs_sc, ys_sc = [], []
+        for dx_val, arr in zip(dxy_pts, full_s):
+            jit = rng_clean.uniform(-0.018, 0.018, size=len(arr))
+            xs_sc.append(np.full(len(arr), dx_val) + jit)
+            ys_sc.append(arr)
+        all_y = np.concatenate(ys_sc)
+
+        ax.scatter(
+            np.concatenate(xs_sc),
+            all_y,
+            s=11,
+            alpha=0.22,
+            color="#2563eb",
+            edgecolors="none",
+            label="Sampel RSSI mentah valid (individu, tanpa rata-rata)",
+            zorder=2,
+        )
+
+        dxy_grid = np.linspace(float(dxy_pts[0]) - 0.08, float(dxy_pts[-1]) + 0.08, 240)
+        d3d_grid = np.sqrt(dxy_grid**2 + dh**2)
+        y_rp = rp["rssi0"] - 10.0 * rp["n_exp"] * np.log10(d3d_grid)
+        ax.plot(
+            dxy_grid,
+            y_rp,
+            color="#dc2626",
+            lw=2.6,
+            label="Kurva Kanonis 3D-LDPL (OLS seluruh sampel mentah, $d_{3\\mathrm{D}} = \\sqrt{d_{xy}^2 + \\Delta h^2}$)",
+            zorder=4,
+        )
+
+        n_smp_id = f"{rp['n_eval_samples']:,}".replace(",", ".")
+        eq_box = (
+            f"3D-LDPL (N = {n_smp_id} sampel; Δh = {fmt_id(dh, 2)} m)\n"
+            + f"RSSI(d₃D) = {fmt_id(rp['rssi0'], 2)} − {fmt_id(10.0 * rp['n_exp'], 2)}·log₁₀(d₃D)\n"
+            + f"n = {fmt_id(rp['n_exp'], 3)}  |  R²(sampel) = {fmt_id(rp['r2_sample_raw'], 3)}  |  σ = {fmt_id(rp['rmse_sample_db'], 2)} dB"
+        )
+        ax.text(
+            0.03,
+            0.035,
+            eq_box,
+            transform=ax.transAxes,
+            fontsize=7.5,
+            va="bottom",
+            ha="left",
+            family="DejaVu Sans",
+            bbox=dict(boxstyle="round,pad=0.38", facecolor="#ffffff", edgecolor="#94a3b8", alpha=0.95),
+            zorder=6,
+        )
+        ax.set_title(panel_title, pad=6)
+        ax.set_xlabel("Jarak Titik Kalibrasi Horizontal, $d_{xy}$ (m)")
+        ax.set_ylabel("RSSI (dBm)")
+        ax.set_xticks(dxy_pts)
+        ax.set_xticklabels([fmt_id(v, 2) for v in dxy_pts], fontsize=7.3 if len(dxy_pts) >= 10 else 8.1)
+        ax.set_xlim(float(dxy_pts[0]) - 0.14, float(dxy_pts[-1]) + 0.14)
+        ax.yaxis.set_major_locator(MultipleLocator(2))
+        ax.yaxis.set_major_formatter(comma_axis(0))
+        y_lo = min(float(np.min(all_y)) - 3.6, -84.5)
+        y_hi = float(np.max(all_y)) + 1.4
+        ax.set_ylim(y_lo, y_hi)
+
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.956),
+        ncol=2,
+        frameon=True,
+        facecolor="#f8fafc",
+        edgecolor="#cbd5e1",
+        fontsize=8.5,
+        markerscale=1.4,
+    )
+    fig.suptitle(
+        "Model 1D LDPL Murni dari Seluruh Sampel RSSI Mentah (Tanpa Rata-Rata & Tanpa Pre-Processing)",
+        fontsize=12.4,
+        fontweight="bold",
+        y=0.988,
+    )
+    fig.text(
+        0.5,
+        0.008,
+        "Catatan: Sumbu-X menampilkan jarak titik kalibrasi di lantai ($d_{xy}$), sedangkan kurva merah menggunakan model kanonis 3D-LDPL ($d_{3\\mathrm{D}} = \\sqrt{d_{xy}^2 + \\Delta h^2}$); jitter ±0,018 m hanya untuk keterbacaan densitas.",
+        ha="center",
+        va="bottom",
+        fontsize=7.9,
+        color="#475569",
+        style="italic",
+    )
+    fig.tight_layout(rect=(0.0, 0.025, 1.0, 0.922))
+    fig.savefig(CHARTS_DIR / "14_pak_adi_1d_pure_raw_scatter_ldpl_curve.png", dpi=DPI)
+    plt.close(fig)
+    print("Generated charts 11, 12, 13, 14 cleanly.")
 
 
 # ---------------------------------------------------------------------------
@@ -1274,6 +1391,8 @@ def audit_markdown_reports(
     require_token(text_rm, "README.md", "11_pak_adi_1d_all_points_raw_scatter_log_vs_poly.png", "Chart 11 link")
     require_token(text_rm, "README.md", "12_pak_adi_1d_d3d_vs_dxy_and_equal_dwell_audit.png", "Chart 12 link")
     require_token(text_rm, "README.md", "13_pak_adi_2d_lls_before_after_vector_maps_and_per_point.png", "Chart 13 link")
+    require_token(text_rm, "README.md", "14_pak_adi_1d_pure_raw_scatter_ldpl_curve.png", "Chart 14 link")
+    require_token(text06, "reports/06", "14_pak_adi_1d_pure_raw_scatter_ldpl_curve.png", "Chart 14 embed")
 
     if mismatches:
         print("PAK-ADI REPORT AUDIT FAILED:")

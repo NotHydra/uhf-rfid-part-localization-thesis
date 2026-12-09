@@ -63,6 +63,6 @@
 
 - [`campaigns/01-baseline-v1/AGENTS.md`](campaigns/01-baseline-v1/AGENTS.md) — `SUPERSEDED / DIAGNOSTIC` baseline campaign (`16–27 Nov 2026`: `L = 3.40 m`, `z_ant = 0.60 m`, `0°` flat, Gen2 S1)
 - [`campaigns/02-revised-v2/AGENTS.md`](campaigns/02-revised-v2/AGENTS.md) — `ACTIVE` thesis campaign (`Dec 2026+`: `L = 3.000 m`, `z_ant = 1.45 m`, `30°` downtilt, `Mode 8 / Miller-8 / S0`, `Stage 1 PASSED`, `Stage 2 Day 1 & Day 2 Archived 4 & 7 Dec`)
-- [`optimization-experiments/AGENTS.md`](optimization-experiments/AGENTS.md) — `DERIVED / OFFLINE LAB` isolated zero-ML, zero-leakage deterministic optimization suite (`1,138` main combinations across Tier 1/2/2B/3 + `144` raw-RSSI calibration ablation + `72` 1D / `104` 2D Pak Adi `LLS_2D` pre-report verification evaluations, `12` CSVs, `6` reports, `13` PNG charts on final Setup v2 CSVs)
+- [`optimization-experiments/AGENTS.md`](optimization-experiments/AGENTS.md) — `DERIVED / OFFLINE LAB` isolated zero-ML, zero-leakage deterministic optimization suite (`1,138` main combinations across Tier 1/2/2B/3 + `144` raw-RSSI calibration ablation + `72` 1D / `104` 2D Pak Adi `LLS_2D` pre-report verification evaluations, `12` CSVs, `6` reports, `14` PNG charts on final Setup v2 CSVs)
 - [`office-experiments/AGENTS.md`](office-experiments/AGENTS.md) — `QUARANTINED (NOT_FOR_THESIS)` office-desk and non-workshop bench diagnostics
 - Subdirectories `briefings/`, `field-instructor-report/`, and `scripts/` are owned directly by this contract.

@@ -12,7 +12,7 @@
 - `scripts/run_pak_adi_raw_ldpl_lls_experiment.py` — isolated pre-report verification runner (`72` 1D logarithmic vs. diagnostic polynomial & `d_3D`/`d_xy` + `60 s` equal-dwell models, `40` strictly canonical `LLS_2D`-only settled evaluations including zero-drop `PERANC_ALL_RAW`, and `64` `LLS_2D` sliding-window evaluations = `104` 2D evaluations) addressing Pak Adi's 9 Dec directives (`DIR-001`, `DIR-002`, `DIR-004` `HOLD`), with automated CSV-to-Markdown report auditing (`--audit-reports`)
 - `results/` — `12` machine-readable benchmark summary CSVs (`01_calibration_1d_matrix.csv`..`05_tier3_joint2d_holography_matrix.csv`, raw-calibration ablation `06..08`, and Pak Adi pre-report `LLS_2D` verification `09_pak_adi_1d_raw_log_vs_poly_and_dxy.csv`..`11_pak_adi_2d_lls_sliding_window_matrix.csv`)
 - `reports/` — `6` concise modular academic Indonesian reports (`01-tier1-ldpl-rssi-optimization.md`..`06-pak-adi-raw-ldpl-lls-verification.md`)
-- `charts/` — `13` publication-grade before-vs-after comparison PNG charts (`01_cal1d_a2_left_censoring_and_t05_offset.png` through `13_pak_adi_2d_lls_before_after_vector_maps_and_per_point.png`)
+- `charts/` — `14` publication-grade before-vs-after comparison PNG charts (`01_cal1d_a2_left_censoring_and_t05_offset.png` through `14_pak_adi_1d_pure_raw_scatter_ldpl_curve.png`)
 
 ## Local Contracts
 
