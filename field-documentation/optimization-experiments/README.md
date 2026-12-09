@@ -1,7 +1,7 @@
 # Eksperimen Optimasi *Offline* Deterministik Lokalisasi UHF RFID
 ### Pengujian Komprehensif `1.002` Kombinasi Tanpa *Machine Learning* & Nol *Data Leakage* pada Dataset Final Setup v2
 
-Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documentation/` untuk mengevaluasi seluruh kombinasi peningkatan akurasi (`MAE`, `RMSE`, `max e_k`), presisi pengulangan ($s_x, s_y, s_{xy}$), serta ketersediaan jendela (`TERKINI %`) secara *offline* menggunakan **dataset mentah imutabel final `campaigns/02-revised-v2/datasets/`** (Hari-1 `4 Des 2026` dan Hari-2 `7 Des 2026`) **tanpa mengubah satu pun berkas kampanye awal, naskah `proposal/`, maupun kode *runtime* `traceability-inference-server`**.
+Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documentation/` untuk mengevaluasi seluruh kombinasi peningkatan akurasi (`MAE`, `RMSE`, `max e_k`), presisi pengulangan ($s_x, s_y, s_{xy}$), serta ketersediaan jendela (`TERKINI %`) secara *offline* menggunakan **dataset mentah imutabel final `campaigns/02-revised-v2/datasets/`** (Hari-1 `4 Des 2026` dan Hari-2 `7 Des 2026`) **tanpa mengubah satu pun berkas kampanye awal, naskah `thesis/manuscript/`, maupun kode *runtime* `traceability-inference-server`**.
 
 > [!IMPORTANT]
 > **Invarian Nol *Data Leakage* & Deterministik Murni**: Seluruh parameter kalibrasi (eksponen $n_i$, $\text{RSSI}_{0,i}$ pra-uji pada `T05_RELOC 13:30:20–13:31:59 WITA`, dan *offset* panjang listrik kabel koaksial untuk `FD-PDoA`) diturunkan **eksklusif dari jendela pra-evaluasi sebelum grid `U01–U09` (`14:33–15:28 WITA`)**. Tidak ada *Machine Learning*, tidak ada *tag referensi* pasif, dan tidak ada data dari `office-experiments/` maupun `01-baseline-v1/datasets/`.

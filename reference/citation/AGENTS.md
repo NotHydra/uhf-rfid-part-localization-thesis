@@ -33,7 +33,7 @@
   1. Create the kebab-case folder in `reference/citation/<citation-key>/`.
   2. Save the source document.
   3. Create the Markdown metadata file.
-  4. Ensure 100% cross-match between in-text citations and `proposal/DAFTAR_PUSTAKA.md`.
+  4. Ensure 100% cross-match between in-text citations and `thesis/manuscript/DAFTAR_PUSTAKA.md`.
 
 ## Verification
 

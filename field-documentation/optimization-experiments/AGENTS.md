@@ -2,7 +2,7 @@
 
 ## Purpose
 
-- Govern the isolated, purely deterministic (zero-ML, zero-reference-tag, zero-data-leakage) offline optimization and ablation benchmark operating strictly read-only on the final immutable Setup v2 datasets (`campaigns/02-revised-v2/datasets/`) to maximize 2D localization accuracy (`MAE`, `RMSE`, `max e_k`), repeatability precision (`s_x, s_y, s_xy`), and sliding-window availability (`TERKINI %`) without modifying `campaigns/02-revised-v2/`, `proposal/`, or `traceability-inference-server`.
+- Govern the isolated, purely deterministic (zero-ML, zero-reference-tag, zero-data-leakage) offline optimization and ablation benchmark operating strictly read-only on the final immutable Setup v2 datasets (`campaigns/02-revised-v2/datasets/`) to maximize 2D localization accuracy (`MAE`, `RMSE`, `max e_k`), repeatability precision (`s_x, s_y, s_xy`), and sliding-window availability (`TERKINI %`) without modifying `campaigns/02-revised-v2/`, `thesis/manuscript/`, or `traceability-inference-server`.
 
 ## Ownership
 
@@ -20,7 +20,7 @@
 - **Deterministic Physics & Scope Guardrails**:
   - Zero Machine Learning models and zero passive RFID reference tags.
   - Clearly separate **Tier 1 (`3D-LDPL` RSSI-Only, canonical `Profile A` alignment)** from **Tier 2 (`Hybrid 3D-LDPL + FD-PDoA` stationary phase-frequency refinement)** so thesis claims remain strictly compliant with advisor guidance.
-  - Do not modify immutable source CSVs under `../campaigns/02-revised-v2/datasets/`, existing `../campaigns/02-revised-v2/` reports/charts, `../../proposal/`, or `traceability-inference-server`.
+  - Do not modify immutable source CSVs under `../campaigns/02-revised-v2/datasets/`, existing `../campaigns/02-revised-v2/` reports/charts, `../../thesis/manuscript/`, or `traceability-inference-server`.
 - **Strict Isolation & Size Discipline**:
   - Inherit [`../AGENTS.md`](../AGENTS.md). Zero links or reads into `../office-experiments/` (`NOT_FOR_THESIS`) or `../campaigns/01-baseline-v1/datasets/`.
   - Keep `AGENTS.md` strictly `< 24,000` bytes and every other `.md` strictly `< 26,624` bytes (`26 KiB`).

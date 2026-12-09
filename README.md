@@ -1,6 +1,6 @@
 # Rancang Bangun Sistem Lokalisasi Part Alat Berat Berbasis UHF RFID Menggunakan Trilaterasi dan Model Log-Distance Path Loss pada Area Pre-Machining PT Komatsu Remanufacturing Asia
 
-> **Proposal Tugas Akhir — Skema Proyek (ITK 2025)**
+> **Tugas Akhir (Proposal & Laporan Akhir) — Skema Proyek (ITK 2025)**
 > **Program Studi Informatika, Jurusan Sains, Teknologi Pangan, dan Kemaritiman (JSTPK)**
 > **Institut Teknologi Kalimantan (ITK)**
 
@@ -22,7 +22,7 @@
 
 ## Ringkasan Eksekutif
 
-Repositori ini memuat naskah **Proposal Tugas Akhir**, pedoman akademik, pustaka referensi ilmiah *Gold Open Access*, serta perangkat verifikasi otomatis untuk perancangan dan pembangunan sistem lokalisasi komponen alat berat (*part*) berbasis **Ultra-High Frequency Radio Frequency Identification (UHF RFID)** di area *Pre-Machining* **PT Komatsu Remanufacturing Asia**.
+Repositori ini memuat naskah **Proposal dan Laporan Tugas Akhir**, pedoman akademik, pustaka referensi ilmiah *Gold Open Access*, serta perangkat verifikasi otomatis untuk perancangan dan pembangunan sistem lokalisasi komponen alat berat (*part*) berbasis **Ultra-High Frequency Radio Frequency Identification (UHF RFID)** di area *Pre-Machining* **PT Komatsu Remanufacturing Asia**.
 
 Sistem mengintegrasikan **1 unit *fixed reader* Chainway URA4** (Android 13) dengan **3 unit antena direksional Ant-RC05** (5 dBi RHCP, kabel koaksial *low-loss* $5\text{ m}$) yang dipasang pada kolom baja struktural sudut barat laut membentuk segitiga sama sisi ($L = 3{,}40\text{ m}$). Alur komputasi spasial mencakup:
 1. **Prapemrosesan Sinyal RSSI**: *Truncated Mean Filtering* dengan pemangkasan 20% ekor bawah dan 20% ekor atas ($\alpha = 0{,}20$) pada jendela waktu geser $\Delta t = 2\text{--}3\text{ s}$ (Tong *et al.*, 2018; Iannizzotto *et al.*, 2022).
@@ -33,19 +33,19 @@ Sistem mengintegrasikan **1 unit *fixed reader* Chainway URA4** (Android 13) den
 
 ## Struktur Direktori & Navigasi Cepat
 
-### 1. Naskah Proposal Modular ([`proposal/`](proposal/AGENTS.md))
-- **Halaman Awal & Indeks**:
-  - [`LEMBAR_PERSETUJUAN.md`](proposal/LEMBAR_PERSETUJUAN.md) | [`KATA_PENGANTAR.md`](proposal/KATA_PENGANTAR.md) | [`ABSTRAK.md`](proposal/ABSTRAK.md) | [`ABSTRACT.md`](proposal/ABSTRACT.md)
-  - [`DAFTAR_ISI.md`](proposal/DAFTAR_ISI.md) | [`DAFTAR_GAMBAR.md`](proposal/DAFTAR_GAMBAR.md) | [`DAFTAR_TABEL.md`](proposal/DAFTAR_TABEL.md) | [`DAFTAR_NOTASI.md`](proposal/DAFTAR_NOTASI.md)
-- **Bab I — Pendahuluan ([`BAB_1.md`](proposal/BAB_1.md))**:
-  - [`1.1_Latar_Belakang.md`](proposal/1.1_Latar_Belakang.md) | [`1.2_Rumusan_Masalah.md`](proposal/1.2_Rumusan_Masalah.md) | [`1.3_Tujuan.md`](proposal/1.3_Tujuan.md) | [`1.4_Batasan_Proyek.md`](proposal/1.4_Batasan_Proyek.md) | [`1.5_Urgensi.md`](proposal/1.5_Urgensi.md) | [`1.6_Relevansi_dengan_Industri_atau_Akademik.md`](proposal/1.6_Relevansi_dengan_Industri_atau_Akademik.md) (`1.6.1`–`1.6.2`) | [`1.7_Kerangka_Penelitian.md`](proposal/1.7_Kerangka_Penelitian.md) | [`1.8_Mitra.md`](proposal/1.8_Mitra.md)
-- **Bab II — Tinjauan Pustaka ([`BAB_2.md`](proposal/BAB_2.md))**:
-  - [`2.1_Penelitian_Terdahulu.md`](proposal/2.1_Penelitian_Terdahulu.md) | [`2.2_Teknologi_UHF_RFID.md`](proposal/2.2_Teknologi_UHF_RFID.md) (`2.2.1`–`2.2.4`) | [`2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md`](proposal/2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md) (`2.3.1`–`2.3.2`) | [`2.4_Objek_dan_Lingkungan_Lokalisasi.md`](proposal/2.4_Objek_dan_Lingkungan_Lokalisasi.md) (`2.4.1`–`2.4.2`) | [`2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md`](proposal/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md) (`2.5.1`–`2.5.5`) | [`2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md`](proposal/2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md) (`2.6.1`–`2.6.3`)
-- **Bab III — Metodologi Penelitian ([`BAB_3.md`](proposal/BAB_3.md))**:
-  - [`3.1_Garis_Besar_Proyek.md`](proposal/3.1_Garis_Besar_Proyek.md) | [`3.2_Diagram_Alir_atau_Flowchart.md`](proposal/3.2_Diagram_Alir_atau_Flowchart.md) | [`3.3_Prosedur.md`](proposal/3.3_Prosedur.md) (`3.3.1`–`3.3.3`) | [`3.4_Desain.md`](proposal/3.4_Desain.md) (`3.4.1`–`3.4.5`) | [`3.5_Sumber_Daya.md`](proposal/3.5_Sumber_Daya.md) (`3.5.1`–`3.5.3`) | [`3.6_Rencana_Jadwal.md`](proposal/3.6_Rencana_Jadwal.md)
-- **Daftar Pustaka & Korespondensi**:
-  - [`DAFTAR_PUSTAKA.md`](proposal/DAFTAR_PUSTAKA.md)
-  - [`proposal/correspondence/DRAFT_EMAIL_PAK_AAN.md`](proposal/correspondence/DRAFT_EMAIL_PAK_AAN.md) | [`proposal/correspondence/DRAFT_EMAIL_PAK_BIMA.md`](proposal/correspondence/DRAFT_EMAIL_PAK_BIMA.md)
+### 1. Naskah Tugas Akhir Modular ([`thesis/`](thesis/AGENTS.md))
+- **Halaman Awal & Indeks (`thesis/manuscript/`)**:
+  - [`LEMBAR_PERSETUJUAN.md`](thesis/manuscript/LEMBAR_PERSETUJUAN.md) | [`KATA_PENGANTAR.md`](thesis/manuscript/KATA_PENGANTAR.md) | [`ABSTRAK.md`](thesis/manuscript/ABSTRAK.md) | [`ABSTRACT.md`](thesis/manuscript/ABSTRACT.md)
+  - [`DAFTAR_ISI.md`](thesis/manuscript/DAFTAR_ISI.md) | [`DAFTAR_GAMBAR.md`](thesis/manuscript/DAFTAR_GAMBAR.md) | [`DAFTAR_TABEL.md`](thesis/manuscript/DAFTAR_TABEL.md) | [`DAFTAR_NOTASI.md`](thesis/manuscript/DAFTAR_NOTASI.md)
+- **Bab I — Pendahuluan ([`BAB_1.md`](thesis/manuscript/BAB_1.md))**:
+  - [`1.1_Latar_Belakang.md`](thesis/manuscript/1.1_Latar_Belakang.md) | [`1.2_Rumusan_Masalah.md`](thesis/manuscript/1.2_Rumusan_Masalah.md) | [`1.3_Tujuan.md`](thesis/manuscript/1.3_Tujuan.md) | [`1.4_Batasan_Proyek.md`](thesis/manuscript/1.4_Batasan_Proyek.md) | [`1.5_Urgensi.md`](thesis/manuscript/1.5_Urgensi.md) | [`1.6_Relevansi_dengan_Industri_atau_Akademik.md`](thesis/manuscript/1.6_Relevansi_dengan_Industri_atau_Akademik.md) (`1.6.1`–`1.6.2`) | [`1.7_Kerangka_Penelitian.md`](thesis/manuscript/1.7_Kerangka_Penelitian.md) | [`1.8_Mitra.md`](thesis/manuscript/1.8_Mitra.md)
+- **Bab II — Tinjauan Pustaka ([`BAB_2.md`](thesis/manuscript/BAB_2.md))**:
+  - [`2.1_Penelitian_Terdahulu.md`](thesis/manuscript/2.1_Penelitian_Terdahulu.md) | [`2.2_Teknologi_UHF_RFID.md`](thesis/manuscript/2.2_Teknologi_UHF_RFID.md) (`2.2.1`–`2.2.4`) | [`2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md`](thesis/manuscript/2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md) (`2.3.1`–`2.3.2`) | [`2.4_Objek_dan_Lingkungan_Lokalisasi.md`](thesis/manuscript/2.4_Objek_dan_Lingkungan_Lokalisasi.md) (`2.4.1`–`2.4.2`) | [`2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md`](thesis/manuscript/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md) (`2.5.1`–`2.5.5`) | [`2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md`](thesis/manuscript/2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md) (`2.6.1`–`2.6.3`)
+- **Bab III — Metodologi Penelitian ([`BAB_3.md`](thesis/manuscript/BAB_3.md))**:
+  - [`3.1_Garis_Besar_Proyek.md`](thesis/manuscript/3.1_Garis_Besar_Proyek.md) | [`3.2_Diagram_Alir_atau_Flowchart.md`](thesis/manuscript/3.2_Diagram_Alir_atau_Flowchart.md) | [`3.3_Prosedur.md`](thesis/manuscript/3.3_Prosedur.md) (`3.3.1`–`3.3.3`) | [`3.4_Desain.md`](thesis/manuscript/3.4_Desain.md) (`3.4.1`–`3.4.5`) | [`3.5_Sumber_Daya.md`](thesis/manuscript/3.5_Sumber_Daya.md) (`3.5.1`–`3.5.3`) | [`3.6_Rencana_Jadwal.md`](thesis/manuscript/3.6_Rencana_Jadwal.md)
+- **Daftar Pustaka, Aset, Presentasi, Pengumpulan & Korespondensi**:
+  - [`DAFTAR_PUSTAKA.md`](thesis/manuscript/DAFTAR_PUSTAKA.md) | `thesis/assets/` (`images/`, `diagrams/`) | `thesis/presentations/` | `thesis/submissions/` | `thesis/media/`
+  - [`thesis/correspondence/DRAFT_EMAIL_PAK_AAN.md`](thesis/correspondence/DRAFT_EMAIL_PAK_AAN.md) | [`thesis/correspondence/DRAFT_EMAIL_PAK_BIMA.md`](thesis/correspondence/DRAFT_EMAIL_PAK_BIMA.md)
 
 ### 2. Pedoman Akademik, Pustaka & Panduan Teknis
 - [`guide/AGENTS.md`](guide/AGENTS.md) — Pedoman resmi penulisan Tugas Akhir ITK 2025 ([`Template_Laporan_TA_2025_PROYEK_FIX.md`](guide/Template_Laporan_TA_2025_PROYEK_FIX.md))
@@ -65,7 +65,7 @@ Sistem mengintegrasikan **1 unit *fixed reader* Chainway URA4** (Android 13) den
   - [`.agents/rules/manuscript-math-and-citations.md`](.agents/rules/manuscript-math-and-citations.md)
   - [`.agents/rules/manuscript-visuals-and-tables.md`](.agents/rules/manuscript-visuals-and-tables.md)
 - **Keterampilan Operasional (`.agents/skills/`)**:
-  - [`.agents/skills/proposal-drafting-ops/SKILL.md`](.agents/skills/proposal-drafting-ops/SKILL.md)
+  - [`.agents/skills/manuscript-drafting-ops/SKILL.md`](.agents/skills/manuscript-drafting-ops/SKILL.md)
   - [`.agents/skills/citation-ops/SKILL.md`](.agents/skills/citation-ops/SKILL.md)
 
 ---
@@ -75,7 +75,7 @@ Sistem mengintegrasikan **1 unit *fixed reader* Chainway URA4** (Android 13) den
 Jalankan skrip verifikasi otomatis berikut dari direktori akar repositori untuk memeriksa kepatuhan diksi akademik, struktur modular 20 subbab dan 29 sub-subbab, paritas sitasi-daftar pustaka 1:1, penomoran gambar, batas ukuran berkas `< 24.000` bita, dan kebersihan tautan Markdown:
 
 ```bash
-python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py
+python3 .agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py
 python3 field-documentation/scripts/verify_field_docs.py
 git diff --check
 ```
