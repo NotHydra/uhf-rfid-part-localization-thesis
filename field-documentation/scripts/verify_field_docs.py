@@ -116,12 +116,12 @@ def main() -> int:
                 if frag not in get_slugs(resolved, slug_cache):
                     errors.append(f"[BROKEN ANCHOR] {rel} -> {path_part}#{frag}")
 
-            if rel.parts[0] in ("campaigns", "briefings"):
+            if rel.parts[0] in ("campaigns", "briefings", "optimization-experiments"):
                 office_dir = (field_root / "office-experiments").resolve()
                 if resolved == office_dir or office_dir in resolved.parents:
                     errors.append(f"[QUARANTINE LEAK] {rel} -> {path_part}")
 
-            if len(rel.parts) >= 2 and rel.parts[0] == "campaigns" and rel.parts[1] == "02-revised-v2":
+            if (len(rel.parts) >= 2 and rel.parts[0] == "campaigns" and rel.parts[1] == "02-revised-v2") or rel.parts[0] == "optimization-experiments":
                 v1_datasets = (field_root / "campaigns" / "01-baseline-v1" / "datasets").resolve()
                 if resolved == v1_datasets or v1_datasets in resolved.parents:
                     errors.append(f"[CROSS-CAMPAIGN DATASET LEAK] {rel} -> {path_part}")

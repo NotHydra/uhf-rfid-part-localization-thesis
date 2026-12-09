@@ -10,7 +10,9 @@
 | :--- | :--- | :---: | :--- | :---: |
 | **Revised Setup v2** | [`campaigns/02-revised-v2/`](campaigns/02-revised-v2/AGENTS.md) | **ACTIVE** (`Stage 1 PASSED`, `Stage 2 Day 1 & Day 2 Archived 4 & 7 Dec`) | `L = 3.000 m`, `z_ant = 1.45 m`, `30°` downtilt, URA4 under `A2` (`5 m` P1/P3, `3 m` P2), `Mode 8 / Miller-8 / Gen2 S0 / phase_angle ON / +30.0 dBm`, `50`-ch `frequency_mhz`, `TAG #05` flat `+Z` atop steel *part* (`Day 1: 0.20 m / Δh 1.25 m`; `Day 2: 0.25 m / Δh 1.20 m`) | **PRIMARY THESIS TARGET** |
 | **Baseline Setup v1** | [`campaigns/01-baseline-v1/`](campaigns/01-baseline-v1/AGENTS.md) | **SUPERSEDED / DIAGNOSTIC** (`16–27 Nov 2026`) | `L = 3.40 m`, `z_ant = 0.60 m`, `0°` flat, `Gen2 S1`, `CALIB-PREMACHINING-FIELD-20261117` | **DIAGNOSTIC BASELINE ONLY** (never claim as final model) |
+| **Offline Optimization** | [`optimization-experiments/`](optimization-experiments/AGENTS.md) | **DERIVED / OFFLINE LAB** (`1,002` deterministic combos on v2 CSVs) | Read-only zero-leakage ablation on final Setup v2 CSVs: Tier 1 (`3D-LDPL` RSSI + `3D-NLS` + causal smoothing) & Tier 2 (`Hybrid LDPL + FD-PDoA` `MAE = 0.672 m`, `8/9 < 1.00 m`) | **ISOLATED ABLATION / REFINEMENT LAB** (separate from baseline v2 reports) |
 | **Briefings** | [`briefings/`](briefings/README.md) | **DERIVED DIGEST** | Advisor/stakeholder snapshots derived from campaign reports | **DERIVED ONLY** (cite campaign reports instead) |
+| **Field Instructor Report** | [`field-instructor-report/`](field-instructor-report/README.md) | **DERIVED DIGEST** | Executive Bahasa Indonesia PDF-ready report (`U01–U09`, `7 Dec 2026`) & `15` simplified PNG charts | **DERIVED ONLY** (cite `02-revised-v2` reports instead) |
 | **Office Experiments** | [`office-experiments/`](office-experiments/AGENTS.md) | **QUARANTINED** | Informal office-desk / non-workshop hardware bench checks | **`NOT_FOR_THESIS` (STRICTLY EXCLUDED)** |
 
 ## Ownership
@@ -19,10 +21,12 @@
   - `AGENTS.md` — this top-level DOX contract, ground-truth state matrix, isolation guardrails, and Child DOX Index
   - `README.md` — concise executive map and active vs. superseded configuration summary (`< 8 KB`)
   - `briefings/` — advisor/stakeholder summary digests and derived briefing charts
+  - `field-instructor-report/` — non-technical Bahasa Indonesia PDF-ready executive report for the PT KRA Pre-Machining field instructor (`pre-machining-u01-u09-report.md`, `README.md`, `15` simplified PNG charts in `charts/`)
   - `scripts/verify_field_docs.py` — zero-dependency integrity checker (links, byte caps, asset cataloging, quarantine/campaign isolation)
   - `scripts/generate_v2_separated_charts.py` — reproducible Python generator (`csv` + `numpy` + `matplotlib`, zero `pandas`) producing `88` single-topic, per-port, per-test-point & per-model PNG charts for `Stage 1` and `Stage 2 Day 1` (`charts/stage1-analytics/` + `per-port/` and `charts/stage2-day1/` + `per-port/` + `per-test-point/` + `per-model/`)
   - `scripts/generate_v2_day2_charts.py` — reproducible Python generator (`csv` + `numpy` + `matplotlib`, zero `pandas`) producing `83` full-parity PNG charts for `Stage 2 Day 2 (7 Dec 2026)` under `campaigns/02-revised-v2/charts/stage2-day2/` (`13` single-topic + `9` `per-port/` + `9` `per-test-point/` + `52` `per-model/`)
-- Direct child `AGENTS.md` files own the three self-contained empirical domains listed in the Child DOX Index (`campaigns/01-baseline-v1/`, `campaigns/02-revised-v2/`, `office-experiments/`).
+  - `scripts/generate_field_instructor_charts.py` — reproducible Python generator (`csv` + `numpy` + `matplotlib`, zero `pandas`) producing `15` simplified non-technical Bahasa Indonesia PNG charts under `field-instructor-report/charts/` (`2` overview + `9` per-point `U01–U09` + `4` chronological RSSI timelines)
+- Direct child `AGENTS.md` files own the four self-contained empirical domains listed in the Child DOX Index (`campaigns/01-baseline-v1/`, `campaigns/02-revised-v2/`, `optimization-experiments/`, `office-experiments/`).
 
 ## Local Contracts
 
@@ -59,5 +63,6 @@
 
 - [`campaigns/01-baseline-v1/AGENTS.md`](campaigns/01-baseline-v1/AGENTS.md) — `SUPERSEDED / DIAGNOSTIC` baseline campaign (`16–27 Nov 2026`: `L = 3.40 m`, `z_ant = 0.60 m`, `0°` flat, Gen2 S1)
 - [`campaigns/02-revised-v2/AGENTS.md`](campaigns/02-revised-v2/AGENTS.md) — `ACTIVE` thesis campaign (`Dec 2026+`: `L = 3.000 m`, `z_ant = 1.45 m`, `30°` downtilt, `Mode 8 / Miller-8 / S0`, `Stage 1 PASSED`, `Stage 2 Day 1 & Day 2 Archived 4 & 7 Dec`)
+- [`optimization-experiments/AGENTS.md`](optimization-experiments/AGENTS.md) — `DERIVED / OFFLINE LAB` isolated zero-ML, zero-leakage deterministic optimization suite (`1,002` combinations across Tier 1 RSSI-only and Tier 2 Hybrid `3D-LDPL + FD-PDoA` on final Setup v2 CSVs)
 - [`office-experiments/AGENTS.md`](office-experiments/AGENTS.md) — `QUARANTINED (NOT_FOR_THESIS)` office-desk and non-workshop bench diagnostics
-- Subdirectories `briefings/` and `scripts/` are owned directly by this contract.
+- Subdirectories `briefings/`, `field-instructor-report/`, and `scripts/` are owned directly by this contract.

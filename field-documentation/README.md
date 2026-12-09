@@ -13,7 +13,9 @@ Untuk mencegah pencampuran data antar-konfigurasi perangkat keras, seluruh artef
 | :--- | :---: | :---: | :--- | :--- |
 | **`02-revised-v2`** | **AKTIF (`Tahap 1 LULUS`, `Tahap 2A & 2B TERARSIP`)** | `2 Des 2026 – sekarang` | Setup revisi tervalidasi (`L = 3,000 m`, `z_ant = 1,45 m`, *downtilt* `30°`, `Mode 8 / Miller-8 / S0`; Hari-1 `4 Des`: `A1`/`A2` valid; Hari-2 `7 Des`: `A3` `4-pt` vs. `6-pt`, cek `A2`, & grid `U01–U09` *offline*). **Sumber data final Bab IV TA.** | [`campaigns/02-revised-v2/README.md`](campaigns/02-revised-v2/README.md) |
 | **`01-baseline-v1`** | **DIGANTIKAN / DIAGNOSTIK** | `16–27 Nov 2026` | Setup awal (`L = 3,40 m`, `z_ant = 0,60 m`, `0°` datar, `S1`). Arsip kalibrasi *baseline* (`CALIB-PREMACHINING-FIELD-20261117`) & diagnostik akar masalah `24/27 Nov`. | [`campaigns/01-baseline-v1/README.md`](campaigns/01-baseline-v1/README.md) |
+| **`optimization-experiments/`** | **LAB OPTIMASI *OFFLINE*** | `9 Des 2026` | Eksperimen terisolasi `1.002` kombinasi deterministik (*zero-ML*, *zero-leakage*) pada CSV final `02-revised-v2`: Tingkat 1 RSSI-Only (`0/27` *clamping*, `TERKINI 91,2%`) & Tingkat 2 *Hybrid* `LDPL + FD-PDoA` (`MAE = 0,672 m`, `8/9 < 1,00 m`). | [`optimization-experiments/README.md`](optimization-experiments/README.md) |
 | **`briefings/`** | **ARSIP RINGKASAN** | `24 Nov 2026` | Ringkasan eksekutif & grafik asistensi dosen pembimbing (*snapshot* pasca-diagnostik `v1`). | [`briefings/README.md`](briefings/README.md) |
+| **`field-instructor-report/`** | **LAPORAN EKSEKUTIF PDF** | `7 Des 2026` | Laporan ringkas non-teknis Bahasa Indonesia siap ekspor PDF (`Markdown PDF`) & `15` grafik sederhana `U01–U09` untuk Instruktur Lapangan *Pre-Machining*. | [`field-instructor-report/README.md`](field-instructor-report/README.md) |
 | **`office-experiments/`** | **KARANTINA (`NOT_FOR_THESIS`)** | `24 Nov 2026` | Eksperimen meja kantor / *bench* di luar bengkel *Pre-Machining*. **Dilarang dikutip di naskah TA.** | [`office-experiments/README.md`](office-experiments/README.md) |
 
 ---
@@ -51,12 +53,20 @@ field-documentation/
 │       ├── datasets/                        <- 12 CSV imutabel (6 Tahap 1 + 3 Hari-1 + 3 Hari-2)
 │       ├── charts/                          <- 8 PNG ringkasan + stage1-steps/ (18) + stage1-analytics/ (24) + stage2-day1/ (64) + stage2-day2/ (83)
 │       └── photos/                          <- Slot dokumentasi foto setup v2 (0 JPG menunggu unggah)
+├── optimization-experiments/                <- LAB OPTIMASI OFFLINE TERISOLASI (1.002 kombinasi deterministik pada CSV v2)
+│   ├── AGENTS.md & README.md                <- Kontrak zero-leakage & papan peringkat before-vs-after
+│   ├── scripts/                             <- run_offline_optimization.py (reproduksibel, nol pandas)
+│   ├── results/                             <- 4 tabel CSV matriks lengkap (kalibrasi 1D, Tingkat 1, window, Tingkat 2)
+│   ├── reports/                             <- 3 laporan modular akademis (01-tier1, 02-tier2, 03-leaderboard)
+│   └── charts/                              <- 6 grafik PNG perbandingan before-vs-after
 ├── briefings/                               <- Ringkasan asistensi dosen (advisor-briefing-20261124.md + 3 grafik)
+├── field-instructor-report/                 <- Laporan eksekutif PDF Bahasa Indonesia U01–U09 + 15 grafik sederhana
 ├── office-experiments/                      <- KARANTINA NOT_FOR_THESIS (uji meja kantor / non-workshop)
 └── scripts/
     ├── verify_field_docs.py                 <- Verifikator otomatis tautan, batas ukuran DOX, katalog aset, & isolasi
     ├── generate_v2_separated_charts.py      <- Generator reproduksibel 88 grafik Tahap 1 & Tahap 2 Hari-1 (nol pandas)
-    └── generate_v2_day2_charts.py           <- Generator reproduksibel 83 grafik Tahap 2 Hari-2 7 Des 2026 (nol pandas)
+    ├── generate_v2_day2_charts.py           <- Generator reproduksibel 83 grafik Tahap 2 Hari-2 7 Des 2026 (nol pandas)
+    └── generate_field_instructor_charts.py  <- Generator reproduksibel 15 grafik non-teknis Instruktur Lapangan (nol pandas)
 ```
 
 ---
