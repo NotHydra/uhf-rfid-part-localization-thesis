@@ -25,6 +25,8 @@
 - Known RFID anchor coordinates and RSSI-derived distances define a system of nonlinear circle equations for the unknown tag coordinate (Equation 2, p. 14).
 - Equation 8 prints ${xy}_{\text{real}}$ in its second coordinate term, while the accompanying definition names $y_{\text{real}}$ and Equation 12 uses $y_{\text{real}}$ (p. 18).
 - Its experimental model uses two RFID antennas and a custom curve-intersection method; it does not demonstrate a three-anchor linear least-squares solver (Sections 5.1 through 5.5, pp. 14-18).
+- In controlled non-metallic reading tests with passive tags on a 1 m plastic table, the maximum reading range reached 12 m while accuracy degraded beyond 8 m due to increased RSSI fluctuations (Section 4.2).
+- Under ideal preliminary conditions the RSSI model reported an average error of 0.5 m (Section 5.3), whereas in controlled 10 × 10 m indoor validation the static-antenna RSSI-only baseline reported an average error of 1.0 m compared to 0.49 m with AoA-enhanced positioning (Section 7).
 
 ---
 
