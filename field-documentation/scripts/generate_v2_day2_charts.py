@@ -628,45 +628,112 @@ def plot_a3_boxplot(rows: list[RawRow], out_path: Path) -> None:
 
 
 def plot_a3_ldpl_regression(stats: dict, out_path: Path, single_model: str | None = None) -> None:
-    fig, ax = plt.subplots(figsize=(10.8, 5.4))
+    fig, ax = plt.subplots(figsize=(11.0, 6.2))
     d_xy = stats["a3_d"]
     tm = stats["a3_tm"]
     d3d = np.sqrt(np.asarray(d_xy) ** 2 + DELTA_H_DAY2**2)
-    x_obs = np.log10(d3d)
     o4: OlsResult = stats["a3_ols_4"]
     o6: OlsResult = stats["a3_ols_6"]
 
-    x_grid = np.linspace(0.15, 0.62, 120)
+    d3d_max = float(np.max(d3d)) + 0.18
+    d3d_grid = np.linspace(1.00, d3d_max, 240)
+    x_grid = np.log10(d3d_grid)
+
+    ax.axvspan(0.88, DELTA_H_DAY2, color="#f1f5f9", alpha=0.85, zorder=1)
+    ax.axvline(1.00, color="#64748b", lw=1.0, ls=":", zorder=2)
+    ax.axvline(DELTA_H_DAY2, color="#94a3b8", lw=1.1, ls="--", zorder=2)
+
     # Plot observed points (highlight 1.00-2.50 vs 3.00-3.50)
-    ax.scatter(x_obs[:4], tm[:4], s=85, color=COLOR_OK, edgecolor="white", lw=1.2, zorder=5, label="Titik Dekat–Menengah (1,00–2,50 m)")
-    ax.scatter(x_obs[4:], tm[4:], s=85, marker="s", color=COLOR_WARN, edgecolor="white", lw=1.2, zorder=5, label="Titik Pantulan Jauh (3,00–3,50 m)")
-    for d, xv, yv in zip(d_xy, x_obs, tm):
-        ax.annotate(f"{fmt_id(d, 2)} m\n({fmt_id(yv, 2)})", (xv, yv), xytext=(0, 8), textcoords="offset points", ha="center", fontsize=8.0, fontweight="bold")
+    ax.scatter(d3d[:4], tm[:4], s=88, color=COLOR_OK, edgecolor="white", lw=1.2, zorder=6, label="Titik Dekat–Menengah (1,00–2,50 m)")
+    ax.scatter(d3d[4:], tm[4:], s=88, marker="s", color=COLOR_WARN, edgecolor="white", lw=1.2, zorder=6, label="Titik Pantulan Jauh (3,00–3,50 m)")
+    for d, dv, yv in zip(d_xy, d3d, tm):
+        if math.isclose(d, 2.50, abs_tol=1e-3):
+            dy_pts = -24
+        elif math.isclose(d, 1.50, abs_tol=1e-3):
+            dy_pts = 22
+        else:
+            dy_pts = 11
+        ax.annotate(
+            f"{fmt_id(d, 2)} m\n({fmt_id(yv, 2)})",
+            (dv, yv),
+            xytext=(0, dy_pts),
+            textcoords="offset points",
+            ha="center",
+            va="bottom" if dy_pts > 0 else "top",
+            fontsize=8.0,
+            fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.86),
+            arrowprops=dict(arrowstyle="-", color="#94a3b8", lw=0.65) if abs(dy_pts) >= 20 else None,
+            zorder=8,
+        )
 
     anchor_r0 = o4.rssi0
     curves = {
-        "a3_4pt": (o4.rssi0 - 10 * o4.n_exp * x_grid, MODEL_COLORS["a3_4pt"], "-", f"OLS 4-Titik (1,00–2,50 m): n₃ = {fmt_id(o4.n_exp, 3)}, R² = {fmt_id(o4.r2, 4)}"),
-        "a3_6pt": (o6.rssi0 - 10 * o6.n_exp * x_grid, MODEL_COLORS["a3_6pt"], "--", f"OLS 6-Titik (1,00–3,50 m): n₃ = {fmt_id(o6.n_exp, 3)}, R² = {fmt_id(o6.r2, 4)}"),
-        "1arah_n2": (anchor_r0 - 20.0 * x_grid, MODEL_COLORS["1arah_n2"], "-.", f"Baseline 1-Arah (n = 2,0, RSSI₀ = {fmt_id(anchor_r0, 2)})"),
-        "backscatter_g4": (anchor_r0 - 40.0 * x_grid, MODEL_COLORS["backscatter_g4"], ":", f"Backscatter 2-Arah (γ = 4,0, RSSI₀ = {fmt_id(anchor_r0, 2)})"),
+        "a3_4pt": (o4.rssi0 - 10 * o4.n_exp * x_grid, o4.rssi0, MODEL_COLORS["a3_4pt"], "-", f"Kurva 3D-LDPL 4-Titik (1,00–2,50 m): n₃ = {fmt_id(o4.n_exp, 3)}, R² = {fmt_id(o4.r2, 4)}"),
+        "a3_6pt": (o6.rssi0 - 10 * o6.n_exp * x_grid, o6.rssi0, MODEL_COLORS["a3_6pt"], "--", f"Kurva 3D-LDPL 6-Titik (1,00–3,50 m): n₃ = {fmt_id(o6.n_exp, 3)}, R² = {fmt_id(o6.r2, 4)}"),
+        "1arah_n2": (anchor_r0 - 20.0 * x_grid, anchor_r0, MODEL_COLORS["1arah_n2"], "-.", f"Baseline 1-Arah (n = 2,0, RSSI₀ = {fmt_id(anchor_r0, 2)})"),
+        "backscatter_g4": (anchor_r0 - 40.0 * x_grid, anchor_r0, MODEL_COLORS["backscatter_g4"], ":", f"Backscatter 2-Arah (γ = 4,0, RSSI₀ = {fmt_id(anchor_r0, 2)})"),
     }
     keys = [single_model] if single_model else ["a3_4pt", "a3_6pt", "1arah_n2", "backscatter_g4"]
     for k in keys:
-        y_c, col, ls, lbl = curves[k]
-        ax.plot(x_grid, y_c, color=col, linestyle=ls, lw=2.2, label=lbl)
+        y_c, r0_k, col, ls, lbl = curves[k]
+        ax.plot(d3d_grid, y_c, color=col, linestyle=ls, lw=2.3, label=lbl, zorder=4)
+        ax.scatter([1.00], [r0_k], s=54, marker="D", facecolor="white", edgecolor=col, lw=1.7, zorder=6)
 
-    ax.set_xlim(0.15, 0.62)
-    ax.set_ylim(-89.0 if ("backscatter_g4" in keys) else -80.5, -70.0)
-    ax.set_xlabel("log₁₀(d₃D / 1,00 m)  [Δh = 1,20 m]")
+    ax_top = ax.secondary_xaxis(
+        "top",
+        functions=(lambda d: np.log10(np.maximum(d, 1e-6)), lambda x: 10.0**x),
+    )
+    ax_top.set_xlabel("Domain Linearisasi OLS: log₁₀(d_3D / d₀) dengan d₀ = 1,00 m", fontsize=9.6, labelpad=6)
+    top_ticks = [0.00, 0.15, 0.25, 0.35, 0.45, 0.55]
+    ax_top.set_xticks(top_ticks)
+    ax_top.set_xticklabels([fmt_id(v, 2) for v in top_ticks])
+
+    y_low = -90.0 if ("backscatter_g4" in keys) else (-82.0 if ("1arah_n2" in keys) else -80.5)
+    y_high = -67.0
+    ax.set_xlim(0.88, d3d_max)
+    ax.set_ylim(y_low, y_high)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: fmt_id(v, 2)))
+    ax.text(
+        1.015,
+        y_low + 0.35,
+        "d₀ = 1,00 m",
+        fontsize=7.4,
+        color="#475569",
+        rotation=90,
+        ha="left",
+        va="bottom",
+        zorder=4,
+    )
+    ax.text(
+        DELTA_H_DAY2 + 0.02,
+        y_low + 0.35,
+        "Δh = 1,20 m (batas clamping)",
+        fontsize=7.4,
+        color="#64748b",
+        rotation=90,
+        ha="left",
+        va="bottom",
+        zorder=4,
+    )
+    ax.set_xlabel("Jarak Miring 3D Aktual d_3D = √(d_xy² + 1,20²) (meter) — Skala Linier")
     ax.set_ylabel("Truncated Mean RSSI Port 3 (dBm)")
-    ax.legend(loc="lower left", frameon=True, facecolor="white")
+    ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.14),
+        ncol=2,
+        frameon=True,
+        facecolor="white",
+        framealpha=0.95,
+        fontsize=8.4,
+    )
 
     if single_model:
-        title = f"Kurva 3D-LDPL Antena 3 Hari-2 — {MODEL_LABELS_1D[single_model]}"
+        title = f"Kurva Logaritmik 3D-LDPL Antena 3 Hari-2 — {MODEL_LABELS_1D[single_model]}"
         badge = single_model.upper()
         bbg = MODEL_COLORS[single_model]
     else:
-        title = "Regresi OLS 3D-LDPL Antena 3 (Hari-2): 4-Titik Lulus vs. 6-Titik Terpantul"
+        title = "Kurva Logaritmik 3D-LDPL Antena 3 (Hari-2): 4-Titik Lulus vs. 6-Titik Terpantul"
         badge = "4-PT PASS / 6-PT FAIL"
         bbg = COLOR_WARN
     add_header_and_badge(
@@ -676,7 +743,7 @@ def plot_a3_ldpl_regression(stats: dict, out_path: Path, single_model: str | Non
         badge,
         bbg,
     )
-    fig.subplots_adjust(top=0.86)
+    fig.subplots_adjust(top=0.80, bottom=0.25)
     save_fig(fig, out_path)
 
 

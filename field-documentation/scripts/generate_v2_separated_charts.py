@@ -693,25 +693,30 @@ def plot_antenna_ldpl_regression(
 ) -> None:
     fig, ax = plt.subplots(figsize=(11.0, 6.4))
     d3d_all = np.sqrt(np.asarray(d_xy_all) ** 2 + DELTA_H_STAGE2**2)
-    x_all = np.log10(d3d_all)
     y_all = np.asarray(tm_all)
 
-    x_grid = np.linspace(min(x_all) - 0.03, max(x_all) + 0.03, 120)
-    d3d_grid = 10.0**x_grid
+    d3d_max = float(np.max(d3d_all)) + 0.18
+    d3d_grid = np.linspace(1.00, d3d_max, 240)
+    x_grid = np.log10(d3d_grid)
 
-    # Anchor baselines at measured 1.00 m point (d3d = 1.601 m) so slopes are cleanly comparable
-    x_ref = x_all[0]
-    y_ref = y_all[0]
-    y_1way = y_ref - 10.0 * 2.0 * (x_grid - x_ref)
-    y_2way = y_ref - 10.0 * 4.0 * (x_grid - x_ref)
+    # Anchor baselines at measured 1.00 m point (d3d = 1.601 m) so decay curves share the near-field reference
+    d3d_ref = float(d3d_all[0])
+    y_ref = float(y_all[0])
+    y_1way = y_ref - 10.0 * 2.0 * np.log10(d3d_grid / d3d_ref)
+    y_2way = y_ref - 10.0 * 4.0 * np.log10(d3d_grid / d3d_ref)
+
+    # Reference distance d0 = 1.00 m and physical 3D-to-2D clamping zone (d_3D < Delta h)
+    ax.axvspan(0.88, DELTA_H_STAGE2, color="#f1f5f9", alpha=0.85, zorder=1)
+    ax.axvline(1.00, color="#64748b", lw=1.0, ls=":", zorder=2)
+    ax.axvline(DELTA_H_STAGE2, color="#94a3b8", lw=1.1, ls="--", zorder=2)
 
     # Observed scatter
-    for idx, (xv, yv, dxy) in enumerate(zip(x_all, y_all, d_xy_all)):
+    for idx, (dv, yv, dxy) in enumerate(zip(d3d_all, y_all, d_xy_all)):
         is_censor = censor_dxy is not None and math.isclose(dxy, censor_dxy, abs_tol=1e-3)
         is_core = core_distances is None or any(math.isclose(dxy, cd, abs_tol=1e-3) for cd in core_distances)
         if is_censor:
             ax.scatter(
-                [xv],
+                [dv],
                 [yv],
                 s=110,
                 marker="o",
@@ -719,11 +724,11 @@ def plot_antenna_ldpl_regression(
                 edgecolor="#b45309",
                 lw=2.0,
                 zorder=7,
-                label="Titik tersensor kiri (3,00 m; n=84)" if idx == len(x_all) - 1 else None,
+                label="Titik tersensor kiri (3,00 m; n=84)" if idx == len(d3d_all) - 1 else None,
             )
         elif is_core:
             ax.scatter(
-                [xv],
+                [dv],
                 [yv],
                 s=85,
                 marker="o",
@@ -735,7 +740,7 @@ def plot_antenna_ldpl_regression(
             )
         else:
             ax.scatter(
-                [xv],
+                [dv],
                 [yv],
                 s=72,
                 marker="^",
@@ -747,14 +752,22 @@ def plot_antenna_ldpl_regression(
             )
 
         # Residual vertical segment
-        ax.vlines(xv, ols_all.y_pred[idx], yv, color="#94a3b8", lw=1.0, ls=":", zorder=3)
-        # Place labels cleanly ABOVE markers (away from steep downward baseline curves), staggered for dense 11-pt plots
-        dy_pts = (14 if idx % 2 == 0 else 30) if len(d_xy_all) > 7 else 13
-        if ols_all.n_exp < 0 and dxy in (1.25, 1.50):
-            dy_pts = -24
+        ax.vlines(dv, ols_all.y_pred[idx], yv, color="#94a3b8", lw=1.0, ls=":", zorder=3)
+        # Place labels cleanly away from curves & neighbors
+        if len(d_xy_all) > 7:
+            if ols_all.n_exp < 0 and dxy in (1.25, 1.50, 3.00):
+                dy_pts = -24
+            elif ols_all.n_exp > 0 and math.isclose(dxy, 1.50, abs_tol=1e-3):
+                dy_pts = 38
+            elif ols_all.n_exp > 0 and math.isclose(dxy, 1.75, abs_tol=1e-3):
+                dy_pts = -14
+            else:
+                dy_pts = 14 if idx % 2 == 0 else 32
+        else:
+            dy_pts = 13
         ax.annotate(
             f"{fmt_id(dxy, 2)} m\n({ols_all.residuals[idx]:+.2f})".replace(".", ","),
-            xy=(xv, yv),
+            xy=(dv, yv),
             xytext=(0, dy_pts),
             textcoords="offset points",
             ha="center",
@@ -766,19 +779,29 @@ def plot_antenna_ldpl_regression(
             zorder=8,
         )
 
-    # Main OLS line
+    # Main OLS logarithmic 3D-LDPL curve
     y_fit_all = ols_all.rssi0 - 10.0 * ols_all.n_exp * x_grid
     ols_lbl = (
-        f"OLS 3D-LDPL ({len(d_xy_all)} titik): "
+        f"Kurva 3D-LDPL ({len(d_xy_all)} titik): "
         f"RSSI₀={fmt_id(ols_all.rssi0, 2)} dBm, n={fmt_id(ols_all.n_exp, 3)}, "
         f"R²={fmt_id(ols_all.r2, 4)}, RMSE={fmt_id(ols_all.rmse_db, 3)} dB"
     )
-    ax.plot(x_grid, y_fit_all, color=PORT_COLORS[port], lw=2.5, label=ols_lbl, zorder=4)
+    ax.plot(d3d_grid, y_fit_all, color=PORT_COLORS[port], lw=2.5, label=ols_lbl, zorder=4)
+    ax.scatter(
+        [1.00],
+        [ols_all.rssi0],
+        s=58,
+        marker="D",
+        facecolor="white",
+        edgecolor=PORT_COLORS[port],
+        lw=1.8,
+        zorder=6,
+    )
 
     if ols_core is not None:
         y_fit_core = ols_core.rssi0 - 10.0 * ols_core.n_exp * x_grid
         ax.plot(
-            x_grid,
+            d3d_grid,
             y_fit_core,
             color="#0f172a",
             lw=1.8,
@@ -791,7 +814,7 @@ def plot_antenna_ldpl_regression(
         )
 
     ax.plot(
-        x_grid,
+        d3d_grid,
         y_1way,
         color=COLOR_BASELINE_1WAY,
         lw=1.7,
@@ -800,7 +823,7 @@ def plot_antenna_ldpl_regression(
         zorder=3,
     )
     ax.plot(
-        x_grid,
+        d3d_grid,
         y_2way,
         color=COLOR_BASELINE_2WAY,
         lw=1.7,
@@ -809,17 +832,45 @@ def plot_antenna_ldpl_regression(
         zorder=3,
     )
 
-    # Top secondary x-axis showing d_3D (m)
-    ax_top = ax.secondary_xaxis("top", functions=(lambda x: 10.0**x, lambda d: np.log10(np.maximum(d, 1e-6))))
-    ax_top.set_xlabel("Jarak Miring 3D Aktual d_3D = √(d_xy² + 1,25²) (meter)", fontsize=9.8, labelpad=6)
-    ax_top.set_xticks([1.60, 2.00, 2.40, 2.80, 3.25, 3.72])
-    ax_top.set_xticklabels([fmt_id(v, 2) for v in [1.60, 2.00, 2.40, 2.80, 3.25, 3.72]])
+    # Top secondary x-axis showing OLS linearized domain log10(d_3D / d0)
+    ax_top = ax.secondary_xaxis(
+        "top",
+        functions=(lambda d: np.log10(np.maximum(d, 1e-6)), lambda x: 10.0**x),
+    )
+    ax_top.set_xlabel("Domain Linearisasi OLS: log₁₀(d_3D / d₀) dengan d₀ = 1,00 m", fontsize=9.6, labelpad=6)
+    top_ticks = [0.00, 0.15, 0.25, 0.35, 0.45, 0.55] if d3d_max >= 3.60 else [0.00, 0.15, 0.25, 0.35, 0.45, 0.52]
+    ax_top.set_xticks(top_ticks)
+    ax_top.set_xticklabels([fmt_id(v, 2) for v in top_ticks])
 
-    y_low = min(float(np.min(y_all)) - 2.6, float(np.min(y_1way)) - 1.0)
+    y_low = min(float(np.min(y_all)) - 2.6, float(np.min(y_1way)) - 1.2)
     y_low = max(y_low, -88.0)
-    y_high = max(float(np.max(y_all)) + 4.2, -68.5)
+    y_high = max(float(np.max(y_all)) + 4.4, float(ols_all.rssi0) + 2.2, float(y_1way[0]) + 1.8, -68.5)
+    ax.set_xlim(0.88, d3d_max)
     ax.set_ylim(y_low, y_high)
-    ax.set_xlabel("log₁₀(d_3D / d₀) dengan d₀ = 1,00 m dan Δh = 1,25 m")
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: fmt_id(v, 2)))
+    ax.text(
+        1.015,
+        y_low + 0.35,
+        "d₀ = 1,00 m",
+        fontsize=7.4,
+        color="#475569",
+        rotation=90,
+        ha="left",
+        va="bottom",
+        zorder=4,
+    )
+    ax.text(
+        DELTA_H_STAGE2 + 0.02,
+        y_low + 0.35,
+        "Δh = 1,25 m (batas clamping)",
+        fontsize=7.4,
+        color="#64748b",
+        rotation=90,
+        ha="left",
+        va="bottom",
+        zorder=4,
+    )
+    ax.set_xlabel("Jarak Miring 3D Aktual d_3D = √(d_xy² + 1,25²) (meter) — Skala Linier")
     ax.set_ylabel(f"Truncated Mean RSSI {PORT_LABELS[port]} (dBm)")
     ax.legend(
         loc="upper center",
@@ -833,13 +884,13 @@ def plot_antenna_ldpl_regression(
 
     if ols_all.n_exp < 0:
         ax.text(
-            0.02,
+            0.52,
             0.96,
             "PERINGATAN FISIKA:\nKemiringan negatif (n₃ = -0,859) akibat yaw ad-hoc\n→ NON-INVERTIBEL. Wajib ulang menghadap A2 (Hari-2).",
             transform=ax.transAxes,
-            ha="left",
+            ha="center",
             va="top",
-            fontsize=8.4,
+            fontsize=8.2,
             fontweight="bold",
             color="#991b1b",
             bbox=dict(boxstyle="round,pad=0.32", facecolor="#fee2e2", edgecolor="#dc2626"),
@@ -848,7 +899,7 @@ def plot_antenna_ldpl_regression(
 
     add_header_and_badge(
         fig,
-        f"Regresi OLS 3D-LDPL vs. Dual Baseline — {antenna_name} ({PORT_LABELS[port]})",
+        f"Kurva Logaritmik 3D-LDPL vs. Dual Baseline — {antenna_name} ({PORT_LABELS[port]})",
         subtitle,
         badge_text,
         badge_bg,
@@ -2425,16 +2476,17 @@ def plot_antenna_ldpl_regression_single_model(
     out_path: Path,
     censor_dxy: float | None = None,
 ) -> None:
-    """Render 1-model 3D-LDPL observed vs model curve & vertical residuals plot with uniform per-antenna y-limits."""
+    """Render 1-model 3D-LDPL logarithmic decay curve vs linear physical distance d_3D."""
     fig, ax = plt.subplots(figsize=(11.0, 6.4))
     d3d_all = np.sqrt(np.asarray(d_xy_all) ** 2 + DELTA_H_STAGE2**2)
-    x_all = np.log10(d3d_all)
     y_all = np.asarray(tm_all)
 
-    x_grid = np.linspace(min(x_all) - 0.03, max(x_all) + 0.03, 120)
-    x_ref = x_all[0]
-    y_ref = y_all[0]
-    y_2way_grid = y_ref - 10.0 * 4.0 * (x_grid - x_ref)
+    d3d_max = float(np.max(d3d_all)) + 0.18
+    d3d_grid = np.linspace(1.00, d3d_max, 240)
+    x_grid = np.log10(d3d_grid)
+    d3d_ref = float(d3d_all[0])
+    y_ref = float(y_all[0])
+    y_2way_grid = y_ref - 10.0 * 4.0 * np.log10(d3d_grid / d3d_ref)
 
     if mkey == "A2Cal":
         n_m = ols_all.n_exp
@@ -2442,20 +2494,22 @@ def plot_antenna_ldpl_regression_single_model(
         y_at_obs = ols_all.y_pred
         resids = ols_all.residuals
         rmse_db = ols_all.rmse_db
+        r0_at_1m = ols_all.rssi0
         line_color = PORT_COLORS[port]
         line_ls = "-"
         line_lbl = (
-            f"OLS 3D-LDPL A{port} ({len(d_xy_all)} titik): "
+            f"Kurva 3D-LDPL A{port} ({len(d_xy_all)} titik): "
             f"RSSI₀={fmt_id(ols_all.rssi0, 2)} dBm, n={fmt_id(n_m, 3)}, "
             f"R²={fmt_id(ols_all.r2, 4)}, RMSE={fmt_id(rmse_db, 3)} dB"
         )
         hdr_model = f"OLS Terkalibrasi A{port}Cal (n={fmt_id(n_m, 3)})"
     elif mkey == "1-Arah":
         n_m = 2.0
-        y_grid_model = y_ref - 10.0 * n_m * (x_grid - x_ref)
-        y_at_obs = y_ref - 10.0 * n_m * (x_all - x_ref)
+        y_grid_model = y_ref - 10.0 * n_m * np.log10(d3d_grid / d3d_ref)
+        y_at_obs = y_ref - 10.0 * n_m * np.log10(d3d_all / d3d_ref)
         resids = y_all - y_at_obs
         rmse_db = float(np.sqrt(np.mean(resids**2)))
+        r0_at_1m = float(y_grid_model[0])
         line_color = COLOR_BASELINE_1WAY
         line_ls = "--"
         line_lbl = f"Baseline 1-Arah (n = 2,0; 20 dB/dekade, jangkar 1,00 m) | RMSE vs obs = {fmt_id(rmse_db, 3)} dB"
@@ -2463,20 +2517,25 @@ def plot_antenna_ldpl_regression_single_model(
     else:
         n_m = 4.0
         y_grid_model = y_2way_grid
-        y_at_obs = y_ref - 10.0 * n_m * (x_all - x_ref)
+        y_at_obs = y_ref - 10.0 * n_m * np.log10(d3d_all / d3d_ref)
         resids = y_all - y_at_obs
         rmse_db = float(np.sqrt(np.mean(resids**2)))
+        r0_at_1m = float(y_grid_model[0])
         line_color = COLOR_BASELINE_2WAY
         line_ls = "-."
         line_lbl = f"Backscatter 2-Arah (γ = 4,0; 40 dB/dekade, jangkar 1,00 m) | RMSE vs obs = {fmt_id(rmse_db, 3)} dB"
         hdr_model = "Backscatter 2-Arah (γ = 4,0)"
 
-    for idx, (xv, yv, dxy) in enumerate(zip(x_all, y_all, d_xy_all)):
+    ax.axvspan(0.88, DELTA_H_STAGE2, color="#f1f5f9", alpha=0.85, zorder=1)
+    ax.axvline(1.00, color="#64748b", lw=1.0, ls=":", zorder=2)
+    ax.axvline(DELTA_H_STAGE2, color="#94a3b8", lw=1.1, ls="--", zorder=2)
+
+    for idx, (dv, yv, dxy) in enumerate(zip(d3d_all, y_all, d_xy_all)):
         is_censor = censor_dxy is not None and math.isclose(dxy, censor_dxy, abs_tol=1e-3)
         is_core = core_distances is None or any(math.isclose(dxy, cd, abs_tol=1e-3) for cd in core_distances)
         if is_censor:
             ax.scatter(
-                [xv],
+                [dv],
                 [yv],
                 s=110,
                 marker="o",
@@ -2484,11 +2543,11 @@ def plot_antenna_ldpl_regression_single_model(
                 edgecolor="#b45309",
                 lw=2.0,
                 zorder=7,
-                label="Titik tersensor kiri (3,00 m; n=84)" if idx == len(x_all) - 1 else None,
+                label="Titik tersensor kiri (3,00 m; n=84)" if idx == len(d3d_all) - 1 else None,
             )
         elif is_core:
             ax.scatter(
-                [xv],
+                [dv],
                 [yv],
                 s=85,
                 marker="o",
@@ -2500,7 +2559,7 @@ def plot_antenna_ldpl_regression_single_model(
             )
         else:
             ax.scatter(
-                [xv],
+                [dv],
                 [yv],
                 s=72,
                 marker="^",
@@ -2511,15 +2570,23 @@ def plot_antenna_ldpl_regression_single_model(
                 label="Truncated Mean titik sela (0,25 m)" if idx == 1 else None,
             )
 
-        ax.vlines(xv, float(y_at_obs[idx]), yv, color="#94a3b8", lw=1.05, ls=":", zorder=3)
-        dy_pts = (14 if idx % 2 == 0 else 30) if len(d_xy_all) > 7 else 13
+        ax.vlines(dv, float(y_at_obs[idx]), yv, color="#94a3b8", lw=1.05, ls=":", zorder=3)
+        if len(d_xy_all) > 7:
+            if math.isclose(dxy, 1.50, abs_tol=1e-3):
+                dy_pts = 38
+            elif math.isclose(dxy, 1.75, abs_tol=1e-3):
+                dy_pts = -14
+            else:
+                dy_pts = 14 if idx % 2 == 0 else 32
+        else:
+            dy_pts = 13
         ax.annotate(
             f"{fmt_id(dxy, 2)} m\n({resids[idx]:+.2f})".replace(".", ","),
-            xy=(xv, yv),
+            xy=(dv, yv),
             xytext=(0, dy_pts),
             textcoords="offset points",
             ha="center",
-            va="bottom",
+            va="bottom" if dy_pts > 0 else "top",
             fontsize=7.3,
             color="#1e293b",
             bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.84),
@@ -2527,11 +2594,21 @@ def plot_antenna_ldpl_regression_single_model(
             zorder=8,
         )
 
-    ax.plot(x_grid, y_grid_model, color=line_color, lw=2.4, ls=line_ls, label=line_lbl, zorder=4)
+    ax.plot(d3d_grid, y_grid_model, color=line_color, lw=2.4, ls=line_ls, label=line_lbl, zorder=4)
+    ax.scatter(
+        [1.00],
+        [r0_at_1m],
+        s=58,
+        marker="D",
+        facecolor="white",
+        edgecolor=line_color,
+        lw=1.8,
+        zorder=6,
+    )
     if mkey == "A2Cal" and ols_core is not None:
         y_fit_core = ols_core.rssi0 - 10.0 * ols_core.n_exp * x_grid
         ax.plot(
-            x_grid,
+            d3d_grid,
             y_fit_core,
             color="#0f172a",
             lw=1.8,
@@ -2543,15 +2620,50 @@ def plot_antenna_ldpl_regression_single_model(
             zorder=4,
         )
 
-    ax_top = ax.secondary_xaxis("top", functions=(lambda x: 10.0**x, lambda d: np.log10(np.maximum(d, 1e-6))))
-    ax_top.set_xlabel("Jarak Miring 3D Aktual d_3D = √(d_xy² + 1,25²) (meter)", fontsize=9.8, labelpad=6)
-    ax_top.set_xticks([1.60, 2.00, 2.40, 2.80, 3.25, 3.72])
-    ax_top.set_xticklabels([fmt_id(v, 2) for v in [1.60, 2.00, 2.40, 2.80, 3.25, 3.72]])
+    ax_top = ax.secondary_xaxis(
+        "top",
+        functions=(lambda d: np.log10(np.maximum(d, 1e-6)), lambda x: 10.0**x),
+    )
+    ax_top.set_xlabel("Domain Linearisasi OLS: log₁₀(d_3D / d₀) dengan d₀ = 1,00 m", fontsize=9.6, labelpad=6)
+    top_ticks = [0.00, 0.15, 0.25, 0.35, 0.45, 0.55] if d3d_max >= 3.60 else [0.00, 0.15, 0.25, 0.35, 0.45, 0.52]
+    ax_top.set_xticks(top_ticks)
+    ax_top.set_xticklabels([fmt_id(v, 2) for v in top_ticks])
 
-    y_low = max(-95.0, min(float(np.min(y_all)) - 2.6, float(np.min(y_2way_grid)) - 2.0))
-    y_high = max(float(np.max(y_all)) + 4.2, -68.5)
+    if mkey == "A2Cal":
+        y_low = min(float(np.min(y_all)), float(np.min(y_grid_model))) - 1.8
+        y_high = max(float(np.max(y_all)) + 3.2, float(np.max(y_grid_model)) + 1.5)
+    elif mkey == "1-Arah":
+        y_low = min(float(np.min(y_all)), float(np.min(y_grid_model))) - 1.8
+        y_high = max(float(np.max(y_all)) + 3.6, float(np.max(y_grid_model)) + 1.5)
+    else:
+        y_low = max(-95.0, min(float(np.min(y_all)), float(np.min(y_grid_model))) - 2.0)
+        y_high = max(float(np.max(y_all)) + 3.8, float(np.max(y_grid_model)) + 1.5)
+    ax.set_xlim(0.88, d3d_max)
     ax.set_ylim(y_low, y_high)
-    ax.set_xlabel("log₁₀(d_3D / d₀) dengan d₀ = 1,00 m dan Δh = 1,25 m")
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: fmt_id(v, 2)))
+    ax.text(
+        1.015,
+        y_low + 0.25,
+        "d₀ = 1,00 m",
+        fontsize=7.4,
+        color="#475569",
+        rotation=90,
+        ha="left",
+        va="bottom",
+        zorder=4,
+    )
+    ax.text(
+        DELTA_H_STAGE2 + 0.02,
+        y_low + 0.25,
+        "Δh = 1,25 m (batas clamping)",
+        fontsize=7.4,
+        color="#64748b",
+        rotation=90,
+        ha="left",
+        va="bottom",
+        zorder=4,
+    )
+    ax.set_xlabel("Jarak Miring 3D Aktual d_3D = √(d_xy² + 1,25²) (meter) — Skala Linier")
     ax.set_ylabel(f"Truncated Mean RSSI {PORT_LABELS[port]} (dBm)")
     ax.legend(
         loc="upper center",
@@ -2564,7 +2676,7 @@ def plot_antenna_ldpl_regression_single_model(
     )
     add_header_and_badge(
         fig,
-        f"Kurva 3D-LDPL {antenna_name} ({PORT_LABELS[port]}) — {hdr_model}",
+        f"Kurva Logaritmik 3D-LDPL {antenna_name} ({PORT_LABELS[port]}) — {hdr_model}",
         subtitle,
         badge_text,
         badge_bg,
