@@ -21,7 +21,7 @@
   - `AGENTS.md` — this top-level DOX contract, ground-truth state matrix, isolation guardrails, and Child DOX Index
   - `README.md` — concise executive map and active vs. superseded configuration summary (`< 8 KB`)
   - `briefings/` — advisor/stakeholder summary digests and derived briefing charts
-  - `field-instructor-report/` — non-technical Bahasa Indonesia PDF-ready executive report for the PT KRA Pre-Machining field instructor (`pre-machining-u01-u09-report.md`, `README.md`, `15` simplified PNG charts in `charts/`)
+  - `field-instructor-report/` — non-technical Bahasa Indonesia PDF-ready executive report for the PT KRA Pre-Machining field instructor (`pre-machining-uhf-rfid-localization-report.md`, `README.md`, `15` simplified PNG charts in `charts/`)
   - `scripts/verify_field_docs.py` — zero-dependency integrity checker (links, byte caps, asset cataloging, quarantine/campaign isolation)
   - `scripts/generate_v2_separated_charts.py` — reproducible Python generator (`csv` + `numpy` + `matplotlib`, zero `pandas`) producing `88` single-topic, per-port, per-test-point & per-model PNG charts for `Stage 1` and `Stage 2 Day 1` (`charts/stage1-analytics/` + `per-port/` and `charts/stage2-day1/` + `per-port/` + `per-test-point/` + `per-model/`)
   - `scripts/generate_v2_day2_charts.py` — reproducible Python generator (`csv` + `numpy` + `matplotlib`, zero `pandas`) producing `83` full-parity PNG charts for `Stage 2 Day 2 (7 Dec 2026)` under `campaigns/02-revised-v2/charts/stage2-day2/` (`13` single-topic + `9` `per-port/` + `9` `per-test-point/` + `52` `per-model/`)
