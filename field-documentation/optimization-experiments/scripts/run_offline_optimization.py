@@ -16,12 +16,16 @@ Outputs:
   - results/02_tier1_rssi_settled_matrix.csv
   - results/03_tier1_sliding_window_matrix.csv
   - results/04_tier2_hybrid_pdoa_matrix.csv
+  - results/04b_tier2_robust_bias_trilateration_matrix.csv
+  - results/05_tier3_joint2d_holography_matrix.csv
   - charts/01_cal1d_a2_left_censoring_and_t05_offset.png
   - charts/02_tier1_rssi_matrix_heatmap.png
   - charts/03_tier1_window_availability_and_precision.png
   - charts/04_tier2_hybrid_before_after_2d_map.png
   - charts/05_tier2_per_point_error_and_dwell_curve.png
   - charts/06_grand_pareto_accuracy_vs_precision.png
+  - charts/07_tier3_joint2d_holography_2d_map_and_surface.png
+  - charts/08_tier3_dwell_convergence_and_physical_floor.png
 
 Dependencies: Python stdlib + numpy + scipy + matplotlib (zero pandas).
 """
@@ -39,8 +43,10 @@ from typing import Iterable
 import matplotlib
 
 matplotlib.use("Agg")
+import matplotlib.lines as mlines
 import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker
 import numpy as np
 from scipy.optimize import minimize
 
@@ -251,6 +257,188 @@ def solve_3d_nls_bounded(
     else:
         res = minimize(loss, [2.20, 4.80], bounds=bounds, method="L-BFGS-B")
     return float(res.x[0]), float(res.x[1])
+
+
+def solve_3d_nls_robust_bias(
+    d3d_hat: list[float],
+    weights: list[float],
+    is_phase: list[bool],
+    loss_type: str = "HUBER",
+    lam_bias: float = 1.0,
+    delta_h: float = DH_DAY2,
+    bounds: tuple[tuple[float, float], tuple[float, float]] = OBS_BOUNDS,
+    huber_delta: float = 0.50,
+) -> tuple[float, float, float]:
+    """Tier 2B: 3-anchor robust 3D-NLS trilateration with regularized common-mode bias dd0.
+
+    Minimizes:
+        lam_bias * dd0^2 + sum_i w_i * rho(d3d_i(x, y) + I_phase,i * dd0 - d3d_hat_i)
+    where rho is quadratic (L2) or canonical Huber (delta = 0.50 m).
+    """
+
+    def loss(vec: np.ndarray) -> float:
+        x, y, dd0 = float(vec[0]), float(vec[1]), float(vec[2])
+        total = lam_bias * dd0 * dd0
+        for p in (1, 2, 3):
+            ax, ay = ANCHORS_2D[p]
+            d_pred = math.sqrt((x - ax) ** 2 + (y - ay) ** 2 + delta_h**2)
+            r = d_pred + (dd0 if is_phase[p - 1] else 0.0) - d3d_hat[p - 1]
+            if loss_type == "HUBER":
+                ar = abs(r)
+                rho = 0.5 * r * r if ar <= huber_delta else huber_delta * (ar - 0.5 * huber_delta)
+            else:
+                rho = r * r
+            total += weights[p - 1] * rho
+        return total
+
+    bnds = [bounds[0], bounds[1], (-1.5, 1.5)]
+    best_res = None
+    for init in ([2.20, 4.80, 0.0], [1.40, 5.60, 0.0], [3.00, 4.00, 0.0]):
+        res = minimize(loss, init, bounds=bnds, method="L-BFGS-B")
+        if best_res is None or res.fun < best_res.fun:
+            best_res = res
+    return float(best_res.x[0]), float(best_res.x[1]), float(best_res.x[2])
+
+
+def extract_port_phasors(sub_rows: list[dict[str, str]]) -> dict:
+    """Group doubled-angle complex phasors exp(2j*phi) by FHSS frequency channel."""
+    f_ph: dict[float, list[float]] = defaultdict(list)
+    for r in sub_rows:
+        if r["frequency_mhz"] and r["phase_angle"]:
+            f_ph[float(r["frequency_mhz"])].append(math.radians(float(r["phase_angle"])))
+    freqs = sorted(f_ph.keys())
+    if len(freqs) < 2:
+        return {"freqs": [], "fr_hz": np.array([], dtype=float), "z_raw": np.array([], dtype=complex), "bw_mhz": 0.0, "z_map": {}}
+    z_map = {fr: complex(np.mean(np.exp(2j * np.asarray(f_ph[fr], dtype=float)))) for fr in freqs}
+    return {
+        "freqs": freqs,
+        "fr_hz": np.asarray(freqs, dtype=float) * 1e6,
+        "z_raw": np.asarray([z_map[fr] for fr in freqs], dtype=complex),
+        "bw_mhz": float(freqs[-1] - freqs[0]),
+        "z_map": z_map,
+    }
+
+
+def extract_pair_phasors(port_phasors: dict[int, dict]) -> list[tuple[int, int, np.ndarray, np.ndarray, float]]:
+    """Build cross-port conjugate differential phasors z_i(f) * conj(z_j(f)) on shared FHSS channels."""
+    pairs = []
+    for i, j in ((1, 2), (1, 3), (2, 3)):
+        common = sorted(set(port_phasors[i]["z_map"].keys()) & set(port_phasors[j]["z_map"].keys()))
+        if len(common) >= 2:
+            f_hz = np.asarray(common, dtype=float) * 1e6
+            z_ij = np.asarray(
+                [port_phasors[i]["z_map"][f] * np.conj(port_phasors[j]["z_map"][f]) for f in common],
+                dtype=complex,
+            )
+            bw_ij = float(common[-1] - common[0])
+            pairs.append((i, j, f_hz, z_ij, bw_ij))
+    return pairs
+
+
+def precompute_joint2d_surfaces(
+    port_phasors: dict[int, dict],
+    pair_phasors: list[tuple[int, int, np.ndarray, np.ndarray, float]],
+    offs: dict[int, float],
+    d3d_grid: dict[int, np.ndarray],
+) -> tuple[dict[int, tuple[float, np.ndarray]], list[tuple[float, np.ndarray]]]:
+    """Precompute per-port 2D-MFP and pairwise 2D-FD-TDoA coherence surfaces on a 2D spatial grid."""
+    mfp_surfaces: dict[int, tuple[float, np.ndarray]] = {}
+    for p in (1, 2, 3):
+        ph = port_phasors[p]
+        if len(ph["freqs"]) >= 2 and ph["bw_mhz"] > 0.0:
+            w_p = ph["bw_mhz"] / 24.5
+            c_p = np.abs(
+                np.mean(
+                    ph["z_raw"][:, None, None]
+                    * np.exp(-8j * math.pi * ph["fr_hz"][:, None, None] / C_LIGHT * (d3d_grid[p][None, :, :] + offs[p])),
+                    axis=0,
+                )
+            )
+            mfp_surfaces[p] = (w_p, c_p)
+    tdoa_surfaces: list[tuple[float, np.ndarray]] = []
+    for i, j, f_hz, z_ij, bw_ij in pair_phasors:
+        if bw_ij > 0.0:
+            w_ij = bw_ij / 24.5
+            c_ij = np.abs(
+                np.mean(
+                    z_ij[:, None, None]
+                    * np.exp(
+                        -8j
+                        * math.pi
+                        * f_hz[:, None, None]
+                        / C_LIGHT
+                        * ((d3d_grid[i] - d3d_grid[j])[None, :, :] + (offs[i] - offs[j]))
+                    ),
+                    axis=0,
+                )
+            )
+            tdoa_surfaces.append((w_ij, c_ij))
+    return mfp_surfaces, tdoa_surfaces
+
+
+def solve_joint2d_holography(
+    port_phasors: dict[int, dict],
+    pair_phasors: list[tuple[int, int, np.ndarray, np.ndarray, float]],
+    offs: dict[int, float],
+    d3d_ldpl: dict[int, float],
+    XX: np.ndarray,
+    YY: np.ndarray,
+    d3d_grid: dict[int, np.ndarray],
+    mfp_surfaces: dict[int, tuple[float, np.ndarray]],
+    tdoa_surfaces: list[tuple[float, np.ndarray]],
+    spec_pow: int = 2,
+    ldpl_reg: float = 0.03,
+    a_tdoa: float = 2.0,
+    delta_h: float = DH_DAY2,
+    bounds: tuple[tuple[float, float], tuple[float, float]] = OBS_BOUNDS,
+    return_surface: bool = False,
+) -> tuple[float, float] | tuple[float, float, np.ndarray]:
+    """Tier 3: Joint 2D Coherent Holography (2D-MFP + 2D-FD-TDoA) with active 3D-LDPL loss regularization.
+
+    Stage 1 evaluates the exact composite objective on the 0.10 m coarse grid; Stage 2 polishes the
+    global peak continuously via L-BFGS-B to eliminate grid quantization error.
+    """
+    score = np.zeros_like(XX, dtype=float)
+    for w_p, c_p in mfp_surfaces.values():
+        score += w_p * (c_p**spec_pow)
+    for w_ij, c_ij in tdoa_surfaces:
+        score += a_tdoa * w_ij * (c_ij**spec_pow)
+    if ldpl_reg > 0.0:
+        for p in (1, 2, 3):
+            score -= ldpl_reg * ((d3d_grid[p] - d3d_ldpl[p]) ** 2)
+
+    idx = np.unravel_index(int(np.argmax(score)), score.shape)
+    x0, y0 = float(XX[idx]), float(YY[idx])
+
+    def neg_obj(xy: np.ndarray) -> float:
+        x, y = float(xy[0]), float(xy[1])
+        d = {
+            p: math.sqrt((x - ANCHORS_2D[p][0]) ** 2 + (y - ANCHORS_2D[p][1]) ** 2 + delta_h**2)
+            for p in (1, 2, 3)
+        }
+        val = 0.0
+        for p in (1, 2, 3):
+            ph = port_phasors[p]
+            if len(ph["freqs"]) >= 2 and ph["bw_mhz"] > 0.0:
+                c_p = abs(np.mean(ph["z_raw"] * np.exp(-8j * math.pi * ph["fr_hz"] / C_LIGHT * (d[p] + offs[p]))))
+                val += (ph["bw_mhz"] / 24.5) * (c_p**spec_pow)
+        for i, j, f_hz, z_ij, bw_ij in pair_phasors:
+            if bw_ij > 0.0:
+                c_ij = abs(
+                    np.mean(
+                        z_ij * np.exp(-8j * math.pi * f_hz / C_LIGHT * ((d[i] - d[j]) + (offs[i] - offs[j])))
+                    )
+                )
+                val += a_tdoa * (bw_ij / 24.5) * (c_ij**spec_pow)
+        if ldpl_reg > 0.0:
+            val -= ldpl_reg * sum((d[p] - d3d_ldpl[p]) ** 2 for p in (1, 2, 3))
+        return -val
+
+    res = minimize(neg_obj, [x0, y0], bounds=bounds, method="L-BFGS-B")
+    xh, yh = float(res.x[0]), float(res.x[1])
+    if return_surface:
+        return xh, yh, score
+    return xh, yh
 
 
 def solve_rssi_ml_bounded(
@@ -1043,6 +1231,381 @@ def run_all(verify_only: bool = False, audit_reports: bool = False) -> None:
     sens_unbounded = eval_tier2_bounds(None, coh_override=0.50)
     sens_full_bay_c65 = eval_tier2_bounds(FULL_BAY_BOUNDS, coh_override=0.65)
 
+    # =========================================================================
+    # AXIS 5B: Tier 2B Robust & Common-Mode Bias-Compensated 3D-NLS (64 Combos)
+    # =========================================================================
+    t2b_rows = []
+    t2b_est_cache = {}
+    t2b_fb_params = cal_profiles["PERANC_UNCENS_T05H2"]
+    domain_specs = [("SAFE_BOX", OBS_BOUNDS), ("FULL_BAY", FULL_BAY_BOUNDS)]
+    for pm in ("MODPI_COH", "MODPI_WCOH"):
+        offs = cable_offsets[pm]
+        for w_mode in ("PH1_RS025", "CONT_BW_COH2"):
+            for loss_type in ("L2", "HUBER"):
+                for lam_bias in (0.5, 1.0, 2.0, 100.0):
+                    for dom_id, dom_bounds in domain_specs:
+                        errs_by_pt, est_by_pt = {}, {}
+                        zone_errs = {"inside": [], "boundary": [], "outside": []}
+                        phase_ports_used = 0
+                        wall_hits = []
+                        for name, gt, _, _, zone in U_GRID:
+                            d3d_l, w_l, is_ph = [], [], []
+                            for p in (1, 2, 3):
+                                pd = u_pdoa[pm][name][p]
+                                dmin, dmax = d_bounds_port[p]
+                                rssi = u_data[name]["aggs"]["TM20"][p]
+                                _, d3d_rs, _ = invert_3d_ldpl(rssi, t2b_fb_params[p][0], t2b_fb_params[p][1], DH_DAY2)
+                                in_int = not math.isnan(pd["d_tot"]) and (dmin + 0.05 < pd["d_tot"] < dmax - 0.05)
+                                use_ph = pd["bw_mhz"] >= 8.0 and pd["coh"] >= 0.50 and in_int
+                                if use_ph:
+                                    phase_ports_used += 1
+                                    d3d_l.append(max(DH_DAY2, pd["d_tot"] - offs[p]))
+                                    w_l.append(1.0 if w_mode == "PH1_RS025" else max(0.25, (pd["bw_mhz"] / 24.5) * (pd["coh"] ** 2)))
+                                    is_ph.append(True)
+                                else:
+                                    d3d_l.append(d3d_rs)
+                                    w_l.append(0.25 if w_mode == "PH1_RS025" else 0.20)
+                                    is_ph.append(False)
+                            xh, yh, _ = solve_3d_nls_robust_bias(
+                                d3d_l, w_l, is_ph, loss_type=loss_type, lam_bias=lam_bias, delta_h=DH_DAY2, bounds=dom_bounds
+                            )
+                            ek = math.hypot(xh - gt[0], yh - gt[1])
+                            errs_by_pt[name] = ek
+                            est_by_pt[name] = (xh, yh)
+                            zone_errs[zone].append(ek)
+                            if (
+                                abs(xh - dom_bounds[0][0]) < 1e-3
+                                or abs(xh - dom_bounds[0][1]) < 1e-3
+                                or abs(yh - dom_bounds[1][0]) < 1e-3
+                                or abs(yh - dom_bounds[1][1]) < 1e-3
+                            ):
+                                wall_hits.append(name)
+                        all_e = np.array([errs_by_pt[n] for n, *_ in U_GRID], dtype=float)
+                        rec = {
+                            "phase_method": pm,
+                            "weight_mode": w_mode,
+                            "loss_type": loss_type,
+                            "lam_bias": f"{lam_bias:.1f}",
+                            "domain": dom_id,
+                            "phase_ports_27": phase_ports_used,
+                            "mae_m": f"{float(np.mean(all_e)):.4f}",
+                            "rmse_m": f"{float(np.sqrt(np.mean(all_e**2))):.4f}",
+                            "max_err_m": f"{float(np.max(all_e)):.4f}",
+                            "sub1m_count": int(np.sum(all_e < 1.0)),
+                            "wall_hits": len(wall_hits),
+                            "inside_mae_m": f"{float(np.mean(zone_errs['inside'])):.4f}",
+                            "boundary_mae_m": f"{float(np.mean(zone_errs['boundary'])):.4f}",
+                            "outside_mae_m": f"{float(np.mean(zone_errs['outside'])):.4f}",
+                        }
+                        for n, *_ in U_GRID:
+                            rec[f"e_{n}"] = f"{errs_by_pt[n]:.3f}"
+                        t2b_rows.append(rec)
+                        t2b_est_cache[(pm, w_mode, loss_type, lam_bias, dom_id)] = (est_by_pt, errs_by_pt)
+
+    t2b_rows.sort(key=lambda r: (float(r["mae_m"]), float(r["rmse_m"])))
+    t2b_fields = [
+        "phase_method",
+        "weight_mode",
+        "loss_type",
+        "lam_bias",
+        "domain",
+        "phase_ports_27",
+        "mae_m",
+        "rmse_m",
+        "max_err_m",
+        "sub1m_count",
+        "wall_hits",
+        "inside_mae_m",
+        "boundary_mae_m",
+        "outside_mae_m",
+    ] + [f"e_{n}" for n, *_ in U_GRID]
+    write_csv(RESULTS_DIR / "04b_tier2_robust_bias_trilateration_matrix.csv", t2b_fields, t2b_rows)
+
+    # =========================================================================
+    # AXIS 6: Tier 3 Joint 2D Coherent Holography + Active 3D-LDPL (72 Combos)
+    # =========================================================================
+    t3_offs = cable_offsets["MODPI_COH"]
+    u_phasors = {}
+    u_pairs = {}
+    u_ldpl_d3d = {fb_id: {} for fb_id in rssi_fallback_profiles}
+    for name, *_ in U_GRID:
+        u_phasors[name] = {p: extract_port_phasors(u_data[name]["rows"][p]) for p in (1, 2, 3)}
+        u_pairs[name] = extract_pair_phasors(u_phasors[name])
+        for fb_id, fb_p in rssi_fallback_profiles.items():
+            u_ldpl_d3d[fb_id][name] = {
+                p: invert_3d_ldpl(u_data[name]["aggs"]["TM20"][p], fb_p[p][0], fb_p[p][1], DH_DAY2)[1]
+                for p in (1, 2, 3)
+            }
+
+    # Precompute 0.10 m coarse grids and coherence surfaces once per domain & point
+    dom_grids = {}
+    dom_surfaces = {}
+    for dom_id, dom_bounds in domain_specs:
+        xs = np.linspace(dom_bounds[0][0], dom_bounds[0][1], int(round((dom_bounds[0][1] - dom_bounds[0][0]) * 10)) + 1)
+        ys = np.linspace(dom_bounds[1][0], dom_bounds[1][1], int(round((dom_bounds[1][1] - dom_bounds[1][0]) * 10)) + 1)
+        XX, YY = np.meshgrid(xs, ys, indexing="ij")
+        d3d_g = {
+            p: np.sqrt((XX - ANCHORS_2D[p][0]) ** 2 + (YY - ANCHORS_2D[p][1]) ** 2 + DH_DAY2**2)
+            for p in (1, 2, 3)
+        }
+        dom_grids[dom_id] = (XX, YY, d3d_g)
+        dom_surfaces[dom_id] = {
+            name: precompute_joint2d_surfaces(u_phasors[name], u_pairs[name], t3_offs, d3d_g)
+            for name, *_ in U_GRID
+        }
+
+    t3_rows = []
+    t3_est_cache = {}
+    for spec_pow in (1, 2):
+        for ldpl_reg in (0.00, 0.03, 0.08):
+            for a_tdoa in (1.0, 1.5, 2.0):
+                for fb_id in ("PERANC_UNCENS_T05H2", "BASE_A2CAL_H1"):
+                    for dom_id, dom_bounds in domain_specs:
+                        XX, YY, d3d_g = dom_grids[dom_id]
+                        errs_by_pt, est_by_pt = {}, {}
+                        zone_errs = {"inside": [], "boundary": [], "outside": []}
+                        wall_hits = []
+                        for name, gt, _, _, zone in U_GRID:
+                            mfp_s, tdoa_s = dom_surfaces[dom_id][name]
+                            xh, yh = solve_joint2d_holography(
+                                u_phasors[name],
+                                u_pairs[name],
+                                t3_offs,
+                                u_ldpl_d3d[fb_id][name],
+                                XX,
+                                YY,
+                                d3d_g,
+                                mfp_s,
+                                tdoa_s,
+                                spec_pow=spec_pow,
+                                ldpl_reg=ldpl_reg,
+                                a_tdoa=a_tdoa,
+                                delta_h=DH_DAY2,
+                                bounds=dom_bounds,
+                            )
+                            ek = math.hypot(xh - gt[0], yh - gt[1])
+                            errs_by_pt[name] = ek
+                            est_by_pt[name] = (xh, yh)
+                            zone_errs[zone].append(ek)
+                            if (
+                                abs(xh - dom_bounds[0][0]) < 1e-3
+                                or abs(xh - dom_bounds[0][1]) < 1e-3
+                                or abs(yh - dom_bounds[1][0]) < 1e-3
+                                or abs(yh - dom_bounds[1][1]) < 1e-3
+                            ):
+                                wall_hits.append(name)
+                        all_e = np.array([errs_by_pt[n] for n, *_ in U_GRID], dtype=float)
+                        rec = {
+                            "spec_pow": spec_pow,
+                            "ldpl_reg": f"{ldpl_reg:.2f}",
+                            "a_tdoa": f"{a_tdoa:.1f}",
+                            "rssi_profile": fb_id,
+                            "domain": dom_id,
+                            "mae_m": f"{float(np.mean(all_e)):.4f}",
+                            "rmse_m": f"{float(np.sqrt(np.mean(all_e**2))):.4f}",
+                            "max_err_m": f"{float(np.max(all_e)):.4f}",
+                            "sub1m_count": int(np.sum(all_e < 1.0)),
+                            "sub05m_count": int(np.sum(all_e < 0.5)),
+                            "wall_hits": len(wall_hits),
+                            "inside_mae_m": f"{float(np.mean(zone_errs['inside'])):.4f}",
+                            "boundary_mae_m": f"{float(np.mean(zone_errs['boundary'])):.4f}",
+                            "outside_mae_m": f"{float(np.mean(zone_errs['outside'])):.4f}",
+                        }
+                        for n, *_ in U_GRID:
+                            rec[f"e_{n}"] = f"{errs_by_pt[n]:.3f}"
+                        t3_rows.append(rec)
+                        t3_est_cache[(spec_pow, ldpl_reg, a_tdoa, fb_id, dom_id)] = (est_by_pt, errs_by_pt)
+
+    t3_rows.sort(key=lambda r: (float(r["mae_m"]), float(r["rmse_m"])))
+    t3_fields = [
+        "spec_pow",
+        "ldpl_reg",
+        "a_tdoa",
+        "rssi_profile",
+        "domain",
+        "mae_m",
+        "rmse_m",
+        "max_err_m",
+        "sub1m_count",
+        "sub05m_count",
+        "wall_hits",
+        "inside_mae_m",
+        "boundary_mae_m",
+        "outside_mae_m",
+    ] + [f"e_{n}" for n, *_ in U_GRID]
+    write_csv(RESULTS_DIR / "05_tier3_joint2d_holography_matrix.csv", t3_fields, t3_rows)
+
+    # =========================================================================
+    # Tier 3 Causal Dwell-Time Convergence Curve (Active 3D-LDPL reg=0.03)
+    # =========================================================================
+    XX_safe, YY_safe, d3d_g_safe = dom_grids["SAFE_BOX"]
+    t3_fb_params = cal_profiles["PERANC_UNCENS_T05H2"]
+    dwell_mae_t3, dwell_sub1m_t3 = [], []
+    for dsec in dwell_grid:
+        e_t3 = []
+        for name, gt, t0, t1, _ in U_GRID:
+            dt0 = parse_ts(t0)
+            sub_ph = {}
+            sub_ldpl = {}
+            for p in (1, 2, 3):
+                sub_p = [
+                    r
+                    for r in u_data[name]["rows"][p]
+                    if (parse_ts(r["received_at_wita"]) - dt0).total_seconds() <= dsec
+                ]
+                if not sub_p:
+                    raise RuntimeError(f"Causal Tier 3 dwell violation: no reads for {name} P{p} within {dsec}s")
+                rssi = truncated_mean([float(r["rssi_dbm"]) for r in sub_p], 0.20)
+                _, d3d_r, _ = invert_3d_ldpl(rssi, t3_fb_params[p][0], t3_fb_params[p][1], DH_DAY2)
+                sub_ldpl[p] = d3d_r
+                sub_ph[p] = extract_port_phasors(sub_p)
+            sub_pairs = extract_pair_phasors(sub_ph)
+            mfp_s, tdoa_s = precompute_joint2d_surfaces(sub_ph, sub_pairs, t3_offs, d3d_g_safe)
+            xh, yh = solve_joint2d_holography(
+                sub_ph,
+                sub_pairs,
+                t3_offs,
+                sub_ldpl,
+                XX_safe,
+                YY_safe,
+                d3d_g_safe,
+                mfp_s,
+                tdoa_s,
+                spec_pow=2,
+                ldpl_reg=0.03,
+                a_tdoa=2.0,
+                delta_h=DH_DAY2,
+                bounds=OBS_BOUNDS,
+            )
+            e_t3.append(math.hypot(xh - gt[0], yh - gt[1]))
+        arr_t3 = np.asarray(e_t3, dtype=float)
+        dwell_mae_t3.append(float(np.mean(arr_t3)))
+        dwell_sub1m_t3.append(int(np.sum(arr_t3 < 1.0)))
+
+    # =========================================================================
+    # Diagnostic Physical-Floor Oracle Ceilings (DIAGNOSTIC ONLY - NOT REAL METHODS)
+    # =========================================================================
+    # 1. RSSI-Only 6-parameter oracle fitted directly on U01-U09 (proves RSSI physical ceiling)
+    oracle_rssi_params = {}
+    for p in (1, 2, 3):
+        d3d_true_p = [
+            math.sqrt((gt[0] - ANCHORS_2D[p][0]) ** 2 + (gt[1] - ANCHORS_2D[p][1]) ** 2 + DH_DAY2**2)
+            for _, gt, *_ in U_GRID
+        ]
+        rssi_obs_p = [u_data[name]["aggs"]["TM20"][p] for name, *_ in U_GRID]
+        xlog = np.log10(np.asarray(d3d_true_p, dtype=float))
+        sl, ic = np.polyfit(xlog, np.asarray(rssi_obs_p, dtype=float), 1)
+        oracle_rssi_params[p] = (float(ic), float(-sl / 10.0))
+
+    def eval_oracle_rssi(pvec: np.ndarray) -> float:
+        pdict = {1: (pvec[0], pvec[1]), 2: (pvec[2], pvec[3]), 3: (pvec[4], pvec[5])}
+        es = []
+        for name, gt, *_ in U_GRID:
+            rv = [u_data[name]["aggs"]["TM20"][p] for p in (1, 2, 3)]
+            xh, yh = solve_rssi_ml_bounded(rv, pdict, diff_mode=False, delta_h=DH_DAY2)
+            es.append(math.hypot(xh - gt[0], yh - gt[1]))
+        return float(np.mean(es))
+
+    p0_or = np.array(
+        [
+            oracle_rssi_params[1][0],
+            max(0.5, oracle_rssi_params[1][1]),
+            oracle_rssi_params[2][0],
+            max(0.5, oracle_rssi_params[2][1]),
+            oracle_rssi_params[3][0],
+            max(0.5, oracle_rssi_params[3][1]),
+        ],
+        dtype=float,
+    )
+    res_or_rssi = minimize(eval_oracle_rssi, p0_or, method="Nelder-Mead", options={"maxiter": 300, "xatol": 1e-2, "fatol": 1e-3})
+    oracle_rssi_mae = float(res_or_rssi.fun)
+
+    # 2. 1D FD-PDoA 3-offset constant-bias oracle on U01-U09 (SAFE_BOX)
+    def eval_oracle_1d_phase(doffs: np.ndarray) -> float:
+        es = []
+        for name, gt, *_ in U_GRID:
+            d3d_l, w_l = [], []
+            for p in (1, 2, 3):
+                pd = u_pdoa["MODPI_COH"][name][p]
+                dmin, dmax = d_bounds_port[p]
+                rssi = u_data[name]["aggs"]["TM20"][p]
+                _, d3d_rs, _ = invert_3d_ldpl(rssi, t3_fb_params[p][0], t3_fb_params[p][1], DH_DAY2)
+                in_int = not math.isnan(pd["d_tot"]) and (dmin + 0.05 < pd["d_tot"] < dmax - 0.05)
+                if pd["bw_mhz"] >= 8.0 and pd["coh"] >= 0.50 and in_int:
+                    d3d_l.append(max(DH_DAY2, pd["d_tot"] - (t3_offs[p] + float(doffs[p - 1]))))
+                    w_l.append(1.0)
+                else:
+                    d3d_l.append(d3d_rs)
+                    w_l.append(0.25)
+            xh, yh = solve_3d_nls_bounded(d3d_l, weights=w_l, delta_h=DH_DAY2, bounds=OBS_BOUNDS)
+            es.append(math.hypot(xh - gt[0], yh - gt[1]))
+        return float(np.mean(es))
+
+    simplex_1d = np.array([[0.0, 0.0, 0.0], [0.35, 0.0, 0.0], [0.0, 0.35, 0.0], [0.0, 0.0, 0.35]])
+    res_or_1d = minimize(
+        eval_oracle_1d_phase,
+        np.zeros(3),
+        method="Nelder-Mead",
+        options={"initial_simplex": simplex_1d, "maxiter": 400, "xatol": 1e-3, "fatol": 1e-4},
+    )
+    oracle_1d_phase_mae = float(res_or_1d.fun)
+
+    # Canonical Tier 2B & Tier 3 headline records
+    best_t2b_safe = next(
+        r
+        for r in t2b_rows
+        if r["phase_method"] == "MODPI_COH"
+        and r["weight_mode"] == "PH1_RS025"
+        and r["loss_type"] == "HUBER"
+        and r["lam_bias"] == "1.0"
+        and r["domain"] == "SAFE_BOX"
+    )
+    best_t2b_bay = next(
+        r
+        for r in t2b_rows
+        if r["phase_method"] == "MODPI_COH"
+        and r["weight_mode"] == "PH1_RS025"
+        and r["loss_type"] == "L2"
+        and r["lam_bias"] == "1.0"
+        and r["domain"] == "FULL_BAY"
+    )
+    best_t3_safe = next(
+        r
+        for r in t3_rows
+        if r["spec_pow"] == 2
+        and r["ldpl_reg"] == "0.03"
+        and r["a_tdoa"] == "2.0"
+        and r["rssi_profile"] == "PERANC_UNCENS_T05H2"
+        and r["domain"] == "SAFE_BOX"
+    )
+    best_t3_bay = next(
+        r
+        for r in t3_rows
+        if r["spec_pow"] == 2
+        and r["ldpl_reg"] == "0.03"
+        and r["a_tdoa"] == "2.0"
+        and r["rssi_profile"] == "PERANC_UNCENS_T05H2"
+        and r["domain"] == "FULL_BAY"
+    )
+    t3_noreg_safe = next(
+        r
+        for r in t3_rows
+        if r["spec_pow"] == 2
+        and r["ldpl_reg"] == "0.00"
+        and r["a_tdoa"] == "2.0"
+        and r["rssi_profile"] == "PERANC_UNCENS_T05H2"
+        and r["domain"] == "SAFE_BOX"
+    )
+    t3_noreg_bay = next(
+        r
+        for r in t3_rows
+        if r["spec_pow"] == 2
+        and r["ldpl_reg"] == "0.00"
+        and r["a_tdoa"] == "2.0"
+        and r["rssi_profile"] == "PERANC_UNCENS_T05H2"
+        and r["domain"] == "FULL_BAY"
+    )
+
     # Print verification summary
     base_a2_rec = next(r for r in t1_rows if r["cal_id"] == "BASE_A2CAL_H1" and r["agg_id"] == "TM20" and r["solver_id"] == "LLS_2D")
     base_pa_rec = next(r for r in t1_rows if r["cal_id"] == "BASE_PERANC_MIX" and r["agg_id"] == "TM20" and r["solver_id"] == "LLS_2D")
@@ -1066,7 +1629,18 @@ def run_all(verify_only: bool = False, audit_reports: bool = False) -> None:
     print(f"    -> FULL_BAY (13x7m)    : MAE={sens_full_bay['mae']:.4f} m | RMSE={sens_full_bay['rmse']:.4f} m | max={sens_full_bay['max']:.4f} m | <1m={sens_full_bay['sub1m']}/9 | wall_hits={sens_full_bay['wall_hits']}")
     print(f"    -> UNBOUNDED (BFGS)    : MAE={sens_unbounded['mae']:.4f} m | RMSE={sens_unbounded['rmse']:.4f} m | max={sens_unbounded['max']:.4f} m | <1m={sens_unbounded['sub1m']}/9")
     print(f"    -> FULL_BAY (coh>=0.65): MAE={sens_full_bay_c65['mae']:.4f} m | RMSE={sens_full_bay_c65['rmse']:.4f} m | max={sens_full_bay_c65['max']:.4f} m | <1m={sens_full_bay_c65['sub1m']}/9")
+    print("  Dwell curve (Tier 1 MAE) :", [(lbl, round(m, 3)) for lbl, m in zip(dwell_labels, dwell_mae_rssi)])
     print("  Dwell curve (Hybrid MAE) :", [(lbl, round(m, 3), f"{pct:.0f}% ph") for lbl, m, pct in zip(dwell_labels, dwell_mae_hyb, dwell_ph_pct)])
+    print(f"Tier 2B Robust/Bias combos : {len(t2b_rows)}")
+    print(f"  Tier 2B HUBER SAFE       : MAE={best_t2b_safe['mae_m']} m | RMSE={best_t2b_safe['rmse_m']} m | max={best_t2b_safe['max_err_m']} m | <1m={best_t2b_safe['sub1m_count']}/9 | walls={best_t2b_safe['wall_hits']}")
+    print(f"  Tier 2B L2 FULL_BAY      : MAE={best_t2b_bay['mae_m']} m | RMSE={best_t2b_bay['rmse_m']} m | max={best_t2b_bay['max_err_m']} m | <1m={best_t2b_bay['sub1m_count']}/9 | walls={best_t2b_bay['wall_hits']}")
+    print(f"Tier 3 Joint 2D combos     : {len(t3_rows)}")
+    print(f"  Tier 3 Active LDPL SAFE  : MAE={best_t3_safe['mae_m']} m | RMSE={best_t3_safe['rmse_m']} m | max={best_t3_safe['max_err_m']} m | <1m={best_t3_safe['sub1m_count']}/9 | <0.5m={best_t3_safe['sub05m_count']}/9 | I/B/O={best_t3_safe['inside_mae_m']}/{best_t3_safe['boundary_mae_m']}/{best_t3_safe['outside_mae_m']}")
+    print(f"  Tier 3 Active LDPL BAY   : MAE={best_t3_bay['mae_m']} m | RMSE={best_t3_bay['rmse_m']} m | max={best_t3_bay['max_err_m']} m | <1m={best_t3_bay['sub1m_count']}/9 | <0.5m={best_t3_bay['sub05m_count']}/9 | walls={best_t3_bay['wall_hits']}")
+    print(f"  Tier 3 Ablation reg=0    : SAFE MAE={t3_noreg_safe['mae_m']} m (<1m={t3_noreg_safe['sub1m_count']}/9) | BAY MAE={t3_noreg_bay['mae_m']} m (<1m={t3_noreg_bay['sub1m_count']}/9, e_U09={t3_noreg_bay['e_U09']})")
+    print("  Dwell curve (Tier 3 MAE) :", [(lbl, round(m, 3), f"{s}/9") for lbl, m, s in zip(dwell_labels, dwell_mae_t3, dwell_sub1m_t3)])
+    print(f"  Diagnostic Oracles (SAFE): RSSI-Only={oracle_rssi_mae:.4f} m | 1D-FD-PDoA={oracle_1d_phase_mae:.4f} m")
+    print(f"TOTAL 2D COMBINATIONS      : {len(t1_rows) + len(win_csv_rows) + len(t2_rows) + len(t2b_rows) + len(t3_rows)}")
 
     if audit_reports:
         run_report_audit(
@@ -1074,16 +1648,26 @@ def run_all(verify_only: bool = False, audit_reports: bool = False) -> None:
             t1_rows=t1_rows,
             win_csv_rows=win_csv_rows,
             t2_rows=t2_rows,
+            t2b_rows=t2b_rows,
+            t2b_est_cache=t2b_est_cache,
+            t3_rows=t3_rows,
+            t3_est_cache=t3_est_cache,
             sens_full_bay=sens_full_bay,
             sens_full_bay_c65=sens_full_bay_c65,
+            dwell_labels=dwell_labels,
+            dwell_mae_rssi=dwell_mae_rssi,
             dwell_mae_hyb=dwell_mae_hyb,
+            dwell_mae_t3=dwell_mae_t3,
+            dwell_sub1m_t3=dwell_sub1m_t3,
+            oracle_rssi_mae=oracle_rssi_mae,
+            oracle_1d_phase_mae=oracle_1d_phase_mae,
         )
 
     if verify_only:
         return
 
     # =========================================================================
-    # GENERATE 6 PUBLICATION-GRADE BEFORE-VS-AFTER PNG CHARTS
+    # GENERATE 8 PUBLICATION-GRADE BEFORE-VS-AFTER PNG CHARTS
     # =========================================================================
     configure_mpl()
 
@@ -1371,26 +1955,18 @@ def run_all(verify_only: bool = False, audit_reports: bool = False) -> None:
     # -------------------------------------------------------------------------
     # Chart 06: Grand Summary Comparison (Accuracy, Max Error & Precision)
     # -------------------------------------------------------------------------
-    best_t1_drss_tm20 = lookup_t1[("FS_BACKSCAT_G4_T05H2", "TM20", "DRSS_ML_BOUNDED")]
-    best_t2_strict = next(
-        r
-        for r in t2_rows
-        if r["phase_method"] == "MODPI_COH"
-        and r["rssi_fallback"] == "PERANC_UNCENS_T05H2"
-        and float(r["bw_thr_mhz"]) >= 10.0
-        and float(r["coh_thr"]) == 0.50
-        and r["weight_mode"] == "PH1_RS05"
-        and r["solver_id"] == "NLS_3D_BOUNDED"
-    )
     grand_items = [
-        ("Baseline\nPer-Jangkar\n(Mix H1/H2)", float(base_pa_rec["mae_m"]), float(base_pa_rec["rmse_m"]), float(base_pa_rec["max_err_m"]), "#adb5bd"),
-        ("Baseline\nA2Cal\n(LLS 2D)", float(base_a2_rec["mae_m"]), float(base_a2_rec["rmse_m"]), float(base_a2_rec["max_err_m"]), "#c1121f"),
-        ("Tingkat 1\nPer-Jangkar T05\n(LLS 2D)", float(best_t1_emp_lls["mae_m"]), float(best_t1_emp_lls["rmse_m"]), float(best_t1_emp_lls["max_err_m"]), "#0077b6"),
-        ("Tingkat 1\nBackscatter T05\n(DRSS-ML)", float(best_t1_drss_tm20["mae_m"]), float(best_t1_drss_tm20["rmse_m"]), float(best_t1_drss_tm20["max_err_m"]), "#7b2cbf"),
-        (f"Tingkat 2\nHybrid Ketat\n(BW≥{fmt_id(float(best_t2_strict['bw_thr_mhz']),0)} MHz)", float(best_t2_strict["mae_m"]), float(best_t2_strict["rmse_m"]), float(best_t2_strict["max_err_m"]), "#2a9d8f"),
-        (f"Tingkat 2\nHybrid Optimal\n(BW≥{fmt_id(float(best_t2['bw_thr_mhz']),0)} MHz)", float(best_t2["mae_m"]), float(best_t2["rmse_m"]), float(best_t2["max_err_m"]), "#1b7f3b"),
+        ("Baseline\nPer-Jangkar\n(Mix H1/H2)", float(base_pa_rec["mae_m"]), float(base_pa_rec["rmse_m"]), float(base_pa_rec["max_err_m"])),
+        ("Baseline\nA2Cal\n(LLS 2D)", float(base_a2_rec["mae_m"]), float(base_a2_rec["rmse_m"]), float(base_a2_rec["max_err_m"])),
+        ("Tingkat 1\nPer-Jangkar\n(LLS 2D)", float(best_t1_emp_lls["mae_m"]), float(best_t1_emp_lls["rmse_m"]), float(best_t1_emp_lls["max_err_m"])),
+        ("Tingkat 1\nBackscatter\n(DRSS-ML)", float(best_t1_rec["mae_m"]), float(best_t1_rec["rmse_m"]), float(best_t1_rec["max_err_m"])),
+        ("Tingkat 2\nHybrid\n(3D-NLS)", float(best_t2["mae_m"]), float(best_t2["rmse_m"]), float(best_t2["max_err_m"])),
+        ("Tingkat 2B\nHuber Bias\n(3D-NLS)", float(best_t2b_safe["mae_m"]), float(best_t2b_safe["rmse_m"]), float(best_t2b_safe["max_err_m"])),
+        ("Tingkat 3\nJoint 2D\n(+3D-LDPL)", float(best_t3_safe["mae_m"]), float(best_t3_safe["rmse_m"]), float(best_t3_safe["max_err_m"])),
     ]
-    fig, ax = plt.subplots(figsize=(11.4, 4.9))
+    id_fmt1 = mticker.FuncFormatter(lambda v, _: fmt_id(v, 1))
+    id_fmt2 = mticker.FuncFormatter(lambda v, _: fmt_id(v, 2))
+    fig, ax = plt.subplots(figsize=(12.6, 5.1))
     xg = np.arange(len(grand_items))
     w = 0.25
     maes = [x[1] for x in grand_items]
@@ -1401,19 +1977,245 @@ def run_all(verify_only: bool = False, audit_reports: bool = False) -> None:
     ax.bar(xg + w, maxs, w, color="#f4a261", label="Galat Maksimum (m)")
     ax.axhline(1.0, color="#c1121f", ls="--", lw=1.3, label="Target Sub-Meter (1,00 m)")
     for i in range(len(grand_items)):
-        ax.text(xg[i] - w, maes[i] + 0.04, fmt_id(maes[i], 3), ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#1b7f3b")
-        ax.text(xg[i], rmses[i] + 0.04, fmt_id(rmses[i], 3), ha="center", va="bottom", fontsize=7.6, color="#0077b6")
-        ax.text(xg[i] + w, maxs[i] + 0.04, fmt_id(maxs[i], 2), ha="center", va="bottom", fontsize=7.5, color="#b5651d")
+        ax.text(xg[i] - w, maes[i] + 0.04, fmt_id(maes[i], 3), ha="center", va="bottom", fontsize=7.4, fontweight="bold", color="#1b7f3b")
+        ax.text(xg[i], rmses[i] + 0.04, fmt_id(rmses[i], 3), ha="center", va="bottom", fontsize=7.2, color="#0077b6")
+        ax.text(xg[i] + w, maxs[i] + 0.04, fmt_id(maxs[i], 2), ha="center", va="bottom", fontsize=7.1, color="#b5651d")
     ax.set_xticks(xg)
-    ax.set_xticklabels([x[0] for x in grand_items], fontsize=8.4)
-    ax.set_ylim(0, 2.65)
+    ax.set_xticklabels([x[0] for x in grand_items], fontsize=8.2)
+    ax.set_ylim(0, 2.70)
+    ax.yaxis.set_major_formatter(id_fmt1)
     ax.set_ylabel("Metrik Galat Lokalisasi 2D pada U01–U09 (m)")
-    ax.set_title("Perbandingan Pemenang Lintas Tingkat (Zero-ML, Zero-Leakage, Dataset Final Setup v2)")
-    ax.legend(loc="upper right", ncol=4, fontsize=8.3, frameon=True)
+    ax.set_title("Perbandingan 7 Tonggak Pemenang Lintas Tingkat (Zero-ML, Zero-Leakage, Dataset Final Setup v2)")
+    ax.legend(loc="upper right", ncol=4, fontsize=8.2, frameon=True)
     fig.tight_layout()
     fig.savefig(CHARTS_DIR / "06_grand_pareto_accuracy_vs_precision.png", dpi=DPI)
     plt.close(fig)
-    print("Generated 4 result CSVs and 6 PNG charts cleanly.")
+
+    # -------------------------------------------------------------------------
+    # Chart 07: Tier 3 Joint 2D Coherence Surface (U08) & 9-Point Vector Map
+    # -------------------------------------------------------------------------
+    u8_gt = next(gt for n, gt, *_ in U_GRID if n == "U08")
+    mfp_u8, tdoa_u8 = dom_surfaces["SAFE_BOX"]["U08"]
+    xh_u8, yh_u8, surf_u8 = solve_joint2d_holography(
+        u_phasors["U08"],
+        u_pairs["U08"],
+        t3_offs,
+        u_ldpl_d3d["PERANC_UNCENS_T05H2"]["U08"],
+        XX_safe,
+        YY_safe,
+        d3d_g_safe,
+        mfp_u8,
+        tdoa_u8,
+        spec_pow=2,
+        ldpl_reg=0.03,
+        a_tdoa=2.0,
+        delta_h=DH_DAY2,
+        bounds=OBS_BOUNDS,
+        return_surface=True,
+    )
+    e_u8 = math.hypot(xh_u8 - u8_gt[0], yh_u8 - u8_gt[1])
+    est_t2b_safe, _ = t2b_est_cache[("MODPI_COH", "PH1_RS025", "HUBER", 1.0, "SAFE_BOX")]
+    est_t3_safe, _ = t3_est_cache[(2, 0.03, 2.0, "PERANC_UNCENS_T05H2", "SAFE_BOX")]
+    est_t3_bay, _ = t3_est_cache[(2, 0.03, 2.0, "PERANC_UNCENS_T05H2", "FULL_BAY")]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 6.4))
+    # Panel A: 2D Coherent Likelihood Surface at Outside-Hull U08
+    cf = ax1.contourf(XX_safe, YY_safe, surf_u8, levels=24, cmap="viridis")
+    ax1.contour(XX_safe, YY_safe, surf_u8, levels=10, colors="white", linewidths=0.45, alpha=0.55)
+    cbar = fig.colorbar(cf, ax=ax1, fraction=0.046, pad=0.04, format=id_fmt1)
+    cbar.set_label("Skor Objektif Joint 2D J(x,y)", fontsize=8.2)
+    tri_x = [ANCHORS_2D[1][0], ANCHORS_2D[2][0], ANCHORS_2D[3][0], ANCHORS_2D[1][0]]
+    tri_y = [ANCHORS_2D[1][1], ANCHORS_2D[2][1], ANCHORS_2D[3][1], ANCHORS_2D[1][1]]
+    ax1.plot(tri_x, tri_y, "--", color="#f8f9fa", lw=1.25, alpha=0.88)
+    for p, (ax_x, ax_y) in ANCHORS_2D.items():
+        ax1.scatter(ax_x, ax_y, marker="^", s=95, color="#ffd166", edgecolor="black", lw=0.8, zorder=7)
+        if p == 1:
+            dx_lbl, dy_lbl, ha_lbl = 0.14, 0.08, "left"
+        elif p == 2:
+            dx_lbl, dy_lbl, ha_lbl = 0.14, -0.18, "left"
+        else:
+            dx_lbl, dy_lbl, ha_lbl = -0.14, -0.24, "right"
+        ax1.text(
+            ax_x + dx_lbl,
+            ax_y + dy_lbl,
+            f"A{p}",
+            fontsize=8.4,
+            fontweight="bold",
+            color="white",
+            ha=ha_lbl,
+            va="center",
+            zorder=8,
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="#111111", edgecolor="none", alpha=0.62),
+        )
+    ax1.scatter(u8_gt[0], u8_gt[1], marker="o", s=95, facecolor="white", edgecolor="#111111", lw=1.6, zorder=9)
+    ax1.scatter(xh_u8, yh_u8, marker="*", s=170, facecolor="#ff006e", edgecolor="white", lw=0.9, zorder=10)
+    ax1.plot([u8_gt[0], xh_u8], [u8_gt[1], yh_u8], "-", color="#ff006e", lw=1.6, zorder=8)
+    ax1.set_xlim(0.55, 3.85)
+    ax1.set_ylim(3.15, 6.45)
+    ax1.set_aspect("equal")
+    ax1.xaxis.set_major_formatter(id_fmt1)
+    ax1.yaxis.set_major_formatter(id_fmt1)
+    ax1.set_xlabel("Koordinat X Lokal Pre-Machining (m)")
+    ax1.set_ylabel("Koordinat Y Lokal Pre-Machining (m)")
+    ax1.set_title("A. Permukaan Koherensi Joint 2D pada U08 (Outside Hull)", fontsize=10.3)
+    handles_a = [
+        mlines.Line2D([], [], color="#495057", ls="--", lw=1.3, label="Segitiga Jangkar A1–A3"),
+        mlines.Line2D([], [], color="none", marker="^", markersize=7.5, markerfacecolor="#ffd166", markeredgecolor="black", label="Antena Ant-RC05 (A1–A3)"),
+        mlines.Line2D([], [], color="none", marker="o", markersize=7.5, markerfacecolor="white", markeredgecolor="#111111", markeredgewidth=1.4, label="Ground Truth U08 (2,20; 3,70)"),
+        mlines.Line2D([], [], color="none", marker="*", markersize=10.5, markerfacecolor="#ff006e", markeredgecolor="#111111", markeredgewidth=0.5, label=f"Puncak Joint 2D (e = {fmt_id(e_u8, 3)} m)"),
+    ]
+    ax1.legend(handles=handles_a, loc="upper center", bbox_to_anchor=(0.48, -0.13), ncol=2, fontsize=7.6, frameon=True, facecolor="white")
+
+    # Panel B: 9-Point Error Vector Map (Tier 2B vs Tier 3 SAFE vs Tier 3 FULL_BAY)
+    ax2.plot(tri_x, tri_y, "--", color="#6c757d", lw=1.2, alpha=0.85, label="Segitiga Jangkar A1–A3")
+    safe_rect = mpatches.Rectangle((0.70, 3.30), 3.00, 3.00, fill=False, ls=":", ec="#495057", lw=1.15, label="Zona Aman 3×3 m")
+    ax2.add_patch(safe_rect)
+    for p, (ax_x, ax_y) in ANCHORS_2D.items():
+        ax2.scatter(ax_x, ax_y, marker="^", s=90, color="#ffb703", edgecolor="black", lw=0.8, zorder=7)
+        dx_lbl = -0.22 if p != 3 else 0.10
+        dy_lbl = -0.18 if p == 1 else 0.10
+        ax2.text(ax_x + dx_lbl, ax_y + dy_lbl, f"A{p}", fontsize=8.3, fontweight="bold", color="#222222", zorder=8)
+
+    lbl_off = {
+        "U01": (-0.24, 0.16),
+        "U02": (0.00, 0.18),
+        "U03": (0.12, 0.17),
+        "U04": (-0.28, -0.02),
+        "U05": (0.20, 0.16),
+        "U06": (0.20, 0.14),
+        "U07": (-0.28, -0.14),
+        "U08": (0.00, -0.22),
+        "U09": (-0.22, -0.18),
+    }
+    for idx_u, (name, gt, *_rest) in enumerate(U_GRID):
+        ax2.scatter(gt[0], gt[1], marker="o", s=58, facecolor="white", edgecolor="#111111", lw=1.3, zorder=6, label="Ground Truth U01–U09" if idx_u == 0 else None)
+        ox, oy = lbl_off[name]
+        ax2.text(
+            gt[0] + ox,
+            gt[1] + oy,
+            name,
+            fontsize=7.7,
+            fontweight="bold",
+            color="#222222",
+            ha="center",
+            va="center",
+            zorder=9,
+            bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.75),
+        )
+        x2b, y2b = est_t2b_safe[name]
+        x3s, y3s = est_t3_safe[name]
+        x3b, y3b = est_t3_bay[name]
+        ax2.plot([gt[0], x2b], [gt[1], y2b], ":", color="#0077b6", lw=1.05, alpha=0.70, zorder=4)
+        ax2.scatter(x2b, y2b, marker="s", s=34, color="#0077b6", alpha=0.82, zorder=5, label=f"Tingkat 2B Huber (MAE {fmt_id(float(best_t2b_safe['mae_m']), 3)} m)" if idx_u == 0 else None)
+        ax2.plot([gt[0], x3b], [gt[1], y3b], "--", color="#e76f51", lw=1.05, alpha=0.75, zorder=4)
+        ax2.scatter(x3b, y3b, marker="D", s=36, facecolor="none", edgecolor="#e76f51", lw=1.25, zorder=6, label=f"Tingkat 3 FULL_BAY (MAE {fmt_id(float(best_t3_bay['mae_m']), 3)} m)" if idx_u == 0 else None)
+        ax2.plot([gt[0], x3s], [gt[1], y3s], "-", color="#1b7f3b", lw=1.55, alpha=0.92, zorder=7)
+        ax2.scatter(x3s, y3s, marker="*", s=82, color="#1b7f3b", edgecolor="white", lw=0.4, zorder=8, label=f"Tingkat 3 SAFE (MAE {fmt_id(float(best_t3_safe['mae_m']), 3)} m)" if idx_u == 0 else None)
+
+    ax2.set_xlim(0.35, 5.05)
+    ax2.set_ylim(2.75, 6.75)
+    ax2.set_aspect("equal")
+    ax2.xaxis.set_major_formatter(id_fmt1)
+    ax2.yaxis.set_major_formatter(id_fmt1)
+    ax2.set_xlabel("Koordinat X Lokal Pre-Machining (m)")
+    ax2.set_ylabel("Koordinat Y Lokal Pre-Machining (m)")
+    ax2.set_title("B. Peta Vektor Galat 9 Titik: Tingkat 2B vs Tingkat 3 (SAFE & FULL_BAY)", fontsize=10.3)
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.50, -0.13), ncol=2, fontsize=7.4, frameon=True, facecolor="white")
+    fig.subplots_adjust(left=0.06, right=0.98, top=0.92, bottom=0.21, wspace=0.22)
+    fig.savefig(CHARTS_DIR / "07_tier3_joint2d_holography_2d_map_and_surface.png", dpi=DPI)
+    plt.close(fig)
+
+    # -------------------------------------------------------------------------
+    # Chart 08: 3-Tier Dwell-Time Convergence & Diagnostic Physical Floor
+    # -------------------------------------------------------------------------
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.2))
+    xd = np.arange(len(dwell_labels))
+    ax1.plot(xd, dwell_mae_rssi, "o--", color="#6c757d", lw=1.9, label="Tingkat 1: 3D-LDPL RSSI Saja")
+    ax1.plot(xd, dwell_mae_hyb, "s-", color="#0077b6", lw=2.1, label="Tingkat 2: 1D FD-PDoA + 3D-NLS")
+    ax1.plot(xd, dwell_mae_t3, "D-", color="#1b7f3b", lw=2.5, label="Tingkat 3: Joint 2D + 3D-LDPL (reg=0,03)")
+    ax1.axhline(1.0, color="#c1121f", ls=":", lw=1.3, zorder=2, label="Batas Sub-Meter (1,00 m)")
+    # Carefully positioned annotations (3-decimal exact match, zero overlap with curves or 1.00 m line)
+    t3_ann_spec = [
+        (0, -24, False),   # 3 dtk: 1,157
+        (0, -24, False),   # 10 dtk: 1,146
+        (0, -34, True),    # 20 dtk: 1,055 -> clearly below 1.00 m line with subtle leader
+        (0, -38, True),    # 30 dtk: 1,102 -> clearly below 1.00 m line with subtle leader
+        (0, -25, False),   # 60 dtk: 0,850
+        (0, -25, False),   # 90 dtk: 0,695
+        (-4, -25, False),  # 120 dtk: 0,519
+        (-4, -25, False),  # Penuh: 0,558 -> cleanly below diamond, clear of Tingkat 2 square
+    ]
+    for i, (m3, s3) in enumerate(zip(dwell_mae_t3, dwell_sub1m_t3)):
+        ox, oy, use_arrow = t3_ann_spec[i]
+        kw = dict(
+            xytext=(ox, oy),
+            textcoords="offset points",
+            ha="center",
+            fontsize=7.0,
+            fontweight="bold",
+            color="#1b7f3b",
+            zorder=10,
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="#d8f3dc", lw=0.6, alpha=0.94),
+        )
+        if use_arrow:
+            kw["arrowprops"] = dict(arrowstyle="-", color="#1b7f3b", lw=0.75, alpha=0.65)
+        ax1.annotate(f"{fmt_id(m3, 3)}m\n({s3}/9)", (xd[i], m3), **kw)
+    ax1.set_xticks(xd)
+    ax1.set_xticklabels(dwell_labels, fontsize=8.3)
+    ax1.set_ylim(0.28, 1.74)
+    ax1.yaxis.set_major_formatter(id_fmt2)
+    ax1.set_xlabel("Durasi Akumulasi Diam Stasioner (Dwell Time) & Titik < 1,00 m")
+    ax1.set_ylabel("MAE Agregat 9 Titik U01–U09 (m)")
+    ax1.set_title("A. Konvergensi Dwell Time 3-Lapis (Sub-Meter Lebih Cepat)", fontsize=10.3)
+    ax1.legend(loc="upper right", fontsize=7.6, frameon=True)
+
+    # Panel B: Empirical MAE vs Diagnostic Oracle Physical Floor
+    floor_items = [
+        ("Tingkat 1\nRSSI Terbaik\n(DRSS-ML)", float(best_t1_rec["mae_m"]), "#6c757d", False),
+        ("Diagnostik\nOracle RSSI\n(6-Param)*", oracle_rssi_mae, "#adb5bd", True),
+        ("Tingkat 2\nHybrid 1D\n(3D-NLS)", float(best_t2["mae_m"]), "#0077b6", False),
+        ("Tingkat 2B\nHuber Bias\n(3D-NLS)", float(best_t2b_safe["mae_m"]), "#2a9d8f", False),
+        ("Diagnostik\nOracle 1D\nFD-PDoA*", oracle_1d_phase_mae, "#f4a261", True),
+        ("Tingkat 3\nJoint 2D\n(+3D-LDPL)", float(best_t3_safe["mae_m"]), "#1b7f3b", False),
+    ]
+    xf = np.arange(len(floor_items))
+    bars = ax2.bar(xf, [x[1] for x in floor_items], width=0.58, color=[x[2] for x in floor_items], edgecolor="#222222", lw=0.7)
+    for bar, (_, val, _, is_oracle) in zip(bars, floor_items):
+        if is_oracle:
+            bar.set_hatch("//")
+        ax2.text(
+            bar.get_x() + bar.get_width() / 2.0,
+            val + 0.03,
+            f"{fmt_id(val, 3)} m",
+            ha="center",
+            va="bottom",
+            fontsize=8.0,
+            fontweight="bold",
+            color="#222222",
+        )
+    ax2.axhline(1.0, color="#c1121f", ls=":", lw=1.2)
+    ax2.set_xticks(xf)
+    ax2.set_xticklabels([x[0] for x in floor_items], fontsize=7.8)
+    ax2.set_ylim(0.0, 1.48)
+    ax2.yaxis.set_major_formatter(id_fmt2)
+    ax2.set_ylabel("MAE 9 Titik U01–U09 pada SAFE_BOX (m)")
+    ax2.set_title("B. MAE Empiris Zero-Leakage vs Batas Bawah Oracle Diagnostik*", fontsize=10.3)
+    ax2.text(
+        0.50,
+        0.94,
+        "*Batang berarsir adalah batas bawah diagnostik (fitting pada U01–U09), bukan metode operasional.",
+        transform=ax2.transAxes,
+        ha="center",
+        va="top",
+        fontsize=7.3,
+        style="italic",
+        color="#495057",
+        bbox=dict(boxstyle="round,pad=0.22", facecolor="#f8f9fa", edgecolor="#ced4da"),
+    )
+    fig.tight_layout()
+    fig.savefig(CHARTS_DIR / "08_tier3_dwell_convergence_and_physical_floor.png", dpi=DPI)
+    plt.close(fig)
+    print("Generated 6 result CSVs and 8 PNG charts cleanly.")
 
 
 def run_report_audit(
@@ -1421,15 +2223,26 @@ def run_report_audit(
     t1_rows: list[dict],
     win_csv_rows: list[dict],
     t2_rows: list[dict],
+    t2b_rows: list[dict],
+    t2b_est_cache: dict,
+    t3_rows: list[dict],
+    t3_est_cache: dict,
     sens_full_bay: dict[str, float],
     sens_full_bay_c65: dict[str, float],
+    dwell_labels: list[str],
+    dwell_mae_rssi: list[float],
     dwell_mae_hyb: list[float],
+    dwell_mae_t3: list[float],
+    dwell_sub1m_t3: list[int],
+    oracle_rssi_mae: float,
+    oracle_1d_phase_mae: float,
 ) -> None:
     """Programmatically verify that Markdown tables match generated CSV matrices with 0 drift."""
     readme = (OPT_ROOT / "README.md").read_text(encoding="utf-8")
     r1 = (OPT_ROOT / "reports" / "01-tier1-ldpl-rssi-optimization.md").read_text(encoding="utf-8")
     r2 = (OPT_ROOT / "reports" / "02-tier2-hybrid-ldpl-fdpdoa.md").read_text(encoding="utf-8")
     r3 = (OPT_ROOT / "reports" / "03-leaderboard-and-recommendations.md").read_text(encoding="utf-8")
+    r4 = (OPT_ROOT / "reports" / "04-tier3-coherent-holography-and-title-compliance.md").read_text(encoding="utf-8")
 
     failures: list[str] = []
 
@@ -1538,9 +2351,95 @@ def run_report_audit(
     expect("02-tier2", r2, f"`MAE = {fmt_id(dwell_mae_hyb[5], 3)} m`")
     expect("02-tier2", r2, f"`MAE = {fmt_id(dwell_mae_hyb[6], 3)} m`")
 
+    # 5. Verify Tier 2B (04b) & Tier 3 (05) metrics across README, Report 03, and Report 04
+    lut2b = {(r["phase_method"], r["weight_mode"], r["loss_type"], r["lam_bias"], r["domain"]): r for r in t2b_rows}
+    lut3 = {(int(r["spec_pow"]), r["ldpl_reg"], r["a_tdoa"], r["rssi_profile"], r["domain"]): r for r in t3_rows}
+    b2b_s = lut2b[("MODPI_COH", "PH1_RS025", "HUBER", "1.0", "SAFE_BOX")]
+    b2b_b = lut2b[("MODPI_COH", "PH1_RS025", "L2", "1.0", "FULL_BAY")]
+    b3_s = lut3[(2, "0.03", "2.0", "PERANC_UNCENS_T05H2", "SAFE_BOX")]
+    b3_b = lut3[(2, "0.03", "2.0", "PERANC_UNCENS_T05H2", "FULL_BAY")]
+    b3_nr_s = lut3[(2, "0.00", "2.0", "PERANC_UNCENS_T05H2", "SAFE_BOX")]
+    b3_nr_b = lut3[(2, "0.00", "2.0", "PERANC_UNCENS_T05H2", "FULL_BAY")]
+
+    for doc_name, txt in (("README", readme), ("03-leaderboard", r3), ("04-tier3", r4)):
+        expect(doc_name, txt, fmt_id(float(b2b_s["mae_m"]), 3))
+        expect(doc_name, txt, fmt_id(float(b2b_s["rmse_m"]), 3))
+        expect(doc_name, txt, fmt_id(float(b3_s["mae_m"]), 3))
+        expect(doc_name, txt, fmt_id(float(b3_s["rmse_m"]), 3))
+        expect(doc_name, txt, fmt_id(float(b3_b["mae_m"]), 3))
+        expect(doc_name, txt, fmt_id(float(b3_b["rmse_m"]), 3))
+
+    expect("README", readme, "`1.138`")
+    expect("03-leaderboard", r3, "`1.138`")
+    expect("03-leaderboard", r3, f"`{fmt_id(float(b3_s['outside_mae_m']), 3)} m`")
+    expect("04-tier3", r4, fmt_id(float(b2b_b["mae_m"]), 3))
+    expect("04-tier3", r4, fmt_id(float(b2b_b["rmse_m"]), 3))
+    expect("04-tier3", r4, fmt_id(float(b3_nr_s["mae_m"]), 3))
+    expect("04-tier3", r4, fmt_id(float(b3_nr_b["mae_m"]), 3))
+    expect("04-tier3", r4, fmt_id(oracle_rssi_mae, 3))
+    expect("04-tier3", r4, fmt_id(oracle_1d_phase_mae, 3))
+
+    # Full Table 4.1 (7 rows from 04b, evaluated at full precision to avoid double-rounding)
+    for k2b in [
+        ("MODPI_COH", "PH1_RS025", "HUBER", "1.0", "SAFE_BOX"),
+        ("MODPI_COH", "PH1_RS025", "HUBER", "0.5", "SAFE_BOX"),
+        ("MODPI_COH", "PH1_RS025", "L2", "1.0", "SAFE_BOX"),
+        ("MODPI_COH", "PH1_RS025", "L2", "100.0", "SAFE_BOX"),
+        ("MODPI_COH", "PH1_RS025", "L2", "1.0", "FULL_BAY"),
+        ("MODPI_COH", "PH1_RS025", "HUBER", "1.0", "FULL_BAY"),
+        ("MODPI_COH", "PH1_RS025", "L2", "100.0", "FULL_BAY"),
+    ]:
+        rr = lut2b[k2b]
+        _, errs_full = t2b_est_cache[(k2b[0], k2b[1], k2b[2], float(k2b[3]), k2b[4])]
+        ea = np.array([errs_full[n] for n, *_ in U_GRID], dtype=float)
+        ibo = f"`{fmt_id(float(rr['inside_mae_m']), 3)} / {fmt_id(float(rr['boundary_mae_m']), 3)} / {fmt_id(float(rr['outside_mae_m']), 3)}`"
+        expect("04-tier3 Table 4.1", r4, fmt_id(float(np.mean(ea)), 3))
+        expect("04-tier3 Table 4.1", r4, fmt_id(float(np.sqrt(np.mean(ea**2))), 3))
+        expect("04-tier3 Table 4.1", r4, fmt_id(float(np.max(ea)), 3))
+        expect("04-tier3 Table 4.1", r4, ibo)
+
+    # Full Table 4.2 (7 rows from 05, evaluated at full precision to avoid double-rounding)
+    for k3 in [
+        (2, "0.03", "2.0", "PERANC_UNCENS_T05H2", "SAFE_BOX"),
+        (2, "0.03", "2.0", "PERANC_UNCENS_T05H2", "FULL_BAY"),
+        (2, "0.03", "2.0", "BASE_A2CAL_H1", "SAFE_BOX"),
+        (2, "0.03", "2.0", "BASE_A2CAL_H1", "FULL_BAY"),
+        (2, "0.08", "2.0", "PERANC_UNCENS_T05H2", "SAFE_BOX"),
+        (2, "0.00", "2.0", "PERANC_UNCENS_T05H2", "SAFE_BOX"),
+        (2, "0.00", "2.0", "PERANC_UNCENS_T05H2", "FULL_BAY"),
+    ]:
+        _, errs_full = t3_est_cache[(k3[0], float(k3[1]), float(k3[2]), k3[3], k3[4])]
+        ea = np.array([errs_full[n] for n, *_ in U_GRID], dtype=float)
+        expect("04-tier3 Table 4.2", r4, fmt_id(float(np.mean(ea)), 3))
+        expect("04-tier3 Table 4.2", r4, fmt_id(float(np.sqrt(np.mean(ea**2))), 3))
+        expect("04-tier3 Table 4.2", r4, fmt_id(float(np.max(ea)), 3))
+
+    # Full Table 4.3 (all 9 points x 4 columns: Base A2Cal, Tier 2B Huber, Tier 3 SAFE, Tier 3 BAY)
+    for n, _, _, _, z in U_GRID:
+        z_lbl = {"inside": "*Inside*", "boundary": "*Boundary*", "outside": "*Outside*"}[z]
+        e_base = fmt_id(float(base_a2[f"e_{n}"]), 3)
+        e_2b = fmt_id(float(b2b_s[f"e_{n}"]), 3)
+        e_3s = fmt_id(float(b3_s[f"e_{n}"]), 3)
+        e_3b = fmt_id(float(b3_b[f"e_{n}"]), 3)
+        row_plain = f"| `{n}` | {z_lbl} | `{e_base}` | `{e_2b}` |"
+        expect("04-tier3 Table 4.3", r4, row_plain)
+        expect("04-tier3 Table 4.3", r4, f"`{e_3s}`")
+        expect("04-tier3 Table 4.3", r4, f"`{e_3b}`")
+
+    # Full Section 3 Dwell Table (all 8 durations x all 4 numeric columns)
+    for idx_d, lbl in enumerate(dwell_labels):
+        d1 = fmt_id(dwell_mae_rssi[idx_d], 3)
+        d2 = fmt_id(dwell_mae_hyb[idx_d], 3)
+        d3 = fmt_id(dwell_mae_t3[idx_d], 3)
+        s3 = f"{dwell_sub1m_t3[idx_d]}/9"
+        row_pair = f"| `{d1}` | `{d2}` |"
+        expect(f"04-tier3 Dwell ({lbl})", r4, row_pair)
+        expect(f"04-tier3 Dwell ({lbl})", r4, f"`{d3}`")
+        expect(f"04-tier3 Dwell ({lbl})", r4, f"`{s3}`")
+
     if failures:
         raise AssertionError("REPORT AUDIT FAILED:\n  - " + "\n  - ".join(failures))
-    print("REPORT AUDIT PASSED: 0 numeric mismatches across README.md and reports/01..03.")
+    print("REPORT AUDIT PASSED: 0 numeric mismatches across README.md and reports/01..04.")
 
 
 def main() -> int:

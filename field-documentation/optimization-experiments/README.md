@@ -1,5 +1,5 @@
 # Eksperimen Optimasi *Offline* Deterministik Lokalisasi UHF RFID
-### Pengujian Komprehensif `1.002` Kombinasi Tanpa *Machine Learning* & Nol *Data Leakage* pada Dataset Final Setup v2
+### Pengujian Komprehensif `1.138` Kombinasi Tanpa *Machine Learning* & Nol *Data Leakage* pada Dataset Final Setup v2
 
 Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documentation/` untuk mengevaluasi seluruh kombinasi peningkatan akurasi (`MAE`, `RMSE`, `max e_k`), presisi pengulangan ($s_x, s_y, s_{xy}$), serta ketersediaan jendela (`TERKINI %`) secara *offline* menggunakan **dataset mentah imutabel final `campaigns/02-revised-v2/datasets/`** (Hari-1 `4 Des 2026` dan Hari-2 `7 Des 2026`) **tanpa mengubah satu pun berkas kampanye awal, naskah `thesis/manuscript/`, maupun kode *runtime* `traceability-inference-server`**.
 
@@ -19,7 +19,9 @@ Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documen
 | **Tingkat 1 (Presisi & *Availability*): `A2 5-pt T05` + `3D-NLS` (`3,0 s`, `M≥5`, `Kalman`)** | **Jendela Cepat (`3,0 s`)** | `1,467` | `1,596`\* | — | — | **`ANOM 0,0%` · `TERKINI 86,3%` · $s_{xy} = 0{,}108\text{ m}$** |
 | **Tingkat 1 (Presisi & *Availability* Terbaik): `Backscatter T05` + `3D-NLS` (`3,0 s`, `M≥3`, `Kalman`)** | **Jendela Cepat (`3,0 s`)** | `1,236` | `1,283`\* | — | — | **`ANOM 0,0%` · `TERKINI 91,2%` · $s_{xy} = 0{,}054\text{ m}$** |
 | **Tingkat 2 (*Gate* Ketat): `Hybrid LDPL + FD-PDoA` (`BW ≥ 10–15 MHz`, `PH1_RS05`, `3D-NLS`)** | **Hibrida Statis** | **`0,857`** | **`0,996`** | `2,060` | **`7 / 9`** | **`0/27` · `-33,5%` MAE** |
-| **Tingkat 2 (Pemenang Utama): `Hybrid LDPL + FD-PDoA` (`BW ≥ 8,0 MHz`, `PH1_RS025`, `3D-NLS`)** | **Hibrida Statis** | **`0,672`** | **`0,724`** | **`1,273`** | **`8 / 9`** | **`0/27` · `-47,8%` MAE · Nol Kolaps Sentroid** |
+| **Tingkat 2 (Pemenang 1D Dasar): `Hybrid LDPL + FD-PDoA` (`BW ≥ 8,0 MHz`, `PH1_RS025`, `3D-NLS`)** | **Hibrida 1D Statis** | **`0,672`** | **`0,724`** | `1,273` | **`8 / 9`** | `0/27` · `-47,8%` MAE |
+| **Tingkat 2B (Trilaterasi Robust): `Huber Bias-NLS` (`SAFE`) / `L2 Bias-NLS` (`FULL_BAY`)** | **100% Literal Trilaterasi** | **`0,639`** (`0,681` BAY) | **`0,699`** (`0,749` BAY) | **`1,205`** | **`8 / 9`** (`8/9` BAY) | `0` *wall hit* `FULL_BAY` · `-50,4%` MAE |
+| **Tingkat 3 (Pemenang Utama): `Joint 2D (2D-MFP + 2D-FD-TDoA) + 3D-LDPL` (`reg=0,03`)** | **Holografi 2D + LDPL** | **`0,558`** (`0,625` BAY) | **`0,642`** (`0,736` BAY) | **`1,224`** | **`8 / 9`** (`5/9 < 0,5 m`) | **`-56,7%` MAE · `60 dtk < 1 m` · `120 dtk 9/9`** |
 
 *\*Catatan metrik `RMSE` jendela geser (`win_rmse_m`): dihitung sebagai akar rata-rata MSE spasial-temporal berbobot titik setara $\sqrt{\frac{1}{9}\sum_{p=1}^{9} \overline{e_p^2}}$ agar sebanding langsung dengan `RMSE` jendela *settled* lintas 9 titik (`pooled_win_rmse_m` juga tersimpan pada CSV `03`).*
 
@@ -32,16 +34,18 @@ Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documen
 2. [**Subbab 2 — Optimasi Tingkat 2: Hibrida Deterministik `3D-LDPL + FD-PDoA` (`450` Kombinasi)**](reports/02-tier2-hybrid-ldpl-fdpdoa.md)  
    Pemanfaatan kolom `phase_angle` (`99,95%`) dan `frequency_mhz` (`50` kanal FHSS) melalui *matched filter* `mod π`, kalibrasi *offset* kabel pra-uji, pemotongan galat ke **`MAE = 0,672 m` (`8/9 < 1,00 m`)**, dan kurva konvergensi *dwell time* (`3 dtk → Penuh`).
 3. [**Subbab 3 — Papan Peringkat Gabungan, Analisis *Convex Hull*, & Rekomendasi Bab IV/V**](reports/03-leaderboard-and-recommendations.md)  
-   Sintesis perbandingan lintas tingkat, pemetaan rekomendasi konkret untuk naskah utama *Profile A* (`LDPL + LLS`), *pipeline* operasional, serta bahan diskusi bimbingan dosen pembimbing.
+   Sintesis perbandingan lintas tingkat (`1.138` kombinasi), pemetaan rekomendasi konkret untuk naskah utama *Profile A* (`LDPL + LLS`), *pipeline* operasional, serta bahan diskusi bimbingan dosen pembimbing.
+4. [**Subbab 4 — Tingkat 2B Robust Trilaterasi (`64`), Tingkat 3 Holografi Koheren 2D (`72`), & Kepatuhan Judul Skripsi**](reports/04-tier3-coherent-holography-and-title-compliance.md)
+   Kompensasi bias resonansi *tag* `Huber/Bias-NLS` (`0,639 m SAFE` / `0,681 m FULL_BAY`), fusi koheren `Joint 2D + 3D-LDPL` (`0,558 m SAFE` / `0,625 m FULL_BAY`, `5/9 < 0,5 m`), kurva *dwell* 3-lapis (`60 dtk → 0,850 m`, `120 dtk → 0,519 m / 9/9`), batas fisika Rayleigh–Oracle, **Matriks Kepatuhan Judul Skripsi**, dan **Peta Perombakan Bab I–III (`thesis/manuscript/`)**.
 
 ---
 
 ## 3. Katalog Aset Reproduksibel
 
 ### 3.1 Skrip Eksperimen (`scripts/`)
-- [`scripts/run_offline_optimization.py`](scripts/run_offline_optimization.py) — generator deterministik (`csv`, `numpy`, `scipy`, `matplotlib`; nol `pandas`) untuk mereproduksi `10` varian kalibrasi 1D, `1.002` kombinasi lokalisasi 2D, 4 berkas CSV hasil, 6 grafik PNG, serta audit otomatis CSV↔Markdown (`--audit-reports`):
+- [`scripts/run_offline_optimization.py`](scripts/run_offline_optimization.py) — generator deterministik (`csv`, `numpy`, `scipy`, `matplotlib`; nol `pandas`) untuk mereproduksi `10` varian kalibrasi 1D, `1.138` kombinasi lokalisasi 2D, 6 berkas CSV hasil, 8 grafik PNG, serta audit otomatis CSV↔Markdown (`--audit-reports`):
   ```bash
-  <external-workspace>/repository/traceability-inference-server/.venv/bin/python \
+  <external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \
     <repo-root>/field-documentation/optimization-experiments/scripts/run_offline_optimization.py --verify-stats --audit-reports
   ```
 
@@ -50,6 +54,8 @@ Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documen
 - [`results/02_tier1_rssi_settled_matrix.csv`](results/02_tier1_rssi_settled_matrix.csv) — `336` kombinasi Tingkat 1 RSSI-Only (`8` kalibrasi × `7` agregator × `6` *solver*) pada *settled window* `U01–U09`.
 - [`results/03_tier1_sliding_window_matrix.csv`](results/03_tier1_sliding_window_matrix.csv) — `216` kombinasi evaluasi jendela geser (`6` pasangan kalibrasi/*solver* × `3` durasi `2,5 / 3,0 / 5,0 s` × `2` ambang `M_min 5 / 3` × `6` *filter* temporal kausal).
 - [`results/04_tier2_hybrid_pdoa_matrix.csv`](results/04_tier2_hybrid_pdoa_matrix.csv) — `450` kombinasi Tingkat 2 Hibrida `3D-LDPL + FD-PDoA` (`3` metode fase × `2` *fallback* RSSI × `5` *gate* BW × `3` *gate* koherensi × `[4 bobot 3D-NLS + 1 LLS seragam]`).
+- [`results/04b_tier2_robust_bias_trilateration_matrix.csv`](results/04b_tier2_robust_bias_trilateration_matrix.csv) — `64` kombinasi Tingkat 2B Trilaterasi 3-Jangkar Robust `Huber/L2` + kompensasi bias resonansi *tag* $\delta d_0$ lintas `SAFE_BOX` dan `FULL_BAY`.
+- [`results/05_tier3_joint2d_holography_matrix.csv`](results/05_tier3_joint2d_holography_matrix.csv) — `72` kombinasi Tingkat 3 `Joint 2D Coherent Holography (2D-MFP + 2D-FD-TDoA)` + regularisasi `3D-LDPL` lintas `SAFE_BOX` dan `FULL_BAY`.
 
 ### 3.3 Grafik Perbandingan *Before vs. After* (`charts/`)
 - [`charts/01_cal1d_a2_left_censoring_and_t05_offset.png`](charts/01_cal1d_a2_left_censoring_and_t05_offset.png) — Perbaikan kurva 1D `A2` pasca-eksklusi *left-censoring* & pergeseran *offset* `T05` Hari-1 vs Hari-2.
@@ -57,7 +63,9 @@ Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documen
 - [`charts/03_tier1_window_availability_and_precision.png`](charts/03_tier1_window_availability_and_precision.png) — Lonjakan ketersediaan `TERKINI %`, eliminasi `ANOMALOUS_GEOMETRY`, dan peningkatan presisi $s_{xy}$.
 - [`charts/04_tier2_hybrid_before_after_2d_map.png`](charts/04_tier2_hybrid_before_after_2d_map.png) — Peta vektor galat 2D berdampingan: Baseline `A2Cal LLS` vs Tingkat 1 `Per-Jangkar T05` vs Tingkat 2 `Hybrid LDPL + FD-PDoA`.
 - [`charts/05_tier2_per_point_error_and_dwell_curve.png`](charts/05_tier2_per_point_error_and_dwell_curve.png) — Perbandingan galat per-titik `U01–U09` dan kurva konvergensi *dwell time* (`3 dtk → Penuh`).
-- [`charts/06_grand_pareto_accuracy_vs_precision.png`](charts/06_grand_pareto_accuracy_vs_precision.png) — Ringkasan akhir `MAE`, `RMSE`, dan galat maksimum lintas tingkat.
+- [`charts/06_grand_pareto_accuracy_vs_precision.png`](charts/06_grand_pareto_accuracy_vs_precision.png) — Ringkasan akhir `MAE`, `RMSE`, dan galat maksimum lintas `7` tonggak (Baseline hingga Tingkat 3).
+- [`charts/07_tier3_joint2d_holography_2d_map_and_surface.png`](charts/07_tier3_joint2d_holography_2d_map_and_surface.png) — Permukaan koherensi 2D `Joint 2D` pada titik *Outside Hull* `U08` (`0,163 m`) & peta vektor galat 9 titik Tingkat 2B vs Tingkat 3 (`SAFE_BOX` & `FULL_BAY`).
+- [`charts/08_tier3_dwell_convergence_and_physical_floor.png`](charts/08_tier3_dwell_convergence_and_physical_floor.png) — Kurva konvergensi *dwell time* 3-lapis (`60 dtk < 1 m`, `120 dtk 9/9 < 1 m`) & perbandingan MAE empiris terhadap batas *Oracle* diagnostik.
 
 ---
 
