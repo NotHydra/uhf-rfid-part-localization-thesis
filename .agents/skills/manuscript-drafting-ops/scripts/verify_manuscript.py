@@ -6,16 +6,14 @@ import sys
 # Locate workspace root dynamically
 script_dir = os.path.dirname(os.path.abspath(__file__))
 workspace_root = os.path.abspath(os.path.join(script_dir, "../../../.."))
-proposal_dir = os.path.join(workspace_root, "proposal")
+thesis_dir = os.path.join(workspace_root, "thesis")
+manuscript_dir = os.path.join(thesis_dir, "manuscript")
 
-if not os.path.exists(proposal_dir):
-    print(f"Error: Proposal directory not found at {proposal_dir}")
+if not os.path.exists(manuscript_dir):
+    print(f"Error: Manuscript directory not found at {manuscript_dir}")
     sys.exit(1)
 
-md_files = [
-    f for f in glob.glob(f"{proposal_dir}/**/*.md", recursive=True)
-    if "/correspondence/" not in f.replace("\\", "/")
-]
+md_files = sorted(glob.glob(f"{manuscript_dir}/**/*.md", recursive=True))
 print(f"Total manuscript markdown files found: {len(md_files)}")
 
 # 1. Check control characters
@@ -229,14 +227,16 @@ if prohibited_found:
 else:
     print("PASSED: Zero mentions of prohibited terms (Global & Bab 2 Strict).")
 
-# 3. Check Modular Proposal Structure (20 subchapters + 29 sub-subchapters across Bab 1, Bab 2, Bab 3)
-print("\n[3] Checking Modular Proposal Structure (20 Subchapters + 29 Sub-Subchapters)...")
+# 3. Check Modular Manuscript Structure (20 subchapters + 29 sub-subchapters across Bab 1, Bab 2, Bab 3; optional Bab 4–5 / Lampiran)
+print("\n[3] Checking Modular Manuscript Structure (Bab 1–3: 20 Subchapters + 29 Sub-Subchapters)...")
 bab1_files = [f for f in md_files if re.search(r'[/\\]1\.\d+_', f)]
 bab2_files = [f for f in md_files if re.search(r'[/\\]2\.\d+_', f)]
 bab3_files = [f for f in md_files if re.search(r'[/\\]3\.\d+_', f)]
 bab1_subfiles = [f for f in md_files if re.search(r'[/\\]1\.\d+\.\d+_', f)]
 bab2_subfiles = [f for f in md_files if re.search(r'[/\\]2\.\d+\.\d+_', f)]
 bab3_subfiles = [f for f in md_files if re.search(r'[/\\]3\.\d+\.\d+_', f)]
+bab4_files = [f for f in md_files if re.search(r'[/\\]4\.\d+(?:\.\d+)?_', f)]
+bab5_files = [f for f in md_files if re.search(r'[/\\]5\.\d+(?:\.\d+)?_', f)]
 
 structure_errors = []
 if len(bab1_files) != 8:
@@ -256,23 +256,28 @@ for ch in [
     "BAB_1.md", "BAB_2.md", "BAB_3.md",
     "LEMBAR_PERSETUJUAN.md", "KATA_PENGANTAR.md", "ABSTRAK.md", "ABSTRACT.md",
     "DAFTAR_ISI.md", "DAFTAR_GAMBAR.md", "DAFTAR_TABEL.md", "DAFTAR_NOTASI.md",
-    "DAFTAR_PUSTAKA.md", "AGENTS.md"
+    "DAFTAR_PUSTAKA.md",
 ]:
-    ch_path = os.path.join(proposal_dir, ch)
+    ch_path = os.path.join(manuscript_dir, ch)
     if not os.path.exists(ch_path):
-        structure_errors.append(f"Required file {ch} is missing from {proposal_dir}")
+        structure_errors.append(f"Required file {ch} is missing from {manuscript_dir}")
+
+thesis_agents_path = os.path.join(thesis_dir, "AGENTS.md")
+if not os.path.exists(thesis_agents_path):
+    structure_errors.append(f"Required file AGENTS.md is missing from {thesis_dir}")
 
 total_subchapters = len(bab1_files) + len(bab2_files) + len(bab3_files)
 total_subsubchapters = len(bab1_subfiles) + len(bab2_subfiles) + len(bab3_subfiles)
 if structure_errors or total_subchapters != 20 or total_subsubchapters != 29:
-    print(f"FAILED: Proposal structure mismatch: {structure_errors}")
+    print(f"FAILED: Manuscript structure mismatch: {structure_errors}")
     sys.exit(1)
 else:
-    print("PASSED: Exactly 20 subchapters (8+6+6) and 29 sub-subchapters (2+16+11) present + Navigation Indices.")
+    extra = f" + {len(bab4_files)} Bab 4 / {len(bab5_files)} Bab 5 files" if (bab4_files or bab5_files) else ""
+    print(f"PASSED: Exactly 20 subchapters (8+6+6) and 29 sub-subchapters (2+16+11) present + Navigation Indices{extra}.")
 
 # 4. Check Citations and Bi-Directional Parity with DAFTAR_PUSTAKA.md
 print("\n[4] Verifying In-Text Citations & Bi-Directional Parity with DAFTAR_PUSTAKA.md...")
-daftar_pustaka_path = os.path.join(proposal_dir, "DAFTAR_PUSTAKA.md")
+daftar_pustaka_path = os.path.join(manuscript_dir, "DAFTAR_PUSTAKA.md")
 if not os.path.exists(daftar_pustaka_path):
     print(f"FAILED: DAFTAR_PUSTAKA.md not found at {daftar_pustaka_path}")
     sys.exit(1)
@@ -354,7 +359,7 @@ for entry in dp_entries:
             orphaned_dp_entries.append((entry_lead, entry_yr, entry[:60]))
 
 if orphaned_dp_entries:
-    print(f"FAILED: Found orphaned bibliography entries in DAFTAR_PUSTAKA.md (not cited in proposal):")
+    print(f"FAILED: Found orphaned bibliography entries in DAFTAR_PUSTAKA.md (not cited in manuscript):")
     for o in orphaned_dp_entries:
         print(f"  - {o[0]} ({o[1]}): {o[2]}...")
     sys.exit(1)
@@ -399,8 +404,8 @@ if multi_citations_found:
 else:
     print("PASSED: Zero multi-citations found (Single-Source Citation Invariant satisfied).")
 
-# 6. Check Mermaid Diagrams Linting in Proposal Files
-print("\n[6] Checking Mermaid Diagram Syntax Cleanliness in Proposal Files...")
+# 6. Check Mermaid Diagrams Linting in Manuscript Files
+print("\n[6] Checking Mermaid Diagram Syntax Cleanliness in Manuscript Files...")
 mermaid_errors = []
 for file_path in md_files:
     with open(file_path, "r", encoding="utf-8") as f:
@@ -429,7 +434,7 @@ for file_path in md_files:
                             mermaid_errors.append(f"{os.path.basename(file_path)}:{curr_line}: Semicolon in message label `{sline}`")
 
 if mermaid_errors:
-    print(f"FAILED: Found Mermaid syntax issues in proposal:")
+    print(f"FAILED: Found Mermaid syntax issues in manuscript:")
     for err in mermaid_errors:
         print(f"  - {err}")
     sys.exit(1)
@@ -463,8 +468,8 @@ if fig_numbers != expected_numbers:
 else:
     print(f"PASSED: Exactly 8 figures sequentially numbered (Gambar 2.1 to 2.8) across Bab 2.")
 
-# 8. Check Zero Narrative Semicolons in Proposal Prose (Pola 120)
-print("\n[8] Checking Zero Narrative Semicolons in Proposal Prose (Pola 120)...")
+# 8. Check Zero Narrative Semicolons in Manuscript Prose (Pola 120)
+print("\n[8] Checking Zero Narrative Semicolons in Manuscript Prose (Pola 120)...")
 semicolon_errors = []
 for file_path in md_files:
     if "AGENTS.md" in file_path:
@@ -502,12 +507,12 @@ for file_path in md_files:
             semicolon_errors.append((file_path, line_idx + 1, sline))
 
 if semicolon_errors:
-    print(f"FAILED: Found narrative semicolons (;) in proposal prose:")
+    print(f"FAILED: Found narrative semicolons (;) in manuscript prose:")
     for fp, lno, text in semicolon_errors:
         print(f"  - {os.path.basename(fp)}:{lno}: {text}")
     sys.exit(1)
 else:
-    print("PASSED: Zero narrative semicolons found across all proposal prose.")
+    print("PASSED: Zero narrative semicolons found across all manuscript prose.")
 
 # 9. Check DOX, Rule, and Skill File Sizes (< 24,000 Bytes), Frontmatter & Relative Links
 print("\n[9] Checking DOX, Rule & Skill File Sizes (< 24,000 B) and Relative Links...")
@@ -539,12 +544,9 @@ for root_dir, dirs, files in os.walk(workspace_root):
             if not txt.startswith("---\n") or "\n---\n" not in txt[4:]:
                 frontmatter_errors.append(f"{rel_path}: Missing valid YAML frontmatter block")
 
-        # Check relative Markdown links in AGENTS.md, README.md, .agents/**/*.md, and proposal/**/*.md
-        is_proposal_checked = (
-            rel_path.startswith("proposal/")
-            and not rel_path.startswith("proposal/correspondence/")
-        )
-        if fname in ("AGENTS.md", "README.md") or rel_path.startswith(".agents/") or is_proposal_checked:
+        # Check relative Markdown links in AGENTS.md, README.md, .agents/**/*.md, and thesis/manuscript/**/*.md
+        is_manuscript_checked = rel_path.startswith("thesis/manuscript/")
+        if fname in ("AGENTS.md", "README.md") or rel_path.startswith(".agents/") or is_manuscript_checked:
             with open(fpath, "r", encoding="utf-8") as f:
                 txt = f.read()
             cleaned_txt = re.sub(r"```.*?```", "", txt, flags=re.DOTALL)
@@ -571,5 +573,5 @@ else:
     print("PASSED: All AGENTS.md, rules, and skills are < 24,000 B with valid frontmatter and 0 broken links.")
 
 print("\n" + "=" * 60)
-print("SUCCESS: ALL PROPOSAL VERIFICATION CHECKS PASSED CLEANLY!")
+print("SUCCESS: ALL MANUSCRIPT VERIFICATION CHECKS PASSED CLEANLY!")
 print("=" * 60)

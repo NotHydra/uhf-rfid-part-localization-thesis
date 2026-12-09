@@ -1,20 +1,20 @@
 ---
-name: proposal-drafting-ops
+name: manuscript-drafting-ops
 description: >-
-  Operational runbook and standards for drafting modular proposal sections (20 subchapters and 29
-  sub-subchapters across Bab I, Bab II, and Bab III), enforcing academic Indonesian prose style,
-  auditing advisor coaching transcripts against manuscript claims, and executing automated integrity
-  verifications (verify_proposal.py) for the Tugas Akhir project.
+  Operational runbook and standards for drafting modular Tugas Akhir manuscript sections (Proposal
+  Bab I–III with 20 subchapters and 29 sub-subchapters, plus Final TA Report Bab IV–V and Lampiran),
+  enforcing academic Indonesian prose style, auditing advisor coaching transcripts against manuscript
+  claims, and executing automated integrity verifications (verify_manuscript.py) for the Tugas Akhir project.
 ---
 
-# Proposal Drafting & Verification Runbook (`proposal-drafting-ops`)
+# Manuscript Drafting & Verification Runbook (`manuscript-drafting-ops`)
 
 ## Governing Prerequisites
 
 Before executing any workflow in this skill, read:
 - [Root Authority](../../../AGENTS.md#core-contract) & [Git Governance](../../../AGENTS.md#git-governance)
 - [Local Agent Operations](../../AGENTS.md)
-- [Proposal DOX Contract](../../../proposal/AGENTS.md) & [Guide DOX Contract](../../../guide/AGENTS.md)
+- [Thesis DOX Contract](../../../thesis/AGENTS.md) & [Guide DOX Contract](../../../guide/AGENTS.md)
 - Modular Manuscript Rules:
   - [`manuscript-prose-and-terminology.md`](../../rules/manuscript-prose-and-terminology.md)
   - [`manuscript-math-and-citations.md`](../../rules/manuscript-math-and-citations.md)
@@ -22,11 +22,11 @@ Before executing any workflow in this skill, read:
 
 ---
 
-## 1. Modular Proposal Manuscript Architecture (`20` Subchapters + `29` Sub-Subchapters)
+## 1. Modular Thesis Manuscript Architecture (`thesis/manuscript/`)
 
-The undergraduate thesis Proposal in `proposal/` is organized into front matter, chapter navigation indices, `20` parent subchapter files (`1.1`–`3.6`), `29` standalone flat sub-subchapter files (`X.Y.Z_*.md`, preserving `images/...` paths), and `DAFTAR_PUSTAKA.md`. The `9` split parent files (`1.6`, `2.2`–`2.6`, `3.3`–`3.5`) hold pure introductory prose while `BAB_1.md`–`BAB_3.md` and `DAFTAR_ISI.md` provide full navigation links:
+The undergraduate thesis manuscript in `thesis/manuscript/` covers both the Seminar Proposal (Bab I–III) and the Final TA Report (Bab I–V, Lampiran, Riwayat Penulis). Currently tracked files comprise front matter, chapter navigation indices, `20` parent subchapter files (`1.1`–`3.6`), `29` standalone flat sub-subchapter files (`X.Y.Z_*.md`, preserving uniform `../assets/images/...` paths), and `DAFTAR_PUSTAKA.md`. The `9` split parent files (`1.6`, `2.2`–`2.6`, `3.3`–`3.5`) hold pure introductory prose while `BAB_1.md`–`BAB_3.md` and `DAFTAR_ISI.md` provide full navigation links:
 
-| Group | Files in `proposal/` | Scope & Responsibility |
+| Group | Files in `thesis/manuscript/` | Scope & Responsibility |
 | :--- | :--- | :--- |
 | **Front Matter & Indices** | `LEMBAR_PERSETUJUAN.md`, `KATA_PENGANTAR.md`, `ABSTRAK.md`, `ABSTRACT.md`, `DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, `DAFTAR_TABEL.md`, `DAFTAR_NOTASI.md` | Endorsement (`Balikpapan, 15 September 2026`), Indonesian & English abstracts, and master lists of contents, figures, tables, and mathematical symbols |
 | **Chapter Indices** | `BAB_1.md`, `BAB_2.md`, `BAB_3.md` | Chapter entrypoints linking all parent subchapters and nested sub-subchapters |
@@ -40,7 +40,7 @@ The undergraduate thesis Proposal in `proposal/` is organized into front matter,
 2. **Synchronize Front Matter & Lists**: Update `ABSTRAK.md`, `ABSTRACT.md`, `BAB_1.md`–`BAB_3.md`, `DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, `DAFTAR_TABEL.md`, `DAFTAR_NOTASI.md`, and `DAFTAR_PUSTAKA.md` whenever headings, captions, symbols, or citations change.
 3. **Run Automated Verification**:
    ```bash
-   python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py
+   python3 .agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py
    git diff --check
    ```
 
@@ -51,7 +51,7 @@ The undergraduate thesis Proposal in `proposal/` is organized into front matter,
 When generating or updating binary submission documents (`ODT` / `DOCX`) upon explicit user request:
 
 1. **Mermaid Diagram Rasterization Pre-Pass**:
-   - Render all Mermaid diagrams in `proposal/` into high-resolution PNG files (`proposal/images/`, minimum width `1800px`, scale `2` or `3`) using `@mermaid-js/mermaid-cli` (`mmdc`).
+   - Render all Mermaid diagrams in `thesis/manuscript/` into high-resolution PNG files (`thesis/assets/images/`, minimum width `1800px`, scale `2` or `3`) using `@mermaid-js/mermaid-cli` (`mmdc`).
    - Keep fenced `mermaid` blocks intact in the tracked Markdown source files.
 
 2. **Native Editable Equations (Zero Raw LaTeX / Zero Raster Equations)**:
@@ -65,10 +65,10 @@ When generating or updating binary submission documents (`ODT` / `DOCX`) upon ex
 
 ## 3. Stage 8 Coaching & Defense Transcript Audit Matrix
 
-When auditing the proposal manuscript against newly curated academic advisor coaching or defense examination transcripts from `../kra-traceability-workspace/information/`:
+When auditing the thesis manuscript against newly curated academic advisor coaching or defense examination transcripts from `../kra-traceability-workspace/information/`:
 
 1. Extract every concrete advisor directive, examiner question, or scope ruling from the curated transcript record.
-2. Classify each item against the current modular proposal files (`20` subchapters + `29` sub-subchapters) using the **Four-Status Manuscript Audit Matrix**:
+2. Classify each item against the current modular manuscript files (`20` subchapters + `29` sub-subchapters in Bab I–III, plus any drafted Bab IV–V sections) using the **Four-Status Manuscript Audit Matrix**:
    - **`ALIGNED`**: Manuscript prose, equations, tables, and diagrams already satisfy the directive completely.
    - **`PARTIAL`**: Addressed in one subchapter (e.g., Bab III) but missing corresponding synchronization in another section (e.g., `1.4_Batasan_Proyek.md` or `ABSTRAK.md`).
    - **`CONFLICTING`**: Manuscript text contradicts the advisor's ruling and requires immediate remediation.
@@ -81,12 +81,12 @@ When auditing the proposal manuscript against newly curated academic advisor coa
 
 ---
 
-## 4. Automated Integrity Verification (`scripts/verify_proposal.py`)
+## 4. Automated Integrity Verification (`scripts/verify_manuscript.py`)
 
-Always run `python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py` before closing out any edit in `2026-tugas-akhir`. The verifier enforces:
+Always run `python3 .agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py` before closing out any edit in `2026-tugas-akhir`. The verifier enforces:
 
-1. **Control Character & Banned Diction Check**: Scans `proposal/*.md` for illegal control characters, banned informal/colloquial words, raw English database status enums (`CURRENT`, `STALE`, `UNOBSERVED`), and Bab II strict diction rules across both `2.X_*.md` and `2.X.Y_*.md`.
-2. **Modular Structure Check (`20 + 29` Files)**: Verifies all 8 Bab I subchapters (`+ 2` sub-subchapters), 6 Bab II subchapters (`+ 16` sub-subchapters), 6 Bab III subchapters (`+ 11` sub-subchapters), chapter indices, front matter, and `DAFTAR_PUSTAKA.md`.
+1. **Control Character & Banned Diction Check**: Scans `thesis/manuscript/*.md` for illegal control characters, banned informal/colloquial words, raw English database status enums (`CURRENT`, `STALE`, `UNOBSERVED`), and Bab II strict diction rules across both `2.X_*.md` and `2.X.Y_*.md`.
+2. **Modular Structure Check (`20 + 29` Bab I–III Files + Optional Bab IV–V)**: Verifies all 8 Bab I subchapters (`+ 2` sub-subchapters), 6 Bab II subchapters (`+ 16` sub-subchapters), 6 Bab III subchapters (`+ 11` sub-subchapters), chapter indices, front matter, `DAFTAR_PUSTAKA.md`, and `thesis/AGENTS.md` (and automatically includes any future Bab IV–V/Lampiran files in all quality checks).
 3. **1:1 Bidirectional Citation Parity & Single-Source Invariant**: Verifies that every in-text citation matches `DAFTAR_PUSTAKA.md`, zero orphaned bibliography entries exist, author conjunctions use `dan` (never `and`), and zero multi-source semicolon citations appear in prose.
 4. **Mermaid Cleanliness, Sequential `Gambar 2.1`–`2.8` & Zero Narrative Semicolons**: Validates Mermaid sequence diagram syntax, gapless `Gambar 2.1` to `Gambar 2.8` numbering in numeric reading order across Bab II (`2.X` and `2.X.Y`), and zero semicolons in narrative prose.
-5. **DOX, Rule & Skill Size (< 24,000 B), Frontmatter & Link Integrity**: Verifies that every `AGENTS.md`, `.agents/rules/*.md`, and `.agents/skills/*/SKILL.md` in `2026-tugas-akhir` is strictly under **24,000 bytes**, has valid YAML frontmatter, and has 0 broken relative Markdown/image links across DOX, `README.md`, `.agents/`, and `proposal/`.
+5. **DOX, Rule & Skill Size (< 24,000 B), Frontmatter & Link Integrity**: Verifies that every `AGENTS.md`, `.agents/rules/*.md`, and `.agents/skills/*/SKILL.md` in `2026-tugas-akhir` is strictly under **24,000 bytes**, has valid YAML frontmatter, and has 0 broken relative Markdown/image links across DOX, `README.md`, `.agents/`, and `thesis/manuscript/`.

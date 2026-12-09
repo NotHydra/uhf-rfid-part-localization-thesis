@@ -1,6 +1,6 @@
 ---
-description: Mandatory academic Indonesian prose style, KBBI V lexical discipline, localization status terminology, and pre-implementation framing rules for the Tugas Akhir proposal manuscript
-globs: "proposal/**/*.md"
+description: Mandatory academic Indonesian prose style, KBBI V lexical discipline, localization status terminology, and epistemic framing rules for the Tugas Akhir manuscript
+globs: "thesis/manuscript/**/*.md"
 ---
 
 # Manuscript Prose, Terminology & Academic Style Rules

@@ -11,27 +11,27 @@
   - [`rules/manuscript-math-and-citations.md`](rules/manuscript-math-and-citations.md)
   - [`rules/manuscript-visuals-and-tables.md`](rules/manuscript-visuals-and-tables.md)
 - Own the skill discovery manifest [`.agents/skills.json`](skills.json) and the two thesis-scoped skill directories under `.agents/skills/`:
-  - [`skills/proposal-drafting-ops/SKILL.md`](skills/proposal-drafting-ops/SKILL.md) (and `scripts/verify_proposal.py`)
+  - [`skills/manuscript-drafting-ops/SKILL.md`](skills/manuscript-drafting-ops/SKILL.md) (and `scripts/verify_manuscript.py`)
   - [`skills/citation-ops/SKILL.md`](skills/citation-ops/SKILL.md)
 
 ## Local Contracts
 
-- Read [root authority](../AGENTS.md#core-contract) and [Git governance](../AGENTS.md#git-governance) before local rule or skill work, followed by the target-path contracts ([`../proposal/AGENTS.md`](../proposal/AGENTS.md) or [`../reference/AGENTS.md`](../reference/AGENTS.md)).
+- Read [root authority](../AGENTS.md#core-contract) and [Git governance](../AGENTS.md#git-governance) before local rule or skill work, followed by the target-path contracts ([`../thesis/AGENTS.md`](../thesis/AGENTS.md) or [`../reference/AGENTS.md`](../reference/AGENTS.md)).
 - Every `AGENTS.md`, `.agents/rules/*.md`, and `.agents/skills/*/SKILL.md` file must include valid YAML frontmatter (for rules and skills) and remain strictly under **24,000 bytes**.
 - Execute workspace-relative commands from `<repo-root>` unless a procedure explicitly specifies another working directory.
-- Apply root authorization, Markdown-only semantic-input, quarantine (`reference/temp/`, `reference/itk-students/`, `reference/other-students/`), and proposal-phase boundaries to every procedure.
+- Apply root authorization, Markdown-only semantic-input, quarantine (`reference/temp/`, `reference/itk-students/`, `reference/other-students/`), and thesis lifecycle boundaries to every procedure.
 - Software engineering, hardware bench-testing, transcript curation, session resumption, and `traceability-docs` RTM/DDD auditing skills belong strictly in `<external-workspace>/` and its child repositories—never duplicate them inside `2026-tugas-akhir/.agents/`.
 
 ## Work Guidance
 
 - Discover each skill's scripts under its adjacent `scripts/` directory; retain established interfaces and invocation paths.
-- Consult [`../proposal/AGENTS.md`](../proposal/AGENTS.md) for manuscript structure changes and [`../reference/AGENTS.md`](../reference/AGENTS.md) plus [`../reference/citation/AGENTS.md`](../reference/citation/AGENTS.md) for literature curation.
+- Consult [`../thesis/AGENTS.md`](../thesis/AGENTS.md) for manuscript structure changes and [`../reference/AGENTS.md`](../reference/AGENTS.md) plus [`../reference/citation/AGENTS.md`](../reference/citation/AGENTS.md) for literature curation.
 
 ## Verification
 
-- Run `python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py` and `git diff --check` from `<repo-root>`.
+- Run `python3 .agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py` and `git diff --check` from `<repo-root>`.
 - Confirm all `.agents/**/*.md` files have valid YAML frontmatter, 0 broken relative Markdown links, and file sizes `< 24,000` bytes.
 
 ## Child DOX Index
 
-- None. The rule directory `.agents/rules/` and skill directories `proposal-drafting-ops` and `citation-ops` are owned directly here.
+- None. The rule directory `.agents/rules/` and skill directories `manuscript-drafting-ops` and `citation-ops` are owned directly here.

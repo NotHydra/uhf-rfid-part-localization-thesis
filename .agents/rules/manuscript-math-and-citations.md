@@ -1,6 +1,6 @@
 ---
 description: Mandatory standards for LaTeX mathematical formulations, equation numbering (2.1 to 2.10), Indonesian decimal comma formatting, ITK Harvard citations, and Gold Open Access literature rules
-globs: "proposal/**/*.md"
+globs: "thesis/manuscript/**/*.md"
 ---
 
 # Manuscript Mathematical Formulations & Citation Rules
@@ -8,20 +8,20 @@ globs: "proposal/**/*.md"
 ## 1. Mathematical Notation, LaTeX Discipline & Indonesian Number Formatting
 
 1. **Indonesian Decimal Comma & Thousands Separator Standard (PUEBI / EYD V)**:
-   - Across all Indonesian prose, tables, figure captions, and LaTeX display/inline equations in `proposal/`, decimal fractions **must use a comma** (`{,}` in LaTeX math mode to avoid spacing gaps, e.g., `$13{,}00\text{ m} \times 7{,}00\text{ m}$`, `$\epsilon_{\max} = 2{,}5\text{ m}$`, `$\alpha = 0{,}20$`, `$91{,}00\text{ m}^2$`).
+   - Across all Indonesian prose, tables, figure captions, and LaTeX display/inline equations in `thesis/manuscript/`, decimal fractions **must use a comma** (`{,}` in LaTeX math mode to avoid spacing gaps, e.g., `$13{,}00\text{ m} \times 7{,}00\text{ m}$`, `$\epsilon_{\max} = 2{,}5\text{ m}$`, `$\alpha = 0{,}20$`, `$91{,}00\text{ m}^2$`).
    - Thousands separators use a period (e.g., `$1.000$`, `$2.400$`).
    - Never mix English decimal points (`13.00 m` or `2.5 m`) inside Indonesian manuscript text or equations.
 
 2. **Display Equation Formatting & Sequential Numbering**:
    - Every display equation must be enclosed in `$$ ... $$` on dedicated lines and numbered sequentially by chapter using `\tag{X.Y}` (e.g., `\tag{2.1}` through `\tag{2.10}` in Chapter 2).
    - Every symbol and variable appearing in an equation must be explicitly defined in the immediately following prose (`dengan:` or `keterangan:` in flowing narrative or structured symbol definitions) together with its physical SI unit ($\text{dBm}$, $\text{m}$, $\text{s}$, $\text{Hz}$).
-   - In ODT/DOCX submission outputs (`Proposal_TA_Rizky_Irswanda_Ramadhana_11231089.odt` and `.docx`), all equations must be rendered as native editable Office Math Markup Language (OMML / StarMath) equation objects—never raw LaTeX strings or rasterized images.
+   - In ODT/DOCX submission outputs (`Proposal_TA_...` / `Laporan_TA_...`, `.odt` and `.docx`), all equations must be rendered as native editable Office Math Markup Language (OMML / StarMath) equation objects—never raw LaTeX strings or rasterized images.
 
 ---
 
 ## 2. Canonical Chapter 2 Equations (2.1 to 2.10) & Literature Attributions
 
-Chapter 2 (`proposal/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md` and `proposal/2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md`) maintains the **10 numbered display equations** (`(2.1)` to `(2.10)`). Their formulations and scholarly attributions are locked as follows:
+Chapter 2 (`thesis/manuscript/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md` and `thesis/manuscript/2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md`) maintains the **10 numbered display equations** (`(2.1)` to `(2.10)`). Their formulations and scholarly attributions are locked as follows:
 
 1. **Equation (2.1) — Time-Windowed RSSI Observation Set**:
    $$S_i(t) = \{\text{RSSI}_{i,1}, \text{RSSI}_{i,2}, \dots, \text{RSSI}_{i,M_i}\} \tag{2.1}$$
@@ -85,8 +85,8 @@ Chapter 2 (`proposal/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_D
    - **3 or More Authors**: Use first author surname followed by italicized `*et al.*`: `Iannizzotto *et al.* (2022)` or `(Iannizzotto *et al.*, 2022)`.
    - **Multiple Citations in One Parenthesis**: Separate with semicolons in chronological or alphabetical order: `(Jo dan Kim, 2018; Iannizzotto *et al.*, 2022)`.
 
-3. **1:1 Bidirectional Bibliography Synchronization (`proposal/DAFTAR_PUSTAKA.md`)**:
-   - Every in-text citation in Chapters 1, 2, and 3 must appear in `proposal/DAFTAR_PUSTAKA.md`, and every entry in `proposal/DAFTAR_PUSTAKA.md` must be cited at least once in Chapters 1–3.
+3. **1:1 Bidirectional Bibliography Synchronization (`thesis/manuscript/DAFTAR_PUSTAKA.md`)**:
+   - Every in-text citation in the manuscript must appear in `thesis/manuscript/DAFTAR_PUSTAKA.md`, and every entry in `thesis/manuscript/DAFTAR_PUSTAKA.md` must be cited at least once in the manuscript.
    - Bibliography entries must be sorted strictly alphabetically by first author surname and formatted in ITK Harvard style with complete author lists, publication year, title, italicized journal/proceedings name, volume(issue), page/article numbers, and DOI/URL.
    - **Single-Source Citation Invariant**: Cite at most one primary reference per parenthetical citation (never combine multiple sources with semicolons `(Source A; Source B)` in narrative prose).
 

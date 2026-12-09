@@ -1,6 +1,6 @@
 ---
-description: Mandatory standards for figures, tables, Mermaid diagrams, spatial layout coordinates, and visual asset attribution in the Tugas Akhir proposal manuscript
-globs: "proposal/**/*.md"
+description: Mandatory standards for figures, tables, Mermaid diagrams, spatial layout coordinates, and visual asset attribution in the Tugas Akhir manuscript
+globs: "thesis/manuscript/**/*.md"
 ---
 
 # Manuscript Visuals, Diagrams, Tables & Spatial Layout Rules
@@ -19,14 +19,14 @@ globs: "proposal/**/*.md"
    - Never drop an unintroduced figure or table into a subchapter, and never use vague relative pointers (*"pada gambar di bawah ini"*, *"tabel berikut"* without its explicit `Gambar X.Y` / `Tabel X.Y` identifier).
 
 3. **Authentic Literature Figures & Field Documentation Provenance**:
-   - **No Synthetic Theoretical Mock Diagrams**: In Chapter 2, never fabricate custom Mermaid flowcharts or synthetic mock graphics for theoretical physics/RF concepts (such as Fresnel zones, dipole radiation patterns, or generic OSI layers). Every figure in Chapter 2 (`Gambar 2.1` to `Gambar 2.8`) must be an authentic, properly cited visual extracted from the Gold Open Access literature (`reference/citation/*/`) or an authentic field/datasheet photograph stored in `proposal/images/` with explicit source attribution in the caption.
+   - **No Synthetic Theoretical Mock Diagrams**: In Chapter 2, never fabricate custom Mermaid flowcharts or synthetic mock graphics for theoretical physics/RF concepts (such as Fresnel zones, dipole radiation patterns, or generic OSI layers). Every figure in Chapter 2 (`Gambar 2.1` to `Gambar 2.8`) must be an authentic, properly cited visual extracted from the Gold Open Access literature (`reference/citation/*/`) or an authentic field/datasheet photograph stored in `thesis/assets/images/` with explicit source attribution in the caption.
    - **No False Field-Photo Claims**: Never label an AI-generated or synthetic diagram as a field photograph (*"Dokumentasi lapangan"*). Only genuine field photographs captured at PT Komatsu Remanufacturing Asia (such as `Gambar 2.6` and `Gambar 2.7` showing the Pre-Machining Area and *part-associated tag carrier*) may be credited as field documentation.
 
 ---
 
 ## 2. Mermaid Diagram Standards (Chapter 3 Engineering Diagrams)
 
-All system architecture, flowchart, sequence, and spatial layout diagrams in Chapter 3 (`Gambar 3.1` to `Gambar 3.5`) must be authored as native fenced `mermaid` code blocks (and rendered to high-resolution PNGs in `proposal/images/` or `proposal/diagrams/`):
+All system architecture, flowchart, sequence, and spatial layout diagrams in Chapter 3 (`Gambar 3.1` to `Gambar 3.5`) must be authored as native fenced `mermaid` code blocks (and rendered to high-resolution PNGs in `thesis/assets/images/` or `thesis/assets/diagrams/`):
 
 1. **Supported Mermaid Diagram Types & Syntax Safety**:
    - Use only `flowchart TD` / `flowchart LR` or `sequenceDiagram`. Never use ASCII art, PlantUML, or unsupported Mermaid beta types.

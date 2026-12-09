@@ -11,7 +11,7 @@ description: >-
 
 ## Governing Prerequisites
 
-Before this workflow, read [root authority](../../../AGENTS.md#core-contract), [Git governance](../../../AGENTS.md#git-governance), [local operations](../../AGENTS.md), [reference contracts](../../../reference/AGENTS.md), [citation contracts](../../../reference/citation/AGENTS.md), [citation & math rules](../../rules/manuscript-math-and-citations.md), and [visual attribution rules](../../rules/manuscript-visuals-and-tables.md). Missing dependencies block dependent work. Read target-path and external contracts before their operations. Apply root Markdown-only, authorization, quarantine, and proposal-phase boundaries; semantic non-Markdown inspection requires an explicit task-specific user exception. Commands use the workspace root unless the procedure specifies otherwise.
+Before this workflow, read [root authority](../../../AGENTS.md#core-contract), [Git governance](../../../AGENTS.md#git-governance), [local operations](../../AGENTS.md), [reference contracts](../../../reference/AGENTS.md), [citation contracts](../../../reference/citation/AGENTS.md), [citation & math rules](../../rules/manuscript-math-and-citations.md), and [visual attribution rules](../../rules/manuscript-visuals-and-tables.md). Missing dependencies block dependent work. Read target-path and external contracts before their operations. Apply root Markdown-only, authorization, quarantine, and thesis lifecycle boundaries; semantic non-Markdown inspection requires an explicit task-specific user exception. Commands use the workspace root unless the procedure specifies otherwise.
 
 ## Purpose
 
@@ -102,4 +102,4 @@ Before finishing any task that adds or edits citations:
 - [ ] `<key>.md` or `README.md` exists and contains complete bibliographic metadata and Harvard citation in 100% formal English.
 - [ ] Every factual statement in the metadata file is explicitly supported by the paired source at the recorded page or section locator, with no project-specific interpretation or inferred claims.
 - [ ] Year of publication is $\ge 2018$ and source is 100% Gold Open Access / free of paywalls.
-- [ ] 100% bidirectional citation parity between in-text citations in `proposal/1.1_Latar_Belakang.md`–`3.6_Rencana_Jadwal.md` and `proposal/DAFTAR_PUSTAKA.md` (verified via `python3 .agents/skills/proposal-drafting-ops/scripts/verify_proposal.py`).
+- [ ] 100% bidirectional citation parity between in-text citations in `thesis/manuscript/` and `thesis/manuscript/DAFTAR_PUSTAKA.md` (verified via `python3 .agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py`).
