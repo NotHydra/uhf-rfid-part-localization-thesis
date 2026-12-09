@@ -8,9 +8,10 @@
 
 - `README.md` — academic Indonesian executive hub, before-vs-after leaderboard, and complete catalog of all scripts, summary CSV matrices (`results/*.csv`), modular reports (`reports/*.md`), and charts (`charts/*.png`)
 - `scripts/run_offline_optimization.py` — reproducible Python runner (`csv`, `numpy`, `scipy`, `matplotlib`; zero `pandas`) executing `10` 1D calibration variants and `1,138` 2D localization combinations (`336` Tier 1 RSSI settled + `216` Tier 1 sliding-window + `450` Tier 2 Hybrid `3D-LDPL + FD-PDoA` + `64` Tier 2B Robust Huber/Bias 3D-NLS + `72` Tier 3 Joint 2D Coherent Holography + active `3D-LDPL`), 3-tier stationary dwell-time convergence curves, `SAFE_BOX`/`FULL_BAY`/`UNBOUNDED` bounding-box sensitivity checks, diagnostic Oracle physical-floor checks, and automated CSV-to-Markdown report auditing (`--audit-reports`)
-- `results/` — `6` machine-readable benchmark summary CSVs (`01_calibration_1d_matrix.csv`, `02_tier1_rssi_settled_matrix.csv`, `03_tier1_sliding_window_matrix.csv`, `04_tier2_hybrid_pdoa_matrix.csv`, `04b_tier2_robust_bias_trilateration_matrix.csv`, `05_tier3_joint2d_holography_matrix.csv`)
-- `reports/` — `4` concise modular academic Indonesian reports (`01-tier1-ldpl-rssi-optimization.md`, `02-tier2-hybrid-ldpl-fdpdoa.md`, `03-leaderboard-and-recommendations.md`, `04-tier3-coherent-holography-and-title-compliance.md`)
-- `charts/` — `8` publication-grade before-vs-after comparison PNG charts (`01_cal1d_a2_left_censoring_and_t05_offset.png` through `08_tier3_dwell_convergence_and_physical_floor.png`)
+- `scripts/run_raw_ldpl_calibration_ablation.py` — isolated zero-leakage ablation runner (`21` 1D calibration models + `48` 2D settled + `96` 2D sliding-window evaluations = `144` 2D evaluations) comparing unfiltered raw-RSSI 3D-LDPL calibration (`RAW_POOLED_OLS` & `RAW_MEAN_OLS`) against canonical `TM20_OLS`, with automated CSV-to-Markdown report auditing (`--audit-reports`)
+- `results/` — `9` machine-readable benchmark summary CSVs (`01_calibration_1d_matrix.csv`..`05_tier3_joint2d_holography_matrix.csv`, plus raw-calibration ablation `06_raw_vs_tm20_calibration_1d.csv`, `07_raw_cal_2d_settled_matrix.csv`, `08_raw_cal_2d_sliding_window_matrix.csv`)
+- `reports/` — `5` concise modular academic Indonesian reports (`01-tier1-ldpl-rssi-optimization.md`..`04-tier3-coherent-holography-and-title-compliance.md`, plus `05-raw-rssi-ldpl-calibration-ablation.md`)
+- `charts/` — `10` publication-grade before-vs-after comparison PNG charts (`01_cal1d_a2_left_censoring_and_t05_offset.png` through `10_raw_vs_tm20_2d_accuracy_and_window_precision.png`)
 
 ## Local Contracts
 
@@ -34,6 +35,7 @@
 ## Verification
 
 - Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <repo-root>/field-documentation/optimization-experiments/scripts/run_offline_optimization.py --verify-stats --audit-reports`.
+- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <repo-root>/field-documentation/optimization-experiments/scripts/run_raw_ldpl_calibration_ablation.py --verify-stats --audit-reports`.
 - Run `python3 <repo-root>/field-documentation/scripts/verify_field_docs.py` (must report `0` broken links, `0` byte-limit breaches, `0` orphan CSV/PNG/JPG assets, and `0` isolation breaches).
 
 ## Child DOX Index
