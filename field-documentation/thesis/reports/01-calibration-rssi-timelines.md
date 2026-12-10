@@ -1,12 +1,12 @@
-# Bagian 1 — Linimasa Kronologis RSSI Mentah Kalibrasi Antena (`A1`, `A2`, & `A3`)
+# Bagian 1 — Timeline Kronologis RSSI Mentah Kalibrasi Antena (`A1`, `A2`, & `A3`)
 
-Bagian ini menyajikan rekaman kronologis penuh seluruh sampel RSSI mentah (`TAG #05`, EPC `E280689400004035E34544F1`) dalam waktu lokal bengkel **WITA (`UTC+8`)** khusus untuk tahapan **kalibrasi 1D masing-masing antena** pada eksperimen lapangan **Setup v2** (`A1` & `A2` pada `4 Desember 2026`; `A3` pada `7 Desember 2026`). Seluruh statistik per jendela bersih dirangkum pada [`01_calibration_windows_summary.csv`](../results/01_calibration_windows_summary.csv), sedangkan linimasa kronologis sesi evaluasi grid $3 \times 3$ (`U01–U09`) dipisahkan pada [Bagian 3](03-grid-3x3-rssi-timelines.md).
+Bagian ini menyajikan rekaman kronologis penuh seluruh sampel RSSI mentah (`TAG #05`, EPC `E280689400004035E34544F1`) dalam waktu lokal bengkel **WITA (`UTC+8`)** khusus untuk tahapan **kalibrasi 1D masing-masing antena** pada eksperimen lapangan **Setup v2** (`A1` & `A2` pada `4 Desember 2026`; `A3` pada `7 Desember 2026`). Seluruh statistik per jendela bersih dirangkum pada [`01_calibration_windows_summary.csv`](../results/01_calibration_windows_summary.csv), sedangkan *timeline* kronologis sesi evaluasi grid $3 \times 3$ (`U01–U09`) dipisahkan pada [Bagian 3](03-grid-3x3-rssi-timelines.md).
 
 ---
 
 ## 1. Antena 1 (`4 Desember 2026`, `11` Titik, $\Delta h = 1{,}25\text{ m}$)
 
-Total sampel RSSI mentah `Antena 1` pada rentang linimasa `14:04:00–14:44:00 WITA` tercatat sebanyak **`13.511`** bacaan, dengan **`6.305`** sampel berada dalam `11` jendela kalibrasi bersih (`1,00–3,50 m`, langkah `0,25 m`, orientasi *tag* datar `+Z` menghadap `A2`):
+Total sampel RSSI mentah `Antena 1` pada rentang *timeline* `14:04:00–14:44:00 WITA` tercatat sebanyak **`13.511`** bacaan, dengan **`6.305`** sampel berada dalam `11` jendela kalibrasi bersih (`1,00–3,50 m`, langkah `0,25 m`, orientasi *tag* datar `+Z` menghadap `A2`):
 
 | $d_{xy}$ (`m`) | $d_{3\text{D}}$ (`m`) | Jendela Bersih (`WITA`) | Durasi (`dtk`) | $N$ Sampel | Laju (`Hz`) | Rerata Mentah (`dBm`) | `SD` (`dB`) | `[Min; Maks]` (`dBm`) | `TM20` (`dBm`) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -22,13 +22,13 @@ Total sampel RSSI mentah `Antena 1` pada rentang linimasa `14:04:00–14:44:00 W
 | `3,25` | `3,4821` | `14:38:15–14:39:40` | `85` | `375` | `4,41` | `-79,53` | `0,53` | `[-82,40; -78,10]` | `-79,50` |
 | `3,50` | `3,7165` | `14:40:45–14:43:00` | `135` | `95` | `0,70` | `-79,63` | `0,84` | `[-83,20; -78,20]` | `-79,48` |
 
-![Linimasa Kronologis RSSI Mentah Antena 1 Kalibrasi 11 Titik Hari-1](../charts/timelines/01_timeline_kalibrasi_a1_hari1.png)
+![Timeline Kronologis RSSI Mentah Antena 1 Kalibrasi 11 Titik Hari-1](../charts/timelines/01_timeline_kalibrasi_a1_hari1.png)
 
 ---
 
 ## 2. Antena 2 (`4 Desember 2026`, `6` Titik, $\Delta h = 1{,}25\text{ m}$)
 
-Total sampel RSSI mentah `Antena 2` pada rentang linimasa `16:18:30–16:42:30 WITA` mencapai **`6.785`** bacaan, dengan **`2.425`** sampel pada `6` jendela kalibrasi bersih (`1,00–3,00 m`; jarak `3,50 m` terhalang fisik *part* bengkel sehingga disubstitusi titik `2,75 m` tanpa melepas *tag*):
+Total sampel RSSI mentah `Antena 2` pada rentang *timeline* `16:18:30–16:42:30 WITA` mencapai **`6.785`** bacaan, dengan **`2.425`** sampel pada `6` jendela kalibrasi bersih (`1,00–3,00 m`; jarak `3,50 m` terhalang fisik *part* bengkel sehingga disubstitusi titik `2,75 m` tanpa melepas *tag*):
 
 | $d_{xy}$ (`m`) | $d_{3\text{D}}$ (`m`) | Jendela Bersih (`WITA`) | Durasi (`dtk`) | $N$ Sampel | Laju (`Hz`) | Rerata Mentah (`dBm`) | `SD` (`dB`) | `[Min; Maks]` (`dBm`) | `TM20` (`dBm`) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -39,7 +39,7 @@ Total sampel RSSI mentah `Antena 2` pada rentang linimasa `16:18:30–16:42:30 W
 | `2,75` | `3,0208` | `16:40:00–16:41:25` | `85` | `163` | `1,92` | `-77,60` | `1,68` | `[-82,80; -74,10]` | `-77,27` |
 | `3,00` | `3,2500` | `16:36:15–16:37:30` | `75` | `84` | `1,12` | `-76,78` | `2,50` | `[-83,40; -73,00]` | `-76,32` |
 
-![Linimasa Kronologis RSSI Mentah Antena 2 Kalibrasi 6 Titik Hari-1](../charts/timelines/02_timeline_kalibrasi_a2_hari1.png)
+![Timeline Kronologis RSSI Mentah Antena 2 Kalibrasi 6 Titik Hari-1](../charts/timelines/02_timeline_kalibrasi_a2_hari1.png)
 
 ---
 
@@ -56,7 +56,7 @@ Total sampel RSSI mentah `Antena 3` pada rentang `13:32:30–14:13:30 WITA` menc
 | `3,00` | `3,2311` | `14:08:50–14:10:05` | `75` | `486` | `6,48` | `-74,34` | `0,26` | `[-75,30; -73,50]` | `-74,32` |
 | `3,50` | `3,7000` | `14:11:15–14:12:45` | `90` | `584` | `6,49` | `-73,20` | `0,23` | `[-74,40; -72,50]` | `-73,19` |
 
-![Linimasa Kronologis RSSI Mentah Antena 3 Kalibrasi 6 Titik Hari-2](../charts/timelines/03_timeline_kalibrasi_a3_hari2.png)
+![Timeline Kronologis RSSI Mentah Antena 3 Kalibrasi 6 Titik Hari-2](../charts/timelines/03_timeline_kalibrasi_a3_hari2.png)
 
 ---
 Kembali ke: [Hub Paket Skripsi](../README.md) | Lanjut ke: [Bagian 2 — Kalibrasi 3D-LDPL & Pencarian Kombinasi Titik](02-ldpl-calibration-and-subset-search.md)

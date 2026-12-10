@@ -42,9 +42,9 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 
 | Laporan | Pemetaan Naskah TA | Cakupan Grafik Tertaut |
 | :--- | :--- | :--- |
-| [`reports/01-calibration-rssi-timelines.md`](reports/01-calibration-rssi-timelines.md) | Bab IV (Akuisisi Kalibrasi 1D) & Lampiran | `3` grafik linimasa kronologis RSSI mentah kalibrasi antena (`charts/timelines/01..03`) |
+| [`reports/01-calibration-rssi-timelines.md`](reports/01-calibration-rssi-timelines.md) | Bab IV (Akuisisi Kalibrasi 1D) & Lampiran | `3` grafik *timeline* kronologis RSSI mentah kalibrasi antena (`charts/timelines/01..03`) |
 | [`reports/02-ldpl-calibration-and-subset-search.md`](reports/02-ldpl-calibration-and-subset-search.md) | Bab IV (Hasil Kalibrasi 3D-LDPL) | `5` grafik kurva 3D-LDPL, eksplorasi `2.065` kombinasi, & vs. $n=2{,}0$ / $\gamma=4{,}0$ (`charts/ldpl-1d/01..05`) |
-| [`reports/03-grid-3x3-rssi-timelines.md`](reports/03-grid-3x3-rssi-timelines.md) | Bab IV (Akuisisi Evaluasi Grid 3×3) & Lampiran | `3` grafik linimasa kronologis RSSI mentah evaluasi grid `U01–U09` (`charts/timelines/04..06`) |
+| [`reports/03-grid-3x3-rssi-timelines.md`](reports/03-grid-3x3-rssi-timelines.md) | Bab IV (Akuisisi Evaluasi Grid 3×3) & Lampiran | `3` grafik *timeline* kronologis RSSI mentah evaluasi grid `U01–U09` (`charts/timelines/04..06`) |
 | [`reports/04-grid-3x3-evaluation-summary.md`](reports/04-grid-3x3-evaluation-summary.md) | Bab IV (Evaluasi Grid 3×3 & Presisi) | `3` grafik ringkasan vektor 2D, galat/zona, & presisi/*fallback* (`charts/grid-2d-summary/01..03`) |
 | [`reports/05-grid-3x3-per-point-catalog.md`](reports/05-grid-3x3-per-point-catalog.md) | Bab IV / Lampiran (Peta Per Titik) | `9` grafik peta trilaterasi 2D terpadu `U01–U09` (`charts/grid-2d-per-point/u01..u09`) |
 

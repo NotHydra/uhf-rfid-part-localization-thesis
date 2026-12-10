@@ -58,4 +58,4 @@ Evaluasi jendela waktu geser non-tumpang-tindih (**`600` jendela pada `2,5 dtk`*
 3. **Kontribusi Terukur *Truncated Mean Filtering* (`TM20`) pada Tahap Inferensi**: Pada model unggulan `BEST_COMB_K4_T05H2`, penerapan `TM20` ($\alpha = 0{,}20$) pada jendela `2,5 dtk` menurunkan dispersi presisi rerata $s_{xy}$ sebesar **`-7,1%`** (`0,160 → 0,148 m`) dan menekan fluktuasi titik pusat `U05` sebesar **`-23,1%`** (`0,268 → 0,206 m`), seraya mempertahankan `win_MAE = 1,150 m` lebih tajam dibandingkan `RAW_MEAN` (`1,154 m`).
 
 ---
-Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 3 — Linimasa Kronologis Evaluasi Grid 3×3](03-grid-3x3-rssi-timelines.md) | Lanjut ke: [Bagian 5 — Katalog Grafik Per Titik `U01–U09`](05-grid-3x3-per-point-catalog.md)
+Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 3 — Timeline Kronologis Evaluasi Grid 3×3](03-grid-3x3-rssi-timelines.md) | Lanjut ke: [Bagian 5 — Katalog Grafik Per Titik `U01–U09`](05-grid-3x3-per-point-catalog.md)

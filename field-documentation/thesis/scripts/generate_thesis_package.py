@@ -596,7 +596,7 @@ def plot_grid2d_timeline(
     ax.set_xlabel("Waktu Pengukuran")
     ax.set_ylabel("RSSI Mentah (dBm)")
     ax.set_title(
-        f"Linimasa Kronologis RSSI Mentah {PORT_NAMES[ant_port]} — Evaluasi Grid 3 × 3 (U01–U09)",
+        f"Timeline Kronologis RSSI Mentah {PORT_NAMES[ant_port]} — Evaluasi Grid 3 × 3 (U01–U09)",
         pad=10,
     )
 
@@ -1872,7 +1872,7 @@ def generate_all_charts(ctx: dict) -> list[Path]:
     plot_calibration_timeline(
         p,
         1,
-        "Linimasa Kronologis RSSI Mentah Antena 1 — Kalibrasi 11 Titik (1,00–3,50 m)",
+        "Timeline Kronologis RSSI Mentah Antena 1 — Kalibrasi 11 Titik (1,00–3,50 m)",
         ctx["rows_d1"],
         A1_DAY1_WINDOWS,
         "2026-12-04 14:04:00",
@@ -1884,7 +1884,7 @@ def generate_all_charts(ctx: dict) -> list[Path]:
     plot_calibration_timeline(
         p,
         2,
-        "Linimasa Kronologis RSSI Mentah Antena 2 — Kalibrasi 6 Titik (1,00–3,00 m)",
+        "Timeline Kronologis RSSI Mentah Antena 2 — Kalibrasi 6 Titik (1,00–3,00 m)",
         ctx["rows_d1"],
         A2_DAY1_WINDOWS,
         "2026-12-04 16:18:30",
@@ -1896,7 +1896,7 @@ def generate_all_charts(ctx: dict) -> list[Path]:
     plot_calibration_timeline(
         p,
         3,
-        "Linimasa Kronologis RSSI Mentah Antena 3 — Kalibrasi 6 Titik (1,00–3,50 m)",
+        "Timeline Kronologis RSSI Mentah Antena 3 — Kalibrasi 6 Titik (1,00–3,50 m)",
         ctx["rows_d2"],
         A3_DAY2_WINDOWS,
         "2026-12-07 13:32:30",
