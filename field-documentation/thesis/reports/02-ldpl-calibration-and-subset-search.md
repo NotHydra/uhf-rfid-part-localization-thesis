@@ -50,7 +50,7 @@ Tabel berikut membuktikan mengapa formulasi jarak miring kanonis $d_{3\text{D}} 
 | `A3` — **Kalibrasi Penuh** (`6` ttk) | `0,397` | `0,1265` | `0,328` | `0,1800` | `-17,40%` | Gagal → Gagal |
 | `A3` — **Kalibrasi Terbaik** (`4` ttk) | **`1,721`** | `0,8553` | `1,054` | `0,8382` | `-38,76%` | **Lulus → Gagal** |
 
-Mengabaikan selisih elevasi $\Delta h = 1{,}20\text{--}1{,}25\text{ m}$ menekan eksponen $n_i$ sebesar **`-17,40%` hingga `-39,15%`** dan menjatuhkan seluruh versi **Kalibrasi Terbaik** pada `A1`, `A2`, dan `A3` ke bawah ambang $n \ge 1{,}10$. Sebaliknya, pada grafik perbandingan terhadap model teoretis ruang bebas berikut, terlihat jelas bahwa peluruhan empiris bengkel logam ($n_i \approx 1{,}11\text{--}1{,}72$) lebih landai dibandingkan ruang bebas **1-Arah ($n = 2{,}0$)** dan jauh lebih landai daripada ***Backscatter* 2-Arah ($\gamma = 4{,}0$)** akibat efek pandu gelombang (*waveguide*) permukaan logam bengkel.
+Mengabaikan selisih elevasi $\Delta h = 1{,}20\text{--}1{,}25\text{ m}$ menekan eksponen $n_i$ sebesar **`-17,40%` hingga `-39,15%`** dan menjatuhkan seluruh versi **Kalibrasi Terbaik** pada `A1`, `A2`, dan `A3` ke bawah ambang $n \ge 1{,}10$. Sebaliknya, pada grafik perbandingan terhadap model teoretis ruang bebas berikut, terlihat jelas bahwa peluruhan empiris bengkel logam ($n_i \approx 1{,}11\text{--}1{,}72$) lebih landai dibandingkan ruang bebas **1-Arah ($n = 2{,}0$)** dan jauh lebih landai daripada ***Backscatter* 2-Arah ($\gamma = 4{,}0$)** akibat efek *waveguide* permukaan logam bengkel.
 
 ![Kurva LDPL Empiris dan Model Ruang Bebas](../charts/ldpl-1d/05_ldpl_3d_vs_ruang_bebas_n2_gamma4.png)
 

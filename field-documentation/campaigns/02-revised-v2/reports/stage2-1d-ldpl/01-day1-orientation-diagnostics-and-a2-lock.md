@@ -39,7 +39,7 @@ Seluruh `11` titik `F1.00–F3.50` direkam pada `Port 1` dengan orientasi `TAG #
   - **`ALL_11`**: **`RSSI₀ = -74,68 dBm`**, **`n₁ = 0,823`**, **`R² = 0,7048`**, **`RMSE = 0,620 dB`**.
   - **`CORE_6` (`0,50 m` inti)**: **`RSSI₀ = -74,80 dBm`**, **`n₁ = 0,816`**, **`R² = 0,8145`**, **`RMSE = 0,489 dB`**.
 - **Catatan *Stray* Minor**: Selama rentang `14:33:54` dan `14:41:33–14:48:29 WITA`, tercatat `1` baris `E280689400004035E34454D0` (`Port 1`) dan `9` baris `5236303136323535` (`Port 2`), keduanya tereksklusi otomatis oleh filter `TAG #05`.
-- **Kesimpulan `A1`**: Penurunan RSSI monoton bersih dengan kesesuaian `CORE_6` sangat konsisten (`RMSE = 0,489 dB`, `R² = 0,8145` setara `A2Cal`) di bawah orientasi konsisten menghadap `A2`; nilai `RSSI₀ = -74,68 dBm` dan `n₁ = 0,823` mencerminkan rugi kabel `5 m` (vs. `3 m` `A2`), geometri sisi sempit tag relatif terhadap garis radial `A1` (`90°` dari bisektor `A2`), serta efek pandu gelombang logam bengkel, dan **diterima sebagai kalibrasi valid tanpa perlu pengambilan ulang pada `7 Des 2026`**.
+- **Kesimpulan `A1`**: Penurunan RSSI monoton bersih dengan kesesuaian `CORE_6` sangat konsisten (`RMSE = 0,489 dB`, `R² = 0,8145` setara `A2Cal`) di bawah orientasi konsisten menghadap `A2`; nilai `RSSI₀ = -74,68 dBm` dan `n₁ = 0,823` mencerminkan rugi kabel `5 m` (vs. `3 m` `A2`), geometri sisi sempit tag relatif terhadap garis radial `A1` (`90°` dari bisektor `A2`), serta efek *waveguide* logam bengkel, dan **diterima sebagai kalibrasi valid tanpa perlu pengambilan ulang pada `7 Des 2026`**.
 
 ![Timeline Kronologis RSSI Antena 1 Menghadap A2](../../charts/stage2-day1/a1_full_timeline_rssi.png)
 

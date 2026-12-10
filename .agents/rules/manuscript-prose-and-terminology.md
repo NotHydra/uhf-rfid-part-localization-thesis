@@ -32,6 +32,7 @@ globs: "thesis/manuscript/**/*.md"
      - `multipath fading` $\rightarrow$ *pemudaran lintasan jamak* (*multipath fading* italicized on first definition)
      - `ground bounce` $\rightarrow$ *pantulan permukaan lantai*
      - `reader` / `tag` / `frame` / `slot` / `part` $\rightarrow$ always italicize foreign technical terms (*reader*, *tag*, *frame*, *slot*, *part*, *backscatter*, *sliding window*, *truncated mean*, *outlier*, *path loss*, *broker*, *worker*, *daemon*, *payload*) in Markdown (`*tag*`, `*reader*`, `*part*`).
+     - Familiar italicized English technical terms: always write *convex hull* and *waveguide* rather than artificial literal Indonesian calques when standard English RF/geometric terms are clearer.
 
 4. **Anti-Redundant Parenthetical Glosses**:
    - Do not insert repetitive English parenthetical translations after already clear Indonesian phrases across every paragraph (e.g., avoid repeating `pemudaran lintasan jamak (*multipath fading*)` on every occurrence). Introduce the italicized foreign term at most once at its primary definition in Chapter 1 or Chapter 2, then use the Indonesian term or the established italicized term consistently thereafter.
