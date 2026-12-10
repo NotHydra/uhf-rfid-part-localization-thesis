@@ -452,8 +452,7 @@ def plot_calibration_timeline(
     win_sorted = sorted(windows, key=lambda w: w[1])
     for idx, (dxy, t0_s, t1_s) in enumerate(win_sorted):
         dt0, dt1 = parse_ts(t0_s), parse_ts(t1_s)
-        shade_col = "#dbeafe" if idx % 2 == 0 else "#dcfce7"
-        ax.axvspan(dt0, dt1, color=shade_col, alpha=0.50, zorder=1)
+        ax.axvspan(dt0, dt1, facecolor="#dbeafe", edgecolor=C_BORDER, linewidth=0.5, alpha=0.52, zorder=1)
         win_vals = [v for dt, v in zip(ts_list, rssi_list) if dt0 <= dt <= dt1]
         if win_vals:
             arr_w = np.asarray(win_vals, dtype=float)
@@ -560,8 +559,7 @@ def plot_grid2d_timeline(
     grid_chrono = sorted(U_GRID, key=lambda g: g[2])
     for idx, (name, _gt, t0_s, t1_s, _zone, _ord, _ori) in enumerate(grid_chrono):
         dt0, dt1 = parse_ts(t0_s), parse_ts(t1_s)
-        shade_col = "#dbeafe" if idx % 2 == 0 else "#dcfce7"
-        ax.axvspan(dt0, dt1, color=shade_col, alpha=0.50, zorder=1)
+        ax.axvspan(dt0, dt1, facecolor="#dbeafe", edgecolor=C_BORDER, linewidth=0.5, alpha=0.52, zorder=1)
         win_vals = [v for dt, v in zip(ts_list, rssi_list) if dt0 <= dt <= dt1]
         if win_vals:
             arr_w = np.asarray(win_vals, dtype=float)
