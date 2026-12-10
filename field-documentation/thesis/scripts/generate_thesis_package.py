@@ -626,158 +626,150 @@ def plot_1d_ldpl_single_antenna(
     delta_h: float,
     selected: dict[str, dict],
 ) -> None:
-    """Plot clean canonical 3D-LDPL curve on d_3D starting from 0.0 m with 0.15 m dashed extrapolation."""
-    fig, ax = plt.subplots(figsize=(9.8, 5.4))
-    d3d_all = [math.hypot(d, delta_h) for d in d_xy_all]
-
+    """Plot clean Media-2/Chart-14 style pure raw-scatter logarithmic LDPL on d_xy from 0.0 m."""
     rec_all = selected["ALL_RAW"]
     rec_pref4 = selected["BEST_PREFIX_1M_K4"]
     rec_comb4 = selected["BEST_COMB_K4"]
     rec_comb3 = selected["BEST_COMB_K3"]
 
-    pref_set = set(rec_pref4["indices"])
+    if rec_comb4["indices"] != rec_pref4["indices"]:
+        panel_specs = [
+            (rec_all, f"{PORT_NAMES[ant_port]} — Nol Eksklusi ({rec_all['k_points']} Titik: {fmt_id(rec_all['d_xy_min_m'],2)}–{fmt_id(rec_all['d_xy_max_m'],2)} m)"),
+            (rec_pref4, f"{PORT_NAMES[ant_port]} — Fisik Berurutan k≥4 ({rec_pref4['k_points']} Titik: {fmt_id(rec_pref4['d_xy_min_m'],2)}–{fmt_id(rec_pref4['d_xy_max_m'],2)} m)"),
+            (rec_comb4, f"{PORT_NAMES[ant_port]} — Kombinatorial 1D k≥4 ({rec_comb4['k_points']} Titik)"),
+        ]
+    else:
+        panel_specs = [
+            (rec_all, f"{PORT_NAMES[ant_port]} — Nol Eksklusi ({rec_all['k_points']} Titik: {fmt_id(rec_all['d_xy_min_m'],2)}–{fmt_id(rec_all['d_xy_max_m'],2)} m)"),
+            (rec_pref4, f"{PORT_NAMES[ant_port]} — Fisik Berurutan = Komb. k≥4 ({rec_pref4['k_points']} Titik: {fmt_id(rec_pref4['d_xy_min_m'],2)}–{fmt_id(rec_pref4['d_xy_max_m'],2)} m)"),
+            (rec_comb3, f"{PORT_NAMES[ant_port]} — Kombinatorial 1D k≥3 ({rec_comb3['k_points']} Titik)"),
+        ]
 
-    # Plot raw scatter cloud grouped by whether point belongs to BEST_PREFIX_1M_K4
-    for i, (d3, arr) in enumerate(zip(d3d_all, samples_all)):
-        in_pref = i in pref_set
+    fig, axes = plt.subplots(1, 3, figsize=(15.4, 5.2))
+    rng = np.random.default_rng(42 + ant_port)
+
+    for ax, (rec, panel_title) in zip(axes, panel_specs):
+        idxs = rec["indices"]
+        dxy_sub = [d_xy_all[i] for i in idxs]
+        smp_sub = [samples_all[i] for i in idxs]
+        fit2d = fit_raw_pooled_ldpl(dxy_sub, smp_sub)
+
+        all_x = np.concatenate([np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(dxy_sub, smp_sub)])
+        all_y = np.concatenate(smp_sub)
+
         ax.scatter(
-            np.full(len(arr), d3),
-            arr,
-            s=14 if in_pref else 11,
-            alpha=0.22 if in_pref else 0.14,
-            color=PORT_COLORS[ant_port] if in_pref else "#94a3b8",
+            all_x,
+            all_y,
+            s=10,
+            alpha=0.22,
+            color="#2563eb",
             edgecolors="none",
             rasterized=True,
+            label="Sampel RSSI mentah valid (individu, tanpa rata-rata)",
             zorder=2,
         )
-        # Raw mean dot for visual clarity without cluttering error bars
+
+        # Unclipped horizontal-distance axis from 0,0 m: dashed extrapolation (< d_min) + solid measured curve
+        d_extrap_start = 0.15
+        dg_extrap = np.linspace(d_extrap_start, float(dxy_sub[0]), 160)
+        y_extrap = fit2d["rssi0"] - 10.0 * fit2d["n_exp"] * np.log10(dg_extrap)
+        ax.plot(
+            dg_extrap,
+            y_extrap,
+            color="#dc2626",
+            lw=2.1,
+            ls="--",
+            alpha=0.88,
+            label="Ekstrapolasi Kurva Logaritmik LDPL (< 1,00 m)",
+            zorder=3,
+        )
+
+        dg_meas = np.linspace(float(dxy_sub[0]), float(dxy_sub[-1]) + 0.06, 180)
+        y_meas = fit2d["rssi0"] - 10.0 * fit2d["n_exp"] * np.log10(dg_meas)
+        ax.plot(
+            dg_meas,
+            y_meas,
+            color="#dc2626",
+            lw=2.6,
+            label="Kurva Logaritmik LDPL pada Rentang Terukur (OLS mentah)",
+            zorder=4,
+        )
+
+        ax.axvline(1.0, color="#64748b", ls=":", lw=1.0, alpha=0.65, zorder=1)
         ax.scatter(
-            [d3],
-            [float(np.mean(arr))],
-            s=36,
-            facecolor="white" if not in_pref else C_NAVY,
-            edgecolor=C_NAVY,
-            linewidth=1.1,
+            [1.0],
+            [fit2d["rssi0"]],
+            marker="D",
+            s=32,
+            facecolor="#ffffff",
+            edgecolor="#dc2626",
+            linewidth=1.5,
+            label="Titik Referensi $d_0 = 1{,}00$ m ($\\mathrm{RSSI}_0$)",
             zorder=5,
         )
 
-    # Smooth curves from 0.15 m to max(d3d) + 0.18 m
-    d_max_plot = max(d3d_all) + 0.18
-    x_extrap = np.linspace(0.15, min(d3d_all), 220)
-    x_full_range = np.linspace(min(d3d_all), max(d3d_all), 250)
+        n_smp_id = fmt_int_id(fit2d["n_samples"])
+        eq_box = (
+            f"LDPL Logaritmik (N = {n_smp_id} sampel mentah)\n"
+            f"RSSI(d) = {fmt_id(fit2d['rssi0'], 2)} − {fmt_id(10.0 * fit2d['n_exp'], 2)}·log₁₀(d)\n"
+            f"n = {fmt_id(fit2d['n_exp'], 3)}  |  R²(sampel) = {fmt_id(fit2d['r2_sample'], 3)}  |  σ = {fmt_id(fit2d['rmse_sample_db'], 2)} dB"
+        )
+        ax.text(
+            0.03,
+            0.035,
+            eq_box,
+            transform=ax.transAxes,
+            fontsize=7.3,
+            va="bottom",
+            ha="left",
+            family="DejaVu Sans",
+            bbox=dict(boxstyle="round,pad=0.36", facecolor="#ffffff", edgecolor="#94a3b8", alpha=0.95),
+            zorder=6,
+        )
+        ax.set_title(panel_title, fontsize=9.6, pad=6)
+        ax.set_xlabel("Jarak dari Dasar Stand Antena, $d_{xy}$ (m)")
+        ax.set_ylabel("RSSI (dBm)")
+        ax.set_xlim(0.0, float(dxy_sub[-1]) + 0.18)
+        ax.xaxis.set_major_locator(MultipleLocator(0.5))
+        ax.xaxis.set_major_formatter(id_comma_formatter(1))
 
-    def draw_curve(rec: dict, col: str, lw: float, ls_main: str, label: str) -> None:
-        r0, n_e = rec["rssi0_dbm"], rec["n_exp"]
-        idxs = rec["indices"]
-        d_lo, d_hi = d3d_all[idxs[0]], d3d_all[idxs[-1]]
-        x_m = np.linspace(d_lo, d_hi, 200)
-        y_m = r0 - 10.0 * n_e * np.log10(x_m)
-        ax.plot(x_m, y_m, color=col, lw=lw, ls=ls_main, label=label, zorder=6)
-        # Dashed extrapolation down to 0.15 m and beyond d_hi to d_max_plot
-        x_lo_ext = np.linspace(0.15, d_lo, 220)
-        ax.plot(x_lo_ext, r0 - 10.0 * n_e * np.log10(x_lo_ext), color=col, lw=lw * 0.78, ls="--", alpha=0.72, zorder=4)
-        if d_hi < d_max_plot - 0.05:
-            x_hi_ext = np.linspace(d_hi, d_max_plot, 120)
-            ax.plot(x_hi_ext, r0 - 10.0 * n_e * np.log10(x_hi_ext), color=col, lw=lw * 0.72, ls=":", alpha=0.65, zorder=4)
+        y_lo = float(np.min(all_y)) - 3.3
+        y_hi = max(float(np.max(all_y)), float(y_extrap[0])) + 1.4
+        y_span = y_hi - y_lo
+        ax.set_ylim(y_lo, y_hi)
+        ax.yaxis.set_major_locator(MultipleLocator(2 if y_span <= 16.5 else 4))
+        ax.yaxis.set_major_formatter(id_comma_formatter(0))
 
-    draw_curve(
-        rec_all,
-        C_ALL,
-        2.1,
-        "-",
-        f"Nol Eksklusi ({rec_all['k_points']} ttk): n = {fmt_id(rec_all['n_exp'], 3)}, R²_smp = {fmt_id(rec_all['r2_sample'], 4)}",
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.945),
+        ncol=2,
+        frameon=True,
+        facecolor="#f8fafc",
+        edgecolor="#cbd5e1",
+        fontsize=8.1,
+        markerscale=1.25,
     )
-    if rec_pref4["indices"] != rec_all["indices"]:
-        draw_curve(
-            rec_pref4,
-            C_BEST,
-            2.5,
-            "-",
-            f"Terbaik Fisik Berurutan k≥4 ({rec_pref4['k_points']} ttk: {fmt_id(rec_pref4['d_xy_min_m'],2)}–{fmt_id(rec_pref4['d_xy_max_m'],2)} m): "
-            f"n = {fmt_id(rec_pref4['n_exp'], 3)}, R²_smp = {fmt_id(rec_pref4['r2_sample'], 4)}",
-        )
-    if rec_comb4["indices"] not in (rec_all["indices"], rec_pref4["indices"]):
-        draw_curve(
-            rec_comb4,
-            C_COMB,
-            2.1,
-            "-.",
-            f"Terbaik Kombinatorial k≥4 ({rec_comb4['k_points']} ttk): n = {fmt_id(rec_comb4['n_exp'], 3)}, R²_smp = {fmt_id(rec_comb4['r2_sample'], 4)}",
-        )
-    if rec_comb3["indices"] not in (rec_all["indices"], rec_pref4["indices"], rec_comb4["indices"]):
-        draw_curve(
-            rec_comb3,
-            "#7c3aed",
-            1.8,
-            (0, (4, 2, 1, 2)),
-            f"Terbaik Kombinatorial k≥3 ({rec_comb3['k_points']} ttk): n = {fmt_id(rec_comb3['n_exp'], 3)}, R²_smp = {fmt_id(rec_comb3['r2_sample'], 4)}",
-        )
-
-    ax.axvline(1.0, color="#64748b", lw=1.0, ls=":", alpha=0.8)
-    y_all_raw = np.concatenate(samples_all)
-    y_lo = math.floor(float(np.min(y_all_raw)) / 2.0) * 2.0 - 1.5
-    # Guarantee clean upper-right whitespace for equation box + legend while showing sharp log curve
-    y_hi_data = float(np.max(y_all_raw))
-    y_hi = math.ceil(max(y_hi_data + 12.0, -54.0, rec_pref4["rssi0_dbm"] + 10.0 * max(0.8, rec_pref4["n_exp"]) * 0.65) / 2.0) * 2.0
-    y_hi = min(y_hi, -50.0)
-    ax.set_ylim(y_lo, y_hi)
-    ax.set_xlim(0.0, d_max_plot)
-    ax.xaxis.set_major_locator(MultipleLocator(0.5))
-    ax.xaxis.set_major_formatter(id_comma_formatter(1))
-    ax.yaxis.set_major_locator(MultipleLocator(2.0))
-    ax.yaxis.set_major_formatter(id_comma_formatter(0))
-
-    ax.text(
-        1.04,
-        y_hi - 0.7,
-        "d₀ = 1,00 m",
-        fontsize=8.0,
-        color="#475569",
+    fig.suptitle(
+        f"Model 1D LDPL Murni dari Seluruh Sampel RSSI Mentah — {PORT_NAMES[ant_port]} (Tanpa Rata-Rata & Tanpa Pre-Processing)",
+        fontsize=11.8,
         fontweight="bold",
-        ha="left",
-        va="top",
+        y=0.988,
     )
-
-    # Explicit equations box at upper right
-    eq_lines = [
-        f"Persamaan 3D-LDPL {ant_label} (Δh = {fmt_id(delta_h, 2)} m):",
-        f"• Nol Eksklusi: {ldpl_eq_str(rec_all['rssi0_dbm'], rec_all['n_exp'])}",
-        f"• Fisik Berurutan k≥4: {ldpl_eq_str(rec_pref4['rssi0_dbm'], rec_pref4['n_exp'])}",
-    ]
-    if rec_comb4["indices"] != rec_pref4["indices"]:
-        eq_lines.append(f"• Kombinatorial k≥4: {ldpl_eq_str(rec_comb4['rssi0_dbm'], rec_comb4['n_exp'])}")
-    ax.text(
-        0.985,
-        0.98,
-        "\n".join(eq_lines),
-        transform=ax.transAxes,
-        ha="right",
-        va="top",
-        fontsize=7.3,
-        color=C_NAVY,
-        bbox=dict(boxstyle="round,pad=0.32", facecolor="white", edgecolor=C_BORDER, alpha=0.95),
-        zorder=8,
+    fig.text(
+        0.5,
+        0.010,
+        "Catatan: Sumbu-X dimulai dari 0,0 m memakai jarak horizontal dari dasar stand antena ($d_{xy}$); garis merah putus-putus memperpanjang kurva logaritmik hingga $0{,}15$ m untuk memperlihatkan kelengkungan di bawah $d_0 = 1{,}00$ m (jitter ±0,016 m hanya untuk keterbacaan densitas).",
+        ha="center",
+        va="bottom",
+        fontsize=7.5,
+        color="#475569",
+        style="italic",
     )
-
-    ax.set_xlabel(r"Jarak Miring 3D, $d_{3\mathrm{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$ (m)")
-    ax.set_ylabel("RSSI Mentah (dBm)")
-    ax.set_title(
-        f"Kalibrasi 1D 3D-LDPL Murni Sampel Mentah — {PORT_NAMES[ant_port]} (N = {fmt_int_id(rec_all['n_samples_raw'])})",
-        pad=10,
-    )
-
-    handles, labels = ax.get_legend_handles_labels()
-    handles.append(
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_NAVY, markeredgecolor=C_NAVY, ms=5.5, label="Rata-Rata Titik (Termasuk Fisik Berurutan)")
-    )
-    if len(pref_set) < len(d3d_all):
-        handles.append(
-            Line2D([0], [0], marker="o", color="w", markerfacecolor="white", markeredgecolor=C_NAVY, ms=5.5, label="Rata-Rata Titik (Di Luar Subset Fisik)")
-        )
-    leg_y = 0.78 if len(eq_lines) <= 3 else 0.74
-    ax.legend(handles=handles, loc="upper right", bbox_to_anchor=(0.99, leg_y), frameon=True, facecolor="white", framealpha=0.95, fontsize=7.1)
-
-    fig.tight_layout()
+    fig.tight_layout(rect=(0.0, 0.032, 1.0, 0.870))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
     plt.close(fig)
@@ -855,49 +847,51 @@ def plot_1d_vs_freespace(
     ant_data: dict[str, tuple[int, list[float], list[np.ndarray], float]],
     selected_by_ant: dict[str, dict[str, dict]],
 ) -> None:
-    """3-panel 1D 3D-LDPL comparison against Free-Space 1-Way (n=2.0) & Backscatter 2-Way (gamma=4.0)."""
-    fig, axes = plt.subplots(1, 3, figsize=(14.0, 4.9), sharey=True)
+    """3-panel 1D LDPL vs Free-Space 1-Way (n=2.0) & Backscatter 2-Way (gamma=4.0) on d_xy from 0.0 m."""
+    fig, axes = plt.subplots(1, 3, figsize=(14.4, 5.1), sharey=True)
+    rng = np.random.default_rng(77)
     for ax, ant in zip(axes, ("A1", "A2", "A3")):
-        port, d_xy_all, samples_all, dh = ant_data[ant]
-        d3d_all = [math.hypot(d, dh) for d in d_xy_all]
+        port, d_xy_all, samples_all, _dh = ant_data[ant]
         sel = selected_by_ant[ant]
-        rec_all = sel["ALL_RAW"]
-        rec_pref = sel["BEST_PREFIX_1M_K4"]
+        fit_all = fit_raw_pooled_ldpl(d_xy_all, samples_all)
+        idxs_p = sel["BEST_PREFIX_1M_K4"]["indices"]
+        fit_pref = fit_raw_pooled_ldpl([d_xy_all[i] for i in idxs_p], [samples_all[i] for i in idxs_p])
 
-        # Raw scatter cloud
-        for d3, arr in zip(d3d_all, samples_all):
-            ax.scatter(np.full(len(arr), d3), arr, s=10, alpha=0.18, color=PORT_COLORS[port], edgecolors="none", rasterized=True, zorder=2)
-            ax.scatter([d3], [float(np.mean(arr))], s=28, color=C_NAVY, zorder=4)
+        # Pure jittered raw scatter cloud (no mean dots)
+        all_x = np.concatenate([np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(d_xy_all, samples_all)])
+        all_y = np.concatenate(samples_all)
+        ax.scatter(all_x, all_y, s=9, alpha=0.20, color="#2563eb", edgecolors="none", rasterized=True, zorder=2)
 
-        x_lo = np.linspace(0.15, min(d3d_all), 220)
-        x_hi = np.linspace(min(d3d_all), max(d3d_all) + 0.12, 200)
+        x_lo = np.linspace(0.15, float(d_xy_all[0]), 180)
+        x_hi = np.linspace(float(d_xy_all[0]), max(d_xy_all) + 0.08, 200)
         x_full = np.concatenate([x_lo, x_hi])
 
-        # Empirical curves
-        ax.plot(x_hi, rec_all["rssi0_dbm"] - 10.0 * rec_all["n_exp"] * np.log10(x_hi), color=C_ALL, lw=2.0, label=f"Nol Eksklusi (n={fmt_id(rec_all['n_exp'],2)})", zorder=5)
-        ax.plot(x_lo, rec_all["rssi0_dbm"] - 10.0 * rec_all["n_exp"] * np.log10(x_lo), color=C_ALL, lw=1.4, ls="--", alpha=0.65, zorder=4)
+        # Empirical logarithmic curves on d_xy
+        ax.plot(x_hi, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_hi), color=C_ALL, lw=2.1, label=f"Nol Eksklusi (n={fmt_id(fit_all['n_exp'],2)})", zorder=5)
+        ax.plot(x_lo, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_lo), color=C_ALL, lw=1.5, ls="--", alpha=0.72, zorder=4)
 
-        ax.plot(x_hi, rec_pref["rssi0_dbm"] - 10.0 * rec_pref["n_exp"] * np.log10(x_hi), color=C_BEST, lw=2.3, label=f"Fisik Berurutan (n={fmt_id(rec_pref['n_exp'],2)})", zorder=6)
-        ax.plot(x_lo, rec_pref["rssi0_dbm"] - 10.0 * rec_pref["n_exp"] * np.log10(x_lo), color=C_BEST, lw=1.6, ls="--", alpha=0.72, zorder=4)
+        ax.plot(x_hi, fit_pref["rssi0"] - 10.0 * fit_pref["n_exp"] * np.log10(x_hi), color=C_BEST, lw=2.3, label=f"Fisik Berurutan (n={fmt_id(fit_pref['n_exp'],2)})", zorder=6)
+        ax.plot(x_lo, fit_pref["rssi0"] - 10.0 * fit_pref["n_exp"] * np.log10(x_lo), color=C_BEST, lw=1.6, ls="--", alpha=0.78, zorder=4)
 
-        # Free-space baselines anchored at BEST_PREFIX_1M_K4 RSSI0 (so curves intersect at d0 = 1.00 m)
-        r0_anchor = rec_pref["rssi0_dbm"]
+        # Free-space baselines anchored at (d0 = 1.00 m, RSSI0)
+        r0_anchor = fit_pref["rssi0"]
         ax.plot(x_full, r0_anchor - 20.0 * np.log10(x_full), color=C_N2, lw=1.9, ls="-.", label="Ruang Bebas 1-Arah (n = 2,0)", zorder=5)
         ax.plot(x_full, r0_anchor - 40.0 * np.log10(x_full), color=C_G4, lw=1.9, ls=":", label="Backscatter 2-Arah (γ = 4,0)", zorder=5)
 
         ax.axvline(1.0, color="#64748b", lw=0.9, ls=":", alpha=0.7)
-        ax.set_xlim(0.0, max(d3d_all) + 0.18)
+        ax.scatter([1.0], [r0_anchor], marker="D", s=30, facecolor="white", edgecolor=C_BEST, linewidth=1.4, zorder=7)
+        ax.set_xlim(0.0, max(d_xy_all) + 0.18)
         ax.xaxis.set_major_locator(MultipleLocator(0.5))
         ax.xaxis.set_major_formatter(id_comma_formatter(1))
         ax.set_title(f"{PORT_NAMES[port]} (RSSI₀ = {fmt_id(r0_anchor, 2)} dBm)", fontsize=9.8)
-        ax.set_xlabel(r"Jarak Miring 3D, $d_{3\mathrm{D}}$ (m)")
-        ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.2)
+        ax.set_xlabel("Jarak dari Dasar Stand Antena, $d_{xy}$ (m)")
+        ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.2)
 
-    axes[0].set_ylim(-94.0, -56.0)
+    axes[0].set_ylim(-96.0, -56.0)
     axes[0].yaxis.set_major_locator(MultipleLocator(4.0))
     axes[0].yaxis.set_major_formatter(id_comma_formatter(0))
     axes[0].set_ylabel("RSSI (dBm)")
-    fig.suptitle("Perbandingan Model Empiris 3D-LDPL vs. Model Teoretis Ruang Bebas (n = 2,0 dan γ = 4,0)", fontsize=11.5, fontweight="bold", y=0.99)
+    fig.suptitle("Perbandingan Kurva Logaritmik LDPL Empiris vs. Ruang Bebas (n = 2,0 dan γ = 4,0)", fontsize=11.6, fontweight="bold", y=0.985)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)

@@ -23,7 +23,9 @@ Pemeringkatan `2.065` subset dijalankan murni pada metrik 1D (memprioritaskan sy
 | **`A3`** | Fisik Berurutan = Komb. ($k \ge 4$) | `4` | `1,00; 1,50; 2,00; 2,50` | `2.117` | $\text{RSSI} = -68{,}82 - 17{,}21\log_{10}(d_{3\text{D}})$ | **`1,721`** | **`0,8553`** | **`0,9659`** | `0,67` | **Lulus** |
 | **`A3`** | Kombinatorial 1D ($k \ge 3$) | `3` | `1,00; 1,50; 2,50` | `1.565` | $\text{RSSI} = -68{,}64 - 18{,}39\log_{10}(d_{3\text{D}})$ | **`1,839`** | **`0,8931`** | **`0,9998`** | `0,65` | **Lulus** |
 
-![Kalibrasi 1D 3D-LDPL Murni Sampel Mentah Antena 1](../charts/ldpl-1d/01_ldpl_3d_antena1_kurva_kalibrasi.png)
+*Catatan tampilan grafik 1D*: Selaras dengan `06-pak-adi-raw-ldpl-lls-verification.md`, ketiga grafik kurva kalibrasi di bawah ini (`01`–`03`) serta grafik perbandingan ruang bebas (`05`) diplot langsung pada sumbu jarak horizontal dari dasar *stand* antena $d_{xy}$ dimulai penuh dari `0,0 m` dengan perpanjangan kurva logaritmik putus-putus hingga `0,15 m` (tanpa titik rata-rata maupun *pre-processing*) agar kelengkungan logaritmik di bawah $d_0 = 1{,}00\text{ m}$ tampak jelas, sedangkan tabel di atas dan evaluasi 2D `LLS_2D` tetap memakai jarak miring kanonis 3D-LDPL ($d_{3\text{D}}$) sebagaimana diaudit pada Bagian 3 di bawah.
+
+![Kalibrasi 1D LDPL Murni Sampel Mentah Antena 1](../charts/ldpl-1d/01_ldpl_3d_antena1_kurva_kalibrasi.png)
 
 ![Kalibrasi 1D 3D-LDPL Murni Sampel Mentah Antena 2](../charts/ldpl-1d/02_ldpl_3d_antena2_kurva_kalibrasi.png)
 
