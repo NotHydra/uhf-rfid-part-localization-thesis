@@ -36,6 +36,8 @@ Jo, J. dan Park, H.T., 2025. Battery-free head orientation measurement using pas
 
 Kommey, B., Addo, E.O. dan Tamakloe, E., 2023. Systematic design and prototyping of a low-cost passive UHF-RFID transponder. *Engineering Reports*, 5(8), e12636, pp.1–18. https://doi.org/10.1002/eng2.12636.
 
+Nguyen, T.L.N., Vy, T.D. dan Shin, Y., 2019. An Efficient Hybrid RSS-AoA Localization for 3D Wireless Sensor Networks. *Sensors*, 19(9), 2121, pp.1–16. https://doi.org/10.3390/s19092121.
+
 Pereira, J.S., 2025. Long-Range RFID Indoor Positioning System for an Autonomous Wheelchair. *Sensors*, 25(8), 2542, pp.1–28. https://doi.org/10.3390/s25082542.
 
 Schyga, J., Hinckeldeyn, J. dan Kreutzfeldt, J., 2022. Meaningful Test and Evaluation of Indoor Localization Systems in Semi-Controlled Environments. *Sensors*, 22(7), 2797, pp.1–37. https://doi.org/10.3390/s22072797.

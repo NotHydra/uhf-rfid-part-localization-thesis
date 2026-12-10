@@ -558,10 +558,10 @@ def plot_grid2d_timeline(
 
     # Chronological execution order U07 -> U08 -> U09 -> U06 -> U03 -> U02 -> U01 -> U04 -> U05
     grid_chrono = sorted(U_GRID, key=lambda g: g[2])
-    for idx, (name, _gt, t0_s, t1_s, zone, _ord, _ori) in enumerate(grid_chrono):
+    for idx, (name, _gt, t0_s, t1_s, _zone, _ord, _ori) in enumerate(grid_chrono):
         dt0, dt1 = parse_ts(t0_s), parse_ts(t1_s)
-        shade_col = "#dcfce7" if zone == "inside" else ("#fef3c7" if zone == "boundary" else "#fee2e2")
-        ax.axvspan(dt0, dt1, color=shade_col, alpha=0.45, zorder=1)
+        shade_col = "#dbeafe" if idx % 2 == 0 else "#dcfce7"
+        ax.axvspan(dt0, dt1, color=shade_col, alpha=0.50, zorder=1)
         win_vals = [v for dt, v in zip(ts_list, rssi_list) if dt0 <= dt <= dt1]
         if win_vals:
             arr_w = np.asarray(win_vals, dtype=float)
@@ -604,12 +604,10 @@ def plot_grid2d_timeline(
     handles.extend(
         [
             Line2D([0], [0], color=C_NAVY, lw=2.0, label="Rata-Rata per Titik (x̄ ± SD, [Min; Maks] dBm)"),
-            mpatches.Patch(facecolor="#dcfce7", edgecolor=C_BORDER, label="Zona Dalam Segitiga"),
-            mpatches.Patch(facecolor="#fef3c7", edgecolor=C_BORDER, label="Zona Tepi Segitiga"),
-            mpatches.Patch(facecolor="#fee2e2", edgecolor=C_BORDER, label="Zona Luar Segitiga"),
+            mpatches.Patch(facecolor="#dbeafe", edgecolor=C_BORDER, alpha=0.65, label="Window Pengujian Bersih Valid"),
         ]
     )
-    ax.legend(handles=handles, loc="lower left", frameon=True, facecolor="white", framealpha=0.94, ncol=3, fontsize=7.6)
+    ax.legend(handles=handles, loc="lower left", frameon=True, facecolor="white", framealpha=0.94, ncol=3, fontsize=7.8)
 
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
