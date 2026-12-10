@@ -26,9 +26,8 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 | **LDPL Kalibrasi Penuh (`ALL_RAW`)** | `8,680` | `12,679` | `24,496` | `0/9` | `8/27` | `27,5%` | `57,0%` | `0,420` |
 | **LDPL Terbaik (Kombinasi 4 Titik)** *(Utama Peta)* | **`1,397`** | **`1,455`** | `2,087` | **`2/9`** | `3/27` | **`65,0%`** | **`19,5%`** | **`0,122`** |
 | **LDPL Fisik Berurutan (`4` Titik dari `1,00 m`)** | `1,391` | `1,448` | `2,141` | `2/9` | **`0/27`** | **`78,0%`** | **`6,5%`** | `0,130` |
-| **A2Cal Seragam Mentah (`A2 6-pt`)** | `1,256` | `1,330` | `1,781` | `1/9` | `2/27` | `71,5%` | `13,0%` | **`0,097`** |
-| **Ruang Bebas 1-Arah ($n = 2{,}0$, Seragam)** | `1,204` | `1,288` | `1,626` | `1/9` | `3/27` | `61,5%` | `23,0%` | `0,043` |
-| ***Backscatter* 2-Arah ($\gamma = 4{,}0$, Seragam)** | `1,186` | `1,274` | `1,576` | `1/9` | `10/27` | `9,7%` | `74,8%` | `0,008` |
+| **Ruang Bebas 1-Arah ($n = 2{,}0$, $\text{RSSI}_0$ Per-Antena)** | `1,337` | `1,403` | `2,007` | `2/9` | `7/27` | `59,0%` | `25,5%` | `0,052` |
+| ***Backscatter* 2-Arah ($\gamma = 4{,}0$, $\text{RSSI}_0$ Per-Antena)** | `1,214` | `1,293` | `1,671` | `1/9` | `13/27` | `3,5%` | `81,0%` | `0,008` |
 
 ---
 
@@ -51,8 +50,8 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 | [`results/01_calibration_windows_summary.csv`](results/01_calibration_windows_summary.csv) | `23` | Statistik mentah per jarak kalibrasi `A1` (`11` ttk), `A2` (`6` ttk), & `A3` (`6` ttk) beserta `TM20` |
 | [`results/02_ldpl_combination_search_all.csv`](results/02_ldpl_combination_search_all.csv) | `2.065` | Hasil eksplorasi seluruh kombinasi titik $k \ge 3$ (`A1`: `1.981`, `A2`: `42`, `A3`: `42`) secara *zero-leakage* |
 | [`results/03_ldpl_selected_models_and_dxy_audit.csv`](results/03_ldpl_selected_models_and_dxy_audit.csv) | `6` | Perbandingan `2` versi per antena (`Kalibrasi Penuh` vs. `LDPL Terbaik`) serta audit $d_{3\text{D}}$ vs. $d_{xy}$ |
-| [`results/04_grid_u01_u09_2d_lls_settled.csv`](results/04_grid_u01_u09_2d_lls_settled.csv) | `20` | Evaluasi *settled* `LLS_2D` `U01–U09` lintas `10` model langsung × `2` inferensi (`TM20` & `RAW_MEAN`) |
-| [`results/05_grid_u01_u09_sliding_window.csv`](results/05_grid_u01_u09_sliding_window.csv) | `40` | Evaluasi *sliding window* `2,5 dtk` & `3,0 dtk` ($s_x, s_y, s_{xy}$, `TERKINI`, `INSUFFICIENT`, `ANOMALOUS`) |
+| [`results/04_grid_u01_u09_2d_lls_settled.csv`](results/04_grid_u01_u09_2d_lls_settled.csv) | `16` | Evaluasi *settled* `LLS_2D` `U01–U09` lintas `8` model per-antena × `2` inferensi (`TM20` & `RAW_MEAN`) |
+| [`results/05_grid_u01_u09_sliding_window.csv`](results/05_grid_u01_u09_sliding_window.csv) | `32` | Evaluasi *sliding window* `2,5 dtk` & `3,0 dtk` ($s_x, s_y, s_{xy}$, `TERKINI`, `INSUFFICIENT`, `ANOMALOUS`) |
 
 ### Perintah Regenerasi & Audit Otomatis
 

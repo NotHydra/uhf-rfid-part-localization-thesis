@@ -136,7 +136,7 @@ C_BORDER = "#cbd5e1"
 C_BEST = "#059669"      # Emerald: Best physically contiguous / featured LDPL
 C_COMB = "#0284c7"      # Sky blue: Combinatorial 1D best
 C_ALL = "#dc2626"       # Crimson: Zero-exclusion all-points LDPL
-C_A2CAL = "#0d9488"     # Teal: Uniform A2Cal raw
+C_PREFIX = "#0d9488"    # Teal: Physically contiguous prefix LDPL
 C_N2 = "#d97706"        # Amber: Free-space 1-way n = 2.0
 C_G4 = "#7c3aed"        # Purple: Free-space 2-way backscatter gamma = 4.0
 
@@ -948,26 +948,52 @@ def plot_2d_summary_vector_maps(
     """2x2 aggregate vector map comparing 4 key models across U01-U09 (TM20 inference)."""
     panels = [
         (featured_key, featured_label, C_BEST),
-        ("A2CAL_6PT_RAW", "A2Cal (6 Titik A2)", C_A2CAL),
-        ("FS_N2_UNIFORM", "Ruang Bebas (n = 2,0)", C_N2),
-        ("FS_G4_UNIFORM", "Backscatter (γ = 4,0)", C_G4),
+        ("ALL_RAW", "LDPL Kalibrasi Penuh", C_ALL),
+        ("FS_N2_PER_ANT", "Ruang Bebas (n = 2,0)", C_N2),
+        ("FS_G4_PER_ANT", "Backscatter (γ = 4,0)", C_G4),
     ]
+    xlo, xhi = 0.25, 4.15
+    ylo, yhi = 2.52, 6.75
     fig, axes = plt.subplots(2, 2, figsize=(11.6, 10.6))
     for ax, (mkey, mtitle, col) in zip(axes.flat, panels):
         draw_active_zone_base(ax)
         res = eval_settled[(mkey, "TM20")]
+        n_offmap = 0
         for name, gt, *_ in U_GRID:
             gx, gy = gt
             ex, ey, ek = res["points"][name]["est_x"], res["points"][name]["est_y"], res["points"][name]["err_m"]
             ax.scatter([gx], [gy], marker="*", s=110, color="#f59e0b", edgecolor=C_NAVY, linewidth=0.7, zorder=6)
-            ax.scatter([ex], [ey], marker="o", s=46, color=col, edgecolor=C_NAVY, linewidth=0.7, zorder=6)
-            ax.annotate(
-                "",
-                xy=(ex, ey),
-                xytext=(gx, gy),
-                arrowprops=dict(arrowstyle="->", color=col, lw=1.25, alpha=0.80),
-                zorder=5,
-            )
+            in_bounds = (xlo + 0.08 <= ex <= xhi - 0.08) and (ylo + 0.08 <= ey <= yhi - 0.08)
+            if in_bounds:
+                ax.scatter([ex], [ey], marker="o", s=46, color=col, edgecolor=C_NAVY, linewidth=0.7, zorder=6)
+                ax.annotate(
+                    "",
+                    xy=(ex, ey),
+                    xytext=(gx, gy),
+                    arrowprops=dict(arrowstyle="->", color=col, lw=1.25, alpha=0.80),
+                    zorder=5,
+                )
+            else:
+                n_offmap += 1
+                dx, dy = ex - gx, ey - gy
+                t_candidates = []
+                if dx > 1e-9:
+                    t_candidates.append((xhi - 0.14 - gx) / dx)
+                elif dx < -1e-9:
+                    t_candidates.append((xlo + 0.14 - gx) / dx)
+                if dy > 1e-9:
+                    t_candidates.append((yhi - 0.14 - gy) / dy)
+                elif dy < -1e-9:
+                    t_candidates.append((ylo + 0.14 - gy) / dy)
+                t_edge = min([t for t in t_candidates if t > 0] + [1.0])
+                bx, by = gx + t_edge * dx, gy + t_edge * dy
+                ax.annotate(
+                    "",
+                    xy=(bx, by),
+                    xytext=(gx, gy),
+                    arrowprops=dict(arrowstyle="-|>", color=col, lw=1.45, ls="--", alpha=0.90),
+                    zorder=6,
+                )
             dx_u, dy_u = (0.11, 0.14) if name == "U05" else (0.06, 0.07)
             ax.text(
                 gx + dx_u,
@@ -980,9 +1006,11 @@ def plot_2d_summary_vector_maps(
                 zorder=8,
             )
 
+        offmap_line = f"\nPanah putus: {n_offmap}/9 titik divergen di luar peta" if n_offmap > 0 else ""
         badge = (
             f"MAE = {fmt_id(res['mae_m'], 3)} m | RMSE = {fmt_id(res['rmse_m'], 3)} m\n"
             f"Maks = {fmt_id(res['max_err_m'], 3)} m | < 1,0 m: {res['submeter_count']}/9 | Clamp: {res['clamp_count']}/27"
+            f"{offmap_line}"
         )
         ax.text(
             0.985,
@@ -1025,9 +1053,9 @@ def plot_2d_error_and_zone_comparison(
 
     models = [
         (featured_key, featured_label, C_BEST),
-        ("A2CAL_6PT_RAW", "A2Cal Mentah", C_A2CAL),
-        ("FS_N2_UNIFORM", "1-Arah (n=2,0)", C_N2),
-        ("FS_G4_UNIFORM", "Backscatter (γ=4,0)", C_G4),
+        ("BEST_PREFIX_K4_DIRECT", "LDPL Fisik Berurutan", C_PREFIX),
+        ("FS_N2_PER_ANT", "1-Arah (n=2,0)", C_N2),
+        ("FS_G4_PER_ANT", "Backscatter (γ=4,0)", C_G4),
         ("ALL_RAW", "Kalibrasi Penuh", C_ALL),
     ]
     w = 0.165
@@ -1233,8 +1261,8 @@ def plot_single_point_2d_map(
     plotted_specs = [
         (featured_key, featured_label, C_BEST, "o", 74),
         ("ALL_RAW", "LDPL Kalibrasi Penuh", C_ALL, "s", 66),
-        ("FS_N2_UNIFORM", "Ruang Bebas 1-Arah (n = 2,0)", C_N2, "^", 74),
-        ("FS_G4_UNIFORM", "Backscatter 2-Arah (γ = 4,0)", C_G4, "D", 62),
+        ("FS_N2_PER_ANT", "Ruang Bebas 1-Arah (n = 2,0)", C_N2, "^", 74),
+        ("FS_G4_PER_ANT", "Backscatter 2-Arah (γ = 4,0)", C_G4, "D", 62),
     ]
     xlo, xhi = 0.25, 4.15
     ylo, yhi = 2.52, 6.75
@@ -1338,10 +1366,10 @@ def plot_single_point_2d_map(
 
     table_models = [
         (featured_key, "LDPL Terbaik (4 Titik)"),
-        ("A2CAL_6PT_RAW", "A2Cal Mentah (6 Titik)"),
+        ("BEST_PREFIX_K4_DIRECT", "LDPL Fisik Berurutan"),
         ("ALL_RAW", "LDPL Kalibrasi Penuh"),
-        ("FS_N2_UNIFORM", "Ruang Bebas n = 2,0"),
-        ("FS_G4_UNIFORM", "Backscatter γ = 4,0"),
+        ("FS_N2_PER_ANT", "Ruang Bebas n = 2,0"),
+        ("FS_G4_PER_ANT", "Backscatter γ = 4,0"),
     ]
     rows_txt = [f"{'Model':<22} {'Estimasi (x̂; ŷ)':<16} {'eₖ (m)':>7} {'Clp':>4}"]
     rows_txt.append("-" * 52)
@@ -1524,14 +1552,13 @@ def compute_all() -> dict:
     a2_5_unc = find_by_dstr("A2", "1.00;1.50;2.00;2.50;2.75")
     a3_4_near = find_by_dstr("A3", "1.00;1.50;2.00;2.50")
 
-    a2_6_all = selected_by_ant["A2"]["ALL_RAW"]
-    p1_all, p2_all, p3_all = selected_by_ant["A1"]["ALL_RAW"], a2_6_all, selected_by_ant["A3"]["ALL_RAW"]
+    p1_all, p2_all, p3_all = selected_by_ant["A1"]["ALL_RAW"], selected_by_ant["A2"]["ALL_RAW"], selected_by_ant["A3"]["ALL_RAW"]
     p1_pf4, p2_pf4, p3_pf4 = selected_by_ant["A1"]["BEST_PREFIX_1M_K4"], selected_by_ant["A2"]["BEST_PREFIX_1M_K4"], selected_by_ant["A3"]["BEST_PREFIX_1M_K4"]
     p1_pf3, p2_pf3, p3_pf3 = selected_by_ant["A1"]["BEST_PREFIX_1M_K3"], selected_by_ant["A2"]["BEST_PREFIX_1M_K3"], selected_by_ant["A3"]["BEST_PREFIX_1M_K3"]
     p1_cb4, p2_cb4, p3_cb4 = selected_by_ant["A1"]["BEST_COMB_K4"], selected_by_ant["A2"]["BEST_COMB_K4"], selected_by_ant["A3"]["BEST_COMB_K4"]
     p1_cb3, p2_cb3, p3_cb3 = selected_by_ant["A1"]["BEST_COMB_K3"], selected_by_ant["A2"]["BEST_COMB_K3"], selected_by_ant["A3"]["BEST_COMB_K3"]
 
-    # Build 2D LLS_2D evaluation model registry (strictly direct calibrated / uniform models)
+    # Build 2D LLS_2D evaluation model registry (strictly per-antenna calibrated / per-antenna RSSI0 theoretical models)
     model_registry: list[tuple[str, str, dict[int, tuple[float, float]]]] = [
         ("ALL_RAW", "LDPL Kalibrasi Penuh (A1 11-pt + A2 6-pt + A3 6-pt)", {1: (p1_all["rssi0_dbm"], p1_all["n_exp"]), 2: (p2_all["rssi0_dbm"], p2_all["n_exp"]), 3: (p3_all["rssi0_dbm"], p3_all["n_exp"])}),
         ("BEST_PREFIX_K4_DIRECT", "LDPL Fisik Berurutan k≥4 (Langsung)", {1: (p1_pf4["rssi0_dbm"], p1_pf4["n_exp"]), 2: (p2_pf4["rssi0_dbm"], p2_pf4["n_exp"]), 3: (p3_pf4["rssi0_dbm"], p3_pf4["n_exp"])}),
@@ -1539,10 +1566,8 @@ def compute_all() -> dict:
         ("BEST_COMB_K4_DIRECT", "LDPL Kombinatorial 1D k≥4 (Langsung)", {1: (p1_cb4["rssi0_dbm"], p1_cb4["n_exp"]), 2: (p2_cb4["rssi0_dbm"], p2_cb4["n_exp"]), 3: (p3_cb4["rssi0_dbm"], p3_cb4["n_exp"])}),
         ("BEST_COMB_K3_DIRECT", "LDPL Kombinatorial 1D k≥3 (Langsung)", {1: (p1_cb3["rssi0_dbm"], p1_cb3["n_exp"]), 2: (p2_cb3["rssi0_dbm"], p2_cb3["n_exp"]), 3: (p3_cb3["rssi0_dbm"], p3_cb3["n_exp"])}),
         ("UNCENS_CLEAN_DIRECT", "LDPL Zona Bersih (A1 10-pt + A2 5-pt + A3 4-pt, Langsung)", {1: (a1_10_unc["rssi0_dbm"], a1_10_unc["n_exp"]), 2: (a2_5_unc["rssi0_dbm"], a2_5_unc["n_exp"]), 3: (a3_4_near["rssi0_dbm"], a3_4_near["n_exp"])}),
-        ("A2CAL_6PT_RAW", "A2Cal Seragam Mentah (A2 6-pt Kalibrasi Penuh)", {p: (a2_6_all["rssi0_dbm"], a2_6_all["n_exp"]) for p in (1, 2, 3)}),
-        ("A2CAL_5PT_RAW", "A2Cal Seragam Mentah (A2 5-pt Zona Bersih)", {p: (a2_5_unc["rssi0_dbm"], a2_5_unc["n_exp"]) for p in (1, 2, 3)}),
-        ("FS_N2_UNIFORM", "Ruang Bebas 1-Arah (n = 2,0, Seragam RSSI₀ A2)", {p: (a2_6_all["rssi0_dbm"], 2.0) for p in (1, 2, 3)}),
-        ("FS_G4_UNIFORM", "Backscatter 2-Arah (γ = 4,0, Seragam RSSI₀ A2)", {p: (a2_6_all["rssi0_dbm"], 4.0) for p in (1, 2, 3)}),
+        ("FS_N2_PER_ANT", "Ruang Bebas 1-Arah (n = 2,0, RSSI₀ Per-Antena)", {1: (p1_cb4["rssi0_dbm"], 2.0), 2: (p2_cb4["rssi0_dbm"], 2.0), 3: (p3_cb4["rssi0_dbm"], 2.0)}),
+        ("FS_G4_PER_ANT", "Backscatter 2-Arah (γ = 4,0, RSSI₀ Per-Antena)", {1: (p1_cb4["rssi0_dbm"], 4.0), 2: (p2_cb4["rssi0_dbm"], 4.0), 3: (p3_cb4["rssi0_dbm"], 4.0)}),
     ]
 
     # Pre-extract U01-U09 observations
@@ -1650,10 +1675,8 @@ def compute_all() -> dict:
         "BEST_COMB_K4_DIRECT",
         "BEST_COMB_K3_DIRECT",
         "UNCENS_CLEAN_DIRECT",
-        "A2CAL_6PT_RAW",
-        "A2CAL_5PT_RAW",
-        "FS_N2_UNIFORM",
-        "FS_G4_UNIFORM",
+        "FS_N2_PER_ANT",
+        "FS_G4_PER_ANT",
     ]
     params_map = {k: p for k, _, p in model_registry}
     label_map = {k: l for k, l, _ in model_registry}
@@ -1957,7 +1980,7 @@ def audit_markdown_reports(ctx: dict) -> None:
         expect_substr(r03, fmt_int_id(c1), f"{name} Port 1 count")
 
     r04 = REPORTS_DIR / "04-grid-3x3-evaluation-summary.md"
-    for mkey in ("ALL_RAW", ctx["featured_key"], "A2CAL_6PT_RAW", "FS_N2_UNIFORM", "FS_G4_UNIFORM"):
+    for mkey in ("ALL_RAW", ctx["featured_key"], "BEST_PREFIX_K4_DIRECT", "FS_N2_PER_ANT", "FS_G4_PER_ANT"):
         res = ctx["eval_settled"][(mkey, "TM20")]
         expect_substr(r04, fmt_id(res["mae_m"], 3), f"{mkey} TM20 MAE")
         expect_substr(r04, fmt_id(res["rmse_m"], 3), f"{mkey} TM20 RMSE")
@@ -1971,8 +1994,8 @@ def audit_markdown_reports(ctx: dict) -> None:
     readme = THESIS_FD_ROOT / "README.md"
     expect_substr(readme, fmt_id(ctx["eval_settled"][(fk, "TM20")]["mae_m"], 3), "README featured MAE")
     expect_substr(readme, fmt_id(ctx["eval_settled"][("ALL_RAW", "TM20")]["mae_m"], 3), "README ALL_RAW MAE")
-    expect_substr(readme, fmt_id(ctx["eval_settled"][("FS_N2_UNIFORM", "TM20")]["mae_m"], 3), "README n=2.0 MAE")
-    expect_substr(readme, fmt_id(ctx["eval_settled"][("FS_G4_UNIFORM", "TM20")]["mae_m"], 3), "README gamma=4.0 MAE")
+    expect_substr(readme, fmt_id(ctx["eval_settled"][("FS_N2_PER_ANT", "TM20")]["mae_m"], 3), "README n=2.0 MAE")
+    expect_substr(readme, fmt_id(ctx["eval_settled"][("FS_G4_PER_ANT", "TM20")]["mae_m"], 3), "README gamma=4.0 MAE")
 
     if mismatches:
         raise AssertionError("THESIS REPORT AUDIT FAILED:\n  - " + "\n  - ".join(mismatches))
