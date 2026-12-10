@@ -313,9 +313,7 @@ def run_combination_search_for_antenna(
             is_prefix_1m = is_contig and idxs[0] == 0
             span = dxy_sub[-1] - dxy_sub[0]
 
-            pass_n = fit["n_exp"] >= 1.10
-            pass_r2_pt = fit["r2_point_mean"] >= 0.85
-            pass_both = pass_n and pass_r2_pt
+            pos_decay = fit["n_exp"] > 0.0
 
             records.append(
                 {
@@ -338,29 +336,21 @@ def run_combination_search_for_antenna(
                     "r2_point_mean": fit["r2_point_mean"],
                     "rmse_sample_db": fit["rmse_sample_db"],
                     "rmse_point_mean_db": fit["rmse_point_mean_db"],
-                    "pass_n_ge_1_1": pass_n,
-                    "pass_r2_pt_ge_0_85": pass_r2_pt,
-                    "pass_both_gates": pass_both,
+                    "positive_decay": pos_decay,
                     "strictly_monotonic_means": fit["strictly_monotonic"],
                     "selection_tags": [],
                 }
             )
 
     def rank_key_1d(r: dict) -> tuple:
-        # Pure 1D zero-leakage deterministic ranking:
-        # 1. Positive decay slope (n > 0)
-        # 2. Bab III physical gate (pass_both_gates -> pass_n_ge_1_1)
-        # 3. Highest sample-level R^2 (raw pooled fit quality)
-        # 4. Lowest sample-level RMSE
-        # 5. Tie-break: larger k_points & wider physical span
+        # Pure 1D zero-leakage OLS ranking backed by Gold Open Access literature:
+        # 1. Physical attenuation monotonicity n_i > 0 (Pereira, 2025)
+        # 2. Highest sample-level R^2 (Chicco et al., 2021)
+        # 3. Lowest sample-level residual RMSE sigma (secondary OLS goodness-of-fit)
         return (
-            1 if r["n_exp"] > 0 else 0,
-            1 if r["pass_both_gates"] else 0,
-            1 if r["pass_n_ge_1_1"] else 0,
+            1 if r["positive_decay"] else 0,
             round(r["r2_sample"], 6),
             -round(r["rmse_sample_db"], 6),
-            r["k_points"],
-            round(r["d_xy_span_m"], 4),
         )
 
     # Sort all records by 1D rank descending to assign rank_1d_all
@@ -797,10 +787,7 @@ def plot_combination_landscape(
         cbar.set_ticks(list(range(3, 12, 2)) if ant == "A1" else [3, 4, 5, 6])
         cbar.ax.tick_params(labelsize=7.5)
 
-        ax.axvline(1.10, color="#64748b", lw=1.2, ls="--", zorder=3)
-        ax.text(1.12, 0.03, "Batas n ≥ 1,10", fontsize=7.4, color="#475569", fontweight="bold", va="bottom", rotation=90)
-
-        # Highlight strictly the 2 chosen versions: Kalibrasi Penuh & LDPL Terbaik (Kombinasi 4 Titik)
+        # Highlight strictly the 2 chosen versions: Kalibrasi Penuh & Kalibrasi Terbaik (Kombinasi 4 Titik)
         highlights = [
             (sel["ALL_RAW"], C_ALL, "s", 74, "Kalibrasi Penuh"),
             (sel["BEST_COMB_K4"], C_BEST, "*", 165, "Kalibrasi Terbaik (Kombinasi 4 Titik)"),
@@ -1501,9 +1488,7 @@ def compute_all() -> dict:
                     "r2_point_mean": f"{r['r2_point_mean']:.4f}",
                     "rmse_sample_db": f"{r['rmse_sample_db']:.4f}",
                     "rmse_point_mean_db": f"{r['rmse_point_mean_db']:.4f}",
-                    "pass_n_ge_1_1": "PASS" if r["pass_n_ge_1_1"] else "FAIL",
-                    "pass_r2_pt_ge_0_85": "PASS" if r["pass_r2_pt_ge_0_85"] else "FAIL",
-                    "pass_both_gates": "PASS" if r["pass_both_gates"] else "FAIL",
+                    "positive_decay": "YES" if r["positive_decay"] else "NO",
                     "strictly_monotonic_means": "YES" if r["strictly_monotonic_means"] else "NO",
                     "selection_tags": "|".join(r["selection_tags"]),
                 }
@@ -1534,12 +1519,10 @@ def compute_all() -> dict:
                     "r2_smp_d3d": f"{rec['r2_sample']:.4f}",
                     "r2_pt_d3d": f"{rec['r2_point_mean']:.4f}",
                     "rmse_smp_d3d_db": f"{rec['rmse_sample_db']:.4f}",
-                    "gate_d3d": "PASS" if rec["pass_both_gates"] else ("N_ONLY" if rec["pass_n_ge_1_1"] else "FAIL"),
                     "rssi0_dxy_dbm": f"{fit_2d['rssi0']:.4f}",
                     "n_dxy": f"{fit_2d['n_exp']:.4f}",
                     "r2_smp_dxy": f"{fit_2d['r2_sample']:.4f}",
                     "n_shift_dxy_vs_d3d_pct": f"{n_shift_pct:.2f}",
-                    "gate_dxy": "PASS" if (fit_2d["n_exp"] >= 1.10 and fit_2d["r2_point_mean"] >= 0.85) else ("N_ONLY" if fit_2d["n_exp"] >= 1.10 else "FAIL"),
                     "equation_d3d": ldpl_eq_str(rec["rssi0_dbm"], rec["n_exp"]),
                 }
             )
@@ -1786,7 +1769,7 @@ def compute_all() -> dict:
                 csv05_rows.append(row_sw)
 
     # Featured Kalibrasi Terbaik model: zero-leakage 1D-optimal df >= 2 combinatorial bundle (direct 1D parameters)
-    # where all 3 antennas pass Bab III gates (n >= 1.10 & R^2_pt >= 0.85).
+    # selected strictly by n_i > 0 (Pereira, 2025) and highest R^2_smp / lowest RMSE_smp (Chicco et al., 2021).
     featured_key = "BEST_COMB_K4_DIRECT"
     featured_label = "Kalibrasi Terbaik (4 Titik)"
 
@@ -2011,7 +1994,7 @@ def print_summary(ctx: dict) -> None:
             print(
                 f"  {tag:<20} k={r['k_points']:<2} pts=[{r['distances_xy_str']:<42}] "
                 f"RSSI0={r['rssi0_dbm']:7.2f} n={r['n_exp']:6.3f} R2_smp={r['r2_sample']:.4f} "
-                f"R2_pt={r['r2_point_mean']:.4f} RMSE_smp={r['rmse_sample_db']:.2f} gate={'PASS' if r['pass_both_gates'] else ('N_OK' if r['pass_n_ge_1_1'] else 'FAIL')}"
+                f"R2_pt={r['r2_point_mean']:.4f} RMSE_smp={r['rmse_sample_db']:.2f} decay={'POS' if r['positive_decay'] else 'NEG'}"
             )
 
     print(f"\n=== FEATURED PHYSICALLY CONTIGUOUS MODEL: {ctx['featured_key']} ({ctx['featured_label']}) ===")

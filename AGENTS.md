@@ -135,8 +135,9 @@ Agents must never violate the following core guardrails:
 9. Presenting LDPL + LLS trilateration as an infallible silver bullet without analyzing metallic multipath/NLOS limitations, northwestern perimeter GDOP, and the unfiltered raw-RSSI LLS baseline comparison.
 10. Attributing the linearized matrix equation $\mathbf{A}\mathbf{p} = \mathbf{b}$ to Stefanoni et al. (2025) instead of Jo and Kim (2018) (see [`.agents/rules/manuscript-math-and-citations.md`](.agents/rules/manuscript-math-and-citations.md)).
 11. Citing literature published prior to 2018, citing paywalled/non-Open-Access sources, or extracting any content from quarantined folders (`reference/temp/`, `reference/itk-students/`, `reference/other-students/`, `field-documentation/office-experiments/`).
-12. Violating prose, terminology, LaTeX decimal comma, or visual rules defined in [`.agents/rules/manuscript-prose-and-terminology.md`](.agents/rules/manuscript-prose-and-terminology.md), [`.agents/rules/manuscript-math-and-citations.md`](.agents/rules/manuscript-math-and-citations.md), and [`.agents/rules/manuscript-visuals-and-tables.md`](.agents/rules/manuscript-visuals-and-tables.md).
-13. Executing `git add`, `git stage`, `git restore --staged`, `git reset`, `git commit`, or `git push` without explicit user instruction in the current turn.
+12. Introducing unreferenced quantitative thresholds, arbitrary acceptance cutoffs, or ad-hoc heuristic tie-breaking criteria in the thesis manuscript or `field-documentation/thesis/`; every quantitative threshold, gate, or model-selection criterion must be backed by a verified Gold Open Access source ($\ge 2018$) curated under `reference/citation/` or follow strictly from closed-form mathematical/physical definitions.
+13. Violating prose, terminology, LaTeX decimal comma, or visual rules defined in [`.agents/rules/manuscript-prose-and-terminology.md`](.agents/rules/manuscript-prose-and-terminology.md), [`.agents/rules/manuscript-math-and-citations.md`](.agents/rules/manuscript-math-and-citations.md), and [`.agents/rules/manuscript-visuals-and-tables.md`](.agents/rules/manuscript-visuals-and-tables.md).
+14. Executing `git add`, `git stage`, `git restore --staged`, `git reset`, `git commit`, or `git push` without explicit user instruction in the current turn.
 
 ## Child DOX Index
 

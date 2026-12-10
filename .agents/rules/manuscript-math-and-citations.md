@@ -68,7 +68,7 @@ Chapter 2 (`thesis/manuscript/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilater
     - **Sequential Single-Tag Calibration Invariant**: Empirical calibration of antenna propagation parameters $(P_{t,i}, n_i)$ must be executed strictly sequentially using exactly 1 physical *part-associated tag carrier* repositioned incrementally along each antenna's boresight axis facing the antenna. Simultaneous multi-tag calibration is strictly prohibited to prevent mutual shadowing, reactive near-field mutual coupling, EPC Gen2 DFSA frame collision degradation, receiver AGC dynamic compression, and confounding tag-to-tag chip manufacturing variance ($\pm 0{,}5\text{--}1{,}5\text{ dB}$).
     - **Floor Marking Boundary Clipping & Independent Per-Antenna 3D-Slant Regressions**: Ordinary Least Squares (OLS) regression is performed independently per antenna against 3D slant distance $d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$ over the $1{,}00\text{--}3{,}50\text{ m}$ horizontal range (`6` core points at $0{,}50\text{ m}$ step up to `11` points `F1.00–F3.50` at $0{,}25\text{ m}$ step), stopping safely in front of opposing tripods and absorbing per-port cable attenuation differences (`3,00 m` Port 2 vs. `5,00 m` Ports 1/3).
     - **Two-Tier Evaluation Hierarchy**:
-      - *Tier 1 (Propagation Model Calibration Quality)*: Evaluated via goodness-of-fit metrics per antenna ($R_i^2 \ge 0{,}85$, $n_i \ge 1{,}1$, $\text{RMSE}_{\text{fit}} \le 4{,}0\text{ dBm}$) and 1D distance estimation errors $|\hat{d}_{3\text{D},i} - d_{3\text{D},i}|$.
+      - *Tier 1 (Propagation Model Calibration Quality)*: Evaluated per antenna using strictly literature-backed OLS goodness-of-fit metrics (positive path-loss decay $n_i > 0$, Pereira, 2025; residual degrees of freedom $\text{df} = k - 2 \ge 2$, Illowsky dan Dean, 2023; coefficient of determination $R^2$ as the primary regression evaluation metric alongside residual RMSE $\sigma$, Chicco *et al.*, 2021) and 1D distance estimation errors $|\hat{d}_{3\text{D},i} - d_{3\text{D},i}|$, strictly separated from 2D test coordinates to prevent data leakage (Kapoor dan Narayanan, 2023; Schyga *et al.*, 2022; Li *et al.*, 2026).
       - *Tier 2 (2D Spatial Localization System Performance)*: Evaluated separately using **9 independent test reference positions** arranged in a forklift-safe $3 \times 3$ grid (`U01`–`U09`, $g = 1{,}10\text{ m}$, inset $0{,}40\text{ m}$ inside the $3{,}00\text{ m} \times 3{,}00\text{ m}$ active zone, stratified into inside/boundary/outside *convex hull* zones), measuring 2D Euclidean localization error ($e_k$), MAE, RMSE, and repeatability precision ($s_x, s_y, s_{xy}$) (Pereira, 2025; Schyga et al., 2022).
 
 ---
@@ -76,21 +76,25 @@ Chapter 2 (`thesis/manuscript/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilater
 ## 3. ITK Harvard Citation Style & Gold Open Access Literature Rules
 
 1. **Publication Recency & 100% Gold Open Access Mandate**:
-   - Every cited academic paper must be published in or after **2018** ($\ge 2018$) and must be **100% Gold Open Access** (or an official publicly accessible technical standard/datasheet) with a verified local archive entry under `reference/citation/<kebab-case-citation>/README.md`.
+   - Every cited academic paper must be published in or after **2018** ($\ge 2018$) and must be **100% Gold Open Access** (or an official publicly accessible technical standard/datasheet) with a verified local archive entry under `reference/citation/<kebab-case-citation>/`.
    - Never cite paywalled, subscription-gated, or unverified literature, and never cite sources from quarantined folders (`reference/temp/`, `reference/itk-students/`, `reference/other-students/`).
 
-2. **ITK Harvard In-Text Citation Formatting**:
+2. **Mandatory Gold Open Access Backing for Quantitative Thresholds & Selection Criteria**:
+   - Every quantitative cutoff, statistical acceptance gate, model-selection criterion, or ranking rule stated in `thesis/manuscript/` or `field-documentation/thesis/` must be explicitly backed by a verified Gold Open Access source ($\ge 2018$) curated in `reference/citation/` or derive strictly from closed-form mathematical/physical laws (such as $n_i > 0$ attenuation monotonicity or $\text{df} = k - 2 \ge 2$ regression degrees of freedom).
+   - Never introduce arbitrary unreferenced thresholds or ad-hoc heuristic tie-breakers into thesis evaluations or manuscripts.
+
+3. **ITK Harvard In-Text Citation Formatting**:
    - **1 Author**: `Pereira (2025)` (narrative) or `(Pereira, 2025)` (parenthetical).
    - **2 Authors**: Always join with Indonesian `dan` (never `&` or `and`): `Jo dan Kim (2018)` or `(Jo dan Kim, 2018)`.
    - **3 or More Authors**: Use first author surname followed by italicized `*et al.*`: `Iannizzotto *et al.* (2022)` or `(Iannizzotto *et al.*, 2022)`.
    - **Multiple Citations in One Parenthesis**: Separate with semicolons in chronological or alphabetical order: `(Jo dan Kim, 2018; Iannizzotto *et al.*, 2022)`.
 
-3. **1:1 Bidirectional Bibliography Synchronization (`thesis/manuscript/DAFTAR_PUSTAKA.md`)**:
+4. **1:1 Bidirectional Bibliography Synchronization (`thesis/manuscript/DAFTAR_PUSTAKA.md`)**:
    - Every in-text citation in the manuscript must appear in `thesis/manuscript/DAFTAR_PUSTAKA.md`, and every entry in `thesis/manuscript/DAFTAR_PUSTAKA.md` must be cited at least once in the manuscript.
    - Bibliography entries must be sorted strictly alphabetically by first author surname and formatted in ITK Harvard style with complete author lists, publication year, title, italicized journal/proceedings name, volume(issue), page/article numbers, and DOI/URL.
    - **Single-Source Citation Invariant**: Cite at most one primary reference per parenthetical citation (never combine multiple sources with semicolons `(Source A; Source B)` in narrative prose).
 
-4. **Canonical 11 Retained Primary Academic References**:
+5. **Canonical 11 Retained Primary Academic References**:
    - **Cannizzaro *et al.* (2020)** — Industrial UHF RFID RSSI propagation and multipath impairments.
    - **Dahiya *et al.* (2026)** — RSSI-based indoor distance estimation and MAE/RMSE localization evaluation.
    - **Iannizzotto *et al.* (2022)** — Alpha-trimmed (*truncated mean*) RSSI filtering and outlier suppression.
