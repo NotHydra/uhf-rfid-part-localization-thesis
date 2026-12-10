@@ -22,7 +22,7 @@ Total sampel RSSI mentah `Antena 1` pada rentang *timeline* `14:04:00–14:44:00
 | `3,25` | `3,4821` | `14:38:15–14:39:40` | `85` | `375` | `4,41` | `-79,53` | `0,53` | `[-82,40; -78,10]` | `-79,50` |
 | `3,50` | `3,7165` | `14:40:45–14:43:00` | `135` | `95` | `0,70` | `-79,63` | `0,84` | `[-83,20; -78,20]` | `-79,48` |
 
-![Timeline Kronologis RSSI Mentah Antena 1 Kalibrasi 11 Titik Hari-1](../charts/timelines/01_timeline_kalibrasi_a1_hari1.png)
+![Timeline RSSI Kalibrasi Antena 1](../charts/timelines/01_timeline_kalibrasi_a1_hari1.png)
 
 ---
 
@@ -39,7 +39,7 @@ Total sampel RSSI mentah `Antena 2` pada rentang *timeline* `16:18:30–16:42:30
 | `2,75` | `3,0208` | `16:40:00–16:41:25` | `85` | `163` | `1,92` | `-77,60` | `1,68` | `[-82,80; -74,10]` | `-77,27` |
 | `3,00` | `3,2500` | `16:36:15–16:37:30` | `75` | `84` | `1,12` | `-76,78` | `2,50` | `[-83,40; -73,00]` | `-76,32` |
 
-![Timeline Kronologis RSSI Mentah Antena 2 Kalibrasi 6 Titik Hari-1](../charts/timelines/02_timeline_kalibrasi_a2_hari1.png)
+![Timeline RSSI Kalibrasi Antena 2](../charts/timelines/02_timeline_kalibrasi_a2_hari1.png)
 
 ---
 
@@ -56,7 +56,7 @@ Total sampel RSSI mentah `Antena 3` pada rentang `13:32:30–14:13:30 WITA` menc
 | `3,00` | `3,2311` | `14:08:50–14:10:05` | `75` | `486` | `6,48` | `-74,34` | `0,26` | `[-75,30; -73,50]` | `-74,32` |
 | `3,50` | `3,7000` | `14:11:15–14:12:45` | `90` | `584` | `6,49` | `-73,20` | `0,23` | `[-74,40; -72,50]` | `-73,19` |
 
-![Timeline Kronologis RSSI Mentah Antena 3 Kalibrasi 6 Titik Hari-2](../charts/timelines/03_timeline_kalibrasi_a3_hari2.png)
+![Timeline RSSI Kalibrasi Antena 3](../charts/timelines/03_timeline_kalibrasi_a3_hari2.png)
 
 ---
 Kembali ke: [Hub Paket Skripsi](../README.md) | Lanjut ke: [Bagian 2 — Kalibrasi 3D-LDPL & Pencarian Kombinasi Titik](02-ldpl-calibration-and-subset-search.md)

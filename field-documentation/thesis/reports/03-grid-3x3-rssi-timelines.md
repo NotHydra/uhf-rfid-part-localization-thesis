@@ -24,11 +24,11 @@ Pengujian dilaksanakan secara berurutan mengikuti lintasan **`U07 → U08 → U0
 
 ## 2. Timeline Kronologis RSSI Mentah per Antena (`U01–U09`)
 
-![Timeline Kronologis RSSI Mentah Antena 1 Evaluasi Grid 2D U01-U09](../charts/timelines/04_timeline_grid_2d_a1_hari2.png)
+![Timeline RSSI Evaluasi Grid Antena 1](../charts/timelines/04_timeline_grid_2d_a1_hari2.png)
 
-![Timeline Kronologis RSSI Mentah Antena 2 Evaluasi Grid 2D U01-U09](../charts/timelines/05_timeline_grid_2d_a2_hari2.png)
+![Timeline RSSI Evaluasi Grid Antena 2](../charts/timelines/05_timeline_grid_2d_a2_hari2.png)
 
-![Timeline Kronologis RSSI Mentah Antena 3 Evaluasi Grid 2D U01-U09](../charts/timelines/06_timeline_grid_2d_a3_hari2.png)
+![Timeline RSSI Evaluasi Grid Antena 3](../charts/timelines/06_timeline_grid_2d_a3_hari2.png)
 
 ---
 Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 2 — Kalibrasi 3D-LDPL & Kombinasi Titik](02-ldpl-calibration-and-subset-search.md) | Lanjut ke: [Bagian 4 — Ringkasan Evaluasi Grid 3×3](04-grid-3x3-evaluation-summary.md)

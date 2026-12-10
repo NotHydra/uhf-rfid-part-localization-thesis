@@ -22,9 +22,9 @@ Tabel berikut membandingkan performa seluruh model empiris hasil eksplorasi subs
 | ***Backscatter* 2-Arah ($\gamma = 4{,}0$, Seragam)** | `TM20` | `1,186` | `1,274` | `1,576` | `1/9` | `10/27` | `1,259 / 1,045 / 1,254` |
 | ***Backscatter* 2-Arah ($\gamma = 4{,}0$, `T05 H2`)** | `TM20` | `1,213` | `1,302` | `1,725` | `1/9` | `0/27` | `1,230 / 1,069 / 1,341` |
 
-![Peta Vektor Galat 2D Kanonis LLS_2D Grid 3x3 U01-U09](../charts/grid-2d-summary/01_grid_2d_peta_vektor_ringkasan.png)
+![Peta Vektor Galat Lokalisasi 2D](../charts/grid-2d-summary/01_grid_2d_peta_vektor_ringkasan.png)
 
-![Evaluasi Akurasi 2D LLS_2D Per Titik dan Segmentasi Zona Convex Hull](../charts/grid-2d-summary/02_grid_2d_perbandingan_galat_dan_zona.png)
+![Perbandingan Galat Lokalisasi 2D](../charts/grid-2d-summary/02_grid_2d_perbandingan_galat_dan_zona.png)
 
 ---
 
@@ -41,7 +41,7 @@ Evaluasi *sliding window* non-tumpang-tindih (**`600` *window* pada `2,5 dtk`** 
 | **Ruang Bebas 1-Arah ($n = 2{,}0$, Seragam)** | `TM20` | `61,50%` | `15,50%` | `23,00%` | `0,043` | `1,168` | `63,05% / 0,031 m` |
 | ***Backscatter* 2-Arah ($\gamma = 4{,}0$, Seragam)** | `TM20` | **`9,67%`** | `15,50%` | **`74,83%`** | `0,008` | `0,973` | **`10,84% / 0,010 m`** |
 
-![Analisis Presisi Repeatability dan Tata Kelola Fallback TERTAHAN Grid U01-U09](../charts/grid-2d-summary/03_grid_2d_presisi_dan_fallback_jendela.png)
+![Presisi Pengulangan dan Status Lokalisasi](../charts/grid-2d-summary/03_grid_2d_presisi_dan_fallback_jendela.png)
 
 ---
 

@@ -594,7 +594,7 @@ def plot_grid2d_timeline(
     ax.set_xlabel("Waktu Pengukuran")
     ax.set_ylabel("RSSI Mentah (dBm)")
     ax.set_title(
-        f"Timeline Kronologis RSSI Mentah {PORT_NAMES[ant_port]} — Evaluasi Grid 3 × 3 (U01–U09)",
+        f"Timeline RSSI Evaluasi Grid {PORT_NAMES[ant_port]}",
         pad=10,
     )
 
@@ -627,8 +627,8 @@ def plot_1d_ldpl_single_antenna(
     rec_best = selected["BEST_COMB_K4"]
 
     panel_specs = [
-        (rec_all, f"{PORT_NAMES[ant_port]} — Kalibrasi Penuh ({rec_all['k_points']} Titik: {fmt_id(rec_all['d_xy_min_m'],2)}–{fmt_id(rec_all['d_xy_max_m'],2)} m)"),
-        (rec_best, f"{PORT_NAMES[ant_port]} — LDPL Terbaik (Kombinasi {rec_best['k_points']} Titik: {rec_best['distances_xy_id']} m)"),
+        (rec_all, "Kalibrasi Penuh"),
+        (rec_best, "LDPL Terbaik (4 Titik)"),
     ]
 
     fig, axes = plt.subplots(1, 2, figsize=(11.8, 5.15))
@@ -651,7 +651,7 @@ def plot_1d_ldpl_single_antenna(
             color="#2563eb",
             edgecolors="none",
             rasterized=True,
-            label="Sampel RSSI mentah valid (individu, tanpa rata-rata)",
+            label="Sampel RSSI Mentah",
             zorder=2,
         )
 
@@ -667,7 +667,7 @@ def plot_1d_ldpl_single_antenna(
             lw=2.1,
             ls="--",
             alpha=0.88,
-            label="Ekstrapolasi Kurva Logaritmik LDPL (0,15–3,50 m)",
+            label="Ekstrapolasi Kurva LDPL",
             zorder=3,
         )
 
@@ -678,7 +678,7 @@ def plot_1d_ldpl_single_antenna(
             y_meas,
             color="#dc2626",
             lw=2.6,
-            label="Kurva Logaritmik LDPL pada Rentang Terukur (OLS mentah)",
+            label="Kurva LDPL (Terukur)",
             zorder=4,
         )
 
@@ -706,7 +706,7 @@ def plot_1d_ldpl_single_antenna(
             facecolor="#ffffff",
             edgecolor="#dc2626",
             linewidth=1.5,
-            label="Titik Referensi $d_0 = 1{,}00$ m ($\\mathrm{RSSI}_0$)",
+            label="Titik Referensi $d_0 = 1{,}00$ m",
             zorder=5,
         )
 
@@ -756,23 +756,12 @@ def plot_1d_ldpl_single_antenna(
         markerscale=1.25,
     )
     fig.suptitle(
-        f"Model 1D LDPL Murni dari Seluruh Sampel RSSI Mentah — {PORT_NAMES[ant_port]} (Tanpa Rata-Rata & Tanpa Pre-Processing)",
+        f"Kurva Kalibrasi LDPL {PORT_NAMES[ant_port]}",
         fontsize=11.8,
         fontweight="bold",
         y=0.988,
     )
-    fig.text(
-        0.5,
-        0.008,
-        "Catatan: Seluruh panel memakai sumbu-X seragam 0,0–3,5 m dari dasar stand antena ($d_{xy}$);\n"
-        "garis merah putus-putus memperpanjang kurva logaritmik pada 0,15–3,50 m (jitter ±0,016 m untuk keterbacaan densitas).",
-        ha="center",
-        va="bottom",
-        fontsize=7.3,
-        color="#475569",
-        style="italic",
-    )
-    fig.tight_layout(rect=(0.0, 0.052, 1.0, 0.870))
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.875))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
     plt.close(fig)
@@ -785,7 +774,7 @@ def plot_combination_landscape(
 ) -> None:
     """3-panel exhaustive combination search landscape (n_i vs R^2_smp colored by k)."""
     fig, axes = plt.subplots(1, 3, figsize=(14.0, 4.7))
-    ant_list = [("A1", "Antena 1 (1.981 Kombinasi, k = 3–11)"), ("A2", "Antena 2 (42 Kombinasi, k = 3–6)"), ("A3", "Antena 3 (42 Kombinasi, k = 3–6)")]
+    ant_list = [("A1", "Antena 1"), ("A2", "Antena 2"), ("A3", "Antena 3")]
 
     for ax, (ant, title) in zip(axes, ant_list):
         recs = combos_by_ant[ant]
@@ -830,11 +819,11 @@ def plot_combination_landscape(
         ax.yaxis.set_major_formatter(id_comma_formatter(2))
 
     shared_handles = [
-        Line2D([0], [0], marker="s", color="w", markerfacecolor=C_ALL, markeredgecolor=C_NAVY, ms=7.5, label="Kalibrasi Penuh (Semua Titik Ukur)"),
-        Line2D([0], [0], marker="*", color="w", markerfacecolor=C_BEST, markeredgecolor=C_NAVY, ms=11.0, label="LDPL Terbaik (Kombinasi 4 Titik 1D)"),
+        Line2D([0], [0], marker="s", color="w", markerfacecolor=C_ALL, markeredgecolor=C_NAVY, ms=7.5, label="Kalibrasi Penuh"),
+        Line2D([0], [0], marker="*", color="w", markerfacecolor=C_BEST, markeredgecolor=C_NAVY, ms=11.0, label="LDPL Terbaik (4 Titik)"),
     ]
     fig.legend(handles=shared_handles, loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=2, frameon=True, facecolor="white", fontsize=8.3)
-    fig.suptitle("Eksplorasi Kombinatorial 2.065 Subset Titik Kalibrasi 3D-LDPL (Data Mentah, Tanpa Data Leakage)", fontsize=11.5, fontweight="bold", y=0.992)
+    fig.suptitle("Sebaran Kombinasi Titik Kalibrasi LDPL", fontsize=11.5, fontweight="bold", y=0.992)
     fig.tight_layout(rect=[0, 0, 1, 0.885])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
@@ -891,7 +880,7 @@ def plot_1d_vs_freespace(
         ax.set_xlim(0.0, 3.68)
         ax.xaxis.set_major_locator(MultipleLocator(0.5))
         ax.xaxis.set_major_formatter(id_comma_formatter(1))
-        ax.set_title(f"{PORT_NAMES[port]} (RSSI₀ = {fmt_id(r0_anchor, 2)} dBm)", fontsize=9.8)
+        ax.set_title(f"{PORT_NAMES[port]}", fontsize=9.8)
         ax.set_xlabel("Jarak dari Dasar Stand Antena, $d_{xy}$ (m)")
         ax.set_ylabel("RSSI (dBm)")
         ax.set_ylim(-96.0, -56.0)
@@ -899,7 +888,7 @@ def plot_1d_vs_freespace(
         ax.yaxis.set_major_formatter(id_comma_formatter(0))
         ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.2)
 
-    fig.suptitle("Perbandingan Kurva Logaritmik LDPL Empiris vs. Ruang Bebas (n = 2,0 dan γ = 4,0)", fontsize=11.6, fontweight="bold", y=0.985)
+    fig.suptitle("Kurva LDPL Empiris dan Model Ruang Bebas", fontsize=11.6, fontweight="bold", y=0.985)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
@@ -961,9 +950,9 @@ def plot_2d_summary_vector_maps(
     """2x2 aggregate vector map comparing 4 key models across U01-U09 (TM20 inference)."""
     panels = [
         (featured_key, featured_label, C_BEST),
-        ("A2CAL_6PT_RAW", "A2Cal Seragam Mentah (6 Titik A2)", C_A2CAL),
-        ("FS_N2_UNIFORM", "Model Ruang Bebas 1-Arah (n = 2,0)", C_N2),
-        ("FS_G4_UNIFORM", "Model Backscatter 2-Arah (γ = 4,0)", C_G4),
+        ("A2CAL_6PT_RAW", "A2Cal (6 Titik A2)", C_A2CAL),
+        ("FS_N2_UNIFORM", "Ruang Bebas (n = 2,0)", C_N2),
+        ("FS_G4_UNIFORM", "Backscatter (γ = 4,0)", C_G4),
     ]
     fig, axes = plt.subplots(2, 2, figsize=(11.6, 10.6))
     for ax, (mkey, mtitle, col) in zip(axes.flat, panels):
@@ -1013,12 +1002,12 @@ def plot_2d_summary_vector_maps(
         ax.set_title(mtitle, fontsize=10.0, pad=8)
 
     handles = [
-        Line2D([0], [0], marker="*", color="w", markerfacecolor="#f59e0b", markeredgecolor=C_NAVY, ms=10, label="Koordinat Aktual (Ground Truth U01–U09)"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_BEST, markeredgecolor=C_NAVY, ms=7, label="Estimasi Koordinat LLS_2D"),
-        Line2D([0], [0], color=C_SLATE, lw=1.5, ls="--", label="Batas Segitiga Antena (Convex Hull)"),
+        Line2D([0], [0], marker="*", color="w", markerfacecolor="#f59e0b", markeredgecolor=C_NAVY, ms=10, label="Koordinat Aktual (U01–U09)"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_BEST, markeredgecolor=C_NAVY, ms=7, label="Estimasi LLS_2D"),
+        Line2D([0], [0], color=C_SLATE, lw=1.5, ls="--", label="Batas Segitiga Antena"),
     ]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.965), ncol=3, frameon=True, facecolor="white")
-    fig.suptitle("Peta Vektor Galat 2D Kanonis LLS_2D Grid 3 × 3 (U01–U09, Inferensi TM20)", fontsize=12.0, fontweight="bold", y=0.995)
+    fig.suptitle("Peta Vektor Galat Lokalisasi 2D", fontsize=12.0, fontweight="bold", y=0.995)
     fig.tight_layout(rect=[0, 0, 1, 0.935])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
@@ -1070,7 +1059,7 @@ def plot_2d_error_and_zone_comparison(
     ax1.set_ylim(0.0, 4.65)
     ax1.yaxis.set_major_formatter(id_comma_formatter(1))
     ax1.set_ylabel("Galat Euklidean 2D, eₖ (m) [dipotong di 3,2 m]")
-    ax1.set_title("Perbandingan Galat Euklidean Per Titik (U01–U09)", pad=8)
+    ax1.set_title("Galat Euklidean per Titik Uji", pad=8)
     ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=7.2, ncol=3)
 
     # Right panel: Zone MAE for the 4 stable models + clamping count text
@@ -1102,10 +1091,10 @@ def plot_2d_error_and_zone_comparison(
     ax2.set_ylim(0.0, 2.05)
     ax2.yaxis.set_major_formatter(id_comma_formatter(1))
     ax2.set_ylabel("Rata-Rata Galat Zona, MAE (m)")
-    ax2.set_title("Segmentasi Zona Convex Hull & Laju Clamping 3D→2D", pad=8)
+    ax2.set_title("Rata-Rata Galat per Zona Segitiga", pad=8)
     ax2.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.3)
 
-    fig.suptitle("Evaluasi Akurasi 2D LLS_2D Lintas Model Empiris & Ruang Bebas (Inferensi TM20)", fontsize=11.5, fontweight="bold", y=0.99)
+    fig.suptitle("Perbandingan Galat Lokalisasi 2D", fontsize=11.5, fontweight="bold", y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
@@ -1145,7 +1134,7 @@ def plot_2d_repeatability_and_fallback(
     ax1.set_xticklabels(names, fontweight="bold")
     ax1.yaxis.set_major_formatter(id_comma_formatter(2))
     ax1.set_ylabel("Simpangan Baku Presisi 2D, s_xy (m)")
-    ax1.set_title(f"Presisi Pengulangan (Window 2,5 dtk) — {featured_label}", fontsize=9.8, pad=8)
+    ax1.set_title("Presisi Pengulangan per Titik Uji", fontsize=9.8, pad=8)
     ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.6)
 
     # Right panel: stacked fallback breakdown for TM20 2.5 s
@@ -1154,9 +1143,9 @@ def plot_2d_repeatability_and_fallback(
     p_insuff = [tm["points"][n]["insufficient_pct"] for n in names]
 
     ax2.bar(x, p_terkini, width=0.60, color=C_BEST, edgecolor=C_NAVY, linewidth=0.5, label=f"TERKINI ({fmt_id(tm['terkini_pct'],1)}%)", zorder=3)
-    ax2.bar(x, p_anom, bottom=p_terkini, width=0.60, color="#f59e0b", edgecolor=C_NAVY, linewidth=0.5, label=f"TERTAHAN — ANOMALOUS ({fmt_id(tm['anomalous_pct'],1)}%)", zorder=3)
+    ax2.bar(x, p_anom, bottom=p_terkini, width=0.60, color="#f59e0b", edgecolor=C_NAVY, linewidth=0.5, label=f"TERTAHAN (ANOMALOUS: {fmt_id(tm['anomalous_pct'],1)}%)", zorder=3)
     b_ins = [a + b for a, b in zip(p_terkini, p_anom)]
-    ax2.bar(x, p_insuff, bottom=b_ins, width=0.60, color=C_ALL, edgecolor=C_NAVY, linewidth=0.5, label=f"TERTAHAN — INSUFFICIENT ({fmt_id(tm['insufficient_pct'],1)}%)", zorder=3)
+    ax2.bar(x, p_insuff, bottom=b_ins, width=0.60, color=C_ALL, edgecolor=C_NAVY, linewidth=0.5, label=f"TERTAHAN (INSUFFICIENT: {fmt_id(tm['insufficient_pct'],1)}%)", zorder=3)
 
     for xi, pt in zip(x, p_terkini):
         if pt >= 12.0:
@@ -1168,10 +1157,10 @@ def plot_2d_repeatability_and_fallback(
     ax2.yaxis.set_major_locator(MultipleLocator(20.0))
     ax2.yaxis.set_major_formatter(id_comma_formatter(0))
     ax2.set_ylabel("Proporsi Window Pengamatan (%)")
-    ax2.set_title("Distribusi Status Lokalisasi & Fallback TERTAHAN (2,5 dtk, TM20)", fontsize=9.8, pad=8)
+    ax2.set_title("Distribusi Status Lokalisasi", fontsize=9.8, pad=8)
     ax2.legend(loc="upper center", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.2, ncol=3)
 
-    fig.suptitle("Analisis Presisi Repeatability dan Tata Kelola Fallback TERTAHAN (Grid U01–U09)", fontsize=11.4, fontweight="bold", y=0.99)
+    fig.suptitle("Presisi Pengulangan dan Status Lokalisasi", fontsize=11.4, fontweight="bold", y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
@@ -1305,7 +1294,7 @@ def plot_single_point_2d_map(
             zorder=10,
         )
 
-    ax.set_title(f"Peta Trilaterasi 2D Titik {name} — Zona {ZONE_LABELS_ID[zone]}", fontsize=10.3, pad=62)
+    ax.set_title(f"Peta Trilaterasi 2D Titik {name}", fontsize=10.3, pad=62)
     ax.legend(
         loc="lower center",
         bbox_to_anchor=(0.50, 1.015),
@@ -1323,7 +1312,7 @@ def plot_single_point_2d_map(
     sw_rw = sw_rows_by_key[(featured_key, "RAW_MEAN", 2.5)]["points"][name]
 
     y_cur = 0.98
-    ax_info.text(0.0, y_cur, f"Ringkasan Evaluasi Titik Uji {name}", fontsize=11.0, fontweight="bold", color=C_NAVY, va="top")
+    ax_info.text(0.0, y_cur, f"Ringkasan Titik Uji {name}", fontsize=11.0, fontweight="bold", color=C_NAVY, va="top")
     y_cur -= 0.065
 
     meta_box = (
@@ -1346,7 +1335,7 @@ def plot_single_point_2d_map(
     )
     y_cur -= 0.30
 
-    ax_info.text(0.0, y_cur, "Perbandingan Model Kanonis LLS_2D (Inferensi TM20)", fontsize=9.2, fontweight="bold", color=C_NAVY, va="top")
+    ax_info.text(0.0, y_cur, "Perbandingan Model LLS_2D", fontsize=9.2, fontweight="bold", color=C_NAVY, va="top")
     y_cur -= 0.045
 
     table_models = [
@@ -1375,7 +1364,7 @@ def plot_single_point_2d_map(
     )
     y_cur -= 0.285
 
-    ax_info.text(0.0, y_cur, f"Presisi & Fallback Window 2,5 dtk ({featured_label})", fontsize=9.2, fontweight="bold", color=C_NAVY, va="top")
+    ax_info.text(0.0, y_cur, "Presisi Window 2,5 dtk", fontsize=9.2, fontweight="bold", color=C_NAVY, va="top")
     y_cur -= 0.045
 
     sxy_tm_s = fmt_id(sw_tm["sxy_m"], 3) + " m" if not math.isnan(sw_tm["sxy_m"]) else "—"
@@ -1793,7 +1782,7 @@ def compute_all() -> dict:
     # Featured LDPL Terbaik model: zero-leakage 1D-optimal k>=4 combinatorial bundle (T05 H2 anchor)
     # where all 3 antennas pass Bab III gates (n >= 1.10 & R^2_pt >= 0.85) with 0/27 clamping.
     featured_key = "BEST_COMB_K4_T05H2"
-    featured_label = "LDPL Terbaik (Kombinasi 4 Titik)"
+    featured_label = "LDPL Terbaik (4 Titik)"
 
     return {
         "rows_d1": rows_d1,
@@ -1855,7 +1844,7 @@ def generate_all_charts(ctx: dict) -> list[Path]:
     plot_calibration_timeline(
         p,
         1,
-        "Timeline Kronologis RSSI Mentah Antena 1 — Kalibrasi 11 Titik (1,00–3,50 m)",
+        "Timeline RSSI Kalibrasi Antena 1",
         ctx["rows_d1"],
         A1_DAY1_WINDOWS,
         "2026-12-04 14:04:00",
@@ -1867,7 +1856,7 @@ def generate_all_charts(ctx: dict) -> list[Path]:
     plot_calibration_timeline(
         p,
         2,
-        "Timeline Kronologis RSSI Mentah Antena 2 — Kalibrasi 6 Titik (1,00–3,00 m)",
+        "Timeline RSSI Kalibrasi Antena 2",
         ctx["rows_d1"],
         A2_DAY1_WINDOWS,
         "2026-12-04 16:18:30",
@@ -1879,12 +1868,12 @@ def generate_all_charts(ctx: dict) -> list[Path]:
     plot_calibration_timeline(
         p,
         3,
-        "Timeline Kronologis RSSI Mentah Antena 3 — Kalibrasi 6 Titik (1,00–3,50 m)",
+        "Timeline RSSI Kalibrasi Antena 3",
         ctx["rows_d2"],
         A3_DAY2_WINDOWS,
         "2026-12-07 13:32:30",
         "2026-12-07 14:13:30",
-        extra_annotation=("2026-12-07 13:39:30", "2026-12-07 14:04:45", "Gangguan Forklift, Jeda Daya URA4,\n& Uji Diagnostik Run-1 (Dieksklusi)"),
+        extra_annotation=("2026-12-07 13:39:30", "2026-12-07 14:04:45", "Gangguan Forklift & Jeda Daya\n(Dieksklusi)"),
     )
     created.append(p)
 
