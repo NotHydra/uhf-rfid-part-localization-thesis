@@ -1,0 +1,51 @@
+# Thesis Empirical Package DOX (`THESIS-READY CURATED PACKAGE`)
+
+## Purpose
+
+- Govern the curated, thesis-ready empirical data, statistical CSV tables, modular academic Indonesian reports, and `23` publication-grade PNG figures under `field-documentation/thesis/` prepared directly for **Bab IV** and **Lampiran** of the undergraduate thesis on continuous 2D heavy-equipment *part* localization in the PT Komatsu Remanufacturing Asia $13.00\text{ m} \times 7.00\text{ m}$ Pre-Machining Area (`Profile A`).
+
+## Ownership
+
+- `README.md` — academic Indonesian thesis navigation hub, Bab IV figure/table mapping, executive 1D/2D summary, and complete catalog of all `5` result CSVs, `4` reports, and `23` charts
+- `scripts/generate_thesis_package.py` — reproducible Python generator (`stdlib` + `numpy` + `matplotlib`, zero `pandas`, zero ML, zero leakage) computing all `2,065` raw-RSSI 3D-LDPL subset combinations (`k >= 3`), canonical `LLS_2D` evaluations on `U01–U09` (including $n = 2.0$ and $\gamma = 4.0$ free-space baselines), `5` CSVs, `23` PNGs, and automated `--verify-stats --audit-reports` parity checks
+- `results/` — `5` machine-readable CSV tables:
+  - `01_calibration_windows_summary.csv`
+  - `02_ldpl_combination_search_all.csv` (`2,065` combinations)
+  - `03_ldpl_selected_models_and_dxy_audit.csv`
+  - `04_grid_u01_u09_2d_lls_settled.csv`
+  - `05_grid_u01_u09_sliding_window.csv`
+- `reports/` — `4` modular academic Indonesian reports (`01-chronological-rssi-timelines.md`, `02-ldpl-calibration-and-subset-search.md`, `03-grid-3x3-evaluation-summary.md`, `04-grid-3x3-per-point-catalog.md`)
+- `charts/` — `23` publication-grade PNG charts organized cleanly into:
+  - `timelines/` (`6` per-antenna chronological raw RSSI timelines: `A1–A3` calibration + `A1–A3` `U01–U09`)
+  - `ldpl-1d/` (`5` 1D 3D-LDPL curves from `0.0 m`, combination search landscape, and $n = 2.0$ / $\gamma = 4.0$ comparison)
+  - `grid-2d-summary/` (`3` aggregate 2D `U01–U09` vector maps, error/zone bars, and repeatability/fallback charts)
+  - `grid-2d-per-point/` (`9` unified single-point 2D trilateration charts `u01`–`u09`)
+
+## Local Contracts
+
+- **Read-Only Provenance & Immutability**:
+  - Derived strictly read-only from immutable Setup v2 datasets under `../campaigns/02-revised-v2/datasets/` (`raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_tag05_part.csv` and `raw_kalibrasi_dan_eval_tahap2_hari2_20261207_1302_1533_wita_tag05_part.csv`, filtered strictly on `TAG #05` `E280689400004035E34544F1`).
+  - Never modify source CSVs, `../campaigns/02-revised-v2/`, `../optimization-experiments/`, `../../thesis/manuscript/`, or `traceability-inference-server` from this package.
+- **Zero-Leakage & Canonical Scope Guardrails**:
+  - Calibration fits canonical 3D-LDPL ($d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$, $\Delta h = 1.25\text{ m}$ Day 1 / $1.20\text{ m}$ Day 2) directly on valid raw RSSI samples (`RAW_POOLED_OLS`, zero calibration-stage preprocessing) per advisor guidance (`9–10 Dec 2026`).
+  - All `2,065` subset combinations (`k >= 3`) are ranked strictly on 1D calibration metrics ($n_i \ge 1.10$, $R^2_{\text{titik}} \ge 0.85$, $R^2_{\text{smp}}$, $\sigma_{\text{smp}}$) with zero peeking at `U01–U09`; contiguous physical prefixes (`BEST_PREFIX_1M_K4`) and unrestricted combinatorial winners (`BEST_COMB_K4`, `BEST_COMB_K3`) are separated transparently alongside zero-exclusion `ALL_RAW`.
+  - All 2D spatial positioning uses strictly canonical closed-form `LLS_2D` trilateration (Jo & Kim, 2018) with geometric residual threshold $\epsilon_{\max} = 2.50\text{ m}$ (Stefanoni et al., 2025), zero Machine Learning, and zero passive reference tags.
+  - Cross-day `T05_RELOC` re-anchoring uses strictly pre-evaluation window `2026-12-07 13:30:20–13:31:59 WITA` prior to `U01–U09`.
+- **Isolation & Size Discipline**:
+  - Inherit [`../AGENTS.md`](../AGENTS.md). Zero links or data transfers from `../office-experiments/` (`NOT_FOR_THESIS`) or `../campaigns/01-baseline-v1/datasets/`.
+  - Keep `AGENTS.md < 24,000` bytes and all other `.md` files `< 26,624` bytes (`26 KiB`). Register every `results/*.csv` in `README.md` and embed every `charts/**/*.png` in `reports/*.md`.
+
+## Work Guidance
+
+- Regenerate or audit via `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <repo-root>/field-documentation/thesis/scripts/generate_thesis_package.py` (append `--verify-stats --audit-reports` for fast zero-write verification).
+- Never run `git add`, `git commit`, or `git push` without explicit user instruction in the current turn.
+
+## Verification
+
+- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <repo-root>/field-documentation/thesis/scripts/generate_thesis_package.py --verify-stats --audit-reports`.
+- Run `python3 <repo-root>/field-documentation/scripts/verify_field_docs.py`.
+- Run `git -C <repo-root> diff --check`.
+
+## Child DOX Index
+
+- None. Subdirectories `scripts/`, `results/`, `reports/`, and `charts/` are owned directly by this contract.
