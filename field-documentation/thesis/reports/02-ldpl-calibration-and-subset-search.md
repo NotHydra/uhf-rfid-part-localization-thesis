@@ -6,7 +6,7 @@ Bagian ini menyajikan hasil kalibrasi model propagasi **3D-LDPL** kanonis ($\tex
 
 ## 1. Perbandingan Dua Versi Model 1D per Antena: Kalibrasi Penuh vs. Kalibrasi Terbaik (Kombinasi 4 Titik)
 
-Pemeringkatan seluruh `2.065` subset ($k \ge 3$) dijalankan murni pada metrik kalibrasi 1D (*zero leakage* dari grid uji `U01–U09`). Untuk menjaga transparansi sekaligus kestabilan statistik regresi OLS (minimal $k \ge 4$ titik agar tersisa derajat bebas $\text{df} \ge 2$), setiap antena disederhanakan menjadi **dua versi kanonis**: **(1) `Kalibrasi Penuh`** (memakai seluruh titik ukur lapangan) dan **(2) `Kalibrasi Terbaik`** (pemenang kombinatorial 1D $k \ge 4$ yang memenuhi syarat Bab III $n_i \ge 1{,}10$ dan $R^2_{\text{titik}} \ge 0{,}85$ dengan $R^2_{\text{smp}}$ tertinggi serta $\sigma_{\text{smp}}$ terendah):
+Pemeringkatan seluruh `2.065` subset ($k \ge 3$) dijalankan murni pada metrik kalibrasi 1D (*zero leakage* dari grid uji `U01–U09`). Untuk menjaga transparansi sekaligus kestabilan statistik regresi OLS (dengan syarat derajat bebas $\text{df} = k - 2 \ge 2$), setiap antena disederhanakan menjadi **dua versi kanonis**: **(1) `Kalibrasi Penuh`** (memakai seluruh titik ukur lapangan) dan **(2) `Kalibrasi Terbaik`** (pemenang kombinatorial 1D berderajat bebas $\text{df} \ge 2$ yang memenuhi syarat Bab III $n_i \ge 1{,}10$ dan $R^2_{\text{titik}} \ge 0{,}85$ dengan $R^2_{\text{smp}}$ tertinggi serta $\sigma_{\text{smp}}$ terendah):
 
 | Antena | Versi Model 1D | $k$ | Titik $d_{xy}$ Terpilih (`m`) | $N$ Sampel | Persamaan Eksplisit 3D-LDPL ($d_{3\text{D}}$) | $n_i$ | $R^2_{\text{smp}}$ | $R^2_{\text{titik}}$ | $\sigma_{\text{smp}}$ (`dB`) | Status |
 | :---: | :--- | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |

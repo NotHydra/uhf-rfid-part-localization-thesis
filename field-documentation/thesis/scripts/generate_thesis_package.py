@@ -377,12 +377,12 @@ def run_combination_search_for_antenna(
     best_prefix_k4 = max(prefix_k4, key=rank_key_1d)
     best_prefix_k3 = max(prefix_k3, key=rank_key_1d)
 
-    # Any contiguous subrange (even not starting at 1.00 m) with k >= 4
-    contig_k4 = [r for r in records if r["is_contiguous"] and r["k_points"] >= 4]
+    # Any contiguous subrange (even not starting at 1.00 m) with df = k - 2 >= 2
+    contig_k4 = [r for r in records if r["is_contiguous"] and r["k_points"] - 2 >= 2]
     best_contig_k4 = max(contig_k4, key=rank_key_1d)
 
-    # Unrestricted combinatorial best (k >= 4 and k >= 3)
-    comb_k4 = [r for r in records if r["k_points"] >= 4]
+    # Unrestricted combinatorial best (df >= 2 and all evaluated subsets)
+    comb_k4 = [r for r in records if r["k_points"] - 2 >= 2]
     best_comb_k4 = max(comb_k4, key=rank_key_1d)
     best_comb_k3 = records[0]  # #1 overall across k >= 3
 
@@ -1561,9 +1561,9 @@ def compute_all() -> dict:
     # Build 2D LLS_2D evaluation model registry (strictly per-antenna calibrated / per-antenna RSSI0 theoretical models)
     model_registry: list[tuple[str, str, dict[int, tuple[float, float]]]] = [
         ("ALL_RAW", "LDPL Kalibrasi Penuh (A1 11-pt + A2 6-pt + A3 6-pt)", {1: (p1_all["rssi0_dbm"], p1_all["n_exp"]), 2: (p2_all["rssi0_dbm"], p2_all["n_exp"]), 3: (p3_all["rssi0_dbm"], p3_all["n_exp"])}),
-        ("BEST_PREFIX_K4_DIRECT", "LDPL Fisik Berurutan k≥4 (Langsung)", {1: (p1_pf4["rssi0_dbm"], p1_pf4["n_exp"]), 2: (p2_pf4["rssi0_dbm"], p2_pf4["n_exp"]), 3: (p3_pf4["rssi0_dbm"], p3_pf4["n_exp"])}),
+        ("BEST_PREFIX_K4_DIRECT", "LDPL Fisik Berurutan df≥2 (Langsung)", {1: (p1_pf4["rssi0_dbm"], p1_pf4["n_exp"]), 2: (p2_pf4["rssi0_dbm"], p2_pf4["n_exp"]), 3: (p3_pf4["rssi0_dbm"], p3_pf4["n_exp"])}),
         ("BEST_PREFIX_K3_DIRECT", "LDPL Fisik Berurutan k≥3 (Langsung)", {1: (p1_pf3["rssi0_dbm"], p1_pf3["n_exp"]), 2: (p2_pf3["rssi0_dbm"], p2_pf3["n_exp"]), 3: (p3_pf3["rssi0_dbm"], p3_pf3["n_exp"])}),
-        ("BEST_COMB_K4_DIRECT", "LDPL Kombinatorial 1D k≥4 (Langsung)", {1: (p1_cb4["rssi0_dbm"], p1_cb4["n_exp"]), 2: (p2_cb4["rssi0_dbm"], p2_cb4["n_exp"]), 3: (p3_cb4["rssi0_dbm"], p3_cb4["n_exp"])}),
+        ("BEST_COMB_K4_DIRECT", "LDPL Kombinatorial 1D df≥2 (Langsung)", {1: (p1_cb4["rssi0_dbm"], p1_cb4["n_exp"]), 2: (p2_cb4["rssi0_dbm"], p2_cb4["n_exp"]), 3: (p3_cb4["rssi0_dbm"], p3_cb4["n_exp"])}),
         ("BEST_COMB_K3_DIRECT", "LDPL Kombinatorial 1D k≥3 (Langsung)", {1: (p1_cb3["rssi0_dbm"], p1_cb3["n_exp"]), 2: (p2_cb3["rssi0_dbm"], p2_cb3["n_exp"]), 3: (p3_cb3["rssi0_dbm"], p3_cb3["n_exp"])}),
         ("UNCENS_CLEAN_DIRECT", "LDPL Zona Bersih (A1 10-pt + A2 5-pt + A3 4-pt, Langsung)", {1: (a1_10_unc["rssi0_dbm"], a1_10_unc["n_exp"]), 2: (a2_5_unc["rssi0_dbm"], a2_5_unc["n_exp"]), 3: (a3_4_near["rssi0_dbm"], a3_4_near["n_exp"])}),
         ("FS_N2_PER_ANT", "Ruang Bebas 1-Arah (n = 2,0, RSSI₀ Per-Antena)", {1: (p1_cb4["rssi0_dbm"], 2.0), 2: (p2_cb4["rssi0_dbm"], 2.0), 3: (p3_cb4["rssi0_dbm"], 2.0)}),
@@ -1785,7 +1785,7 @@ def compute_all() -> dict:
                     row_sw[f"{name}_terkini_pct"] = f"{ps['terkini_pct']:.2f}"
                 csv05_rows.append(row_sw)
 
-    # Featured LDPL Terbaik model: zero-leakage 1D-optimal k>=4 combinatorial bundle (direct 1D parameters)
+    # Featured Kalibrasi Terbaik model: zero-leakage 1D-optimal df >= 2 combinatorial bundle (direct 1D parameters)
     # where all 3 antennas pass Bab III gates (n >= 1.10 & R^2_pt >= 0.85).
     featured_key = "BEST_COMB_K4_DIRECT"
     featured_label = "Kalibrasi Terbaik (4 Titik)"

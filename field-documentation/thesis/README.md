@@ -13,11 +13,11 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 | Antena | Versi Model 1D (Tanpa *Leakage* `U01–U09`) | Titik $d_{xy}$ Terpilih (`m`) | $N$ Sampel | $\text{RSSI}_0$ (`dBm`) | $n_i$ ($d_{3\text{D}}$) | $R^2_{\text{smp}}$ | $R^2_{\text{titik}}$ | $\sigma_{\text{smp}}$ (`dB`) | Syarat Bab III |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`A1`** | **Kalibrasi Penuh** (`11` ttk) | `1,00–3,50` (langkah `0,25`) | `6.305` | `-74,83` | `0,767` | `0,4173` | `0,7299` | `1,00` | Gagal |
-| **`A1`** | **Kalibrasi Terbaik** *(Kombinasi `4` ttk, $k \ge 4$)* | `1,25; 2,50; 3,25; 3,50` | `1.692` | `-73,48` | **`1,113`** | **`0,7610`** | **`0,9946`** | **`0,81`** | **Lulus** |
+| **`A1`** | **Kalibrasi Terbaik** *(Kombinasi `4` ttk, $\text{df} \ge 2$)* | `1,25; 2,50; 3,25; 3,50` | `1.692` | `-73,48` | **`1,113`** | **`0,7610`** | **`0,9946`** | **`0,81`** | **Lulus** |
 | **`A2`** | **Kalibrasi Penuh** (`6` ttk) | `1,00; 1,50; 2,00; 2,50; 2,75; 3,00` | `2.425` | `-71,11` | **`1,306`** | `0,6019` | `0,8764` | `1,06` | **Lulus** |
-| **`A2`** | **Kalibrasi Terbaik** *(Kombinasi `4` ttk, $k \ge 4$)* | `1,00; 2,00; 2,50; 2,75` | `1.796` | `-70,73` | **`1,410`** | **`0,7018`** | **`0,9820`** | **`0,98`** | **Lulus** |
+| **`A2`** | **Kalibrasi Terbaik** *(Kombinasi `4` ttk, $\text{df} \ge 2$)* | `1,00; 2,00; 2,50; 2,75` | `1.796` | `-70,73` | **`1,410`** | **`0,7018`** | **`0,9820`** | **`0,98`** | **Lulus** |
 | **`A3`** | **Kalibrasi Penuh** (`6` ttk) | `1,00; 1,50; 2,00; 2,50; 3,00; 3,50` | `3.187` | `-72,49` | `0,397` | `0,1265` | `0,1221` | `1,39` | Gagal |
-| **`A3`** | **Kalibrasi Terbaik** *(Kombinasi `4` ttk, $k \ge 4$)* | `1,00; 1,50; 2,00; 2,50` | `2.117` | `-68,82` | **`1,721`** | **`0,8553`** | **`0,9659`** | **`0,67`** | **Lulus** |
+| **`A3`** | **Kalibrasi Terbaik** *(Kombinasi `4` ttk, $\text{df} \ge 2$)* | `1,00; 1,50; 2,00; 2,50` | `2.117` | `-68,82` | **`1,721`** | **`0,8553`** | **`0,9659`** | **`0,67`** | **Lulus** |
 
 ### 1.2 Ringkasan Evaluasi 2D Grid $3 \times 3$ (`U01–U09`, Kanonis `LLS_2D`, Inferensi `TM20`)
 
