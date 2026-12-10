@@ -28,9 +28,8 @@
   - Never modify source CSVs, `../campaigns/02-revised-v2/`, `../optimization-experiments/`, `../../thesis/manuscript/`, or `traceability-inference-server` from this package.
 - **Zero-Leakage & Canonical Scope Guardrails**:
   - Calibration fits canonical 3D-LDPL ($d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$, $\Delta h = 1.25\text{ m}$ Day 1 / $1.20\text{ m}$ Day 2) directly on valid raw RSSI samples (`RAW_POOLED_OLS`, zero calibration-stage preprocessing) per advisor guidance (`9–10 Dec 2026`).
-  - All `2,065` subset combinations (`k >= 3`) are ranked strictly on 1D calibration metrics ($n_i \ge 1.10$, $R^2_{\text{titik}} \ge 0.85$, $R^2_{\text{smp}}$, $\sigma_{\text{smp}}$) with zero peeking at `U01–U09`; contiguous physical prefixes (`BEST_PREFIX_1M_K4`) and unrestricted combinatorial winners (`BEST_COMB_K4`, `BEST_COMB_K3`) are separated transparently alongside zero-exclusion `ALL_RAW`.
+  - All `2,065` subset combinations (`k >= 3`) are ranked strictly on 1D calibration metrics ($n_i \ge 1.10$, $R^2_{\text{titik}} \ge 0.85$, $R^2_{\text{smp}}$, $\sigma_{\text{smp}}$) with zero peeking at `U01–U09`; contiguous physical prefixes (`BEST_PREFIX_1M_K4`) and unrestricted combinatorial winners (`BEST_COMB_K4`, `BEST_COMB_K3`) are evaluated directly from their calibrated 1D parameters alongside `ALL_RAW`.
   - All 2D spatial positioning uses strictly canonical closed-form `LLS_2D` trilateration (Jo & Kim, 2018) with geometric residual threshold $\epsilon_{\max} = 2.50\text{ m}$ (Stefanoni et al., 2025), zero Machine Learning, and zero passive reference tags.
-  - Cross-day `T05_RELOC` re-anchoring uses strictly pre-evaluation window `2026-12-07 13:30:20–13:31:59 WITA` prior to `U01–U09`.
 - **Isolation & Size Discipline**:
   - Inherit [`../AGENTS.md`](../AGENTS.md). Zero links or data transfers from `../office-experiments/` (`NOT_FOR_THESIS`) or `../campaigns/01-baseline-v1/datasets/`.
   - Keep `AGENTS.md < 24,000` bytes and all other `.md` files `< 26,624` bytes (`26 KiB`). Register every `results/*.csv` in `README.md` and embed every `charts/**/*.png` in `reports/*.md`.

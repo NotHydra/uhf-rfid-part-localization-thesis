@@ -108,8 +108,6 @@ A3_DAY2_WINDOWS = [
     (3.50, "2026-12-07 14:11:15", "2026-12-07 14:12:45"),
 ]
 
-T05_DAY2_RELOC = ("2026-12-07 13:30:20", "2026-12-07 13:31:59")
-
 U_GRID = [
     ("U01", (1.10, 5.90), "2026-12-07 15:15:30", "2026-12-07 15:18:15", "inside", 7, "Tetap (sama dengan U02)"),
     ("U02", (2.20, 5.90), "2026-12-07 15:10:45", "2026-12-07 15:13:25", "inside", 6, "Antara A2-A3 (condong A3)"),
@@ -1518,14 +1516,6 @@ def compute_all() -> dict:
                 }
             )
 
-    # Pre-evaluation Day-2 T05_RELOC anchor (strictly pre-U01-U09, zero leakage)
-    sub_t05 = [r for r in rows_d2 if T05_DAY2_RELOC[0] <= r["received_at_wita"][:19] <= T05_DAY2_RELOC[1]]
-    t05_raw = {p: float(np.mean([float(r["rssi_dbm"]) for r in sub_t05 if int(r["antenna_port"]) == p])) for p in (1, 2, 3)}
-    d3d_t05_d2 = math.hypot(math.hypot(2.20 - 0.70, 4.80 - 3.30), DH_DAY2)
-
-    def reanchor_t05(n_by_p: dict[int, float]) -> dict[int, tuple[float, float]]:
-        return {p: (t05_raw[p] + 10.0 * n_by_p[p] * math.log10(d3d_t05_d2), n_by_p[p]) for p in (1, 2, 3)}
-
     # Uncensored clean physical subsets (A1 1.00-3.25 10-pt, A2 1.00-2.75 5-pt, A3 1.00-2.50 4-pt)
     def find_by_dstr(ant: str, dstr: str) -> dict:
         return next(r for r in combos_by_ant[ant] if r["distances_xy_str"] == dstr)
@@ -1541,24 +1531,18 @@ def compute_all() -> dict:
     p1_cb4, p2_cb4, p3_cb4 = selected_by_ant["A1"]["BEST_COMB_K4"], selected_by_ant["A2"]["BEST_COMB_K4"], selected_by_ant["A3"]["BEST_COMB_K4"]
     p1_cb3, p2_cb3, p3_cb3 = selected_by_ant["A1"]["BEST_COMB_K3"], selected_by_ant["A2"]["BEST_COMB_K3"], selected_by_ant["A3"]["BEST_COMB_K3"]
 
-    # Build 2D LLS_2D evaluation model registry
+    # Build 2D LLS_2D evaluation model registry (strictly direct calibrated / uniform models)
     model_registry: list[tuple[str, str, dict[int, tuple[float, float]]]] = [
         ("ALL_RAW", "LDPL Kalibrasi Penuh (A1 11-pt + A2 6-pt + A3 6-pt)", {1: (p1_all["rssi0_dbm"], p1_all["n_exp"]), 2: (p2_all["rssi0_dbm"], p2_all["n_exp"]), 3: (p3_all["rssi0_dbm"], p3_all["n_exp"])}),
         ("BEST_PREFIX_K4_DIRECT", "LDPL Fisik Berurutan k≥4 (Langsung)", {1: (p1_pf4["rssi0_dbm"], p1_pf4["n_exp"]), 2: (p2_pf4["rssi0_dbm"], p2_pf4["n_exp"]), 3: (p3_pf4["rssi0_dbm"], p3_pf4["n_exp"])}),
-        ("BEST_PREFIX_K4_T05H2", "LDPL Fisik Berurutan k≥4 (Re-Anchor T05 H2)", reanchor_t05({1: p1_pf4["n_exp"], 2: p2_pf4["n_exp"], 3: p3_pf4["n_exp"]})),
         ("BEST_PREFIX_K3_DIRECT", "LDPL Fisik Berurutan k≥3 (Langsung)", {1: (p1_pf3["rssi0_dbm"], p1_pf3["n_exp"]), 2: (p2_pf3["rssi0_dbm"], p2_pf3["n_exp"]), 3: (p3_pf3["rssi0_dbm"], p3_pf3["n_exp"])}),
-        ("BEST_PREFIX_K3_T05H2", "LDPL Fisik Berurutan k≥3 (Re-Anchor T05 H2)", reanchor_t05({1: p1_pf3["n_exp"], 2: p2_pf3["n_exp"], 3: p3_pf3["n_exp"]})),
         ("BEST_COMB_K4_DIRECT", "LDPL Kombinatorial 1D k≥4 (Langsung)", {1: (p1_cb4["rssi0_dbm"], p1_cb4["n_exp"]), 2: (p2_cb4["rssi0_dbm"], p2_cb4["n_exp"]), 3: (p3_cb4["rssi0_dbm"], p3_cb4["n_exp"])}),
-        ("BEST_COMB_K4_T05H2", "LDPL Kombinatorial 1D k≥4 (Re-Anchor T05 H2)", reanchor_t05({1: p1_cb4["n_exp"], 2: p2_cb4["n_exp"], 3: p3_cb4["n_exp"]})),
         ("BEST_COMB_K3_DIRECT", "LDPL Kombinatorial 1D k≥3 (Langsung)", {1: (p1_cb3["rssi0_dbm"], p1_cb3["n_exp"]), 2: (p2_cb3["rssi0_dbm"], p2_cb3["n_exp"]), 3: (p3_cb3["rssi0_dbm"], p3_cb3["n_exp"])}),
-        ("BEST_COMB_K3_T05H2", "LDPL Kombinatorial 1D k≥3 (Re-Anchor T05 H2)", reanchor_t05({1: p1_cb3["n_exp"], 2: p2_cb3["n_exp"], 3: p3_cb3["n_exp"]})),
-        ("UNCENS_CLEAN_T05H2", "LDPL Zona Bersih (A1 10-pt + A2 5-pt + A3 4-pt, T05 H2)", reanchor_t05({1: a1_10_unc["n_exp"], 2: a2_5_unc["n_exp"], 3: a3_4_near["n_exp"]})),
+        ("UNCENS_CLEAN_DIRECT", "LDPL Zona Bersih (A1 10-pt + A2 5-pt + A3 4-pt, Langsung)", {1: (a1_10_unc["rssi0_dbm"], a1_10_unc["n_exp"]), 2: (a2_5_unc["rssi0_dbm"], a2_5_unc["n_exp"]), 3: (a3_4_near["rssi0_dbm"], a3_4_near["n_exp"])}),
         ("A2CAL_6PT_RAW", "A2Cal Seragam Mentah (A2 6-pt Kalibrasi Penuh)", {p: (a2_6_all["rssi0_dbm"], a2_6_all["n_exp"]) for p in (1, 2, 3)}),
         ("A2CAL_5PT_RAW", "A2Cal Seragam Mentah (A2 5-pt Zona Bersih)", {p: (a2_5_unc["rssi0_dbm"], a2_5_unc["n_exp"]) for p in (1, 2, 3)}),
         ("FS_N2_UNIFORM", "Ruang Bebas 1-Arah (n = 2,0, Seragam RSSI₀ A2)", {p: (a2_6_all["rssi0_dbm"], 2.0) for p in (1, 2, 3)}),
-        ("FS_N2_T05H2", "Ruang Bebas 1-Arah (n = 2,0, Re-Anchor T05 H2)", reanchor_t05({1: 2.0, 2: 2.0, 3: 2.0})),
         ("FS_G4_UNIFORM", "Backscatter 2-Arah (γ = 4,0, Seragam RSSI₀ A2)", {p: (a2_6_all["rssi0_dbm"], 4.0) for p in (1, 2, 3)}),
-        ("FS_G4_T05H2", "Backscatter 2-Arah (γ = 4,0, Re-Anchor T05 H2)", reanchor_t05({1: 4.0, 2: 4.0, 3: 4.0})),
     ]
 
     # Pre-extract U01-U09 observations
@@ -1658,15 +1642,14 @@ def compute_all() -> dict:
                 row_d[f"{name}_err_m"] = f"{pm['err_m']:.4f}"
             csv04_rows.append(row_d)
 
-    # Sliding-window evaluation (2.5 s & 3.0 s) on key models (CSV 05)
+    # Sliding-window evaluation (2.5 s & 3.0 s) on key direct models (CSV 05)
     sw_keys = [
         "ALL_RAW",
         "BEST_PREFIX_K4_DIRECT",
-        "BEST_PREFIX_K4_T05H2",
-        "BEST_PREFIX_K3_T05H2",
-        "BEST_COMB_K4_T05H2",
-        "BEST_COMB_K3_T05H2",
-        "UNCENS_CLEAN_T05H2",
+        "BEST_PREFIX_K3_DIRECT",
+        "BEST_COMB_K4_DIRECT",
+        "BEST_COMB_K3_DIRECT",
+        "UNCENS_CLEAN_DIRECT",
         "A2CAL_6PT_RAW",
         "A2CAL_5PT_RAW",
         "FS_N2_UNIFORM",
@@ -1779,9 +1762,9 @@ def compute_all() -> dict:
                     row_sw[f"{name}_terkini_pct"] = f"{ps['terkini_pct']:.2f}"
                 csv05_rows.append(row_sw)
 
-    # Featured LDPL Terbaik model: zero-leakage 1D-optimal k>=4 combinatorial bundle (T05 H2 anchor)
-    # where all 3 antennas pass Bab III gates (n >= 1.10 & R^2_pt >= 0.85) with 0/27 clamping.
-    featured_key = "BEST_COMB_K4_T05H2"
+    # Featured LDPL Terbaik model: zero-leakage 1D-optimal k>=4 combinatorial bundle (direct 1D parameters)
+    # where all 3 antennas pass Bab III gates (n >= 1.10 & R^2_pt >= 0.85).
+    featured_key = "BEST_COMB_K4_DIRECT"
     featured_label = "LDPL Terbaik (4 Titik)"
 
     return {
