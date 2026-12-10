@@ -739,12 +739,10 @@ def plot_1d_ldpl_single_antenna(
                 )
                 r2_show = fit2d["r2_sample_on_raw"]
                 rmse_show = fit2d["rmse_sample_on_raw_db"]
-                box_hdr = f"LDPL Logaritmik TM20 (k = {len(dxy_sub)} titik; N = {fmt_int_id(fit2d['n_samples'])} sampel)"
             else:
                 fit2d = fit_raw_pooled_ldpl(dxy_sub, smp_sub)
                 r2_show = fit2d["r2_sample"]
                 rmse_show = fit2d["rmse_sample_db"]
-                box_hdr = f"LDPL Logaritmik RAW (N = {fmt_int_id(fit2d['n_samples'])} sampel mentah)"
 
             # Unclipped uniform horizontal-distance axis (0,0–3,5 m): dashed extrapolation (< d_min & > d_max up to 3,50 m)
             d_extrap_start = 0.15
@@ -801,21 +799,35 @@ def plot_1d_ldpl_single_antenna(
                 zorder=8,
             )
 
+            coef = 10.0 * fit2d["n_exp"]
+            sgn_str = f"- {fmt_id(abs(coef), 2)}" if coef >= 0 else f"+ {fmt_id(abs(coef), 2)}"
+            r0_tex = fmt_id(fit2d["rssi0"], 2).replace(",", "{,}")
+            sgn_tex = sgn_str.replace(",", "{,}")
+            n_tex = fmt_id(fit2d["n_exp"], 3).replace(",", "{,}")
+            r2_tex = fmt_id(r2_show, 3).replace(",", "{,}")
+            sig_tex = fmt_id(rmse_show, 2).replace(",", "{,}")
+            if mode == "TM20":
+                hdr_line = f"Titik TM20 ($k = {len(dxy_sub)}$)  |  $N = {fmt_int_id(fit2d['n_samples'])}$ sampel"
+            else:
+                hdr_line = f"Sampel mentah: $N = {fmt_int_id(fit2d['n_samples'])}$"
+
             eq_box = (
-                f"{box_hdr}\n"
-                f"RSSI(d) = {fmt_id(fit2d['rssi0'], 2)} − {fmt_id(10.0 * fit2d['n_exp'], 2)}·log₁₀(d)\n"
-                f"n = {fmt_id(fit2d['n_exp'], 3)}  |  R²(sampel) = {fmt_id(r2_show, 3)}  |  σ = {fmt_id(rmse_show, 2)} dB"
+                f"{hdr_line}\n"
+                rf"$\mathrm{{RSSI}}(d_{{xy}}) = {r0_tex} {sgn_tex}\,\log_{{10}}(d_{{xy}})$"
+                "\n"
+                rf"$n = {n_tex}$  |  $R^2_{{\mathrm{{smp}}}} = {r2_tex}$  |  $\sigma = {sig_tex}\ \mathrm{{dB}}$"
             )
             ax.text(
-                0.03,
-                0.035,
+                0.032,
+                0.038,
                 eq_box,
                 transform=ax.transAxes,
-                fontsize=7.2,
+                fontsize=7.4,
+                linespacing=1.42,
+                color=C_NAVY,
                 va="bottom",
                 ha="left",
-                family="DejaVu Sans",
-                bbox=dict(boxstyle="round,pad=0.35", facecolor="#ffffff", edgecolor="#94a3b8", alpha=0.95),
+                bbox=dict(boxstyle="round,pad=0.50", facecolor="#f8fafc", edgecolor=C_BORDER, linewidth=0.95, alpha=0.96),
                 zorder=9,
             )
             ax.set_title(panel_title, fontsize=9.8, pad=6)
@@ -827,7 +839,7 @@ def plot_1d_ldpl_single_antenna(
             ax.xaxis.set_major_locator(MultipleLocator(0.5))
             ax.xaxis.set_major_formatter(id_comma_formatter(1))
 
-            y_lo = min(float(np.min(all_y)), y_right_min) - 3.6
+            y_lo = min(float(np.min(all_y)), y_right_min) - 4.1
             y_hi = max(float(np.max(all_y)), float(y_extrap[0])) + 1.4
             y_span = y_hi - y_lo
             ax.set_ylim(y_lo, y_hi)
@@ -1101,28 +1113,35 @@ def plot_1d_raw_vs_tm20_comparison(
         rec_at = sel["ALL_TM20"]
         rec_br = sel["BEST_COMB_K4"]
         rec_bt = sel["BEST_COMB_K4_TM20"]
+        n_ar = fmt_id(rec_ar["n_exp"], 3).replace(",", "{,}")
+        n_at = fmt_id(rec_at["n_exp_tm20"], 3).replace(",", "{,}")
+        n_br = fmt_id(rec_br["n_exp"], 3).replace(",", "{,}")
+        n_bt = fmt_id(rec_bt["n_exp_tm20"], 3).replace(",", "{,}")
+        r2_br = fmt_id(rec_br["r2_sample"], 3).replace(",", "{,}")
+        r2_bt = fmt_id(rec_bt["r2_sample_tm20_on_raw"], 3).replace(",", "{,}")
         info_txt = (
-            f"3D-LDPL (d_3D): Penuh RAW n={fmt_id(rec_ar['n_exp'],3)} | Penuh TM20 n={fmt_id(rec_at['n_exp_tm20'],3)}\n"
-            f"Terbaik RAW n={fmt_id(rec_br['n_exp'],3)} (R²={fmt_id(rec_br['r2_sample'],3)}) | "
-            f"Terbaik TM20 n={fmt_id(rec_bt['n_exp_tm20'],3)} (R²={fmt_id(rec_bt['r2_sample_tm20_on_raw'],3)})"
+            rf"Penuh ($d_{{3\mathrm{{D}}}}$): RAW $n = {n_ar}$  |  TM20 $n = {n_at}$"
+            "\n"
+            rf"Terbaik ($d_{{3\mathrm{{D}}}}$): RAW $n = {n_br}$ ($R^2 = {r2_br}$)  |  TM20 $n = {n_bt}$ ($R^2 = {r2_bt}$)"
         )
         ax.text(
             0.03,
-            0.03,
+            0.032,
             info_txt,
             transform=ax.transAxes,
-            fontsize=6.55,
+            fontsize=6.7,
+            linespacing=1.40,
             va="bottom",
             ha="left",
             color=C_NAVY,
-            bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor=C_BORDER, alpha=0.95),
+            bbox=dict(boxstyle="round,pad=0.45", facecolor="#f8fafc", edgecolor=C_BORDER, linewidth=0.95, alpha=0.96),
             zorder=8,
         )
 
         ax.set_xlim(0.0, 3.68)
         ax.xaxis.set_major_locator(MultipleLocator(0.5))
         ax.xaxis.set_major_formatter(id_comma_formatter(1))
-        y_lo = min(float(np.min(all_y)), y_c_min) - 3.6
+        y_lo = min(float(np.min(all_y)), y_c_min) - 4.0
         y_hi = max(float(np.max(all_y)), y_c_max) + 1.2
         ax.set_ylim(y_lo, y_hi)
         ax.yaxis.set_major_locator(MultipleLocator(2 if (y_hi - y_lo) <= 16.5 else 4))
@@ -1280,9 +1299,10 @@ def plot_2d_summary_vector_maps(
             ha="right",
             va="bottom",
             fontsize=7.2,
+            linespacing=1.35,
             fontweight="bold",
             color=C_NAVY,
-            bbox=dict(boxstyle="round,pad=0.26", facecolor="white", edgecolor=col, linewidth=1.1, alpha=0.96),
+            bbox=dict(boxstyle="round,pad=0.38", facecolor="#f8fafc", edgecolor=col, linewidth=1.1, alpha=0.96),
             zorder=9,
         )
         ax.set_title(mtitle, fontsize=10.0, pad=8)
