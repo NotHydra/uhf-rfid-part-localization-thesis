@@ -841,13 +841,16 @@ def generate_charts(
         ax.plot(dg, y_p2, color="#d97706", lw=1.5, ls=":", label="Diagnostik Polinomial Deg-2", zorder=3)
         ax.plot(dg, y_p3, color="#dc2626", lw=1.4, ls="-.", label="Diagnostik Polinomial Deg-3", zorder=3)
 
+        gate_id = "LULUS" if rp["gate_pt_pass"] == "PASS" else "GAGAL"
+        p2_mono_id = "YA" if p2["monotonic_decay"] == "YES" else "TIDAK"
+        p3_mono_id = "YA" if p3["monotonic_decay"] == "YES" else "TIDAK"
         eq_box = (
             f"RAW_POOLED LDPL (N={rp['n_eval_samples']:,}):\n".replace(",", ".")
             + f"RSSI(d) = {fmt_id(rp['rssi0'], 2)} − {fmt_id(10.0 * rp['n_exp'], 2)}·log₁₀(d)\n"
             + f"n = {fmt_id(rp['n_exp'], 3)} | R²(smp) = {fmt_id(rp['r2_sample_raw'], 3)} | R²(titik) = {fmt_id(rp['r2_pt_rawmean'], 3)}\n"
-            + f"σ(smp) = {fmt_id(rp['rmse_sample_db'], 2)} dB | Syarat: {rp['gate_pt_pass']}\n"
-            + f"Poly Deg-2 R²(smp) = {fmt_id(p2['r2_sample_raw'], 3)} (Mono: {p2['monotonic_decay']})\n"
-            + f"Poly Deg-3 R²(smp) = {fmt_id(p3['r2_sample_raw'], 3)} (Mono: {p3['monotonic_decay']})"
+            + f"σ(smp) = {fmt_id(rp['rmse_sample_db'], 2)} dB | Syarat: {gate_id}\n"
+            + f"Poly Deg-2 R²(smp) = {fmt_id(p2['r2_sample_raw'], 3)} (Mono: {p2_mono_id})\n"
+            + f"Poly Deg-3 R²(smp) = {fmt_id(p3['r2_sample_raw'], 3)} (Mono: {p3_mono_id})"
         )
         ax.text(
             0.03,
@@ -864,6 +867,7 @@ def generate_charts(
         ax.set_title(panel_title, pad=6)
         ax.set_xlabel("Jarak Miring 3D, $d_{3\\mathrm{D}}$ (m)")
         ax.set_ylabel("RSSI (dBm)")
+        ax.xaxis.set_major_locator(MultipleLocator(0.5 if (float(d3d_pts[-1]) - float(d3d_pts[0])) >= 1.5 else 0.2))
         ax.xaxis.set_major_formatter(comma_axis(1))
         ax.yaxis.set_major_locator(MultipleLocator(2))
         ax.yaxis.set_major_formatter(comma_axis(0))
@@ -912,7 +916,7 @@ def generate_charts(
     b2 = ax1.bar(x_idx + w / 2 + 0.02, n_xy, width=w, color="#f59e0b", label="Uji Kewarasan 2D $d_{xy}$ (abaikan $\\Delta h$)")
     ax1.axhline(1.10, color="#dc2626", ls="--", lw=1.25, label="Ambang Syarat $n \\geq 1{,}10$", zorder=2)
 
-    lbl_bbox = dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.86)
+    lbl_bbox = dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.95)
     for rect, val, r2v in zip(b1, n_3d, r2_3d):
         cx = rect.get_x() + rect.get_width() / 2 - 0.04
         cy = val + 0.04
@@ -926,11 +930,11 @@ def generate_charts(
             color="#1e3a8a",
             fontweight="bold",
             bbox=lbl_bbox,
-            zorder=5,
+            zorder=6,
         )
     for rect, val, r2v in zip(b2, n_xy, r2_xy):
         cx = rect.get_x() + rect.get_width() / 2 + 0.06
-        cy = 1.15 if (0.98 <= val <= 1.12) else (val + 0.04)
+        cy = 1.18 if (0.95 <= val <= 1.13) else (val + 0.04)
         ax1.text(
             cx,
             cy,
@@ -940,12 +944,13 @@ def generate_charts(
             fontsize=6.5,
             color="#92400e",
             bbox=lbl_bbox,
-            zorder=5,
+            zorder=6,
         )
     ax1.set_xticks(x_idx)
     ax1.set_xticklabels(xlabels_all)
     ax1.set_xlim(x_idx[0] - 0.65, x_idx[-1] + 0.68)
     ax1.set_ylim(0, 2.28)
+    ax1.yaxis.set_major_locator(MultipleLocator(0.25))
     ax1.yaxis.set_major_formatter(comma_axis(2))
     ax1.set_ylabel("Eksponen Path Loss Empiris, $n_i$ (RAW_POOLED)")
     ax1.set_title("(A) Sensitivitas Geometri 1D: $d_{3\\mathrm{D}}$ (Kanonis) vs. $d_{xy}$ (2D)", pad=8)
@@ -953,7 +958,7 @@ def generate_charts(
 
     # Panel B: Equal-Dwell 60 s control across 4 methods on key scopes
     sids_eq = ["A1_11PT", "A1_10PT_UNCENS", "A2_6PT", "A2_5PT_UNCENS", "A3_4PT_NEAR"]
-    xlabels_eq = ["A1 11-pt\n(75–180 dtk)", "A1 10-pt\n(75–180 dtk)", "A2 6-pt\n(75–90 dtk)", "A2 5-pt\n(75–90 dtk)", "A3 4-pt\n(70–85 dtk)"]
+    xlabels_eq = ["A1 11-pt\n(70–180 dtk)", "A1 10-pt\n(70–180 dtk)", "A2 6-pt\n(75–90 dtk)", "A2 5-pt\n(75–90 dtk)", "A3 4-pt\n(70–85 dtk)"]
     xe = np.arange(len(sids_eq)) * 1.12
     we = 0.21
     m_specs = [
@@ -966,7 +971,7 @@ def generate_charts(
         vals = [fit_cache[(s, "d_3D")][mf]["n_exp"] for s in sids_eq]
         bars = ax2.bar(xe + (i - 1.5) * we, vals, width=we, color=col, label=lbl, zorder=3)
         for rect, val in zip(bars, vals):
-            cy = 1.15 if (0.98 <= val <= 1.10) else (val + 0.04)
+            cy = 1.17 if (0.95 <= val <= 1.12) else (val + 0.04)
             ax2.text(
                 rect.get_x() + rect.get_width() / 2,
                 cy,
@@ -975,13 +980,14 @@ def generate_charts(
                 va="bottom",
                 fontsize=6.8,
                 rotation=90,
-                bbox=dict(boxstyle="round,pad=0.06", facecolor="white", edgecolor="none", alpha=0.86),
-                zorder=5,
+                bbox=dict(boxstyle="round,pad=0.08", facecolor="white", edgecolor="none", alpha=0.95),
+                zorder=6,
             )
     ax2.axhline(1.10, color="#dc2626", ls="--", lw=1.25, label="Ambang Syarat $n \\geq 1{,}10$", zorder=2)
     ax2.set_xticks(xe)
     ax2.set_xticklabels(xlabels_eq)
-    ax2.set_ylim(0, 2.25)
+    ax2.set_ylim(0, 2.28)
+    ax2.yaxis.set_major_locator(MultipleLocator(0.25))
     ax2.yaxis.set_major_formatter(comma_axis(2))
     ax2.set_ylabel("Eksponen Path Loss Empiris, $n_i$ ($d_{3\\mathrm{D}}$)")
     ax2.set_title("(B) Kontrol Durasi Diam Seragam 60 dtk (Audit Bobot Sampel A1)", pad=8)
@@ -1005,7 +1011,7 @@ def generate_charts(
 
     map_specs = [
         ("PERANC_MIX", "TM20_OLS", "TM20", "(A) Baseline Awal: PERANC_MIX (TM20)\nLLS_2D"),
-        ("PERANC_ALL_RAW", "RAW_POOLED_OLS", "TM20", "(B) Nol Eksklusi: PERANC_ALL_RAW (RAW_POOLED)\nA3 6-pt Penuh -> LLS_2D"),
+        ("PERANC_ALL_RAW", "RAW_POOLED_OLS", "TM20", "(B) Nol Eksklusi: PERANC_ALL_RAW (RAW_POOLED)\nA3 6-pt Penuh → LLS_2D"),
         ("A2CAL_6PT_H1", "RAW_POOLED_OLS", "TM20", "(C) Raw LDPL 6-pt A2: A2CAL_6PT_H1\nRAW_POOLED + LLS_2D"),
     ]
     lookup10 = {(r["cal_setup"], r["cal_method"], r["inf_agg"]): r for r in csv10_rows}
@@ -1088,7 +1094,7 @@ def generate_charts(
                     arrowprops=dict(arrowstyle="->", color=col_z, lw=1.2, ls=":", alpha=0.85),
                     zorder=4,
                 )
-                out_of_view_notes.append(f"{name}:{fmt_id(ek, 1)}m")
+                out_of_view_notes.append(f"{name}: {fmt_id(ek, 1)} m")
 
         ax.set_xlim(vx_lo, vx_hi)
         ax.set_ylim(vy_lo, vy_hi)
@@ -1146,18 +1152,18 @@ def generate_charts(
 
     bar_series = [
         ("PERANC_MIX", "TM20_OLS", "TM20", "Baseline PERANC_MIX (TM20) — MAE 1,454 m", "#94a3b8"),
-        ("A2CAL_6PT_H1", "TM20_OLS", "TM20", "Baseline A2CAL_6PT (TM20) — MAE 1,288 m", "#64748b"),
-        ("A2CAL_6PT_H1", "RAW_POOLED_OLS", "TM20", "A2CAL_6PT (RAW_POOLED -> TM20) — MAE 1,256 m", "#2563eb"),
+        ("A2CAL_6PT_H1", "TM20_OLS", "TM20", "Baseline A2CAL_6PT_H1 (TM20) — MAE 1,288 m", "#64748b"),
+        ("A2CAL_6PT_H1", "RAW_POOLED_OLS", "TM20", "A2CAL_6PT_H1 (RAW_POOLED → TM20) — MAE 1,256 m", "#2563eb"),
         ("PERANC_UNCENS_T05H2", "RAW_POOLED_EQ60S_OLS", "RAW_MEAN", "PERANC_UNCENS_T05H2 (RAW_POOLED_EQ60S 100% Raw) — MAE 1,220 m", "#059669"),
     ]
-    bar_bbox = dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.88)
+    bar_bbox = dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.96)
     for i, (setup, cm, agg, lbl, col) in enumerate(bar_series):
         r = lookup10[(setup, cm, agg)]
         vals = [float(r[f"e_{p}"]) for p in pts]
         bars = ax_bar.bar(xb + (i - 1.5) * wb, vals, width=wb, color=col, label=lbl, zorder=3)
         for rect, val in zip(bars, vals):
             if i in (2, 3):
-                cy = 1.055 if (0.87 <= val <= 0.99) else (val + 0.045)
+                cy = 1.08 if (0.87 <= val <= 1.02) else (val + 0.045)
                 ax_bar.text(
                     rect.get_x() + rect.get_width() / 2,
                     cy,
@@ -1168,7 +1174,7 @@ def generate_charts(
                     fontweight="bold" if val < 1.0 else "normal",
                     color="#0f172a",
                     bbox=bar_bbox,
-                    zorder=5,
+                    zorder=6,
                 )
 
     ax_bar.axhline(1.0, color="#16a34a", ls="--", lw=1.35, label="Batas Sub-Meter ($e_k < 1{,}00$ m)", zorder=2)
@@ -1369,7 +1375,7 @@ def audit_markdown_reports(
         if token not in text:
             mismatches.append(f"[{doc}] missing {label}: expected `{token}`")
 
-    # 1D key checks in Report 06
+    # 1D comprehensive checks in Report 06 (all 6 scopes, d_3D & d_xy)
     for sid in ("A1_11PT", "A2_6PT", "A3_6PT_FULL", "A1_10PT_UNCENS", "A2_5PT_UNCENS", "A3_4PT_NEAR"):
         rp = fit_cache[(sid, "d_3D")]["RAW_POOLED_LDPL"]
         p2 = fit_cache[(sid, "d_3D")]["POLY_DEG2_RAW"]
@@ -1377,42 +1383,45 @@ def audit_markdown_reports(
         eq = fit_cache[(sid, "d_3D")]["RAW_POOLED_EQ60S_LDPL"]
         dxy = fit_cache[(sid, "d_xy")]["RAW_POOLED_LDPL"]
         require_token(text06, "reports/06", fmt_id(rp["n_exp"], 3), f"{sid} RAW_POOLED n")
+        require_token(text06, "reports/06", fmt_id(eq["n_exp"], 3), f"{sid} EQ60S n")
         require_token(text06, "reports/06", fmt_id(rp["r2_sample_raw"], 4), f"{sid} RAW_POOLED R2_sample")
+        require_token(text06, "reports/06", fmt_id(rp["r2_pt_rawmean"], 4), f"{sid} RAW_POOLED R2_pt")
+        require_token(text06, "reports/06", fmt_id(rp["rmse_sample_db"], 2), f"{sid} RAW_POOLED sigma")
         require_token(text06, "reports/06", fmt_id(p2["r2_sample_raw"], 4), f"{sid} POLY_DEG2 R2_sample")
         require_token(text06, "reports/06", fmt_id(p3["r2_sample_raw"], 4), f"{sid} POLY_DEG3 R2_sample")
         require_token(text06, "reports/06", fmt_id(dxy["n_exp"], 3), f"{sid} d_xy n")
-        if sid in ("A1_11PT", "A1_10PT_UNCENS", "A2_6PT", "A3_4PT_NEAR"):
-            require_token(text06, "reports/06", fmt_id(eq["n_exp"], 3), f"{sid} EQ60S n")
+        require_token(text06, "reports/06", fmt_id(dxy["r2_sample_raw"], 4), f"{sid} d_xy R2_sample")
 
-    # 2D settled LLS_2D checks
+    # 2D settled & sliding-window LLS_2D checks (all 16 Table 3 rows)
     l10 = {(r["cal_setup"], r["cal_method"], r["inf_agg"]): r for r in csv10_rows}
-    key_2d = [
+    l11 = {(r["cal_setup"], r["cal_method"], r["inf_agg"], r["win_sec"]): r for r in csv11_rows}
+    table3_keys = [
         ("PERANC_ALL_RAW", "TM20_OLS", "TM20"),
         ("PERANC_ALL_RAW", "RAW_POOLED_OLS", "TM20"),
         ("PERANC_ALL_RAW", "RAW_POOLED_OLS", "RAW_MEAN"),
+        ("PERANC_ALL_RAW", "RAW_POOLED_EQ60S_OLS", "TM20"),
         ("PERANC_MIX", "TM20_OLS", "TM20"),
         ("PERANC_MIX", "RAW_POOLED_OLS", "TM20"),
+        ("PERANC_MIX", "RAW_POOLED_EQ60S_OLS", "TM20"),
         ("A2CAL_6PT_H1", "TM20_OLS", "TM20"),
         ("A2CAL_6PT_H1", "RAW_POOLED_OLS", "TM20"),
         ("A2CAL_6PT_H1", "RAW_POOLED_EQ60S_OLS", "TM20"),
+        ("PERANC_UNCENS_T05H2", "TM20_OLS", "TM20"),
+        ("PERANC_UNCENS_T05H2", "RAW_MEAN_OLS", "TM20"),
         ("PERANC_UNCENS_T05H2", "RAW_MEAN_OLS", "RAW_MEAN"),
+        ("PERANC_UNCENS_T05H2", "RAW_POOLED_OLS", "TM20"),
+        ("PERANC_UNCENS_T05H2", "RAW_POOLED_EQ60S_OLS", "TM20"),
+        ("PERANC_UNCENS_T05H2", "RAW_POOLED_EQ60S_OLS", "RAW_MEAN"),
     ]
-    for k in key_2d:
-        r = l10[k]
-        require_token(text06, "reports/06", fmt_id(float(r["mae_m"]), 3), f"{k} MAE")
-        require_token(text06, "reports/06", fmt_id(float(r["rmse_m"]), 3), f"{k} RMSE")
-    require_token(text06, "reports/06", fmt_id(float(l10[("A2CAL_6PT_H1", "RAW_POOLED_OLS", "TM20")]["e_U05"]), 3), "A2CAL_6PT_H1 RAW_POOLED U05")
-
-    # 2D sliding window LLS_2D checks
-    l11 = {(r["cal_setup"], r["cal_method"], r["inf_agg"], r["win_sec"]): r for r in csv11_rows}
-    for k in [
-        ("PERANC_ALL_RAW", "RAW_POOLED_OLS", "TM20", "2.5"),
-        ("A2CAL_6PT_H1", "RAW_POOLED_OLS", "TM20", "2.5"),
-        ("PERANC_UNCENS_T05H2", "RAW_MEAN_OLS", "TM20", "2.5"),
-    ]:
-        r = l11[k]
-        require_token(text06, "reports/06", fmt_id(float(r["terkini_pct"]), 1) + "%", f"{k} TERKINI%")
-        require_token(text06, "reports/06", fmt_id(float(r["anom_pct"]), 1) + "%", f"{k} ANOM%")
+    for setup, cm, agg in table3_keys:
+        r10 = l10[(setup, cm, agg)]
+        r11 = l11[(setup, cm, agg, "2.5")]
+        require_token(text06, "reports/06", fmt_id(float(r10["mae_m"]), 3), f"{setup}/{cm}/{agg} MAE")
+        require_token(text06, "reports/06", fmt_id(float(r10["rmse_m"]), 3), f"{setup}/{cm}/{agg} RMSE")
+        require_token(text06, "reports/06", fmt_id(float(r10["max_err_m"]), 3), f"{setup}/{cm}/{agg} MAX")
+        require_token(text06, "reports/06", fmt_id(float(r10["e_U05"]), 3), f"{setup}/{cm}/{agg} U05")
+        require_token(text06, "reports/06", fmt_id(float(r11["terkini_pct"]), 1) + "%", f"{setup}/{cm}/{agg} TERKINI%")
+        require_token(text06, "reports/06", fmt_id(float(r11["anom_pct"]), 1) + "%", f"{setup}/{cm}/{agg} ANOM%")
 
     # README Subbab 6 check
     require_token(text_rm, "README.md", "06-pak-adi-raw-ldpl-lls-verification.md", "Subbab 6 link")
