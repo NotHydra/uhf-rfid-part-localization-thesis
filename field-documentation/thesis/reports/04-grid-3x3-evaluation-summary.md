@@ -10,8 +10,8 @@ Tabel berikut membandingkan performa seluruh model empiris hasil eksplorasi subs
 
 | Model 3D-LDPL + `LLS_2D` | Inferensi | `MAE` (`m`) | `RMSE` (`m`) | Maks $e_k$ (`m`) | `< 1,0 m` | *Clamp* | `MAE` Dalam / Tepi / Luar (`m`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **LDPL Nol-Eksklusi (`ALL_RAW`)** | `TM20` | `8,680` | `12,679` | `24,496` | `0/9` | `8/27` | `1,422 / 13,503 / 11,117` |
-| **LDPL Nol-Eksklusi (`ALL_RAW`)** | `RAW_MEAN` | `8,318` | `12,168` | `22,926` | `0/9` | `7/27` | `1,430 / 13,358 / 10,167` |
+| **LDPL Kalibrasi Penuh (`ALL_RAW`)** | `TM20` | `8,680` | `12,679` | `24,496` | `0/9` | `8/27` | `1,422 / 13,503 / 11,117` |
+| **LDPL Kalibrasi Penuh (`ALL_RAW`)** | `RAW_MEAN` | `8,318` | `12,168` | `22,926` | `0/9` | `7/27` | `1,430 / 13,358 / 10,167` |
 | **LDPL Terbaik (Kombinasi 4 Titik, Langsung)** | `TM20` | `1,397` | `1,455` | `2,087` | `2/9` | `3/27` | `1,415 / 1,380 / 1,396` |
 | **LDPL Terbaik (Kombinasi 4 Titik, `T05 H2`)** | `TM20` | **`1,210`** | **`1,306`** | `2,130` | **`3/9`** | **`0/27`** | **`1,177 / 0,999 / 1,454`** |
 | **LDPL Terbaik (Kombinasi 4 Titik, `T05 H2`)** | `RAW_MEAN` | `1,195` | `1,289` | `2,030` | **`3/9`** | **`0/27`** | `1,175 / 0,980 / 1,431` |
@@ -34,7 +34,7 @@ Evaluasi *sliding window* non-tumpang-tindih (**`600` *window* pada `2,5 dtk`** 
 
 | Model (`LLS_2D`) | Inferensi | `2,5 dtk` `TERKINI` | `2,5 dtk` `INSUFF` | `2,5 dtk` `ANOM` | `2,5 dtk` $s_{xy}$ (`m`) | `2,5 dtk` `MAE` (`m`) | `3,0 dtk` `TERKINI` / $s_{xy}$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **LDPL Nol-Eksklusi (`ALL_RAW`)** | `TM20` | `27,50%` | `15,50%` | `57,00%` | `0,420` | `1,471` | `28,31% / 0,428 m` |
+| **LDPL Kalibrasi Penuh (`ALL_RAW`)** | `TM20` | `27,50%` | `15,50%` | `57,00%` | `0,420` | `1,471` | `28,31% / 0,428 m` |
 | **LDPL Terbaik (Kombinasi 4 Titik, `T05 H2`)** | `TM20` | **`78,33%`** | `15,50%` | **`6,17%`** | **`0,148`** | **`1,150`** | **`79,52% / 0,162 m`** |
 | **LDPL Terbaik (Kombinasi 4 Titik, `T05 H2`)** | `RAW_MEAN` | `79,00%` | `15,50%` | `5,50%` | `0,160` | `1,154` | `80,52% / 0,171 m` |
 | **A2Cal Seragam Mentah (`A2 6-pt`)** | `TM20` | `71,50%` | `15,50%` | `13,00%` | **`0,097`** | `1,222` | `74,30% / 0,099 m` |
@@ -47,7 +47,7 @@ Evaluasi *sliding window* non-tumpang-tindih (**`600` *window* pada `2,5 dtk`** 
 
 ## 3. Sintesis Temuan Utama untuk Pembahasan Bab IV
 
-1. **Bukti Empiris Keunggulan Kalibrasi LDPL Terbaik vs. Nol Eksklusi**: Memaksakan `A3` `3,00–3,50 m` pada **`ALL_RAW`** menghancurkan lokalisasi 2D (`MAE = 8,680 m`, `Maks = 24,496 m`, `ANOMALOUS = 57,00%`). Sebaliknya, model **`LDPL Terbaik` (`Kombinasi 4 Titik`)** yang dipilih objektif dari kualitas 1D tanpa mengintip `U01–U09` menurunkan `MAE` hingga **`1,210 m`** (`3/9` titik sub-meter: `U05 = 0,241 m`, `U04 = 0,969 m`, `U02 = 0,971 m`) dengan **`0/27` *clamping*** serta ketersediaan **`78,33% TERKINI`** (`6,17% ANOMALOUS_GEOMETRY`).
+1. **Bukti Empiris Keunggulan Kalibrasi LDPL Terbaik vs. Kalibrasi Penuh**: Memaksakan `A3` `3,00–3,50 m` pada **`ALL_RAW`** menghancurkan lokalisasi 2D (`MAE = 8,680 m`, `Maks = 24,496 m`, `ANOMALOUS = 57,00%`). Sebaliknya, model **`LDPL Terbaik` (`Kombinasi 4 Titik`)** yang dipilih objektif dari kualitas 1D tanpa mengintip `U01–U09` menurunkan `MAE` hingga **`1,210 m`** (`3/9` titik sub-meter: `U05 = 0,241 m`, `U04 = 0,969 m`, `U02 = 0,971 m`) dengan **`0/27` *clamping*** serta ketersediaan **`78,33% TERKINI`** (`6,17% ANOMALOUS_GEOMETRY`).
 2. **Mengapa `n = 2,0` dan `γ = 4,0` Tampak Rendah di *Settled* Namun Gagal Secara Operasional**: Meskipun `Backscatter γ = 4,0` mencatat `MAE` statis `1,186 m`, peta vektor membuktikan seluruh `9` estimasinya kolaps ke sentroid `(2,20; 4,80)` akibat `10/27` (`37,0%`) *clamping* radius nol dan hanya mencapai `1/9` titik sub-meter (`U05`). Pada *window* waktu nyata `2,5 dtk`, **`γ = 4,0` ditolak `74,83%` oleh gerbang residual geometris (`TERKINI` hanya `9,67%`)** dan `n = 2,0` ditolak `23,00%` (`TERKINI = 61,50%`), sedangkan **LDPL Terbaik** mempertahankan **`0/27` *clamping*** dan **`78,33% TERKINI`**.
 3. **Kontribusi Terukur *Truncated Mean Filtering* (`TM20`) pada Tahap Inferensi**: Pada model unggulan `BEST_COMB_K4_T05H2`, penerapan `TM20` ($\alpha = 0{,}20$) pada *window* `2,5 dtk` menurunkan dispersi presisi rata-rata $s_{xy}$ sebesar **`-7,1%`** (`0,160 → 0,148 m`) dan menekan fluktuasi titik pusat `U05` sebesar **`-23,1%`** (`0,268 → 0,206 m`), seraya mempertahankan `win_MAE = 1,150 m` lebih tajam dibandingkan `RAW_MEAN` (`1,154 m`).
 

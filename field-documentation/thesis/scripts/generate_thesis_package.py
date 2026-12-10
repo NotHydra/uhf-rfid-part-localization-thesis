@@ -626,12 +626,12 @@ def plot_1d_ldpl_single_antenna(
     delta_h: float,
     selected: dict[str, dict],
 ) -> None:
-    """Plot 2-panel Chart-14/Media-2 pure raw-scatter logarithmic LDPL (Nol Eksklusi vs LDPL Terbaik)."""
+    """Plot 2-panel Chart-14/Media-2 pure raw-scatter logarithmic LDPL (Kalibrasi Penuh vs LDPL Terbaik)."""
     rec_all = selected["ALL_RAW"]
     rec_best = selected["BEST_COMB_K4"]
 
     panel_specs = [
-        (rec_all, f"{PORT_NAMES[ant_port]} — Nol Eksklusi ({rec_all['k_points']} Titik: {fmt_id(rec_all['d_xy_min_m'],2)}–{fmt_id(rec_all['d_xy_max_m'],2)} m)"),
+        (rec_all, f"{PORT_NAMES[ant_port]} — Kalibrasi Penuh ({rec_all['k_points']} Titik: {fmt_id(rec_all['d_xy_min_m'],2)}–{fmt_id(rec_all['d_xy_max_m'],2)} m)"),
         (rec_best, f"{PORT_NAMES[ant_port]} — LDPL Terbaik (Kombinasi {rec_best['k_points']} Titik: {rec_best['distances_xy_id']} m)"),
     ]
 
@@ -817,9 +817,9 @@ def plot_combination_landscape(
         ax.axvline(1.10, color="#64748b", lw=1.2, ls="--", zorder=3)
         ax.text(1.12, 0.03, "Batas n ≥ 1,10", fontsize=7.4, color="#475569", fontweight="bold", va="bottom", rotation=90)
 
-        # Highlight strictly the 2 chosen versions: Nol Eksklusi & LDPL Terbaik (Kombinasi 4 Titik)
+        # Highlight strictly the 2 chosen versions: Kalibrasi Penuh & LDPL Terbaik (Kombinasi 4 Titik)
         highlights = [
-            (sel["ALL_RAW"], C_ALL, "s", 74, "Nol Eksklusi"),
+            (sel["ALL_RAW"], C_ALL, "s", 74, "Kalibrasi Penuh"),
             (sel["BEST_COMB_K4"], C_BEST, "*", 165, "LDPL Terbaik (Kombinasi 4 Titik)"),
         ]
         for rec, col, mk, sz, lbl in highlights:
@@ -834,7 +834,7 @@ def plot_combination_landscape(
         ax.yaxis.set_major_formatter(id_comma_formatter(2))
 
     shared_handles = [
-        Line2D([0], [0], marker="s", color="w", markerfacecolor=C_ALL, markeredgecolor=C_NAVY, ms=7.5, label="Nol Eksklusi (Semua Titik Ukur)"),
+        Line2D([0], [0], marker="s", color="w", markerfacecolor=C_ALL, markeredgecolor=C_NAVY, ms=7.5, label="Kalibrasi Penuh (Semua Titik Ukur)"),
         Line2D([0], [0], marker="*", color="w", markerfacecolor=C_BEST, markeredgecolor=C_NAVY, ms=11.0, label="LDPL Terbaik (Kombinasi 4 Titik 1D)"),
     ]
     fig.legend(handles=shared_handles, loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=2, frameon=True, facecolor="white", fontsize=8.3)
@@ -870,8 +870,8 @@ def plot_1d_vs_freespace(
         x_right = np.linspace(max(d_xy_all), 3.50, 80) if max(d_xy_all) < 3.49 else None
         x_full = np.linspace(0.15, 3.50, 360)
 
-        # Empirical logarithmic curves on d_xy (Nol Eksklusi vs LDPL Terbaik)
-        ax.plot(x_hi, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_hi), color=C_ALL, lw=2.1, label=f"Nol Eksklusi (n={fmt_id(fit_all['n_exp'],2)})", zorder=5)
+        # Empirical logarithmic curves on d_xy (Kalibrasi Penuh vs LDPL Terbaik)
+        ax.plot(x_hi, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_hi), color=C_ALL, lw=2.1, label=f"Kalibrasi Penuh (n={fmt_id(fit_all['n_exp'],2)})", zorder=5)
         ax.plot(x_lo, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_lo), color=C_ALL, lw=1.5, ls="--", alpha=0.72, zorder=4)
         if x_right is not None:
             ax.plot(x_right, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_right), color=C_ALL, lw=1.5, ls="--", alpha=0.72, zorder=4)
@@ -1045,7 +1045,7 @@ def plot_2d_error_and_zone_comparison(
         ("A2CAL_6PT_RAW", "A2Cal Mentah", C_A2CAL),
         ("FS_N2_UNIFORM", "1-Arah (n=2,0)", C_N2),
         ("FS_G4_UNIFORM", "Backscatter (γ=4,0)", C_G4),
-        ("ALL_RAW", "Nol Eksklusi", C_ALL),
+        ("ALL_RAW", "Kalibrasi Penuh", C_ALL),
     ]
     w = 0.165
     y_cap = 3.2
@@ -1249,7 +1249,7 @@ def plot_single_point_2d_map(
     # 3. Four plotted models
     plotted_specs = [
         (featured_key, featured_label, C_BEST, "o", 74),
-        ("ALL_RAW", "LDPL Nol-Eksklusi", C_ALL, "s", 66),
+        ("ALL_RAW", "LDPL Kalibrasi Penuh", C_ALL, "s", 66),
         ("FS_N2_UNIFORM", "Ruang Bebas 1-Arah (n = 2,0)", C_N2, "^", 74),
         ("FS_G4_UNIFORM", "Backscatter 2-Arah (γ = 4,0)", C_G4, "D", 62),
     ]
@@ -1356,7 +1356,7 @@ def plot_single_point_2d_map(
     table_models = [
         (featured_key, "LDPL Terbaik (4 Titik)"),
         ("A2CAL_6PT_RAW", "A2Cal Mentah (6 Titik)"),
-        ("ALL_RAW", "LDPL Nol-Eksklusi"),
+        ("ALL_RAW", "LDPL Kalibrasi Penuh"),
         ("FS_N2_UNIFORM", "Ruang Bebas n = 2,0"),
         ("FS_G4_UNIFORM", "Backscatter γ = 4,0"),
     ]
@@ -1558,7 +1558,7 @@ def compute_all() -> dict:
 
     # Build 2D LLS_2D evaluation model registry
     model_registry: list[tuple[str, str, dict[int, tuple[float, float]]]] = [
-        ("ALL_RAW", "LDPL Nol-Eksklusi (A1 11-pt + A2 6-pt + A3 6-pt)", {1: (p1_all["rssi0_dbm"], p1_all["n_exp"]), 2: (p2_all["rssi0_dbm"], p2_all["n_exp"]), 3: (p3_all["rssi0_dbm"], p3_all["n_exp"])}),
+        ("ALL_RAW", "LDPL Kalibrasi Penuh (A1 11-pt + A2 6-pt + A3 6-pt)", {1: (p1_all["rssi0_dbm"], p1_all["n_exp"]), 2: (p2_all["rssi0_dbm"], p2_all["n_exp"]), 3: (p3_all["rssi0_dbm"], p3_all["n_exp"])}),
         ("BEST_PREFIX_K4_DIRECT", "LDPL Fisik Berurutan k≥4 (Langsung)", {1: (p1_pf4["rssi0_dbm"], p1_pf4["n_exp"]), 2: (p2_pf4["rssi0_dbm"], p2_pf4["n_exp"]), 3: (p3_pf4["rssi0_dbm"], p3_pf4["n_exp"])}),
         ("BEST_PREFIX_K4_T05H2", "LDPL Fisik Berurutan k≥4 (Re-Anchor T05 H2)", reanchor_t05({1: p1_pf4["n_exp"], 2: p2_pf4["n_exp"], 3: p3_pf4["n_exp"]})),
         ("BEST_PREFIX_K3_DIRECT", "LDPL Fisik Berurutan k≥3 (Langsung)", {1: (p1_pf3["rssi0_dbm"], p1_pf3["n_exp"]), 2: (p2_pf3["rssi0_dbm"], p2_pf3["n_exp"]), 3: (p3_pf3["rssi0_dbm"], p3_pf3["n_exp"])}),
@@ -1568,7 +1568,7 @@ def compute_all() -> dict:
         ("BEST_COMB_K3_DIRECT", "LDPL Kombinatorial 1D k≥3 (Langsung)", {1: (p1_cb3["rssi0_dbm"], p1_cb3["n_exp"]), 2: (p2_cb3["rssi0_dbm"], p2_cb3["n_exp"]), 3: (p3_cb3["rssi0_dbm"], p3_cb3["n_exp"])}),
         ("BEST_COMB_K3_T05H2", "LDPL Kombinatorial 1D k≥3 (Re-Anchor T05 H2)", reanchor_t05({1: p1_cb3["n_exp"], 2: p2_cb3["n_exp"], 3: p3_cb3["n_exp"]})),
         ("UNCENS_CLEAN_T05H2", "LDPL Zona Bersih (A1 10-pt + A2 5-pt + A3 4-pt, T05 H2)", reanchor_t05({1: a1_10_unc["n_exp"], 2: a2_5_unc["n_exp"], 3: a3_4_near["n_exp"]})),
-        ("A2CAL_6PT_RAW", "A2Cal Seragam Mentah (A2 6-pt Nol Eksklusi)", {p: (a2_6_all["rssi0_dbm"], a2_6_all["n_exp"]) for p in (1, 2, 3)}),
+        ("A2CAL_6PT_RAW", "A2Cal Seragam Mentah (A2 6-pt Kalibrasi Penuh)", {p: (a2_6_all["rssi0_dbm"], a2_6_all["n_exp"]) for p in (1, 2, 3)}),
         ("A2CAL_5PT_RAW", "A2Cal Seragam Mentah (A2 5-pt Zona Bersih)", {p: (a2_5_unc["rssi0_dbm"], a2_5_unc["n_exp"]) for p in (1, 2, 3)}),
         ("FS_N2_UNIFORM", "Ruang Bebas 1-Arah (n = 2,0, Seragam RSSI₀ A2)", {p: (a2_6_all["rssi0_dbm"], 2.0) for p in (1, 2, 3)}),
         ("FS_N2_T05H2", "Ruang Bebas 1-Arah (n = 2,0, Re-Anchor T05 H2)", reanchor_t05({1: 2.0, 2: 2.0, 3: 2.0})),
