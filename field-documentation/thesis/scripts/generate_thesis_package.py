@@ -3,14 +3,16 @@
 
 Strictly read-only on immutable Setup v2 datasets (campaigns/02-revised-v2/datasets/):
   - Zero Machine Learning, zero passive reference tags, zero data leakage (U01-U09 held out).
-  - Canonical 3D-LDPL (d_3D = sqrt(d_xy^2 + dh^2)) calibrated directly on valid raw RSSI samples
-    without calibration-stage preprocessing (RAW_POOLED_OLS), compliant with Secondary Advisor
-    Adi Mahmud Jaya Marindra's 9-10 Dec 2026 directives.
+  - Canonical 3D-LDPL (d_3D = sqrt(d_xy^2 + dh^2)) calibrated via both raw pooled samples
+    (RAW_POOLED_OLS) and Bab III Subbab 3.3.3 20% truncated-mean per-distance OLS (TM20_POINT_OLS).
   - Exhaustive 1D calibration-point subset combination search across all k >= 3 subsets
-    (A1: 1,981; A2: 42; A3: 42; total = 2,065 combinations), strictly ranked on 1D fit metrics.
+    (A1: 1,981; A2: 42; A3: 42; total = 2,065 combinations), strictly ranked on 1D fit metrics
+    independently for RAW_POOLED_OLS and TM20_POINT_OLS (Opsi A: n_i > 0, highest R^2_smp,
+    lowest sigma_smp on df >= 2, zero U01-U09 data leakage).
   - Strictly canonical closed-form LLS_2D trilateration (Jo & Kim, 2018) with geometric residual
     fallback sqrt(f(x,y)) > 2.50 m (Stefanoni et al., 2025) on the 3x3 grid (U01-U09),
-    including Free-Space 1-Way (n = 2.0) and 2-Way Backscatter (gamma = 4.0) baselines.
+    evaluating all 4 empirical models (ALL_RAW, BEST_COMB_K4_DIRECT, ALL_TM20, BEST_COMB_K4_TM20)
+    plus Free-Space 1-Way (n = 2.0) and 2-Way Backscatter (gamma = 4.0) baselines.
 
 Outputs under field-documentation/thesis/:
   - results/01_calibration_windows_summary.csv
@@ -19,8 +21,8 @@ Outputs under field-documentation/thesis/:
   - results/04_grid_u01_u09_2d_lls_settled.csv
   - results/05_grid_u01_u09_sliding_window.csv
   - charts/timelines/          (6 PNGs: A1-A3 cal + A1-A3 2D grid)
-  - charts/ldpl-1d/            (5 PNGs: A1-A3 curves + combinations + n=2/gamma=4)
-  - charts/grid-2d-summary/    (3 PNGs: vector map + error/zone + repeatability/fallback)
+  - charts/ldpl-1d/            (6 PNGs: A1-A3 curves + combinations + n=2/gamma=4 + RAW vs TM20)
+  - charts/grid-2d-summary/    (3 PNGs: 2x3 vector map + error/zone + repeatability/fallback)
   - charts/grid-2d-per-point/  (9 PNGs: U01-U09 unified per-point 2D maps)
 
 Dependencies: Python stdlib + numpy + matplotlib (zero pandas, zero scipy).
@@ -133,9 +135,10 @@ PORT_NAMES = {1: "Antena 1", 2: "Antena 2", 3: "Antena 3"}
 C_NAVY = "#0f172a"
 C_SLATE = "#475569"
 C_BORDER = "#cbd5e1"
-C_BEST = "#059669"      # Emerald: Best physically contiguous / featured LDPL
-C_COMB = "#0284c7"      # Sky blue: Combinatorial 1D best
-C_ALL = "#dc2626"       # Crimson: Zero-exclusion all-points LDPL
+C_BEST = "#059669"      # Emerald: Kalibrasi Terbaik (Tanpa Pre-Proc RAW)
+C_TM20_BEST = "#0284c7" # Sky blue: Kalibrasi Terbaik (Pre-Proc TM20)
+C_ALL = "#dc2626"       # Crimson: Kalibrasi Penuh (Tanpa Pre-Proc RAW)
+C_TM20_ALL = "#db2777"  # Rose/Magenta: Kalibrasi Penuh (Pre-Proc TM20)
 C_PREFIX = "#0d9488"    # Teal: Physically contiguous prefix LDPL
 C_N2 = "#d97706"        # Amber: Free-space 1-way n = 2.0
 C_G4 = "#7c3aed"        # Purple: Free-space 2-way backscatter gamma = 4.0
@@ -248,6 +251,45 @@ def fit_raw_pooled_ldpl(
     }
 
 
+def fit_tm20_point_ldpl(
+    d_vals: list[float],
+    samples_by_pt: list[np.ndarray],
+) -> dict[str, float]:
+    """Bab III Subbab 3.3.3 preprocessing OLS: 20% truncated mean per distance point, then OLS over k points."""
+    x_pts = np.log10(np.asarray(d_vals, dtype=float))
+    y_tm = np.asarray([truncated_mean(arr, 0.20) for arr in samples_by_pt], dtype=float)
+    x_all = np.concatenate([np.full(len(arr), xp, dtype=float) for xp, arr in zip(x_pts, samples_by_pt)])
+    y_all = np.concatenate(samples_by_pt)
+
+    slope, intercept = np.polyfit(x_pts, y_tm, 1)
+    n_exp = float(-slope / 10.0)
+    rssi0 = float(intercept)
+
+    yhat_pts = rssi0 - 10.0 * n_exp * x_pts
+    ss_res_pt = float(np.sum((y_tm - yhat_pts) ** 2))
+    ss_tot_pt = float(np.sum((y_tm - np.mean(y_tm)) ** 2))
+    r2_pt = 1.0 - ss_res_pt / ss_tot_pt if ss_tot_pt > 0 else 0.0
+    rmse_pt = math.sqrt(ss_res_pt / max(1, len(y_tm) - 2))
+
+    yhat_all = rssi0 - 10.0 * n_exp * x_all
+    ss_res_all = float(np.sum((y_all - yhat_all) ** 2))
+    ss_tot_all = float(np.sum((y_all - np.mean(y_all)) ** 2))
+    r2_smp_raw = 1.0 - ss_res_all / ss_tot_all if ss_tot_all > 0 else 0.0
+    rmse_smp_raw = math.sqrt(ss_res_all / max(1, len(y_all) - 2))
+
+    strictly_mono_tm = all(y_tm[i + 1] <= y_tm[i] for i in range(len(y_tm) - 1))
+    return {
+        "n_samples": int(len(y_all)),
+        "rssi0": rssi0,
+        "n_exp": n_exp,
+        "r2_point_tm20": r2_pt,
+        "rmse_point_tm20_db": rmse_pt,
+        "r2_sample_on_raw": r2_smp_raw,
+        "rmse_sample_on_raw_db": rmse_smp_raw,
+        "strictly_monotonic_tm20": strictly_mono_tm,
+    }
+
+
 def invert_3d_ldpl(rssi: float, rssi0: float, n_exp: float, delta_h: float = DH_DAY2) -> tuple[float, float, bool]:
     d3d = 10.0 ** ((rssi0 - rssi) / (10.0 * n_exp))
     clamped = d3d < delta_h
@@ -296,7 +338,7 @@ def run_combination_search_for_antenna(
     samples_all: list[np.ndarray],
     delta_h: float,
 ) -> tuple[list[dict], dict[str, dict]]:
-    """Exhaustive raw-pooled 3D-LDPL search over all k >= 3 combinations."""
+    """Exhaustive 3D-LDPL search over all k >= 3 combinations for both RAW_POOLED_OLS and TM20_POINT_OLS."""
     m = len(d_xy_all)
     d_3d_all = [math.hypot(d, delta_h) for d in d_xy_all]
 
@@ -307,6 +349,7 @@ def run_combination_search_for_antenna(
             d3d_sub = [d_3d_all[i] for i in idxs]
             smp_sub = [samples_all[i] for i in idxs]
             fit = fit_raw_pooled_ldpl(d3d_sub, smp_sub)
+            fit_tm = fit_tm20_point_ldpl(d3d_sub, smp_sub)
 
             is_all = k == m
             is_contig = all(idxs[j + 1] == idxs[j] + 1 for j in range(k - 1))
@@ -314,6 +357,7 @@ def run_combination_search_for_antenna(
             span = dxy_sub[-1] - dxy_sub[0]
 
             pos_decay = fit["n_exp"] > 0.0
+            pos_decay_tm = fit_tm["n_exp"] > 0.0
 
             records.append(
                 {
@@ -338,7 +382,16 @@ def run_combination_search_for_antenna(
                     "rmse_point_mean_db": fit["rmse_point_mean_db"],
                     "positive_decay": pos_decay,
                     "strictly_monotonic_means": fit["strictly_monotonic"],
+                    "rssi0_tm20_dbm": fit_tm["rssi0"],
+                    "n_exp_tm20": fit_tm["n_exp"],
+                    "r2_point_tm20": fit_tm["r2_point_tm20"],
+                    "rmse_point_tm20_db": fit_tm["rmse_point_tm20_db"],
+                    "r2_sample_tm20_on_raw": fit_tm["r2_sample_on_raw"],
+                    "rmse_sample_tm20_on_raw_db": fit_tm["rmse_sample_on_raw_db"],
+                    "positive_decay_tm20": pos_decay_tm,
+                    "strictly_monotonic_tm20": fit_tm["strictly_monotonic_tm20"],
                     "selection_tags": [],
+                    "selection_tags_tm20": [],
                 }
             )
 
@@ -353,32 +406,43 @@ def run_combination_search_for_antenna(
             -round(r["rmse_sample_db"], 6),
         )
 
-    # Sort all records by 1D rank descending to assign rank_1d_all
+    def rank_key_tm20(r: dict) -> tuple:
+        # Option A: Identical Gold Open Access 1D zero-leakage criterion evaluated on raw sample residuals
+        return (
+            1 if r["positive_decay_tm20"] else 0,
+            round(r["r2_sample_tm20_on_raw"], 6),
+            -round(r["rmse_sample_tm20_on_raw_db"], 6),
+        )
+
+    # Sort all records by TM20 rank descending first to assign rank_1d_tm20 cleanly
+    records_tm_sorted = sorted(records, key=rank_key_tm20, reverse=True)
+    for rank_idx, rec in enumerate(records_tm_sorted, 1):
+        rec["rank_1d_tm20"] = rank_idx
+
+    # Sort all records by RAW 1D rank descending to assign rank_1d_all
     records.sort(key=rank_key_1d, reverse=True)
     for rank_idx, rec in enumerate(records, 1):
         rec["rank_1d_all"] = rank_idx
 
-    # Select canonical zero-leakage representatives
+    # Select canonical zero-leakage representatives (RAW_POOLED_OLS & TM20_POINT_OLS)
     all_raw = next(r for r in records if r["is_all_points"])
 
-    # Contiguous physical prefix starting at 1.00 m (anti-cherry-picking)
     prefix_k4 = [r for r in records if r["is_prefix_from_1m"] and r["k_points"] >= 4]
     prefix_k3 = [r for r in records if r["is_prefix_from_1m"] and r["k_points"] >= 3]
     best_prefix_k4 = max(prefix_k4, key=rank_key_1d)
     best_prefix_k3 = max(prefix_k3, key=rank_key_1d)
 
-    # Any contiguous subrange (even not starting at 1.00 m) with df = k - 2 >= 2
     contig_k4 = [r for r in records if r["is_contiguous"] and r["k_points"] - 2 >= 2]
     best_contig_k4 = max(contig_k4, key=rank_key_1d)
 
-    # Unrestricted combinatorial best (df >= 2 and all evaluated subsets)
     comb_k4 = [r for r in records if r["k_points"] - 2 >= 2]
     best_comb_k4 = max(comb_k4, key=rank_key_1d)
     best_comb_k3 = records[0]  # #1 overall across k >= 3
 
-    # Also tag the established uncensored/clean physical prefix for continuity check:
-    # A1: 1.00-3.25 (10 pt), A2: 1.00-2.75 (5 pt), A3: 1.00-2.50 (4 pt)
-    selected = {
+    best_comb_k4_tm20 = max(comb_k4, key=rank_key_tm20)
+    best_comb_k3_tm20 = records_tm_sorted[0]
+
+    selected_raw_tags = {
         "ALL_RAW": all_raw,
         "BEST_PREFIX_1M_K4": best_prefix_k4,
         "BEST_PREFIX_1M_K3": best_prefix_k3,
@@ -386,9 +450,18 @@ def run_combination_search_for_antenna(
         "BEST_COMB_K4": best_comb_k4,
         "BEST_COMB_K3": best_comb_k3,
     }
-    for tag, rec in selected.items():
+    for tag, rec in selected_raw_tags.items():
         rec["selection_tags"].append(tag)
 
+    selected_tm20_tags = {
+        "ALL_TM20": all_raw,
+        "BEST_COMB_K4_TM20": best_comb_k4_tm20,
+        "BEST_COMB_K3_TM20": best_comb_k3_tm20,
+    }
+    for tag, rec in selected_tm20_tags.items():
+        rec["selection_tags_tm20"].append(tag)
+
+    selected = {**selected_raw_tags, **selected_tm20_tags}
     return records, selected
 
 
@@ -610,138 +683,169 @@ def plot_1d_ldpl_single_antenna(
     delta_h: float,
     selected: dict[str, dict],
 ) -> None:
-    """Plot 2-panel Chart-14/Media-2 pure raw-scatter logarithmic LDPL (Kalibrasi Penuh vs LDPL Terbaik)."""
-    rec_all = selected["ALL_RAW"]
-    rec_best = selected["BEST_COMB_K4"]
-
-    panel_specs = [
-        (rec_all, "Kalibrasi Penuh"),
-        (rec_best, "Kalibrasi Terbaik (4 Titik)"),
+    """Plot 2x2 per-antenna 1D logarithmic LDPL (Kalibrasi Penuh & Terbaik for RAW & TM20)."""
+    panel_grid = [
+        [
+            ("RAW", selected["ALL_RAW"], "Kalibrasi Penuh (RAW)"),
+            ("RAW", selected["BEST_COMB_K4"], "Kalibrasi Terbaik (RAW, 4 Titik)"),
+        ],
+        [
+            ("TM20", selected["ALL_TM20"], "Kalibrasi Penuh (TM20)"),
+            ("TM20", selected["BEST_COMB_K4_TM20"], "Kalibrasi Terbaik (TM20, 4 Titik)"),
+        ],
     ]
 
-    fig, axes = plt.subplots(1, 2, figsize=(11.8, 5.15))
+    fig, axes = plt.subplots(2, 2, figsize=(12.2, 8.9))
     rng = np.random.default_rng(42 + ant_port)
 
-    for ax, (rec, panel_title) in zip(axes, panel_specs):
-        idxs = rec["indices"]
-        dxy_sub = [d_xy_all[i] for i in idxs]
-        smp_sub = [samples_all[i] for i in idxs]
-        fit2d = fit_raw_pooled_ldpl(dxy_sub, smp_sub)
+    for r_idx in range(2):
+        for c_idx in range(2):
+            ax = axes[r_idx, c_idx]
+            mode, rec, panel_title = panel_grid[r_idx][c_idx]
+            idxs = rec["indices"]
+            dxy_sub = [d_xy_all[i] for i in idxs]
+            smp_sub = [samples_all[i] for i in idxs]
 
-        all_x = np.concatenate([np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(dxy_sub, smp_sub)])
-        all_y = np.concatenate(smp_sub)
+            all_x = np.concatenate(
+                [np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(dxy_sub, smp_sub)]
+            )
+            all_y = np.concatenate(smp_sub)
 
-        ax.scatter(
-            all_x,
-            all_y,
-            s=10,
-            alpha=0.22,
-            color="#2563eb",
-            edgecolors="none",
-            rasterized=True,
-            label="Sampel RSSI Mentah",
-            zorder=2,
-        )
+            ax.scatter(
+                all_x,
+                all_y,
+                s=9,
+                alpha=0.22 if mode == "RAW" else 0.14,
+                color="#2563eb",
+                edgecolors="none",
+                rasterized=True,
+                label="Sampel RSSI Mentah",
+                zorder=2,
+            )
 
-        # Unclipped uniform horizontal-distance axis (0,0–3,5 m): dashed extrapolation (< d_min & > d_max up to 3,50 m)
-        d_extrap_start = 0.15
-        d_axis_max = 3.50
-        dg_extrap = np.linspace(d_extrap_start, float(dxy_sub[0]), 160)
-        y_extrap = fit2d["rssi0"] - 10.0 * fit2d["n_exp"] * np.log10(dg_extrap)
-        ax.plot(
-            dg_extrap,
-            y_extrap,
-            color="#dc2626",
-            lw=2.1,
-            ls="--",
-            alpha=0.88,
-            label="Ekstrapolasi Kurva LDPL",
-            zorder=3,
-        )
+            if mode == "TM20":
+                fit2d = fit_tm20_point_ldpl(dxy_sub, smp_sub)
+                tm_pts = [truncated_mean(arr, 0.20) for arr in smp_sub]
+                ax.scatter(
+                    dxy_sub,
+                    tm_pts,
+                    s=34,
+                    facecolor="#ffffff",
+                    edgecolor=C_NAVY,
+                    linewidth=1.35,
+                    marker="o",
+                    label="Titik TM20 (α = 0,20)",
+                    zorder=7,
+                )
+                r2_show = fit2d["r2_sample_on_raw"]
+                rmse_show = fit2d["rmse_sample_on_raw_db"]
+                box_hdr = f"LDPL Logaritmik TM20 (k = {len(dxy_sub)} titik; N = {fmt_int_id(fit2d['n_samples'])} sampel)"
+            else:
+                fit2d = fit_raw_pooled_ldpl(dxy_sub, smp_sub)
+                r2_show = fit2d["r2_sample"]
+                rmse_show = fit2d["rmse_sample_db"]
+                box_hdr = f"LDPL Logaritmik RAW (N = {fmt_int_id(fit2d['n_samples'])} sampel mentah)"
 
-        dg_meas = np.linspace(float(dxy_sub[0]), float(dxy_sub[-1]), 180)
-        y_meas = fit2d["rssi0"] - 10.0 * fit2d["n_exp"] * np.log10(dg_meas)
-        ax.plot(
-            dg_meas,
-            y_meas,
-            color="#dc2626",
-            lw=2.6,
-            label="Kurva LDPL (Terukur)",
-            zorder=4,
-        )
-
-        y_right_min = float(np.min(y_meas))
-        if float(dxy_sub[-1]) < d_axis_max - 1e-6:
-            dg_right = np.linspace(float(dxy_sub[-1]), d_axis_max, 140)
-            y_right = fit2d["rssi0"] - 10.0 * fit2d["n_exp"] * np.log10(dg_right)
-            y_right_min = min(y_right_min, float(np.min(y_right)))
+            # Unclipped uniform horizontal-distance axis (0,0–3,5 m): dashed extrapolation (< d_min & > d_max up to 3,50 m)
+            d_extrap_start = 0.15
+            d_axis_max = 3.50
+            dg_extrap = np.linspace(d_extrap_start, float(dxy_sub[0]), 160)
+            y_extrap = fit2d["rssi0"] - 10.0 * fit2d["n_exp"] * np.log10(dg_extrap)
             ax.plot(
-                dg_right,
-                y_right,
+                dg_extrap,
+                y_extrap,
                 color="#dc2626",
                 lw=2.1,
                 ls="--",
                 alpha=0.88,
+                label="Ekstrapolasi Kurva LDPL",
                 zorder=3,
             )
 
-        ax.axvline(1.0, color="#64748b", ls=":", lw=1.0, alpha=0.65, zorder=1)
-        ax.scatter(
-            [1.0],
-            [fit2d["rssi0"]],
-            marker="D",
-            s=32,
-            facecolor="#ffffff",
-            edgecolor="#dc2626",
-            linewidth=1.5,
-            label="Titik Referensi $d_0 = 1{,}00$ m",
-            zorder=5,
-        )
+            dg_meas = np.linspace(float(dxy_sub[0]), float(dxy_sub[-1]), 180)
+            y_meas = fit2d["rssi0"] - 10.0 * fit2d["n_exp"] * np.log10(dg_meas)
+            ax.plot(
+                dg_meas,
+                y_meas,
+                color="#dc2626",
+                lw=2.6,
+                label="Kurva LDPL (Terukur)",
+                zorder=4,
+            )
 
-        n_smp_id = fmt_int_id(fit2d["n_samples"])
-        eq_box = (
-            f"LDPL Logaritmik (N = {n_smp_id} sampel mentah)\n"
-            f"RSSI(d) = {fmt_id(fit2d['rssi0'], 2)} − {fmt_id(10.0 * fit2d['n_exp'], 2)}·log₁₀(d)\n"
-            f"n = {fmt_id(fit2d['n_exp'], 3)}  |  R²(sampel) = {fmt_id(fit2d['r2_sample'], 3)}  |  σ = {fmt_id(fit2d['rmse_sample_db'], 2)} dB"
-        )
-        ax.text(
-            0.03,
-            0.035,
-            eq_box,
-            transform=ax.transAxes,
-            fontsize=7.3,
-            va="bottom",
-            ha="left",
-            family="DejaVu Sans",
-            bbox=dict(boxstyle="round,pad=0.36", facecolor="#ffffff", edgecolor="#94a3b8", alpha=0.95),
-            zorder=6,
-        )
-        ax.set_title(panel_title, fontsize=9.6, pad=6)
-        ax.set_xlabel("Jarak dari Dasar Stand Antena, $d_{xy}$ (m)")
-        ax.set_ylabel("RSSI (dBm)")
-        ax.set_xlim(0.0, 3.68)
-        ax.xaxis.set_major_locator(MultipleLocator(0.5))
-        ax.xaxis.set_major_formatter(id_comma_formatter(1))
+            y_right_min = float(np.min(y_meas))
+            if float(dxy_sub[-1]) < d_axis_max - 1e-6:
+                dg_right = np.linspace(float(dxy_sub[-1]), d_axis_max, 140)
+                y_right = fit2d["rssi0"] - 10.0 * fit2d["n_exp"] * np.log10(dg_right)
+                y_right_min = min(y_right_min, float(np.min(y_right)))
+                ax.plot(
+                    dg_right,
+                    y_right,
+                    color="#dc2626",
+                    lw=2.1,
+                    ls="--",
+                    alpha=0.88,
+                    zorder=3,
+                )
 
-        y_lo = min(float(np.min(all_y)), y_right_min) - 3.3
-        y_hi = max(float(np.max(all_y)), float(y_extrap[0])) + 1.4
-        y_span = y_hi - y_lo
-        ax.set_ylim(y_lo, y_hi)
-        ax.yaxis.set_major_locator(MultipleLocator(2 if y_span <= 16.5 else 4))
-        ax.yaxis.set_major_formatter(id_comma_formatter(0))
+            ax.axvline(1.0, color="#64748b", ls=":", lw=1.0, alpha=0.65, zorder=1)
+            ax.scatter(
+                [1.0],
+                [fit2d["rssi0"]],
+                marker="D",
+                s=68,
+                facecolor="none",
+                edgecolor="#dc2626",
+                linewidth=1.6,
+                label="Titik Referensi $d_0 = 1{,}00$ m",
+                zorder=8,
+            )
 
-    handles, labels = axes[0].get_legend_handles_labels()
+            eq_box = (
+                f"{box_hdr}\n"
+                f"RSSI(d) = {fmt_id(fit2d['rssi0'], 2)} − {fmt_id(10.0 * fit2d['n_exp'], 2)}·log₁₀(d)\n"
+                f"n = {fmt_id(fit2d['n_exp'], 3)}  |  R²(sampel) = {fmt_id(r2_show, 3)}  |  σ = {fmt_id(rmse_show, 2)} dB"
+            )
+            ax.text(
+                0.03,
+                0.035,
+                eq_box,
+                transform=ax.transAxes,
+                fontsize=7.2,
+                va="bottom",
+                ha="left",
+                family="DejaVu Sans",
+                bbox=dict(boxstyle="round,pad=0.35", facecolor="#ffffff", edgecolor="#94a3b8", alpha=0.95),
+                zorder=9,
+            )
+            ax.set_title(panel_title, fontsize=9.8, pad=6)
+            if r_idx == 1:
+                ax.set_xlabel("Jarak dari Dasar Stand Antena, $d_{xy}$ (m)")
+            if c_idx == 0:
+                ax.set_ylabel("RSSI (dBm)")
+            ax.set_xlim(0.0, 3.68)
+            ax.xaxis.set_major_locator(MultipleLocator(0.5))
+            ax.xaxis.set_major_formatter(id_comma_formatter(1))
+
+            y_lo = min(float(np.min(all_y)), y_right_min) - 3.6
+            y_hi = max(float(np.max(all_y)), float(y_extrap[0])) + 1.4
+            y_span = y_hi - y_lo
+            ax.set_ylim(y_lo, y_hi)
+            ax.yaxis.set_major_locator(MultipleLocator(2 if y_span <= 16.5 else 4))
+            ax.yaxis.set_major_formatter(id_comma_formatter(0))
+
+    handles, labels = axes[1, 0].get_legend_handles_labels()
     fig.legend(
         handles,
         labels,
         loc="upper center",
-        bbox_to_anchor=(0.5, 0.945),
-        ncol=2,
+        bbox_to_anchor=(0.5, 0.953),
+        ncol=3,
         frameon=True,
         facecolor="#f8fafc",
         edgecolor="#cbd5e1",
-        fontsize=8.1,
-        markerscale=1.25,
+        fontsize=8.0,
+        markerscale=1.05,
     )
     fig.suptitle(
         f"Kurva Kalibrasi LDPL {PORT_NAMES[ant_port]}",
@@ -749,7 +853,7 @@ def plot_1d_ldpl_single_antenna(
         fontweight="bold",
         y=0.988,
     )
-    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.875))
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.878))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
     plt.close(fig)
@@ -760,56 +864,65 @@ def plot_combination_landscape(
     combos_by_ant: dict[str, list[dict]],
     selected_by_ant: dict[str, dict[str, dict]],
 ) -> None:
-    """3-panel exhaustive combination search landscape (n_i vs R^2_smp colored by k)."""
-    fig, axes = plt.subplots(1, 3, figsize=(14.0, 4.7))
+    """2x3 exhaustive combination search landscape (RAW top, TM20 bottom)."""
+    fig, axes = plt.subplots(2, 3, figsize=(14.4, 8.4))
     ant_list = [("A1", "Antena 1"), ("A2", "Antena 2"), ("A3", "Antena 3")]
 
-    for ax, (ant, title) in zip(axes, ant_list):
-        recs = combos_by_ant[ant]
-        sel = selected_by_ant[ant]
-        xs = np.asarray([r["n_exp"] for r in recs])
-        ys = np.asarray([r["r2_sample"] for r in recs])
-        ks = np.asarray([r["k_points"] for r in recs])
+    row_specs = [
+        ("RAW", "n_exp", "r2_sample", "ALL_RAW", C_ALL, "BEST_COMB_K4", C_BEST),
+        ("TM20", "n_exp_tm20", "r2_sample_tm20_on_raw", "ALL_TM20", C_TM20_ALL, "BEST_COMB_K4_TM20", C_TM20_BEST),
+    ]
 
-        sc = ax.scatter(
-            xs,
-            ys,
-            c=ks,
-            cmap="viridis",
-            s=14 if ant == "A1" else 34,
-            alpha=0.45 if ant == "A1" else 0.72,
-            edgecolors="none",
-            rasterized=(ant == "A1"),
-            zorder=2,
-        )
-        cbar = fig.colorbar(sc, ax=ax, pad=0.02, aspect=24)
-        cbar.set_label("Jumlah Titik (k)", fontsize=8.0)
-        cbar.set_ticks(list(range(3, 12, 2)) if ant == "A1" else [3, 4, 5, 6])
-        cbar.ax.tick_params(labelsize=7.5)
+    for r_idx, (mode, x_key, y_key, all_tag, c_all, best_tag, c_best) in enumerate(row_specs):
+        for c_idx, (ant, title) in enumerate(ant_list):
+            ax = axes[r_idx, c_idx]
+            recs = combos_by_ant[ant]
+            sel = selected_by_ant[ant]
+            xs = np.asarray([r[x_key] for r in recs])
+            ys = np.asarray([r[y_key] for r in recs])
+            ks = np.asarray([r["k_points"] for r in recs])
 
-        # Highlight strictly the 2 chosen versions: Kalibrasi Penuh & Kalibrasi Terbaik (Kombinasi 4 Titik)
-        highlights = [
-            (sel["ALL_RAW"], C_ALL, "s", 74, "Kalibrasi Penuh"),
-            (sel["BEST_COMB_K4"], C_BEST, "*", 165, "Kalibrasi Terbaik (Kombinasi 4 Titik)"),
-        ]
-        for rec, col, mk, sz, lbl in highlights:
-            ax.scatter([rec["n_exp"]], [rec["r2_sample"]], color=col, marker=mk, s=sz, edgecolor=C_NAVY, linewidth=0.9, zorder=6)
+            sc = ax.scatter(
+                xs,
+                ys,
+                c=ks,
+                cmap="viridis",
+                s=14 if ant == "A1" else 34,
+                alpha=0.45 if ant == "A1" else 0.72,
+                edgecolors="none",
+                rasterized=(ant == "A1"),
+                zorder=2,
+            )
+            cbar = fig.colorbar(sc, ax=ax, pad=0.02, aspect=24)
+            cbar.set_label("Jumlah Titik (k)", fontsize=8.0)
+            cbar.set_ticks(list(range(3, 12, 2)) if ant == "A1" else [3, 4, 5, 6])
+            cbar.ax.tick_params(labelsize=7.5)
 
-        ax.set_title(title, fontsize=9.8, pad=8)
-        ax.set_xlabel("Eksponen Path Loss Empiris, nᵢ")
-        if ant == "A1":
-            ax.set_ylabel(r"Koefisien Determinasi Sampel Mentah, $R^2_{\mathrm{smp}}$")
-        ax.set_ylim(-0.02, 1.02)
-        ax.xaxis.set_major_formatter(id_comma_formatter(1))
-        ax.yaxis.set_major_formatter(id_comma_formatter(2))
+            highlights = [
+                (sel[all_tag], c_all, "s", 74),
+                (sel[best_tag], c_best, "*", 165),
+            ]
+            for rec, col, mk, sz in highlights:
+                ax.scatter([rec[x_key]], [rec[y_key]], color=col, marker=mk, s=sz, edgecolor=C_NAVY, linewidth=0.9, zorder=6)
+
+            ax.set_title(f"{title} ({mode})", fontsize=9.8, pad=7)
+            if r_idx == 1:
+                ax.set_xlabel("Eksponen Path Loss Empiris, nᵢ")
+            if c_idx == 0:
+                ax.set_ylabel(r"Koefisien Determinasi Sampel Mentah, $R^2_{\mathrm{smp}}$")
+            ax.set_ylim(-0.05, 1.04)
+            ax.xaxis.set_major_formatter(id_comma_formatter(1))
+            ax.yaxis.set_major_formatter(id_comma_formatter(2))
 
     shared_handles = [
-        Line2D([0], [0], marker="s", color="w", markerfacecolor=C_ALL, markeredgecolor=C_NAVY, ms=7.5, label="Kalibrasi Penuh"),
-        Line2D([0], [0], marker="*", color="w", markerfacecolor=C_BEST, markeredgecolor=C_NAVY, ms=11.0, label="Kalibrasi Terbaik (4 Titik)"),
+        Line2D([0], [0], marker="s", color="w", markerfacecolor=C_ALL, markeredgecolor=C_NAVY, ms=7.5, label="Kalibrasi Penuh (RAW)"),
+        Line2D([0], [0], marker="*", color="w", markerfacecolor=C_BEST, markeredgecolor=C_NAVY, ms=11.0, label="Kalibrasi Terbaik (RAW)"),
+        Line2D([0], [0], marker="s", color="w", markerfacecolor=C_TM20_ALL, markeredgecolor=C_NAVY, ms=7.5, label="Kalibrasi Penuh (TM20)"),
+        Line2D([0], [0], marker="*", color="w", markerfacecolor=C_TM20_BEST, markeredgecolor=C_NAVY, ms=11.0, label="Kalibrasi Terbaik (TM20)"),
     ]
-    fig.legend(handles=shared_handles, loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=2, frameon=True, facecolor="white", fontsize=8.3)
-    fig.suptitle("Sebaran Kombinasi Titik Kalibrasi LDPL", fontsize=11.5, fontweight="bold", y=0.992)
-    fig.tight_layout(rect=[0, 0, 1, 0.885])
+    fig.legend(handles=shared_handles, loc="upper center", bbox_to_anchor=(0.5, 0.955), ncol=4, frameon=True, facecolor="white", fontsize=8.2)
+    fig.suptitle("Sebaran Kombinasi Titik Kalibrasi LDPL", fontsize=11.6, fontweight="bold", y=0.992)
+    fig.tight_layout(rect=[0, 0, 1, 0.915])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
     plt.close(fig)
@@ -880,6 +993,106 @@ def plot_1d_vs_freespace(
     plt.close(fig)
 
 
+def plot_1d_raw_vs_tm20_comparison(
+    out_path: Path,
+    ant_data: dict[str, tuple[int, list[float], list[np.ndarray], float]],
+    selected_by_ant: dict[str, dict[str, dict]],
+) -> None:
+    """3-panel 1D LDPL curve comparison: RAW_POOLED_OLS vs TM20_POINT_OLS (Kalibrasi Penuh & Terbaik)."""
+    fig, axes = plt.subplots(1, 3, figsize=(15.4, 5.45))
+    rng = np.random.default_rng(108)
+
+    for ax, ant in zip(axes, ("A1", "A2", "A3")):
+        port, d_xy_all, samples_all, _dh = ant_data[ant]
+        sel = selected_by_ant[ant]
+
+        fit_all_raw = fit_raw_pooled_ldpl(d_xy_all, samples_all)
+        fit_all_tm = fit_tm20_point_ldpl(d_xy_all, samples_all)
+
+        idx_best_raw = sel["BEST_COMB_K4"]["indices"]
+        fit_best_raw = fit_raw_pooled_ldpl([d_xy_all[i] for i in idx_best_raw], [samples_all[i] for i in idx_best_raw])
+
+        idx_best_tm = sel["BEST_COMB_K4_TM20"]["indices"]
+        fit_best_tm = fit_tm20_point_ldpl([d_xy_all[i] for i in idx_best_tm], [samples_all[i] for i in idx_best_tm])
+
+        # Raw scatter cloud + per-distance TM20 markers
+        all_x = np.concatenate([np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(d_xy_all, samples_all)])
+        all_y = np.concatenate(samples_all)
+        ax.scatter(all_x, all_y, s=8, alpha=0.14, color="#2563eb", edgecolors="none", rasterized=True, label="Sampel Mentah", zorder=2)
+
+        tm_pts = [truncated_mean(arr, 0.20) for arr in samples_all]
+        ax.scatter(d_xy_all, tm_pts, s=38, facecolor="#ffffff", edgecolor=C_NAVY, linewidth=1.3, marker="o", label="Titik TM20 (α = 0,20)", zorder=7)
+
+        x_full = np.linspace(0.15, 3.50, 360)
+        curves = [
+            (fit_all_raw, C_ALL, "-", 1.85, "Kalibrasi Penuh (RAW)", 4),
+            (fit_all_tm, C_TM20_ALL, "--", 2.00, "Kalibrasi Penuh (TM20)", 5),
+            (fit_best_raw, C_BEST, "-", 2.25, "Kalibrasi Terbaik (RAW)", 6),
+            (fit_best_tm, C_TM20_BEST, "--", 2.25, "Kalibrasi Terbaik (TM20)", 6),
+        ]
+        y_c_min, y_c_max = float("inf"), float("-inf")
+        for fobj, col, ls, lw, clbl, zord in curves:
+            yc = fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_full)
+            y_c_min = min(y_c_min, float(np.min(yc)))
+            y_c_max = max(y_c_max, float(np.max(yc)))
+            ax.plot(x_full, yc, color=col, ls=ls, lw=lw, label=clbl, zorder=zord)
+
+        ax.axvline(1.0, color="#64748b", ls=":", lw=0.9, alpha=0.7, zorder=1)
+
+        rec_ar = sel["ALL_RAW"]
+        rec_at = sel["ALL_TM20"]
+        rec_br = sel["BEST_COMB_K4"]
+        rec_bt = sel["BEST_COMB_K4_TM20"]
+        info_txt = (
+            f"3D-LDPL (d_3D): Penuh RAW n={fmt_id(rec_ar['n_exp'],3)} | Penuh TM20 n={fmt_id(rec_at['n_exp_tm20'],3)}\n"
+            f"Terbaik RAW n={fmt_id(rec_br['n_exp'],3)} (R²={fmt_id(rec_br['r2_sample'],3)}) | "
+            f"Terbaik TM20 n={fmt_id(rec_bt['n_exp_tm20'],3)} (R²={fmt_id(rec_bt['r2_sample_tm20_on_raw'],3)})"
+        )
+        ax.text(
+            0.03,
+            0.03,
+            info_txt,
+            transform=ax.transAxes,
+            fontsize=6.55,
+            va="bottom",
+            ha="left",
+            color=C_NAVY,
+            bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor=C_BORDER, alpha=0.95),
+            zorder=8,
+        )
+
+        ax.set_xlim(0.0, 3.68)
+        ax.xaxis.set_major_locator(MultipleLocator(0.5))
+        ax.xaxis.set_major_formatter(id_comma_formatter(1))
+        y_lo = min(float(np.min(all_y)), y_c_min) - 3.6
+        y_hi = max(float(np.max(all_y)), y_c_max) + 1.2
+        ax.set_ylim(y_lo, y_hi)
+        ax.yaxis.set_major_locator(MultipleLocator(2 if (y_hi - y_lo) <= 16.5 else 4))
+        ax.yaxis.set_major_formatter(id_comma_formatter(0))
+        ax.set_title(f"{PORT_NAMES[port]}", fontsize=9.8, pad=6)
+        ax.set_xlabel("Jarak dari Dasar Stand Antena, $d_{xy}$ (m)")
+        ax.set_ylabel("RSSI (dBm)")
+
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.945),
+        ncol=3,
+        frameon=True,
+        facecolor="#f8fafc",
+        edgecolor=C_BORDER,
+        fontsize=7.9,
+        markerscale=1.15,
+    )
+    fig.suptitle("Perbandingan Kalibrasi LDPL Tanpa dan Dengan Pre-Processing TM20", fontsize=11.6, fontweight="bold", y=0.990)
+    fig.tight_layout(rect=[0, 0, 1, 0.855])
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=DPI)
+    plt.close(fig)
+
+
 def draw_active_zone_base(ax: plt.Axes) -> None:
     """Draw the 3.00 m x 3.00 m active Pre-Machining observation zone and antenna triangle."""
     ax.add_patch(
@@ -932,16 +1145,18 @@ def plot_2d_summary_vector_maps(
     featured_key: str,
     featured_label: str,
 ) -> None:
-    """2x2 aggregate vector map comparing 4 key models across U01-U09 (TM20 inference)."""
+    """2x3 aggregate vector map comparing all 4 empirical models (RAW & TM20) plus 2 free-space baselines."""
     panels = [
-        (featured_key, featured_label, C_BEST),
-        ("ALL_RAW", "LDPL Kalibrasi Penuh", C_ALL),
-        ("FS_N2_PER_ANT", "Ruang Bebas (n = 2,0)", C_N2),
-        ("FS_G4_PER_ANT", "Backscatter (γ = 4,0)", C_G4),
+        ("ALL_RAW", "Kalibrasi Penuh (Tanpa Pre-Proc RAW)", C_ALL),
+        (featured_key, "Kalibrasi Terbaik (Tanpa Pre-Proc RAW)", C_BEST),
+        ("FS_N2_PER_ANT", "Ruang Bebas 1-Arah (n = 2,0)", C_N2),
+        ("ALL_TM20", "Kalibrasi Penuh (Pre-Proc TM20)", C_TM20_ALL),
+        ("BEST_COMB_K4_TM20", "Kalibrasi Terbaik (Pre-Proc TM20)", C_TM20_BEST),
+        ("FS_G4_PER_ANT", "Backscatter 2-Arah (γ = 4,0)", C_G4),
     ]
     xlo, xhi = 0.25, 4.15
     ylo, yhi = 2.52, 6.75
-    fig, axes = plt.subplots(2, 2, figsize=(11.6, 10.6))
+    fig, axes = plt.subplots(2, 3, figsize=(16.0, 10.6))
     for ax, (mkey, mtitle, col) in zip(axes.flat, panels):
         draw_active_zone_base(ax)
         res = eval_settled[(mkey, "TM20")]
@@ -1016,12 +1231,12 @@ def plot_2d_summary_vector_maps(
 
     handles = [
         Line2D([0], [0], marker="*", color="w", markerfacecolor="#f59e0b", markeredgecolor=C_NAVY, ms=10, label="Koordinat Aktual (U01–U09)"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_BEST, markeredgecolor=C_NAVY, ms=7, label="Estimasi LLS_2D"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_SLATE, markeredgecolor=C_NAVY, ms=7, label="Estimasi LLS_2D"),
         Line2D([0], [0], color=C_SLATE, lw=1.5, ls="--", label="Batas Segitiga Antena"),
     ]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.965), ncol=3, frameon=True, facecolor="white")
-    fig.suptitle("Peta Vektor Galat Lokalisasi 2D", fontsize=12.0, fontweight="bold", y=0.995)
-    fig.tight_layout(rect=[0, 0, 1, 0.935])
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.962), ncol=3, frameon=True, facecolor="white")
+    fig.suptitle("Peta Vektor Galat Lokalisasi 2D: 4 Model Kalibrasi vs. Model Ruang Bebas", fontsize=12.2, fontweight="bold", y=0.992)
+    fig.tight_layout(rect=[0, 0, 1, 0.932])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
     plt.close(fig)
@@ -1033,25 +1248,26 @@ def plot_2d_error_and_zone_comparison(
     featured_key: str,
     featured_label: str,
 ) -> None:
-    """2-panel figure: per-point Euclidean error comparison + convex-hull zone MAE & clamping."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.2), gridspec_kw={"width_ratios": [1.55, 1.0]})
+    """2-panel figure: per-point Euclidean error comparison (all 4 empirical + 2 theoretical) + zone MAE."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.2, 5.25), gridspec_kw={"width_ratios": [1.62, 1.0]})
     names = [g[0] for g in U_GRID]
     x = np.arange(len(names))
 
     models = [
-        (featured_key, featured_label, C_BEST),
-        ("BEST_PREFIX_K4_DIRECT", "LDPL Fisik Berurutan", C_PREFIX),
+        (featured_key, "Terbaik (RAW)", C_BEST),
+        ("BEST_COMB_K4_TM20", "Terbaik (TM20)", C_TM20_BEST),
+        ("ALL_RAW", "Penuh (RAW)", C_ALL),
+        ("ALL_TM20", "Penuh (TM20)", C_TM20_ALL),
         ("FS_N2_PER_ANT", "1-Arah (n=2,0)", C_N2),
         ("FS_G4_PER_ANT", "Backscatter (γ=4,0)", C_G4),
-        ("ALL_RAW", "Kalibrasi Penuh", C_ALL),
     ]
-    w = 0.165
+    w = 0.132
     y_cap = 3.2
     for idx, (mkey, mlbl, col) in enumerate(models):
         errs = [eval_settled[(mkey, "TM20")]["points"][n]["err_m"] for n in names]
         errs_plot = [min(e, y_cap) for e in errs]
         offset = (idx - (len(models) - 1) / 2.0) * w
-        bars = ax1.bar(x + offset, errs_plot, width=w, color=col, alpha=0.88, edgecolor=C_NAVY, linewidth=0.4, label=mlbl, zorder=3)
+        bars = ax1.bar(x + offset, errs_plot, width=w, color=col, alpha=0.88, edgecolor=C_NAVY, linewidth=0.35, label=mlbl, zorder=3)
         for bi, (bar, e_raw) in enumerate(zip(bars, errs)):
             if e_raw > y_cap:
                 ax1.text(
@@ -1060,26 +1276,26 @@ def plot_2d_error_and_zone_comparison(
                     f"{fmt_id(e_raw, 1)} m",
                     ha="center",
                     va="bottom",
-                    fontsize=6.4,
+                    fontsize=6.1,
                     fontweight="bold",
-                    color=C_ALL,
+                    color=col,
                     rotation=90,
                 )
 
     ax1.axhline(1.0, color="#0f172a", lw=1.1, ls="--", label="Target 1,00 m", zorder=4)
     ax1.set_xticks(x)
     ax1.set_xticklabels(names, fontweight="bold")
-    ax1.set_ylim(0.0, 4.65)
+    ax1.set_ylim(0.0, 4.75)
     ax1.yaxis.set_major_formatter(id_comma_formatter(1))
     ax1.set_ylabel("Galat Euklidean 2D, eₖ (m) [dipotong di 3,2 m]")
     ax1.set_title("Galat Euklidean per Titik Uji", pad=8)
-    ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=7.2, ncol=3)
+    ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=7.0, ncol=3)
 
     # Right panel: Zone MAE for the 4 stable models + clamping count text
     zones = ["inside", "boundary", "outside"]
     zone_x = np.arange(len(zones))
     zone_lbls = ["Dalam Segitiga\n(U01, U02, U04)", "Tepi Segitiga\n(U03, U05, U07)", "Luar Segitiga\n(U06, U08, U09)"]
-    stable_models = models[:4]
+    stable_models = [models[0], models[1], models[4], models[5]]
     w2 = 0.19
     for idx, (mkey, mlbl, col) in enumerate(stable_models):
         res = eval_settled[(mkey, "TM20")]
@@ -1244,12 +1460,14 @@ def plot_single_point_2d_map(
         zorder=10,
     )
 
-    # 3. Four plotted models
+    # 3. Six plotted models (4 empirical RAW & TM20 models + 2 free-space baselines)
     plotted_specs = [
-        (featured_key, featured_label, C_BEST, "o", 74),
-        ("ALL_RAW", "LDPL Kalibrasi Penuh", C_ALL, "s", 66),
-        ("FS_N2_PER_ANT", "Ruang Bebas 1-Arah (n = 2,0)", C_N2, "^", 74),
-        ("FS_G4_PER_ANT", "Backscatter 2-Arah (γ = 4,0)", C_G4, "D", 62),
+        (featured_key, "Terbaik (RAW)", C_BEST, "o", 74),
+        ("BEST_COMB_K4_TM20", "Terbaik (TM20)", C_TM20_BEST, "P", 70),
+        ("ALL_RAW", "Penuh (RAW)", C_ALL, "s", 64),
+        ("ALL_TM20", "Penuh (TM20)", C_TM20_ALL, "v", 64),
+        ("FS_N2_PER_ANT", "Ruang Bebas (n = 2,0)", C_N2, "^", 72),
+        ("FS_G4_PER_ANT", "Backscatter (γ = 4,0)", C_G4, "D", 60),
     ]
     xlo, xhi = 0.25, 4.15
     ylo, yhi = 2.52, 6.75
@@ -1265,7 +1483,7 @@ def plot_single_point_2d_map(
                 "",
                 xy=(ex, ey),
                 xytext=(gx, gy),
-                arrowprops=dict(arrowstyle="->", color=col, lw=1.45, alpha=0.85),
+                arrowprops=dict(arrowstyle="->", color=col, lw=1.45, alpha=0.82),
                 zorder=6,
             )
         else:
@@ -1286,7 +1504,7 @@ def plot_single_point_2d_map(
                 "",
                 xy=(bx, by),
                 xytext=(gx, gy),
-                arrowprops=dict(arrowstyle="-|>", color=col, lw=1.9, ls="--", alpha=0.92),
+                arrowprops=dict(arrowstyle="-|>", color=col, lw=1.75, ls="--", alpha=0.90),
                 zorder=7,
             )
             ax.scatter([], [], marker=mk, s=sz, color=col, edgecolor=C_NAVY, label=f"{mlbl} (di luar peta)")
@@ -1300,14 +1518,14 @@ def plot_single_point_2d_map(
             transform=ax.transAxes,
             ha="right",
             va="bottom",
-            fontsize=7.0,
+            fontsize=6.7,
             fontweight="bold",
             color="#991b1b",
             bbox=dict(boxstyle="round,pad=0.25", facecolor="#fef2f2", edgecolor="#f87171", alpha=0.96),
             zorder=10,
         )
 
-    ax.set_title(f"Peta Trilaterasi 2D Titik {name}", fontsize=10.3, pad=62)
+    ax.set_title(f"Peta Trilaterasi 2D Titik {name}", fontsize=10.3, pad=74)
     ax.legend(
         loc="lower center",
         bbox_to_anchor=(0.50, 1.015),
@@ -1315,7 +1533,7 @@ def plot_single_point_2d_map(
         frameon=True,
         facecolor="white",
         framealpha=0.96,
-        fontsize=6.9,
+        fontsize=6.75,
         columnspacing=0.9,
         handletextpad=0.4,
     )
@@ -1324,9 +1542,9 @@ def plot_single_point_2d_map(
     sw_tm = sw_rows_by_key[(featured_key, "TM20", 2.5)]["points"][name]
     sw_rw = sw_rows_by_key[(featured_key, "RAW_MEAN", 2.5)]["points"][name]
 
-    y_cur = 0.98
-    ax_info.text(0.0, y_cur, f"Ringkasan Titik Uji {name}", fontsize=11.0, fontweight="bold", color=C_NAVY, va="top")
-    y_cur -= 0.065
+    y_cur = 0.99
+    ax_info.text(0.0, y_cur, f"Ringkasan Titik Uji {name}", fontsize=10.8, fontweight="bold", color=C_NAVY, va="top")
+    y_cur -= 0.060
 
     meta_box = (
         f"Koordinat Aktual   : ({fmt_id(gx,2)} m; {fmt_id(gy,2)} m)  |  Zona: {ZONE_LABELS_ID[zone]}\n"
@@ -1340,21 +1558,22 @@ def plot_single_point_2d_map(
         0.0,
         y_cur,
         meta_box,
-        fontsize=7.9,
+        fontsize=7.75,
         family="DejaVu Sans Mono",
         color=C_NAVY,
         va="top",
-        bbox=dict(boxstyle="round,pad=0.45", facecolor="#f8fafc", edgecolor=C_BORDER),
+        bbox=dict(boxstyle="round,pad=0.42", facecolor="#f8fafc", edgecolor=C_BORDER),
     )
-    y_cur -= 0.30
+    y_cur -= 0.285
 
-    ax_info.text(0.0, y_cur, "Perbandingan Model LLS_2D", fontsize=9.2, fontweight="bold", color=C_NAVY, va="top")
-    y_cur -= 0.045
+    ax_info.text(0.0, y_cur, "Perbandingan Model LLS_2D (4 Empiris + 2 Teoretis)", fontsize=9.0, fontweight="bold", color=C_NAVY, va="top")
+    y_cur -= 0.042
 
     table_models = [
-        (featured_key, "Kalibrasi Terbaik"),
-        ("BEST_PREFIX_K4_DIRECT", "LDPL Fisik Berurutan"),
-        ("ALL_RAW", "LDPL Kalibrasi Penuh"),
+        (featured_key, "Terbaik (RAW)"),
+        ("BEST_COMB_K4_TM20", "Terbaik (TM20)"),
+        ("ALL_RAW", "Penuh (RAW)"),
+        ("ALL_TM20", "Penuh (TM20)"),
         ("FS_N2_PER_ANT", "Ruang Bebas n = 2,0"),
         ("FS_G4_PER_ANT", "Backscatter γ = 4,0"),
     ]
@@ -1369,41 +1588,43 @@ def plot_single_point_2d_map(
         0.0,
         y_cur,
         "\n".join(rows_txt),
-        fontsize=7.6,
+        fontsize=7.45,
         family="DejaVu Sans Mono",
         color=C_NAVY,
         va="top",
-        bbox=dict(boxstyle="round,pad=0.45", facecolor="white", edgecolor=C_BORDER),
+        bbox=dict(boxstyle="round,pad=0.42", facecolor="white", edgecolor=C_BORDER),
     )
-    y_cur -= 0.285
+    y_cur -= 0.305
 
-    ax_info.text(0.0, y_cur, "Presisi Window 2,5 dtk", fontsize=9.2, fontweight="bold", color=C_NAVY, va="top")
-    y_cur -= 0.045
+    ax_info.text(0.0, y_cur, "Presisi Window 2,5 dtk (Terbaik RAW vs. RAW_MEAN)", fontsize=9.0, fontweight="bold", color=C_NAVY, va="top")
+    y_cur -= 0.042
 
-    sxy_tm_s = fmt_id(sw_tm["sxy_m"], 3) + " m" if not math.isnan(sw_tm["sxy_m"]) else "—"
-    sxy_rw_s = fmt_id(sw_rw["sxy_m"], 3) + " m" if not math.isnan(sw_rw["sxy_m"]) else "—"
-    sx_s = fmt_id(sw_tm["sx_m"], 3) + " m" if not math.isnan(sw_tm["sx_m"]) else "—"
-    sy_s = fmt_id(sw_tm["sy_m"], 3) + " m" if not math.isnan(sw_tm["sy_m"]) else "—"
+    sxy_tm_s = fmt_id(sw_tm["sxy_m"], 3) + " m" if not math.isnan(sw_tm["sxy_m"]) else "-"
+    sxy_rw_s = fmt_id(sw_rw["sxy_m"], 3) + " m" if not math.isnan(sw_rw["sxy_m"]) else "-"
+    sx_s = fmt_id(sw_tm["sx_m"], 3) + " m" if not math.isnan(sw_tm["sx_m"]) else "-"
+    sy_s = fmt_id(sw_tm["sy_m"], 3) + " m" if not math.isnan(sw_tm["sy_m"]) else "-"
+    sw_tm20_cal = sw_rows_by_key[("BEST_COMB_K4_TM20", "TM20", 2.5)]["points"][name]
+    sxy_cal_tm = fmt_id(sw_tm20_cal["sxy_m"], 3) + " m" if not math.isnan(sw_tm20_cal["sxy_m"]) else "-"
     sw_box = (
         f"Window Total       : {sw_tm['n_windows']} window (Δt = 2,5 dtk, M_min = 5)\n"
-        f"Status TERKINI     : {sw_tm['n_terkini']}/{sw_tm['n_windows']} ({fmt_id(sw_tm['terkini_pct'],1)}%)\n"
+        f"Status TERKINI     : {sw_tm['n_terkini']}/{sw_tm['n_windows']} ({fmt_id(sw_tm['terkini_pct'],1)}%) | Terbaik TM20: {fmt_id(sw_tm20_cal['terkini_pct'],1)}%\n"
         f"TERTAHAN (INSUFF)  : {sw_tm['n_insuff']}/{sw_tm['n_windows']} ({fmt_id(sw_tm['insufficient_pct'],1)}%)\n"
         f"TERTAHAN (ANOM)    : {sw_tm['n_anom']}/{sw_tm['n_windows']} ({fmt_id(sw_tm['anomalous_pct'],1)}%)\n"
-        f"Presisi TM20       : s_x = {sx_s} | s_y = {sy_s} | s_xy = {sxy_tm_s}\n"
-        f"Presisi Raw Mean   : s_xy = {sxy_rw_s} (tanpa filter)"
+        f"Presisi Terbaik RAW: s_x={sx_s} | s_y={sy_s} | s_xy={sxy_tm_s}\n"
+        f"Presisi Pembanding : RawMean={sxy_rw_s} | Terbaik TM20={sxy_cal_tm}"
     )
     ax_info.text(
         0.0,
         y_cur,
         sw_box,
-        fontsize=7.8,
+        fontsize=7.45,
         family="DejaVu Sans Mono",
         color=C_NAVY,
         va="top",
-        bbox=dict(boxstyle="round,pad=0.45", facecolor="#f0fdf4", edgecolor="#86efac"),
+        bbox=dict(boxstyle="round,pad=0.40", facecolor="#f0fdf4", edgecolor="#86efac"),
     )
 
-    fig.subplots_adjust(left=0.055, right=0.985, top=0.80, bottom=0.065, wspace=0.14)
+    fig.subplots_adjust(left=0.055, right=0.985, top=0.785, bottom=0.065, wspace=0.14)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=MAP_DPI)
     plt.close(fig)
@@ -1491,39 +1712,65 @@ def compute_all() -> dict:
                     "positive_decay": "YES" if r["positive_decay"] else "NO",
                     "strictly_monotonic_means": "YES" if r["strictly_monotonic_means"] else "NO",
                     "selection_tags": "|".join(r["selection_tags"]),
+                    "rank_1d_tm20": r["rank_1d_tm20"],
+                    "rssi0_tm20_dbm": f"{r['rssi0_tm20_dbm']:.4f}",
+                    "n_exp_tm20": f"{r['n_exp_tm20']:.4f}",
+                    "r2_point_tm20": f"{r['r2_point_tm20']:.4f}",
+                    "rmse_point_tm20_db": f"{r['rmse_point_tm20_db']:.4f}",
+                    "r2_sample_tm20_on_raw": f"{r['r2_sample_tm20_on_raw']:.4f}",
+                    "rmse_sample_tm20_on_raw_db": f"{r['rmse_sample_tm20_on_raw_db']:.4f}",
+                    "positive_decay_tm20": "YES" if r["positive_decay_tm20"] else "NO",
+                    "strictly_monotonic_tm20": "YES" if r["strictly_monotonic_tm20"] else "NO",
+                    "selection_tags_tm20": "|".join(r["selection_tags_tm20"]),
                 }
             )
 
-    # Selected 1D models + d_3D vs d_xy sensitivity audit (CSV 03: strictly 2 versions per antenna)
+    # Selected 1D models + d_3D vs d_xy sensitivity audit (CSV 03: 4 empirical versions per antenna = 12 rows)
     csv03_rows: list[dict] = []
     for ant in ("A1", "A2", "A3"):
         _, d_xy_all, smp_all, dh = ant_data[ant]
         sel = selected_by_ant[ant]
-        for tag in ("ALL_RAW", "BEST_COMB_K4"):
+        spec_csv03 = [
+            ("RAW_POOLED_OLS", "ALL_RAW"),
+            ("RAW_POOLED_OLS", "BEST_COMB_K4"),
+            ("TM20_POINT_OLS", "ALL_TM20"),
+            ("TM20_POINT_OLS", "BEST_COMB_K4_TM20"),
+        ]
+        for cal_method, tag in spec_csv03:
             rec = sel[tag]
             idxs = rec["indices"]
             dxy_sub = [d_xy_all[i] for i in idxs]
             smp_sub = [smp_all[i] for i in idxs]
-            fit_2d = fit_raw_pooled_ldpl(dxy_sub, smp_sub)
-            n_shift_pct = (fit_2d["n_exp"] - rec["n_exp"]) / rec["n_exp"] * 100.0 if abs(rec["n_exp"]) > 1e-9 else float("nan")
+            if cal_method == "RAW_POOLED_OLS":
+                fit_2d = fit_raw_pooled_ldpl(dxy_sub, smp_sub)
+                r0_d3d, n_d3d = rec["rssi0_dbm"], rec["n_exp"]
+                r2_smp_d3d, r2_pt_d3d, rmse_smp_d3d = rec["r2_sample"], rec["r2_point_mean"], rec["rmse_sample_db"]
+                r2_smp_dxy = fit_2d["r2_sample"]
+            else:
+                fit_2d = fit_tm20_point_ldpl(dxy_sub, smp_sub)
+                r0_d3d, n_d3d = rec["rssi0_tm20_dbm"], rec["n_exp_tm20"]
+                r2_smp_d3d, r2_pt_d3d, rmse_smp_d3d = rec["r2_sample_tm20_on_raw"], rec["r2_point_tm20"], rec["rmse_sample_tm20_on_raw_db"]
+                r2_smp_dxy = fit_2d["r2_sample_on_raw"]
+            n_shift_pct = (fit_2d["n_exp"] - n_d3d) / n_d3d * 100.0 if abs(n_d3d) > 1e-9 else float("nan")
             csv03_rows.append(
                 {
                     "antenna": ant,
+                    "calibration_method": cal_method,
                     "selection_category": tag,
                     "k_points": rec["k_points"],
                     "distances_xy_m": rec["distances_xy_str"],
                     "n_samples_raw": rec["n_samples_raw"],
                     "delta_h_m": f"{dh:.2f}",
-                    "rssi0_d3d_dbm": f"{rec['rssi0_dbm']:.4f}",
-                    "n_d3d": f"{rec['n_exp']:.4f}",
-                    "r2_smp_d3d": f"{rec['r2_sample']:.4f}",
-                    "r2_pt_d3d": f"{rec['r2_point_mean']:.4f}",
-                    "rmse_smp_d3d_db": f"{rec['rmse_sample_db']:.4f}",
+                    "rssi0_d3d_dbm": f"{r0_d3d:.4f}",
+                    "n_d3d": f"{n_d3d:.4f}",
+                    "r2_smp_d3d": f"{r2_smp_d3d:.4f}",
+                    "r2_pt_d3d": f"{r2_pt_d3d:.4f}",
+                    "rmse_smp_d3d_db": f"{rmse_smp_d3d:.4f}",
                     "rssi0_dxy_dbm": f"{fit_2d['rssi0']:.4f}",
                     "n_dxy": f"{fit_2d['n_exp']:.4f}",
-                    "r2_smp_dxy": f"{fit_2d['r2_sample']:.4f}",
+                    "r2_smp_dxy": f"{r2_smp_dxy:.4f}",
                     "n_shift_dxy_vs_d3d_pct": f"{n_shift_pct:.2f}",
-                    "equation_d3d": ldpl_eq_str(rec["rssi0_dbm"], rec["n_exp"]),
+                    "equation_d3d": ldpl_eq_str(r0_d3d, n_d3d),
                 }
             )
 
@@ -1540,13 +1787,17 @@ def compute_all() -> dict:
     p1_pf3, p2_pf3, p3_pf3 = selected_by_ant["A1"]["BEST_PREFIX_1M_K3"], selected_by_ant["A2"]["BEST_PREFIX_1M_K3"], selected_by_ant["A3"]["BEST_PREFIX_1M_K3"]
     p1_cb4, p2_cb4, p3_cb4 = selected_by_ant["A1"]["BEST_COMB_K4"], selected_by_ant["A2"]["BEST_COMB_K4"], selected_by_ant["A3"]["BEST_COMB_K4"]
     p1_cb3, p2_cb3, p3_cb3 = selected_by_ant["A1"]["BEST_COMB_K3"], selected_by_ant["A2"]["BEST_COMB_K3"], selected_by_ant["A3"]["BEST_COMB_K3"]
+    p1_tm_all, p2_tm_all, p3_tm_all = selected_by_ant["A1"]["ALL_TM20"], selected_by_ant["A2"]["ALL_TM20"], selected_by_ant["A3"]["ALL_TM20"]
+    p1_tm_cb4, p2_tm_cb4, p3_tm_cb4 = selected_by_ant["A1"]["BEST_COMB_K4_TM20"], selected_by_ant["A2"]["BEST_COMB_K4_TM20"], selected_by_ant["A3"]["BEST_COMB_K4_TM20"]
 
-    # Build 2D LLS_2D evaluation model registry (strictly per-antenna calibrated / per-antenna RSSI0 theoretical models)
+    # Build 2D LLS_2D evaluation model registry (4 core empirical RAW+TM20 + diagnostic & theoretical baselines)
     model_registry: list[tuple[str, str, dict[int, tuple[float, float]]]] = [
-        ("ALL_RAW", "LDPL Kalibrasi Penuh (A1 11-pt + A2 6-pt + A3 6-pt)", {1: (p1_all["rssi0_dbm"], p1_all["n_exp"]), 2: (p2_all["rssi0_dbm"], p2_all["n_exp"]), 3: (p3_all["rssi0_dbm"], p3_all["n_exp"])}),
+        ("ALL_RAW", "Kalibrasi Penuh Tanpa Pre-Processing (RAW)", {1: (p1_all["rssi0_dbm"], p1_all["n_exp"]), 2: (p2_all["rssi0_dbm"], p2_all["n_exp"]), 3: (p3_all["rssi0_dbm"], p3_all["n_exp"])}),
+        ("ALL_TM20", "Kalibrasi Penuh Dengan Pre-Processing (TM20)", {1: (p1_tm_all["rssi0_tm20_dbm"], p1_tm_all["n_exp_tm20"]), 2: (p2_tm_all["rssi0_tm20_dbm"], p2_tm_all["n_exp_tm20"]), 3: (p3_tm_all["rssi0_tm20_dbm"], p3_tm_all["n_exp_tm20"])}),
+        ("BEST_COMB_K4_DIRECT", "Kalibrasi Terbaik Tanpa Pre-Processing (RAW, 4 Titik)", {1: (p1_cb4["rssi0_dbm"], p1_cb4["n_exp"]), 2: (p2_cb4["rssi0_dbm"], p2_cb4["n_exp"]), 3: (p3_cb4["rssi0_dbm"], p3_cb4["n_exp"])}),
+        ("BEST_COMB_K4_TM20", "Kalibrasi Terbaik Dengan Pre-Processing (TM20, 4 Titik)", {1: (p1_tm_cb4["rssi0_tm20_dbm"], p1_tm_cb4["n_exp_tm20"]), 2: (p2_tm_cb4["rssi0_tm20_dbm"], p2_tm_cb4["n_exp_tm20"]), 3: (p3_tm_cb4["rssi0_tm20_dbm"], p3_tm_cb4["n_exp_tm20"])}),
         ("BEST_PREFIX_K4_DIRECT", "LDPL Fisik Berurutan df≥2 (Langsung)", {1: (p1_pf4["rssi0_dbm"], p1_pf4["n_exp"]), 2: (p2_pf4["rssi0_dbm"], p2_pf4["n_exp"]), 3: (p3_pf4["rssi0_dbm"], p3_pf4["n_exp"])}),
         ("BEST_PREFIX_K3_DIRECT", "LDPL Fisik Berurutan k≥3 (Langsung)", {1: (p1_pf3["rssi0_dbm"], p1_pf3["n_exp"]), 2: (p2_pf3["rssi0_dbm"], p2_pf3["n_exp"]), 3: (p3_pf3["rssi0_dbm"], p3_pf3["n_exp"])}),
-        ("BEST_COMB_K4_DIRECT", "LDPL Kombinatorial 1D df≥2 (Langsung)", {1: (p1_cb4["rssi0_dbm"], p1_cb4["n_exp"]), 2: (p2_cb4["rssi0_dbm"], p2_cb4["n_exp"]), 3: (p3_cb4["rssi0_dbm"], p3_cb4["n_exp"])}),
         ("BEST_COMB_K3_DIRECT", "LDPL Kombinatorial 1D k≥3 (Langsung)", {1: (p1_cb3["rssi0_dbm"], p1_cb3["n_exp"]), 2: (p2_cb3["rssi0_dbm"], p2_cb3["n_exp"]), 3: (p3_cb3["rssi0_dbm"], p3_cb3["n_exp"])}),
         ("UNCENS_CLEAN_DIRECT", "LDPL Zona Bersih (A1 10-pt + A2 5-pt + A3 4-pt, Langsung)", {1: (a1_10_unc["rssi0_dbm"], a1_10_unc["n_exp"]), 2: (a2_5_unc["rssi0_dbm"], a2_5_unc["n_exp"]), 3: (a3_4_near["rssi0_dbm"], a3_4_near["n_exp"])}),
         ("FS_N2_PER_ANT", "Ruang Bebas 1-Arah (n = 2,0, RSSI₀ Per-Antena)", {1: (p1_cb4["rssi0_dbm"], 2.0), 2: (p2_cb4["rssi0_dbm"], 2.0), 3: (p3_cb4["rssi0_dbm"], 2.0)}),
@@ -1653,9 +1904,11 @@ def compute_all() -> dict:
     # Sliding-window evaluation (2.5 s & 3.0 s) on key direct models (CSV 05)
     sw_keys = [
         "ALL_RAW",
+        "ALL_TM20",
+        "BEST_COMB_K4_DIRECT",
+        "BEST_COMB_K4_TM20",
         "BEST_PREFIX_K4_DIRECT",
         "BEST_PREFIX_K3_DIRECT",
-        "BEST_COMB_K4_DIRECT",
         "BEST_COMB_K3_DIRECT",
         "UNCENS_CLEAN_DIRECT",
         "FS_N2_PER_ANT",
@@ -1871,7 +2124,7 @@ def generate_all_charts(ctx: dict) -> list[Path]:
         plot_grid2d_timeline(p, port, ctx["rows_d2"])
         created.append(p)
 
-    # 2. Five 1D 3D-LDPL charts
+    # 2. Six 1D 3D-LDPL charts
     for idx, ant in enumerate(("A1", "A2", "A3"), 1):
         port, d_xy_all, smp_all, dh = ctx["ant_data"][ant]
         p = l_dir / f"0{idx}_ldpl_3d_antena{port}_kurva_kalibrasi.png"
@@ -1884,6 +2137,10 @@ def generate_all_charts(ctx: dict) -> list[Path]:
 
     p = l_dir / "05_ldpl_3d_vs_ruang_bebas_n2_gamma4.png"
     plot_1d_vs_freespace(p, ctx["ant_data"], ctx["selected_by_ant"])
+    created.append(p)
+
+    p = l_dir / "06_ldpl_3d_perbandingan_raw_vs_tm20.png"
+    plot_1d_raw_vs_tm20_comparison(p, ctx["ant_data"], ctx["selected_by_ant"])
     created.append(p)
 
     # 3. Three 2D aggregate summary charts
@@ -1956,6 +2213,10 @@ def audit_markdown_reports(ctx: dict) -> None:
             rec = ctx["selected_by_ant"][ant][tag]
             expect_substr(r02, fmt_id(rec["n_exp"], 3), f"{ant} {tag} n_exp")
             expect_substr(r02, fmt_id(rec["r2_sample"], 4), f"{ant} {tag} r2_sample")
+        for tag in ("ALL_TM20", "BEST_COMB_K4_TM20"):
+            rec = ctx["selected_by_ant"][ant][tag]
+            expect_substr(r02, fmt_id(rec["n_exp_tm20"], 3), f"{ant} {tag} n_exp_tm20")
+            expect_substr(r02, fmt_id(rec["r2_sample_tm20_on_raw"], 4), f"{ant} {tag} r2_sample_tm20")
 
     r03 = REPORTS_DIR / "03-grid-3x3-rssi-timelines.md"
     for name, *_ in U_GRID:
@@ -1963,7 +2224,7 @@ def audit_markdown_reports(ctx: dict) -> None:
         expect_substr(r03, fmt_int_id(c1), f"{name} Port 1 count")
 
     r04 = REPORTS_DIR / "04-grid-3x3-evaluation-summary.md"
-    for mkey in ("ALL_RAW", ctx["featured_key"], "BEST_PREFIX_K4_DIRECT", "FS_N2_PER_ANT", "FS_G4_PER_ANT"):
+    for mkey in ("ALL_RAW", "ALL_TM20", ctx["featured_key"], "BEST_COMB_K4_TM20", "BEST_PREFIX_K4_DIRECT", "FS_N2_PER_ANT", "FS_G4_PER_ANT"):
         res = ctx["eval_settled"][(mkey, "TM20")]
         expect_substr(r04, fmt_id(res["mae_m"], 3), f"{mkey} TM20 MAE")
         expect_substr(r04, fmt_id(res["rmse_m"], 3), f"{mkey} TM20 RMSE")
@@ -1971,12 +2232,15 @@ def audit_markdown_reports(ctx: dict) -> None:
     r05 = REPORTS_DIR / "05-grid-3x3-per-point-catalog.md"
     fk = ctx["featured_key"]
     for name, *_ in U_GRID:
-        ek = ctx["eval_settled"][(fk, "TM20")]["points"][name]["err_m"]
-        expect_substr(r05, fmt_id(ek, 3), f"{name} featured e_k")
+        for mk in (fk, "BEST_COMB_K4_TM20", "ALL_RAW", "ALL_TM20"):
+            ek = ctx["eval_settled"][(mk, "TM20")]["points"][name]["err_m"]
+            expect_substr(r05, fmt_id(ek, 3), f"{name} {mk} e_k")
 
     readme = THESIS_FD_ROOT / "README.md"
     expect_substr(readme, fmt_id(ctx["eval_settled"][(fk, "TM20")]["mae_m"], 3), "README featured MAE")
+    expect_substr(readme, fmt_id(ctx["eval_settled"][("BEST_COMB_K4_TM20", "TM20")]["mae_m"], 3), "README BEST_TM20 MAE")
     expect_substr(readme, fmt_id(ctx["eval_settled"][("ALL_RAW", "TM20")]["mae_m"], 3), "README ALL_RAW MAE")
+    expect_substr(readme, fmt_id(ctx["eval_settled"][("ALL_TM20", "TM20")]["mae_m"], 3), "README ALL_TM20 MAE")
     expect_substr(readme, fmt_id(ctx["eval_settled"][("FS_N2_PER_ANT", "TM20")]["mae_m"], 3), "README n=2.0 MAE")
     expect_substr(readme, fmt_id(ctx["eval_settled"][("FS_G4_PER_ANT", "TM20")]["mae_m"], 3), "README gamma=4.0 MAE")
 
@@ -1986,15 +2250,22 @@ def audit_markdown_reports(ctx: dict) -> None:
 
 
 def print_summary(ctx: dict) -> None:
-    print("\n=== 1D EXHAUSTIVE COMBINATION SEARCH SUMMARY (2,065 SUBSETS, RAW POOLED 3D-LDPL) ===")
+    print("\n=== 1D EXHAUSTIVE COMBINATION SEARCH SUMMARY (2,065 SUBSETS, RAW & TM20 3D-LDPL) ===")
     for ant in ("A1", "A2", "A3"):
         print(f"\n[{ant}] total combinations = {len(ctx['combos_by_ant'][ant])}")
         for tag in ("ALL_RAW", "BEST_PREFIX_1M_K4", "BEST_PREFIX_1M_K3", "BEST_CONTIG_ANY_K4", "BEST_COMB_K4", "BEST_COMB_K3"):
             r = ctx["selected_by_ant"][ant][tag]
             print(
-                f"  {tag:<20} k={r['k_points']:<2} pts=[{r['distances_xy_str']:<42}] "
+                f"  RAW  {tag:<18} k={r['k_points']:<2} pts=[{r['distances_xy_str']:<42}] "
                 f"RSSI0={r['rssi0_dbm']:7.2f} n={r['n_exp']:6.3f} R2_smp={r['r2_sample']:.4f} "
-                f"R2_pt={r['r2_point_mean']:.4f} RMSE_smp={r['rmse_sample_db']:.2f} decay={'POS' if r['positive_decay'] else 'NEG'}"
+                f"R2_pt={r['r2_point_mean']:.4f} RMSE_smp={r['rmse_sample_db']:.2f}"
+            )
+        for tag in ("ALL_TM20", "BEST_COMB_K4_TM20", "BEST_COMB_K3_TM20"):
+            r = ctx["selected_by_ant"][ant][tag]
+            print(
+                f"  TM20 {tag:<18} k={r['k_points']:<2} pts=[{r['distances_xy_str']:<42}] "
+                f"RSSI0={r['rssi0_tm20_dbm']:7.2f} n={r['n_exp_tm20']:6.3f} R2_smp={r['r2_sample_tm20_on_raw']:.4f} "
+                f"R2_pt_tm={r['r2_point_tm20']:.4f} RMSE_smp={r['rmse_sample_tm20_on_raw_db']:.2f}"
             )
 
     print(f"\n=== FEATURED PHYSICALLY CONTIGUOUS MODEL: {ctx['featured_key']} ({ctx['featured_label']}) ===")
