@@ -626,7 +626,7 @@ def plot_1d_ldpl_single_antenna(
 
     panel_specs = [
         (rec_all, "Kalibrasi Penuh"),
-        (rec_best, "LDPL Terbaik (4 Titik)"),
+        (rec_best, "Kalibrasi Terbaik (4 Titik)"),
     ]
 
     fig, axes = plt.subplots(1, 2, figsize=(11.8, 5.15))
@@ -803,7 +803,7 @@ def plot_combination_landscape(
         # Highlight strictly the 2 chosen versions: Kalibrasi Penuh & LDPL Terbaik (Kombinasi 4 Titik)
         highlights = [
             (sel["ALL_RAW"], C_ALL, "s", 74, "Kalibrasi Penuh"),
-            (sel["BEST_COMB_K4"], C_BEST, "*", 165, "LDPL Terbaik (Kombinasi 4 Titik)"),
+            (sel["BEST_COMB_K4"], C_BEST, "*", 165, "Kalibrasi Terbaik (Kombinasi 4 Titik)"),
         ]
         for rec, col, mk, sz, lbl in highlights:
             ax.scatter([rec["n_exp"]], [rec["r2_sample"]], color=col, marker=mk, s=sz, edgecolor=C_NAVY, linewidth=0.9, zorder=6)
@@ -818,7 +818,7 @@ def plot_combination_landscape(
 
     shared_handles = [
         Line2D([0], [0], marker="s", color="w", markerfacecolor=C_ALL, markeredgecolor=C_NAVY, ms=7.5, label="Kalibrasi Penuh"),
-        Line2D([0], [0], marker="*", color="w", markerfacecolor=C_BEST, markeredgecolor=C_NAVY, ms=11.0, label="LDPL Terbaik (4 Titik)"),
+        Line2D([0], [0], marker="*", color="w", markerfacecolor=C_BEST, markeredgecolor=C_NAVY, ms=11.0, label="Kalibrasi Terbaik (4 Titik)"),
     ]
     fig.legend(handles=shared_handles, loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=2, frameon=True, facecolor="white", fontsize=8.3)
     fig.suptitle("Sebaran Kombinasi Titik Kalibrasi LDPL", fontsize=11.5, fontweight="bold", y=0.992)
@@ -862,7 +862,7 @@ def plot_1d_vs_freespace(
         d_best_min, d_best_max = d_xy_all[idxs_b[0]], d_xy_all[idxs_b[-1]]
         x_lo_b = np.linspace(0.15, d_best_min, 180)
         x_hi_b = np.linspace(d_best_min, d_best_max, 180)
-        ax.plot(x_hi_b, fit_best["rssi0"] - 10.0 * fit_best["n_exp"] * np.log10(x_hi_b), color=C_BEST, lw=2.3, label=f"LDPL Terbaik (n={fmt_id(fit_best['n_exp'],2)})", zorder=6)
+        ax.plot(x_hi_b, fit_best["rssi0"] - 10.0 * fit_best["n_exp"] * np.log10(x_hi_b), color=C_BEST, lw=2.3, label=f"Kalibrasi Terbaik (n={fmt_id(fit_best['n_exp'],2)})", zorder=6)
         ax.plot(x_lo_b, fit_best["rssi0"] - 10.0 * fit_best["n_exp"] * np.log10(x_lo_b), color=C_BEST, lw=1.6, ls="--", alpha=0.78, zorder=4)
         if d_best_max < 3.49:
             x_rb = np.linspace(d_best_max, 3.50, 120)
@@ -1365,7 +1365,7 @@ def plot_single_point_2d_map(
     y_cur -= 0.045
 
     table_models = [
-        (featured_key, "LDPL Terbaik (4 Titik)"),
+        (featured_key, "Kalibrasi Terbaik"),
         ("BEST_PREFIX_K4_DIRECT", "LDPL Fisik Berurutan"),
         ("ALL_RAW", "LDPL Kalibrasi Penuh"),
         ("FS_N2_PER_ANT", "Ruang Bebas n = 2,0"),
@@ -1788,7 +1788,7 @@ def compute_all() -> dict:
     # Featured LDPL Terbaik model: zero-leakage 1D-optimal k>=4 combinatorial bundle (direct 1D parameters)
     # where all 3 antennas pass Bab III gates (n >= 1.10 & R^2_pt >= 0.85).
     featured_key = "BEST_COMB_K4_DIRECT"
-    featured_label = "LDPL Terbaik (4 Titik)"
+    featured_label = "Kalibrasi Terbaik (4 Titik)"
 
     return {
         "rows_d1": rows_d1,
