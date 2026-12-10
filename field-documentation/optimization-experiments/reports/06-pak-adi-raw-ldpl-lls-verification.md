@@ -19,7 +19,7 @@ Seluruh `72` model 1D dihitung pada dataset imutabel Setup v2 (`TAG #05`) tanpa 
 
 ![Model 1D LDPL Murni dari Seluruh Sampel RSSI Mentah Tanpa Rata-Rata dan Tanpa Pre-Processing](../charts/14_pak_adi_1d_pure_raw_scatter_ldpl_curve.png)
 
-*Catatan tampilan*: Grafik di atas menampilkan versi bersih pada sumbu jarak titik kalibrasi lantai $d_{xy}$ (`1,00–3,50 m`) dengan kurva kanonis 3D-LDPL ($d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$; **murni awan *scatter* sampel mentah valid + 1 kurva `RAW_POOLED_LDPL` + persamaan & $R^2$**, tanpa titik rata-rata, tanpa *error bar*, dan tanpa garis pembanding), sedangkan grafik komparatif berikut memetakan terhadap $d_{3\text{D}}$ serta menambahkan lapisan diagnostik `TM20`, polinomial Deg-2/3, dan *mean ± 1 SD*:
+*Catatan tampilan*: Grafik di atas menampilkan versi bersih pada sumbu jarak horizontal dari dasar *stand* antena $d_{xy}$ dimulai penuh dari `0,0 m` dengan regresi 2D-LDPL langsung dan perpanjangan putus-putus hingga `0,15 m` agar kelengkungan logaritmik di bawah $d_0 = 1{,}00\text{ m}$ tampak jelas (lihat Subbab 2 untuk dampak pengabaian beda tinggi $\Delta h$ terhadap $n$), sedangkan grafik komparatif berikut menggunakan model kanonis 3D-LDPL ($d_{3\text{D}}$) beserta lapisan diagnostik `TM20`, polinomial Deg-2/3, dan *mean ± 1 SD*:
 
 ![Verifikasi 1D Pak Adi Kurva Logaritmik LDPL vs Diagnostik Polinomial pada Awan Sampel RSSI Mentah](../charts/11_pak_adi_1d_all_points_raw_scatter_log_vs_poly.png)
 

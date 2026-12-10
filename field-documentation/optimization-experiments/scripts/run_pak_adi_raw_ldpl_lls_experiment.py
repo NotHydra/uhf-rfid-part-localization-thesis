@@ -1213,16 +1213,16 @@ def generate_charts(
     rng_clean = np.random.default_rng(101)
     fig, axes = plt.subplots(2, 3, figsize=(16.5, 9.6), dpi=DPI)
     for ax, (sid, panel_title) in zip(axes.flat, grid_order_clean):
-        _, _, _, dh, dxy_s, full_s, _ = scope_by_id[sid]
+        _, _, _, _dh, dxy_s, full_s, _ = scope_by_id[sid]
         dxy_pts = np.asarray(dxy_s, dtype=float)
-        rp = fit_cache[(sid, "d_3D")]["RAW_POOLED_LDPL"]
+        rp = fit_cache[(sid, "d_xy")]["RAW_POOLED_LDPL"]
 
         ax.set_facecolor("#ffffff")
         ax.grid(True, color="#cbd5e1", alpha=0.45, linestyle="--", linewidth=0.7)
 
         xs_sc, ys_sc = [], []
         for dx_val, arr in zip(dxy_pts, full_s):
-            jit = rng_clean.uniform(-0.018, 0.018, size=len(arr))
+            jit = rng_clean.uniform(-0.016, 0.016, size=len(arr))
             xs_sc.append(np.full(len(arr), dx_val) + jit)
             ys_sc.append(arr)
         all_y = np.concatenate(ys_sc)
@@ -1238,22 +1238,51 @@ def generate_charts(
             zorder=2,
         )
 
-        dxy_grid = np.linspace(float(dxy_pts[0]) - 0.08, float(dxy_pts[-1]) + 0.08, 240)
-        d3d_grid = np.sqrt(dxy_grid**2 + dh**2)
-        y_rp = rp["rssi0"] - 10.0 * rp["n_exp"] * np.log10(d3d_grid)
+        # Unclipped horizontal-distance axis from 0,0 m: dashed extrapolation (< 1,00 m)
+        # + solid measured-range curve (1,00 m..d_max) so the logarithmic elbow is clearly visible
+        d_extrap_start = 0.15
+        dg_extrap = np.linspace(d_extrap_start, float(dxy_pts[0]), 160)
+        y_extrap = rp["rssi0"] - 10.0 * rp["n_exp"] * np.log10(dg_extrap)
         ax.plot(
-            dxy_grid,
-            y_rp,
+            dg_extrap,
+            y_extrap,
+            color="#dc2626",
+            lw=2.1,
+            ls="--",
+            alpha=0.88,
+            label="Ekstrapolasi Kurva Logaritmik LDPL (< 1,00 m)",
+            zorder=3,
+        )
+
+        dg_meas = np.linspace(float(dxy_pts[0]), float(dxy_pts[-1]) + 0.06, 180)
+        y_meas = rp["rssi0"] - 10.0 * rp["n_exp"] * np.log10(dg_meas)
+        ax.plot(
+            dg_meas,
+            y_meas,
             color="#dc2626",
             lw=2.6,
-            label="Kurva Kanonis 3D-LDPL (OLS seluruh sampel mentah, $d_{3\\mathrm{D}} = \\sqrt{d_{xy}^2 + \\Delta h^2}$)",
+            label="Kurva Logaritmik LDPL pada Rentang Terukur (OLS mentah)",
             zorder=4,
+        )
+
+        # Subtle vertical reference line at d0 = 1,00 m showing RSSI0 anchor
+        ax.axvline(1.0, color="#64748b", ls=":", lw=1.0, alpha=0.65, zorder=1)
+        ax.scatter(
+            [1.0],
+            [rp["rssi0"]],
+            marker="D",
+            s=30,
+            facecolor="#ffffff",
+            edgecolor="#dc2626",
+            linewidth=1.5,
+            label="Titik Referensi $d_0 = 1{,}00$ m ($\\mathrm{RSSI}_0$)",
+            zorder=5,
         )
 
         n_smp_id = f"{rp['n_eval_samples']:,}".replace(",", ".")
         eq_box = (
-            f"3D-LDPL (N = {n_smp_id} sampel; Δh = {fmt_id(dh, 2)} m)\n"
-            + f"RSSI(d₃D) = {fmt_id(rp['rssi0'], 2)} − {fmt_id(10.0 * rp['n_exp'], 2)}·log₁₀(d₃D)\n"
+            f"LDPL Logaritmik (N = {n_smp_id} sampel mentah)\n"
+            + f"RSSI(d) = {fmt_id(rp['rssi0'], 2)} − {fmt_id(10.0 * rp['n_exp'], 2)}·log₁₀(d)\n"
             + f"n = {fmt_id(rp['n_exp'], 3)}  |  R²(sampel) = {fmt_id(rp['r2_sample_raw'], 3)}  |  σ = {fmt_id(rp['rmse_sample_db'], 2)} dB"
         )
         ax.text(
@@ -1261,24 +1290,26 @@ def generate_charts(
             0.035,
             eq_box,
             transform=ax.transAxes,
-            fontsize=7.5,
+            fontsize=7.4,
             va="bottom",
             ha="left",
             family="DejaVu Sans",
-            bbox=dict(boxstyle="round,pad=0.38", facecolor="#ffffff", edgecolor="#94a3b8", alpha=0.95),
+            bbox=dict(boxstyle="round,pad=0.36", facecolor="#ffffff", edgecolor="#94a3b8", alpha=0.95),
             zorder=6,
         )
         ax.set_title(panel_title, pad=6)
-        ax.set_xlabel("Jarak Titik Kalibrasi Horizontal, $d_{xy}$ (m)")
+        ax.set_xlabel("Jarak dari Dasar Stand Antena, $d_{xy}$ (m)")
         ax.set_ylabel("RSSI (dBm)")
-        ax.set_xticks(dxy_pts)
-        ax.set_xticklabels([fmt_id(v, 2) for v in dxy_pts], fontsize=7.3 if len(dxy_pts) >= 10 else 8.1)
-        ax.set_xlim(float(dxy_pts[0]) - 0.14, float(dxy_pts[-1]) + 0.14)
-        ax.yaxis.set_major_locator(MultipleLocator(2))
-        ax.yaxis.set_major_formatter(comma_axis(0))
-        y_lo = min(float(np.min(all_y)) - 3.6, -84.5)
-        y_hi = float(np.max(all_y)) + 1.4
+        ax.set_xlim(0.0, float(dxy_pts[-1]) + 0.18)
+        ax.xaxis.set_major_locator(MultipleLocator(0.5))
+        ax.xaxis.set_major_formatter(comma_axis(1))
+
+        y_lo = float(np.min(all_y)) - 3.3
+        y_hi = max(float(np.max(all_y)), float(y_extrap[0])) + 1.4
+        y_span = y_hi - y_lo
         ax.set_ylim(y_lo, y_hi)
+        ax.yaxis.set_major_locator(MultipleLocator(2 if y_span <= 16.5 else 4))
+        ax.yaxis.set_major_formatter(comma_axis(0))
 
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(
@@ -1290,8 +1321,8 @@ def generate_charts(
         frameon=True,
         facecolor="#f8fafc",
         edgecolor="#cbd5e1",
-        fontsize=8.5,
-        markerscale=1.4,
+        fontsize=8.2,
+        markerscale=1.25,
     )
     fig.suptitle(
         "Model 1D LDPL Murni dari Seluruh Sampel RSSI Mentah (Tanpa Rata-Rata & Tanpa Pre-Processing)",
@@ -1302,14 +1333,14 @@ def generate_charts(
     fig.text(
         0.5,
         0.008,
-        "Catatan: Sumbu-X menampilkan jarak titik kalibrasi di lantai ($d_{xy}$), sedangkan kurva merah menggunakan model kanonis 3D-LDPL ($d_{3\\mathrm{D}} = \\sqrt{d_{xy}^2 + \\Delta h^2}$); jitter ±0,018 m hanya untuk keterbacaan densitas.",
+        "Catatan: Sumbu-X dimulai dari 0,0 m memakai jarak horizontal dari dasar stand antena ($d_{xy}$); garis merah putus-putus memperpanjang kurva logaritmik hingga $0{,}15$ m untuk memperlihatkan kelengkungan di bawah $d_0 = 1{,}00$ m (jitter ±0,016 m hanya untuk keterbacaan densitas).",
         ha="center",
         va="bottom",
-        fontsize=7.9,
+        fontsize=7.6,
         color="#475569",
         style="italic",
     )
-    fig.tight_layout(rect=(0.0, 0.025, 1.0, 0.922))
+    fig.tight_layout(rect=(0.0, 0.025, 1.0, 0.902))
     fig.savefig(CHARTS_DIR / "14_pak_adi_1d_pure_raw_scatter_ldpl_curve.png", dpi=DPI)
     plt.close(fig)
     print("Generated charts 11, 12, 13, 14 cleanly.")
