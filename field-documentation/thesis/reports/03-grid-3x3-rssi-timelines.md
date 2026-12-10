@@ -6,9 +6,9 @@ Pengujian dilaksanakan secara berurutan mengikuti lintasan **`U07 → U08 → U0
 
 ---
 
-## 1. Ringkasan Jendela Bersih Sembilan Titik Uji (`U01–U09`)
+## 1. Ringkasan Window Bersih Sembilan Titik Uji (`U01–U09`)
 
-| Urutan | Titik & Zona | Jendela Bersih (`WITA`) | Sampel (`A1 / A2 / A3`) | Rata-Rata Mentah (`A1 / A2 / A3`, `dBm`) | `TM20` (`A1 / A2 / A3`, `dBm`) |
+| Urutan | Titik & Zona | Window Bersih (`WITA`) | Sampel (`A1 / A2 / A3`) | Rata-Rata Mentah (`A1 / A2 / A3`, `dBm`) | `TM20` (`A1 / A2 / A3`, `dBm`) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | `1` | **`U07`** *(Tepi)* | `14:33:15–14:34:55` | `631 / 646 / 645` | `-73,78 / -73,29 / -73,46` | `-73,83 / -73,35 / -73,50` |
 | `2` | **`U08`** *(Luar)* | `14:39:15–14:41:50` | `962 / 988 / 981` | `-72,71 / -72,28 / -71,96` | `-72,52 / -72,11 / -71,88` |

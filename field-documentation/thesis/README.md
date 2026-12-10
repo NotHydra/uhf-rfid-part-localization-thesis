@@ -51,7 +51,7 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 | [`results/02_ldpl_combination_search_all.csv`](results/02_ldpl_combination_search_all.csv) | `2.065` | Hasil eksplorasi seluruh kombinasi titik $k \ge 3$ (`A1`: `1.981`, `A2`: `42`, `A3`: `42`) secara *zero-leakage* |
 | [`results/03_ldpl_selected_models_and_dxy_audit.csv`](results/03_ldpl_selected_models_and_dxy_audit.csv) | `6` | Perbandingan `2` versi per antena (`Nol Eksklusi` vs. `LDPL Terbaik`) serta audit $d_{3\text{D}}$ vs. $d_{xy}$ |
 | [`results/04_grid_u01_u09_2d_lls_settled.csv`](results/04_grid_u01_u09_2d_lls_settled.csv) | `32` | Evaluasi *settled* `LLS_2D` `U01–U09` lintas `16` model × `2` inferensi (`TM20` & `RAW_MEAN`) |
-| [`results/05_grid_u01_u09_sliding_window.csv`](results/05_grid_u01_u09_sliding_window.csv) | `44` | Evaluasi jendela geser `2,5 dtk` & `3,0 dtk` ($s_x, s_y, s_{xy}$, `TERKINI`, `INSUFFICIENT`, `ANOMALOUS`) |
+| [`results/05_grid_u01_u09_sliding_window.csv`](results/05_grid_u01_u09_sliding_window.csv) | `44` | Evaluasi *sliding window* `2,5 dtk` & `3,0 dtk` ($s_x, s_y, s_{xy}$, `TERKINI`, `INSUFFICIENT`, `ANOMALOUS`) |
 
 ### Perintah Regenerasi & Audit Otomatis
 

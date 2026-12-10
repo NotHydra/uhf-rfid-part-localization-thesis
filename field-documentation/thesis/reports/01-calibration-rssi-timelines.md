@@ -1,14 +1,14 @@
 # Bagian 1 — Timeline Kronologis RSSI Mentah Kalibrasi Antena (`A1`, `A2`, & `A3`)
 
-Bagian ini menyajikan rekaman kronologis penuh seluruh sampel RSSI mentah (`TAG #05`, EPC `E280689400004035E34544F1`) dalam waktu lokal bengkel **WITA (`UTC+8`)** khusus untuk tahapan **kalibrasi 1D masing-masing antena** pada eksperimen lapangan **Setup v2** (`A1` & `A2` pada `4 Desember 2026`; `A3` pada `7 Desember 2026`). Seluruh statistik per jendela bersih dirangkum pada [`01_calibration_windows_summary.csv`](../results/01_calibration_windows_summary.csv), sedangkan *timeline* kronologis sesi evaluasi grid $3 \times 3$ (`U01–U09`) dipisahkan pada [Bagian 3](03-grid-3x3-rssi-timelines.md).
+Bagian ini menyajikan rekaman kronologis penuh seluruh sampel RSSI mentah (`TAG #05`, EPC `E280689400004035E34544F1`) dalam waktu lokal bengkel **WITA (`UTC+8`)** khusus untuk tahapan **kalibrasi 1D masing-masing antena** pada eksperimen lapangan **Setup v2** (`A1` & `A2` pada `4 Desember 2026`; `A3` pada `7 Desember 2026`). Seluruh statistik per *window* bersih dirangkum pada [`01_calibration_windows_summary.csv`](../results/01_calibration_windows_summary.csv), sedangkan *timeline* kronologis sesi evaluasi grid $3 \times 3$ (`U01–U09`) dipisahkan pada [Bagian 3](03-grid-3x3-rssi-timelines.md).
 
 ---
 
 ## 1. Antena 1 (`4 Desember 2026`, `11` Titik, $\Delta h = 1{,}25\text{ m}$)
 
-Total sampel RSSI mentah `Antena 1` pada rentang *timeline* `14:04:00–14:44:00 WITA` tercatat sebanyak **`13.511`** bacaan, dengan **`6.305`** sampel berada dalam `11` jendela kalibrasi bersih (`1,00–3,50 m`, langkah `0,25 m`, orientasi *tag* datar `+Z` menghadap `A2`):
+Total sampel RSSI mentah `Antena 1` pada rentang *timeline* `14:04:00–14:44:00 WITA` tercatat sebanyak **`13.511`** bacaan, dengan **`6.305`** sampel berada dalam `11` *window* kalibrasi bersih (`1,00–3,50 m`, langkah `0,25 m`, orientasi *tag* datar `+Z` menghadap `A2`):
 
-| $d_{xy}$ (`m`) | $d_{3\text{D}}$ (`m`) | Jendela Bersih (`WITA`) | Durasi (`dtk`) | $N$ Sampel | Laju (`Hz`) | Rata-Rata Mentah (`dBm`) | `SD` (`dB`) | `[Min; Maks]` (`dBm`) | `TM20` (`dBm`) |
+| $d_{xy}$ (`m`) | $d_{3\text{D}}$ (`m`) | Window Bersih (`WITA`) | Durasi (`dtk`) | $N$ Sampel | Laju (`Hz`) | Rata-Rata Mentah (`dBm`) | `SD` (`dB`) | `[Min; Maks]` (`dBm`) | `TM20` (`dBm`) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `1,00` | `1,6008` | `14:10:45–14:12:00` | `75` | `492` | `6,56` | `-75,69` | `1,28` | `[-78,40; -70,20]` | `-75,78` |
 | `1,25` | `1,7678` | `14:06:30–14:08:30` | `120` | `773` | `6,44` | `-76,22` | `0,93` | `[-80,10; -72,20]` | `-76,09` |
@@ -28,9 +28,9 @@ Total sampel RSSI mentah `Antena 1` pada rentang *timeline* `14:04:00–14:44:00
 
 ## 2. Antena 2 (`4 Desember 2026`, `6` Titik, $\Delta h = 1{,}25\text{ m}$)
 
-Total sampel RSSI mentah `Antena 2` pada rentang *timeline* `16:18:30–16:42:30 WITA` mencapai **`6.785`** bacaan, dengan **`2.425`** sampel pada `6` jendela kalibrasi bersih (`1,00–3,00 m`; jarak `3,50 m` terhalang fisik *part* bengkel sehingga disubstitusi titik `2,75 m` tanpa melepas *tag*):
+Total sampel RSSI mentah `Antena 2` pada rentang *timeline* `16:18:30–16:42:30 WITA` mencapai **`6.785`** bacaan, dengan **`2.425`** sampel pada `6` *window* kalibrasi bersih (`1,00–3,00 m`; jarak `3,50 m` terhalang fisik *part* bengkel sehingga disubstitusi titik `2,75 m` tanpa melepas *tag*):
 
-| $d_{xy}$ (`m`) | $d_{3\text{D}}$ (`m`) | Jendela Bersih (`WITA`) | Durasi (`dtk`) | $N$ Sampel | Laju (`Hz`) | Rata-Rata Mentah (`dBm`) | `SD` (`dB`) | `[Min; Maks]` (`dBm`) | `TM20` (`dBm`) |
+| $d_{xy}$ (`m`) | $d_{3\text{D}}$ (`m`) | Window Bersih (`WITA`) | Durasi (`dtk`) | $N$ Sampel | Laju (`Hz`) | Rata-Rata Mentah (`dBm`) | `SD` (`dB`) | `[Min; Maks]` (`dBm`) | `TM20` (`dBm`) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `1,00` | `1,6008` | `16:19:45–16:21:15` | `90` | `617` | `6,86` | `-73,54` | `1,18` | `[-76,80; -69,10]` | `-73,56` |
 | `1,50` | `1,9526` | `16:23:15–16:24:30` | `75` | `545` | `7,27` | `-75,15` | `0,81` | `[-77,70; -72,60]` | `-75,12` |
@@ -45,9 +45,9 @@ Total sampel RSSI mentah `Antena 2` pada rentang *timeline* `16:18:30–16:42:30
 
 ## 3. Antena 3 (`7 Desember 2026`, `6` Titik, $\Delta h = 1{,}20\text{ m}$)
 
-Total sampel RSSI mentah `Antena 3` pada rentang `13:32:30–14:13:30 WITA` mencapai **`13.443`** bacaan, dengan **`3.187`** sampel dalam `6` jendela bersih (`1,00–3,50 m`, *part* baja pengganti `z_tag ≈ 0,25 m`). Rentang `13:39:30–14:04:45 WITA` ditandai terpisah sebagai jeda *forklift*, pemulihan daya URA4, serta *Run-1* diagnostik yang dieksklusi dari kalibrasi bersih:
+Total sampel RSSI mentah `Antena 3` pada rentang `13:32:30–14:13:30 WITA` mencapai **`13.443`** bacaan, dengan **`3.187`** sampel dalam `6` *window* bersih (`1,00–3,50 m`, *part* baja pengganti `z_tag ≈ 0,25 m`). Rentang `13:39:30–14:04:45 WITA` ditandai terpisah sebagai jeda *forklift*, pemulihan daya URA4, serta *Run-1* diagnostik yang dieksklusi dari kalibrasi bersih:
 
-| $d_{xy}$ (`m`) | $d_{3\text{D}}$ (`m`) | Jendela Bersih (`WITA`) | Durasi (`dtk`) | $N$ Sampel | Laju (`Hz`) | Rata-Rata Mentah (`dBm`) | `SD` (`dB`) | `[Min; Maks]` (`dBm`) | `TM20` (`dBm`) |
+| $d_{xy}$ (`m`) | $d_{3\text{D}}$ (`m`) | Window Bersih (`WITA`) | Durasi (`dtk`) | $N$ Sampel | Laju (`Hz`) | Rata-Rata Mentah (`dBm`) | `SD` (`dB`) | `[Min; Maks]` (`dBm`) | `TM20` (`dBm`) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `1,00` | `1,5620` | `13:33:30–13:34:55` | `85` | `633` | `7,45` | `-72,18` | `0,83` | `[-74,50; -69,40]` | `-72,19` |
 | `1,50` | `1,9209` | `13:35:30–13:36:44` | `74` | `479` | `6,47` | `-73,89` | `0,59` | `[-75,40; -70,70]` | `-73,93` |

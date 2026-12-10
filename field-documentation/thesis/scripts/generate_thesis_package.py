@@ -508,8 +508,8 @@ def plot_calibration_timeline(
     ax.set_title(session_title, pad=10)
 
     handles, labels = ax.get_legend_handles_labels()
-    handles.append(Line2D([0], [0], color=C_NAVY, lw=2.0, label="Rata-Rata per Jendela (x̄ ± SD, [Min; Maks] dBm)"))
-    handles.append(mpatches.Patch(facecolor="#dbeafe", edgecolor=C_BORDER, alpha=0.65, label="Jendela Kalibrasi Bersih Valid"))
+    handles.append(Line2D([0], [0], color=C_NAVY, lw=2.0, label="Rata-Rata per Window (x̄ ± SD, [Min; Maks] dBm)"))
+    handles.append(mpatches.Patch(facecolor="#dbeafe", edgecolor=C_BORDER, alpha=0.65, label="Window Kalibrasi Bersih Valid"))
     ax.legend(handles=handles, loc="lower left", frameon=True, facecolor="white", framealpha=0.94, ncol=3, fontsize=7.8)
 
     fig.tight_layout()
@@ -1149,7 +1149,7 @@ def plot_2d_repeatability_and_fallback(
     ax1.set_xticklabels(names, fontweight="bold")
     ax1.yaxis.set_major_formatter(id_comma_formatter(2))
     ax1.set_ylabel("Simpangan Baku Presisi 2D, s_xy (m)")
-    ax1.set_title(f"Presisi Pengulangan (Jendela 2,5 dtk) — {featured_label}", fontsize=9.8, pad=8)
+    ax1.set_title(f"Presisi Pengulangan (Window 2,5 dtk) — {featured_label}", fontsize=9.8, pad=8)
     ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.6)
 
     # Right panel: stacked fallback breakdown for TM20 2.5 s
@@ -1171,7 +1171,7 @@ def plot_2d_repeatability_and_fallback(
     ax2.set_xticklabels(names, fontweight="bold")
     ax2.yaxis.set_major_locator(MultipleLocator(20.0))
     ax2.yaxis.set_major_formatter(id_comma_formatter(0))
-    ax2.set_ylabel("Proporsi Jendela Pengamatan (%)")
+    ax2.set_ylabel("Proporsi Window Pengamatan (%)")
     ax2.set_title("Distribusi Status Lokalisasi & Fallback TERTAHAN (2,5 dtk, TM20)", fontsize=9.8, pad=8)
     ax2.legend(loc="upper center", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.2, ncol=3)
 
@@ -1332,7 +1332,7 @@ def plot_single_point_2d_map(
 
     meta_box = (
         f"Koordinat Aktual   : ({fmt_id(gx,2)} m; {fmt_id(gy,2)} m)  |  Zona: {ZONE_LABELS_ID[zone]}\n"
-        f"Jendela Bersih     : {t0_s[11:]}–{t1_s[11:]} WITA (Urutan uji ke-{exec_ord})\n"
+        f"Window Bersih      : {t0_s[11:]}–{t1_s[11:]} WITA (Urutan uji ke-{exec_ord})\n"
         f"Orientasi Tag      : {ori_txt}\n"
         f"Sampel (P1/P2/P3)  : {fmt_int_id(u_raw_stats['counts'][1])} / {fmt_int_id(u_raw_stats['counts'][2])} / {fmt_int_id(u_raw_stats['counts'][3])} bacaan\n"
         f"RSSI Mentah (dBm)  : P1 {fmt_id(u_raw_stats['raw_mean'][1],2)} | P2 {fmt_id(u_raw_stats['raw_mean'][2],2)} | P3 {fmt_id(u_raw_stats['raw_mean'][3],2)}\n"
@@ -1379,7 +1379,7 @@ def plot_single_point_2d_map(
     )
     y_cur -= 0.285
 
-    ax_info.text(0.0, y_cur, f"Presisi & Fallback Jendela 2,5 dtk ({featured_label})", fontsize=9.2, fontweight="bold", color=C_NAVY, va="top")
+    ax_info.text(0.0, y_cur, f"Presisi & Fallback Window 2,5 dtk ({featured_label})", fontsize=9.2, fontweight="bold", color=C_NAVY, va="top")
     y_cur -= 0.045
 
     sxy_tm_s = fmt_id(sw_tm["sxy_m"], 3) + " m" if not math.isnan(sw_tm["sxy_m"]) else "—"
@@ -1387,7 +1387,7 @@ def plot_single_point_2d_map(
     sx_s = fmt_id(sw_tm["sx_m"], 3) + " m" if not math.isnan(sw_tm["sx_m"]) else "—"
     sy_s = fmt_id(sw_tm["sy_m"], 3) + " m" if not math.isnan(sw_tm["sy_m"]) else "—"
     sw_box = (
-        f"Jendela Total      : {sw_tm['n_windows']} jendela (Δt = 2,5 dtk, M_min = 5)\n"
+        f"Window Total       : {sw_tm['n_windows']} window (Δt = 2,5 dtk, M_min = 5)\n"
         f"Status TERKINI     : {sw_tm['n_terkini']}/{sw_tm['n_windows']} ({fmt_id(sw_tm['terkini_pct'],1)}%)\n"
         f"TERTAHAN (INSUFF)  : {sw_tm['n_insuff']}/{sw_tm['n_windows']} ({fmt_id(sw_tm['insufficient_pct'],1)}%)\n"
         f"TERTAHAN (ANOM)    : {sw_tm['n_anom']}/{sw_tm['n_windows']} ({fmt_id(sw_tm['anomalous_pct'],1)}%)\n"

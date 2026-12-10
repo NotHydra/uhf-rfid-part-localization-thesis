@@ -30,7 +30,7 @@ Tabel berikut membandingkan performa seluruh model empiris hasil eksplorasi subs
 
 ## 2. Presisi Pengulangan (`2,5 dtk` & `3,0 dtk`), *Truncated Mean*, & Tata Kelola `TERTAHAN`
 
-Evaluasi jendela waktu geser non-tumpang-tindih (**`600` jendela pada `2,5 dtk`** dan **`498` jendela pada `3,0 dtk`**) mengungkap perbedaan operasional mendasar antara model terkalibrasi empiris dan model ruang bebas:
+Evaluasi *sliding window* non-tumpang-tindih (**`600` *window* pada `2,5 dtk`** dan **`498` *window* pada `3,0 dtk`**) mengungkap perbedaan operasional mendasar antara model terkalibrasi empiris dan model ruang bebas:
 
 | Model (`LLS_2D`) | Inferensi | `2,5 dtk` `TERKINI` | `2,5 dtk` `INSUFF` | `2,5 dtk` `ANOM` | `2,5 dtk` $s_{xy}$ (`m`) | `2,5 dtk` `MAE` (`m`) | `3,0 dtk` `TERKINI` / $s_{xy}$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -48,8 +48,8 @@ Evaluasi jendela waktu geser non-tumpang-tindih (**`600` jendela pada `2,5 dtk`*
 ## 3. Sintesis Temuan Utama untuk Pembahasan Bab IV
 
 1. **Bukti Empiris Keunggulan Kalibrasi LDPL Terbaik vs. Nol Eksklusi**: Memaksakan `A3` `3,00–3,50 m` pada **`ALL_RAW`** menghancurkan lokalisasi 2D (`MAE = 8,680 m`, `Maks = 24,496 m`, `ANOMALOUS = 57,00%`). Sebaliknya, model **`LDPL Terbaik` (`Kombinasi 4 Titik`)** yang dipilih objektif dari kualitas 1D tanpa mengintip `U01–U09` menurunkan `MAE` hingga **`1,210 m`** (`3/9` titik sub-meter: `U05 = 0,241 m`, `U04 = 0,969 m`, `U02 = 0,971 m`) dengan **`0/27` *clamping*** serta ketersediaan **`78,33% TERKINI`** (`6,17% ANOMALOUS_GEOMETRY`).
-2. **Mengapa `n = 2,0` dan `γ = 4,0` Tampak Rendah di *Settled* Namun Gagal Secara Operasional**: Meskipun `Backscatter γ = 4,0` mencatat `MAE` statis `1,186 m`, peta vektor membuktikan seluruh `9` estimasinya kolaps ke sentroid `(2,20; 4,80)` akibat `10/27` (`37,0%`) *clamping* radius nol dan hanya mencapai `1/9` titik sub-meter (`U05`). Pada jendela waktu nyata `2,5 dtk`, **`γ = 4,0` ditolak `74,83%` oleh gerbang residual geometris (`TERKINI` hanya `9,67%`)** dan `n = 2,0` ditolak `23,00%` (`TERKINI = 61,50%`), sedangkan **LDPL Terbaik** mempertahankan **`0/27` *clamping*** dan **`78,33% TERKINI`**.
-3. **Kontribusi Terukur *Truncated Mean Filtering* (`TM20`) pada Tahap Inferensi**: Pada model unggulan `BEST_COMB_K4_T05H2`, penerapan `TM20` ($\alpha = 0{,}20$) pada jendela `2,5 dtk` menurunkan dispersi presisi rata-rata $s_{xy}$ sebesar **`-7,1%`** (`0,160 → 0,148 m`) dan menekan fluktuasi titik pusat `U05` sebesar **`-23,1%`** (`0,268 → 0,206 m`), seraya mempertahankan `win_MAE = 1,150 m` lebih tajam dibandingkan `RAW_MEAN` (`1,154 m`).
+2. **Mengapa `n = 2,0` dan `γ = 4,0` Tampak Rendah di *Settled* Namun Gagal Secara Operasional**: Meskipun `Backscatter γ = 4,0` mencatat `MAE` statis `1,186 m`, peta vektor membuktikan seluruh `9` estimasinya kolaps ke sentroid `(2,20; 4,80)` akibat `10/27` (`37,0%`) *clamping* radius nol dan hanya mencapai `1/9` titik sub-meter (`U05`). Pada *window* waktu nyata `2,5 dtk`, **`γ = 4,0` ditolak `74,83%` oleh gerbang residual geometris (`TERKINI` hanya `9,67%`)** dan `n = 2,0` ditolak `23,00%` (`TERKINI = 61,50%`), sedangkan **LDPL Terbaik** mempertahankan **`0/27` *clamping*** dan **`78,33% TERKINI`**.
+3. **Kontribusi Terukur *Truncated Mean Filtering* (`TM20`) pada Tahap Inferensi**: Pada model unggulan `BEST_COMB_K4_T05H2`, penerapan `TM20` ($\alpha = 0{,}20$) pada *window* `2,5 dtk` menurunkan dispersi presisi rata-rata $s_{xy}$ sebesar **`-7,1%`** (`0,160 → 0,148 m`) dan menekan fluktuasi titik pusat `U05` sebesar **`-23,1%`** (`0,268 → 0,206 m`), seraya mempertahankan `win_MAE = 1,150 m` lebih tajam dibandingkan `RAW_MEAN` (`1,154 m`).
 
 ---
 Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 3 — Timeline Kronologis Evaluasi Grid 3×3](03-grid-3x3-rssi-timelines.md) | Lanjut ke: [Bagian 5 — Katalog Grafik Per Titik `U01–U09`](05-grid-3x3-per-point-catalog.md)

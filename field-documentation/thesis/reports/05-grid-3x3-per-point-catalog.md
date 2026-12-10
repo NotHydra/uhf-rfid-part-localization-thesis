@@ -1,6 +1,6 @@
 # Bagian 5 — Katalog Evaluasi Per Titik Grid $3 \times 3$ (`U01` s.d. `U09`)
 
-Bagian ini mendokumentasikan peta trilaterasi 2D terpadu **satu titik satu grafik (`9` PNG)** untuk seluruh sembilan posisi referensi pada grid $3 \times 3$ (`U01–U09`) dengan model kanonis `LLS_2D` (inferensi `TM20`). Setiap grafik menampilkan koordinat aktual, lingkaran estimasi jarak $\hat{d}_{xy,1..3}$ dari model unggulan **`LDPL Terbaik (Kombinasi k≥4, Re-Anchor T05 H2)`**, perbandingan vektor galat terhadap **`LDPL Nol-Eksklusi`** (dengan indikator panah tepi saat divergen ke luar peta), **`Ruang Bebas 1-Arah (n = 2,0)`**, dan ***`Backscatter` 2-Arah ($\gamma = 4{,}0$)***, beserta kartu metrik presisi jendela `2,5 dtk`.
+Bagian ini mendokumentasikan peta trilaterasi 2D terpadu **satu titik satu grafik (`9` PNG)** untuk seluruh sembilan posisi referensi pada grid $3 \times 3$ (`U01–U09`) dengan model kanonis `LLS_2D` (inferensi `TM20`). Setiap grafik menampilkan koordinat aktual, lingkaran estimasi jarak $\hat{d}_{xy,1..3}$ dari model unggulan **`LDPL Terbaik (Kombinasi k≥4, Re-Anchor T05 H2)`**, perbandingan vektor galat terhadap **`LDPL Nol-Eksklusi`** (dengan indikator panah tepi saat divergen ke luar peta), **`Ruang Bebas 1-Arah (n = 2,0)`**, dan ***`Backscatter` 2-Arah ($\gamma = 4{,}0$)***, beserta kartu metrik presisi *window* `2,5 dtk`.
 
 ---
 
