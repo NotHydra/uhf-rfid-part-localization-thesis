@@ -23,7 +23,6 @@ Outputs under field-documentation/thesis/:
   - charts/timelines/          (6 PNGs: A1-A3 cal + A1-A3 2D grid)
   - charts/ldpl-1d/            (6 PNGs: A1-A3 curves + combinations + n=2/gamma=4 + RAW vs TM20)
   - charts/grid-2d-summary/    (3 PNGs: 2x3 vector map + error/zone + repeatability/fallback)
-  - charts/grid-2d-per-point/  (9 PNGs: U01-U09 unified per-point 2D maps)
 
 Dependencies: Python stdlib + numpy + matplotlib (zero pandas, zero scipy).
 """
@@ -43,7 +42,6 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.dates as mdates
-import matplotlib.gridspec as gridspec
 import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
@@ -76,7 +74,6 @@ DH_DAY2 = 1.20  # z_ant = 1.45 m, Day-2 replacement steel part z_tag ~= 0.25 m
 EPS_MAX = 2.50
 M_MIN = 5
 DPI = 200
-MAP_DPI = 210
 
 A1_DAY1_WINDOWS = [
     (1.00, "2026-12-04 14:10:45", "2026-12-04 14:12:00"),
@@ -121,12 +118,6 @@ U_GRID = [
     ("U08", (2.20, 3.70), "2026-12-07 14:39:15", "2026-12-07 14:41:50", "outside", 2, "Tetap (sama dengan U07)"),
     ("U09", (3.30, 3.70), "2026-12-07 14:49:00", "2026-12-07 14:51:55", "outside", 3, "Tetap (sama dengan U07)"),
 ]
-
-ZONE_LABELS_ID = {
-    "inside": "Dalam Segitiga",
-    "boundary": "Tepi Segitiga",
-    "outside": "Luar Segitiga",
-}
 
 PORT_COLORS = {1: "#0284c7", 2: "#dc2626", 3: "#16a34a"}
 PORT_NAMES = {1: "Antena 1", 2: "Antena 2", 3: "Antena 3"}
@@ -1474,240 +1465,6 @@ def plot_2d_repeatability_and_fallback(
     plt.close(fig)
 
 
-def plot_single_point_2d_map(
-    out_path: Path,
-    pt_tuple: tuple,
-    u_raw_stats: dict,
-    eval_settled: dict[tuple[str, str], dict],
-    sw_rows_by_key: dict[tuple[str, str, float], dict],
-    featured_key: str,
-    featured_label: str,
-) -> None:
-    """Plot dedicated unified 2D trilateration map + structured metrics panel for one U01-U09 point."""
-    name, (gx, gy), t0_s, t1_s, zone, exec_ord, ori_txt = pt_tuple
-
-    fig = plt.figure(figsize=(12.4, 6.85))
-    gs = gridspec.GridSpec(1, 2, width_ratios=[1.22, 1.0], wspace=0.14)
-    ax = fig.add_subplot(gs[0])
-    ax_info = fig.add_subplot(gs[1])
-    ax_info.axis("off")
-
-    draw_active_zone_base(ax)
-
-    # 1. Subtle trilateration distance circles for featured LDPL model
-    res_feat = eval_settled[(featured_key, "TM20")]["points"][name]
-    for p in (1, 2, 3):
-        r_xy = res_feat["d_xy"][p - 1]
-        if r_xy > 0.05:
-            circ = mpatches.Circle(
-                ANCHORS_2D[p],
-                radius=r_xy,
-                fill=False,
-                edgecolor=PORT_COLORS[p],
-                linewidth=0.95,
-                linestyle=":",
-                alpha=0.55,
-                zorder=3,
-            )
-            ax.add_patch(circ)
-
-    # 2. Ground Truth star with collision-free per-point label offsets
-    ax.scatter([gx], [gy], marker="*", s=220, color="#f59e0b", edgecolor=C_NAVY, linewidth=1.0, zorder=9, label="Koordinat Aktual (Ground Truth)")
-    gt_offset_map = {
-        "U01": (0.10, 0.14, "left", "bottom"),
-        "U02": (0.10, 0.14, "left", "bottom"),
-        "U03": (-0.10, 0.14, "right", "bottom"),
-        "U04": (0.10, -0.18, "left", "top"),
-        "U05": (0.14, -0.22, "left", "top"),
-        "U06": (0.10, 0.12, "left", "bottom"),
-        "U07": (0.10, -0.16, "left", "top"),
-        "U08": (0.10, -0.16, "left", "top"),
-        "U09": (0.10, -0.16, "left", "top"),
-    }
-    dx_g, dy_g, ha_g, va_g = gt_offset_map.get(name, (0.09, 0.09, "left", "bottom"))
-    ax.text(
-        gx + dx_g,
-        gy + dy_g,
-        f"{name} Aktual\n({fmt_id(gx,2)}; {fmt_id(gy,2)})",
-        fontsize=7.4,
-        fontweight="bold",
-        color=C_NAVY,
-        ha=ha_g,
-        va=va_g,
-        bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.82),
-        zorder=10,
-    )
-
-    # 3. Six plotted models (4 empirical RAW & TM20 models + 2 free-space baselines)
-    plotted_specs = [
-        (featured_key, "Terbaik (RAW)", C_BEST, "o", 74),
-        ("BEST_COMB_K4_TM20", "Terbaik (TM20)", C_TM20_BEST, "P", 70),
-        ("ALL_RAW", "Penuh (RAW)", C_ALL, "s", 64),
-        ("ALL_TM20", "Penuh (TM20)", C_TM20_ALL, "v", 64),
-        ("FS_N2_PER_ANT", "Ruang Bebas (n = 2,0)", C_N2, "^", 72),
-        ("FS_G4_PER_ANT", "Backscatter (γ = 4,0)", C_G4, "D", 60),
-    ]
-    xlo, xhi = 0.25, 4.15
-    ylo, yhi = 2.52, 6.75
-
-    offmap_notes: list[str] = []
-    for mkey, mlbl, col, mk, sz in plotted_specs:
-        pt_m = eval_settled[(mkey, "TM20")]["points"][name]
-        ex, ey, ek = pt_m["est_x"], pt_m["est_y"], pt_m["err_m"]
-        in_bounds = (xlo + 0.08 <= ex <= xhi - 0.08) and (ylo + 0.08 <= ey <= yhi - 0.08)
-        if in_bounds:
-            ax.scatter([ex], [ey], marker=mk, s=sz, color=col, edgecolor=C_NAVY, linewidth=0.85, zorder=8, label=mlbl)
-            ax.annotate(
-                "",
-                xy=(ex, ey),
-                xytext=(gx, gy),
-                arrowprops=dict(arrowstyle="->", color=col, lw=1.45, alpha=0.82),
-                zorder=6,
-            )
-        else:
-            # Project directional edge arrow onto map interior boundary
-            dx, dy = ex - gx, ey - gy
-            t_candidates = []
-            if dx > 1e-9:
-                t_candidates.append((xhi - 0.14 - gx) / dx)
-            elif dx < -1e-9:
-                t_candidates.append((xlo + 0.14 - gx) / dx)
-            if dy > 1e-9:
-                t_candidates.append((yhi - 0.14 - gy) / dy)
-            elif dy < -1e-9:
-                t_candidates.append((ylo + 0.14 - gy) / dy)
-            t_edge = min([t for t in t_candidates if t > 0] + [1.0])
-            bx, by = gx + t_edge * dx, gy + t_edge * dy
-            ax.annotate(
-                "",
-                xy=(bx, by),
-                xytext=(gx, gy),
-                arrowprops=dict(arrowstyle="-|>", color=col, lw=1.75, ls="--", alpha=0.90),
-                zorder=7,
-            )
-            ax.scatter([], [], marker=mk, s=sz, color=col, edgecolor=C_NAVY, label=f"{mlbl} (di luar peta)")
-            offmap_notes.append(f"{mlbl}: ({fmt_id(ex,2)}; {fmt_id(ey,2)}) m, eₖ = {fmt_id(ek,2)} m")
-
-    if offmap_notes:
-        ax.text(
-            0.985,
-            0.015,
-            "Divergensi Di Luar Peta:\n" + "\n".join(offmap_notes),
-            transform=ax.transAxes,
-            ha="right",
-            va="bottom",
-            fontsize=6.7,
-            fontweight="bold",
-            color="#991b1b",
-            bbox=dict(boxstyle="round,pad=0.25", facecolor="#fef2f2", edgecolor="#f87171", alpha=0.96),
-            zorder=10,
-        )
-
-    ax.set_title(f"Peta Trilaterasi 2D Titik {name}", fontsize=10.3, pad=74)
-    ax.legend(
-        loc="lower center",
-        bbox_to_anchor=(0.50, 1.015),
-        ncol=2,
-        frameon=True,
-        facecolor="white",
-        framealpha=0.96,
-        fontsize=6.75,
-        columnspacing=0.9,
-        handletextpad=0.4,
-    )
-
-    # Right panel: clean structured metrics card
-    sw_tm = sw_rows_by_key[(featured_key, "TM20", 2.5)]["points"][name]
-    sw_rw = sw_rows_by_key[(featured_key, "RAW_MEAN", 2.5)]["points"][name]
-
-    y_cur = 0.99
-    ax_info.text(0.0, y_cur, f"Ringkasan Titik Uji {name}", fontsize=10.8, fontweight="bold", color=C_NAVY, va="top")
-    y_cur -= 0.060
-
-    meta_box = (
-        f"Koordinat Aktual   : ({fmt_id(gx,2)} m; {fmt_id(gy,2)} m)  |  Zona: {ZONE_LABELS_ID[zone]}\n"
-        f"Window Bersih      : {t0_s[11:]}–{t1_s[11:]} WITA (Urutan uji ke-{exec_ord})\n"
-        f"Orientasi Tag      : {ori_txt}\n"
-        f"Sampel (P1/P2/P3)  : {fmt_int_id(u_raw_stats['counts'][1])} / {fmt_int_id(u_raw_stats['counts'][2])} / {fmt_int_id(u_raw_stats['counts'][3])} bacaan\n"
-        f"RSSI Mentah (dBm)  : P1 {fmt_id(u_raw_stats['raw_mean'][1],2)} | P2 {fmt_id(u_raw_stats['raw_mean'][2],2)} | P3 {fmt_id(u_raw_stats['raw_mean'][3],2)}\n"
-        f"RSSI TM20 (dBm)    : P1 {fmt_id(u_raw_stats['tm20'][1],2)} | P2 {fmt_id(u_raw_stats['tm20'][2],2)} | P3 {fmt_id(u_raw_stats['tm20'][3],2)}"
-    )
-    ax_info.text(
-        0.0,
-        y_cur,
-        meta_box,
-        fontsize=7.75,
-        family="DejaVu Sans Mono",
-        color=C_NAVY,
-        va="top",
-        bbox=dict(boxstyle="round,pad=0.42", facecolor="#f8fafc", edgecolor=C_BORDER),
-    )
-    y_cur -= 0.285
-
-    ax_info.text(0.0, y_cur, "Perbandingan Model LLS_2D (4 Empiris + 2 Teoretis)", fontsize=9.0, fontweight="bold", color=C_NAVY, va="top")
-    y_cur -= 0.042
-
-    table_models = [
-        (featured_key, "Terbaik (RAW)"),
-        ("BEST_COMB_K4_TM20", "Terbaik (TM20)"),
-        ("ALL_RAW", "Penuh (RAW)"),
-        ("ALL_TM20", "Penuh (TM20)"),
-        ("FS_N2_PER_ANT", "Ruang Bebas n = 2,0"),
-        ("FS_G4_PER_ANT", "Backscatter γ = 4,0"),
-    ]
-    rows_txt = [f"{'Model':<22} {'Estimasi (x̂; ŷ)':<16} {'eₖ (m)':>7} {'Clp':>4}"]
-    rows_txt.append("-" * 52)
-    for mk, ml in table_models:
-        pm = eval_settled[(mk, "TM20")]["points"][name]
-        est_s = f"({fmt_id(pm['est_x'],2)}; {fmt_id(pm['est_y'],2)})"
-        rows_txt.append(f"{ml[:22]:<22} {est_s:<16} {fmt_id(pm['err_m'],3):>7} {pm['clamped_ports']:>2}/3")
-
-    ax_info.text(
-        0.0,
-        y_cur,
-        "\n".join(rows_txt),
-        fontsize=7.45,
-        family="DejaVu Sans Mono",
-        color=C_NAVY,
-        va="top",
-        bbox=dict(boxstyle="round,pad=0.42", facecolor="white", edgecolor=C_BORDER),
-    )
-    y_cur -= 0.305
-
-    ax_info.text(0.0, y_cur, "Presisi Window 2,5 dtk (Terbaik RAW vs. RAW_MEAN)", fontsize=9.0, fontweight="bold", color=C_NAVY, va="top")
-    y_cur -= 0.042
-
-    sxy_tm_s = fmt_id(sw_tm["sxy_m"], 3) + " m" if not math.isnan(sw_tm["sxy_m"]) else "-"
-    sxy_rw_s = fmt_id(sw_rw["sxy_m"], 3) + " m" if not math.isnan(sw_rw["sxy_m"]) else "-"
-    sx_s = fmt_id(sw_tm["sx_m"], 3) + " m" if not math.isnan(sw_tm["sx_m"]) else "-"
-    sy_s = fmt_id(sw_tm["sy_m"], 3) + " m" if not math.isnan(sw_tm["sy_m"]) else "-"
-    sw_tm20_cal = sw_rows_by_key[("BEST_COMB_K4_TM20", "TM20", 2.5)]["points"][name]
-    sxy_cal_tm = fmt_id(sw_tm20_cal["sxy_m"], 3) + " m" if not math.isnan(sw_tm20_cal["sxy_m"]) else "-"
-    sw_box = (
-        f"Window Total       : {sw_tm['n_windows']} window (Δt = 2,5 dtk, M_min = 5)\n"
-        f"Status TERKINI     : {sw_tm['n_terkini']}/{sw_tm['n_windows']} ({fmt_id(sw_tm['terkini_pct'],1)}%) | Terbaik TM20: {fmt_id(sw_tm20_cal['terkini_pct'],1)}%\n"
-        f"TERTAHAN (INSUFF)  : {sw_tm['n_insuff']}/{sw_tm['n_windows']} ({fmt_id(sw_tm['insufficient_pct'],1)}%)\n"
-        f"TERTAHAN (ANOM)    : {sw_tm['n_anom']}/{sw_tm['n_windows']} ({fmt_id(sw_tm['anomalous_pct'],1)}%)\n"
-        f"Presisi Terbaik RAW: s_x={sx_s} | s_y={sy_s} | s_xy={sxy_tm_s}\n"
-        f"Presisi Pembanding : RawMean={sxy_rw_s} | Terbaik TM20={sxy_cal_tm}"
-    )
-    ax_info.text(
-        0.0,
-        y_cur,
-        sw_box,
-        fontsize=7.45,
-        family="DejaVu Sans Mono",
-        color=C_NAVY,
-        va="top",
-        bbox=dict(boxstyle="round,pad=0.40", facecolor="#f0fdf4", edgecolor="#86efac"),
-    )
-
-    fig.subplots_adjust(left=0.055, right=0.985, top=0.785, bottom=0.065, wspace=0.14)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=MAP_DPI)
-    plt.close(fig)
-
-
 # ---------------------------------------------------------------------------
 # Main Computation & Audit Pipeline
 # ---------------------------------------------------------------------------
@@ -2157,7 +1914,6 @@ def generate_all_charts(ctx: dict) -> list[Path]:
     t_dir = CHARTS_DIR / "timelines"
     l_dir = CHARTS_DIR / "ldpl-1d"
     s_dir = CHARTS_DIR / "grid-2d-summary"
-    p_dir = CHARTS_DIR / "grid-2d-per-point"
 
     # 1. Six per-antenna chronological raw RSSI timelines
     p = t_dir / "01_timeline_kalibrasi_a1_hari1.png"
@@ -2235,13 +1991,6 @@ def generate_all_charts(ctx: dict) -> list[Path]:
     plot_2d_repeatability_and_fallback(p, ctx["sw_summary"], fk, fl)
     created.append(p)
 
-    # 4. Nine dedicated per-point unified 2D trilateration maps (U01-U09)
-    for pt_tuple in U_GRID:
-        name = pt_tuple[0]
-        p = p_dir / f"{name.lower()}_peta_trilaterasi_2d.png"
-        plot_single_point_2d_map(p, pt_tuple, ctx["u_raw_stats"][name], ctx["eval_settled"], ctx["sw_summary"], fk, fl)
-        created.append(p)
-
     return created
 
 
@@ -2269,7 +2018,7 @@ def verify_persisted_csvs(ctx: dict) -> None:
 
 
 def audit_markdown_reports(ctx: dict) -> None:
-    """Verify key numeric figures in README.md and reports/01..05 match CSVs verbatim."""
+    """Verify key numeric figures in README.md and reports/01..04 match CSVs verbatim."""
     mismatches: list[str] = []
 
     def expect_substr(md_path: Path, token: str, desc: str) -> None:
@@ -2307,13 +2056,7 @@ def audit_markdown_reports(ctx: dict) -> None:
         expect_substr(r04, fmt_id(res["mae_m"], 3), f"{mkey} TM20 MAE")
         expect_substr(r04, fmt_id(res["rmse_m"], 3), f"{mkey} TM20 RMSE")
 
-    r05 = REPORTS_DIR / "05-grid-3x3-per-point-catalog.md"
     fk = ctx["featured_key"]
-    for name, *_ in U_GRID:
-        for mk in (fk, "BEST_COMB_K4_TM20", "ALL_RAW", "ALL_TM20"):
-            ek = ctx["eval_settled"][(mk, "TM20")]["points"][name]["err_m"]
-            expect_substr(r05, fmt_id(ek, 3), f"{name} {mk} e_k")
-
     readme = THESIS_FD_ROOT / "README.md"
     expect_substr(readme, fmt_id(ctx["eval_settled"][(fk, "TM20")]["mae_m"], 3), "README featured MAE")
     expect_substr(readme, fmt_id(ctx["eval_settled"][("BEST_COMB_K4_TM20", "TM20")]["mae_m"], 3), "README BEST_TM20 MAE")
@@ -2324,7 +2067,7 @@ def audit_markdown_reports(ctx: dict) -> None:
 
     if mismatches:
         raise AssertionError("THESIS REPORT AUDIT FAILED:\n  - " + "\n  - ".join(mismatches))
-    print("THESIS REPORT AUDIT PASSED: 0 numeric mismatches across README.md and reports/01..05.")
+    print("THESIS REPORT AUDIT PASSED: 0 numeric mismatches across README.md and reports/01..04.")
 
 
 def print_summary(ctx: dict) -> None:
@@ -2368,7 +2111,7 @@ def print_summary(ctx: dict) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Generate field-documentation/thesis/ empirical package.")
     ap.add_argument("--verify-stats", action="store_true", help="Verify persisted CSVs without regenerating charts.")
-    ap.add_argument("--audit-reports", action="store_true", help="Audit numeric parity in README.md and reports/01..05.")
+    ap.add_argument("--audit-reports", action="store_true", help="Audit numeric parity in README.md and reports/01..04.")
     ap.add_argument("--csv-only", action="store_true", help="Write CSVs and print summary without generating PNGs.")
     args = ap.parse_args()
 

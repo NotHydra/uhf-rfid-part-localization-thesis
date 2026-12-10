@@ -54,4 +54,4 @@ Evaluasi *sliding window* non-tumpang-tindih (**`600` *window* pada `2,5 dtk`** 
 4. **Kontribusi `TM20` pada Inferensi & Analisis Zona *Convex Hull***: Inferensi `TM20` menstabilkan presisi `window` `3,0 dtk` `BEST_RAW` ($s_{xy}$ turun dari `0,110 m` ke **`0,107 m`**) dan menekan dispersi titik fluktuatif seperti `U04` (`0,040 → 0,030 m`). Mengikuti skema **Nguyen, Vy, dan Shin (2019)**, perbedaan ekstrem antara titik simetris `U01` (zona dalam, `95,5% TERKINI`, `1.053` sampel `A3`) dan `U09` (zona luar, `18,6% TERKINI`, `224` sampel `A3`) tetap mengonfirmasi interaksi GDOP di luar *convex hull* segitiga antena serta pelemahan pola radiasi *off-boresight*.
 
 ---
-Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 3: Timeline Kronologis Evaluasi Grid 3×3](03-grid-3x3-rssi-timelines.md) | Lanjut ke: [Bagian 5: Katalog Grafik Per Titik `U01–U09`](05-grid-3x3-per-point-catalog.md)
+Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 3: Timeline Kronologis Evaluasi Grid 3×3](03-grid-3x3-rssi-timelines.md)

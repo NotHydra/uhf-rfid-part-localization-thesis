@@ -1,6 +1,6 @@
 # Paket Data, Analisis, & Grafik Siap Skripsi (`field-documentation/thesis/`)
 
-Direktori ini menghimpun seluruh bundel data empiris terkurasi, tabel CSV teraudit, laporan modular berbahasa Indonesia baku, serta `24` grafik PNG beresolusi tinggi (`200–210 DPI`) yang disiapkan khusus untuk penyusunan **Bab IV (Hasil dan Pembahasan)** dan **Lampiran** Tugas Akhir mengenai lokalisasi koordinat kontinu 2D $(x,y)$ *part* alat berat berbasis UHF RFID pada Area *Pre-Machining* ($13{,}00\text{ m} \times 7{,}00\text{ m}$) **PT Komatsu Remanufacturing Asia**.
+Direktori ini menghimpun seluruh bundel data empiris terkurasi, tabel CSV teraudit, laporan modular berbahasa Indonesia baku, serta `15` grafik PNG beresolusi tinggi (`200 DPI`) yang disiapkan khusus untuk penyusunan **Bab IV (Hasil dan Pembahasan)** dan **Lampiran** Tugas Akhir mengenai lokalisasi koordinat kontinu 2D $(x,y)$ *part* alat berat berbasis UHF RFID pada Area *Pre-Machining* ($13{,}00\text{ m} \times 7{,}00\text{ m}$) **PT Komatsu Remanufacturing Asia**.
 
 Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dari arsip dataset imutabel **Kampanye 02 Setup v2** ([`../campaigns/02-revised-v2/README.md`](../campaigns/02-revised-v2/README.md)) dengan membandingkan **kalibrasi tanpa *pre-processing* (`RAW_POOLED_OLS`)** dan **kalibrasi dengan *pre-processing* *truncated mean* 20% (`TM20_POINT_OLS` sesuai Bab III Subbab 3.3.3)** dalam **4 model empiris utama** (`Kalibrasi Penuh` & `Kalibrasi Terbaik`, masing-masing `RAW` & `TM20`), menggunakan **jarak miring kanonis 3D-LDPL ($d_{3\text{D}}$)** dan **trilaterasi tertutup kanonis `LLS_2D`** (*zero ML*, *zero reference tag*, *zero data leakage*), serta perbandingan terhadap model ruang bebas **1-Arah ($n = 2{,}0$)** dan ***Backscatter* 2-Arah ($\gamma = 4{,}0$)**.
 
@@ -41,7 +41,6 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 | [`reports/02-ldpl-calibration-and-subset-search.md`](reports/02-ldpl-calibration-and-subset-search.md) | Bab IV (Hasil Kalibrasi 3D-LDPL `RAW` vs `TM20`) | `6` grafik kurva 3D-LDPL, `2.065` kombinasi, `RAW` vs. `TM20`, & vs. $n=2{,}0$ / $\gamma=4{,}0$ (`charts/ldpl-1d/01..06`) |
 | [`reports/03-grid-3x3-rssi-timelines.md`](reports/03-grid-3x3-rssi-timelines.md) | Bab IV (Akuisisi Evaluasi Grid 3×3) & Lampiran | `3` grafik *timeline* kronologis RSSI mentah evaluasi grid `U01–U09` (`charts/timelines/04..06`) |
 | [`reports/04-grid-3x3-evaluation-summary.md`](reports/04-grid-3x3-evaluation-summary.md) | Bab IV (Evaluasi Grid 3×3 & Presisi) | `3` grafik ringkasan vektor `2×3` (`4` model + teoretis), galat/zona, & presisi/*fallback* (`charts/grid-2d-summary/01..03`) |
-| [`reports/05-grid-3x3-per-point-catalog.md`](reports/05-grid-3x3-per-point-catalog.md) | Bab IV / Lampiran (Peta Per Titik) | `9` grafik peta trilaterasi 2D terpadu `U01–U09` (`charts/grid-2d-per-point/u01..u09`) |
 
 ---
 
