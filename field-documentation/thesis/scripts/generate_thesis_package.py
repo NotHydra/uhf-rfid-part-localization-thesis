@@ -626,26 +626,16 @@ def plot_1d_ldpl_single_antenna(
     delta_h: float,
     selected: dict[str, dict],
 ) -> None:
-    """Plot clean Media-2/Chart-14 style pure raw-scatter logarithmic LDPL on d_xy from 0.0 m."""
+    """Plot 2-panel Chart-14/Media-2 pure raw-scatter logarithmic LDPL (Nol Eksklusi vs LDPL Terbaik)."""
     rec_all = selected["ALL_RAW"]
-    rec_pref4 = selected["BEST_PREFIX_1M_K4"]
-    rec_comb4 = selected["BEST_COMB_K4"]
-    rec_comb3 = selected["BEST_COMB_K3"]
+    rec_best = selected["BEST_COMB_K4"]
 
-    if rec_comb4["indices"] != rec_pref4["indices"]:
-        panel_specs = [
-            (rec_all, f"{PORT_NAMES[ant_port]} — Nol Eksklusi ({rec_all['k_points']} Titik: {fmt_id(rec_all['d_xy_min_m'],2)}–{fmt_id(rec_all['d_xy_max_m'],2)} m)"),
-            (rec_pref4, f"{PORT_NAMES[ant_port]} — Fisik Berurutan k≥4 ({rec_pref4['k_points']} Titik: {fmt_id(rec_pref4['d_xy_min_m'],2)}–{fmt_id(rec_pref4['d_xy_max_m'],2)} m)"),
-            (rec_comb4, f"{PORT_NAMES[ant_port]} — Kombinatorial 1D k≥4 ({rec_comb4['k_points']} Titik)"),
-        ]
-    else:
-        panel_specs = [
-            (rec_all, f"{PORT_NAMES[ant_port]} — Nol Eksklusi ({rec_all['k_points']} Titik: {fmt_id(rec_all['d_xy_min_m'],2)}–{fmt_id(rec_all['d_xy_max_m'],2)} m)"),
-            (rec_pref4, f"{PORT_NAMES[ant_port]} — Fisik Berurutan = Komb. k≥4 ({rec_pref4['k_points']} Titik: {fmt_id(rec_pref4['d_xy_min_m'],2)}–{fmt_id(rec_pref4['d_xy_max_m'],2)} m)"),
-            (rec_comb3, f"{PORT_NAMES[ant_port]} — Kombinatorial 1D k≥3 ({rec_comb3['k_points']} Titik)"),
-        ]
+    panel_specs = [
+        (rec_all, f"{PORT_NAMES[ant_port]} — Nol Eksklusi ({rec_all['k_points']} Titik: {fmt_id(rec_all['d_xy_min_m'],2)}–{fmt_id(rec_all['d_xy_max_m'],2)} m)"),
+        (rec_best, f"{PORT_NAMES[ant_port]} — LDPL Terbaik (Kombinasi {rec_best['k_points']} Titik: {rec_best['distances_xy_id']} m)"),
+    ]
 
-    fig, axes = plt.subplots(1, 3, figsize=(15.4, 5.2))
+    fig, axes = plt.subplots(1, 2, figsize=(11.8, 5.15))
     rng = np.random.default_rng(42 + ant_port)
 
     for ax, (rec, panel_title) in zip(axes, panel_specs):
@@ -777,15 +767,16 @@ def plot_1d_ldpl_single_antenna(
     )
     fig.text(
         0.5,
-        0.010,
-        "Catatan: Seluruh panel memakai sumbu-X seragam 0,0–3,5 m dari dasar stand antena ($d_{xy}$); garis merah putus-putus memperpanjang kurva logaritmik pada 0,15–3,50 m di luar rentang subset (jitter ±0,016 m hanya untuk keterbacaan densitas).",
+        0.008,
+        "Catatan: Seluruh panel memakai sumbu-X seragam 0,0–3,5 m dari dasar stand antena ($d_{xy}$);\n"
+        "garis merah putus-putus memperpanjang kurva logaritmik pada 0,15–3,50 m (jitter ±0,016 m untuk keterbacaan densitas).",
         ha="center",
         va="bottom",
-        fontsize=7.5,
+        fontsize=7.3,
         color="#475569",
         style="italic",
     )
-    fig.tight_layout(rect=(0.0, 0.032, 1.0, 0.870))
+    fig.tight_layout(rect=(0.0, 0.052, 1.0, 0.870))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
     plt.close(fig)
@@ -826,12 +817,10 @@ def plot_combination_landscape(
         ax.axvline(1.10, color="#64748b", lw=1.2, ls="--", zorder=3)
         ax.text(1.12, 0.03, "Batas n ≥ 1,10", fontsize=7.4, color="#475569", fontweight="bold", va="bottom", rotation=90)
 
-        # Highlight canonical points
+        # Highlight strictly the 2 chosen versions: Nol Eksklusi & LDPL Terbaik (Kombinasi 4 Titik)
         highlights = [
-            (sel["ALL_RAW"], C_ALL, "s", 68, "Nol Eksklusi"),
-            (sel["BEST_PREFIX_1M_K4"], C_BEST, "*", 145, "Fisik Berurutan k≥4"),
-            (sel["BEST_COMB_K4"], C_COMB, "D", 62, "Kombinatorial k≥4"),
-            (sel["BEST_COMB_K3"], "#7c3aed", "^", 68, "Kombinatorial k≥3"),
+            (sel["ALL_RAW"], C_ALL, "s", 74, "Nol Eksklusi"),
+            (sel["BEST_COMB_K4"], C_BEST, "*", 165, "LDPL Terbaik (Kombinasi 4 Titik)"),
         ]
         for rec, col, mk, sz, lbl in highlights:
             ax.scatter([rec["n_exp"]], [rec["r2_sample"]], color=col, marker=mk, s=sz, edgecolor=C_NAVY, linewidth=0.9, zorder=6)
@@ -845,12 +834,10 @@ def plot_combination_landscape(
         ax.yaxis.set_major_formatter(id_comma_formatter(2))
 
     shared_handles = [
-        Line2D([0], [0], marker="s", color="w", markerfacecolor=C_ALL, markeredgecolor=C_NAVY, ms=7.5, label="Nol Eksklusi"),
-        Line2D([0], [0], marker="*", color="w", markerfacecolor=C_BEST, markeredgecolor=C_NAVY, ms=10.5, label="Fisik Berurutan k≥4"),
-        Line2D([0], [0], marker="D", color="w", markerfacecolor=C_COMB, markeredgecolor=C_NAVY, ms=7.0, label="Kombinatorial 1D k≥4"),
-        Line2D([0], [0], marker="^", color="w", markerfacecolor="#7c3aed", markeredgecolor=C_NAVY, ms=7.5, label="Kombinatorial 1D k≥3"),
+        Line2D([0], [0], marker="s", color="w", markerfacecolor=C_ALL, markeredgecolor=C_NAVY, ms=7.5, label="Nol Eksklusi (Semua Titik Ukur)"),
+        Line2D([0], [0], marker="*", color="w", markerfacecolor=C_BEST, markeredgecolor=C_NAVY, ms=11.0, label="LDPL Terbaik (Kombinasi 4 Titik 1D)"),
     ]
-    fig.legend(handles=shared_handles, loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=4, frameon=True, facecolor="white", fontsize=8.2)
+    fig.legend(handles=shared_handles, loc="upper center", bbox_to_anchor=(0.5, 0.945), ncol=2, frameon=True, facecolor="white", fontsize=8.3)
     fig.suptitle("Eksplorasi Kombinatorial 2.065 Subset Titik Kalibrasi 3D-LDPL (Data Mentah, Tanpa Data Leakage)", fontsize=11.5, fontweight="bold", y=0.992)
     fig.tight_layout(rect=[0, 0, 1, 0.885])
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -870,8 +857,8 @@ def plot_1d_vs_freespace(
         port, d_xy_all, samples_all, _dh = ant_data[ant]
         sel = selected_by_ant[ant]
         fit_all = fit_raw_pooled_ldpl(d_xy_all, samples_all)
-        idxs_p = sel["BEST_PREFIX_1M_K4"]["indices"]
-        fit_pref = fit_raw_pooled_ldpl([d_xy_all[i] for i in idxs_p], [samples_all[i] for i in idxs_p])
+        idxs_b = sel["BEST_COMB_K4"]["indices"]
+        fit_best = fit_raw_pooled_ldpl([d_xy_all[i] for i in idxs_b], [samples_all[i] for i in idxs_b])
 
         # Pure jittered raw scatter cloud (no mean dots)
         all_x = np.concatenate([np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(d_xy_all, samples_all)])
@@ -883,22 +870,23 @@ def plot_1d_vs_freespace(
         x_right = np.linspace(max(d_xy_all), 3.50, 80) if max(d_xy_all) < 3.49 else None
         x_full = np.linspace(0.15, 3.50, 360)
 
-        # Empirical logarithmic curves on d_xy
+        # Empirical logarithmic curves on d_xy (Nol Eksklusi vs LDPL Terbaik)
         ax.plot(x_hi, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_hi), color=C_ALL, lw=2.1, label=f"Nol Eksklusi (n={fmt_id(fit_all['n_exp'],2)})", zorder=5)
         ax.plot(x_lo, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_lo), color=C_ALL, lw=1.5, ls="--", alpha=0.72, zorder=4)
         if x_right is not None:
             ax.plot(x_right, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_right), color=C_ALL, lw=1.5, ls="--", alpha=0.72, zorder=4)
 
-        d_pref_max = d_xy_all[idxs_p[-1]]
-        x_hi_p = np.linspace(float(d_xy_all[idxs_p[0]]), d_pref_max, 180)
-        ax.plot(x_hi_p, fit_pref["rssi0"] - 10.0 * fit_pref["n_exp"] * np.log10(x_hi_p), color=C_BEST, lw=2.3, label=f"Fisik Berurutan (n={fmt_id(fit_pref['n_exp'],2)})", zorder=6)
-        ax.plot(x_lo, fit_pref["rssi0"] - 10.0 * fit_pref["n_exp"] * np.log10(x_lo), color=C_BEST, lw=1.6, ls="--", alpha=0.78, zorder=4)
-        if d_pref_max < 3.49:
-            x_rp = np.linspace(d_pref_max, 3.50, 120)
-            ax.plot(x_rp, fit_pref["rssi0"] - 10.0 * fit_pref["n_exp"] * np.log10(x_rp), color=C_BEST, lw=1.6, ls="--", alpha=0.78, zorder=4)
+        d_best_min, d_best_max = d_xy_all[idxs_b[0]], d_xy_all[idxs_b[-1]]
+        x_lo_b = np.linspace(0.15, d_best_min, 180)
+        x_hi_b = np.linspace(d_best_min, d_best_max, 180)
+        ax.plot(x_hi_b, fit_best["rssi0"] - 10.0 * fit_best["n_exp"] * np.log10(x_hi_b), color=C_BEST, lw=2.3, label=f"LDPL Terbaik (n={fmt_id(fit_best['n_exp'],2)})", zorder=6)
+        ax.plot(x_lo_b, fit_best["rssi0"] - 10.0 * fit_best["n_exp"] * np.log10(x_lo_b), color=C_BEST, lw=1.6, ls="--", alpha=0.78, zorder=4)
+        if d_best_max < 3.49:
+            x_rb = np.linspace(d_best_max, 3.50, 120)
+            ax.plot(x_rb, fit_best["rssi0"] - 10.0 * fit_best["n_exp"] * np.log10(x_rb), color=C_BEST, lw=1.6, ls="--", alpha=0.78, zorder=4)
 
-        # Free-space baselines anchored at (d0 = 1.00 m, RSSI0)
-        r0_anchor = fit_pref["rssi0"]
+        # Free-space baselines anchored at (d0 = 1.00 m, RSSI0 of LDPL Terbaik)
+        r0_anchor = fit_best["rssi0"]
         ax.plot(x_full, r0_anchor - 20.0 * np.log10(x_full), color=C_N2, lw=1.9, ls="-.", label="Ruang Bebas 1-Arah (n = 2,0)", zorder=5)
         ax.plot(x_full, r0_anchor - 40.0 * np.log10(x_full), color=C_G4, lw=1.9, ls=":", label="Backscatter 2-Arah (γ = 4,0)", zorder=5)
 
@@ -1366,9 +1354,8 @@ def plot_single_point_2d_map(
     y_cur -= 0.045
 
     table_models = [
-        (featured_key, "LDPL Terbaik (k≥4)"),
-        ("BEST_PREFIX_K4_T05H2", "LDPL Fisik Berurutan"),
-        ("A2CAL_6PT_RAW", "A2Cal Mentah (6-pt)"),
+        (featured_key, "LDPL Terbaik (4 Titik)"),
+        ("A2CAL_6PT_RAW", "A2Cal Mentah (6 Titik)"),
         ("ALL_RAW", "LDPL Nol-Eksklusi"),
         ("FS_N2_UNIFORM", "Ruang Bebas n = 2,0"),
         ("FS_G4_UNIFORM", "Backscatter γ = 4,0"),
@@ -1390,7 +1377,7 @@ def plot_single_point_2d_map(
         va="top",
         bbox=dict(boxstyle="round,pad=0.45", facecolor="white", edgecolor=C_BORDER),
     )
-    y_cur -= 0.315
+    y_cur -= 0.285
 
     ax_info.text(0.0, y_cur, f"Presisi & Fallback Jendela 2,5 dtk ({featured_label})", fontsize=9.2, fontweight="bold", color=C_NAVY, va="top")
     y_cur -= 0.045
@@ -1511,12 +1498,12 @@ def compute_all() -> dict:
                 }
             )
 
-    # Selected 1D models + d_3D vs d_xy sensitivity audit (CSV 03)
+    # Selected 1D models + d_3D vs d_xy sensitivity audit (CSV 03: strictly 2 versions per antenna)
     csv03_rows: list[dict] = []
     for ant in ("A1", "A2", "A3"):
         _, d_xy_all, smp_all, dh = ant_data[ant]
         sel = selected_by_ant[ant]
-        for tag in ("ALL_RAW", "BEST_PREFIX_1M_K4", "BEST_PREFIX_1M_K3", "BEST_CONTIG_ANY_K4", "BEST_COMB_K4", "BEST_COMB_K3"):
+        for tag in ("ALL_RAW", "BEST_COMB_K4"):
             rec = sel[tag]
             idxs = rec["indices"]
             dxy_sub = [d_xy_all[i] for i in idxs]
@@ -1810,7 +1797,7 @@ def compute_all() -> dict:
     # Featured LDPL Terbaik model: zero-leakage 1D-optimal k>=4 combinatorial bundle (T05 H2 anchor)
     # where all 3 antennas pass Bab III gates (n >= 1.10 & R^2_pt >= 0.85) with 0/27 clamping.
     featured_key = "BEST_COMB_K4_T05H2"
-    featured_label = "LDPL Terbaik (Kombinasi k≥4)"
+    featured_label = "LDPL Terbaik (Kombinasi 4 Titik)"
 
     return {
         "rows_d1": rows_d1,
@@ -1991,7 +1978,7 @@ def audit_markdown_reports(ctx: dict) -> None:
 
     r02 = REPORTS_DIR / "02-ldpl-calibration-and-subset-search.md"
     for ant in ("A1", "A2", "A3"):
-        for tag in ("ALL_RAW", "BEST_PREFIX_1M_K4", "BEST_COMB_K4", "BEST_COMB_K3"):
+        for tag in ("ALL_RAW", "BEST_COMB_K4"):
             rec = ctx["selected_by_ant"][ant][tag]
             expect_substr(r02, fmt_id(rec["n_exp"], 3), f"{ant} {tag} n_exp")
             expect_substr(r02, fmt_id(rec["r2_sample"], 4), f"{ant} {tag} r2_sample")
