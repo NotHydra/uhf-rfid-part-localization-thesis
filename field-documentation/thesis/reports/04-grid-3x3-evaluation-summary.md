@@ -1,6 +1,6 @@
-# Bagian 3 — Ringkasan Evaluasi Grid $3 \times 3$ (`U01–U09`), Presisi, & *Fallback*
+# Bagian 4 — Ringkasan Evaluasi Grid $3 \times 3$ (`U01–U09`), Presisi, & *Fallback*
 
-Bagian ini mengevaluasi kinerja spasial 2D seluruh kandidat kalibrasi 1D terpilih (dari Bagian 2) serta model teoretis ruang bebas **1-Arah ($n = 2{,}0$)** dan ***Backscatter* 2-Arah ($\gamma = 4{,}0$)** pada sembilan titik independen grid $3 \times 3$ (`U01–U09`, *zero data leakage*). Seluruh estimasi koordinat menggunakan algoritma **trilaterasi tertutup kanonis `LLS_2D`** (Jo dan Kim, 2018) dengan validasi residual geometris $\sqrt{f(\hat{x},\hat{y})} \le 2{,}50\text{ m}$ (Stefanoni *et al.*, 2025). Data lengkap tercatat pada [`04_grid_u01_u09_2d_lls_settled.csv`](../results/04_grid_u01_u09_2d_lls_settled.csv) dan [`05_grid_u01_u09_sliding_window.csv`](../results/05_grid_u01_u09_sliding_window.csv).
+Bagian ini mengevaluasi kinerja spasial 2D seluruh kandidat kalibrasi 1D terpilih (dari Bagian 2) terhadap rekaman RSSI grid $3 \times 3$ (Bagian 3) serta model teoretis ruang bebas **1-Arah ($n = 2{,}0$)** dan ***Backscatter* 2-Arah ($\gamma = 4{,}0$)** pada sembilan titik independen grid $3 \times 3$ (`U01–U09`, *zero data leakage*). Seluruh estimasi koordinat menggunakan algoritma **trilaterasi tertutup kanonis `LLS_2D`** (Jo dan Kim, 2018) dengan validasi residual geometris $\sqrt{f(\hat{x},\hat{y})} \le 2{,}50\text{ m}$ (Stefanoni *et al.*, 2025). Data lengkap tercatat pada [`04_grid_u01_u09_2d_lls_settled.csv`](../results/04_grid_u01_u09_2d_lls_settled.csv) dan [`05_grid_u01_u09_sliding_window.csv`](../results/05_grid_u01_u09_sliding_window.csv).
 
 ---
 
@@ -58,4 +58,4 @@ Evaluasi jendela waktu geser non-tumpang-tindih (**`600` jendela pada `2,5 dtk`*
 3. **Kontribusi Terukur *Truncated Mean Filtering* (`TM20`) pada Tahap Inferensi**: Pada model unggulan `BEST_COMB_K4_T05H2`, penerapan `TM20` ($\alpha = 0{,}20$) pada jendela `2,5 dtk` menurunkan dispersi presisi rerata $s_{xy}$ sebesar **`-7,1%`** (`0,160 → 0,148 m`) dan menekan fluktuasi titik pusat `U05` sebesar **`-23,1%`** (`0,268 → 0,206 m`), seraya mempertahankan `win_MAE = 1,150 m` lebih tajam dibandingkan `RAW_MEAN` (`1,154 m`).
 
 ---
-Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 2 — Kalibrasi 3D-LDPL & Kombinasi Titik](02-ldpl-calibration-and-subset-search.md) | Lanjut ke: [Bagian 4 — Katalog Grafik Per Titik `U01–U09`](04-grid-3x3-per-point-catalog.md)
+Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 3 — Linimasa Kronologis Evaluasi Grid 3×3](03-grid-3x3-rssi-timelines.md) | Lanjut ke: [Bagian 5 — Katalog Grafik Per Titik `U01–U09`](05-grid-3x3-per-point-catalog.md)

@@ -6,7 +6,7 @@
 
 ## Ownership
 
-- `README.md` — academic Indonesian thesis navigation hub, Bab IV figure/table mapping, executive 1D/2D summary, and complete catalog of all `5` result CSVs, `4` reports, and `23` charts
+- `README.md` — academic Indonesian thesis navigation hub, Bab IV figure/table mapping, executive 1D/2D summary, and complete catalog of all `5` result CSVs, `5` reports, and `23` charts
 - `scripts/generate_thesis_package.py` — reproducible Python generator (`stdlib` + `numpy` + `matplotlib`, zero `pandas`, zero ML, zero leakage) computing all `2,065` raw-RSSI 3D-LDPL subset combinations (`k >= 3`), canonical `LLS_2D` evaluations on `U01–U09` (including $n = 2.0$ and $\gamma = 4.0$ free-space baselines), `5` CSVs, `23` PNGs, and automated `--verify-stats --audit-reports` parity checks
 - `results/` — `5` machine-readable CSV tables:
   - `01_calibration_windows_summary.csv`
@@ -14,7 +14,7 @@
   - `03_ldpl_selected_models_and_dxy_audit.csv`
   - `04_grid_u01_u09_2d_lls_settled.csv`
   - `05_grid_u01_u09_sliding_window.csv`
-- `reports/` — `4` modular academic Indonesian reports (`01-chronological-rssi-timelines.md`, `02-ldpl-calibration-and-subset-search.md`, `03-grid-3x3-evaluation-summary.md`, `04-grid-3x3-per-point-catalog.md`)
+- `reports/` — `5` modular academic Indonesian reports (`01-calibration-rssi-timelines.md`, `02-ldpl-calibration-and-subset-search.md`, `03-grid-3x3-rssi-timelines.md`, `04-grid-3x3-evaluation-summary.md`, `05-grid-3x3-per-point-catalog.md`)
 - `charts/` — `23` publication-grade PNG charts organized cleanly into:
   - `timelines/` (`6` per-antenna chronological raw RSSI timelines: `A1–A3` calibration + `A1–A3` `U01–U09`)
   - `ldpl-1d/` (`5` 1D 3D-LDPL curves from `0.0 m`, combination search landscape, and $n = 2.0$ / $\gamma = 4.0$ comparison)

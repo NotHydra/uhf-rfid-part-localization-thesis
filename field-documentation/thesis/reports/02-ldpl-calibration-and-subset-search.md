@@ -61,4 +61,4 @@ Mengabaikan selisih elevasi $\Delta h = 1{,}20\text{--}1{,}25\text{ m}$ menekan 
 ![Perbandingan Model Empiris 3D-LDPL vs Model Teoretis Ruang Bebas n=2,0 dan gamma=4,0](../charts/ldpl-1d/05_ldpl_3d_vs_ruang_bebas_n2_gamma4.png)
 
 ---
-Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 1 — Linimasa Kronologis RSSI](01-chronological-rssi-timelines.md) | Lanjut ke: [Bagian 3 — Ringkasan Evaluasi Grid 3×3](03-grid-3x3-evaluation-summary.md)
+Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 1 — Linimasa Kronologis Kalibrasi Antena](01-calibration-rssi-timelines.md) | Lanjut ke: [Bagian 3 — Linimasa Kronologis Evaluasi Grid 3×3](03-grid-3x3-rssi-timelines.md)

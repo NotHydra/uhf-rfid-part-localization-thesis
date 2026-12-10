@@ -1,4 +1,4 @@
-# Bagian 4 — Katalog Evaluasi Per Titik Grid $3 \times 3$ (`U01` s.d. `U09`)
+# Bagian 5 — Katalog Evaluasi Per Titik Grid $3 \times 3$ (`U01` s.d. `U09`)
 
 Bagian ini mendokumentasikan peta trilaterasi 2D terpadu **satu titik satu grafik (`9` PNG)** untuk seluruh sembilan posisi referensi pada grid $3 \times 3$ (`U01–U09`) dengan model kanonis `LLS_2D` (inferensi `TM20`). Setiap grafik menampilkan koordinat aktual, lingkaran estimasi jarak $\hat{d}_{xy,1..3}$ dari model unggulan **`LDPL Terbaik (Kombinasi k≥4, Re-Anchor T05 H2)`**, perbandingan vektor galat terhadap **`LDPL Nol-Eksklusi`** (dengan indikator panah tepi saat divergen ke luar peta), **`Ruang Bebas 1-Arah (n = 2,0)`**, dan ***`Backscatter` 2-Arah ($\gamma = 4{,}0$)***, beserta kartu metrik presisi jendela `2,5 dtk`.
 
@@ -79,9 +79,9 @@ Bagian ini mendokumentasikan peta trilaterasi 2D terpadu **satu titik satu grafi
 ## 9. Titik `U09` — `(3,30 m; 3,70 m)` *(Zona Luar Segitiga Terjauh, Urutan Uji ke-3)*
 
 - **Galat `LLS_2D` (`TM20`)**: `LDPL Terbaik` = **`2,130 m`** `(1,59; 4,96)` | `Fisik Berurutan` = `1,917 m` | `A2Cal Mentah` = `1,781 m` | `Nol Eksklusi` = **`24,496 m`** *(`(-21,19; 4,18)` — galat puncak)* | `n = 2,0` = `1,626 m` | `γ = 4,0` = `1,574 m`.
-- **Presisi `2,5 dtk` (`LDPL Terbaik`)**: `TERKINI = 14,3%` (`INSUFFICIENT = 81,4%` karena laju baca `Port 3` turun menjadi `1,28 Hz`), $s_{xy} = 0{,}225\text{ m}$ (`TM20`) vs. `0,241 m` (`RAW_MEAN`), `0/3` *clamping*.
+- **Presisi `2,5 dtk` (`LDPL Terbaik`)**: `TERKINI = 14,3%` (`INSUFFICIENT = 81,4%` karena laju baca `Antena 3` turun menjadi `1,28 Hz`), $s_{xy} = 0{,}225\text{ m}$ (`TM20`) vs. `0,241 m` (`RAW_MEAN`), `0/3` *clamping*.
 
 ![Peta Trilaterasi 2D Titik U09](../charts/grid-2d-per-point/u09_peta_trilaterasi_2d.png)
 
 ---
-Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 3 — Ringkasan Evaluasi Grid 3×3](03-grid-3x3-evaluation-summary.md)
+Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 4 — Ringkasan Evaluasi Grid 3×3](04-grid-3x3-evaluation-summary.md)

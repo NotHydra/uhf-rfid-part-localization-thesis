@@ -1955,7 +1955,7 @@ def verify_persisted_csvs(ctx: dict) -> None:
 
 
 def audit_markdown_reports(ctx: dict) -> None:
-    """Verify key numeric figures in README.md and reports/01..04 match CSVs verbatim."""
+    """Verify key numeric figures in README.md and reports/01..05 match CSVs verbatim."""
     mismatches: list[str] = []
 
     def expect_substr(md_path: Path, token: str, desc: str) -> None:
@@ -1966,6 +1966,11 @@ def audit_markdown_reports(ctx: dict) -> None:
         if token not in text:
             mismatches.append(f"{md_path.name} missing {desc}: expected `{token}`")
 
+    r01 = REPORTS_DIR / "01-calibration-rssi-timelines.md"
+    for ant in ("A1", "A2", "A3"):
+        n_tot = ctx["selected_by_ant"][ant]["ALL_RAW"]["n_samples_raw"]
+        expect_substr(r01, fmt_int_id(n_tot), f"{ant} clean calibration sample total")
+
     r02 = REPORTS_DIR / "02-ldpl-calibration-and-subset-search.md"
     for ant in ("A1", "A2", "A3"):
         for tag in ("ALL_RAW", "BEST_PREFIX_1M_K4", "BEST_COMB_K4", "BEST_COMB_K3"):
@@ -1973,17 +1978,22 @@ def audit_markdown_reports(ctx: dict) -> None:
             expect_substr(r02, fmt_id(rec["n_exp"], 3), f"{ant} {tag} n_exp")
             expect_substr(r02, fmt_id(rec["r2_sample"], 4), f"{ant} {tag} r2_sample")
 
-    r03 = REPORTS_DIR / "03-grid-3x3-evaluation-summary.md"
+    r03 = REPORTS_DIR / "03-grid-3x3-rssi-timelines.md"
+    for name, *_ in U_GRID:
+        c1 = ctx["u_raw_stats"][name]["counts"][1]
+        expect_substr(r03, fmt_int_id(c1), f"{name} Port 1 count")
+
+    r04 = REPORTS_DIR / "04-grid-3x3-evaluation-summary.md"
     for mkey in ("ALL_RAW", ctx["featured_key"], "A2CAL_6PT_RAW", "FS_N2_UNIFORM", "FS_G4_UNIFORM"):
         res = ctx["eval_settled"][(mkey, "TM20")]
-        expect_substr(r03, fmt_id(res["mae_m"], 3), f"{mkey} TM20 MAE")
-        expect_substr(r03, fmt_id(res["rmse_m"], 3), f"{mkey} TM20 RMSE")
+        expect_substr(r04, fmt_id(res["mae_m"], 3), f"{mkey} TM20 MAE")
+        expect_substr(r04, fmt_id(res["rmse_m"], 3), f"{mkey} TM20 RMSE")
 
-    r04 = REPORTS_DIR / "04-grid-3x3-per-point-catalog.md"
+    r05 = REPORTS_DIR / "05-grid-3x3-per-point-catalog.md"
     fk = ctx["featured_key"]
     for name, *_ in U_GRID:
         ek = ctx["eval_settled"][(fk, "TM20")]["points"][name]["err_m"]
-        expect_substr(r04, fmt_id(ek, 3), f"{name} featured e_k")
+        expect_substr(r05, fmt_id(ek, 3), f"{name} featured e_k")
 
     readme = THESIS_FD_ROOT / "README.md"
     expect_substr(readme, fmt_id(ctx["eval_settled"][(fk, "TM20")]["mae_m"], 3), "README featured MAE")
@@ -1993,7 +2003,7 @@ def audit_markdown_reports(ctx: dict) -> None:
 
     if mismatches:
         raise AssertionError("THESIS REPORT AUDIT FAILED:\n  - " + "\n  - ".join(mismatches))
-    print("THESIS REPORT AUDIT PASSED: 0 numeric mismatches across README.md and reports/01..04.")
+    print("THESIS REPORT AUDIT PASSED: 0 numeric mismatches across README.md and reports/01..05.")
 
 
 def print_summary(ctx: dict) -> None:
@@ -2030,7 +2040,7 @@ def print_summary(ctx: dict) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Generate field-documentation/thesis/ empirical package.")
     ap.add_argument("--verify-stats", action="store_true", help="Verify persisted CSVs without regenerating charts.")
-    ap.add_argument("--audit-reports", action="store_true", help="Audit numeric parity in README.md and reports/01..04.")
+    ap.add_argument("--audit-reports", action="store_true", help="Audit numeric parity in README.md and reports/01..05.")
     ap.add_argument("--csv-only", action="store_true", help="Write CSVs and print summary without generating PNGs.")
     args = ap.parse_args()
 
