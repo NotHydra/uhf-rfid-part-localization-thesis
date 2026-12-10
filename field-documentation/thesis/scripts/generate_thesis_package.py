@@ -129,7 +129,7 @@ ZONE_LABELS_ID = {
 }
 
 PORT_COLORS = {1: "#0284c7", 2: "#dc2626", 3: "#16a34a"}
-PORT_NAMES = {1: "Antena 1 (Port 1)", 2: "Antena 2 (Port 2)", 3: "Antena 3 (Port 3)"}
+PORT_NAMES = {1: "Antena 1", 2: "Antena 2", 3: "Antena 3"}
 
 # Palette for 1D & 2D models
 C_NAVY = "#0f172a"
@@ -411,7 +411,6 @@ def plot_calibration_timeline(
     out_path: Path,
     ant_port: int,
     session_title: str,
-    date_label: str,
     rows: list[dict[str, str]],
     windows: list[tuple[float, str, str]],
     t_min_str: str,
@@ -419,7 +418,7 @@ def plot_calibration_timeline(
     extra_annotation: tuple[str, str, str] | None = None,
 ) -> None:
     """Plot full chronological raw RSSI timeline for an antenna's calibration session."""
-    fig, ax = plt.subplots(figsize=(11.5, 4.6))
+    fig, ax = plt.subplots(figsize=(13.4, 5.6))
     color = PORT_COLORS[ant_port]
 
     ts_list: list[datetime] = []
@@ -442,10 +441,14 @@ def plot_calibration_timeline(
         zorder=2,
     )
 
-    y_min = min(rssi_list) - 2.3
-    y_max = max(rssi_list) + 2.8
+    data_min, data_max = min(rssi_list), max(rssi_list)
+    span = max(8.0, data_max - data_min)
+    head = max(5.4, 0.48 * span)
+    tier_gap = 0.48 * head
+    y_min = data_min - 2.6
+    y_max = data_max + head
 
-    # Sort windows chronologically so shading & labels alternate cleanly
+    # Sort windows chronologically so shading & stat boxes alternate cleanly across 2 tiers
     win_sorted = sorted(windows, key=lambda w: w[1])
     for idx, (dxy, t0_s, t1_s) in enumerate(win_sorted):
         dt0, dt1 = parse_ts(t0_s), parse_ts(t1_s)
@@ -453,20 +456,28 @@ def plot_calibration_timeline(
         ax.axvspan(dt0, dt1, color=shade_col, alpha=0.50, zorder=1)
         win_vals = [v for dt, v in zip(ts_list, rssi_list) if dt0 <= dt <= dt1]
         if win_vals:
-            mu = float(np.mean(win_vals))
+            arr_w = np.asarray(win_vals, dtype=float)
+            mu = float(np.mean(arr_w))
+            sd = float(np.std(arr_w, ddof=1)) if len(arr_w) > 1 else 0.0
+            vmin, vmax = float(np.min(arr_w)), float(np.max(arr_w))
             ax.hlines(mu, dt0, dt1, colors=C_NAVY, linewidths=2.0, zorder=4)
             mid_dt = dt0 + (dt1 - dt0) / 2
-            y_lbl = y_max - (0.35 if idx % 2 == 0 else 1.55)
+            y_lbl = y_max - (0.25 if idx % 2 == 0 else (0.25 + tier_gap))
+            box_txt = (
+                f"{fmt_id(dxy, 2)} m (n={fmt_int_id(len(arr_w))})\n"
+                f"x̄={fmt_id(mu, 2)} ± {fmt_id(sd, 2)}\n"
+                f"[{fmt_id(vmin, 1)}; {fmt_id(vmax, 1)}]"
+            )
             ax.text(
                 mid_dt,
                 y_lbl,
-                f"{fmt_id(dxy, 2)} m\n(n={fmt_int_id(len(win_vals))})",
+                box_txt,
                 ha="center",
                 va="top",
-                fontsize=7.2,
+                fontsize=6.3,
                 fontweight="bold",
                 color=C_NAVY,
-                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=C_BORDER, alpha=0.92),
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=C_BORDER, alpha=0.94),
                 zorder=5,
             )
 
@@ -481,25 +492,25 @@ def plot_calibration_timeline(
             g_txt,
             ha="center",
             va="top",
-            fontsize=7.5,
+            fontsize=7.6,
             fontweight="bold",
             color="#991b1b",
-            bbox=dict(boxstyle="round,pad=0.25", facecolor="#fef2f2", edgecolor="#fca5a5", alpha=0.95),
+            bbox=dict(boxstyle="round,pad=0.28", facecolor="#fef2f2", edgecolor="#fca5a5", alpha=0.95),
             zorder=5,
         )
 
-    ax.set_ylim(y_min, y_max + 0.3)
+    ax.set_ylim(y_min, y_max + 0.35)
     ax.yaxis.set_major_locator(MultipleLocator(2.0))
     ax.yaxis.set_major_formatter(id_comma_formatter(0))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
-    ax.set_xlabel(f"Waktu Pengukuran ({date_label}, WITA)")
+    ax.set_xlabel("Waktu Pengukuran")
     ax.set_ylabel("RSSI Mentah (dBm)")
     ax.set_title(session_title, pad=10)
 
     handles, labels = ax.get_legend_handles_labels()
-    handles.append(Line2D([0], [0], color=C_NAVY, lw=2.0, label="Rata-Rata Mentah per Jendela Bersih"))
+    handles.append(Line2D([0], [0], color=C_NAVY, lw=2.0, label="Rerata per Jendela (x̄ ± SD, [Min; Maks] dBm)"))
     handles.append(mpatches.Patch(facecolor="#dbeafe", edgecolor=C_BORDER, alpha=0.65, label="Jendela Kalibrasi Bersih Valid"))
-    ax.legend(handles=handles, loc="lower left", frameon=True, facecolor="white", framealpha=0.92, ncol=3)
+    ax.legend(handles=handles, loc="lower left", frameon=True, facecolor="white", framealpha=0.94, ncol=3, fontsize=7.8)
 
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -513,7 +524,7 @@ def plot_grid2d_timeline(
     rows_d2: list[dict[str, str]],
 ) -> None:
     """Plot full chronological raw RSSI timeline for an antenna during Day-2 U01-U09 2D grid."""
-    fig, ax = plt.subplots(figsize=(11.5, 4.6))
+    fig, ax = plt.subplots(figsize=(13.4, 5.6))
     color = PORT_COLORS[ant_port]
     t_min_str = "2026-12-07 14:32:00"
     t_max_str = "2026-12-07 15:30:00"
@@ -538,8 +549,12 @@ def plot_grid2d_timeline(
         zorder=2,
     )
 
-    y_min = min(rssi_list) - 2.6
-    y_max = max(rssi_list) + 3.0
+    data_min, data_max = min(rssi_list), max(rssi_list)
+    span = max(8.0, data_max - data_min)
+    head = max(5.6, 0.48 * span)
+    tier_gap = 0.48 * head
+    y_min = data_min - 2.8
+    y_max = data_max + head
 
     # Chronological execution order U07 -> U08 -> U09 -> U06 -> U03 -> U02 -> U01 -> U04 -> U05
     grid_chrono = sorted(U_GRID, key=lambda g: g[2])
@@ -549,28 +564,36 @@ def plot_grid2d_timeline(
         ax.axvspan(dt0, dt1, color=shade_col, alpha=0.45, zorder=1)
         win_vals = [v for dt, v in zip(ts_list, rssi_list) if dt0 <= dt <= dt1]
         if win_vals:
-            mu = float(np.mean(win_vals))
+            arr_w = np.asarray(win_vals, dtype=float)
+            mu = float(np.mean(arr_w))
+            sd = float(np.std(arr_w, ddof=1)) if len(arr_w) > 1 else 0.0
+            vmin, vmax = float(np.min(arr_w)), float(np.max(arr_w))
             ax.hlines(mu, dt0, dt1, colors=C_NAVY, linewidths=2.0, zorder=4)
             mid_dt = dt0 + (dt1 - dt0) / 2
-            y_lbl = y_max - (0.25 if idx % 2 == 0 else 1.55)
+            y_lbl = y_max - (0.25 if idx % 2 == 0 else (0.25 + tier_gap))
+            box_txt = (
+                f"{name} (n={fmt_int_id(len(arr_w))})\n"
+                f"x̄={fmt_id(mu, 2)} ± {fmt_id(sd, 2)}\n"
+                f"[{fmt_id(vmin, 1)}; {fmt_id(vmax, 1)}]"
+            )
             ax.text(
                 mid_dt,
                 y_lbl,
-                f"{name}\n(n={fmt_int_id(len(win_vals))})",
+                box_txt,
                 ha="center",
                 va="top",
-                fontsize=7.5,
+                fontsize=6.5,
                 fontweight="bold",
                 color=C_NAVY,
-                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=C_BORDER, alpha=0.92),
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor=C_BORDER, alpha=0.94),
                 zorder=5,
             )
 
-    ax.set_ylim(y_min, y_max + 0.3)
+    ax.set_ylim(y_min, y_max + 0.35)
     ax.yaxis.set_major_locator(MultipleLocator(2.0))
     ax.yaxis.set_major_formatter(id_comma_formatter(0))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
-    ax.set_xlabel("Waktu Pengukuran (7 Desember 2026, WITA)")
+    ax.set_xlabel("Waktu Pengukuran")
     ax.set_ylabel("RSSI Mentah (dBm)")
     ax.set_title(
         f"Linimasa Kronologis RSSI Mentah {PORT_NAMES[ant_port]} — Evaluasi Grid 3 × 3 (U01–U09)",
@@ -580,13 +603,13 @@ def plot_grid2d_timeline(
     handles, _ = ax.get_legend_handles_labels()
     handles.extend(
         [
-            Line2D([0], [0], color=C_NAVY, lw=2.0, label="Rata-Rata Mentah per Titik Uji"),
+            Line2D([0], [0], color=C_NAVY, lw=2.0, label="Rerata per Titik (x̄ ± SD, [Min; Maks] dBm)"),
             mpatches.Patch(facecolor="#dcfce7", edgecolor=C_BORDER, label="Zona Dalam Segitiga"),
             mpatches.Patch(facecolor="#fef3c7", edgecolor=C_BORDER, label="Zona Tepi Segitiga"),
             mpatches.Patch(facecolor="#fee2e2", edgecolor=C_BORDER, label="Zona Luar Segitiga"),
         ]
     )
-    ax.legend(handles=handles, loc="lower left", frameon=True, facecolor="white", framealpha=0.92, ncol=3)
+    ax.legend(handles=handles, loc="lower left", frameon=True, facecolor="white", framealpha=0.94, ncol=3, fontsize=7.6)
 
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1831,8 +1854,7 @@ def generate_all_charts(ctx: dict) -> list[Path]:
     plot_calibration_timeline(
         p,
         1,
-        "Linimasa Kronologis RSSI Mentah Antena 1 (Port 1) — Kalibrasi 11 Titik (1,00–3,50 m)",
-        "4 Desember 2026",
+        "Linimasa Kronologis RSSI Mentah Antena 1 — Kalibrasi 11 Titik (1,00–3,50 m)",
         ctx["rows_d1"],
         A1_DAY1_WINDOWS,
         "2026-12-04 14:04:00",
@@ -1844,8 +1866,7 @@ def generate_all_charts(ctx: dict) -> list[Path]:
     plot_calibration_timeline(
         p,
         2,
-        "Linimasa Kronologis RSSI Mentah Antena 2 (Port 2) — Kalibrasi 6 Titik (1,00–3,00 m)",
-        "4 Desember 2026",
+        "Linimasa Kronologis RSSI Mentah Antena 2 — Kalibrasi 6 Titik (1,00–3,00 m)",
         ctx["rows_d1"],
         A2_DAY1_WINDOWS,
         "2026-12-04 16:18:30",
@@ -1857,8 +1878,7 @@ def generate_all_charts(ctx: dict) -> list[Path]:
     plot_calibration_timeline(
         p,
         3,
-        "Linimasa Kronologis RSSI Mentah Antena 3 (Port 3) — Kalibrasi 6 Titik (1,00–3,50 m)",
-        "7 Desember 2026",
+        "Linimasa Kronologis RSSI Mentah Antena 3 — Kalibrasi 6 Titik (1,00–3,50 m)",
         ctx["rows_d2"],
         A3_DAY2_WINDOWS,
         "2026-12-07 13:32:30",
