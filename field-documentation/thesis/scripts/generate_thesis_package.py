@@ -508,7 +508,7 @@ def plot_calibration_timeline(
     ax.set_title(session_title, pad=10)
 
     handles, labels = ax.get_legend_handles_labels()
-    handles.append(Line2D([0], [0], color=C_NAVY, lw=2.0, label="Rerata per Jendela (x̄ ± SD, [Min; Maks] dBm)"))
+    handles.append(Line2D([0], [0], color=C_NAVY, lw=2.0, label="Rata-Rata per Jendela (x̄ ± SD, [Min; Maks] dBm)"))
     handles.append(mpatches.Patch(facecolor="#dbeafe", edgecolor=C_BORDER, alpha=0.65, label="Jendela Kalibrasi Bersih Valid"))
     ax.legend(handles=handles, loc="lower left", frameon=True, facecolor="white", framealpha=0.94, ncol=3, fontsize=7.8)
 
@@ -603,7 +603,7 @@ def plot_grid2d_timeline(
     handles, _ = ax.get_legend_handles_labels()
     handles.extend(
         [
-            Line2D([0], [0], color=C_NAVY, lw=2.0, label="Rerata per Titik (x̄ ± SD, [Min; Maks] dBm)"),
+            Line2D([0], [0], color=C_NAVY, lw=2.0, label="Rata-Rata per Titik (x̄ ± SD, [Min; Maks] dBm)"),
             mpatches.Patch(facecolor="#dcfce7", edgecolor=C_BORDER, label="Zona Dalam Segitiga"),
             mpatches.Patch(facecolor="#fef3c7", edgecolor=C_BORDER, label="Zona Tepi Segitiga"),
             mpatches.Patch(facecolor="#fee2e2", edgecolor=C_BORDER, label="Zona Luar Segitiga"),
@@ -1146,8 +1146,8 @@ def plot_2d_repeatability_and_fallback(
     sxy_rw = [rw["points"][n]["sxy_m"] for n in names]
 
     w = 0.34
-    b1 = ax1.bar(x - w / 2 - 0.015, sxy_tm, width=w, color=C_BEST, edgecolor=C_NAVY, linewidth=0.5, label=f"TM20 (α=0,20; rerata {fmt_id(tm['mean_sxy_m'],3)} m)", zorder=3)
-    b2 = ax1.bar(x + w / 2 + 0.015, sxy_rw, width=w, color="#94a3b8", edgecolor=C_NAVY, linewidth=0.5, label=f"Raw Mean (tanpa filter; rerata {fmt_id(rw['mean_sxy_m'],3)} m)", zorder=3)
+    b1 = ax1.bar(x - w / 2 - 0.015, sxy_tm, width=w, color=C_BEST, edgecolor=C_NAVY, linewidth=0.5, label=f"TM20 (α=0,20; rata-rata {fmt_id(tm['mean_sxy_m'],3)} m)", zorder=3)
+    b2 = ax1.bar(x + w / 2 + 0.015, sxy_rw, width=w, color="#94a3b8", edgecolor=C_NAVY, linewidth=0.5, label=f"Raw Mean (tanpa filter; rata-rata {fmt_id(rw['mean_sxy_m'],3)} m)", zorder=3)
     for bar, v in zip(b1, sxy_tm):
         if not math.isnan(v):
             ax1.text(bar.get_x() + bar.get_width() / 2 - 0.03, v + 0.008, fmt_id(v, 2), ha="center", va="bottom", fontsize=6.2, fontweight="bold", color=C_BEST)
