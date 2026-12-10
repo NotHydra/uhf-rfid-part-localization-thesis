@@ -669,8 +669,9 @@ def plot_1d_ldpl_single_antenna(
             zorder=2,
         )
 
-        # Unclipped horizontal-distance axis from 0,0 m: dashed extrapolation (< d_min) + solid measured curve
+        # Unclipped uniform horizontal-distance axis (0,0–3,5 m): dashed extrapolation (< d_min & > d_max up to 3,50 m)
         d_extrap_start = 0.15
+        d_axis_max = 3.50
         dg_extrap = np.linspace(d_extrap_start, float(dxy_sub[0]), 160)
         y_extrap = fit2d["rssi0"] - 10.0 * fit2d["n_exp"] * np.log10(dg_extrap)
         ax.plot(
@@ -680,11 +681,11 @@ def plot_1d_ldpl_single_antenna(
             lw=2.1,
             ls="--",
             alpha=0.88,
-            label="Ekstrapolasi Kurva Logaritmik LDPL (< 1,00 m)",
+            label="Ekstrapolasi Kurva Logaritmik LDPL (0,15–3,50 m)",
             zorder=3,
         )
 
-        dg_meas = np.linspace(float(dxy_sub[0]), float(dxy_sub[-1]) + 0.06, 180)
+        dg_meas = np.linspace(float(dxy_sub[0]), float(dxy_sub[-1]), 180)
         y_meas = fit2d["rssi0"] - 10.0 * fit2d["n_exp"] * np.log10(dg_meas)
         ax.plot(
             dg_meas,
@@ -694,6 +695,21 @@ def plot_1d_ldpl_single_antenna(
             label="Kurva Logaritmik LDPL pada Rentang Terukur (OLS mentah)",
             zorder=4,
         )
+
+        y_right_min = float(np.min(y_meas))
+        if float(dxy_sub[-1]) < d_axis_max - 1e-6:
+            dg_right = np.linspace(float(dxy_sub[-1]), d_axis_max, 140)
+            y_right = fit2d["rssi0"] - 10.0 * fit2d["n_exp"] * np.log10(dg_right)
+            y_right_min = min(y_right_min, float(np.min(y_right)))
+            ax.plot(
+                dg_right,
+                y_right,
+                color="#dc2626",
+                lw=2.1,
+                ls="--",
+                alpha=0.88,
+                zorder=3,
+            )
 
         ax.axvline(1.0, color="#64748b", ls=":", lw=1.0, alpha=0.65, zorder=1)
         ax.scatter(
@@ -729,11 +745,11 @@ def plot_1d_ldpl_single_antenna(
         ax.set_title(panel_title, fontsize=9.6, pad=6)
         ax.set_xlabel("Jarak dari Dasar Stand Antena, $d_{xy}$ (m)")
         ax.set_ylabel("RSSI (dBm)")
-        ax.set_xlim(0.0, float(dxy_sub[-1]) + 0.18)
+        ax.set_xlim(0.0, 3.68)
         ax.xaxis.set_major_locator(MultipleLocator(0.5))
         ax.xaxis.set_major_formatter(id_comma_formatter(1))
 
-        y_lo = float(np.min(all_y)) - 3.3
+        y_lo = min(float(np.min(all_y)), y_right_min) - 3.3
         y_hi = max(float(np.max(all_y)), float(y_extrap[0])) + 1.4
         y_span = y_hi - y_lo
         ax.set_ylim(y_lo, y_hi)
@@ -762,7 +778,7 @@ def plot_1d_ldpl_single_antenna(
     fig.text(
         0.5,
         0.010,
-        "Catatan: Sumbu-X dimulai dari 0,0 m memakai jarak horizontal dari dasar stand antena ($d_{xy}$); garis merah putus-putus memperpanjang kurva logaritmik hingga $0{,}15$ m untuk memperlihatkan kelengkungan di bawah $d_0 = 1{,}00$ m (jitter ±0,016 m hanya untuk keterbacaan densitas).",
+        "Catatan: Seluruh panel memakai sumbu-X seragam 0,0–3,5 m dari dasar stand antena ($d_{xy}$); garis merah putus-putus memperpanjang kurva logaritmik pada 0,15–3,50 m di luar rentang subset (jitter ±0,016 m hanya untuk keterbacaan densitas).",
         ha="center",
         va="bottom",
         fontsize=7.5,
@@ -848,7 +864,7 @@ def plot_1d_vs_freespace(
     selected_by_ant: dict[str, dict[str, dict]],
 ) -> None:
     """3-panel 1D LDPL vs Free-Space 1-Way (n=2.0) & Backscatter 2-Way (gamma=4.0) on d_xy from 0.0 m."""
-    fig, axes = plt.subplots(1, 3, figsize=(14.4, 5.1), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(15.0, 5.1))
     rng = np.random.default_rng(77)
     for ax, ant in zip(axes, ("A1", "A2", "A3")):
         port, d_xy_all, samples_all, _dh = ant_data[ant]
@@ -863,15 +879,23 @@ def plot_1d_vs_freespace(
         ax.scatter(all_x, all_y, s=9, alpha=0.20, color="#2563eb", edgecolors="none", rasterized=True, zorder=2)
 
         x_lo = np.linspace(0.15, float(d_xy_all[0]), 180)
-        x_hi = np.linspace(float(d_xy_all[0]), max(d_xy_all) + 0.08, 200)
-        x_full = np.concatenate([x_lo, x_hi])
+        x_hi = np.linspace(float(d_xy_all[0]), max(d_xy_all), 200)
+        x_right = np.linspace(max(d_xy_all), 3.50, 80) if max(d_xy_all) < 3.49 else None
+        x_full = np.linspace(0.15, 3.50, 360)
 
         # Empirical logarithmic curves on d_xy
         ax.plot(x_hi, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_hi), color=C_ALL, lw=2.1, label=f"Nol Eksklusi (n={fmt_id(fit_all['n_exp'],2)})", zorder=5)
         ax.plot(x_lo, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_lo), color=C_ALL, lw=1.5, ls="--", alpha=0.72, zorder=4)
+        if x_right is not None:
+            ax.plot(x_right, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_right), color=C_ALL, lw=1.5, ls="--", alpha=0.72, zorder=4)
 
-        ax.plot(x_hi, fit_pref["rssi0"] - 10.0 * fit_pref["n_exp"] * np.log10(x_hi), color=C_BEST, lw=2.3, label=f"Fisik Berurutan (n={fmt_id(fit_pref['n_exp'],2)})", zorder=6)
+        d_pref_max = d_xy_all[idxs_p[-1]]
+        x_hi_p = np.linspace(float(d_xy_all[idxs_p[0]]), d_pref_max, 180)
+        ax.plot(x_hi_p, fit_pref["rssi0"] - 10.0 * fit_pref["n_exp"] * np.log10(x_hi_p), color=C_BEST, lw=2.3, label=f"Fisik Berurutan (n={fmt_id(fit_pref['n_exp'],2)})", zorder=6)
         ax.plot(x_lo, fit_pref["rssi0"] - 10.0 * fit_pref["n_exp"] * np.log10(x_lo), color=C_BEST, lw=1.6, ls="--", alpha=0.78, zorder=4)
+        if d_pref_max < 3.49:
+            x_rp = np.linspace(d_pref_max, 3.50, 120)
+            ax.plot(x_rp, fit_pref["rssi0"] - 10.0 * fit_pref["n_exp"] * np.log10(x_rp), color=C_BEST, lw=1.6, ls="--", alpha=0.78, zorder=4)
 
         # Free-space baselines anchored at (d0 = 1.00 m, RSSI0)
         r0_anchor = fit_pref["rssi0"]
@@ -880,17 +904,17 @@ def plot_1d_vs_freespace(
 
         ax.axvline(1.0, color="#64748b", lw=0.9, ls=":", alpha=0.7)
         ax.scatter([1.0], [r0_anchor], marker="D", s=30, facecolor="white", edgecolor=C_BEST, linewidth=1.4, zorder=7)
-        ax.set_xlim(0.0, max(d_xy_all) + 0.18)
+        ax.set_xlim(0.0, 3.68)
         ax.xaxis.set_major_locator(MultipleLocator(0.5))
         ax.xaxis.set_major_formatter(id_comma_formatter(1))
         ax.set_title(f"{PORT_NAMES[port]} (RSSI₀ = {fmt_id(r0_anchor, 2)} dBm)", fontsize=9.8)
         ax.set_xlabel("Jarak dari Dasar Stand Antena, $d_{xy}$ (m)")
+        ax.set_ylabel("RSSI (dBm)")
+        ax.set_ylim(-96.0, -56.0)
+        ax.yaxis.set_major_locator(MultipleLocator(4.0))
+        ax.yaxis.set_major_formatter(id_comma_formatter(0))
         ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.2)
 
-    axes[0].set_ylim(-96.0, -56.0)
-    axes[0].yaxis.set_major_locator(MultipleLocator(4.0))
-    axes[0].yaxis.set_major_formatter(id_comma_formatter(0))
-    axes[0].set_ylabel("RSSI (dBm)")
     fig.suptitle("Perbandingan Kurva Logaritmik LDPL Empiris vs. Ruang Bebas (n = 2,0 dan γ = 4,0)", fontsize=11.6, fontweight="bold", y=0.985)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
     out_path.parent.mkdir(parents=True, exist_ok=True)
