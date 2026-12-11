@@ -54,4 +54,17 @@ python3 <repo-root>/thesis/black-box-testing/scripts/run_black_box_tests.py
 ```
 
 ---
+
+## 5. Tangkapan Antarmuka Tambahan untuk Bab IV (`11 Desember 2026`)
+
+Dua tangkapan layar tambahan direkam langsung dari tumpukan layanan aktif menggunakan peramban Chromium *headless* pada 11 Desember 2026 pukul 20:08 WITA, dengan viewport `1600 × 1200` dan `deviceScaleFactor = 2`. Peramban dijalankan mandiri melalui Playwright tanpa porta *remote debugging* bersama, dan sesi masuk menggunakan akun administrator lokal yang tersedia pada lingkungan pengujian.
+
+| Berkas | Halaman yang Direkam | Kegunaan dalam Bab IV |
+| :--- | :--- | :--- |
+| [`screenshots/ui_20261211_peta_premachining.png`](screenshots/ui_20261211_peta_premachining.png) | `/pre-machining/monitoring` (panel peta) | Membuktikan realisasi visualisasi denah $13{,}00\text{ m} \times 7{,}00\text{ m}$, segitiga antena, berkas radiasi $80^\circ$ HPBW, legenda status, dan pin posisi |
+| [`screenshots/ui_20261211_monitoring_status.png`](screenshots/ui_20261211_monitoring_status.png) | `/pre-machining/monitoring` (halaman penuh) | Membuktikan kartu ketersediaan koordinat, lencana `TERTAHAN`, selang waktu pembacaan terakhir, dan jumlah antena aktif per *part* |
+
+Kedua tangkapan layar menggunakan data telemetri historis tanggal 7 Desember 2026, sehingga seluruh *tag* tampil berstatus `TERTAHAN` akibat aturan kedaluwarsa $30$ detik. Tampilan tersebut merupakan perilaku sistem yang dirancang dan bukan kegagalan inferensi.
+
+---
 Kembali ke: [Kontrak DOX Pengujian Black Box](AGENTS.md) | [Kontrak DOX Utama Tugas Akhir](../AGENTS.md)
