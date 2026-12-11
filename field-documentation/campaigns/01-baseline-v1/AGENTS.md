@@ -14,7 +14,7 @@
   - `reports/2d-diagnostic-20261127/` — tripod elevation diagnostic (`TAG #04`) and `TAG #05` steel-part safety-net run (`27 Nov 2026`)
 - `datasets/` — 16 immutable PostgreSQL CSV exports (`16–27 Nov 2026`)
 - `charts/` — 18 analytical PNG figures (`12` 1D calibration charts + `6` 2D diagnostic charts)
-- `photos/` — 49 site setup, marking, and calibration JPG photos (`16–17 Nov 2026`)
+- `photos/` — `49` curated site setup, marking, and calibration JPG photos (`16–17 Nov 2026`) plus `25` full-resolution diagnostic & workshop edge setup JPG photos (`24 & 26 Nov 2026`, cataloged in `photos/diag-20261124-20261126.md`, gitignored via `.gitignore`)
 
 ## Local Contracts
 

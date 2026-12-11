@@ -18,6 +18,7 @@ Authorized TA empirical evidence locations inside `field-documentation/` are str
 - `field-documentation/thesis/results/*.csv`
 - `field-documentation/thesis/reports/*.md`
 - `field-documentation/thesis/charts/**/*.png` (`timelines/`, `ldpl-1d/`, `grid-2d-summary/`, `system-ui/`)
+- `field-documentation/thesis/photos/*.jpg` and `field-documentation/thesis/photos/README.md` (`7` curated Setup v2 photographs)
 - `field-documentation/thesis/scripts/generate_thesis_package.py` (for reproducible audit and verification of the TA package itself)
 
 ## 2. Excluded Subdirectories for Direct TA Use

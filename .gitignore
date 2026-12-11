@@ -1,0 +1,14 @@
+# Unresized field photos & media assets (kept local, excluded from Git)
+*.jpg
+*.jpeg
+*.JPG
+*.JPEG
+*.webp
+*.heic
+*.mp4
+*.MP4
+*.mov
+*.MOV
+
+# Any PNG screenshots stored inside campaign/experiment photo folders
+field-documentation/**/photos/*.png

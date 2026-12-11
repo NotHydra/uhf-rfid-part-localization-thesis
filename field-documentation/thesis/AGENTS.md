@@ -2,7 +2,7 @@
 
 ## Purpose
 
-- Govern the curated, thesis-ready empirical data, statistical CSV tables, modular academic Indonesian reports, `18` publication-grade PNG figures, and `12` headless-browser system integration UI screenshots under `field-documentation/thesis/` prepared directly for **Bab IV** and **Lampiran** of the undergraduate thesis on continuous 2D heavy-equipment *part* localization in the PT Komatsu Remanufacturing Asia $13.00\text{ m} \times 7.00\text{ m}$ Pre-Machining Area (`Profile A`).
+- Govern the curated, thesis-ready empirical data, statistical CSV tables, modular academic Indonesian reports, `18` publication-grade PNG figures, `12` headless-browser system integration UI screenshots, and `7` curated Setup v2 site photographs under `field-documentation/thesis/` prepared directly for **Bab IV** and **Lampiran** of the undergraduate thesis on continuous 2D heavy-equipment *part* localization in the PT Komatsu Remanufacturing Asia $13.00\text{ m} \times 7.00\text{ m}$ Pre-Machining Area (`Profile A`).
 
 ## Ownership
 
@@ -20,6 +20,7 @@
   - `ldpl-1d/` (`6` canonical 3D-LDPL single-panel / `1×3` charts plotted consistently on $d_{3\text{D}}$ from `0,0 m` to `3,88 m`: `A1–A3` 4-model curves, `2,065`-combination search landscape, 6-curve `1×3` empiris vs. $n = 2.0$ / $\gamma = 4.0$ comparison, and `RAW` vs. `TM20` calibration comparison)
   - `grid-2d-summary/` (`6` 2D `U01–U09` summary charts: `2×3` vector map covering all 12 variations, standalone per-point 12-variation error bars, standalone zone error bars, standalone `12`-variation `TERKINI` bars, standalone `Kalibrasi Terbaik (RAW)` per-point `$s_{xy}$` bars, and standalone `Kalibrasi Terbaik (RAW) + TM20` fallback status chart)
   - `system-ui/` (`12` verified headless Chromium screenshots of live `Traceability System` after `CALIB-PREMACHINING-V2-BEST-RAW-20261207` Setup v2 integration: `01_konfigurasi_model_spasial.png`, `02_monitoring_peta_2d.png`, `03_monitoring_drawer_detail_part.png`, plus `9` isolated per-point `U01–U09` captures `u01..u09_monitoring_tag05.png`)
+- `photos/`: `7` curated full-resolution Setup v2 physical site photographs (`v2-01..v2-08*.jpg` excl. `v2-04`, gitignored via `.gitignore`) + `photos/README.md` catalog
 
 ## Local Contracts
 
@@ -47,4 +48,4 @@
 
 ## Child DOX Index
 
-- None. Subdirectories `scripts/`, `results/`, `reports/`, and `charts/` are owned directly by this contract.
+- None. Subdirectories `scripts/`, `results/`, `reports/`, `charts/`, and `photos/` are owned directly by this contract.

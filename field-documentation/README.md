@@ -46,14 +46,14 @@ field-documentation/
 │   │   ├── reports/                         <- 1d-calibration-a1..a3/, 2d-diagnostic-20261124/, 2d-diagnostic-20261127/
 │   │   ├── datasets/                        <- 16 CSV telemetri imutabel Nov 2026
 │   │   ├── charts/                          <- 18 PNG grafik analitis Nov 2026
-│   │   └── photos/                          <- 49 JPG dokumentasi fisik setup v1
+│   │   └── photos/                          <- 49 JPG terkurasi (16-17 Nov) + 25 JPG diagnostik (24 & 26 Nov)
 │   └── 02-revised-v2/                       <- KAMPANYE AKTIF (Des 2026+, L=3,000 m, z=1,45 m, 30° downtilt)
 │       ├── AGENTS.md & README.md            <- Kontrak operasional Tahap 2 & katalog aktif
 │       ├── protocol/                        <- setup-design-spec.md & measurement-sop/ (SOP 6 langkah + 8 ilustrasi)
 │       ├── reports/                         <- stage1-validation-20261202-20261203/, stage2-1d-ldpl/, & stage2-2d-evaluation/
 │       ├── datasets/                        <- 12 CSV imutabel (6 Tahap 1 + 3 Hari-1 + 3 Hari-2)
 │       ├── charts/                          <- 8 PNG ringkasan + stage1-steps/ (18) + stage1-analytics/ (24) + stage2-day1/ (64) + stage2-day2/ (83)
-│       └── photos/                          <- Slot dokumentasi foto setup v2 (0 JPG menunggu unggah)
+│       └── photos/                          <- 120 JPG dokumentasi fisik setup v2 (1-7 Des 2026, diabaikan .gitignore)
 ├── optimization-experiments/                <- LAB OPTIMASI OFFLINE TERISOLASI (1.138 kombinasi deterministik pada CSV v2)
 │   ├── AGENTS.md & README.md                <- Kontrak zero-leakage & papan peringkat before-vs-after
 │   ├── scripts/                             <- run_offline_optimization.py (reproduksibel, nol pandas)
@@ -65,7 +65,8 @@ field-documentation/
 │   ├── scripts/                             <- generate_thesis_package.py (2.065 kombinasi 3D-LDPL + LLS_2D + n=2,0/γ=4,0)
 │   ├── results/                             <- 5 tabel CSV teraudit (kalibrasi, 2.065 kombinasi, d_3D vs d_xy, U01-U09, window)
 │   ├── reports/                             <- 5 laporan modular akademis (01..05 incl. pemilihan model & integrasi sistem)
-│   └── charts/                              <- 18 grafik PNG + 12 screenshot UI (timelines, ldpl-1d, grid-2d-summary, system-ui)
+│   ├── charts/                              <- 18 grafik PNG + 12 screenshot UI (timelines, ldpl-1d, grid-2d-summary, system-ui)
+│   └── photos/                              <- 7 foto fisik terkurasi Setup v2 siap Bab IV & Lampiran (diabaikan .gitignore)
 ├── briefings/                               <- Ringkasan asistensi dosen (advisor-briefing-20261124.md + 3 grafik)
 ├── field-instructor-report/                 <- Laporan eksekutif PDF Bahasa Indonesia U01–U09 + 15 grafik sederhana
 ├── office-experiments/                      <- KARANTINA NOT_FOR_THESIS (uji meja kantor / non-workshop)

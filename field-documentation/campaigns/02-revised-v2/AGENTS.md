@@ -2,7 +2,7 @@
 
 ## Purpose
 
-- Govern the active Pre-Machining UHF RFID empirical campaign (`2 Dec 2026+`) implementing the advisor-approved revised tripod geometry (`L = 3.000 m`, `z_ant = 1.45 m`, `30°` downtilt, `Mode 8 / Miller-8 / Gen2 S0 / phase_angle ON / +30.0 dBm`, `TAG #05` flat `+Z` atop a real steel *part*: `Stage 1 z_tag ≈ 0.30 m / Δh = 1.15 m`, `Stage 2 Day 1 z_tag ≈ 0.20 m / Δh = 1.25 m`, `Stage 2 Day 2 z_tag ≈ 0.25 m / Δh = 1.20 m`) across `Stage 1` validation (`PASSED`) and `Stage 2` 1D 3D-LDPL + 2D `U01–U09` evaluation (`Day 1 Archived 4 Dec 2026` & `Day 2 Archived 7 Dec 2026`; `FR-01..FR-11` and `.jpg` photo upload pending; periodic movement test cancelled `8 Dec 2026`).
+- Govern the active Pre-Machining UHF RFID empirical campaign (`2 Dec 2026+`) implementing the advisor-approved revised tripod geometry (`L = 3.000 m`, `z_ant = 1.45 m`, `30°` downtilt, `Mode 8 / Miller-8 / Gen2 S0 / phase_angle ON / +30.0 dBm`, `TAG #05` flat `+Z` atop a real steel *part*: `Stage 1 z_tag ≈ 0.30 m / Δh = 1.15 m`, `Stage 2 Day 1 z_tag ≈ 0.20 m / Δh = 1.25 m`, `Stage 2 Day 2 z_tag ≈ 0.25 m / Δh = 1.20 m`) across `Stage 1` validation (`PASSED`) and `Stage 2` 1D 3D-LDPL + 2D `U01–U09` evaluation (`Day 1 Archived 4 Dec 2026` & `Day 2 Archived 7 Dec 2026`; `120` full-resolution `.jpg` site photos archived and cataloged; `FR-01..FR-11` pending; periodic movement test cancelled `8 Dec 2026`).
 
 ## Ownership
 
@@ -13,7 +13,7 @@
 - `reports/` — modular empirical reports (`reports/README.md` + `stage1-validation-20261202-20261203/` + `stage2-1d-ldpl/` Day 1 & Day 2 + `stage2-2d-evaluation/` Day 2 `U01–U09`)
 - `datasets/` — immutable PostgreSQL CSV exports for Setup v2 (`6` `Stage 1` + `3` `Stage 2 Day 1` + `3` `Stage 2 Day 2` = `12` total)
 - `charts/` — Setup v2 blueprint & analytical PNG charts (`8` main summary PNGs + `stage1-steps/` `18` PNGs + `stage1-analytics/` `6 + 18` PNGs + `stage2-day1/` `17 + 9 + 5 + 33` PNGs + `stage2-day2/` `13 + 9 + 9 + 52` PNGs)
-- `photos/` — Setup v2 physical site photography (`photos/README.md`, `0` `.jpg` uploaded pending manual transfer)
+- `photos/` — Setup v2 physical site photography (`photos/README.md`, `120` full-resolution `.jpg` files across `1–7 Dec 2026` cataloged in modular per-stage `.md` files; gitignored via `.gitignore`)
 
 ## Local Contracts
 

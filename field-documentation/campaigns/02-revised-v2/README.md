@@ -99,9 +99,9 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 | **Hari-2 (`3 Des 2026`, `3`)** | [`full timeline uji sudut`](charts/stage1-analytics/tahap1_20261203_full_timeline_rssi.png) · [`boxplot sudut kunci`](charts/stage1-analytics/tahap1_20261203_corner_tests_rssi_boxplot.png) · [`laju baca 16 titik`](charts/stage1-analytics/tahap1_20261203_corner_tests_read_rate.png) |
 | **Versi `1 Chart = 1 Port` (`per-port/`, `18`)** | Seluruh `6` topik `2–3 Des` dipecah per antena (`A1/P1`, `A2/P2`, `A3/P3`) — lihat pratinjau lengkap di [`04-per-port-charts-catalog.md`](reports/stage1-validation-20261202-20261203/04-per-port-charts-catalog.md). |
 
-## 6. Dokumentasi Foto Setup v2 (`photos/`)
+## 6. Dokumentasi Foto Setup v2 (`photos/`, `120` JPG)
 
-Slot foto fisik untuk tripod `z_ant = 1,45 m`, penandaan lantai `L = 3,000 m`, dan *part* baja `Tahap 2` dikelola di [`photos/README.md`](photos/README.md).
+Seluruh `120` foto fisik beresolusi penuh untuk persiapan `1 Des`, `Tahap 1` (`2–3 Des`), serta `Tahap 2` Hari-1 (`4 Des`) dan Hari-2 (`7 Des`) diarsipkan dan dikatalogkan di [`photos/README.md`](photos/README.md) (diabaikan dari Git oleh `.gitignore`).
 
 ---
 Kembali ke: [Dokumentasi Lapangan Utama](../../README.md) | [Arsip Baseline `01-baseline-v1`](../01-baseline-v1/README.md)
