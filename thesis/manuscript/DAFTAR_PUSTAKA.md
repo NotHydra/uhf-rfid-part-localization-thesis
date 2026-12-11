@@ -30,6 +30,8 @@ Illowsky, B. dan Dean, S., 2023. *Introductory Statistics*. 2nd ed. Houston, Tex
 
 Jiang, Z., Li, B., Yang, M. dan Yan, Z., 2020. LC-DFSA: Low Complexity Dynamic Frame Slotted Aloha Anti-Collision Algorithm for RFID System. *Sensors*, 20(1), 228, pp.1–13. https://doi.org/10.3390/s20010228.
 
+Jing, C., Sun, T., Chen, Q., Du, M., Wang, M., Wang, S. dan Wang, J., 2019. A Robust Noise Mitigation Method for the Mobile RFID Location in Built Environment. *Sensors*, 19(9), 2143. https://doi.org/10.3390/s19092143.
+
 Jo, H.J. dan Kim, S., 2018. Indoor Smartphone Localization Based on LOS and NLOS Identification. *Sensors*, 18(11), 3987, pp.1–14. https://doi.org/10.3390/s18113987.
 
 Jo, J. dan Park, H.T., 2025. Battery-free head orientation measurement using passive RFID tags. *Wearable Technologies*, 6, e7, pp.1–13. https://doi.org/10.1017/wtc.2024.26.
@@ -37,6 +39,8 @@ Jo, J. dan Park, H.T., 2025. Battery-free head orientation measurement using pas
 Kommey, B., Addo, E.O. dan Tamakloe, E., 2023. Systematic design and prototyping of a low-cost passive UHF-RFID transponder. *Engineering Reports*, 5(8), e12636, pp.1–18. https://doi.org/10.1002/eng2.12636.
 
 Nguyen, T.L.N., Vy, T.D. dan Shin, Y., 2019. An Efficient Hybrid RSS-AoA Localization for 3D Wireless Sensor Networks. *Sensors*, 19(9), 2121, pp.1–16. https://doi.org/10.3390/s19092121.
+
+Olawoye, U. dan Gross, J.N., 2026. Geometric Clustering for Distributed Fault Detection and Identification in Range–Based Cooperative Localization Without Fixed Reference Nodes. *Applied Sciences*, 16(10), 5137, pp.1–24. https://doi.org/10.3390/app16105137.
 
 Pereira, J.S., 2025. Long-Range RFID Indoor Positioning System for an Autonomous Wheelchair. *Sensors*, 25(8), 2542, pp.1–28. https://doi.org/10.3390/s25082542.
 
@@ -47,6 +51,10 @@ Shi, Y., Shi, W., Liu, X. dan Xiao, X., 2020. An RSSI Classification and Tracing
 Stefanoni, M., Kovács, I., Sarcevic, P. dan Odry, Á., 2025. A Survey on the Main Techniques Adopted in Indoor and Outdoor Localization. *Electronics*, 14(10), 2069, pp.1–49. https://doi.org/10.3390/electronics14102069.
 
 Tong, H., Deng, Q., Zhang, T. dan Bi, Y., 2018. A low-cost indoor localization system based on received signal strength indicator by modifying trilateration for harsh environments. *International Journal of Distributed Sensor Networks*, 14(6), pp.1–11. https://doi.org/10.1177/1550147718779680.
+
+Tran, Q.-K. dan Ryoo, Y.-J., 2025. Multi-Sensor Fusion Framework for Reliable Localization and Trajectory Tracking of Mobile Robot by Integrating UWB, Odometry, and AHRS. *Biomimetics*, 10(7), 478, pp.1–23. https://doi.org/10.3390/biomimetics10070478.
+
+Wang, Y., Yang, W., Wang, Z., Zhou, W., Li, L. dan Zou, H., 2019. Location of Moving Targets in Substation Non-Line-of-Sight Environment. *Sensors*, 19(23), 5321, pp.1–19. https://doi.org/10.3390/s19235321.
 
 Yu, Z., Liu, Q. dan Qian, Y., 2026. Heteroscedastic Bias-Robust Projected Gradient Descent for UWB Localization in Complex Indoor Environments. *Sensors*, 26(14), 4578, pp.1–21. https://doi.org/10.3390/s26144578.
 

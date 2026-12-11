@@ -9,9 +9,10 @@ Strictly read-only on immutable Setup v2 datasets (campaigns/02-revised-v2/datas
     (A1: 1,981; A2: 42; A3: 42; total = 2,065 combinations), strictly ranked on 1D fit metrics
     independently for RAW_POOLED_OLS and TM20_POINT_OLS (Opsi A: n_i > 0, highest R^2_smp,
     lowest sigma_smp on df >= 2, zero U01-U09 data leakage).
-  - Strictly canonical closed-form LLS_2D trilateration (Jo & Kim, 2018) with geometric residual
-    fallback sqrt(f(x,y)) > 2.50 m (Stefanoni et al., 2025) on the 3x3 grid (U01-U09),
-    evaluating all 4 empirical models (ALL_RAW, BEST_COMB_K4_DIRECT, ALL_TM20, BEST_COMB_K4_TM20)
+  - Strictly canonical closed-form LLS_2D trilateration (Jo & Kim, 2018) with chi-square
+    calibrated geometric residual fallback sqrt(f(x,y)) > 2.26 m (sigma_d * sqrt(chi2_{0.999,1})
+    with sigma_d = 0.687 m from 23 1D calibration windows, df = 1, alpha = 0.001; Stefanoni et al.,
+    2025; Olawoye & Gross, 2026) on the 3x3 grid (U01-U09), evaluating all 4 empirical models (ALL_RAW, BEST_COMB_K4_DIRECT, ALL_TM20, BEST_COMB_K4_TM20)
     plus Free-Space 1-Way (n = 2.0) and 2-Way Backscatter (gamma = 4.0) baselines.
 
 Outputs under field-documentation/thesis/:
@@ -71,7 +72,7 @@ OBS_XMIN, OBS_XMAX = 0.70, 3.70
 OBS_YMIN, OBS_YMAX = 3.30, 6.30
 DH_DAY1 = 1.25  # z_ant = 1.45 m, Day-1 steel part z_tag ~= 0.20 m
 DH_DAY2 = 1.20  # z_ant = 1.45 m, Day-2 replacement steel part z_tag ~= 0.25 m
-EPS_MAX = 2.50
+EPS_MAX = 2.26  # sigma_d * sqrt(chi^2_{0.999, df=1}) = 0.6872 * 3.2905 = 2.261 m (zero-leakage 1D)
 M_MIN = 5
 DPI = 200
 
@@ -2055,6 +2056,12 @@ def audit_markdown_reports(ctx: dict) -> None:
         res = ctx["eval_settled"][(mkey, "TM20")]
         expect_substr(r04, fmt_id(res["mae_m"], 3), f"{mkey} TM20 MAE")
         expect_substr(r04, fmt_id(res["rmse_m"], 3), f"{mkey} TM20 RMSE")
+        sw_res = ctx["sw_summary"][(mkey, "TM20", 2.5)]
+        expect_substr(r04, fmt_id(sw_res["terkini_pct"], 2) + "%", f"{mkey} TM20 2.5s TERKINI")
+    eps_tok = fmt_id(EPS_MAX, 2)
+    eps_tex = eps_tok.replace(",", "{,}")
+    if eps_tok not in r04.read_text(encoding="utf-8") and eps_tex not in r04.read_text(encoding="utf-8"):
+        mismatches.append(f"{r04.name} missing EPS_MAX: expected `{eps_tok}` or `{eps_tex}`")
 
     fk = ctx["featured_key"]
     readme = THESIS_FD_ROOT / "README.md"
@@ -2064,6 +2071,7 @@ def audit_markdown_reports(ctx: dict) -> None:
     expect_substr(readme, fmt_id(ctx["eval_settled"][("ALL_TM20", "TM20")]["mae_m"], 3), "README ALL_TM20 MAE")
     expect_substr(readme, fmt_id(ctx["eval_settled"][("FS_N2_PER_ANT", "TM20")]["mae_m"], 3), "README n=2.0 MAE")
     expect_substr(readme, fmt_id(ctx["eval_settled"][("FS_G4_PER_ANT", "TM20")]["mae_m"], 3), "README gamma=4.0 MAE")
+    expect_substr(readme, fmt_id(ctx["sw_summary"][(fk, "TM20", 2.5)]["terkini_pct"], 1) + "%", "README featured 2.5s TERKINI")
 
     if mismatches:
         raise AssertionError("THESIS REPORT AUDIT FAILED:\n  - " + "\n  - ".join(mismatches))

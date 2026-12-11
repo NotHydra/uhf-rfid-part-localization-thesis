@@ -19,17 +19,17 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 | **`A3`** | **Kalibrasi Penuh (`RAW`)** / **(`TM20`)** (`6` ttk) | `1,00; 1,50; 2,00; 2,50; 3,00; 3,50` | `-72,49` / `-72,66` | `0,397` / `0,386` | `0,1265` / `0,1194` | `0,1221` / `0,1235` | `1,39` / `1,40` |
 | **`A3`** | **Kalibrasi Terbaik (`RAW`)** / **(`TM20`)** (`4` ttk) | `1,00; 1,50; 2,00; 2,50` | `-68,82` / `-68,82` | **`1,721`** / **`1,733`** | **`0,8553`** / **`0,8549`** | **`0,9659`** / **`0,9674`** | **`0,67`** / **`0,67`** |
 
-### 1.2 Ringkasan Evaluasi 2D Grid $3 \times 3$ (`U01–U09`, Kanonis `LLS_2D`, Inferensi `TM20`)
+### 1.2 Ringkasan Evaluasi 2D Grid $3 \times 3$ (`U01–U09`, Kanonis `LLS_2D`, Inferensi `TM20`, Gerbang $\epsilon_{\max} = 2{,}26\text{ m}$)
 
 | Model Kalibrasi / Teoretis | `MAE` (`m`) | `RMSE` (`m`) | Maks $e_k$ (`m`) | `< 1,0 m` | *Clamp* | `2,5 dtk` `TERKINI` | `2,5 dtk` `ANOM` | `2,5 dtk` $s_{xy}$ (`m`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1. Kalibrasi Penuh Tanpa *Pre-Proc* (`ALL_RAW`)** | `8,680` | `12,679` | `24,496` | `0/9` | `8/27` | `27,5%` | `57,0%` | `0,420` |
-| **2. Kalibrasi Penuh Dengan *Pre-Proc* (`ALL_TM20`)** | `8,077` | `11,762` | `22,972` | `0/9` | `8/27` | `27,3%` | `57,2%` | `0,473` |
-| **3. Kalibrasi Terbaik Tanpa *Pre-Proc* (`BEST_RAW`)** *(Utama)* | **`1,397`** | **`1,455`** | `2,087` | **`2/9`** | `3/27` | **`65,0%`** | **`19,5%`** | **`0,122`** |
-| **4. Kalibrasi Terbaik Dengan *Pre-Proc* (`BEST_TM20`)** | **`1,394`** | **`1,449`** | `2,075` | **`2/9`** | `3/27` | `63,8%` | `20,7%` | `0,138` |
-| **LDPL Fisik Berurutan (`4` Titik dari `1,00 m`)** | `1,391` | `1,448` | `2,141` | `2/9` | **`0/27`** | **`78,0%`** | **`6,5%`** | `0,130` |
-| **Ruang Bebas 1-Arah ($n = 2{,}0$, $\text{RSSI}_0$ Per-Antena)** | `1,337` | `1,403` | `2,007` | `2/9` | `7/27` | `59,0%` | `25,5%` | `0,052` |
-| ***Backscatter* 2-Arah ($\gamma = 4{,}0$, $\text{RSSI}_0$ Per-Antena)** | `1,214` | `1,293` | `1,671` | `1/9` | `13/27` | `3,5%` | `81,0%` | `0,008` |
+| **1. Kalibrasi Penuh Tanpa *Pre-Proc* (`ALL_RAW`)** | `8,680` | `12,679` | `24,496` | `0/9` | `8/27` | `26,3%` | `58,2%` | `0,424` |
+| **2. Kalibrasi Penuh Dengan *Pre-Proc* (`ALL_TM20`)** | `8,077` | `11,762` | `22,972` | `0/9` | `8/27` | `25,0%` | `59,5%` | `0,429` |
+| **3. Kalibrasi Terbaik Tanpa *Pre-Proc* (`BEST_RAW`)** *(Utama)* | **`1,397`** | **`1,455`** | `2,087` | **`2/9`** | `3/27` | **`60,2%`** | **`24,3%`** | **`0,147`** |
+| **4. Kalibrasi Terbaik Dengan *Pre-Proc* (`BEST_TM20`)** | **`1,394`** | **`1,449`** | `2,075` | **`2/9`** | `3/27` | `59,0%` | `25,5%` | `0,162` |
+| **LDPL Fisik Berurutan (`4` Titik dari `1,00 m`)** | `1,391` | `1,448` | `2,141` | `2/9` | **`0/27`** | **`68,5%`** | **`16,0%`** | `0,116` |
+| **Ruang Bebas 1-Arah ($n = 2{,}0$, $\text{RSSI}_0$ Per-Antena)** | `1,337` | `1,403` | `2,007` | `2/9` | `7/27` | `40,0%` | `44,5%` | `0,064` |
+| ***Backscatter* 2-Arah ($\gamma = 4{,}0$, $\text{RSSI}_0$ Per-Antena)** | `1,214` | `1,293` | `1,671` | `1/9` | `13/27` | `0,2%` | `84,3%` | `-` |
 
 ---
 

@@ -69,7 +69,7 @@ globs: "thesis/manuscript/**/*.md"
    - Never use raw English database enum literals (`CURRENT`, `STALE`, `UNOBSERVED`) in manuscript prose, tables, or diagrams.
    - In **narrative prose**, use fluid Indonesian phrasing: `status terkini`, `status tertahan`, and `status belum teramati`.
    - In **Mermaid diagrams, JSON payloads, and database schema tables**, use clean uppercase Indonesian identifiers: `TERKINI`, `TERTAHAN`, and `BELUM_TERAMATI`.
-   - Fallback condition codes `INSUFFICIENT_OBSERVATION` ($< 3$ antennas detected in window $\Delta t$) and `ANOMALOUS_GEOMETRY` (matrix residual $\sqrt{f(\hat{x},\hat{y})} > \epsilon_{\max} = 2{,}5\text{ m}$) trigger retention of the *last known coordinate* with status `TERTAHAN`.
+   - Fallback condition codes `INSUFFICIENT_OBSERVATION` ($< 3$ antennas detected in window $\Delta t$) and `ANOMALOUS_GEOMETRY` (matrix residual $\sqrt{f(\hat{x},\hat{y})} > \epsilon_{\max} = 2{,}26\text{ m}$) trigger retention of the *last known coordinate* with status `TERTAHAN`.
 
 ---
 

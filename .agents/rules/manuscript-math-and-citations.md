@@ -8,9 +8,9 @@ globs: "thesis/manuscript/**/*.md"
 ## 1. Mathematical Notation, LaTeX Discipline & Indonesian Number Formatting
 
 1. **Indonesian Decimal Comma & Thousands Separator Standard (PUEBI / EYD V)**:
-   - Across all Indonesian prose, tables, figure captions, and LaTeX display/inline equations in `thesis/manuscript/`, decimal fractions **must use a comma** (`{,}` in LaTeX math mode to avoid spacing gaps, e.g., `$13{,}00\text{ m} \times 7{,}00\text{ m}$`, `$\epsilon_{\max} = 2{,}5\text{ m}$`, `$\alpha = 0{,}20$`, `$91{,}00\text{ m}^2$`).
+   - Across all Indonesian prose, tables, figure captions, and LaTeX display/inline equations in `thesis/manuscript/`, decimal fractions **must use a comma** (`{,}` in LaTeX math mode to avoid spacing gaps, e.g., `$13{,}00\text{ m} \times 7{,}00\text{ m}$`, `$\epsilon_{\max} = 2{,}26\text{ m}$`, `$\alpha = 0{,}20$`, `$91{,}00\text{ m}^2$`).
    - Thousands separators use a period (e.g., `$1.000$`, `$2.400$`).
-   - Never mix English decimal points (`13.00 m` or `2.5 m`) inside Indonesian manuscript text or equations.
+   - Never mix English decimal points (`13.00 m` or `2.26 m`) inside Indonesian manuscript text or equations.
 
 2. **Display Equation Formatting & Sequential Numbering**:
    - Every display equation must be enclosed in `$$ ... $$` on dedicated lines and numbered sequentially by chapter using `\tag{X.Y}` (e.g., `\tag{2.1}` through `\tag{2.10}` in Chapter 2).
@@ -41,7 +41,7 @@ Chapter 2 (`thesis/manuscript/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilater
 
 5. **Equation (2.5) — LDPL Distance Inversion & Ground-Plane Slant-Range Projection**:
    $$\hat{d}_{3\text{D},i} = d_0 \cdot 10^{\left(\frac{\text{RSSI}_{0,i} - \overline{\text{RSSI}}_i}{10 \cdot n_i}\right)}, \quad d_i = \sqrt{\max\left(\hat{d}_{3\text{D},i}^2 - \Delta h_i^2, \, d_{\min}^2\right)} \tag{2.5}$$
-   - Inverts the deterministic LDPL relation into 3D slant range $\hat{d}_{3\text{D},i}$ and projects it onto the 2D horizontal plane using antenna-to-tag elevation offset $\Delta h_i = h_{\text{ant},i} - h_{\text{tag}}$ and lower bound $d_{\min} = 0{,}10\text{ m}$ (attributed to **Pereira, 2025**; **Dahiya et al., 2026**).
+   - Inverts the deterministic LDPL relation into 3D slant range $\hat{d}_{3\text{D},i}$ and projects it onto the 2D horizontal plane via Pythagorean vertical-offset correction with non-negative real-domain clamping using antenna-to-tag elevation offset $\Delta h_i = h_{\text{ant},i} - h_{\text{tag}}$ and lower bound $d_{\min} = 0{,}10\text{ m}$ (attributed to **Pereira, 2025**; **Dahiya et al., 2026**; **Tran dan Ryoo, 2025**).
 
 6. **Equation (2.6) — 2D Circle-Intersection Trilateration System**:
    $$(x - x_i)^2 + (y - y_i)^2 = d_i^2, \quad i \in \{1, 2, 3\} \tag{2.6}$$
@@ -53,7 +53,7 @@ Chapter 2 (`thesis/manuscript/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilater
 
 8. **Equation (2.8) — Closed-Form Linear Least Squares (LLS) Normal Equation & Residual Check**:
    $$\hat{\mathbf{p}} = (\mathbf{A}^T \mathbf{A})^{-1} \mathbf{A}^T \mathbf{b}, \quad \sqrt{f(\hat{x}, \hat{y})} = \sqrt{\sum_{i=1}^{3} \left(\sqrt{(\hat{x} - x_i)^2 + (\hat{y} - y_i)^2} - d_i\right)^2} \le \epsilon_{\max} \tag{2.8}$$
-   - Closed-form LLS estimator $\hat{\mathbf{p}} = [\hat{x}, \hat{y}]^T$ (attributed to **Jo dan Kim, 2018**) paired with the nonlinear Euclidean distance residual cost function $f(\hat{x}, \hat{y})$ (attributed to **Stefanoni et al., 2025**) bounded by geometric anomaly threshold $\epsilon_{\max} = 2{,}5\text{ m}$.
+   - Closed-form LLS estimator $\hat{\mathbf{p}} = [\hat{x}, \hat{y}]^T$ (attributed to **Jo dan Kim, 2018**) paired with the nonlinear Euclidean distance residual cost function $f(\hat{x}, \hat{y})$ (attributed to **Stefanoni et al., 2025**) bounded by the zero-leakage calibration-derived $\chi^2$ anomaly threshold $\epsilon_{\max} = \sigma_d \sqrt{\chi^2_{0,999,\,1}} = 2{,}26\text{ m}$ ($\sigma_d = 0{,}6872\text{ m}$ across 23 1D calibration windows at $\text{df} = m - 2 = 1$ and $\alpha = 0{,}001$, attributed to **Olawoye dan Gross, 2026**; **Wang dkk., 2019**; **Jing dkk., 2019**).
    - **Critical Attribution Boundary**: Never attribute the linearized matrix subtraction $\mathbf{A}\mathbf{p} = \mathbf{b}$ to Stefanoni et al. (2025). Jo and Kim (2018) owns the linearized LLS matrix formulation; Stefanoni et al. (2025) owns the nonlinear cost function $f(x,y)$ used for geometric residual validation.
 
 9. **Equation (2.9) — Euclidean Localization Error, MAE & RMSE**:

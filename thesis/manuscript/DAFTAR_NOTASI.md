@@ -62,7 +62,9 @@
 | $\lceil \alpha q \rceil$ | Jumlah sampel nilai ekstrem yang dipangkas pada masing-masing batas atas dan batas bawah distribusi | - |
 | $\Delta h$ | Selisih elevasi vertikal antara antena acuan dan *tag* RFID ($\Delta h = z_{\text{ant}} - z_{\text{tag}}$) | $\text{m}$ |
 | $\Delta t$ | Durasi interval jendela waktu pengelompokan data observasi (*sliding window*) | $\text{s}$ |
-| $\epsilon_{\max}$ | Nilai ambang batas toleransi evaluasi konsistensi geometris pada Persamaan (2.6) | $\text{m}$ |
+| $\epsilon_{\max}$ | Nilai ambang batas toleransi evaluasi konsistensi geometris berbasis distribusi *chi-square* ($\epsilon_{\max} = \sigma_d \sqrt{\chi^2_{0,999,\,1}} = 2{,}26\text{ m}$) | $\text{m}$ |
 | $\theta$ | Sudut kemiringan mengarah ke bawah (*downtilt*) antena panel acuan ($30^\circ$) | $^\circ$ |
 | $\lambda$ | Panjang gelombang elektromagnetik frekuensi radio UHF | $\text{m}$ |
 | $\sigma$ | Deviasi standar fluktuasi sinyal (*shadowing*) pada model LDPL | $\text{dB}$ |
+| $\sigma_d$ | Simpangan baku galat jarak proyeksi horizontal pada jendela kalibrasi 1D ($0{,}687\text{ m}$) | $\text{m}$ |
+| $\chi^2_{0,999,\,1}$ | Nilai kritis distribusi *chi-square* pada derajat bebas $\text{df} = 1$ dan taraf $\alpha = 0{,}001$ ($10{,}828$) | - |
