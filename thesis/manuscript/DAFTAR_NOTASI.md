@@ -40,7 +40,7 @@
 | $\hat{\mathbf{p}}$ | Vektor estimasi posisi koordinat dua dimensi $[\hat{x}, \hat{y}]^T$ | $\text{m}$ |
 | $P_r$ | Daya sinyal pantulan balik (*backscatter*) yang diterima antena *reader* | $\text{dBm}$ |
 | $P_t$ | Daya pancar sinyal radio dari antena *reader* | $\text{dBm}$ |
-| $q$ | Jumlah pembacaan observasi RSSI dalam satu interval jendela waktu | - |
+| $q$ | Jumlah pembacaan observasi RSSI dalam satu *time window* | - |
 | $Q$ | Parameter bilangan bulat pengatur ukuran *frame* slot pada algoritma Q Gen2 | - |
 | $\text{RMSE}$ | Akar rata-rata kuadrat galat posisi (*Root Mean Square Error*) | $\text{m}$ |
 | $\text{RSSI}$ | Indikator kekuatan sinyal terima (*Received Signal Strength Indicator*) | $\text{dBm}$ |
@@ -61,7 +61,7 @@
 | $\alpha$ | Proporsi pemangkasan data ekstrem pada algoritma *truncated mean* ($\alpha = 0{,}20$) | - |
 | $\lceil \alpha q \rceil$ | Jumlah sampel nilai ekstrem yang dipangkas pada masing-masing batas atas dan batas bawah distribusi | - |
 | $\Delta h$ | Selisih elevasi vertikal antara antena acuan dan *tag* RFID ($\Delta h = z_{\text{ant}} - z_{\text{tag}}$) | $\text{m}$ |
-| $\Delta t$ | Durasi interval jendela waktu pengelompokan data observasi (*sliding window*) | $\text{s}$ |
+| $\Delta t$ | Durasi *time window* pengelompokan data observasi | $\text{s}$ |
 | $\epsilon_{\max}$ | Nilai ambang batas toleransi evaluasi konsistensi geometris berbasis distribusi *chi-square* ($\epsilon_{\max} = \sigma_d \sqrt{\chi^2_{0,999,\,1}} = 2{,}26\text{ m}$) | $\text{m}$ |
 | $\theta$ | Sudut kemiringan mengarah ke bawah (*downtilt*) antena panel acuan ($30^\circ$) | $^\circ$ |
 | $\lambda$ | Panjang gelombang elektromagnetik frekuensi radio UHF | $\text{m}$ |
