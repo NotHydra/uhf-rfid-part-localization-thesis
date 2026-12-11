@@ -2,12 +2,12 @@
 
 ## Purpose
 
-- Govern the curated, thesis-ready empirical data, statistical CSV tables, modular academic Indonesian reports, and `15` publication-grade PNG figures under `field-documentation/thesis/` prepared directly for **Bab IV** and **Lampiran** of the undergraduate thesis on continuous 2D heavy-equipment *part* localization in the PT Komatsu Remanufacturing Asia $13.00\text{ m} \times 7.00\text{ m}$ Pre-Machining Area (`Profile A`).
+- Govern the curated, thesis-ready empirical data, statistical CSV tables, modular academic Indonesian reports, and `18` publication-grade PNG figures under `field-documentation/thesis/` prepared directly for **Bab IV** and **Lampiran** of the undergraduate thesis on continuous 2D heavy-equipment *part* localization in the PT Komatsu Remanufacturing Asia $13.00\text{ m} \times 7.00\text{ m}$ Pre-Machining Area (`Profile A`).
 
 ## Ownership
 
-- `README.md` — academic Indonesian thesis navigation hub, Bab IV figure/table mapping, executive 1D/2D summary, and complete catalog of all `5` result CSVs, `4` reports, and `15` charts
-- `scripts/generate_thesis_package.py` — reproducible Python generator (`stdlib` + `numpy` + `matplotlib`, zero `pandas`, zero ML, zero leakage) computing all `2,065` 3D-LDPL subset combinations (`k >= 3`) for both `RAW_POOLED_OLS` and Bab III Subbab 3.3.3 `TM20_POINT_OLS`, canonical `LLS_2D` evaluations across all 4 core empirical models (`ALL_RAW`, `BEST_COMB_K4_DIRECT`, `ALL_TM20`, `BEST_COMB_K4_TM20`) plus $n = 2.0$ and $\gamma = 4.0$ free-space baselines on `U01–U09`, `5` CSVs, `15` PNGs, and automated `--verify-stats --audit-reports` parity checks
+- `README.md` — academic Indonesian thesis navigation hub, Bab IV figure/table mapping, executive 1D/2D summary, and complete catalog of all `5` result CSVs, `4` reports, and `18` charts
+- `scripts/generate_thesis_package.py` — reproducible Python generator (`stdlib` + `numpy` + `matplotlib`, zero `pandas`, zero ML, zero leakage) computing all `2,065` 3D-LDPL subset combinations (`k >= 3`) for both `RAW_POOLED_OLS` and Bab III Subbab 3.3.3 `TM20_POINT_OLS`, canonical `LLS_2D` evaluations across all 4 core empirical models (`ALL_RAW`, `BEST_COMB_K4_DIRECT`, `ALL_TM20`, `BEST_COMB_K4_TM20`) plus $n = 2.0$ and $\gamma = 4.0$ free-space baselines on `U01–U09`, `5` CSVs, `18` PNGs, and automated `--verify-stats --audit-reports` parity checks
 - `results/` — `5` machine-readable CSV tables:
   - `01_calibration_windows_summary.csv`
   - `02_ldpl_combination_search_all.csv` (`2,065` combinations across both `RAW_POOLED_OLS` and `TM20_POINT_OLS`)
@@ -15,10 +15,10 @@
   - `04_grid_u01_u09_2d_lls_settled.csv` (`12` rows)
   - `05_grid_u01_u09_sliding_window.csv` (`24` rows)
 - `reports/` — `4` modular academic Indonesian reports (`01-calibration-rssi-timelines.md`, `02-ldpl-calibration-and-subset-search.md`, `03-grid-3x3-rssi-timelines.md`, `04-grid-3x3-evaluation-summary.md`)
-- `charts/` — `15` publication-grade PNG charts organized cleanly into:
+- `charts/` — `18` publication-grade PNG charts organized cleanly into:
   - `timelines/` (`6` per-antenna chronological raw RSSI timelines: `A1–A3` calibration + `A1–A3` `U01–U09`)
   - `ldpl-1d/` (`6` 1D 3D-LDPL curves from `0.0 m`, combination search landscape, `RAW` vs. `TM20` calibration comparison, and $n = 2.0$ / $\gamma = 4.0$ comparison)
-  - `grid-2d-summary/` (`3` aggregate 2D `U01–U09` `2×3` vector maps covering all 4 empirical models plus theoretical baselines, error/zone bars, and repeatability/fallback charts)
+  - `grid-2d-summary/` (`6` 2D `U01–U09` summary charts: `2×3` vector map covering all 12 variations, standalone per-point 12-variation error bars, standalone zone error bars, standalone `12`-variation `TERKINI` bars, standalone `BEST_RAW` per-point `s_xy` bars, and standalone `BEST_RAW` fallback status chart)
 
 ## Local Contracts
 

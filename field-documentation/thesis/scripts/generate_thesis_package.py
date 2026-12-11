@@ -23,7 +23,7 @@ Outputs under field-documentation/thesis/:
   - results/05_grid_u01_u09_sliding_window.csv
   - charts/timelines/          (6 PNGs: A1-A3 cal + A1-A3 2D grid)
   - charts/ldpl-1d/            (6 PNGs: A1-A3 curves + combinations + n=2/gamma=4 + RAW vs TM20)
-  - charts/grid-2d-summary/    (3 PNGs: 2x3 vector map + error/zone + repeatability/fallback)
+  - charts/grid-2d-summary/    (6 PNGs: 2x3 vector map + per-point error + zone error + 12-var TERKINI + BEST_RAW precision + fallback)
 
 Dependencies: Python stdlib + numpy + matplotlib (zero pandas, zero scipy).
 """
@@ -1339,14 +1339,14 @@ def plot_2d_summary_vector_maps(
     plt.close(fig)
 
 
-def plot_2d_error_and_zone_comparison(
+def plot_2d_error_per_point(
     out_path: Path,
     eval_settled: dict[tuple[str, str], dict],
     featured_key: str,
     featured_label: str,
 ) -> None:
-    """2-panel figure: per-point 12-variation Euclidean error (TM20 vs RAW_MEAN) + zone MAE."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16.0, 5.6), gridspec_kw={"width_ratios": [1.92, 1.0]})
+    """Standalone per-point 12-variation Euclidean error chart (U01-U09, TM20 vs RAW_MEAN)."""
+    fig, ax1 = plt.subplots(figsize=(13.6, 5.2))
     names = [g[0] for g in U_GRID]
     x = np.arange(len(names))
 
@@ -1358,8 +1358,8 @@ def plot_2d_error_and_zone_comparison(
         ("FS_N2_PER_ANT", "1-Arah (n=2,0)", C_N2),
         ("FS_G4_PER_ANT", "Backscatter (γ=4,0)", C_G4),
     ]
-    pair_step = 0.142
-    w_half = 0.064
+    pair_step = 0.144
+    w_half = 0.065
     y_cap = 3.2
     for idx, (mkey, mlbl, col) in enumerate(models):
         errs_tm = [eval_settled[(mkey, "TM20")]["points"][n]["err_m"] for n in names]
@@ -1375,7 +1375,7 @@ def plot_2d_error_and_zone_comparison(
             color=col,
             alpha=0.90,
             edgecolor=C_NAVY,
-            linewidth=0.32,
+            linewidth=0.35,
             label=mlbl,
             zorder=3,
         )
@@ -1387,14 +1387,14 @@ def plot_2d_error_and_zone_comparison(
             alpha=0.38,
             hatch="///",
             edgecolor=C_NAVY,
-            linewidth=0.32,
+            linewidth=0.35,
             zorder=3,
         )
         for bx_t, bx_r, et, er in zip(x_tm, x_rw, errs_tm, errs_rw):
             if et > y_cap:
-                ax1.text(bx_t, y_cap + 0.06, fmt_id(et, 1), ha="center", va="bottom", fontsize=5.4, fontweight="bold", color=col, rotation=90)
+                ax1.text(bx_t, y_cap + 0.06, fmt_id(et, 1), ha="center", va="bottom", fontsize=6.0, fontweight="bold", color=col, rotation=90)
             if er > y_cap:
-                ax1.text(bx_r, y_cap + 0.06, fmt_id(er, 1), ha="center", va="bottom", fontsize=5.4, color=col, rotation=90)
+                ax1.text(bx_r, y_cap + 0.06, fmt_id(er, 1), ha="center", va="bottom", fontsize=6.0, color=col, rotation=90)
 
     ax1.axhline(1.0, color="#0f172a", lw=1.1, ls="--", zorder=4)
     legend_handles = [
@@ -1410,20 +1410,39 @@ def plot_2d_error_and_zone_comparison(
     ax1.set_ylim(0.0, 4.75)
     ax1.yaxis.set_major_formatter(id_comma_formatter(1))
     ax1.set_ylabel("Galat Euklidean 2D, eₖ (m) [dipotong di 3,2 m]")
-    ax1.set_title("Galat Euklidean per Titik Uji (12 Variasi: TM20 vs. RAW_MEAN)", pad=8)
-    ax1.legend(handles=legend_handles, loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=6.7, ncol=5)
+    ax1.set_title("Galat Euklidean per Titik Uji (12 Variasi: TM20 vs. RAW_MEAN)", fontsize=11.4, fontweight="bold", pad=10)
+    ax1.legend(handles=legend_handles, loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=7.5, ncol=5)
 
-    # Right panel: Zone MAE for the 4 stable models + clamping count text
+    fig.tight_layout()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=DPI)
+    plt.close(fig)
+
+
+def plot_2d_zone_comparison(
+    out_path: Path,
+    eval_settled: dict[tuple[str, str], dict],
+    featured_key: str,
+    featured_label: str,
+) -> None:
+    """Standalone zone MAE comparison chart across inside/boundary/outside triangle zones."""
+    fig, ax2 = plt.subplots(figsize=(8.6, 5.0))
     zones = ["inside", "boundary", "outside"]
     zone_x = np.arange(len(zones))
     zone_lbls = ["Dalam Segitiga\n(U01, U02, U04)", "Tepi Segitiga\n(U03, U05, U07)", "Luar Segitiga\n(U06, U08, U09)"]
-    stable_models = [models[0], models[1], models[4], models[5]]
-    w2 = 0.19
+    stable_models = [
+        (featured_key, "Terbaik (RAW)", C_BEST),
+        ("BEST_COMB_K4_TM20", "Terbaik (TM20)", C_TM20_BEST),
+        ("FS_N2_PER_ANT", "1-Arah (n=2,0)", C_N2),
+        ("FS_G4_PER_ANT", "Backscatter (γ=4,0)", C_G4),
+    ]
+    w2 = 0.18
+    step2 = 0.20
     for idx, (mkey, mlbl, col) in enumerate(stable_models):
         res = eval_settled[(mkey, "TM20")]
         zvals = [res["zone_mae"][z] for z in zones]
-        offset = (idx - (len(stable_models) - 1) / 2.0) * w2
-        bars = ax2.bar(zone_x + offset, zvals, width=w2, color=col, alpha=0.88, edgecolor=C_NAVY, linewidth=0.4, label=f"{mlbl} (Clamp {res['clamp_count']}/27)", zorder=3)
+        offset = (idx - (len(stable_models) - 1) / 2.0) * step2
+        bars = ax2.bar(zone_x + offset, zvals, width=w2, color=col, alpha=0.88, edgecolor=C_NAVY, linewidth=0.45, label=f"{mlbl} (Clamp {res['clamp_count']}/27)", zorder=3)
         for bar, v in zip(bars, zvals):
             ax2.text(
                 bar.get_x() + bar.get_width() / 2.0,
@@ -1431,38 +1450,34 @@ def plot_2d_error_and_zone_comparison(
                 fmt_id(v, 2),
                 ha="center",
                 va="bottom",
-                fontsize=6.6,
+                fontsize=7.6,
                 fontweight="bold",
                 color=C_NAVY,
             )
 
     ax2.axhline(1.0, color="#0f172a", lw=1.1, ls="--", zorder=4)
     ax2.set_xticks(zone_x)
-    ax2.set_xticklabels(zone_lbls, fontsize=8.0, fontweight="bold")
+    ax2.set_xticklabels(zone_lbls, fontsize=8.8, fontweight="bold")
     ax2.set_ylim(0.0, 2.08)
     ax2.yaxis.set_major_locator(MultipleLocator(0.5))
     ax2.yaxis.set_major_formatter(id_comma_formatter(1))
     ax2.set_ylabel("Rata-Rata Galat Zona, MAE (m)")
-    ax2.set_title("Rata-Rata Galat per Zona Segitiga (TM20)", pad=8)
-    ax2.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, fontsize=6.9)
+    ax2.set_title("Rata-Rata Galat per Zona Segitiga (TM20)", fontsize=11.4, fontweight="bold", pad=10)
+    ax2.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.8, ncol=2)
 
-    fig.suptitle("Perbandingan Galat Lokalisasi 2D: 12 Variasi & Analisis Zona", fontsize=11.8, fontweight="bold", y=0.99)
-    fig.tight_layout(rect=[0, 0, 1, 0.94])
+    fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
     plt.close(fig)
 
 
-def plot_2d_repeatability_and_fallback(
+def plot_2d_terkini_12_variations(
     out_path: Path,
     sw_rows_by_key: dict[tuple[str, str, float], dict],
     featured_key: str,
-    featured_label: str,
 ) -> None:
-    """2x2 sliding-window (2.5 s) comparison: all 12 variations (TERKINI & s_xy) + BEST_RAW per-point detail."""
-    fig, ((ax_terk, ax_sxy), (ax1, ax2)) = plt.subplots(2, 2, figsize=(14.4, 9.2))
-
-    # Top row: all 12 variations (6 models x TM20 vs RAW_MEAN) on 2.5 s sliding windows
+    """Standalone 12-variation TERKINI (%) comparison on 2.5 s sliding windows."""
+    fig, ax_terk = plt.subplots(figsize=(8.8, 4.9))
     model_order = [
         ("ALL_RAW", "Penuh\n(RAW)", C_ALL),
         ("ALL_TM20", "Penuh\n(TM20)", C_TM20_ALL),
@@ -1482,41 +1497,35 @@ def plot_2d_repeatability_and_fallback(
         t_tm, t_rw = sw_tm["terkini_pct"], sw_rw["terkini_pct"]
         ax_terk.bar([bx_tm], [t_tm], width=w6, color=col, alpha=0.90, edgecolor=C_NAVY, linewidth=0.5, zorder=3)
         ax_terk.bar([bx_rw], [t_rw], width=w6, color=col, alpha=0.38, hatch="///", edgecolor=C_NAVY, linewidth=0.5, zorder=3)
-        ax_terk.text(bx_tm, t_tm + 1.2, f"{fmt_id(t_tm, 1)}%", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=C_NAVY, rotation=45)
-        ax_terk.text(bx_rw, t_rw + 1.2, f"{fmt_id(t_rw, 1)}%", ha="center", va="bottom", fontsize=6.4, color=C_SLATE, rotation=45)
-
-        s_tm, s_rw = sw_tm["mean_sxy_m"], sw_rw["mean_sxy_m"]
-        if not math.isnan(s_tm):
-            ax_sxy.bar([bx_tm], [s_tm], width=w6, color=col, alpha=0.90, edgecolor=C_NAVY, linewidth=0.5, zorder=3)
-            ax_sxy.text(bx_tm, s_tm + 0.008, fmt_id(s_tm, 3), ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=C_NAVY, rotation=45)
-        if not math.isnan(s_rw):
-            ax_sxy.bar([bx_rw], [s_rw], width=w6, color=col, alpha=0.38, hatch="///", edgecolor=C_NAVY, linewidth=0.5, zorder=3)
-            ax_sxy.text(bx_rw, s_rw + 0.008, fmt_id(s_rw, 3), ha="center", va="bottom", fontsize=6.4, color=C_SLATE, rotation=45)
-        if math.isnan(s_tm) and math.isnan(s_rw):
-            ax_sxy.text(x6[idx], 0.04, "N/A\n(1 window)", ha="center", va="bottom", fontsize=6.5, fontweight="bold", color=col)
+        ax_terk.text(bx_tm, t_tm + 1.2, f"{fmt_id(t_tm, 1)}%", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=C_NAVY, rotation=35)
+        ax_terk.text(bx_rw, t_rw + 1.2, f"{fmt_id(t_rw, 1)}%", ha="center", va="bottom", fontsize=7.2, color=C_SLATE, rotation=35)
 
     inf_handles = [
         mpatches.Patch(facecolor=C_SLATE, edgecolor=C_NAVY, alpha=0.90, label="Inferensi TM20 (α=0,20)"),
         mpatches.Patch(facecolor=C_SLATE, edgecolor=C_NAVY, alpha=0.38, hatch="///", label="Inferensi RAW_MEAN (tanpa filter)"),
     ]
     ax_terk.set_xticks(x6)
-    ax_terk.set_xticklabels([m[1] for m in model_order], fontsize=7.8, fontweight="bold")
+    ax_terk.set_xticklabels([m[1] for m in model_order], fontsize=8.6, fontweight="bold")
     ax_terk.set_ylim(0.0, 78.0)
     ax_terk.yaxis.set_major_locator(MultipleLocator(15.0))
     ax_terk.yaxis.set_major_formatter(id_comma_formatter(0))
     ax_terk.set_ylabel("Ketersediaan Status TERKINI (%)")
-    ax_terk.set_title("Status TERKINI 12 Variasi (Window 2,5 dtk)", fontsize=9.8, pad=8)
-    ax_terk.legend(handles=inf_handles, loc="upper right", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.2)
+    ax_terk.set_title("Status TERKINI 12 Variasi (Window 2,5 dtk)", fontsize=11.4, fontweight="bold", pad=10)
+    ax_terk.legend(handles=inf_handles, loc="upper right", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.0)
 
-    ax_sxy.set_xticks(x6)
-    ax_sxy.set_xticklabels([m[1] for m in model_order], fontsize=7.8, fontweight="bold")
-    ax_sxy.set_ylim(0.0, 0.56)
-    ax_sxy.yaxis.set_major_formatter(id_comma_formatter(2))
-    ax_sxy.set_ylabel("Rata-Rata Simpangan Baku 2D, s_xy (m)")
-    ax_sxy.set_title("Presisi Pengulangan 12 Variasi (Window 2,5 dtk)", fontsize=9.8, pad=8)
-    ax_sxy.legend(handles=inf_handles, loc="upper right", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.2)
+    fig.tight_layout()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=DPI)
+    plt.close(fig)
 
-    # Bottom row: detailed U01-U09 breakdown for featured BEST_RAW model
+
+def plot_2d_precision_per_point_best(
+    out_path: Path,
+    sw_rows_by_key: dict[tuple[str, str, float], dict],
+    featured_key: str,
+) -> None:
+    """Standalone per-point 2.5 s repeatability s_xy chart for BEST_RAW (TM20 vs RAW_MEAN)."""
+    fig, ax1 = plt.subplots(figsize=(9.2, 4.9))
     names = [g[0] for g in U_GRID]
     x = np.arange(len(names))
 
@@ -1531,45 +1540,60 @@ def plot_2d_repeatability_and_fallback(
     b2 = ax1.bar(x + w / 2 + 0.015, sxy_rw, width=w, color="#94a3b8", edgecolor=C_NAVY, linewidth=0.5, label=f"RAW_MEAN (tanpa filter; rata-rata {fmt_id(rw['mean_sxy_m'],3)} m)", zorder=3)
     for bar, v in zip(b1, sxy_tm):
         if not math.isnan(v):
-            ax1.text(bar.get_x() + bar.get_width() / 2 - 0.03, v + 0.008, fmt_id(v, 2), ha="center", va="bottom", fontsize=6.2, fontweight="bold", color=C_BEST)
+            ax1.text(bar.get_x() + bar.get_width() / 2 - 0.02, v + 0.009, fmt_id(v, 2), ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=C_BEST)
     for bar, v in zip(b2, sxy_rw):
         if not math.isnan(v):
-            ax1.text(bar.get_x() + bar.get_width() / 2 + 0.03, v + 0.008, fmt_id(v, 2), ha="center", va="bottom", fontsize=6.2, color=C_SLATE)
+            ax1.text(bar.get_x() + bar.get_width() / 2 + 0.02, v + 0.009, fmt_id(v, 2), ha="center", va="bottom", fontsize=7.4, color=C_SLATE)
 
     ymax_s = max([v for v in sxy_tm + sxy_rw if not math.isnan(v)] + [0.4]) * 1.24
     ax1.set_ylim(0.0, ymax_s)
     ax1.set_xticks(x)
-    ax1.set_xticklabels(names, fontweight="bold")
+    ax1.set_xticklabels(names, fontsize=9.2, fontweight="bold")
     ax1.yaxis.set_major_formatter(id_comma_formatter(2))
     ax1.set_ylabel("Simpangan Baku Presisi 2D, s_xy (m)")
-    ax1.set_title("Presisi Pengulangan per Titik Uji (BEST_RAW)", fontsize=9.8, pad=8)
-    ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.4)
+    ax1.set_title("Presisi Pengulangan per Titik Uji (BEST_RAW)", fontsize=11.4, fontweight="bold", pad=10)
+    ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.2)
 
-    # Bottom-right: stacked fallback breakdown for BEST_RAW TM20 2.5 s
+    fig.tight_layout()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=DPI)
+    plt.close(fig)
+
+
+def plot_2d_status_distribution_best(
+    out_path: Path,
+    sw_rows_by_key: dict[tuple[str, str, float], dict],
+    featured_key: str,
+) -> None:
+    """Standalone per-point 2.5 s localization status stacked bar chart for BEST_RAW TM20."""
+    fig, ax2 = plt.subplots(figsize=(9.2, 4.9))
+    names = [g[0] for g in U_GRID]
+    x = np.arange(len(names))
+
+    tm = sw_rows_by_key[(featured_key, "TM20", 2.5)]
     p_terkini = [tm["points"][n]["terkini_pct"] for n in names]
     p_anom = [tm["points"][n]["anomalous_pct"] for n in names]
     p_insuff = [tm["points"][n]["insufficient_pct"] for n in names]
 
-    ax2.bar(x, p_terkini, width=0.60, color=C_BEST, edgecolor=C_NAVY, linewidth=0.5, label=f"TERKINI ({fmt_id(tm['terkini_pct'],1)}%)", zorder=3)
-    ax2.bar(x, p_anom, bottom=p_terkini, width=0.60, color="#f59e0b", edgecolor=C_NAVY, linewidth=0.5, label=f"TERTAHAN (ANOMALOUS: {fmt_id(tm['anomalous_pct'],1)}%)", zorder=3)
+    ax2.bar(x, p_terkini, width=0.58, color=C_BEST, edgecolor=C_NAVY, linewidth=0.5, label=f"TERKINI ({fmt_id(tm['terkini_pct'],1)}%)", zorder=3)
+    ax2.bar(x, p_anom, bottom=p_terkini, width=0.58, color="#f59e0b", edgecolor=C_NAVY, linewidth=0.5, label=f"TERTAHAN (ANOMALOUS: {fmt_id(tm['anomalous_pct'],1)}%)", zorder=3)
     b_ins = [a + b for a, b in zip(p_terkini, p_anom)]
-    ax2.bar(x, p_insuff, bottom=b_ins, width=0.60, color=C_ALL, edgecolor=C_NAVY, linewidth=0.5, label=f"TERTAHAN (INSUFFICIENT: {fmt_id(tm['insufficient_pct'],1)}%)", zorder=3)
+    ax2.bar(x, p_insuff, bottom=b_ins, width=0.58, color=C_ALL, edgecolor=C_NAVY, linewidth=0.5, label=f"TERTAHAN (INSUFFICIENT: {fmt_id(tm['insufficient_pct'],1)}%)", zorder=3)
 
     for xi, pt in zip(x, p_terkini):
         if pt >= 12.0:
-            ax2.text(xi, pt / 2.0, f"{fmt_id(pt,0)}%", ha="center", va="center", fontsize=7.2, fontweight="bold", color="white", zorder=5)
+            ax2.text(xi, pt / 2.0, f"{fmt_id(pt,0)}%", ha="center", va="center", fontsize=8.0, fontweight="bold", color="white", zorder=5)
 
     ax2.set_ylim(0.0, 114.0)
     ax2.set_xticks(x)
-    ax2.set_xticklabels(names, fontweight="bold")
+    ax2.set_xticklabels(names, fontsize=9.2, fontweight="bold")
     ax2.yaxis.set_major_locator(MultipleLocator(20.0))
     ax2.yaxis.set_major_formatter(id_comma_formatter(0))
     ax2.set_ylabel("Proporsi Window Pengamatan (%)")
-    ax2.set_title("Distribusi Status Lokalisasi per Titik (BEST_RAW TM20)", fontsize=9.8, pad=8)
-    ax2.legend(loc="upper center", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.0, ncol=3)
+    ax2.set_title("Distribusi Status Lokalisasi per Titik (BEST_RAW TM20)", fontsize=11.4, fontweight="bold", pad=10)
+    ax2.legend(loc="upper center", frameon=True, facecolor="white", framealpha=0.95, fontsize=7.8, ncol=3)
 
-    fig.suptitle("Presisi Pengulangan dan Status Lokalisasi (12 Variasi & Per Titik BEST_RAW)", fontsize=11.8, fontweight="bold", y=0.985)
-    fig.tight_layout(rect=[0, 0, 1, 0.948])
+    fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
     plt.close(fig)
@@ -2068,18 +2092,30 @@ def generate_all_charts(ctx: dict) -> list[Path]:
     plot_1d_raw_vs_tm20_comparison(p, ctx["ant_data"], ctx["selected_by_ant"])
     created.append(p)
 
-    # 3. Three 2D aggregate summary charts
+    # 3. Six 2D summary charts
     fk, fl = ctx["featured_key"], ctx["featured_label"]
     p = s_dir / "01_grid_2d_peta_vektor_ringkasan.png"
     plot_2d_summary_vector_maps(p, ctx["eval_settled"], fk, fl)
     created.append(p)
 
-    p = s_dir / "02_grid_2d_perbandingan_galat_dan_zona.png"
-    plot_2d_error_and_zone_comparison(p, ctx["eval_settled"], fk, fl)
+    p = s_dir / "02_grid_2d_galat_per_titik.png"
+    plot_2d_error_per_point(p, ctx["eval_settled"], fk, fl)
     created.append(p)
 
-    p = s_dir / "03_grid_2d_presisi_dan_fallback_jendela.png"
-    plot_2d_repeatability_and_fallback(p, ctx["sw_summary"], fk, fl)
+    p = s_dir / "03_grid_2d_galat_per_zona.png"
+    plot_2d_zone_comparison(p, ctx["eval_settled"], fk, fl)
+    created.append(p)
+
+    p = s_dir / "04_grid_2d_status_terkini_12_variasi.png"
+    plot_2d_terkini_12_variations(p, ctx["sw_summary"], fk)
+    created.append(p)
+
+    p = s_dir / "05_grid_2d_presisi_per_titik_best_raw.png"
+    plot_2d_precision_per_point_best(p, ctx["sw_summary"], fk)
+    created.append(p)
+
+    p = s_dir / "06_grid_2d_distribusi_status_best_raw.png"
+    plot_2d_status_distribution_best(p, ctx["sw_summary"], fk)
     created.append(p)
 
     return created

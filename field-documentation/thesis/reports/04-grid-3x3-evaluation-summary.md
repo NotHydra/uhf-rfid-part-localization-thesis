@@ -25,7 +25,9 @@ Tabel berikut membandingkan secara simetris seluruh **12 variasi faktorial** (`6
 
 ![Peta Vektor Galat Lokalisasi 2D 12 Variasi Model Kalibrasi & Ruang Bebas](../charts/grid-2d-summary/01_grid_2d_peta_vektor_ringkasan.png)
 
-![Perbandingan Galat Lokalisasi 2D 12 Variasi dan Zona](../charts/grid-2d-summary/02_grid_2d_perbandingan_galat_dan_zona.png)
+![Galat Euklidean per Titik Uji 12 Variasi (TM20 vs. RAW_MEAN)](../charts/grid-2d-summary/02_grid_2d_galat_per_titik.png)
+
+![Rata-Rata Galat per Zona Segitiga (TM20)](../charts/grid-2d-summary/03_grid_2d_galat_per_zona.png)
 
 ---
 
@@ -48,7 +50,11 @@ Evaluasi *sliding window* non-tumpang-tindih (**`600` *window* pada `2,5 dtk`** 
 | ***Backscatter* 2-Arah ($\gamma = 4{,}0$, $\text{RSSI}_0$ Per-Antena)** | `TM20` | **`0,17%`** | `15,50%` | **`84,33%`** | `-` | `0,148` | **`0,20% / -`** |
 | ***Backscatter* 2-Arah ($\gamma = 4{,}0$, $\text{RSSI}_0$ Per-Antena)** | `RAW_MEAN` | `0,17%` | `15,50%` | `84,33%` | `-` | `0,149` | `0,20% / -` |
 
-![Presisi Pengulangan dan Status Lokalisasi 12 Variasi](../charts/grid-2d-summary/03_grid_2d_presisi_dan_fallback_jendela.png)
+![Status TERKINI 12 Variasi pada Window 2,5 dtk](../charts/grid-2d-summary/04_grid_2d_status_terkini_12_variasi.png)
+
+![Presisi Pengulangan per Titik Uji BEST_RAW](../charts/grid-2d-summary/05_grid_2d_presisi_per_titik_best_raw.png)
+
+![Distribusi Status Lokalisasi per Titik BEST_RAW TM20](../charts/grid-2d-summary/06_grid_2d_distribusi_status_best_raw.png)
 
 ---
 
