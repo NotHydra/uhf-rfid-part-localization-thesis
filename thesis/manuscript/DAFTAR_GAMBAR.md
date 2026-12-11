@@ -22,11 +22,11 @@
 | **Gambar 4.4.** | *Timeline* RSSI Mentah Kalibrasi Antena 1 | — |
 | **Gambar 4.5.** | *Timeline* RSSI Mentah Kalibrasi Antena 2 | — |
 | **Gambar 4.6.** | *Timeline* RSSI Mentah Kalibrasi Antena 3 | — |
-| **Gambar 4.7.** | Kurva Kalibrasi 3D-LDPL Antena 1 pada Empat Model Kalibrasi | — |
-| **Gambar 4.8.** | Kurva Kalibrasi 3D-LDPL Antena 2 pada Empat Model Kalibrasi | — |
-| **Gambar 4.9.** | Kurva Kalibrasi 3D-LDPL Antena 3 pada Empat Model Kalibrasi | — |
-| **Gambar 4.10.** | Lanskap Pencarian `2.065` Kombinasi Titik Kalibrasi 3D-LDPL | — |
-| **Gambar 4.11.** | Perbandingan Kurva Kalibrasi Tanpa Pemrosesan Awal dan dengan Agregasi *Truncated Mean* | — |
+| **Gambar 4.7.** | Lanskap Pencarian `2.065` Kombinasi Titik Kalibrasi 3D-LDPL | — |
+| **Gambar 4.8.** | Perbandingan Kurva Kalibrasi Tanpa Pemrosesan Awal dan dengan Agregasi *Truncated Mean* | — |
+| **Gambar 4.9.** | Kurva Kalibrasi 3D-LDPL Antena 1 pada Empat Model Kalibrasi | — |
+| **Gambar 4.10.** | Kurva Kalibrasi 3D-LDPL Antena 2 pada Empat Model Kalibrasi | — |
+| **Gambar 4.11.** | Kurva Kalibrasi 3D-LDPL Antena 3 pada Empat Model Kalibrasi | — |
 | **Gambar 4.12.** | Perbandingan Kurva LDPL Empiris dengan Model Ruang Bebas $n = 2{,}0$ dan $\gamma = 4{,}0$ | — |
 | **Gambar 4.13.** | Peta Vektor Galat Lokalisasi 2D pada Dua Belas Variasi Model dan Agregasi | — |
 | **Gambar 4.14.** | Galat Euclidean per Titik Uji pada Dua Belas Variasi | — |
