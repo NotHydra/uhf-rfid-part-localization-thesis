@@ -1,4 +1,4 @@
-# Indeks Laporan Kampanye 02 — Revised Setup v2 (`AKTIF`)
+# Indeks Laporan Pengujian 02 — Revised Setup v2 (`AKTIF`)
 
 Direktori ini memuat laporan analisis modular untuk setup revisi tervalidasi (`L = 3,000 m`, `z_ant = 1,45 m`, *downtilt* `30°`, `Mode 8 / Miller-8 / S0`).
 
@@ -9,4 +9,4 @@ Direktori ini memuat laporan analisis modular untuk setup revisi tervalidasi (`L
 | [`stage2-2d-evaluation/`](stage2-2d-evaluation/README.md) | Validasi 2D grid penuh `3×3` (`U01–U09`, `7 Des 2026`), akurasi multi-model (`MAE 1,183–1,455 m`, `A3 6-pt 8,077 m`), presisi `2,5 dtk` ($s_{xy}$), *fallback* `TERTAHAN`, *convex hull*, & `83` grafik Hari-2 | **TERARSIP (`7 Des 2026`)** | [`stage2-2d-evaluation/README.md`](stage2-2d-evaluation/README.md) |
 
 ---
-Kembali ke: [Kampanye 02 Revised v2](../README.md) | [Dokumentasi Lapangan Utama](../../../README.md)
+Kembali ke: [Pengujian 02 Revised v2](../README.md) | [Dokumentasi Lapangan Utama](../../../README.md)

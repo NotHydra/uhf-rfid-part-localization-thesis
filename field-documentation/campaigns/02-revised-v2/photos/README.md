@@ -21,4 +21,4 @@ Direktori ini menyimpan seluruh dokumentasi foto fisik konfigurasi **Revised Set
 | [`prep-20261201-aruler-tripod-floor-offset-measurement.jpg`](prep-20261201-aruler-tripod-floor-offset-measurement.jpg) | `—` | `1080×2448` (`0.94 MB`) | ARuler mobile app screenshot (2026-12-01 16:31) taken on the dark gray concrete workshop floor showing a black antenna tripod leg near a painted white floor marking line, with yellow AR overlay measurements forming a triangle (Length=37 cm, Length=40 cm, Length=56 cm) from a floor reference point/marker. |
 
 ---
-Kembali ke: [Kampanye 02 Revised v2](../README.md)
+Kembali ke: [Pengujian 02 Revised v2](../README.md)

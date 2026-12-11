@@ -3,13 +3,13 @@
 
 Direktori ini menyimpan seluruh bukti empiris lapangan **Profile A (Undergraduate Thesis / TA Scope)** untuk lokalisasi koordinat kontinu 2D $(x,y)$ berbasis **LDPL + LLS Trilaterasi** dan *Truncated Mean Filtering* ($\alpha = 0{,}20$, $M_{\min} = 5$) di bengkel *Pre-Machining* PT Komatsu Remanufacturing Asia.
 
-Untuk mencegah pencampuran data antar-konfigurasi perangkat keras, seluruh artefak dikelompokkan dalam **bundel kampanye mandiri** (`campaigns/`), terpisah dari ringkasan bimbingan (`briefings/`) dan uji meja kantor (`office-experiments/`).
+Untuk mencegah pencampuran data antar-konfigurasi perangkat keras, seluruh artefak dikelompokkan dalam **bundel pengujian mandiri** (`campaigns/`), terpisah dari ringkasan bimbingan (`briefings/`) dan uji meja kantor (`office-experiments/`).
 
 ---
 
-## 1. Status Kampanye & Navigasi Cepat
+## 1. Status Pengujian & Navigasi Cepat
 
-| Kampanye / Domain | Status | Rentang Waktu | Ringkasan Cakupan & Kelayakan Skripsi | Titik Masuk |
+| Rangkaian Pengujian / Domain | Status | Rentang Waktu | Ringkasan Cakupan & Kelayakan Skripsi | Titik Masuk |
 | :--- | :---: | :---: | :--- | :--- |
 | **`02-revised-v2`** | **AKTIF (`Tahap 1 LULUS`, `Tahap 2A & 2B TERARSIP`)** | `2 Des 2026 – sekarang` | Setup revisi tervalidasi (`L = 3,000 m`, `z_ant = 1,45 m`, *downtilt* `30°`, `Mode 8 / Miller-8 / S0`; Hari-1 `4 Des`: `A1`/`A2` valid; Hari-2 `7 Des`: `A3` `4-pt` vs. `6-pt`, cek `A2`, & grid `U01–U09` *offline*). **Input mentah generator paket `thesis/`; untuk keperluan TA gunakan eksklusif `field-documentation/thesis/`.** | [`campaigns/02-revised-v2/README.md`](campaigns/02-revised-v2/README.md) |
 | **`01-baseline-v1`** | **DIGANTIKAN / DIAGNOSTIK** | `16–27 Nov 2026` | Setup awal (`L = 3,40 m`, `z_ant = 0,60 m`, `0°` datar, `S1`). Arsip kalibrasi *baseline* (`CALIB-PREMACHINING-FIELD-20261117`) & diagnostik akar masalah `24/27 Nov`. | [`campaigns/01-baseline-v1/README.md`](campaigns/01-baseline-v1/README.md) |
@@ -47,7 +47,7 @@ field-documentation/
 │   │   ├── datasets/                        <- 16 CSV telemetri imutabel Nov 2026
 │   │   ├── charts/                          <- 18 PNG grafik analitis Nov 2026
 │   │   └── photos/                          <- 49 JPG terkurasi (16-17 Nov) + 25 JPG diagnostik (24 & 26 Nov)
-│   └── 02-revised-v2/                       <- KAMPANYE AKTIF (Des 2026+, L=3,000 m, z=1,45 m, 30° downtilt)
+│   └── 02-revised-v2/                       <- PENGUJIAN AKTIF (Des 2026+, L=3,000 m, z=1,45 m, 30° downtilt)
 │       ├── AGENTS.md & README.md            <- Kontrak operasional Tahap 2 & katalog aktif
 │       ├── protocol/                        <- setup-design-spec.md & measurement-sop/ (SOP 6 langkah + 8 ilustrasi)
 │       ├── reports/                         <- stage1-validation-20261202-20261203/, stage2-1d-ldpl/, & stage2-2d-evaluation/
@@ -87,4 +87,4 @@ Jalankan perintah berikut setiap selesai menambah laporan, dataset, atau grafik 
 python3 <repo-root>/field-documentation/scripts/verify_field_docs.py
 ```
 
-Pemeriksaan otomatis memastikan `0` tautan rusak, seluruh `AGENTS.md < 24 KB` dan laporan `< 26 KB`, tidak ada CSV/PNG/JPG yatim (*uncataloged*), serta isolasi penuh terhadap `office-experiments/` dan dataset antar-kampanye.
+Pemeriksaan otomatis memastikan `0` tautan rusak, seluruh `AGENTS.md < 24 KB` dan laporan `< 26 KB`, tidak ada CSV/PNG/JPG yatim (*uncataloged*), serta isolasi penuh terhadap `office-experiments/` dan dataset antar-rangkaian pengujian.

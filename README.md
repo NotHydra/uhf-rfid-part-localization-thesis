@@ -55,8 +55,8 @@ Sistem mengintegrasikan **1 unit *fixed reader* Chainway URA4** (Android 13) den
   - [`reference/guides/PRAKTIK_TRILATERASI_DAN_LLS.md`](reference/guides/PRAKTIK_TRILATERASI_DAN_LLS.md) — Panduan perhitungan *Truncated Mean Filtering*, inversi jarak LDPL, dan trilaterasi matriks LLS
 
 ### 3. Dokumentasi Pengujian Empiris Lapangan ([`field-documentation/`](field-documentation/AGENTS.md))
-- [`field-documentation/README.md`](field-documentation/README.md) — Indeks kampanye empiris lapangan UHF RFID Area *Pre-Machining* (`02-revised-v2` aktif, `01-baseline-v1` diagnostik, ringkasan bimbingan `briefings/`, dan `office-experiments/` karantina `NOT_FOR_THESIS`)
-- [`field-documentation/campaigns/02-revised-v2/README.md`](field-documentation/campaigns/02-revised-v2/README.md) — Kampanye aktif *Setup v2* (`Tahap 1` & `Tahap 2` kalibrasi 1D 3D-LDPL serta evaluasi grid 2D `U01–U09`)
+- [`field-documentation/README.md`](field-documentation/README.md) — Indeks rangkaian pengujian empiris lapangan UHF RFID Area *Pre-Machining* (`02-revised-v2` aktif, `01-baseline-v1` diagnostik, ringkasan bimbingan `briefings/`, dan `office-experiments/` karantina `NOT_FOR_THESIS`)
+- [`field-documentation/campaigns/02-revised-v2/README.md`](field-documentation/campaigns/02-revised-v2/README.md) — Rangkaian pengujian aktif *Setup v2* (`Tahap 1` & `Tahap 2` kalibrasi 1D 3D-LDPL serta evaluasi grid 2D `U01–U09`)
 
 ### 4. Tata Kelola Kontrak DOX, Aturan & Verifikasi Otomatis ([`.agents/AGENTS.md`](.agents/AGENTS.md))
 - **Kontrak Utama**: [`AGENTS.md`](AGENTS.md)

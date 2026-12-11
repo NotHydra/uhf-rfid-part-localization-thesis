@@ -1,7 +1,7 @@
-# Kampanye 01 — Baseline Setup v1 (`16–27 November 2026`)
+# Pengujian 01 — Baseline Setup v1 (`16–27 November 2026`)
 
 > [!IMPORTANT]
-> **Status Provenansi (`SUPERSEDED / DIAGNOSTIC BASELINE`)**: Kampanye ini mengarsipkan konfigurasi fisik awal (`L = 3,40 m`, `z_ant = 0,60 m`, elevasi datar `0°`, `Gen2 S1`) beserta hasil kalibrasi `CALIB-PREMACHINING-FIELD-20261117` dan diagnostik 2D `24/27 Nov 2026`. Seluruh dataset di sini **tidak boleh dicampur** dengan kampanye aktif [`02-revised-v2`](../02-revised-v2/README.md).
+> **Status Provenansi (`SUPERSEDED / DIAGNOSTIC BASELINE`)**: Pengujian ini mengarsipkan konfigurasi fisik awal (`L = 3,40 m`, `z_ant = 0,60 m`, elevasi datar `0°`, `Gen2 S1`) beserta hasil kalibrasi `CALIB-PREMACHINING-FIELD-20261117` dan diagnostik 2D `24/27 Nov 2026`. Seluruh dataset di sini **tidak boleh dicampur** dengan pengujian aktif [`02-revised-v2`](../02-revised-v2/README.md).
 
 ---
 
@@ -86,4 +86,4 @@
 | **A3 — Kalibrasi** | [1 m](photos/antena-3-kalibrasi-1m.jpg) | [1,5 m](photos/antena-3-kalibrasi-1-5m.jpg) | [2 m](photos/antena-3-kalibrasi-2m.jpg) | [2,5 m](photos/antena-3-kalibrasi-2-5m.jpg) | [3 m](photos/antena-3-kalibrasi-3m.jpg) | [4 m](photos/antena-3-kalibrasi-4m.jpg) |
 
 ---
-Kembali ke: [Dokumentasi Lapangan Utama](../../README.md) | [Kampanye Aktif `02-revised-v2`](../02-revised-v2/README.md)
+Kembali ke: [Dokumentasi Lapangan Utama](../../README.md) | [Pengujian Aktif `02-revised-v2`](../02-revised-v2/README.md)

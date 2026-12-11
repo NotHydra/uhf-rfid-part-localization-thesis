@@ -80,4 +80,4 @@ dengan inversi estimasi jarak radial $\hat{d}_3 = 10^{(\text{RSSI}_{0,3} - \over
 
 ---
 
-Kembali ke: [Indeks Laporan v1 (`reports/README.md`)](../README.md) | [Kampanye 01 Baseline v1](../../README.md) | [Dokumentasi Lapangan Utama](../../../../README.md)
+Kembali ke: [Indeks Laporan v1 (`reports/README.md`)](../README.md) | [Pengujian 01 Baseline v1](../../README.md) | [Dokumentasi Lapangan Utama](../../../../README.md)

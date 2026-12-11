@@ -76,4 +76,4 @@ Dokumen induk ini mengarsipkan eksekusi kalibrasi 1D **Hari-1 (`4 Des 2026`, `13
 | **`A3` (`Port 3`, Hari-2)** | Menghadap `A1–A2` (condong `A2`), `z_tag ≈ 0,25 m` ($\Delta h = 1{,}20$) | **`4-pt (1,00–2,50 m)`**: `RSSI₀ = -68,82`, **`n₃ = 1,733`**, **`R² = 0,9674`** · **`6-pt (1,00–3,50 m)`**: `n₃ = 0,386`, `R² = 0,1235` | **`4-PT PASS / 6-PT REBOUND`** | Arsip diagnostik *offline*; bundel *runtime* tidak diubah; evaluasi 2D penuh di [`../stage2-2d-evaluation/README.md`](../stage2-2d-evaluation/README.md). |
 
 ---
-Kembali ke: [Indeks Laporan Kampanye v2](../README.md) | [Kampanye 02 Revised v2](../../README.md)
+Kembali ke: [Indeks Laporan Pengujian v2](../README.md) | [Pengujian 02 Revised v2](../../README.md)

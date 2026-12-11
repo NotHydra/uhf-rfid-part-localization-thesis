@@ -43,4 +43,4 @@ Dokumen induk ini mengarsipkan evaluasi lokalisasi 2D penuh **`9` titik grid `3Ã
 - **Grafik Reproduksibel (`charts/stage2-day2/`, `83` PNG via `scripts/generate_v2_day2_charts.py`)**: `13` grafik topik utama (`7` pada [`03-day2-a3-recalibration-and-a2-check.md`](../stage2-1d-ldpl/03-day2-a3-recalibration-and-a2-check.md) + `6` pada subbab `01` & `02`), `9` `per-port/` (`02b`), `9` `per-test-point/` (`02c`), dan `52` `per-model/` (`02d`).
 
 ---
-Kembali ke: [Indeks Laporan Kampanye v2](../README.md) | [Laporan Kalibrasi 1D (`Tahap 2A`)](../stage2-1d-ldpl/README.md) | [Kampanye 02 Revised v2](../../README.md)
+Kembali ke: [Indeks Laporan Pengujian v2](../README.md) | [Laporan Kalibrasi 1D (`Tahap 2A`)](../stage2-1d-ldpl/README.md) | [Pengujian 02 Revised v2](../../README.md)

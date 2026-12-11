@@ -1,6 +1,6 @@
-# Kampanye 02 — Revised Setup v2 (`AKTIF — TAHAP 1 LULUS, TAHAP 2A & 2B HARI-2 TERARSIP`)
+# Pengujian 02 — Revised Setup v2 (`AKTIF — TAHAP 1 LULUS, TAHAP 2A & 2B HARI-2 TERARSIP`)
 
-Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Machining* PT Komatsu Remanufacturing Asia ($13{,}00\text{ m} \times 7{,}00\text{ m}$) menggunakan rancangan revisi tervalidasi (`L = 3,000 m`, `z_ant = 1,45 m`, *downtilt* `30°`, `Mode 8 / Miller-8 / Gen2 S0 / phase_angle ON`).
+Pengujian ini adalah **rangkaian pengujian empiris utama Skripsi / Bab IV** di Area *Pre-Machining* PT Komatsu Remanufacturing Asia ($13{,}00\text{ m} \times 7{,}00\text{ m}$) menggunakan rancangan revisi tervalidasi (`L = 3,000 m`, `z_ant = 1,45 m`, *downtilt* `30°`, `Mode 8 / Miller-8 / Gen2 S0 / phase_angle ON`).
 
 ---
 
@@ -32,7 +32,7 @@ Kampanye ini adalah **kampanye empiris utama Skripsi / Bab IV** di Area *Pre-Mac
 - **Laporan `Tahap 1` (`2–3 Des 2026`)**: [`reports/stage1-validation-20261202-20261203/README.md`](reports/stage1-validation-20261202-20261203/README.md) (ringkasan & 4 subbab modular termasuk katalog 18 skematik langkah & 18 grafik per-port)
 - **Laporan `Tahap 2A` (`4 & 7 Des 2026`)**: [`reports/stage2-1d-ldpl/README.md`](reports/stage2-1d-ldpl/README.md) (Hari-1 `A1`/`A2`/`A3` + `T05`/`T01'`, serta Hari-2 `03-day2-a3-recalibration-and-a2-check.md`)
 - **Laporan `Tahap 2B` (`7 Des 2026`, `U01–U09`)**: [`reports/stage2-2d-evaluation/README.md`](reports/stage2-2d-evaluation/README.md) (telemetri & log orientasi `U01–U09`, evaluasi multi-model/presisi/*fallback*/*convex hull*, plus katalog `02b`/`02c`/`02d` untuk `83` grafik Hari-2)
-- **Indeks Laporan Kampanye v2**: [`reports/README.md`](reports/README.md)
+- **Indeks Laporan Pengujian v2**: [`reports/README.md`](reports/README.md)
 
 ---
 

@@ -1,7 +1,7 @@
-# Indeks Laporan Kampanye 01 — Baseline Setup v1 (`16–27 Nov 2026`)
+# Indeks Laporan Pengujian 01 — Baseline Setup v1 (`16–27 Nov 2026`)
 
 > [!IMPORTANT]
-> **Status Arsip (`SUPERSEDED / DIAGNOSTIC BASELINE`)**: Seluruh laporan di direktori ini menggunakan konfigurasi fisik awal (`L = 3,40 m`, `z_ant = 0,60 m`, elevasi `0°`, `Gen2 S1`) dan diarsipkan sebagai *baseline* diagnostik. Untuk kampanye aktif skripsi (`L = 3,000 m`, `z_ant = 1,45 m`, *downtilt* `30°`), lihat [`campaigns/02-revised-v2/reports/README.md`](../../02-revised-v2/reports/README.md).
+> **Status Arsip (`SUPERSEDED / DIAGNOSTIC BASELINE`)**: Seluruh laporan di direktori ini menggunakan konfigurasi fisik awal (`L = 3,40 m`, `z_ant = 0,60 m`, elevasi `0°`, `Gen2 S1`) dan diarsipkan sebagai *baseline* diagnostik. Untuk pengujian aktif skripsi (`L = 3,000 m`, `z_ant = 1,45 m`, *downtilt* `30°`), lihat [`campaigns/02-revised-v2/reports/README.md`](../../02-revised-v2/reports/README.md).
 
 | Direktori Laporan | Objek Pengujian | Ringkasan Parameter / Temuan | Berkas Hub Utama |
 | :--- | :--- | :--- | :--- |
@@ -12,4 +12,4 @@
 | [`2d-diagnostic-20261127/`](2d-diagnostic-20261127/README.md) | Diagnostik Tripod (`TAG #04`) & *Safety-Net* `T01–T09` (`27 Nov`) | `75.229` baris sore; LDPL MAE `10,662 m` vs. Ruang Bebas **`1,464 m`** | [`2d-diagnostic-20261127/README.md`](2d-diagnostic-20261127/README.md) |
 
 ---
-Kembali ke: [Kampanye 01 Baseline v1](../README.md) | [Dokumentasi Lapangan Utama](../../../README.md)
+Kembali ke: [Pengujian 01 Baseline v1](../README.md) | [Dokumentasi Lapangan Utama](../../../README.md)

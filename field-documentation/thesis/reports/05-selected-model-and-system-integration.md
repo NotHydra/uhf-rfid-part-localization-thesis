@@ -1,6 +1,6 @@
 # Subbab 5: Penetapan Model Final Sistem *Traceability* (`BEST_RAW + TM20`) dan Verifikasi Integrasi Antarmuka
 
-Laporan ini menetapkan **satu konfigurasi model spasial tunggal** hasil sintesis lengkap evaluasi 1D dan 2D pada Kampanye 02 *Setup v2* ([`02-ldpl-calibration-and-subset-search.md`](02-ldpl-calibration-and-subset-search.md) dan [`04-grid-3x3-evaluation-summary.md`](04-grid-3x3-evaluation-summary.md)), merinci penyelarasan seluruh parameter pada kode produksi `traceability-inference-server` dan `traceability-application-server`, serta memverifikasi tampilan aktual sistem melalui *headless browser* (`Playwright` / *Chromium*) dengan re-inferensi data telemetri lapangan asli.
+Laporan ini menetapkan **satu konfigurasi model spasial tunggal** hasil sintesis lengkap evaluasi 1D dan 2D pada Pengujian 02 *Setup v2* ([`02-ldpl-calibration-and-subset-search.md`](02-ldpl-calibration-and-subset-search.md) dan [`04-grid-3x3-evaluation-summary.md`](04-grid-3x3-evaluation-summary.md)), merinci penyelarasan seluruh parameter pada kode produksi `traceability-inference-server` dan `traceability-application-server`, serta memverifikasi tampilan aktual sistem melalui *headless browser* (`Playwright` / *Chromium*) dengan re-inferensi data telemetri lapangan asli.
 
 ---
 

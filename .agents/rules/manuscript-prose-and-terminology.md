@@ -21,6 +21,7 @@ globs: "thesis/manuscript/**/*.md"
      - *"meng-upload"* $\rightarrow$ *"mengunggah"*
      - *"real-time"* $\rightarrow$ *"waktu nyata"* (or italicize *real-time* only on first technical introduction if strictly necessary, preferring *"secara waktu nyata"*)
      - *"interoperabilitas"* (when describing internal software component interfaces) $\rightarrow$ use concrete functional phrasing such as *"keandalan pertukaran data antarkomponen"* or *"keselarasan kontrak komunikasi antarlapisan"*.
+     - *"kampanye"* (as a literal calque of *"campaign"* for field testing) $\rightarrow$ *"pengujian lapangan"* or *"rangkaian pengujian"*.
 
 3. **Prohibited Raw English Phrases in Narrative Prose**:
    - Do not leave unassimilated English engineering phrases in Indonesian prose when direct Indonesian terms exist:
