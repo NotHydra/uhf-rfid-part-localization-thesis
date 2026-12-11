@@ -1027,7 +1027,7 @@ def plot_1d_raw_vs_tm20_comparison(
     ant_data: dict[str, tuple[int, list[float], list[np.ndarray], float]],
     selected_by_ant: dict[str, dict[str, dict]],
 ) -> None:
-    """3-panel 3D-LDPL curve comparison: RAW_POOLED_OLS vs TM20_POINT_OLS (Kalibrasi Penuh & Terbaik) on d_3D."""
+    """3-panel 3D-LDPL best-subset curve comparison: RAW_POOLED_OLS vs TM20_POINT_OLS on d_3D."""
     fig, axes = plt.subplots(1, 3, figsize=(15.4, 5.45))
     rng = np.random.default_rng(108)
 
@@ -1036,14 +1036,13 @@ def plot_1d_raw_vs_tm20_comparison(
         d3d_all = [math.hypot(d, delta_h) for d in d_xy_all]
         sel = selected_by_ant[ant]
 
-        fit_all_raw = fit_raw_pooled_ldpl(d3d_all, samples_all)
-        fit_all_tm = fit_tm20_point_ldpl(d3d_all, samples_all)
-
         idx_best_raw = sel["BEST_COMB_K4"]["indices"]
-        fit_best_raw = fit_raw_pooled_ldpl([d3d_all[i] for i in idx_best_raw], [samples_all[i] for i in idx_best_raw])
+        d3d_best_raw = [d3d_all[i] for i in idx_best_raw]
+        fit_best_raw = fit_raw_pooled_ldpl(d3d_best_raw, [samples_all[i] for i in idx_best_raw])
 
         idx_best_tm = sel["BEST_COMB_K4_TM20"]["indices"]
-        fit_best_tm = fit_tm20_point_ldpl([d3d_all[i] for i in idx_best_tm], [samples_all[i] for i in idx_best_tm])
+        d3d_best_tm = [d3d_all[i] for i in idx_best_tm]
+        fit_best_tm = fit_tm20_point_ldpl(d3d_best_tm, [samples_all[i] for i in idx_best_tm])
 
         all_x = np.concatenate([np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(d3d_all, samples_all)])
         all_y = np.concatenate(samples_all)
@@ -1052,19 +1051,39 @@ def plot_1d_raw_vs_tm20_comparison(
         tm_pts = [truncated_mean(arr, 0.20) for arr in samples_all]
         ax.scatter(d3d_all, tm_pts, s=38, facecolor="#ffffff", edgecolor=C_NAVY, linewidth=1.3, marker="o", label="Titik TM20 (α = 0,20)", zorder=7)
 
-        x_full = np.linspace(0.05, 3.88, 400)
+        ax.scatter(
+            d3d_best_raw,
+            [truncated_mean(samples_all[i], 0.20) for i in idx_best_raw],
+            s=58,
+            facecolor=C_BEST,
+            edgecolor=C_NAVY,
+            linewidth=1.2,
+            marker="s",
+            label=f"Titik Kalibrasi Terpilih (k = {len(idx_best_raw)})",
+            zorder=8,
+        )
+
         curves = [
-            (fit_all_raw, C_ALL, "-", 1.85, "Kalibrasi Penuh (RAW)", 4),
-            (fit_all_tm, C_TM20_ALL, "--", 2.00, "Kalibrasi Penuh (TM20)", 5),
-            (fit_best_raw, C_BEST, "-", 2.25, "Kalibrasi Terbaik (RAW)", 6),
-            (fit_best_tm, C_TM20_BEST, "--", 2.25, "Kalibrasi Terbaik (TM20)", 6),
+            (fit_best_raw, d3d_best_raw[0], d3d_best_raw[-1], C_BEST, "-", 2.3, "Kalibrasi Terbaik (RAW)", 6),
+            (fit_best_tm, d3d_best_tm[0], d3d_best_tm[-1], C_TM20_BEST, "--", 2.3, "Kalibrasi Terbaik (TM20)", 6),
         ]
         y_c_min, y_c_max = float("inf"), float("-inf")
-        for fobj, col, ls, lw, clbl, zord in curves:
-            yc = fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_full)
-            y_c_min = min(y_c_min, float(np.min(yc)))
-            y_c_max = max(y_c_max, float(fobj["rssi0"] - 10.0 * fobj["n_exp"] * math.log10(0.25)))
-            ax.plot(x_full, yc, color=col, ls=ls, lw=lw, label=clbl, zorder=zord)
+        for fobj, d_min_m, d_max_m, col, ls, lw, clbl, zord in curves:
+            x_lo = np.linspace(0.05, float(d_min_m), 130)
+            ax.plot(x_lo, fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_lo), color=col, ls=":", lw=1.5, alpha=0.75, zorder=3)
+
+            x_meas = np.linspace(float(d_min_m), float(d_max_m), 200)
+            y_meas = fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_meas)
+            ax.plot(x_meas, y_meas, color=col, ls=ls, lw=lw, label=clbl, zorder=zord)
+            y_c_min = min(y_c_min, float(np.min(y_meas)))
+            y_c_max = max(y_c_max, float(np.max(y_meas)), float(fobj["rssi0"] - 10.0 * fobj["n_exp"] * math.log10(0.25)))
+
+            if float(d_max_m) < 3.87:
+                x_rt = np.linspace(float(d_max_m), 3.88, 90)
+                y_rt = fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_rt)
+                ax.plot(x_rt, y_rt, color=col, ls=":", lw=1.5, alpha=0.75, zorder=3)
+                y_c_min = min(y_c_min, float(np.min(y_rt)))
+                y_c_max = max(y_c_max, float(np.max(y_rt)))
 
         ax.axvline(1.0, color="#64748b", ls=":", lw=0.9, alpha=0.7, zorder=1)
         ax.scatter(
@@ -1078,20 +1097,14 @@ def plot_1d_raw_vs_tm20_comparison(
             zorder=8,
         )
 
-        rec_ar = sel["ALL_RAW"]
-        rec_at = sel["ALL_TM20"]
-        rec_br = sel["BEST_COMB_K4"]
-        rec_bt = sel["BEST_COMB_K4_TM20"]
-        n_ar = fmt_id(rec_ar["n_exp"], 3).replace(",", "{,}")
-        n_at = fmt_id(rec_at["n_exp_tm20"], 3).replace(",", "{,}")
-        n_br = fmt_id(rec_br["n_exp"], 3).replace(",", "{,}")
-        n_bt = fmt_id(rec_bt["n_exp_tm20"], 3).replace(",", "{,}")
-        r2_br = fmt_id(rec_br["r2_sample"], 3).replace(",", "{,}")
-        r2_bt = fmt_id(rec_bt["r2_sample_tm20_on_raw"], 3).replace(",", "{,}")
+        n_br = fmt_id(fit_best_raw["n_exp"], 3).replace(",", "{,}")
+        n_bt = fmt_id(fit_best_tm["n_exp"], 3).replace(",", "{,}")
+        r2_br = fmt_id(fit_best_raw["r2_sample"], 3).replace(",", "{,}")
+        r2_bt = fmt_id(fit_best_tm["r2_sample_on_raw"], 3).replace(",", "{,}")
         info_txt = (
-            rf"Penuh ($d_{{3\mathrm{{D}}}}$): RAW $n = {n_ar}$  |  TM20 $n = {n_at}$"
+            rf"Terbaik (RAW): $n = {n_br}$, $R^2_{{\mathrm{{smp}}}} = {r2_br}$"
             "\n"
-            rf"Terbaik ($d_{{3\mathrm{{D}}}}$): RAW $n = {n_br}$ ($R^2_{{\mathrm{{smp}}}} = {r2_br}$)  |  TM20 $n = {n_bt}$ ($R^2_{{\mathrm{{smp}}}} = {r2_bt}$)"
+            rf"Terbaik (TM20): $n = {n_bt}$, $R^2_{{\mathrm{{smp}}}} = {r2_bt}$"
         )
         ax.text(
             0.03,
@@ -1132,7 +1145,7 @@ def plot_1d_raw_vs_tm20_comparison(
         fontsize=7.9,
         markerscale=1.15,
     )
-    fig.suptitle("Perbandingan Kalibrasi 3D-LDPL Tanpa dan Dengan Prapemrosesan TM20", fontsize=11.6, fontweight="bold", y=0.990)
+    fig.suptitle("Perbandingan Kurva Kalibrasi Terbaik 3D-LDPL Tanpa dan Dengan Prapemrosesan TM20", fontsize=11.6, fontweight="bold", y=0.990)
     fig.tight_layout(rect=[0, 0, 1, 0.855])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
