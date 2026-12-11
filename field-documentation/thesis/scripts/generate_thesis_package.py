@@ -2284,27 +2284,15 @@ def audit_markdown_reports(ctx: dict) -> None:
             if got != exp:
                 mismatches.append(f"{r01.name} row {idx} mismatch: got {got} != exp {exp}")
 
-    # 3. Report 02 cell-by-cell audit (Table 1: 12 rows; Table 2: 6 paired rows) & narrative values
+    # 3. Report 02 cell-by-cell audit (Table 1: 6 full rows; Table 2: 6 best rows; Table 3: 6 audit rows; Table 4: 6 radial rows) & narrative values
     r02 = REPORTS_DIR / "02-ldpl-calibration-and-subset-search.md"
     t02 = _parse_md_tables(r02)
-    spec_r02 = [
-        ("A1", "RAW", "ALL_RAW"),
-        ("A1", "TM20", "ALL_TM20"),
-        ("A1", "RAW", "BEST_COMB_K4"),
-        ("A1", "TM20", "BEST_COMB_K4_TM20"),
-        ("A2", "RAW", "ALL_RAW"),
-        ("A2", "TM20", "ALL_TM20"),
-        ("A2", "RAW", "BEST_COMB_K4"),
-        ("A2", "TM20", "BEST_COMB_K4_TM20"),
-        ("A3", "RAW", "ALL_RAW"),
-        ("A3", "TM20", "ALL_TM20"),
-        ("A3", "RAW", "BEST_COMB_K4"),
-        ("A3", "TM20", "BEST_COMB_K4_TM20"),
-    ]
-    if len(t02[0][1:]) != len(spec_r02):
-        mismatches.append(f"{r02.name} Table 1 row count {len(t02[0][1:])} != {len(spec_r02)}")
-    else:
-        for idx, (mdr, (ant, mode, tag)) in enumerate(zip(t02[0][1:], spec_r02)):
+
+    def _audit_r02_model_table(table_rows, spec, label):
+        if len(table_rows) != len(spec):
+            mismatches.append(f"{r02.name} {label} row count {len(table_rows)} != {len(spec)}")
+            return
+        for idx, (mdr, (ant, mode, tag)) in enumerate(zip(table_rows, spec)):
             rec = ctx["selected_by_ant"][ant][tag]
             got = [_clean_md_cell(x) for x in mdr]
             if mode == "RAW":
@@ -2326,44 +2314,66 @@ def audit_markdown_reports(ctx: dict) -> None:
                     fmt_id(rec["rmse_sample_tm20_on_raw_db"], 2),
                 ]
             if got[2:3] + got[4:] != exp_vals:
-                mismatches.append(f"{r02.name} Table 1 row {idx} ({ant} {tag}) mismatch: got {got[2:3]+got[4:]} != {exp_vals}")
+                mismatches.append(f"{r02.name} {label} row {idx} ({ant} {tag}) mismatch: got {got[2:3]+got[4:]} != {exp_vals}")
 
-    pair_csv03 = [(0, 2), (1, 3), (4, 6), (5, 7), (8, 10), (9, 11)]
-    if len(t02[1][1:]) != len(pair_csv03):
-        mismatches.append(f"{r02.name} Table 2 row count {len(t02[1][1:])} != 6")
+    spec_full = [
+        ("A1", "RAW", "ALL_RAW"),
+        ("A1", "TM20", "ALL_TM20"),
+        ("A2", "RAW", "ALL_RAW"),
+        ("A2", "TM20", "ALL_TM20"),
+        ("A3", "RAW", "ALL_RAW"),
+        ("A3", "TM20", "ALL_TM20"),
+    ]
+    spec_best = [
+        ("A1", "RAW", "BEST_COMB_K4"),
+        ("A1", "TM20", "BEST_COMB_K4_TM20"),
+        ("A2", "RAW", "BEST_COMB_K4"),
+        ("A2", "TM20", "BEST_COMB_K4_TM20"),
+        ("A3", "RAW", "BEST_COMB_K4"),
+        ("A3", "TM20", "BEST_COMB_K4_TM20"),
+    ]
+    if len(t02) != 4:
+        mismatches.append(f"{r02.name} table count {len(t02)} != 4")
     else:
-        for r_idx, (ir, it) in enumerate(pair_csv03):
-            rr, rt = ctx["csv03_rows"][ir], ctx["csv03_rows"][it]
-            got = [_clean_md_cell(x) for x in t02[1][1 + r_idx]]
-            exp = [
-                f"{fmt_id(float(rr['n_d3d']), 3)} / {fmt_id(float(rt['n_d3d']), 3)}",
-                f"{fmt_id(float(rr['r2_smp_d3d']), 4)} / {fmt_id(float(rt['r2_smp_d3d']), 4)}",
-                f"{fmt_id(float(rr['n_dxy']), 3)} / {fmt_id(float(rt['n_dxy']), 3)}",
-                f"{fmt_id(float(rr['r2_smp_dxy']), 4)} / {fmt_id(float(rt['r2_smp_dxy']), 4)}",
-                f"{fmt_id(float(rr['n_shift_dxy_vs_d3d_pct']), 2)}% / {fmt_id(float(rt['n_shift_dxy_vs_d3d_pct']), 2)}%",
-            ]
-            if got[1:] != exp:
-                mismatches.append(f"{r02.name} Table 2 row {r_idx} mismatch: got {got[1:]} != {exp}")
+        _audit_r02_model_table(t02[0][1:], spec_full, "Table 1 (full)")
+        _audit_r02_model_table(t02[1][1:], spec_best, "Table 2 (best)")
+
+        pair_csv03 = [(0, 2), (1, 3), (4, 6), (5, 7), (8, 10), (9, 11)]
+        if len(t02[2][1:]) != len(pair_csv03):
+            mismatches.append(f"{r02.name} Table 3 row count {len(t02[2][1:])} != 6")
+        else:
+            for r_idx, (ir, it) in enumerate(pair_csv03):
+                rr, rt = ctx["csv03_rows"][ir], ctx["csv03_rows"][it]
+                got = [_clean_md_cell(x) for x in t02[2][1 + r_idx]]
+                exp = [
+                    f"{fmt_id(float(rr['n_d3d']), 3)} / {fmt_id(float(rt['n_d3d']), 3)}",
+                    f"{fmt_id(float(rr['r2_smp_d3d']), 4)} / {fmt_id(float(rt['r2_smp_d3d']), 4)}",
+                    f"{fmt_id(float(rr['n_dxy']), 3)} / {fmt_id(float(rt['n_dxy']), 3)}",
+                    f"{fmt_id(float(rr['r2_smp_dxy']), 4)} / {fmt_id(float(rt['r2_smp_dxy']), 4)}",
+                    f"{fmt_id(float(rr['n_shift_dxy_vs_d3d_pct']), 2)}% / {fmt_id(float(rt['n_shift_dxy_vs_d3d_pct']), 2)}%",
+                ]
+                if got[1:] != exp:
+                    mismatches.append(f"{r02.name} Table 3 row {r_idx} mismatch: got {got[1:]} != {exp}")
+
+        if len(t02[3][1:]) != len(ctx["radial_1d_eval"]):
+            mismatches.append(f"{r02.name} Table 4 row count {len(t02[3][1:])} != {len(ctx['radial_1d_eval'])}")
+        else:
+            for r_idx, (mdr, rev) in enumerate(zip(t02[3][1:], ctx["radial_1d_eval"])):
+                got = [_clean_md_cell(x) for x in mdr]
+                exp = [
+                    fmt_id(rev["mae_xy_a1"], 3),
+                    fmt_id(rev["mae_xy_a2"], 3),
+                    fmt_id(rev["mae_xy_a3"], 3),
+                    fmt_id(rev["mae_xy_all"], 3),
+                    fmt_id(rev["rmse_xy_all"], 3),
+                    fmt_id(rev["mae_3d_all"], 3),
+                    f"{rev['clamps']}/{rev['total_windows']}",
+                ]
+                if got[1:] != exp:
+                    mismatches.append(f"{r02.name} Table 4 row {r_idx} ({rev['model_key']}) mismatch: got {got[1:]} != {exp}")
 
     expect_substr(r02, "-76,78", "A2 3.00m raw mean in prose")
     expect_substr(r02, "-76,32", "A2 3.00m TM20 in prose")
-
-    if len(t02) < 3 or len(t02[2][1:]) != len(ctx["radial_1d_eval"]):
-        mismatches.append(f"{r02.name} Table 3 row count mismatch")
-    else:
-        for r_idx, (mdr, rev) in enumerate(zip(t02[2][1:], ctx["radial_1d_eval"])):
-            got = [_clean_md_cell(x) for x in mdr]
-            exp = [
-                fmt_id(rev["mae_xy_a1"], 3),
-                fmt_id(rev["mae_xy_a2"], 3),
-                fmt_id(rev["mae_xy_a3"], 3),
-                fmt_id(rev["mae_xy_all"], 3),
-                fmt_id(rev["rmse_xy_all"], 3),
-                fmt_id(rev["mae_3d_all"], 3),
-                f"{rev['clamps']}/{rev['total_windows']}",
-            ]
-            if got[1:] != exp:
-                mismatches.append(f"{r02.name} Table 3 row {r_idx} ({rev['model_key']}) mismatch: got {got[1:]} != {exp}")
 
     # 4. Report 03 cell-by-cell audit (9 grid points) & session totals
     r03 = REPORTS_DIR / "03-grid-3x3-rssi-timelines.md"
