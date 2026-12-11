@@ -68,4 +68,7 @@ Evaluasi *sliding window* non-tumpang-tindih (**`600` jendela pada `2,5 s`** dan
 4. **Analisis Zona *Convex Hull* dan Degradasi Geometri**: Perbedaan ekstrem antara titik simetris `U01` (zona dalam, `93,9% TERKINI`, `1.053` sampel `A3`) dan `U09` (zona luar, `18,6% TERKINI`, `224` sampel `A3`) mengonfirmasi interaksi GDOP di luar *convex hull* segitiga antena serta pelemahan pola radiasi *off-boresight* sejalan dengan **Nguyen dkk. (2019)**.
 
 ---
+Kembali ke: [Subbab 3: Timeline RSSI Grid 3×3](03-grid-3x3-rssi-timelines.md) | [Hub Paket Skripsi](../README.md) | Lanjut ke: [Subbab 5: Model Terpilih & Integrasi Sistem](05-selected-model-and-system-integration.md)
+
+---
 Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 3: Timeline Kronologis Evaluasi Grid 3×3](03-grid-3x3-rssi-timelines.md)
