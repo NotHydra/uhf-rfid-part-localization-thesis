@@ -12,8 +12,8 @@
   - `01_calibration_windows_summary.csv`
   - `02_ldpl_combination_search_all.csv` (`2,065` combinations across both `RAW_POOLED_OLS` and `TM20_POINT_OLS`)
   - `03_ldpl_selected_models_and_dxy_audit.csv` (`12` rows: 4 models per antenna)
-  - `04_grid_u01_u09_2d_lls_settled.csv` (`20` rows)
-  - `05_grid_u01_u09_sliding_window.csv` (`40` rows)
+  - `04_grid_u01_u09_2d_lls_settled.csv` (`12` rows)
+  - `05_grid_u01_u09_sliding_window.csv` (`24` rows)
 - `reports/` — `4` modular academic Indonesian reports (`01-calibration-rssi-timelines.md`, `02-ldpl-calibration-and-subset-search.md`, `03-grid-3x3-rssi-timelines.md`, `04-grid-3x3-evaluation-summary.md`)
 - `charts/` — `15` publication-grade PNG charts organized cleanly into:
   - `timelines/` (`6` per-antenna chronological raw RSSI timelines: `A1–A3` calibration + `A1–A3` `U01–U09`)

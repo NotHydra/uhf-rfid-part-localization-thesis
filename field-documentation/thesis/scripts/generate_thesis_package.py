@@ -1610,32 +1610,17 @@ def compute_all() -> dict:
                 }
             )
 
-    # Uncensored clean physical subsets (A1 1.00-3.25 10-pt, A2 1.00-2.75 5-pt, A3 1.00-2.50 4-pt)
-    def find_by_dstr(ant: str, dstr: str) -> dict:
-        return next(r for r in combos_by_ant[ant] if r["distances_xy_str"] == dstr)
-
-    a1_10_unc = find_by_dstr("A1", "1.00;1.25;1.50;1.75;2.00;2.25;2.50;2.75;3.00;3.25")
-    a2_5_unc = find_by_dstr("A2", "1.00;1.50;2.00;2.50;2.75")
-    a3_4_near = find_by_dstr("A3", "1.00;1.50;2.00;2.50")
-
     p1_all, p2_all, p3_all = selected_by_ant["A1"]["ALL_RAW"], selected_by_ant["A2"]["ALL_RAW"], selected_by_ant["A3"]["ALL_RAW"]
-    p1_pf4, p2_pf4, p3_pf4 = selected_by_ant["A1"]["BEST_PREFIX_1M_K4"], selected_by_ant["A2"]["BEST_PREFIX_1M_K4"], selected_by_ant["A3"]["BEST_PREFIX_1M_K4"]
-    p1_pf3, p2_pf3, p3_pf3 = selected_by_ant["A1"]["BEST_PREFIX_1M_K3"], selected_by_ant["A2"]["BEST_PREFIX_1M_K3"], selected_by_ant["A3"]["BEST_PREFIX_1M_K3"]
     p1_cb4, p2_cb4, p3_cb4 = selected_by_ant["A1"]["BEST_COMB_K4"], selected_by_ant["A2"]["BEST_COMB_K4"], selected_by_ant["A3"]["BEST_COMB_K4"]
-    p1_cb3, p2_cb3, p3_cb3 = selected_by_ant["A1"]["BEST_COMB_K3"], selected_by_ant["A2"]["BEST_COMB_K3"], selected_by_ant["A3"]["BEST_COMB_K3"]
     p1_tm_all, p2_tm_all, p3_tm_all = selected_by_ant["A1"]["ALL_TM20"], selected_by_ant["A2"]["ALL_TM20"], selected_by_ant["A3"]["ALL_TM20"]
     p1_tm_cb4, p2_tm_cb4, p3_tm_cb4 = selected_by_ant["A1"]["BEST_COMB_K4_TM20"], selected_by_ant["A2"]["BEST_COMB_K4_TM20"], selected_by_ant["A3"]["BEST_COMB_K4_TM20"]
 
-    # Build 2D LLS_2D evaluation model registry (4 core empirical RAW+TM20 + diagnostic & theoretical baselines)
+    # Build 2D LLS_2D evaluation model registry (4 core empirical RAW+TM20 + 2 theoretical baselines)
     model_registry: list[tuple[str, str, dict[int, tuple[float, float]]]] = [
         ("ALL_RAW", "Kalibrasi Penuh Tanpa Pre-Processing (RAW)", {1: (p1_all["rssi0_dbm"], p1_all["n_exp"]), 2: (p2_all["rssi0_dbm"], p2_all["n_exp"]), 3: (p3_all["rssi0_dbm"], p3_all["n_exp"])}),
         ("ALL_TM20", "Kalibrasi Penuh Dengan Pre-Processing (TM20)", {1: (p1_tm_all["rssi0_tm20_dbm"], p1_tm_all["n_exp_tm20"]), 2: (p2_tm_all["rssi0_tm20_dbm"], p2_tm_all["n_exp_tm20"]), 3: (p3_tm_all["rssi0_tm20_dbm"], p3_tm_all["n_exp_tm20"])}),
         ("BEST_COMB_K4_DIRECT", "Kalibrasi Terbaik Tanpa Pre-Processing (RAW, 4 Titik)", {1: (p1_cb4["rssi0_dbm"], p1_cb4["n_exp"]), 2: (p2_cb4["rssi0_dbm"], p2_cb4["n_exp"]), 3: (p3_cb4["rssi0_dbm"], p3_cb4["n_exp"])}),
         ("BEST_COMB_K4_TM20", "Kalibrasi Terbaik Dengan Pre-Processing (TM20, 4 Titik)", {1: (p1_tm_cb4["rssi0_tm20_dbm"], p1_tm_cb4["n_exp_tm20"]), 2: (p2_tm_cb4["rssi0_tm20_dbm"], p2_tm_cb4["n_exp_tm20"]), 3: (p3_tm_cb4["rssi0_tm20_dbm"], p3_tm_cb4["n_exp_tm20"])}),
-        ("BEST_PREFIX_K4_DIRECT", "LDPL Fisik Berurutan df≥2 (Langsung)", {1: (p1_pf4["rssi0_dbm"], p1_pf4["n_exp"]), 2: (p2_pf4["rssi0_dbm"], p2_pf4["n_exp"]), 3: (p3_pf4["rssi0_dbm"], p3_pf4["n_exp"])}),
-        ("BEST_PREFIX_K3_DIRECT", "LDPL Fisik Berurutan k≥3 (Langsung)", {1: (p1_pf3["rssi0_dbm"], p1_pf3["n_exp"]), 2: (p2_pf3["rssi0_dbm"], p2_pf3["n_exp"]), 3: (p3_pf3["rssi0_dbm"], p3_pf3["n_exp"])}),
-        ("BEST_COMB_K3_DIRECT", "LDPL Kombinatorial 1D k≥3 (Langsung)", {1: (p1_cb3["rssi0_dbm"], p1_cb3["n_exp"]), 2: (p2_cb3["rssi0_dbm"], p2_cb3["n_exp"]), 3: (p3_cb3["rssi0_dbm"], p3_cb3["n_exp"])}),
-        ("UNCENS_CLEAN_DIRECT", "LDPL Zona Bersih (A1 10-pt + A2 5-pt + A3 4-pt, Langsung)", {1: (a1_10_unc["rssi0_dbm"], a1_10_unc["n_exp"]), 2: (a2_5_unc["rssi0_dbm"], a2_5_unc["n_exp"]), 3: (a3_4_near["rssi0_dbm"], a3_4_near["n_exp"])}),
         ("FS_N2_PER_ANT", "Ruang Bebas 1-Arah (n = 2,0, RSSI₀ Per-Antena)", {1: (p1_cb4["rssi0_dbm"], 2.0), 2: (p2_cb4["rssi0_dbm"], 2.0), 3: (p3_cb4["rssi0_dbm"], 2.0)}),
         ("FS_G4_PER_ANT", "Backscatter 2-Arah (γ = 4,0, RSSI₀ Per-Antena)", {1: (p1_cb4["rssi0_dbm"], 4.0), 2: (p2_cb4["rssi0_dbm"], 4.0), 3: (p3_cb4["rssi0_dbm"], 4.0)}),
     ]
@@ -1743,10 +1728,6 @@ def compute_all() -> dict:
         "ALL_TM20",
         "BEST_COMB_K4_DIRECT",
         "BEST_COMB_K4_TM20",
-        "BEST_PREFIX_K4_DIRECT",
-        "BEST_PREFIX_K3_DIRECT",
-        "BEST_COMB_K3_DIRECT",
-        "UNCENS_CLEAN_DIRECT",
         "FS_N2_PER_ANT",
         "FS_G4_PER_ANT",
     ]
@@ -2052,7 +2033,7 @@ def audit_markdown_reports(ctx: dict) -> None:
         expect_substr(r03, fmt_int_id(c1), f"{name} Port 1 count")
 
     r04 = REPORTS_DIR / "04-grid-3x3-evaluation-summary.md"
-    for mkey in ("ALL_RAW", "ALL_TM20", ctx["featured_key"], "BEST_COMB_K4_TM20", "BEST_PREFIX_K4_DIRECT", "FS_N2_PER_ANT", "FS_G4_PER_ANT"):
+    for mkey in ("ALL_RAW", "ALL_TM20", ctx["featured_key"], "BEST_COMB_K4_TM20", "FS_N2_PER_ANT", "FS_G4_PER_ANT"):
         res = ctx["eval_settled"][(mkey, "TM20")]
         expect_substr(r04, fmt_id(res["mae_m"], 3), f"{mkey} TM20 MAE")
         expect_substr(r04, fmt_id(res["rmse_m"], 3), f"{mkey} TM20 RMSE")
