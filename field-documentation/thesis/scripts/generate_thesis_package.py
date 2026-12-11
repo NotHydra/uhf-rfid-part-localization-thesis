@@ -1139,6 +1139,113 @@ def plot_1d_raw_vs_tm20_comparison(
     plt.close(fig)
 
 
+def plot_1d_full_calibration_curves(
+    out_path: Path,
+    ant_data: dict[str, tuple[int, list[float], list[np.ndarray], float]],
+) -> None:
+    """1x3 3D-LDPL full-point calibration curves only: ALL_RAW vs ALL_TM20 on d_3D."""
+    fig, axes = plt.subplots(1, 3, figsize=(15.4, 5.55))
+    rng = np.random.default_rng(211)
+
+    for ax, ant in zip(axes, ("A1", "A2", "A3")):
+        port, d_xy_all, samples_all, delta_h = ant_data[ant]
+        d3d_all = [math.hypot(d, delta_h) for d in d_xy_all]
+
+        fit_all_raw = fit_raw_pooled_ldpl(d3d_all, samples_all)
+        fit_all_tm = fit_tm20_point_ldpl(d3d_all, samples_all)
+
+        all_x = np.concatenate([np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(d3d_all, samples_all)])
+        all_y = np.concatenate(samples_all)
+        ax.scatter(all_x, all_y, s=8, alpha=0.14, color="#2563eb", edgecolors="none", rasterized=True, label="Sampel RSSI Mentah", zorder=2)
+
+        tm_pts = [truncated_mean(arr, 0.20) for arr in samples_all]
+        ax.scatter(d3d_all, tm_pts, s=38, facecolor="#ffffff", edgecolor=C_NAVY, linewidth=1.3, marker="o", label="Titik TM20 (α = 0,20)", zorder=7)
+
+        curves = [
+            (fit_all_raw, C_ALL, "-", 2.15, "Kalibrasi Penuh (RAW)", 4),
+            (fit_all_tm, C_TM20_ALL, "--", 2.15, "Kalibrasi Penuh (TM20)", 5),
+        ]
+        y_c_min, y_c_max = float("inf"), float("-inf")
+        for fobj, col, ls, lw, clbl, zord in curves:
+            x_left = np.linspace(0.05, d3d_all[0], 120)
+            ax.plot(x_left, fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_left), color=col, ls=":", lw=1.6, alpha=0.75, zorder=3)
+
+            x_meas = np.linspace(d3d_all[0], d3d_all[-1], 220)
+            y_meas = fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_meas)
+            ax.plot(x_meas, y_meas, color=col, ls=ls, lw=lw, label=clbl, zorder=zord)
+            y_c_min = min(y_c_min, float(np.min(y_meas)))
+            y_c_max = max(y_c_max, float(np.max(y_meas)), float(fobj["rssi0"] - 10.0 * fobj["n_exp"] * math.log10(0.25)))
+
+            if d3d_all[-1] < 3.88 - 1e-6:
+                x_right = np.linspace(d3d_all[-1], 3.88, 120)
+                y_right = fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_right)
+                ax.plot(x_right, y_right, color=col, ls=":", lw=1.6, alpha=0.75, zorder=3)
+                y_c_min = min(y_c_min, float(np.min(y_right)))
+                y_c_max = max(y_c_max, float(np.max(y_right)))
+
+        ax.axvline(1.0, color="#64748b", ls=":", lw=0.9, alpha=0.7, zorder=1)
+
+        def _row(lbl: str, fobj: dict, r2_key: str, sig_key: str) -> str:
+            return (
+                f"{lbl}: "
+                rf"$\mathrm{{RSSI}}_0 = {fmt_id(fobj['rssi0'], 2).replace(',', '{,}')}\ \mathrm{{dBm}}$, "
+                rf"$n = {fmt_id(fobj['n_exp'], 3).replace(',', '{,}')}$, "
+                rf"$R^2_{{\mathrm{{smp}}}} = {fmt_id(fobj[r2_key], 3).replace(',', '{,}')}$, "
+                rf"$\sigma = {fmt_id(fobj[sig_key], 2).replace(',', '{,}')}\ \mathrm{{dB}}$"
+            )
+
+        info_txt = "\n".join(
+            [
+                _row("Penuh (RAW)", fit_all_raw, "r2_sample", "rmse_sample_db"),
+                _row("Penuh (TM20)", fit_all_tm, "r2_sample_on_raw", "rmse_sample_on_raw_db"),
+            ]
+        )
+        ax.text(
+            0.03,
+            0.032,
+            info_txt,
+            transform=ax.transAxes,
+            fontsize=6.8,
+            linespacing=1.42,
+            va="bottom",
+            ha="left",
+            color=C_NAVY,
+            bbox=dict(boxstyle="round,pad=0.45", facecolor="#f8fafc", edgecolor=C_BORDER, linewidth=0.95, alpha=0.96),
+            zorder=8,
+        )
+
+        ax.set_xlim(0.0, 3.88)
+        ax.xaxis.set_major_locator(MultipleLocator(0.5))
+        ax.xaxis.set_major_formatter(id_comma_formatter(1))
+        y_lo = min(float(np.min(all_y)), y_c_min) - 4.0
+        y_hi = max(float(np.max(all_y)), y_c_max) + 1.2
+        ax.set_ylim(y_lo, y_hi)
+        ax.yaxis.set_major_locator(MultipleLocator(2 if (y_hi - y_lo) <= 16.5 else 4))
+        ax.yaxis.set_major_formatter(id_comma_formatter(0))
+        ax.set_title(f"{PORT_NAMES[port]} (k = {len(d3d_all)} titik)", fontsize=9.8, pad=6)
+        ax.set_xlabel(r"Jarak Miring 3D dari Antena, $d_{3\mathrm{D}}$ (m)")
+        ax.set_ylabel("RSSI (dBm)")
+
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.945),
+        ncol=4,
+        frameon=True,
+        facecolor="#f8fafc",
+        edgecolor=C_BORDER,
+        fontsize=8.0,
+        markerscale=1.15,
+    )
+    fig.suptitle("Kurva Kalibrasi Penuh 3D-LDPL per Antena pada Kedua Jalur Kalibrasi", fontsize=11.6, fontweight="bold", y=0.990)
+    fig.tight_layout(rect=[0, 0, 1, 0.855])
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=DPI)
+    plt.close(fig)
+
+
 def draw_active_zone_base(ax: plt.Axes) -> None:
     """Draw the 3.00 m x 3.00 m active Pre-Machining observation zone and antenna triangle."""
     ax.add_patch(
@@ -2133,6 +2240,10 @@ def generate_all_charts(ctx: dict) -> list[Path]:
 
     p = l_dir / "06_ldpl_3d_perbandingan_raw_vs_tm20.png"
     plot_1d_raw_vs_tm20_comparison(p, ctx["ant_data"], ctx["selected_by_ant"])
+    created.append(p)
+
+    p = l_dir / "07_ldpl_3d_kalibrasi_penuh_per_antena.png"
+    plot_1d_full_calibration_curves(p, ctx["ant_data"])
     created.append(p)
 
     # 3. Six 2D summary charts
