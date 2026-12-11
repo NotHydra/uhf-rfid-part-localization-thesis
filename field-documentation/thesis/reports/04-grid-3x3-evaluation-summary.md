@@ -4,50 +4,60 @@ Bagian ini mengevaluasi kinerja spasial 2D keempat model kalibrasi 1D utama (**K
 
 ---
 
-## 1. Perbandingan Akurasi Spasial 2D Keempat Model Utama & Pembanding (`Settled Window`, `LLS_2D`)
+## 1. Perbandingan Akurasi Spasial 2D Seluruh 12 Variasi (`Settled Window`, `LLS_2D`)
 
-Tabel berikut membandingkan langsung performa keempat model kalibrasi empiris pada inferensi kanonis **`TM20`** ($\alpha = 0{,}20$) beserta baseline `RAW_MEAN` dan model ruang bebas:
+Tabel berikut membandingkan secara simetris seluruh **12 variasi faktorial** (`6` model 3D-LDPL $\times$ `2` metode agregasi inferensi **`TM20`** [$\alpha = 0{,}20$] dan **`RAW_MEAN`** tanpa penyaringan) pada *settled window*:
 
 | Model 3D-LDPL + `LLS_2D` | Inferensi | `MAE` (`m`) | `RMSE` (`m`) | Maks $e_k$ (`m`) | `< 1,0 m` | *Clamp* | `MAE` Dalam / Tepi / Luar (`m`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1. Kalibrasi Penuh Tanpa *Pre-Proc* (`ALL_RAW`)** | `TM20` | `8,680` | `12,679` | `24,496` | `0/9` | `8/27` | `1,422 / 13,502 / 11,117` |
-| **2. Kalibrasi Penuh Dengan *Pre-Proc* (`ALL_TM20`)** | `TM20` | `8,077` | `11,762` | `22,972` | `0/9` | `8/27` | `1,394 / 12,493 / 10,345` |
-| **3. Kalibrasi Terbaik Tanpa *Pre-Proc* (`BEST_RAW`)** *(Utama)* | `TM20` | **`1,397`** | **`1,455`** | `2,087` | **`2/9`** | `3/27` | `1,415 / 1,380 / 1,396` |
-| **4. Kalibrasi Terbaik Dengan *Pre-Proc* (`BEST_TM20`)** | `TM20` | **`1,394`** | **`1,449`** | `2,075` | **`2/9`** | `3/27` | `1,413 / 1,393 / 1,377` |
-| **Kalibrasi Terbaik Tanpa *Pre-Proc* (`BEST_RAW`)** | `RAW_MEAN` | `1,393` | `1,449` | `2,089` | `2/9` | `3/27` | `1,416 / 1,394 / 1,368` |
+| **Kalibrasi Penuh Tanpa *Pre-Proc* (`ALL_RAW`)** | `TM20` | `8,680` | `12,679` | `24,496` | `0/9` | `8/27` | `1,422 / 13,502 / 11,117` |
+| **Kalibrasi Penuh Tanpa *Pre-Proc* (`ALL_RAW`)** | `RAW_MEAN` | `8,318` | `12,168` | `22,926` | `0/9` | `7/27` | `1,430 / 13,358 / 10,167` |
+| **Kalibrasi Penuh Dengan *Pre-Proc* (`ALL_TM20`)** | `TM20` | `8,077` | `11,762` | `22,972` | `0/9` | `8/27` | `1,394 / 12,493 / 10,345` |
+| **Kalibrasi Penuh Dengan *Pre-Proc* (`ALL_TM20`)** | `RAW_MEAN` | `7,730` | `11,265` | `21,441` | `0/9` | `8/27` | `1,397 / 12,347 / 9,446` |
+| **Kalibrasi Terbaik Tanpa *Pre-Proc* (`BEST_RAW`)** *(Utama)* | `TM20` | **`1,397`** | **`1,455`** | `2,087` | **`2/9`** | `3/27` | `1,415 / 1,380 / 1,396` |
+| **Kalibrasi Terbaik Tanpa *Pre-Proc* (`BEST_RAW`)** *(Utama)* | `RAW_MEAN` | `1,393` | `1,449` | `2,089` | `2/9` | `3/27` | `1,416 / 1,394 / 1,368` |
+| **Kalibrasi Terbaik Dengan *Pre-Proc* (`BEST_TM20`)** | `TM20` | **`1,394`** | **`1,449`** | `2,075` | **`2/9`** | `3/27` | `1,413 / 1,393 / 1,377` |
+| **Kalibrasi Terbaik Dengan *Pre-Proc* (`BEST_TM20`)** | `RAW_MEAN` | `1,391` | `1,444` | `2,077` | `2/9` | `3/27` | `1,415 / 1,410 / 1,349` |
 | **Ruang Bebas 1-Arah ($n = 2{,}0$, $\text{RSSI}_0$ Per-Antena)** | `TM20` | `1,337` | `1,403` | `2,007` | `2/9` | `7/27` | `1,281 / 1,296 / 1,433` |
+| **Ruang Bebas 1-Arah ($n = 2{,}0$, $\text{RSSI}_0$ Per-Antena)** | `RAW_MEAN` | `1,332` | `1,398` | `2,009` | `2/9` | `7/27` | `1,281 / 1,298 / 1,417` |
 | ***Backscatter* 2-Arah ($\gamma = 4{,}0$, $\text{RSSI}_0$ Per-Antena)** | `TM20` | `1,214` | `1,293` | `1,671` | `1/9` | `13/27` | `1,246 / 1,107 / 1,288` |
+| ***Backscatter* 2-Arah ($\gamma = 4{,}0$, $\text{RSSI}_0$ Per-Antena)** | `RAW_MEAN` | `1,212` | `1,292` | `1,672` | `1/9` | `13/27` | `1,245 / 1,107 / 1,284` |
 
-![Peta Vektor Galat Lokalisasi 2D 4 Model Kalibrasi vs Model Ruang Bebas](../charts/grid-2d-summary/01_grid_2d_peta_vektor_ringkasan.png)
+![Peta Vektor Galat Lokalisasi 2D 12 Variasi Model Kalibrasi & Ruang Bebas](../charts/grid-2d-summary/01_grid_2d_peta_vektor_ringkasan.png)
 
-![Perbandingan Galat Lokalisasi 2D](../charts/grid-2d-summary/02_grid_2d_perbandingan_galat_dan_zona.png)
+![Perbandingan Galat Lokalisasi 2D 12 Variasi dan Zona](../charts/grid-2d-summary/02_grid_2d_perbandingan_galat_dan_zona.png)
 
 ---
 
 ## 2. Presisi Pengulangan (`2,5 dtk` & `3,0 dtk`), *Truncated Mean*, & Tata Kelola `TERTAHAN`
 
-Evaluasi *sliding window* non-tumpang-tindih (**`600` *window* pada `2,5 dtk`** dan **`498` *window* pada `3,0 dtk`**) mengungkap kestabilan operasional keempat model utama serta batas kelayakan model teoretis:
+Evaluasi *sliding window* non-tumpang-tindih (**`600` *window* pada `2,5 dtk`** dan **`498` *window* pada `3,0 dtk`**) atas seluruh **12 variasi** mengungkap kestabilan operasional keempat model utama serta batas kelayakan model teoretis:
 
 | Model (`LLS_2D`) | Inferensi | `2,5 dtk` `TERKINI` | `2,5 dtk` `INSUFF` | `2,5 dtk` `ANOM` | `2,5 dtk` $s_{xy}$ (`m`) | `2,5 dtk` `MAE` (`m`) | `3,0 dtk` `TERKINI` / $s_{xy}$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1. Kalibrasi Penuh Tanpa *Pre-Proc* (`ALL_RAW`)** | `TM20` | `26,33%` | `15,50%` | `58,17%` | `0,424` | `1,457` | `27,31% / 0,422 m` |
-| **2. Kalibrasi Penuh Dengan *Pre-Proc* (`ALL_TM20`)** | `TM20` | `25,00%` | `15,50%` | `59,50%` | `0,429` | `1,464` | `26,31% / 0,456 m` |
-| **3. Kalibrasi Terbaik Tanpa *Pre-Proc* (`BEST_RAW`)** | `TM20` | **`60,17%`** | `15,50%` | **`24,33%`** | **`0,147`** | `1,509` | `61,85% / 0,092 m` |
-| **4. Kalibrasi Terbaik Dengan *Pre-Proc* (`BEST_TM20`)** | `TM20` | `59,00%` | `15,50%` | `25,50%` | `0,162` | `1,513` | `60,84% / 0,105 m` |
+| **Kalibrasi Penuh Tanpa *Pre-Proc* (`ALL_RAW`)** | `TM20` | `26,33%` | `15,50%` | `58,17%` | `0,424` | `1,457` | `27,31% / 0,422 m` |
+| **Kalibrasi Penuh Tanpa *Pre-Proc* (`ALL_RAW`)** | `RAW_MEAN` | `27,33%` | `15,50%` | `57,17%` | `0,452` | `1,535` | `27,91% / 0,448 m` |
+| **Kalibrasi Penuh Dengan *Pre-Proc* (`ALL_TM20`)** | `TM20` | `25,00%` | `15,50%` | `59,50%` | `0,429` | `1,464` | `26,31% / 0,456 m` |
+| **Kalibrasi Penuh Dengan *Pre-Proc* (`ALL_TM20`)** | `RAW_MEAN` | `25,50%` | `15,50%` | `59,00%` | `0,391` | `1,514` | `26,91% / 0,402 m` |
+| **Kalibrasi Terbaik Tanpa *Pre-Proc* (`BEST_RAW`)** | `TM20` | **`60,17%`** | `15,50%` | **`24,33%`** | **`0,147`** | `1,509` | `61,85% / 0,092 m` |
 | **Kalibrasi Terbaik Tanpa *Pre-Proc* (`BEST_RAW`)** | `RAW_MEAN` | `59,83%` | `15,50%` | `24,67%` | `0,129` | `1,514` | `61,85% / 0,093 m` |
+| **Kalibrasi Terbaik Dengan *Pre-Proc* (`BEST_TM20`)** | `TM20` | `59,00%` | `15,50%` | `25,50%` | `0,162` | `1,513` | `60,84% / 0,105 m` |
+| **Kalibrasi Terbaik Dengan *Pre-Proc* (`BEST_TM20`)** | `RAW_MEAN` | `59,17%` | `15,50%` | `25,33%` | `0,142` | `1,517` | `61,45% / 0,106 m` |
 | **Ruang Bebas 1-Arah ($n = 2{,}0$, $\text{RSSI}_0$ Per-Antena)** | `TM20` | `40,00%` | `15,50%` | `44,50%` | `0,064` | `1,448` | `41,57% / 0,067 m` |
+| **Ruang Bebas 1-Arah ($n = 2{,}0$, $\text{RSSI}_0$ Per-Antena)** | `RAW_MEAN` | `40,00%` | `15,50%` | `44,50%` | `0,062` | `1,449` | `41,57% / 0,066 m` |
 | ***Backscatter* 2-Arah ($\gamma = 4{,}0$, $\text{RSSI}_0$ Per-Antena)** | `TM20` | **`0,17%`** | `15,50%` | **`84,33%`** | `-` | `0,148` | **`0,20% / -`** |
+| ***Backscatter* 2-Arah ($\gamma = 4{,}0$, $\text{RSSI}_0$ Per-Antena)** | `RAW_MEAN` | `0,17%` | `15,50%` | `84,33%` | `-` | `0,149` | `0,20% / -` |
 
-![Presisi Pengulangan dan Status Lokalisasi](../charts/grid-2d-summary/03_grid_2d_presisi_dan_fallback_jendela.png)
+![Presisi Pengulangan dan Status Lokalisasi 12 Variasi](../charts/grid-2d-summary/03_grid_2d_presisi_dan_fallback_jendela.png)
 
 ---
 
 ## 3. Sintesis Temuan Utama untuk Pembahasan Bab IV
 
-1. **Komparasi Langsung `RAW_POOLED_OLS` vs. `TM20_POINT_OLS` pada 4 Model Utama**: Baik pada **Kalibrasi Penuh** (`ALL_RAW` `MAE = 8,680 m` vs. `ALL_TM20` `8,077 m`; keduanya tetap divergen di `U03`, `U05`, `U06`, `U09` dengan `ANOMALOUS ~58–60%`) maupun pada **Kalibrasi Terbaik** (`BEST_RAW` `MAE = 1,397 m`, `RMSE = 1,455 m` vs. `BEST_TM20` `MAE = 1,394 m`, `RMSE = 1,449 m`), pra-pemrosesan *truncated mean* 20% sebelum regresi OLS menghasilkan performa akhir yang nyaris identik (`ΔMAE = 3 mm`, *clamping* identik `3/27`). Temuan ini membuktikan dua hal sekaligus: (a) penyaringan pra-pemrosesan `TM20` tidak mampu menyelamatkan `Kalibrasi Penuh` dari bias fisika pantulan konstruktif `A3` `3,00–3,50 m`, dan (b) ketika jalur bersih dipilih (`Kalibrasi Terbaik`), prosedur Bab III (`TM20_POINT_OLS`) dan kalibrasi sampel mentah (`RAW_POOLED_OLS`) konsisten konvergen ke himpunan titik dan akurasi yang sama. Pada *window* `2,5 dtk` dengan gerbang $\epsilon_{\max} = 2{,}26\text{ m}$, `Kalibrasi Terbaik RAW` unggul tipis dalam ketersediaan `TERKINI` (`60,17%` vs. `59,00%`) dan presisi $s_{xy}$ (`0,147 m` vs. `0,162 m`).
-2. **Keunggulan Pemilihan Titik 1D vs. Kalibrasi Penuh**: Membuang pantulan konstruktif `A3` `3,00–3,50 m` menurunkan `MAE` dari `8,077–8,680 m` ke **`1,394–1,397 m`** (`2/9` titik sub-meter: `U05 = 0,738 m` / `0,787 m` dan `U04 = 0,973 m` / `0,963 m`).
-3. **Mengapa `n = 2,0` dan `γ = 4,0` Gagal Secara Operasional**: Dengan mengacu pada $\text{RSSI}_{0,i}$ per antena, `Backscatter γ = 4,0` mencatat `MAE` statis `1,214 m` akibat `13/27` (`48,1%`) estimasi jarak terpotong (*clamping*) ke radius nol dan ditolak **`84,33%`** oleh gerbang residual $\chi^2$ `2,5 dtk` (`TERKINI = 0,17%`, hanya `1` *window* valid sehingga $s_{xy}$ tak terdefinisi), sementara `n = 2,0` mengalami `7/27` *clamping* (`TERKINI = 40,00%`, `ANOMALOUS = 44,50%`).
-4. **Kontribusi `TM20` pada Inferensi & Analisis Zona *Convex Hull***: Inferensi `TM20` menstabilkan presisi `window` `3,0 dtk` `BEST_RAW` ($s_{xy}$ turun dari `0,093 m` ke **`0,092 m`**) sekaligus menunjukkan degradasi zona yang konsisten bersama skema **Nguyen, Vy, dan Shin (2019)**: perbedaan ekstrem antara titik simetris `U01` (zona dalam, `93,9% TERKINI`, `1.053` sampel `A3`) dan `U09` (zona luar, `18,6% TERKINI`, `224` sampel `A3`) mengonfirmasi interaksi GDOP di luar *convex hull* segitiga antena serta pelemahan pola radiasi *off-boresight*.
+1. **Komparasi Faktorial Penuh `TM20` vs. `RAW_MEAN` pada Seluruh `12` Variasi**: Baik pada tahap kalibrasi (`RAW_POOLED_OLS` vs. `TM20_POINT_OLS`) maupun inferensi (`TM20` vs. `RAW_MEAN`), pasangan **Kalibrasi Terbaik** menunjukkan konsistensi tinggi: `BEST_RAW` menghasilkan `MAE` *settled* `1,397 m` (`TM20`) vs. `1,393 m` (`RAW_MEAN`), sedangkan `BEST_TM20` mencatat `1,394 m` (`TM20`) vs. `1,391 m` (`RAW_MEAN`) dengan jumlah titik sub-meter identik (`2/9`) dan *clamping* identik (`3/27`). Pada evaluasi operasional *sliding window* `2,5 dtk`, kombinasi **`BEST_RAW` + `TM20`** meraih ketersediaan `TERKINI` tertinggi (`60,17%` vs. `59,83%` pada `RAW_MEAN`), *window MAE* lebih rendah (`1,509 m` vs. `1,514 m`), serta presisi `3,0 dtk` terbaik ($s_{xy} = 0{,}092\text{ m}$ vs. $0{,}093\text{ m}$), sementara `RAW_MEAN` mencatat rata-rata $s_{xy}$ `2,5 dtk` sedikit lebih rapat (`0,129 m` vs. `0,147 m`).
+2. **Keunggulan Pemilihan Titik 1D vs. Kalibrasi Penuh**: Membuang pantulan konstruktif `A3` `3,00–3,50 m` menurunkan `MAE` dari `7,730–8,680 m` ke **`1,391–1,397 m`** (`2/9` titik sub-meter: `U05 = 0,738 m` / `0,787 m` dan `U04 = 0,973 m` / `0,963 m`). Pada `ALL_RAW` dan `ALL_TM20`, baik inferensi `TM20` maupun `RAW_MEAN` sama-sama divergen di `U03`, `U05`, `U06`, dan `U09` (`ANOMALOUS 57,17–59,50%`), membuktikan penyaringan `TM20` tidak dapat mengompensasi bias fisika kalibrasi penuh.
+3. **Mengapa `n = 2,0` dan `γ = 4,0` Gagal Secara Operasional**: Dengan mengacu pada $\text{RSSI}_{0,i}$ per antena, `Backscatter γ = 4,0` mencatat `MAE` *settled* `1,212–1,214 m` akibat `13/27` (`48,1%`) *clamping* ke radius nol dan ditolak **`84,33%`** oleh gerbang residual $\chi^2$ `2,5 dtk` baik pada `TM20` maupun `RAW_MEAN` (`TERKINI = 0,17%`, hanya `1` *window* valid sehingga $s_{xy}$ tak terdefinisi), sementara `n = 2,0` mengalami `7/27` *clamping* (`TERKINI = 40,00%`, `ANOMALOUS = 44,50%` identik pada `TM20` dan `RAW_MEAN`). Kesamaan persentase antara `TM20` dan `RAW_MEAN` membuktikan kegagalan model teoretis bersumber dari ketidakcocokan fisika kanal logam, bukan dari pencilan sampel sesaat.
+4. **Analisis Zona *Convex Hull* dan Degradasi Geometri**: Perbedaan ekstrem antara titik simetris `U01` (zona dalam, `93,9% TERKINI`, `1.053` sampel `A3`) dan `U09` (zona luar, `18,6% TERKINI`, `224` sampel `A3`) mengonfirmasi interaksi GDOP di luar *convex hull* segitiga antena serta pelemahan pola radiasi *off-boresight* sejalan dengan **Nguyen, Vy, dan Shin (2019)**.
 
 ---
 Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 3: Timeline Kronologis Evaluasi Grid 3×3](03-grid-3x3-rssi-timelines.md)
