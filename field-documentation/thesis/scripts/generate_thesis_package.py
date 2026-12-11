@@ -667,8 +667,8 @@ def plot_1d_ldpl_single_antenna(
 ) -> None:
     """Plot single-panel canonical 3D-LDPL combining Kalibrasi Penuh & Terbaik (RAW & TM20) on d_3D."""
     d3d_all = [math.hypot(d, delta_h) for d in d_xy_all]
-    d_extrap_start = 0.25
-    d_axis_max = 3.75
+    d_extrap_start = 0.05
+    d_axis_max = 3.88
 
     fit_all_raw = fit_raw_pooled_ldpl(d3d_all, samples_all)
     fit_all_tm = fit_tm20_point_ldpl(d3d_all, samples_all)
@@ -730,8 +730,8 @@ def plot_1d_ldpl_single_antenna(
         y_meas = fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_meas)
         ax.plot(x_meas, y_meas, color=col, ls=ls, lw=lw, label=clbl, zorder=zord)
 
-        y_c_min = min(y_c_min, float(np.min(y_left)), float(np.min(y_meas)))
-        y_c_max = max(y_c_max, float(np.max(y_left)), float(np.max(y_meas)))
+        y_c_min = min(y_c_min, float(np.min(y_meas)))
+        y_c_max = max(y_c_max, float(fobj["rssi0"] - 10.0 * fobj["n_exp"] * math.log10(0.25)), float(np.max(y_meas)))
 
         if float(d_max_m) < d_axis_max - 1e-6:
             x_right = np.linspace(float(d_max_m), d_axis_max, 100)
@@ -946,10 +946,10 @@ def plot_1d_vs_freespace(
                     zorder=7,
                 )
 
-            x_lo = np.linspace(0.50, float(d3d_all[0]), 180)
+            x_lo = np.linspace(0.05, float(d3d_all[0]), 200)
             x_hi = np.linspace(float(d3d_all[0]), max(d3d_all), 200)
-            x_right = np.linspace(max(d3d_all), 3.75, 80) if max(d3d_all) < 3.74 else None
-            x_full = np.linspace(0.50, 3.75, 360)
+            x_right = np.linspace(max(d3d_all), 3.88, 80) if max(d3d_all) < 3.87 else None
+            x_full = np.linspace(0.05, 3.88, 400)
 
             ax.plot(
                 x_hi,
@@ -964,7 +964,7 @@ def plot_1d_vs_freespace(
                 ax.plot(x_right, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_right), color=c_all, lw=1.5, ls="--", alpha=0.72, zorder=4)
 
             d_best_min, d_best_max = d3d_all[idxs_b[0]], d3d_all[idxs_b[-1]]
-            x_lo_b = np.linspace(0.85, d_best_min, 180)
+            x_lo_b = np.linspace(0.05, d_best_min, 200)
             x_hi_b = np.linspace(d_best_min, d_best_max, 180)
             ax.plot(
                 x_hi_b,
@@ -975,8 +975,8 @@ def plot_1d_vs_freespace(
                 zorder=6,
             )
             ax.plot(x_lo_b, fit_best["rssi0"] - 10.0 * fit_best["n_exp"] * np.log10(x_lo_b), color=c_best, lw=1.6, ls="--", alpha=0.78, zorder=4)
-            if d_best_max < 3.74:
-                x_rb = np.linspace(d_best_max, 3.75, 120)
+            if d_best_max < 3.87:
+                x_rb = np.linspace(d_best_max, 3.88, 120)
                 ax.plot(x_rb, fit_best["rssi0"] - 10.0 * fit_best["n_exp"] * np.log10(x_rb), color=c_best, lw=1.6, ls="--", alpha=0.78, zorder=4)
 
             # Free-space baselines anchored at (d0 = 1.00 m, RSSI0 of Kalibrasi Terbaik 3D-LDPL)
@@ -1047,7 +1047,7 @@ def plot_1d_raw_vs_tm20_comparison(
         tm_pts = [truncated_mean(arr, 0.20) for arr in samples_all]
         ax.scatter(d3d_all, tm_pts, s=38, facecolor="#ffffff", edgecolor=C_NAVY, linewidth=1.3, marker="o", label="Titik TM20 (α = 0,20)", zorder=7)
 
-        x_full = np.linspace(0.25, 3.75, 360)
+        x_full = np.linspace(0.05, 3.88, 400)
         curves = [
             (fit_all_raw, C_ALL, "-", 1.85, "Kalibrasi Penuh (RAW)", 4),
             (fit_all_tm, C_TM20_ALL, "--", 2.00, "Kalibrasi Penuh (TM20)", 5),
@@ -1058,7 +1058,7 @@ def plot_1d_raw_vs_tm20_comparison(
         for fobj, col, ls, lw, clbl, zord in curves:
             yc = fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_full)
             y_c_min = min(y_c_min, float(np.min(yc)))
-            y_c_max = max(y_c_max, float(np.max(yc)))
+            y_c_max = max(y_c_max, float(fobj["rssi0"] - 10.0 * fobj["n_exp"] * math.log10(0.25)))
             ax.plot(x_full, yc, color=col, ls=ls, lw=lw, label=clbl, zorder=zord)
 
         ax.axvline(1.0, color="#64748b", ls=":", lw=0.9, alpha=0.7, zorder=1)
