@@ -29,7 +29,7 @@ globs: "thesis/manuscript/**/*.md"
      - `engineering constraints` $\rightarrow$ *kendala rekayasa*
      - `overhead gantry crane` $\rightarrow$ *derek gantung atas* (*overhead crane* may be italicized once on first mention if needed)
      - `mutual detuning` $\rightarrow$ *pergeseran frekuensi resonansi timbal balik*
-     - `shadowing` $\rightarrow$ *pembayangan sinyal*
+     - `shadowing` $\rightarrow$ *pembayangan sinyal* in general propagation descriptions, while the italicized *shadowing* term is retained when the term denotes interaction among adjacent *tags*
      - `multipath fading` $\rightarrow$ *pemudaran lintasan jamak* (*multipath fading* italicized on first definition)
      - `ground bounce` $\rightarrow$ *pantulan permukaan lantai*
      - `reader` / `tag` / `frame` / `slot` / `part` $\rightarrow$ always italicize foreign technical terms (*reader*, *tag*, *frame*, *slot*, *part*, *backscatter*, *sliding window*, *truncated mean*, *outlier*, *path loss*, *broker*, *worker*, *daemon*, *payload*) in Markdown (`*tag*`, `*reader*`, `*part*`).
@@ -43,6 +43,11 @@ globs: "thesis/manuscript/**/*.md"
 5. **Natural Flowing Paragraphs (Anti-Listicle / Anti-Colon Prose)**:
    - Academic paragraphs in Chapters 1, 2, and 3 must read as cohesive, well-connected analytical prose.
    - Do not fragment narrative explanations into bulleted listicles where a continuous paragraph is appropriate, and avoid inline mid-sentence colon-delimited label lists (`... terdiri dari: (1) ..., (2) ...` or `- **Label**: penjelasan`) inside standard narrative subchapters unless required by the ITK template (such as `1.2 Rumusan Masalah`, `1.3 Tujuan Penelitian`, `1.4 Manfaat Penelitian`, `1.5 Batasan Masalah`, and `1.7 Sistematika Penulisan`).
+
+6. **Foreign Technical Terms Where the English Form Is the Field Standard**:
+   - When a technical term has no precise Indonesian equivalent, or when the English form is the established term in the RF, statistical, or software engineering literature, use the italicized English term instead of a coined Indonesian calque. Representative examples are *clamping*, *outlier*, *boresight*, *settled window*, *sliding window*, *time window*, *timestamp*, *port*, *goodness of fit*, *ground truth*, and *endpoint*. Write *timestamp* directly instead of the coined calque *cap waktu*.
+   - Introduce the term in plain italics at its first mention in the chapter, gloss it once in Indonesian within the same sentence, then reuse the same form consistently in the remainder of the chapter.
+   - The prohibited-term list enforced by `.agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py` remains the hard floor. Legacy English calques and low-quality Indonesian diction on that list stay prohibited regardless of this allowance.
 
 ---
 

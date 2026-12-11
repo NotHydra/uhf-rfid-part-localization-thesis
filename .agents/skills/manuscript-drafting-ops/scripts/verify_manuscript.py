@@ -135,7 +135,6 @@ prohibited_global = [
     "alur registrasi perangkat bergerak",
     "gold open access",
     # Pola 117 - Theoretical Scoping & Literature Refinements
-    "ground truth",
     "penahanan status",
     "bingkai inventarisasi",
     "ukuran bingkai",
