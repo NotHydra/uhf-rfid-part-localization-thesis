@@ -1752,6 +1752,42 @@ def compute_all() -> dict:
         ("FS_G4_PER_ANT", "Backscatter 2-Arah (γ = 4,0, RSSI₀ Per-Antena)", {1: (p1_cb4["rssi0_dbm"], 4.0), 2: (p2_cb4["rssi0_dbm"], 4.0), 3: (p3_cb4["rssi0_dbm"], 4.0)}),
     ]
 
+    # 1D radial distance accuracy across all 23 actual calibration windows (TM20 RSSI per window)
+    radial_1d_eval: list[dict] = []
+    for m_key, m_label, m_params in model_registry:
+        errs_xy_all: list[float] = []
+        errs_3d_all: list[float] = []
+        by_ant_xy: dict[str, list[float]] = {"A1": [], "A2": [], "A3": []}
+        clamps_1d = 0
+        for ant_name in ("A1", "A2", "A3"):
+            port_idx, d_xy_all_ant, smp_all_ant, dh_ant = ant_data[ant_name]
+            r0_m, n_m = m_params[port_idx]
+            for d_xy_act, smp_pts in zip(d_xy_all_ant, smp_all_ant):
+                d_3d_act = math.sqrt(d_xy_act * d_xy_act + dh_ant * dh_ant)
+                tm_rssi = truncated_mean(smp_pts, 0.20)
+                d_xy_hat, d_3d_hat, is_clamped = invert_3d_ldpl(tm_rssi, r0_m, n_m, dh_ant)
+                if is_clamped:
+                    clamps_1d += 1
+                err_xy = abs(d_xy_hat - d_xy_act)
+                err_3d = abs(d_3d_hat - d_3d_act)
+                errs_xy_all.append(err_xy)
+                errs_3d_all.append(err_3d)
+                by_ant_xy[ant_name].append(err_xy)
+        radial_1d_eval.append(
+            {
+                "model_key": m_key,
+                "model_label": m_label,
+                "mae_xy_a1": float(np.mean(by_ant_xy["A1"])),
+                "mae_xy_a2": float(np.mean(by_ant_xy["A2"])),
+                "mae_xy_a3": float(np.mean(by_ant_xy["A3"])),
+                "mae_xy_all": float(np.mean(errs_xy_all)),
+                "rmse_xy_all": float(math.sqrt(np.mean([e * e for e in errs_xy_all]))),
+                "mae_3d_all": float(np.mean(errs_3d_all)),
+                "clamps": clamps_1d,
+                "total_windows": len(errs_xy_all),
+            }
+        )
+
     # Pre-extract U01-U09 observations
     u_raw_stats: dict[str, dict] = {}
     u_ts_series: dict[str, tuple[float, dict[int, list[tuple[float, float]]]]] = {}
@@ -1989,6 +2025,7 @@ def compute_all() -> dict:
         "combos_by_ant": combos_by_ant,
         "selected_by_ant": selected_by_ant,
         "u_raw_stats": u_raw_stats,
+        "radial_1d_eval": radial_1d_eval,
         "eval_settled": eval_settled,
         "sw_summary": sw_summary,
         "featured_key": featured_key,
@@ -2310,6 +2347,23 @@ def audit_markdown_reports(ctx: dict) -> None:
 
     expect_substr(r02, "-76,78", "A2 3.00m raw mean in prose")
     expect_substr(r02, "-76,32", "A2 3.00m TM20 in prose")
+
+    if len(t02) < 3 or len(t02[2][1:]) != len(ctx["radial_1d_eval"]):
+        mismatches.append(f"{r02.name} Table 3 row count mismatch")
+    else:
+        for r_idx, (mdr, rev) in enumerate(zip(t02[2][1:], ctx["radial_1d_eval"])):
+            got = [_clean_md_cell(x) for x in mdr]
+            exp = [
+                fmt_id(rev["mae_xy_a1"], 3),
+                fmt_id(rev["mae_xy_a2"], 3),
+                fmt_id(rev["mae_xy_a3"], 3),
+                fmt_id(rev["mae_xy_all"], 3),
+                fmt_id(rev["rmse_xy_all"], 3),
+                fmt_id(rev["mae_3d_all"], 3),
+                f"{rev['clamps']}/{rev['total_windows']}",
+            ]
+            if got[1:] != exp:
+                mismatches.append(f"{r02.name} Table 3 row {r_idx} ({rev['model_key']}) mismatch: got {got[1:]} != {exp}")
 
     # 4. Report 03 cell-by-cell audit (9 grid points) & session totals
     r03 = REPORTS_DIR / "03-grid-3x3-rssi-timelines.md"

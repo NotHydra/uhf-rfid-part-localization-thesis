@@ -63,4 +63,22 @@ Mengabaikan selisih elevasi $\Delta h = 1{,}20\text{--}1{,}25\text{ m}$ menekan 
 ![Kurva LDPL Empiris dan Model Ruang Bebas](../charts/ldpl-1d/05_ldpl_3d_vs_ruang_bebas_n2_gamma4.png)
 
 ---
+
+## 4. Perbandingan Akurasi Estimasi Jarak Radial (Model Empiris Terkalibrasi vs. Ruang Bebas)
+
+Untuk menjawab perbandingan akurasi estimasi jarak radial pada berbagai jarak aktual (`23` titik kalibrasi: `A1` `11` titik `1,00–3,50 m`, `A2` `6` titik `1,00–3,00 m`, `A3` `6` titik `1,00–3,50 m`), persamaan 3D-LDPL diinversi terhadap nilai RSSI `TM20` per jendela menggunakan $\hat{d}_{3\text{D}} = 10^{(\text{RSSI}_{0,i} - \text{RSSI}_i)/(10\,n_i)}$ dan proyeksi radial horizontal $\hat{d}_{xy} = \sqrt{\max(0, \hat{d}_{3\text{D}}^2 - \Delta h^2)}$:
+
+| Model Kalibrasi / Teoretis | `MAE` $d_{xy}$ `A1` (`m`) | `MAE` $d_{xy}$ `A2` (`m`) | `MAE` $d_{xy}$ `A3` (`m`) | `MAE` $d_{xy}$ Total (`m`) | `RMSE` $d_{xy}$ Total (`m`) | `MAE` $d_{3\text{D}}$ Total (`m`) | *Clamp* (`/23`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Kalibrasi Penuh Tanpa *Pre-Proc* (`ALL_RAW`)** | `0,494` | `0,232` | `2,531` | `0,957` | `2,104` | `0,857` | `1/23` |
+| **Kalibrasi Penuh Dengan *Pre-Proc* (`ALL_TM20`)** | `0,430` | `0,301` | `2,471` | `0,929` | `2,033` | `0,829` | `1/23` |
+| **Kalibrasi Terbaik Tanpa *Pre-Proc* (`BEST_RAW`)** | **`0,317`** | `0,237` | `0,640` | **`0,380`** | **`0,632`** | **`0,332`** | **`0/23`** |
+| **Kalibrasi Terbaik Dengan *Pre-Proc* (`BEST_TM20`)** | `0,323` | **`0,216`** | **`0,639`** | **`0,378`** | **`0,633`** | **`0,329`** | **`0/23`** |
+| **Ruang Bebas 1-Arah ($n = 2{,}0$, $\text{RSSI}_0$ Per-Antena)** | `1,148` | `0,827` | `0,828` | `0,980` | `1,161` | `0,798` | `0/23` |
+| ***Backscatter* 2-Arah ($\gamma = 4{,}0$, $\text{RSSI}_0$ Per-Antena)** | `1,904` | `1,649` | `1,639` | `1,768` | `1,887` | `1,244` | `3/23` |
+
+1. **Keunggulan Kalibrasi Terbaik atas Model Ruang Bebas**: Model **Kalibrasi Terbaik (`BEST_RAW` / `BEST_TM20`)** menghasilkan galat estimasi jarak radial terendah dengan `MAE` $d_{xy} = 0{,}380\text{ m}$ (`0,378 m` untuk `BEST_TM20`) dan `RMSE` $d_{xy} = 0{,}632\text{ m}$ (`0/23` *clamp*). Sebaliknya, model ruang bebas **1-Arah ($n = 2{,}0$)** dan ***Backscatter* 2-Arah ($\gamma = 4{,}0$)** menghasilkan galat jauh lebih besar (`MAE` $d_{xy} = 0{,}980\text{ m}$ dan `1,768 m`, serta `3/23` *clamp* pada $\gamma = 4{,}0$) karena memaksa kemiringan teoretis terlalu curam sehingga jarak estimasi selalu mengecil (*underestimate*) di lingkungan logam.
+2. **Dampak anomali refleksi `A3` pada `Kalibrasi Penuh`**: Pada `Kalibrasi Penuh` (`ALL_RAW` / `ALL_TM20`), `MAE` $d_{xy}$ pada `A1` (`0,494 m` / `0,430 m`) dan `A2` (`0,232 m` / `0,301 m`) tergolong rendah, tetapi lonjakan pantulan konstruktif `A3` di `3,00–3,50 m` ($n_3 = 0,397$) meledakkan `MAE` `A3` menjadi `2,531 m` (`RMSE` total `2,104 m`), menegaskan pentingnya pemisahan zona refleksi lokal melalui `Kalibrasi Terbaik`.
+
+---
 Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 1: Timeline Kronologis Kalibrasi Antena](01-calibration-rssi-timelines.md) | Lanjut ke: [Bagian 3: Timeline Kronologis Evaluasi Grid 3×3](03-grid-3x3-rssi-timelines.md)
