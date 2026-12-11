@@ -19,14 +19,14 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 | **`A3`** | **Kalibrasi Penuh (`RAW`)** / **(`TM20`)** (`6` ttk) | `1,00; 1,50; 2,00; 2,50; 3,00; 3,50` | `-72,49` / `-72,66` | `0,397` / `0,386` | `0,1265` / `0,1194` | `0,1221` / `0,1235` | `1,39` / `1,40` |
 | **`A3`** | **Kalibrasi Terbaik (`RAW`)** / **(`TM20`)** (`4` ttk) | `1,00; 1,50; 2,00; 2,50` | `-68,82` / `-68,82` | **`1,721`** / **`1,733`** | **`0,8553`** / **`0,8549`** | **`0,9659`** / **`0,9674`** | **`0,67`** / **`0,67`** |
 
-### 1.2 Ringkasan Evaluasi 2D Grid $3 \times 3$ (`U01–U09`, Kanonis `LLS_2D`, Matriks Lengkap 12 Variasi `TM20` vs. `RAW_MEAN`, Gerbang $\epsilon_{\max} = 2{,}26\text{ m}$)
+### 1.2 Ringkasan Evaluasi 2D Grid $3 \times 3$ (`U01–U09`, Kanonis `LLS_2D`, Matriks Lengkap 12 Variasi `TM20` vs. `RAW_MEAN`, Gerbang $\epsilon_{\max} = 2{,}26\text{ m}$ & Batas $[0{,}00, 13{,}00]\text{ m} \times [0{,}00, 7{,}00]\text{ m}$)
 
-| Model Kalibrasi / Teoretis | Inferensi | `MAE` (`m`) | `RMSE` (`m`) | Maks $e_k$ (`m`) | `< 1,0 m` | *Clamp* | `2,5 dtk` `TERKINI` | `2,5 dtk` `ANOM` | `2,5 dtk` $s_{xy}$ (`m`) |
+| Model Kalibrasi / Teoretis | Inferensi | `MAE` (`m`) | `RMSE` (`m`) | Maks $e_k$ (`m`) | `< 1,0 m` | *Clamp* | `2,5 s` `TERKINI` | `2,5 s` `ANOM/OOB` | `2,5 s` $s_{xy}$ (`m`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Kalibrasi Penuh Tanpa *Pre-Proc* (`ALL_RAW`)** | `TM20` | `8,680` | `12,679` | `24,496` | `0/9` | `8/27` | `26,3%` | `58,2%` | `0,424` |
-| **Kalibrasi Penuh Tanpa *Pre-Proc* (`ALL_RAW`)** | `RAW_MEAN` | `8,318` | `12,168` | `22,926` | `0/9` | `7/27` | `27,3%` | `57,2%` | `0,452` |
-| **Kalibrasi Penuh Dengan *Pre-Proc* (`ALL_TM20`)** | `TM20` | `8,077` | `11,762` | `22,972` | `0/9` | `8/27` | `25,0%` | `59,5%` | `0,429` |
-| **Kalibrasi Penuh Dengan *Pre-Proc* (`ALL_TM20`)** | `RAW_MEAN` | `7,730` | `11,265` | `21,441` | `0/9` | `8/27` | `25,5%` | `59,0%` | `0,391` |
+| **Kalibrasi Penuh Tanpa *Pre-Proc* (`ALL_RAW`)** | `TM20` | `8,680` | `12,679` | `24,496` | `0/9` | `8/27` | `25,2%` | `59,3%` | `0,318` |
+| **Kalibrasi Penuh Tanpa *Pre-Proc* (`ALL_RAW`)** | `RAW_MEAN` | `8,318` | `12,168` | `22,926` | `0/9` | `7/27` | `25,3%` | `59,2%` | `0,271` |
+| **Kalibrasi Penuh Dengan *Pre-Proc* (`ALL_TM20`)** | `TM20` | `8,077` | `11,762` | `22,972` | `0/9` | `8/27` | `24,2%` | `60,3%` | `0,307` |
+| **Kalibrasi Penuh Dengan *Pre-Proc* (`ALL_TM20`)** | `RAW_MEAN` | `7,730` | `11,265` | `21,441` | `0/9` | `8/27` | `24,2%` | `60,3%` | `0,266` |
 | **Kalibrasi Terbaik Tanpa *Pre-Proc* (`BEST_RAW`)** *(Utama)* | `TM20` | **`1,397`** | **`1,455`** | `2,087` | **`2/9`** | `3/27` | **`60,2%`** | **`24,3%`** | **`0,147`** |
 | **Kalibrasi Terbaik Tanpa *Pre-Proc* (`BEST_RAW`)** *(Utama)* | `RAW_MEAN` | `1,393` | `1,449` | `2,089` | `2/9` | `3/27` | `59,8%` | `24,7%` | `0,129` |
 | **Kalibrasi Terbaik Dengan *Pre-Proc* (`BEST_TM20`)** | `TM20` | **`1,394`** | **`1,449`** | `2,075` | **`2/9`** | `3/27` | `59,0%` | `25,5%` | `0,162` |
@@ -57,7 +57,7 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 | [`results/02_ldpl_combination_search_all.csv`](results/02_ldpl_combination_search_all.csv) | `2.065` | Hasil eksplorasi seluruh kombinasi titik $k \ge 3$ untuk `RAW_POOLED_OLS` dan `TM20_POINT_OLS` secara *zero-leakage* |
 | [`results/03_ldpl_selected_models_and_dxy_audit.csv`](results/03_ldpl_selected_models_and_dxy_audit.csv) | `12` | Perbandingan `4` model per antena (`Penuh` & `Terbaik`, masing-masing `RAW` & `TM20`) beserta audit $d_{3\text{D}}$ vs. $d_{xy}$ |
 | [`results/04_grid_u01_u09_2d_lls_settled.csv`](results/04_grid_u01_u09_2d_lls_settled.csv) | `12` | Evaluasi *settled* `LLS_2D` `U01–U09` lintas `6` model (`4` model utama + `2` ruang bebas) × `2` inferensi (`TM20` & `RAW_MEAN`) |
-| [`results/05_grid_u01_u09_sliding_window.csv`](results/05_grid_u01_u09_sliding_window.csv) | `24` | Evaluasi *sliding window* `2,5 dtk` & `3,0 dtk` ($s_x, s_y, s_{xy}$, `TERKINI`, `INSUFFICIENT`, `ANOMALOUS`) |
+| [`results/05_grid_u01_u09_sliding_window.csv`](results/05_grid_u01_u09_sliding_window.csv) | `24` | Evaluasi jendela geser `2,5 s` & `3,0 s` ($s_x, s_y, s_{xy}$, `valid_sxy_points`, `TERKINI`, `INSUFFICIENT`, `ANOMALOUS`, `OUT_OF_BOUNDS`) |
 
 ### Perintah Regenerasi & Audit Otomatis
 

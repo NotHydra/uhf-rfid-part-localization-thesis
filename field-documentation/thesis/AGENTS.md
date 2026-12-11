@@ -6,19 +6,19 @@
 
 ## Ownership
 
-- `README.md` — academic Indonesian thesis navigation hub, Bab IV figure/table mapping, executive 1D/2D summary, and complete catalog of all `5` result CSVs, `4` reports, and `18` charts
-- `scripts/generate_thesis_package.py` — reproducible Python generator (`stdlib` + `numpy` + `matplotlib`, zero `pandas`, zero ML, zero leakage) computing all `2,065` 3D-LDPL subset combinations (`k >= 3`) for both `RAW_POOLED_OLS` and Bab III Subbab 3.3.3 `TM20_POINT_OLS`, canonical `LLS_2D` evaluations across all 4 core empirical models (`ALL_RAW`, `BEST_COMB_K4_DIRECT`, `ALL_TM20`, `BEST_COMB_K4_TM20`) plus $n = 2.0$ and $\gamma = 4.0$ free-space baselines on `U01–U09`, `5` CSVs, `18` PNGs, and automated `--verify-stats --audit-reports` parity checks
-- `results/` — `5` machine-readable CSV tables:
+- `README.md`: academic Indonesian thesis navigation hub, Bab IV figure/table mapping, executive 1D/2D summary, and complete catalog of all `5` result CSVs, `4` reports, and `18` charts
+- `scripts/generate_thesis_package.py`: reproducible Python generator (`stdlib` + `numpy` + `matplotlib`, zero `pandas`, zero ML, zero leakage) computing all `2,065` 3D-LDPL subset combinations (`k >= 3`) for both `RAW_POOLED_OLS` and Bab III Subbab 3.3.3 `TM20_POINT_OLS`, canonical `LLS_2D` evaluations across all 4 core empirical models (`ALL_RAW`, `BEST_COMB_K4_DIRECT`, `ALL_TM20`, `BEST_COMB_K4_TM20`) plus $n = 2.0$ and $\gamma = 4.0$ free-space baselines on `U01–U09`, `5` CSVs, `18` PNGs, and automated `--verify-stats --audit-reports` parity checks
+- `results/`: `5` machine-readable CSV tables:
   - `01_calibration_windows_summary.csv`
   - `02_ldpl_combination_search_all.csv` (`2,065` combinations across both `RAW_POOLED_OLS` and `TM20_POINT_OLS`)
   - `03_ldpl_selected_models_and_dxy_audit.csv` (`12` rows: 4 models per antenna)
   - `04_grid_u01_u09_2d_lls_settled.csv` (`12` rows)
   - `05_grid_u01_u09_sliding_window.csv` (`24` rows)
-- `reports/` — `4` modular academic Indonesian reports (`01-calibration-rssi-timelines.md`, `02-ldpl-calibration-and-subset-search.md`, `03-grid-3x3-rssi-timelines.md`, `04-grid-3x3-evaluation-summary.md`)
-- `charts/` — `18` publication-grade PNG charts organized cleanly into:
-  - `timelines/` (`6` per-antenna chronological raw RSSI timelines: `A1–A3` calibration + `A1–A3` `U01–U09`)
-  - `ldpl-1d/` (`6` 1D 3D-LDPL curves from `0.0 m`, combination search landscape, `RAW` vs. `TM20` calibration comparison, and $n = 2.0$ / $\gamma = 4.0$ comparison)
-  - `grid-2d-summary/` (`6` 2D `U01–U09` summary charts: `2×3` vector map covering all 12 variations, standalone per-point 12-variation error bars, standalone zone error bars, standalone `12`-variation `TERKINI` bars, standalone `BEST_RAW` per-point `s_xy` bars, and standalone `BEST_RAW` fallback status chart)
+- `reports/`: `4` modular academic Indonesian reports (`01-calibration-rssi-timelines.md`, `02-ldpl-calibration-and-subset-search.md`, `03-grid-3x3-rssi-timelines.md`, `04-grid-3x3-evaluation-summary.md`)
+- `charts/`: `18` publication-grade PNG charts organized cleanly into:
+  - `timelines/` (`6` per-antenna chronological raw RSSI timelines with `(WITA)` axis labels: `A1–A3` calibration + `A1–A3` `U01–U09`)
+  - `ldpl-1d/` (`6` canonical 3D-LDPL charts plotted consistently on $d_{3\text{D}}$: `A1–A3` curves, `2,065`-combination search landscape, `RAW` vs. `TM20` calibration comparison, and $n = 2.0$ / $\gamma = 4.0$ comparison)
+  - `grid-2d-summary/` (`6` 2D `U01–U09` summary charts: `2×3` vector map covering all 12 variations, standalone per-point 12-variation error bars, standalone zone error bars, standalone `12`-variation `TERKINI` bars, standalone `Kalibrasi Terbaik (RAW)` per-point `$s_{xy}$` bars, and standalone `Kalibrasi Terbaik (RAW) + TM20` fallback status chart)
 
 ## Local Contracts
 
@@ -26,9 +26,9 @@
   - Derived strictly read-only from immutable Setup v2 datasets under `../campaigns/02-revised-v2/datasets/` (`raw_kalibrasi_dan_eval_tahap2_hari1_20261204_1344_1656_wita_tag05_part.csv` and `raw_kalibrasi_dan_eval_tahap2_hari2_20261207_1302_1533_wita_tag05_part.csv`, filtered strictly on `TAG #05` `E280689400004035E34544F1`).
   - Never modify source CSVs, `../campaigns/02-revised-v2/`, `../optimization-experiments/`, `../../thesis/manuscript/`, or `traceability-inference-server` from this package.
 - **Zero-Leakage & Canonical Scope Guardrails**:
-  - Calibration evaluates canonical 3D-LDPL ($d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$, $\Delta h = 1.25\text{ m}$ Day 1 / $1.20\text{ m}$ Day 2) under both raw pooled samples (`RAW_POOLED_OLS` per advisor guidance `9–10 Dec 2026`) and 20% truncated-mean per-distance preprocessing (`TM20_POINT_OLS` per Bab III Subbab 3.3.3; Iannizzotto et al., 2022), comparing 4 core empirical models (`ALL_RAW`, `BEST_COMB_K4_DIRECT`, `ALL_TM20`, `BEST_COMB_K4_TM20`) on `U01–U09`.
-  - All `2,065` subset combinations (`k >= 3`) are ranked independently for `RAW_POOLED_OLS` and `TM20_POINT_OLS` strictly on Gold Open Access literature-backed 1D OLS metrics (positive attenuation $n_i > 0$ per Pereira, 2025; residual degrees of freedom $\text{df} = k - 2 \ge 2$ per Illowsky dan Dean, 2023; highest sample-level $R^2_{\text{smp}}$ and lowest residual $\sigma_{\text{smp}}$ on raw samples per Chicco et al., 2021) with zero peeking at `U01–U09` (Kapoor dan Narayanan, 2023; Schyga et al., 2022; Li et al., 2026).
-  - All 2D spatial positioning uses strictly canonical closed-form `LLS_2D` trilateration (Jo & Kim, 2018) with chi-square calibration-derived geometric residual threshold $\epsilon_{\max} = 2.26\text{ m}$ ($\sigma_d \sqrt{\chi^2_{0.999,1}}$ with $\sigma_d = 0.6872\text{ m}$ across 23 1D calibration windows at $\text{df} = 1$ and $\alpha = 0.001$; Stefanoni et al., 2025; Olawoye & Gross, 2026), zero Machine Learning, and zero passive reference tags.
+  - Calibration evaluates canonical 3D-LDPL ($d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$, $\Delta h = 1.25\text{ m}$ Day 1 / $1.20\text{ m}$ Day 2) under both raw pooled samples (`RAW_POOLED_OLS` per advisor guidance `9–10 Dec 2026`) and 20% truncated-mean per-distance preprocessing (`TM20_POINT_OLS` per Bab III Subbab 3.3.3; Iannizzotto dkk., 2022), comparing 4 core empirical models (`ALL_RAW`, `BEST_COMB_K4_DIRECT`, `ALL_TM20`, `BEST_COMB_K4_TM20`) on `U01–U09`.
+  - All `2,065` subset combinations (`k >= 3`) are ranked independently for `RAW_POOLED_OLS` and `TM20_POINT_OLS` strictly on Gold Open Access literature-backed 1D OLS metrics (positive attenuation $n_i > 0$ per Pereira, 2025; residual degrees of freedom $\text{df} = k - 2 \ge 2$ per Illowsky dan Dean, 2023; highest sample-level $R^2_{\text{smp}}$ and lowest residual $\sigma_{\text{smp}}$ on raw samples per Chicco dkk., 2021) with zero peeking at `U01–U09` (Kapoor dan Narayanan, 2023; Schyga dkk., 2022; Li dkk., 2026).
+  - All 2D spatial positioning uses strictly canonical closed-form `LLS_2D` trilateration (Jo dan Kim, 2018) with both working-area physical bounds check ($[0.00, 13.00]\text{ m} \times [0.00, 7.00]\text{ m}$) and chi-square calibration-derived geometric residual threshold $\epsilon_{\max} = 2.26\text{ m}$ ($\sigma_d \sqrt{\chi^2_{0.999,1}}$ with $\sigma_d = 0.6872\text{ m}$ across `745` `2.5 s` calibration sub-windows on 23 1D calibration windows, $\text{df} = 1$, $\alpha = 0.001$; Stefanoni dkk., 2025; Olawoye dan Gross, 2026), zero Machine Learning, and zero passive reference tags.
 - **Isolation & Size Discipline**:
   - Inherit [`../AGENTS.md`](../AGENTS.md). Zero links or data transfers from `../office-experiments/` (`NOT_FOR_THESIS`) or `../campaigns/01-baseline-v1/datasets/`.
   - Keep `AGENTS.md < 24,000` bytes and all other `.md` files `< 26,624` bytes (`26 KiB`). Register every `results/*.csv` in `README.md` and embed every `charts/**/*.png` in `reports/*.md`.

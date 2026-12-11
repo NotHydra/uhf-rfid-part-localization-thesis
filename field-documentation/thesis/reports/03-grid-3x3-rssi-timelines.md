@@ -1,4 +1,4 @@
-# Bagian 3 — Timeline Kronologis RSSI Mentah Evaluasi Grid $3 \times 3$ (`U01–U09`)
+# Bagian 3: Timeline Kronologis RSSI Mentah Evaluasi Grid $3 \times 3$ (`U01–U09`)
 
 Bagian ini mendokumentasikan rekaman kronologis penuh seluruh sampel RSSI mentah (`TAG #05`, EPC `E280689400004035E34544F1`) pada ketiga antena selama sesi **pengujian evaluasi grid 2D $3 \times 3$ (`U01–U09`)** pada `7 Desember 2026` (`14:32:00–15:30:00 WITA`), tepat sebelum perhitungan koordinat `LLS_2D` pada [Bagian 4](04-grid-3x3-evaluation-summary.md).
 
@@ -31,4 +31,4 @@ Pengujian dilaksanakan secara berurutan mengikuti lintasan **`U07 → U08 → U0
 ![Timeline RSSI Evaluasi Grid Antena 3](../charts/timelines/06_timeline_grid_2d_a3_hari2.png)
 
 ---
-Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 2 — Kalibrasi 3D-LDPL & Kombinasi Titik](02-ldpl-calibration-and-subset-search.md) | Lanjut ke: [Bagian 4 — Ringkasan Evaluasi Grid 3×3](04-grid-3x3-evaluation-summary.md)
+Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 2: Kalibrasi 3D-LDPL dan Kombinasi Titik](02-ldpl-calibration-and-subset-search.md) | Lanjut ke: [Bagian 4: Ringkasan Evaluasi Grid 3×3](04-grid-3x3-evaluation-summary.md)

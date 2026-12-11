@@ -1,29 +1,29 @@
 # Bagian 2: Kalibrasi 3D-LDPL Tanpa dan Dengan *Pre-Processing* `TM20` & Eksplorasi `2.065` Kombinasi
 
-Bagian ini menyajikan perbandingan sistematis dua jalur kalibrasi **3D-LDPL** kanonis ($\text{RSSI}(d_{3\text{D}}) = \text{RSSI}_{0,i} - 10\,n_i\log_{10}(d_{3\text{D}})$, dengan $d_0 = 1{,}00\text{ m}$ dan $d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$): **(a) tanpa *pre-processing*** langsung pada seluruh sampel RSSI mentah valid (`RAW_POOLED_OLS`) dan **(b) dengan *pre-processing* *truncated mean* 20%** (`TM20_POINT_OLS`, $\alpha = 0{,}20$ per jarak ukur sesuai Bab III Subbab 3.3.3; Iannizzotto *et al.*, 2022). Guna menjawab pemilihan himpunan titik kalibrasi secara objektif tanpa *data leakage* dari grid uji `U01–U09`, seluruh **`2.065` kombinasi subset titik** ($k \ge 3$; `A1`: `1.981` dari `11` titik, `A2`: `42` dari `6` titik, `A3`: `42` dari `6` titik) dievaluasi untuk kedua metode pada [`02_ldpl_combination_search_all.csv`](../results/02_ldpl_combination_search_all.csv) dan [`03_ldpl_selected_models_and_dxy_audit.csv`](../results/03_ldpl_selected_models_and_dxy_audit.csv).
+Bagian ini menyajikan perbandingan sistematis dua jalur kalibrasi **3D-LDPL** kanonis ($\text{RSSI}(d_{3\text{D}}) = \text{RSSI}_{0,i} - 10\,n_i\log_{10}(d_{3\text{D}})$, dengan $d_0 = 1{,}00\text{ m}$ dan $d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$): **(a) tanpa *pre-processing*** langsung pada seluruh sampel RSSI mentah valid (`RAW_POOLED_OLS`) dan **(b) dengan *pre-processing* *truncated mean* 20%** (`TM20_POINT_OLS`, $\alpha = 0{,}20$ per jarak ukur sesuai Bab III Subbab 3.3.3; Iannizzotto dkk., 2022). Guna menjawab pemilihan himpunan titik kalibrasi secara objektif tanpa *data leakage* dari grid uji `U01–U09`, seluruh **`2.065` kombinasi subset titik** ($k \ge 3$; `A1`: `1.981` dari `11` titik, `A2`: `42` dari `6` titik, `A3`: `42` dari `6` titik) dievaluasi untuk kedua metode pada [`02_ldpl_combination_search_all.csv`](../results/02_ldpl_combination_search_all.csv) dan [`03_ldpl_selected_models_and_dxy_audit.csv`](../results/03_ldpl_selected_models_and_dxy_audit.csv).
 
 ---
 
 ## 1. Perbandingan Empat Model Kalibrasi 1D per Antena (`RAW_POOLED_OLS` vs. `TM20_POINT_OLS`)
 
-Pemeringkatan `2.065` subset dijalankan terpisah untuk `RAW_POOLED_OLS` maupun `TM20_POINT_OLS` murni pada metrik regresi 1D tanpa mengintip data `U01–U09` guna mencegah *data leakage* (Kapoor dan Narayanan, 2023; Schyga *et al.*, 2022; Li *et al.*, 2026). Sesuai prinsip OLS dua parameter ($\text{df} = k - 2 \ge 2$; Illowsky dan Dean, 2023), pelemahan sinyal positif ($n_i > 0$; Pereira, 2025), serta evaluasi kebaikan suai regresi (Chicco *et al.*, 2021), setiap antena dibandingkan melalui **empat model empiris**:
+Pemeringkatan `2.065` subset dijalankan terpisah untuk `RAW_POOLED_OLS` maupun `TM20_POINT_OLS` murni pada metrik regresi 1D tanpa mengintip data `U01–U09` guna mencegah *data leakage* (Kapoor dan Narayanan, 2023; Schyga dkk., 2022; Li dkk., 2026). Sesuai prinsip OLS dua parameter ($\text{df} = k - 2 \ge 2$; Illowsky dan Dean, 2023), pelemahan sinyal positif ($n_i > 0$; Pereira, 2025), serta evaluasi kebaikan suai regresi (Chicco dkk., 2021), setiap antena dibandingkan melalui **empat model empiris**:
 
 | Antena | Versi Model 1D (Metode Kalibrasi) | $k$ | Titik $d_{xy}$ Terpilih (`m`) | $\text{RSSI}_0$ (`dBm`) | $n_i$ ($d_{3\text{D}}$) | $R^2_{\text{smp}}$ | $R^2_{\text{titik}}$ | $\sigma_{\text{smp}}$ (`dB`) |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`A1`** | **Kalibrasi Penuh** *(Tanpa *Pre-Proc* `RAW`)* | `11` | `1,00–3,50` (penuh) | `-74,83` | `0,767` | `0,4173` | `0,7299` | `1,00` |
-| **`A1`** | **Kalibrasi Penuh** *(*Pre-Proc* `TM20`)* | `11` | `1,00–3,50` (penuh) | `-74,68` | `0,823` | `0,4126` | `0,7048` | `1,01` |
-| **`A1`** | **Kalibrasi Terbaik** *(Tanpa *Pre-Proc* `RAW`)* | `4` | `1,25; 2,50; 3,25; 3,50` | `-73,48` | **`1,113`** | **`0,7610`** | **`0,9946`** | **`0,81`** |
-| **`A1`** | **Kalibrasi Terbaik** *(*Pre-Proc* `TM20`)* | `4` | `1,25; 2,50; 3,25; 3,50` | `-73,45` | **`1,093`** | **`0,7563`** | **`0,9892`** | **`0,82`** |
-| **`A2`** | **Kalibrasi Penuh** *(Tanpa *Pre-Proc* `RAW`)* | `6` | `1,00; 1,50; 2,00; 2,50; 2,75; 3,00` | `-71,11` | `1,306` | `0,6019` | `0,8764` | `1,06` |
-| **`A2`** | **Kalibrasi Penuh** *(*Pre-Proc* `TM20`)* | `6` | `1,00; 1,50; 2,00; 2,50; 2,75; 3,00` | `-71,94` | `1,021` | `0,5667` | `0,8346` | `1,11` |
-| **`A2`** | **Kalibrasi Terbaik** *(Tanpa *Pre-Proc* `RAW`)* | `4` | `1,00; 2,00; 2,50; 2,75` | `-70,73` | **`1,410`** | **`0,7018`** | **`0,9820`** | **`0,98`** |
-| **`A2`** | **Kalibrasi Terbaik** *(*Pre-Proc* `TM20`)* | `4` | `1,00; 2,00; 2,50; 2,75` | `-70,99` | **`1,316`** | **`0,6974`** | **`0,9751`** | **`0,99`** |
-| **`A3`** | **Kalibrasi Penuh** *(Tanpa *Pre-Proc* `RAW`)* | `6` | `1,00; 1,50; 2,00; 2,50; 3,00; 3,50` | `-72,49` | `0,397` | `0,1265` | `0,1221` | `1,39` |
-| **`A3`** | **Kalibrasi Penuh** *(*Pre-Proc* `TM20`)* | `6` | `1,00; 1,50; 2,00; 2,50; 3,00; 3,50` | `-72,66` | `0,386` | `0,1194` | `0,1235` | `1,40` |
-| **`A3`** | **Kalibrasi Terbaik** *(Tanpa *Pre-Proc* `RAW`)* | `4` | `1,00; 1,50; 2,00; 2,50` | `-68,82` | **`1,721`** | **`0,8553`** | **`0,9659`** | **`0,67`** |
-| **`A3`** | **Kalibrasi Terbaik** *(*Pre-Proc* `TM20`)* | `4` | `1,00; 1,50; 2,00; 2,50` | `-68,82` | **`1,733`** | **`0,8549`** | **`0,9674`** | **`0,67`** |
+| **`A1`** | **Kalibrasi Penuh** (Tanpa *Pre-Proc*, `RAW`) | `11` | `1,00–3,50` (penuh) | `-74,83` | `0,767` | `0,4173` | `0,7299` | `1,00` |
+| **`A1`** | **Kalibrasi Penuh** (Dengan *Pre-Proc*, `TM20`) | `11` | `1,00–3,50` (penuh) | `-74,68` | `0,823` | `0,4126` | `0,7048` | `1,01` |
+| **`A1`** | **Kalibrasi Terbaik** (Tanpa *Pre-Proc*, `RAW`) | `4` | `1,25; 2,50; 3,25; 3,50` | `-73,48` | **`1,113`** | **`0,7610`** | **`0,9946`** | **`0,81`** |
+| **`A1`** | **Kalibrasi Terbaik** (Dengan *Pre-Proc*, `TM20`) | `4` | `1,25; 2,50; 3,25; 3,50` | `-73,45` | **`1,093`** | **`0,7563`** | **`0,9892`** | **`0,82`** |
+| **`A2`** | **Kalibrasi Penuh** (Tanpa *Pre-Proc*, `RAW`) | `6` | `1,00; 1,50; 2,00; 2,50; 2,75; 3,00` | `-71,11` | `1,306` | `0,6019` | `0,8764` | `1,06` |
+| **`A2`** | **Kalibrasi Penuh** (Dengan *Pre-Proc*, `TM20`) | `6` | `1,00; 1,50; 2,00; 2,50; 2,75; 3,00` | `-71,94` | `1,021` | `0,5667` | `0,8346` | `1,11` |
+| **`A2`** | **Kalibrasi Terbaik** (Tanpa *Pre-Proc*, `RAW`) | `4` | `1,00; 2,00; 2,50; 2,75` | `-70,73` | **`1,410`** | **`0,7018`** | **`0,9820`** | **`0,98`** |
+| **`A2`** | **Kalibrasi Terbaik** (Dengan *Pre-Proc*, `TM20`) | `4` | `1,00; 2,00; 2,50; 2,75` | `-70,99` | **`1,316`** | **`0,6974`** | **`0,9751`** | **`0,99`** |
+| **`A3`** | **Kalibrasi Penuh** (Tanpa *Pre-Proc*, `RAW`) | `6` | `1,00; 1,50; 2,00; 2,50; 3,00; 3,50` | `-72,49` | `0,397` | `0,1265` | `0,1221` | `1,39` |
+| **`A3`** | **Kalibrasi Penuh** (Dengan *Pre-Proc*, `TM20`) | `6` | `1,00; 1,50; 2,00; 2,50; 3,00; 3,50` | `-72,66` | `0,386` | `0,1194` | `0,1235` | `1,40` |
+| **`A3`** | **Kalibrasi Terbaik** (Tanpa *Pre-Proc*, `RAW`) | `4` | `1,00; 1,50; 2,00; 2,50` | `-68,82` | **`1,721`** | **`0,8553`** | **`0,9659`** | **`0,67`** |
+| **`A3`** | **Kalibrasi Terbaik** (Dengan *Pre-Proc*, `TM20`) | `4` | `1,00; 1,50; 2,00; 2,50` | `-68,82` | **`1,733`** | **`0,8549`** | **`0,9674`** | **`0,67`** |
 
-*Catatan tampilan grafik 1D*: Selaras dengan konvensi `06-pak-adi-raw-ldpl-lls-verification.md`, grafik `01`–`03`, `05`, dan `06` diplot pada sumbu jarak horizontal dari dasar *stand* antena $d_{xy}$ (`0,0–3,5 m`) dengan ekstrapolasi putus-putus `0,15–3,50 m` dan *jitter* tampilan `±0,016 m` pada sampel mentah. Parameter pada tabel di atas dan seluruh evaluasi 2D `LLS_2D` memakai jarak miring kanonis 3D-LDPL ($d_{3\text{D}}$).
+*Catatan tampilan grafik 3D-LDPL*: Grafik `01`–`03`, `05`, dan `06` diplot secara konsisten pada sumbu jarak miring tiga dimensi kanonis $d_{3\text{D}}$ (`0,85–3,75 m`) dengan ekstrapolasi putus-putus melewati titik referensi $d_0 = 1{,}00\text{ m}$ dan *jitter* tampilan `±0,016 m` pada sampel mentah, sehingga kurva, kotak persamaan, tabel kalibrasi di atas, serta seluruh evaluasi 2D `LLS_2D` selaras penuh pada parameter 3D-LDPL ($d_{3\text{D}}$).
 
 ![Kurva Kalibrasi LDPL Antena 1](../charts/ldpl-1d/01_ldpl_3d_antena1_kurva_kalibrasi.png)
 
@@ -40,8 +40,8 @@ Pemeringkatan `2.065` subset dijalankan terpisah untuk `RAW_POOLED_OLS` maupun `
 ![Perbandingan Kalibrasi LDPL Tanpa dan Dengan Pre-Processing TM20](../charts/ldpl-1d/06_ldpl_3d_perbandingan_raw_vs_tm20.png)
 
 1. **Konvergensi subset pemenang `TM20_POINT_OLS` vs. `RAW_POOLED_OLS`**: Meskipun seluruh `2.065` kombinasi ($k \ge 3$) diranking ulang secara independen dengan pra-pemrosesan *truncated mean* 20% sesuai Bab III Subbab 3.3.3, himpunan titik **Kalibrasi Terbaik ($\text{df} \ge 2$)** pada `TM20_POINT_OLS` konvergen persis ke subset yang sama dengan `RAW_POOLED_OLS` (`A1`: `1,25; 2,50; 3,25; 3,50 m`; `A2`: `1,00; 2,00; 2,50; 2,75 m`; `A3`: `1,00; 1,50; 2,00; 2,50 m`).
-2. **Dampak fisika *truncated mean* 20% pada `Kalibrasi Penuh`**: Pada `A2` penuh (`6` titik), titik jauh `3,00 m` hanya menyisakan `84` bacaan tersensor di lantai derau (`-75,45 dBm` mentah vs. `-74,60 dBm` `TM20`) sehingga regresi berbobot sama antar-jarak (`TM20_POINT_OLS`) memberi bobot setara kepada titik ujung terpencil dan menekan eksponen `A2` dari `n₂ = 1,306` menjadi `1,021`. Pada `A3` penuh (`6` titik), pantulan logam konstruktif `3,00–3,50 m` tetap mematahkan gradien logaritmik meski sudah dirata-rata pangkas (`n₃ = 0,386`, `R²_smp = 0,1194`).
-3. **Kesetaraan pada `Kalibrasi Terbaik`**: Begitu zona gangguan lokal dipisahkan, kurva `Kalibrasi Terbaik RAW` dan `Kalibrasi Terbaik TM20` nyaris berimpit pada ketiga antena (`Δn ≤ 0,094`, `ΔR²_smp ≤ 0,0047`), menandakan distribusi RSSI di titik-titik kalibrasi bersih sudah mendekati simetris.
+2. **Dampak fisika *truncated mean* 20% pada `Kalibrasi Penuh`**: Pada `A2` penuh (`6` titik), titik jauh `3,00 m` hanya menyisakan `84` bacaan tersensor di lantai derau (`-76,78 dBm` mentah vs. `-76,32 dBm` `TM20`) sehingga regresi berbobot sama antar-jarak (`TM20_POINT_OLS`) memberi bobot setara kepada titik ujung terpencil dan menekan eksponen `A2` dari `n₂ = 1,306` menjadi `1,021`. Pada `A3` penuh (`6` titik), pantulan logam konstruktif `3,00–3,50 m` tetap mematahkan gradien logaritmik meski sudah dirata-rata pangkas (`n₃ = 0,386`, `R²_smp = 0,1194`).
+3. **Kesetaraan pada `Kalibrasi Terbaik`**: Begitu zona gangguan lokal dipisahkan, kurva `Kalibrasi Terbaik RAW` dan `Kalibrasi Terbaik TM20` nyaris berimpit pada ketiga antena (`Δn = 0,012–0,094`, `ΔR²_smp ≤ 0,0047`), menandakan distribusi RSSI di titik-titik kalibrasi bersih sudah mendekati simetris.
 
 ---
 
@@ -58,9 +58,9 @@ Tabel berikut membuktikan bahwa pengabaian elevasi $\Delta h = 1{,}20\text{--}1{
 | `A3` **Kalibrasi Penuh** (`RAW` / `TM20`) | `0,397` / `0,386` | `0,1265` / `0,1194` | `0,328` / `0,325` | `0,1800` / `0,1740` | `-17,40%` / `-15,84%` |
 | `A3` **Kalibrasi Terbaik** (`RAW` / `TM20`) | **`1,721`** / **`1,733`** | `0,8553` / `0,8549` | `1,054` / `1,074` | `0,8382` / `0,8376` | `-38,76%` / `-38,03%` |
 
-Mengabaikan selisih elevasi $\Delta h = 1{,}20\text{--}1{,}25\text{ m}$ menekan eksponen $n_i$ sebesar **`-15,84%` hingga `-39,15%`** sehingga mengurangi kemiringan kurva pelemahan sinyal secara artifisial dibandingkan jarak rambat aktual 3D. Sebaliknya, pada grafik perbandingan model teoretis berikut, pelemahan sinyal empiris bengkel logam ($n_i \approx 1{,}09\text{--}1{,}73$) lebih kecil dibandingkan ruang bebas **1-Arah ($n = 2{,}0$)** dan ***Backscatter* 2-Arah ($\gamma = 4{,}0$)** akibat efek *waveguide* permukaan logam bengkel.
+Mengabaikan selisih elevasi $\Delta h = 1{,}20\text{--}1{,}25\text{ m}$ menekan eksponen $n_i$ sebesar **`-15,84%` hingga `-39,15%`** sehingga mengurangi kemiringan kurva pelemahan sinyal secara artifisial dibandingkan jarak rambat aktual 3D. Sebaliknya, pada grafik perbandingan model teoretis berikut, pelemahan sinyal empiris area *Pre-Machining* bermaterial logam ($n_i \approx 1{,}09\text{--}1{,}73$) lebih kecil dibandingkan ruang bebas **1-Arah ($n = 2{,}0$)** dan ***Backscatter* 2-Arah ($\gamma = 4{,}0$)** akibat efek *waveguide* permukaan logam.
 
 ![Kurva LDPL Empiris dan Model Ruang Bebas](../charts/ldpl-1d/05_ldpl_3d_vs_ruang_bebas_n2_gamma4.png)
 
 ---
-Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 1 — Timeline Kronologis Kalibrasi Antena](01-calibration-rssi-timelines.md) | Lanjut ke: [Bagian 3 — Timeline Kronologis Evaluasi Grid 3×3](03-grid-3x3-rssi-timelines.md)
+Kembali ke: [Hub Paket Skripsi](../README.md) | Sebelumnya: [Bagian 1: Timeline Kronologis Kalibrasi Antena](01-calibration-rssi-timelines.md) | Lanjut ke: [Bagian 3: Timeline Kronologis Evaluasi Grid 3×3](03-grid-3x3-rssi-timelines.md)

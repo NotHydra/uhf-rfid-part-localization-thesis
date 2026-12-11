@@ -68,6 +68,8 @@ ANCHORS_2D = {
     2: (0.70, 6.30),
     3: (3.70, 6.30),
 }
+BAY_XMIN, BAY_XMAX = 0.00, 13.00
+BAY_YMIN, BAY_YMAX = 0.00, 7.00
 OBS_XMIN, OBS_XMAX = 0.70, 3.70
 OBS_YMIN, OBS_YMAX = 3.30, 6.30
 DH_DAY1 = 1.25  # z_ant = 1.45 m, Day-1 steel part z_tag ~= 0.20 m
@@ -131,7 +133,6 @@ C_BEST = "#059669"      # Emerald: Kalibrasi Terbaik (Tanpa Pre-Proc RAW)
 C_TM20_BEST = "#0284c7" # Sky blue: Kalibrasi Terbaik (Pre-Proc TM20)
 C_ALL = "#dc2626"       # Crimson: Kalibrasi Penuh (Tanpa Pre-Proc RAW)
 C_TM20_ALL = "#db2777"  # Rose/Magenta: Kalibrasi Penuh (Pre-Proc TM20)
-C_PREFIX = "#0d9488"    # Teal: Physically contiguous prefix LDPL
 C_N2 = "#d97706"        # Amber: Free-space 1-way n = 2.0
 C_G4 = "#7c3aed"        # Purple: Free-space 2-way backscatter gamma = 4.0
 
@@ -228,7 +229,7 @@ def fit_raw_pooled_ldpl(
     ss_res_pt = float(np.sum((y_means - yhat_pts) ** 2))
     ss_tot_pt = float(np.sum((y_means - np.mean(y_means)) ** 2))
     r2_pt = 1.0 - ss_res_pt / ss_tot_pt if ss_tot_pt > 0 else 0.0
-    rmse_pt = math.sqrt(ss_res_pt / len(y_means))
+    rmse_pt = math.sqrt(ss_res_pt / max(1, len(y_means) - 2))
 
     strictly_mono = all(y_means[i + 1] <= y_means[i] for i in range(len(y_means) - 1))
     return {
@@ -419,14 +420,6 @@ def run_combination_search_for_antenna(
     # Select canonical zero-leakage representatives (RAW_POOLED_OLS & TM20_POINT_OLS)
     all_raw = next(r for r in records if r["is_all_points"])
 
-    prefix_k4 = [r for r in records if r["is_prefix_from_1m"] and r["k_points"] >= 4]
-    prefix_k3 = [r for r in records if r["is_prefix_from_1m"] and r["k_points"] >= 3]
-    best_prefix_k4 = max(prefix_k4, key=rank_key_1d)
-    best_prefix_k3 = max(prefix_k3, key=rank_key_1d)
-
-    contig_k4 = [r for r in records if r["is_contiguous"] and r["k_points"] - 2 >= 2]
-    best_contig_k4 = max(contig_k4, key=rank_key_1d)
-
     comb_k4 = [r for r in records if r["k_points"] - 2 >= 2]
     best_comb_k4 = max(comb_k4, key=rank_key_1d)
     best_comb_k3 = records[0]  # #1 overall across k >= 3
@@ -436,9 +429,6 @@ def run_combination_search_for_antenna(
 
     selected_raw_tags = {
         "ALL_RAW": all_raw,
-        "BEST_PREFIX_1M_K4": best_prefix_k4,
-        "BEST_PREFIX_1M_K3": best_prefix_k3,
-        "BEST_CONTIG_ANY_K4": best_contig_k4,
         "BEST_COMB_K4": best_comb_k4,
         "BEST_COMB_K3": best_comb_k3,
     }
@@ -516,8 +506,8 @@ def plot_calibration_timeline(
             mid_dt = dt0 + (dt1 - dt0) / 2
             y_lbl = y_max - (0.25 if idx % 2 == 0 else (0.25 + tier_gap))
             box_txt = (
-                f"{fmt_id(dxy, 2)} m (n={fmt_int_id(len(arr_w))})\n"
-                f"x̄={fmt_id(mu, 2)} ± {fmt_id(sd, 2)}\n"
+                f"{fmt_id(dxy, 2)} m (n = {fmt_int_id(len(arr_w))})\n"
+                f"x̄ = {fmt_id(mu, 2)} ± {fmt_id(sd, 2)}\n"
                 f"[{fmt_id(vmin, 1)}; {fmt_id(vmax, 1)}]"
             )
             ax.text(
@@ -555,7 +545,7 @@ def plot_calibration_timeline(
     ax.yaxis.set_major_locator(MultipleLocator(2.0))
     ax.yaxis.set_major_formatter(id_comma_formatter(0))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
-    ax.set_xlabel("Waktu Pengukuran")
+    ax.set_xlabel("Waktu Pengukuran (WITA)")
     ax.set_ylabel("RSSI Mentah (dBm)")
     ax.set_title(session_title, pad=10)
 
@@ -605,7 +595,7 @@ def plot_grid2d_timeline(
     span = max(8.0, data_max - data_min)
     head = max(5.6, 0.48 * span)
     tier_gap = 0.48 * head
-    y_min = data_min - 2.8
+    y_min = data_min - 3.8
     y_max = data_max + head
 
     # Chronological execution order U07 -> U08 -> U09 -> U06 -> U03 -> U02 -> U01 -> U04 -> U05
@@ -623,8 +613,8 @@ def plot_grid2d_timeline(
             mid_dt = dt0 + (dt1 - dt0) / 2
             y_lbl = y_max - (0.25 if idx % 2 == 0 else (0.25 + tier_gap))
             box_txt = (
-                f"{name} (n={fmt_int_id(len(arr_w))})\n"
-                f"x̄={fmt_id(mu, 2)} ± {fmt_id(sd, 2)}\n"
+                f"{name} (n = {fmt_int_id(len(arr_w))})\n"
+                f"x̄ = {fmt_id(mu, 2)} ± {fmt_id(sd, 2)}\n"
                 f"[{fmt_id(vmin, 1)}; {fmt_id(vmax, 1)}]"
             )
             ax.text(
@@ -644,7 +634,7 @@ def plot_grid2d_timeline(
     ax.yaxis.set_major_locator(MultipleLocator(2.0))
     ax.yaxis.set_major_formatter(id_comma_formatter(0))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
-    ax.set_xlabel("Waktu Pengukuran")
+    ax.set_xlabel("Waktu Pengukuran (WITA)")
     ax.set_ylabel("RSSI Mentah (dBm)")
     ax.set_title(
         f"Timeline RSSI Evaluasi Grid {PORT_NAMES[ant_port]}",
@@ -675,7 +665,7 @@ def plot_1d_ldpl_single_antenna(
     delta_h: float,
     selected: dict[str, dict],
 ) -> None:
-    """Plot 2x2 per-antenna 1D logarithmic LDPL (Kalibrasi Penuh & Terbaik for RAW & TM20)."""
+    """Plot 2x2 per-antenna canonical 3D-LDPL (Kalibrasi Penuh & Terbaik for RAW & TM20) on d_3D."""
     panel_grid = [
         [
             ("RAW", selected["ALL_RAW"], "Kalibrasi Penuh (RAW)"),
@@ -687,19 +677,45 @@ def plot_1d_ldpl_single_antenna(
         ],
     ]
 
+    d3d_all = [math.hypot(d, delta_h) for d in d_xy_all]
+    d_extrap_start = 0.85
+    d_axis_max = 3.75
+
+    # Pre-pass to compute uniform Y-limits across all 4 panels of this antenna
+    y_lo_global = float("inf")
+    y_hi_global = float("-inf")
+    panel_cache: list[list[tuple]] = []
+    for r_idx in range(2):
+        row_items = []
+        for c_idx in range(2):
+            mode, rec, panel_title = panel_grid[r_idx][c_idx]
+            idxs = rec["indices"]
+            d3d_sub = [d3d_all[i] for i in idxs]
+            smp_sub = [samples_all[i] for i in idxs]
+            fit3d = fit_tm20_point_ldpl(d3d_sub, smp_sub) if mode == "TM20" else fit_raw_pooled_ldpl(d3d_sub, smp_sub)
+            y_left_0 = float(fit3d["rssi0"] - 10.0 * fit3d["n_exp"] * math.log10(d_extrap_start))
+            y_right_end = float(fit3d["rssi0"] - 10.0 * fit3d["n_exp"] * math.log10(max(d_axis_max, d3d_sub[-1])))
+            y_min_s = float(min(np.min(arr) for arr in smp_sub))
+            y_max_s = float(max(np.max(arr) for arr in smp_sub))
+            y_lo_global = min(y_lo_global, y_min_s, y_right_end)
+            y_hi_global = max(y_hi_global, y_max_s, y_left_0, float(fit3d["rssi0"]))
+            row_items.append((mode, rec, panel_title, d3d_sub, smp_sub, fit3d))
+        panel_cache.append(row_items)
+
+    y_lo_shared = y_lo_global - 4.1
+    y_hi_shared = y_hi_global + 1.4
+    y_span_shared = y_hi_shared - y_lo_shared
+
     fig, axes = plt.subplots(2, 2, figsize=(12.2, 8.9))
     rng = np.random.default_rng(42 + ant_port)
 
     for r_idx in range(2):
         for c_idx in range(2):
             ax = axes[r_idx, c_idx]
-            mode, rec, panel_title = panel_grid[r_idx][c_idx]
-            idxs = rec["indices"]
-            dxy_sub = [d_xy_all[i] for i in idxs]
-            smp_sub = [samples_all[i] for i in idxs]
+            mode, rec, panel_title, d3d_sub, smp_sub, fit3d = panel_cache[r_idx][c_idx]
 
             all_x = np.concatenate(
-                [np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(dxy_sub, smp_sub)]
+                [np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(d3d_sub, smp_sub)]
             )
             all_y = np.concatenate(smp_sub)
 
@@ -716,10 +732,9 @@ def plot_1d_ldpl_single_antenna(
             )
 
             if mode == "TM20":
-                fit2d = fit_tm20_point_ldpl(dxy_sub, smp_sub)
                 tm_pts = [truncated_mean(arr, 0.20) for arr in smp_sub]
                 ax.scatter(
-                    dxy_sub,
+                    d3d_sub,
                     tm_pts,
                     s=34,
                     facecolor="#ffffff",
@@ -729,18 +744,14 @@ def plot_1d_ldpl_single_antenna(
                     label="Titik TM20 (α = 0,20)",
                     zorder=7,
                 )
-                r2_show = fit2d["r2_sample_on_raw"]
-                rmse_show = fit2d["rmse_sample_on_raw_db"]
+                r2_show = fit3d["r2_sample_on_raw"]
+                rmse_show = fit3d["rmse_sample_on_raw_db"]
             else:
-                fit2d = fit_raw_pooled_ldpl(dxy_sub, smp_sub)
-                r2_show = fit2d["r2_sample"]
-                rmse_show = fit2d["rmse_sample_db"]
+                r2_show = fit3d["r2_sample"]
+                rmse_show = fit3d["rmse_sample_db"]
 
-            # Unclipped uniform horizontal-distance axis (0,0–3,5 m): dashed extrapolation (< d_min & > d_max up to 3,50 m)
-            d_extrap_start = 0.15
-            d_axis_max = 3.50
-            dg_extrap = np.linspace(d_extrap_start, float(dxy_sub[0]), 160)
-            y_extrap = fit2d["rssi0"] - 10.0 * fit2d["n_exp"] * np.log10(dg_extrap)
+            dg_extrap = np.linspace(d_extrap_start, float(d3d_sub[0]), 160)
+            y_extrap = fit3d["rssi0"] - 10.0 * fit3d["n_exp"] * np.log10(dg_extrap)
             ax.plot(
                 dg_extrap,
                 y_extrap,
@@ -748,26 +759,24 @@ def plot_1d_ldpl_single_antenna(
                 lw=2.1,
                 ls="--",
                 alpha=0.88,
-                label="Ekstrapolasi Kurva LDPL",
+                label="Ekstrapolasi Kurva 3D-LDPL",
                 zorder=3,
             )
 
-            dg_meas = np.linspace(float(dxy_sub[0]), float(dxy_sub[-1]), 180)
-            y_meas = fit2d["rssi0"] - 10.0 * fit2d["n_exp"] * np.log10(dg_meas)
+            dg_meas = np.linspace(float(d3d_sub[0]), float(d3d_sub[-1]), 180)
+            y_meas = fit3d["rssi0"] - 10.0 * fit3d["n_exp"] * np.log10(dg_meas)
             ax.plot(
                 dg_meas,
                 y_meas,
                 color="#dc2626",
                 lw=2.6,
-                label="Kurva LDPL (Terukur)",
+                label="Kurva 3D-LDPL (Terukur)",
                 zorder=4,
             )
 
-            y_right_min = float(np.min(y_meas))
-            if float(dxy_sub[-1]) < d_axis_max - 1e-6:
-                dg_right = np.linspace(float(dxy_sub[-1]), d_axis_max, 140)
-                y_right = fit2d["rssi0"] - 10.0 * fit2d["n_exp"] * np.log10(dg_right)
-                y_right_min = min(y_right_min, float(np.min(y_right)))
+            if float(d3d_sub[-1]) < d_axis_max - 1e-6:
+                dg_right = np.linspace(float(d3d_sub[-1]), d_axis_max, 140)
+                y_right = fit3d["rssi0"] - 10.0 * fit3d["n_exp"] * np.log10(dg_right)
                 ax.plot(
                     dg_right,
                     y_right,
@@ -781,7 +790,7 @@ def plot_1d_ldpl_single_antenna(
             ax.axvline(1.0, color="#64748b", ls=":", lw=1.0, alpha=0.65, zorder=1)
             ax.scatter(
                 [1.0],
-                [fit2d["rssi0"]],
+                [fit3d["rssi0"]],
                 marker="D",
                 s=68,
                 facecolor="none",
@@ -791,21 +800,21 @@ def plot_1d_ldpl_single_antenna(
                 zorder=8,
             )
 
-            coef = 10.0 * fit2d["n_exp"]
+            coef = 10.0 * fit3d["n_exp"]
             sgn_str = f"- {fmt_id(abs(coef), 2)}" if coef >= 0 else f"+ {fmt_id(abs(coef), 2)}"
-            r0_tex = fmt_id(fit2d["rssi0"], 2).replace(",", "{,}")
+            r0_tex = fmt_id(fit3d["rssi0"], 2).replace(",", "{,}")
             sgn_tex = sgn_str.replace(",", "{,}")
-            n_tex = fmt_id(fit2d["n_exp"], 3).replace(",", "{,}")
+            n_tex = fmt_id(fit3d["n_exp"], 3).replace(",", "{,}")
             r2_tex = fmt_id(r2_show, 3).replace(",", "{,}")
             sig_tex = fmt_id(rmse_show, 2).replace(",", "{,}")
             if mode == "TM20":
-                hdr_line = f"Titik TM20 ($k = {len(dxy_sub)}$)  |  $N = {fmt_int_id(fit2d['n_samples'])}$ sampel"
+                hdr_line = f"Titik TM20 ($k = {len(d3d_sub)}$)  |  $N = {fmt_int_id(fit3d['n_samples'])}$ sampel"
             else:
-                hdr_line = f"Sampel mentah: $N = {fmt_int_id(fit2d['n_samples'])}$"
+                hdr_line = f"Sampel mentah: $N = {fmt_int_id(fit3d['n_samples'])}$"
 
             eq_box = (
                 f"{hdr_line}\n"
-                rf"$\mathrm{{RSSI}}(d_{{xy}}) = {r0_tex} {sgn_tex}\,\log_{{10}}(d_{{xy}})$"
+                rf"$\mathrm{{RSSI}}(d_{{3\mathrm{{D}}}}) = {r0_tex} {sgn_tex}\,\log_{{10}}(d_{{3\mathrm{{D}}}})$"
                 "\n"
                 rf"$n = {n_tex}$  |  $R^2_{{\mathrm{{smp}}}} = {r2_tex}$  |  $\sigma = {sig_tex}\ \mathrm{{dB}}$"
             )
@@ -824,18 +833,14 @@ def plot_1d_ldpl_single_antenna(
             )
             ax.set_title(panel_title, fontsize=9.8, pad=6)
             if r_idx == 1:
-                ax.set_xlabel("Jarak dari Dasar Stand Antena, $d_{xy}$ (m)")
+                ax.set_xlabel(r"Jarak Miring 3D dari Antena, $d_{3\mathrm{D}}$ (m)")
             if c_idx == 0:
                 ax.set_ylabel("RSSI (dBm)")
-            ax.set_xlim(0.0, 3.68)
+            ax.set_xlim(0.75, 3.88)
             ax.xaxis.set_major_locator(MultipleLocator(0.5))
             ax.xaxis.set_major_formatter(id_comma_formatter(1))
-
-            y_lo = min(float(np.min(all_y)), y_right_min) - 4.1
-            y_hi = max(float(np.max(all_y)), float(y_extrap[0])) + 1.4
-            y_span = y_hi - y_lo
-            ax.set_ylim(y_lo, y_hi)
-            ax.yaxis.set_major_locator(MultipleLocator(2 if y_span <= 16.5 else 4))
+            ax.set_ylim(y_lo_shared, y_hi_shared)
+            ax.yaxis.set_major_locator(MultipleLocator(2 if y_span_shared <= 16.5 else 4))
             ax.yaxis.set_major_formatter(id_comma_formatter(0))
 
     handles, labels = axes[1, 0].get_legend_handles_labels()
@@ -852,7 +857,7 @@ def plot_1d_ldpl_single_antenna(
         markerscale=1.05,
     )
     fig.suptitle(
-        f"Kurva Kalibrasi LDPL {PORT_NAMES[ant_port]}",
+        f"Kurva Kalibrasi 3D-LDPL {PORT_NAMES[ant_port]}",
         fontsize=11.8,
         fontweight="bold",
         y=0.988,
@@ -911,10 +916,10 @@ def plot_combination_landscape(
 
             ax.set_title(f"{title} ({mode})", fontsize=9.8, pad=7)
             if r_idx == 1:
-                ax.set_xlabel("Eksponen Path Loss Empiris, nᵢ")
+                ax.set_xlabel(r"Eksponen Path Loss Empiris 3D-LDPL, $n_i$")
             if c_idx == 0:
                 ax.set_ylabel(r"Koefisien Determinasi Sampel Mentah, $R^2_{\mathrm{smp}}$")
-            ax.set_ylim(-0.05, 1.04)
+            ax.set_ylim(-0.08, 1.04)
             ax.xaxis.set_major_formatter(id_comma_formatter(1))
             ax.yaxis.set_major_formatter(id_comma_formatter(2))
 
@@ -925,7 +930,7 @@ def plot_combination_landscape(
         Line2D([0], [0], marker="*", color="w", markerfacecolor=C_TM20_BEST, markeredgecolor=C_NAVY, ms=11.0, label="Kalibrasi Terbaik (TM20)"),
     ]
     fig.legend(handles=shared_handles, loc="upper center", bbox_to_anchor=(0.5, 0.955), ncol=4, frameon=True, facecolor="white", fontsize=8.2)
-    fig.suptitle("Sebaran Kombinasi Titik Kalibrasi LDPL", fontsize=11.6, fontweight="bold", y=0.992)
+    fig.suptitle("Sebaran Kombinasi Titik Kalibrasi 3D-LDPL", fontsize=11.6, fontweight="bold", y=0.992)
     fig.tight_layout(rect=[0, 0, 1, 0.915])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
@@ -937,7 +942,7 @@ def plot_1d_vs_freespace(
     ant_data: dict[str, tuple[int, list[float], list[np.ndarray], float]],
     selected_by_ant: dict[str, dict[str, dict]],
 ) -> None:
-    """2x3 1D LDPL (RAW top, TM20 bottom) vs Free-Space 1-Way (n=2.0) & Backscatter 2-Way (gamma=4.0) on d_xy."""
+    """2x3 canonical 3D-LDPL (RAW top, TM20 bottom) vs Free-Space 1-Way (n=2.0) & Backscatter 2-Way (gamma=4.0) on d_3D."""
     fig, axes = plt.subplots(2, 3, figsize=(15.2, 8.8))
     rng = np.random.default_rng(77)
 
@@ -949,21 +954,22 @@ def plot_1d_vs_freespace(
     for r_idx, (mode, all_tag, best_tag, c_all, c_best) in enumerate(row_specs):
         for c_idx, ant in enumerate(("A1", "A2", "A3")):
             ax = axes[r_idx, c_idx]
-            port, d_xy_all, samples_all, _dh = ant_data[ant]
+            port, d_xy_all, samples_all, delta_h = ant_data[ant]
+            d3d_all = [math.hypot(d, delta_h) for d in d_xy_all]
             sel = selected_by_ant[ant]
             idxs_b = sel[best_tag]["indices"]
-            dxy_b = [d_xy_all[i] for i in idxs_b]
+            d3d_b = [d3d_all[i] for i in idxs_b]
             smp_b = [samples_all[i] for i in idxs_b]
 
             if mode == "TM20":
-                fit_all = fit_tm20_point_ldpl(d_xy_all, samples_all)
-                fit_best = fit_tm20_point_ldpl(dxy_b, smp_b)
+                fit_all = fit_tm20_point_ldpl(d3d_all, samples_all)
+                fit_best = fit_tm20_point_ldpl(d3d_b, smp_b)
             else:
-                fit_all = fit_raw_pooled_ldpl(d_xy_all, samples_all)
-                fit_best = fit_raw_pooled_ldpl(dxy_b, smp_b)
+                fit_all = fit_raw_pooled_ldpl(d3d_all, samples_all)
+                fit_best = fit_raw_pooled_ldpl(d3d_b, smp_b)
 
             all_x = np.concatenate(
-                [np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(d_xy_all, samples_all)]
+                [np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(d3d_all, samples_all)]
             )
             all_y = np.concatenate(samples_all)
             ax.scatter(
@@ -980,7 +986,7 @@ def plot_1d_vs_freespace(
             if mode == "TM20":
                 tm_pts = [truncated_mean(arr, 0.20) for arr in samples_all]
                 ax.scatter(
-                    d_xy_all,
+                    d3d_all,
                     tm_pts,
                     s=30,
                     facecolor="#ffffff",
@@ -991,64 +997,71 @@ def plot_1d_vs_freespace(
                     zorder=7,
                 )
 
-            x_lo = np.linspace(0.15, float(d_xy_all[0]), 180)
-            x_hi = np.linspace(float(d_xy_all[0]), max(d_xy_all), 200)
-            x_right = np.linspace(max(d_xy_all), 3.50, 80) if max(d_xy_all) < 3.49 else None
-            x_full = np.linspace(0.15, 3.50, 360)
+            x_lo = np.linspace(0.85, float(d3d_all[0]), 180)
+            x_hi = np.linspace(float(d3d_all[0]), max(d3d_all), 200)
+            x_right = np.linspace(max(d3d_all), 3.75, 80) if max(d3d_all) < 3.74 else None
+            x_full = np.linspace(0.85, 3.75, 360)
 
             ax.plot(
                 x_hi,
                 fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_hi),
                 color=c_all,
                 lw=2.1,
-                label=f"Kalibrasi Penuh ({mode}, n={fmt_id(fit_all['n_exp'],2)})",
+                label=f"Kalibrasi Penuh ({mode}, n = {fmt_id(fit_all['n_exp'], 2)})",
                 zorder=5,
             )
             ax.plot(x_lo, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_lo), color=c_all, lw=1.5, ls="--", alpha=0.72, zorder=4)
             if x_right is not None:
                 ax.plot(x_right, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_right), color=c_all, lw=1.5, ls="--", alpha=0.72, zorder=4)
 
-            d_best_min, d_best_max = d_xy_all[idxs_b[0]], d_xy_all[idxs_b[-1]]
-            x_lo_b = np.linspace(0.15, d_best_min, 180)
+            d_best_min, d_best_max = d3d_all[idxs_b[0]], d3d_all[idxs_b[-1]]
+            x_lo_b = np.linspace(0.85, d_best_min, 180)
             x_hi_b = np.linspace(d_best_min, d_best_max, 180)
             ax.plot(
                 x_hi_b,
                 fit_best["rssi0"] - 10.0 * fit_best["n_exp"] * np.log10(x_hi_b),
                 color=c_best,
                 lw=2.3,
-                label=f"Kalibrasi Terbaik ({mode}, n={fmt_id(fit_best['n_exp'],2)})",
+                label=f"Kalibrasi Terbaik ({mode}, n = {fmt_id(fit_best['n_exp'], 2)})",
                 zorder=6,
             )
             ax.plot(x_lo_b, fit_best["rssi0"] - 10.0 * fit_best["n_exp"] * np.log10(x_lo_b), color=c_best, lw=1.6, ls="--", alpha=0.78, zorder=4)
-            if d_best_max < 3.49:
-                x_rb = np.linspace(d_best_max, 3.50, 120)
+            if d_best_max < 3.74:
+                x_rb = np.linspace(d_best_max, 3.75, 120)
                 ax.plot(x_rb, fit_best["rssi0"] - 10.0 * fit_best["n_exp"] * np.log10(x_rb), color=c_best, lw=1.6, ls="--", alpha=0.78, zorder=4)
 
-            # Free-space baselines anchored at (d0 = 1.00 m, RSSI0 of Kalibrasi Terbaik)
+            # Free-space baselines anchored at (d0 = 1.00 m, RSSI0 of Kalibrasi Terbaik 3D-LDPL)
             r0_anchor = fit_best["rssi0"]
             ax.plot(x_full, r0_anchor - 20.0 * np.log10(x_full), color=C_N2, lw=1.9, ls="-.", label="Ruang Bebas 1-Arah (n = 2,0)", zorder=5)
             ax.plot(x_full, r0_anchor - 40.0 * np.log10(x_full), color=C_G4, lw=1.9, ls=":", label="Backscatter 2-Arah (γ = 4,0)", zorder=5)
 
             ax.axvline(1.0, color="#64748b", lw=0.9, ls=":", alpha=0.7)
-            if mode == "TM20":
-                ax.scatter([1.0], [r0_anchor], marker="D", s=64, facecolor="none", edgecolor=c_best, linewidth=1.6, zorder=8)
-            else:
-                ax.scatter([1.0], [r0_anchor], marker="D", s=32, facecolor="white", edgecolor=c_best, linewidth=1.4, zorder=8)
+            ax.scatter(
+                [1.0],
+                [r0_anchor],
+                marker="D",
+                s=52,
+                facecolor="white",
+                edgecolor=c_best,
+                linewidth=1.5,
+                label=r"Titik Referensi $d_0 = 1{,}00$ m",
+                zorder=8,
+            )
 
-            ax.set_xlim(0.0, 3.68)
+            ax.set_xlim(0.75, 3.88)
             ax.xaxis.set_major_locator(MultipleLocator(0.5))
             ax.xaxis.set_major_formatter(id_comma_formatter(1))
             ax.set_title(f"{PORT_NAMES[port]} ({mode})", fontsize=9.8, pad=6)
             if r_idx == 1:
-                ax.set_xlabel("Jarak dari Dasar Stand Antena, $d_{xy}$ (m)")
+                ax.set_xlabel(r"Jarak Miring 3D dari Antena, $d_{3\mathrm{D}}$ (m)")
             if c_idx == 0:
                 ax.set_ylabel("RSSI (dBm)")
-            ax.set_ylim(-96.0, -56.0)
+            ax.set_ylim(-96.0, -60.0)
             ax.yaxis.set_major_locator(MultipleLocator(4.0))
             ax.yaxis.set_major_formatter(id_comma_formatter(0))
-            ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=6.95)
+            ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=6.7)
 
-    fig.suptitle("Kurva LDPL Empiris dan Model Ruang Bebas", fontsize=11.8, fontweight="bold", y=0.986)
+    fig.suptitle("Kurva 3D-LDPL Empiris dan Model Ruang Bebas", fontsize=11.8, fontweight="bold", y=0.986)
     fig.tight_layout(rect=[0, 0, 1, 0.955])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
@@ -1060,32 +1073,32 @@ def plot_1d_raw_vs_tm20_comparison(
     ant_data: dict[str, tuple[int, list[float], list[np.ndarray], float]],
     selected_by_ant: dict[str, dict[str, dict]],
 ) -> None:
-    """3-panel 1D LDPL curve comparison: RAW_POOLED_OLS vs TM20_POINT_OLS (Kalibrasi Penuh & Terbaik)."""
+    """3-panel 3D-LDPL curve comparison: RAW_POOLED_OLS vs TM20_POINT_OLS (Kalibrasi Penuh & Terbaik) on d_3D."""
     fig, axes = plt.subplots(1, 3, figsize=(15.4, 5.45))
     rng = np.random.default_rng(108)
 
     for ax, ant in zip(axes, ("A1", "A2", "A3")):
-        port, d_xy_all, samples_all, _dh = ant_data[ant]
+        port, d_xy_all, samples_all, delta_h = ant_data[ant]
+        d3d_all = [math.hypot(d, delta_h) for d in d_xy_all]
         sel = selected_by_ant[ant]
 
-        fit_all_raw = fit_raw_pooled_ldpl(d_xy_all, samples_all)
-        fit_all_tm = fit_tm20_point_ldpl(d_xy_all, samples_all)
+        fit_all_raw = fit_raw_pooled_ldpl(d3d_all, samples_all)
+        fit_all_tm = fit_tm20_point_ldpl(d3d_all, samples_all)
 
         idx_best_raw = sel["BEST_COMB_K4"]["indices"]
-        fit_best_raw = fit_raw_pooled_ldpl([d_xy_all[i] for i in idx_best_raw], [samples_all[i] for i in idx_best_raw])
+        fit_best_raw = fit_raw_pooled_ldpl([d3d_all[i] for i in idx_best_raw], [samples_all[i] for i in idx_best_raw])
 
         idx_best_tm = sel["BEST_COMB_K4_TM20"]["indices"]
-        fit_best_tm = fit_tm20_point_ldpl([d_xy_all[i] for i in idx_best_tm], [samples_all[i] for i in idx_best_tm])
+        fit_best_tm = fit_tm20_point_ldpl([d3d_all[i] for i in idx_best_tm], [samples_all[i] for i in idx_best_tm])
 
-        # Raw scatter cloud + per-distance TM20 markers
-        all_x = np.concatenate([np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(d_xy_all, samples_all)])
+        all_x = np.concatenate([np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(d3d_all, samples_all)])
         all_y = np.concatenate(samples_all)
         ax.scatter(all_x, all_y, s=8, alpha=0.14, color="#2563eb", edgecolors="none", rasterized=True, label="Sampel Mentah", zorder=2)
 
         tm_pts = [truncated_mean(arr, 0.20) for arr in samples_all]
-        ax.scatter(d_xy_all, tm_pts, s=38, facecolor="#ffffff", edgecolor=C_NAVY, linewidth=1.3, marker="o", label="Titik TM20 (α = 0,20)", zorder=7)
+        ax.scatter(d3d_all, tm_pts, s=38, facecolor="#ffffff", edgecolor=C_NAVY, linewidth=1.3, marker="o", label="Titik TM20 (α = 0,20)", zorder=7)
 
-        x_full = np.linspace(0.15, 3.50, 360)
+        x_full = np.linspace(0.85, 3.75, 360)
         curves = [
             (fit_all_raw, C_ALL, "-", 1.85, "Kalibrasi Penuh (RAW)", 4),
             (fit_all_tm, C_TM20_ALL, "--", 2.00, "Kalibrasi Penuh (TM20)", 5),
@@ -1100,6 +1113,16 @@ def plot_1d_raw_vs_tm20_comparison(
             ax.plot(x_full, yc, color=col, ls=ls, lw=lw, label=clbl, zorder=zord)
 
         ax.axvline(1.0, color="#64748b", ls=":", lw=0.9, alpha=0.7, zorder=1)
+        ax.scatter(
+            [1.0],
+            [fit_best_raw["rssi0"]],
+            marker="D",
+            s=48,
+            facecolor="none",
+            edgecolor=C_BEST,
+            linewidth=1.5,
+            zorder=8,
+        )
 
         rec_ar = sel["ALL_RAW"]
         rec_at = sel["ALL_TM20"]
@@ -1114,14 +1137,14 @@ def plot_1d_raw_vs_tm20_comparison(
         info_txt = (
             rf"Penuh ($d_{{3\mathrm{{D}}}}$): RAW $n = {n_ar}$  |  TM20 $n = {n_at}$"
             "\n"
-            rf"Terbaik ($d_{{3\mathrm{{D}}}}$): RAW $n = {n_br}$ ($R^2 = {r2_br}$)  |  TM20 $n = {n_bt}$ ($R^2 = {r2_bt}$)"
+            rf"Terbaik ($d_{{3\mathrm{{D}}}}$): RAW $n = {n_br}$ ($R^2_{{\mathrm{{smp}}}} = {r2_br}$)  |  TM20 $n = {n_bt}$ ($R^2_{{\mathrm{{smp}}}} = {r2_bt}$)"
         )
         ax.text(
             0.03,
             0.032,
             info_txt,
             transform=ax.transAxes,
-            fontsize=6.7,
+            fontsize=6.55,
             linespacing=1.40,
             va="bottom",
             ha="left",
@@ -1130,7 +1153,7 @@ def plot_1d_raw_vs_tm20_comparison(
             zorder=8,
         )
 
-        ax.set_xlim(0.0, 3.68)
+        ax.set_xlim(0.75, 3.88)
         ax.xaxis.set_major_locator(MultipleLocator(0.5))
         ax.xaxis.set_major_formatter(id_comma_formatter(1))
         y_lo = min(float(np.min(all_y)), y_c_min) - 4.0
@@ -1139,7 +1162,7 @@ def plot_1d_raw_vs_tm20_comparison(
         ax.yaxis.set_major_locator(MultipleLocator(2 if (y_hi - y_lo) <= 16.5 else 4))
         ax.yaxis.set_major_formatter(id_comma_formatter(0))
         ax.set_title(f"{PORT_NAMES[port]}", fontsize=9.8, pad=6)
-        ax.set_xlabel("Jarak dari Dasar Stand Antena, $d_{xy}$ (m)")
+        ax.set_xlabel(r"Jarak Miring 3D dari Antena, $d_{3\mathrm{D}}$ (m)")
         ax.set_ylabel("RSSI (dBm)")
 
     handles, labels = axes[0].get_legend_handles_labels()
@@ -1155,7 +1178,7 @@ def plot_1d_raw_vs_tm20_comparison(
         fontsize=7.9,
         markerscale=1.15,
     )
-    fig.suptitle("Perbandingan Kalibrasi LDPL Tanpa dan Dengan Pre-Processing TM20", fontsize=11.6, fontweight="bold", y=0.990)
+    fig.suptitle("Perbandingan Kalibrasi 3D-LDPL Tanpa dan Dengan Prapemrosesan TM20", fontsize=11.6, fontweight="bold", y=0.990)
     fig.tight_layout(rect=[0, 0, 1, 0.855])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
@@ -1216,11 +1239,11 @@ def plot_2d_summary_vector_maps(
 ) -> None:
     """2x3 aggregate vector map comparing all 12 variations (6 models x TM20 & RAW_MEAN)."""
     panels = [
-        ("ALL_RAW", "Kalibrasi Penuh (Tanpa Pre-Proc RAW)", C_ALL),
-        (featured_key, "Kalibrasi Terbaik (Tanpa Pre-Proc RAW)", C_BEST),
+        ("ALL_RAW", "Kalibrasi Penuh (RAW)", C_ALL),
+        (featured_key, "Kalibrasi Terbaik (RAW)", C_BEST),
         ("FS_N2_PER_ANT", "Ruang Bebas 1-Arah (n = 2,0)", C_N2),
-        ("ALL_TM20", "Kalibrasi Penuh (Pre-Proc TM20)", C_TM20_ALL),
-        ("BEST_COMB_K4_TM20", "Kalibrasi Terbaik (Pre-Proc TM20)", C_TM20_BEST),
+        ("ALL_TM20", "Kalibrasi Penuh (TM20)", C_TM20_ALL),
+        ("BEST_COMB_K4_TM20", "Kalibrasi Terbaik (TM20)", C_TM20_BEST),
         ("FS_G4_PER_ANT", "Backscatter 2-Arah (γ = 4,0)", C_G4),
     ]
     xlo, xhi = 0.25, 4.15
@@ -1303,10 +1326,10 @@ def plot_2d_summary_vector_maps(
 
         offmap_line = ""
         if n_offmap_tm > 0 or n_offmap_rw > 0:
-            offmap_line = f"\nPanah putus: {n_offmap_tm}/9 (TM20) & {n_offmap_rw}/9 (RAW_MEAN) di luar peta"
+            offmap_line = f"\nPanah putus: {n_offmap_tm}/9 (TM20) dan {n_offmap_rw}/9 (Rata-Rata Mentah) di luar peta"
         badge = (
-            f"TM20: MAE {fmt_id(res_tm['mae_m'], 3)} | RMSE {fmt_id(res_tm['rmse_m'], 3)} m | Clamp {res_tm['clamp_count']}/27\n"
-            f"RAW_MEAN: MAE {fmt_id(res_rw['mae_m'], 3)} | RMSE {fmt_id(res_rw['rmse_m'], 3)} m | Clamp {res_rw['clamp_count']}/27"
+            f"TM20: MAE {fmt_id(res_tm['mae_m'], 3)} m | RMSE {fmt_id(res_tm['rmse_m'], 3)} m | Clamp {res_tm['clamp_count']}/27\n"
+            f"Rata-Rata Mentah: MAE {fmt_id(res_rw['mae_m'], 3)} m | RMSE {fmt_id(res_rw['rmse_m'], 3)} m | Clamp {res_rw['clamp_count']}/27"
             f"{offmap_line}"
         )
         ax.text(
@@ -1316,7 +1339,7 @@ def plot_2d_summary_vector_maps(
             transform=ax.transAxes,
             ha="right",
             va="bottom",
-            fontsize=6.4,
+            fontsize=5.85,
             linespacing=1.32,
             fontweight="bold",
             color=C_NAVY,
@@ -1328,11 +1351,11 @@ def plot_2d_summary_vector_maps(
     handles = [
         Line2D([0], [0], marker="*", color="w", markerfacecolor="#f59e0b", markeredgecolor=C_NAVY, ms=10, label="Koordinat Aktual (U01–U09)"),
         Line2D([0], [0], marker="o", color="w", markerfacecolor=C_SLATE, markeredgecolor=C_NAVY, ms=7, label="Estimasi TM20"),
-        Line2D([0], [0], marker="D", color="w", markerfacecolor="white", markeredgecolor=C_NAVY, ms=5.5, label="Estimasi RAW_MEAN"),
+        Line2D([0], [0], marker="D", color="w", markerfacecolor="white", markeredgecolor=C_NAVY, ms=5.5, label="Estimasi Rata-Rata Mentah"),
         Line2D([0], [0], color=C_SLATE, lw=1.5, ls="--", label="Batas Segitiga Antena"),
     ]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.962), ncol=4, frameon=True, facecolor="white")
-    fig.suptitle("Peta Vektor Galat Lokalisasi 2D: 12 Variasi Model Kalibrasi & Ruang Bebas", fontsize=12.2, fontweight="bold", y=0.992)
+    fig.suptitle("Peta Vektor Galat Lokalisasi 2D: 12 Variasi Model Kalibrasi dan Ruang Bebas", fontsize=12.2, fontweight="bold", y=0.992)
     fig.tight_layout(rect=[0, 0, 1, 0.932])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
@@ -1355,8 +1378,8 @@ def plot_2d_error_per_point(
         ("BEST_COMB_K4_TM20", "Terbaik (TM20)", C_TM20_BEST),
         ("ALL_RAW", "Penuh (RAW)", C_ALL),
         ("ALL_TM20", "Penuh (TM20)", C_TM20_ALL),
-        ("FS_N2_PER_ANT", "1-Arah (n=2,0)", C_N2),
-        ("FS_G4_PER_ANT", "Backscatter (γ=4,0)", C_G4),
+        ("FS_N2_PER_ANT", "1-Arah (n = 2,0)", C_N2),
+        ("FS_G4_PER_ANT", "Backscatter (γ = 4,0)", C_G4),
     ]
     pair_step = 0.144
     w_half = 0.065
@@ -1392,25 +1415,25 @@ def plot_2d_error_per_point(
         )
         for bx_t, bx_r, et, er in zip(x_tm, x_rw, errs_tm, errs_rw):
             if et > y_cap:
-                ax1.text(bx_t, y_cap + 0.06, fmt_id(et, 1), ha="center", va="bottom", fontsize=6.0, fontweight="bold", color=col, rotation=90)
+                ax1.text(bx_t, y_cap + 0.08, fmt_id(et, 1), ha="center", va="bottom", fontsize=5.6, fontweight="bold", color=col, rotation=90)
             if er > y_cap:
-                ax1.text(bx_r, y_cap + 0.06, fmt_id(er, 1), ha="center", va="bottom", fontsize=6.0, color=col, rotation=90)
+                ax1.text(bx_r, y_cap + 0.08, fmt_id(er, 1), ha="center", va="bottom", fontsize=5.6, color=col, rotation=90)
 
     ax1.axhline(1.0, color="#0f172a", lw=1.1, ls="--", zorder=4)
     legend_handles = [
         mpatches.Patch(facecolor=col, edgecolor=C_NAVY, alpha=0.90, label=mlbl)
         for _mk, mlbl, col in models
     ] + [
-        mpatches.Patch(facecolor=C_SLATE, edgecolor=C_NAVY, alpha=0.90, label="Solid: TM20 (α=0,20)"),
-        mpatches.Patch(facecolor=C_SLATE, edgecolor=C_NAVY, alpha=0.38, hatch="///", label="Arsir: RAW_MEAN"),
+        mpatches.Patch(facecolor=C_SLATE, edgecolor=C_NAVY, alpha=0.90, label="Solid: TM20 (α = 0,20)"),
+        mpatches.Patch(facecolor=C_SLATE, edgecolor=C_NAVY, alpha=0.38, hatch="///", label="Arsir: Rata-Rata Mentah"),
         Line2D([0], [0], color="#0f172a", lw=1.1, ls="--", label="Target 1,00 m"),
     ]
     ax1.set_xticks(x)
     ax1.set_xticklabels(names, fontweight="bold")
     ax1.set_ylim(0.0, 4.75)
     ax1.yaxis.set_major_formatter(id_comma_formatter(1))
-    ax1.set_ylabel("Galat Euklidean 2D, eₖ (m) [dipotong di 3,2 m]")
-    ax1.set_title("Galat Euklidean per Titik Uji (12 Variasi: TM20 vs. RAW_MEAN)", fontsize=11.4, fontweight="bold", pad=10)
+    ax1.set_ylabel(r"Galat Euclidean 2D, $e_k$ (m) [dipotong di 3,2 m]")
+    ax1.set_title("Galat Euclidean per Titik Uji (12 Variasi: TM20 vs. Rata-Rata Mentah)", fontsize=11.4, fontweight="bold", pad=10)
     ax1.legend(handles=legend_handles, loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=7.5, ncol=5)
 
     fig.tight_layout()
@@ -1433,8 +1456,8 @@ def plot_2d_zone_comparison(
     stable_models = [
         (featured_key, "Terbaik (RAW)", C_BEST),
         ("BEST_COMB_K4_TM20", "Terbaik (TM20)", C_TM20_BEST),
-        ("FS_N2_PER_ANT", "1-Arah (n=2,0)", C_N2),
-        ("FS_G4_PER_ANT", "Backscatter (γ=4,0)", C_G4),
+        ("FS_N2_PER_ANT", "1-Arah (n = 2,0)", C_N2),
+        ("FS_G4_PER_ANT", "Backscatter (γ = 4,0)", C_G4),
     ]
     w2 = 0.18
     step2 = 0.20
@@ -1455,15 +1478,15 @@ def plot_2d_zone_comparison(
                 color=C_NAVY,
             )
 
-    ax2.axhline(1.0, color="#0f172a", lw=1.1, ls="--", zorder=4)
+    ax2.axhline(1.0, color="#0f172a", lw=1.1, ls="--", label="Target 1,00 m", zorder=4)
     ax2.set_xticks(zone_x)
     ax2.set_xticklabels(zone_lbls, fontsize=8.8, fontweight="bold")
-    ax2.set_ylim(0.0, 2.08)
+    ax2.set_ylim(0.0, 2.15)
     ax2.yaxis.set_major_locator(MultipleLocator(0.5))
     ax2.yaxis.set_major_formatter(id_comma_formatter(1))
     ax2.set_ylabel("Rata-Rata Galat Zona, MAE (m)")
     ax2.set_title("Rata-Rata Galat per Zona Segitiga (TM20)", fontsize=11.4, fontweight="bold", pad=10)
-    ax2.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.8, ncol=2)
+    ax2.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.6, ncol=2)
 
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1483,8 +1506,8 @@ def plot_2d_terkini_12_variations(
         ("ALL_TM20", "Penuh\n(TM20)", C_TM20_ALL),
         (featured_key, "Terbaik\n(RAW)", C_BEST),
         ("BEST_COMB_K4_TM20", "Terbaik\n(TM20)", C_TM20_BEST),
-        ("FS_N2_PER_ANT", "1-Arah\n(n=2,0)", C_N2),
-        ("FS_G4_PER_ANT", "Backscatter\n(γ=4,0)", C_G4),
+        ("FS_N2_PER_ANT", "1-Arah\n(n = 2,0)", C_N2),
+        ("FS_G4_PER_ANT", "Backscatter\n(γ = 4,0)", C_G4),
     ]
     x6 = np.arange(len(model_order))
     w6 = 0.34
@@ -1501,8 +1524,8 @@ def plot_2d_terkini_12_variations(
         ax_terk.text(bx_rw, t_rw + 1.2, f"{fmt_id(t_rw, 1)}%", ha="center", va="bottom", fontsize=7.2, color=C_SLATE, rotation=35)
 
     inf_handles = [
-        mpatches.Patch(facecolor=C_SLATE, edgecolor=C_NAVY, alpha=0.90, label="Inferensi TM20 (α=0,20)"),
-        mpatches.Patch(facecolor=C_SLATE, edgecolor=C_NAVY, alpha=0.38, hatch="///", label="Inferensi RAW_MEAN (tanpa filter)"),
+        mpatches.Patch(facecolor=C_SLATE, edgecolor=C_NAVY, alpha=0.90, label="Inferensi TM20 (α = 0,20)"),
+        mpatches.Patch(facecolor=C_SLATE, edgecolor=C_NAVY, alpha=0.38, hatch="///", label="Inferensi Rata-Rata Mentah (tanpa filter)"),
     ]
     ax_terk.set_xticks(x6)
     ax_terk.set_xticklabels([m[1] for m in model_order], fontsize=8.6, fontweight="bold")
@@ -1510,7 +1533,7 @@ def plot_2d_terkini_12_variations(
     ax_terk.yaxis.set_major_locator(MultipleLocator(15.0))
     ax_terk.yaxis.set_major_formatter(id_comma_formatter(0))
     ax_terk.set_ylabel("Ketersediaan Status TERKINI (%)")
-    ax_terk.set_title("Status TERKINI 12 Variasi (Window 2,5 dtk)", fontsize=11.4, fontweight="bold", pad=10)
+    ax_terk.set_title("Status TERKINI 12 Variasi (Jendela 2,5 s)", fontsize=11.4, fontweight="bold", pad=10)
     ax_terk.legend(handles=inf_handles, loc="upper right", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.0)
 
     fig.tight_layout()
@@ -1536,8 +1559,8 @@ def plot_2d_precision_per_point_best(
     sxy_rw = [rw["points"][n]["sxy_m"] for n in names]
 
     w = 0.34
-    b1 = ax1.bar(x - w / 2 - 0.015, sxy_tm, width=w, color=C_BEST, edgecolor=C_NAVY, linewidth=0.5, label=f"TM20 (α=0,20; rata-rata {fmt_id(tm['mean_sxy_m'],3)} m)", zorder=3)
-    b2 = ax1.bar(x + w / 2 + 0.015, sxy_rw, width=w, color="#94a3b8", edgecolor=C_NAVY, linewidth=0.5, label=f"RAW_MEAN (tanpa filter; rata-rata {fmt_id(rw['mean_sxy_m'],3)} m)", zorder=3)
+    b1 = ax1.bar(x - w / 2 - 0.015, sxy_tm, width=w, color=C_BEST, edgecolor=C_NAVY, linewidth=0.5, label=f"TM20 (α = 0,20; rata-rata {fmt_id(tm['mean_sxy_m'],3)} m)", zorder=3)
+    b2 = ax1.bar(x + w / 2 + 0.015, sxy_rw, width=w, color="#94a3b8", edgecolor=C_NAVY, linewidth=0.5, label=f"Rata-Rata Mentah (tanpa filter; rata-rata {fmt_id(rw['mean_sxy_m'],3)} m)", zorder=3)
     for bar, v in zip(b1, sxy_tm):
         if not math.isnan(v):
             ax1.text(bar.get_x() + bar.get_width() / 2 - 0.02, v + 0.009, fmt_id(v, 2), ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=C_BEST)
@@ -1550,8 +1573,8 @@ def plot_2d_precision_per_point_best(
     ax1.set_xticks(x)
     ax1.set_xticklabels(names, fontsize=9.2, fontweight="bold")
     ax1.yaxis.set_major_formatter(id_comma_formatter(2))
-    ax1.set_ylabel("Simpangan Baku Presisi 2D, s_xy (m)")
-    ax1.set_title("Presisi Pengulangan per Titik Uji (BEST_RAW)", fontsize=11.4, fontweight="bold", pad=10)
+    ax1.set_ylabel(r"Simpangan Baku Presisi 2D, $s_{xy}$ (m)")
+    ax1.set_title("Presisi Pengulangan per Titik Uji (Kalibrasi Terbaik RAW)", fontsize=11.4, fontweight="bold", pad=10)
     ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.2)
 
     fig.tight_layout()
@@ -1576,22 +1599,39 @@ def plot_2d_status_distribution_best(
     p_insuff = [tm["points"][n]["insufficient_pct"] for n in names]
 
     ax2.bar(x, p_terkini, width=0.58, color=C_BEST, edgecolor=C_NAVY, linewidth=0.5, label=f"TERKINI ({fmt_id(tm['terkini_pct'],1)}%)", zorder=3)
-    ax2.bar(x, p_anom, bottom=p_terkini, width=0.58, color="#f59e0b", edgecolor=C_NAVY, linewidth=0.5, label=f"TERTAHAN (ANOMALOUS: {fmt_id(tm['anomalous_pct'],1)}%)", zorder=3)
+    ax2.bar(x, p_anom, bottom=p_terkini, width=0.58, color="#f59e0b", edgecolor=C_NAVY, linewidth=0.5, label=f"TERTAHAN: Anomali ({fmt_id(tm['anomalous_pct'],1)}%)", zorder=3)
     b_ins = [a + b for a, b in zip(p_terkini, p_anom)]
-    ax2.bar(x, p_insuff, bottom=b_ins, width=0.58, color=C_ALL, edgecolor=C_NAVY, linewidth=0.5, label=f"TERTAHAN (INSUFFICIENT: {fmt_id(tm['insufficient_pct'],1)}%)", zorder=3)
+    ax2.bar(x, p_insuff, bottom=b_ins, width=0.58, color=C_ALL, edgecolor=C_NAVY, linewidth=0.5, label=f"TERTAHAN: Kurang Sampel ({fmt_id(tm['insufficient_pct'],1)}%)", zorder=3)
 
-    for xi, pt in zip(x, p_terkini):
+    for xi, pt, pa, pi in zip(x, p_terkini, p_anom, p_insuff):
         if pt >= 12.0:
             ax2.text(xi, pt / 2.0, f"{fmt_id(pt,0)}%", ha="center", va="center", fontsize=8.0, fontweight="bold", color="white", zorder=5)
+        elif pt >= 1.0:
+            ax2.text(
+                xi,
+                pt + 2.6,
+                f"{fmt_id(pt,0)}%",
+                ha="center",
+                va="bottom",
+                fontsize=7.2,
+                fontweight="bold",
+                color=C_NAVY,
+                bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor=C_BEST, linewidth=0.8),
+                zorder=6,
+            )
+        if pa >= 15.0:
+            ax2.text(xi, pt + pa / 2.0, f"{fmt_id(pa,0)}%", ha="center", va="center", fontsize=7.6, fontweight="bold", color=C_NAVY, zorder=5)
+        if pi >= 15.0:
+            ax2.text(xi, pt + pa + pi / 2.0, f"{fmt_id(pi,0)}%", ha="center", va="center", fontsize=7.6, fontweight="bold", color="white", zorder=5)
 
     ax2.set_ylim(0.0, 114.0)
     ax2.set_xticks(x)
     ax2.set_xticklabels(names, fontsize=9.2, fontweight="bold")
     ax2.yaxis.set_major_locator(MultipleLocator(20.0))
     ax2.yaxis.set_major_formatter(id_comma_formatter(0))
-    ax2.set_ylabel("Proporsi Window Pengamatan (%)")
-    ax2.set_title("Distribusi Status Lokalisasi per Titik (BEST_RAW TM20)", fontsize=11.4, fontweight="bold", pad=10)
-    ax2.legend(loc="upper center", frameon=True, facecolor="white", framealpha=0.95, fontsize=7.8, ncol=3)
+    ax2.set_ylabel("Proporsi Jendela Pengamatan (%)")
+    ax2.set_title("Distribusi Status Lokalisasi per Titik (Kalibrasi Terbaik RAW + TM20)", fontsize=11.4, fontweight="bold", pad=10)
+    ax2.legend(loc="upper center", frameon=True, facecolor="white", framealpha=0.95, fontsize=7.6, ncol=3)
 
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1874,7 +1914,7 @@ def compute_all() -> dict:
         for inf_agg in ("TM20", "RAW_MEAN"):
             for win_s in (2.5, 3.0):
                 pts_sw: dict[str, dict] = {}
-                tot_w = tot_ok = tot_ins = tot_ano = 0
+                tot_w = tot_ok = tot_ins = tot_ano = tot_oob = 0
                 sxy_valid: list[float] = []
                 w_errs_all: list[float] = []
 
@@ -1884,7 +1924,7 @@ def compute_all() -> dict:
                     xs_ok: list[float] = []
                     ys_ok: list[float] = []
                     es_ok: list[float] = []
-                    n_ins = n_ano = 0
+                    n_ins = n_ano = n_oob = 0
 
                     for wi in range(n_wins):
                         t_lo = wi * win_s
@@ -1902,6 +1942,9 @@ def compute_all() -> dict:
                             continue
                         dxy_l = [invert_3d_ldpl(p_vals[p], params[p][0], params[p][1], DH_DAY2)[0] for p in (1, 2, 3)]
                         xh, yh = solve_2d_lls(dxy_l)
+                        if not (BAY_XMIN <= xh <= BAY_XMAX and BAY_YMIN <= yh <= BAY_YMAX):
+                            n_oob += 1
+                            continue
                         if geom_residual_2d(xh, yh, dxy_l) > EPS_MAX:
                             n_ano += 1
                             continue
@@ -1914,6 +1957,7 @@ def compute_all() -> dict:
                     tot_ok += n_ok
                     tot_ins += n_ins
                     tot_ano += n_ano
+                    tot_oob += n_oob
 
                     if n_ok >= 2:
                         sx = float(np.std(xs_ok, ddof=1))
@@ -1931,9 +1975,12 @@ def compute_all() -> dict:
                         "n_terkini": n_ok,
                         "n_insuff": n_ins,
                         "n_anom": n_ano,
+                        "n_oob": n_oob,
                         "terkini_pct": 100.0 * n_ok / n_wins if n_wins else 0.0,
                         "insufficient_pct": 100.0 * n_ins / n_wins if n_wins else 0.0,
                         "anomalous_pct": 100.0 * n_ano / n_wins if n_wins else 0.0,
+                        "out_of_bounds_pct": 100.0 * n_oob / n_wins if n_wins else 0.0,
+                        "anom_or_oob_pct": 100.0 * (n_ano + n_oob) / n_wins if n_wins else 0.0,
                         "sx_m": sx,
                         "sy_m": sy,
                         "sxy_m": sxy,
@@ -1948,6 +1995,9 @@ def compute_all() -> dict:
                     "terkini_pct": 100.0 * tot_ok / tot_w if tot_w else 0.0,
                     "insufficient_pct": 100.0 * tot_ins / tot_w if tot_w else 0.0,
                     "anomalous_pct": 100.0 * tot_ano / tot_w if tot_w else 0.0,
+                    "out_of_bounds_pct": 100.0 * tot_oob / tot_w if tot_w else 0.0,
+                    "anom_or_oob_pct": 100.0 * (tot_ano + tot_oob) / tot_w if tot_w else 0.0,
+                    "valid_sxy_points": len(sxy_valid),
                     "mean_sxy_m": mean_sxy,
                     "win_mae_m": mean_mae_w,
                 }
@@ -1962,6 +2012,8 @@ def compute_all() -> dict:
                     "terkini_pct": f"{agg_d['terkini_pct']:.2f}",
                     "insufficient_pct": f"{agg_d['insufficient_pct']:.2f}",
                     "anomalous_pct": f"{agg_d['anomalous_pct']:.2f}",
+                    "out_of_bounds_pct": f"{agg_d['out_of_bounds_pct']:.2f}",
+                    "valid_sxy_points": f"{len(sxy_valid)}/9",
                     "mean_sxy_m": "" if math.isnan(mean_sxy) else f"{mean_sxy:.4f}",
                     "win_mae_m": "" if math.isnan(mean_mae_w) else f"{mean_mae_w:.4f}",
                 }
@@ -2064,7 +2116,7 @@ def generate_all_charts(ctx: dict) -> list[Path]:
         A3_DAY2_WINDOWS,
         "2026-12-07 13:32:30",
         "2026-12-07 14:13:30",
-        extra_annotation=("2026-12-07 13:39:30", "2026-12-07 14:04:45", "Gangguan Forklift & Jeda Daya\n(Dieksklusi)"),
+        extra_annotation=("2026-12-07 13:39:30", "2026-12-07 14:04:45", "Gangguan Forklift dan Jeda Daya\n(Dieksklusi)"),
     )
     created.append(p)
 
@@ -2144,70 +2196,280 @@ def verify_persisted_csvs(ctx: dict) -> None:
     print(f"CSV VERIFICATION PASSED: 5 CSVs verified ({len(ctx['csv02_rows'])} 1D combinations, {len(ctx['csv04_rows'])} 2D settled rows).")
 
 
+def _parse_md_tables(md_path: Path) -> list[list[list[str]]]:
+    tables: list[list[list[str]]] = []
+    cur: list[list[str]] = []
+    for line in md_path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("|") and stripped.endswith("|"):
+            cur.append([c.strip() for c in stripped.strip("|").split("|")])
+        elif cur:
+            tables.append(cur)
+            cur = []
+    if cur:
+        tables.append(cur)
+    cleaned: list[list[list[str]]] = []
+    for tbl in tables:
+        cleaned.append([r for r in tbl if not all(re.fullmatch(r":?-+:?", c) for c in r)])
+    return cleaned
+
+
+def _clean_md_cell(s: str) -> str:
+    return s.replace("**", "").replace("*", "").replace("`", "").strip()
+
+
 def audit_markdown_reports(ctx: dict) -> None:
-    """Verify key numeric figures in README.md and reports/01..04 match CSVs verbatim."""
+    """Full cell-by-cell & prose-hygiene audit across README.md, AGENTS.md, and reports/01..04."""
     mismatches: list[str] = []
 
     def expect_substr(md_path: Path, token: str, desc: str) -> None:
         if not md_path.exists():
             mismatches.append(f"Missing report: {md_path.name}")
             return
-        text = md_path.read_text(encoding="utf-8")
-        if token not in text:
+        if token not in md_path.read_text(encoding="utf-8"):
             mismatches.append(f"{md_path.name} missing {desc}: expected `{token}`")
 
+    # 1. Hygiene scan across every Markdown file in field-documentation/thesis/
+    md_files = [THESIS_FD_ROOT / "AGENTS.md", THESIS_FD_ROOT / "README.md"] + sorted(REPORTS_DIR.glob("*.md"))
+    banned_tokens = [
+        ("—", "em-dash"),
+        ("pandu gelombang", "banned calque"),
+        ("selubung cembung", "banned calque"),
+        ("melandaikan", "banned verb"),
+        ("peluruhan", "banned noun"),
+        ("di mana", "banned relative conjunction"),
+        ("dimana", "banned relative conjunction"),
+        ("bengkel", "banned term (use area kerja / area Pre-Machining)"),
+        ("LDPL Terbaik", "banned label (use Kalibrasi Terbaik)"),
+        ("Euklidean", "banned spelling (use Euclidean)"),
+        ("et al.", "non-ITK citation style (use dkk.)"),
+        ("06-pak-adi-raw-ldpl-lls-verification.md", "unlinked internal filename"),
+    ]
+    nested_italic_re = re.compile(r"(?<!\*)\*\([^*\n]*\*(?!\*)[^*\n]*\*(?!\*)")
+    for mdp in md_files:
+        if not mdp.exists():
+            mismatches.append(f"Missing markdown file: {mdp.name}")
+            continue
+        txt = mdp.read_text(encoding="utf-8")
+        for tok, reason in banned_tokens:
+            if tok in txt:
+                mismatches.append(f"{mdp.name} contains `{tok}` ({reason})")
+        if nested_italic_re.search(txt):
+            mismatches.append(f"{mdp.name} contains broken nested italics `*(...*...*`")
+
+    # 2. Report 01 cell-by-cell audit (23 calibration windows) & narrative totals
     r01 = REPORTS_DIR / "01-calibration-rssi-timelines.md"
+    for lbl, rows_src, port, t0_s, t1_s in [
+        ("Cal A1 total", ctx["rows_d1"], 1, "2026-12-04 14:04:00", "2026-12-04 14:44:00"),
+        ("Cal A2 total", ctx["rows_d1"], 2, "2026-12-04 16:18:30", "2026-12-04 16:42:30"),
+        ("Cal A3 total", ctx["rows_d2"], 3, "2026-12-07 13:32:30", "2026-12-07 14:13:30"),
+    ]:
+        cnt_tot = sum(1 for r in rows_src if int(r["antenna_port"]) == port and t0_s <= r["received_at_wita"][:19] <= t1_s)
+        expect_substr(r01, fmt_int_id(cnt_tot), lbl)
     for ant in ("A1", "A2", "A3"):
-        n_tot = ctx["selected_by_ant"][ant]["ALL_RAW"]["n_samples_raw"]
-        expect_substr(r01, fmt_int_id(n_tot), f"{ant} clean calibration sample total")
+        expect_substr(r01, fmt_int_id(ctx["selected_by_ant"][ant]["ALL_RAW"]["n_samples_raw"]), f"{ant} clean sum")
 
+    t01 = _parse_md_tables(r01)
+    r01_rows = t01[0][1:] + t01[1][1:] + t01[2][1:]
+    if len(r01_rows) != len(ctx["csv01_rows"]):
+        mismatches.append(f"{r01.name} row count {len(r01_rows)} != {len(ctx['csv01_rows'])}")
+    else:
+        for idx, (mdr, csvr) in enumerate(zip(r01_rows, ctx["csv01_rows"])):
+            _p, d_list, s_list, _dh = ctx["ant_data"][csvr["antenna"]]
+            s_arr = s_list[d_list.index(float(csvr["d_xy_m"]))]
+            got = [_clean_md_cell(x) for x in mdr]
+            exp = [
+                fmt_id(float(csvr["d_xy_m"]), 2),
+                fmt_id(float(csvr["d_3d_m"]), 4),
+                f"{csvr['window_start_wita'][11:]}–{csvr['window_end_wita'][11:]}",
+                csvr["dwell_sec"],
+                fmt_int_id(int(csvr["n_samples"])),
+                fmt_id(len(s_arr) / float(csvr["dwell_sec"]), 2),
+                fmt_id(float(np.mean(s_arr)), 2),
+                fmt_id(float(np.std(s_arr, ddof=1)), 2),
+                f"[{fmt_id(float(np.min(s_arr)), 2)}; {fmt_id(float(np.max(s_arr)), 2)}]",
+                fmt_id(truncated_mean(s_arr, 0.20), 2),
+            ]
+            if got != exp:
+                mismatches.append(f"{r01.name} row {idx} mismatch: got {got} != exp {exp}")
+
+    # 3. Report 02 cell-by-cell audit (Table 1: 12 rows; Table 2: 6 paired rows) & narrative values
     r02 = REPORTS_DIR / "02-ldpl-calibration-and-subset-search.md"
-    for ant in ("A1", "A2", "A3"):
-        for tag in ("ALL_RAW", "BEST_COMB_K4"):
+    t02 = _parse_md_tables(r02)
+    spec_r02 = [
+        ("A1", "RAW", "ALL_RAW"),
+        ("A1", "TM20", "ALL_TM20"),
+        ("A1", "RAW", "BEST_COMB_K4"),
+        ("A1", "TM20", "BEST_COMB_K4_TM20"),
+        ("A2", "RAW", "ALL_RAW"),
+        ("A2", "TM20", "ALL_TM20"),
+        ("A2", "RAW", "BEST_COMB_K4"),
+        ("A2", "TM20", "BEST_COMB_K4_TM20"),
+        ("A3", "RAW", "ALL_RAW"),
+        ("A3", "TM20", "ALL_TM20"),
+        ("A3", "RAW", "BEST_COMB_K4"),
+        ("A3", "TM20", "BEST_COMB_K4_TM20"),
+    ]
+    if len(t02[0][1:]) != len(spec_r02):
+        mismatches.append(f"{r02.name} Table 1 row count {len(t02[0][1:])} != {len(spec_r02)}")
+    else:
+        for idx, (mdr, (ant, mode, tag)) in enumerate(zip(t02[0][1:], spec_r02)):
             rec = ctx["selected_by_ant"][ant][tag]
-            expect_substr(r02, fmt_id(rec["n_exp"], 3), f"{ant} {tag} n_exp")
-            expect_substr(r02, fmt_id(rec["r2_sample"], 4), f"{ant} {tag} r2_sample")
-        for tag in ("ALL_TM20", "BEST_COMB_K4_TM20"):
-            rec = ctx["selected_by_ant"][ant][tag]
-            expect_substr(r02, fmt_id(rec["n_exp_tm20"], 3), f"{ant} {tag} n_exp_tm20")
-            expect_substr(r02, fmt_id(rec["r2_sample_tm20_on_raw"], 4), f"{ant} {tag} r2_sample_tm20")
+            got = [_clean_md_cell(x) for x in mdr]
+            if mode == "RAW":
+                exp_vals = [
+                    str(rec["k_points"]),
+                    fmt_id(rec["rssi0_dbm"], 2),
+                    fmt_id(rec["n_exp"], 3),
+                    fmt_id(rec["r2_sample"], 4),
+                    fmt_id(rec["r2_point_mean"], 4),
+                    fmt_id(rec["rmse_sample_db"], 2),
+                ]
+            else:
+                exp_vals = [
+                    str(rec["k_points"]),
+                    fmt_id(rec["rssi0_tm20_dbm"], 2),
+                    fmt_id(rec["n_exp_tm20"], 3),
+                    fmt_id(rec["r2_sample_tm20_on_raw"], 4),
+                    fmt_id(rec["r2_point_tm20"], 4),
+                    fmt_id(rec["rmse_sample_tm20_on_raw_db"], 2),
+                ]
+            if got[2:3] + got[4:] != exp_vals:
+                mismatches.append(f"{r02.name} Table 1 row {idx} ({ant} {tag}) mismatch: got {got[2:3]+got[4:]} != {exp_vals}")
 
+    pair_csv03 = [(0, 2), (1, 3), (4, 6), (5, 7), (8, 10), (9, 11)]
+    if len(t02[1][1:]) != len(pair_csv03):
+        mismatches.append(f"{r02.name} Table 2 row count {len(t02[1][1:])} != 6")
+    else:
+        for r_idx, (ir, it) in enumerate(pair_csv03):
+            rr, rt = ctx["csv03_rows"][ir], ctx["csv03_rows"][it]
+            got = [_clean_md_cell(x) for x in t02[1][1 + r_idx]]
+            exp = [
+                f"{fmt_id(float(rr['n_d3d']), 3)} / {fmt_id(float(rt['n_d3d']), 3)}",
+                f"{fmt_id(float(rr['r2_smp_d3d']), 4)} / {fmt_id(float(rt['r2_smp_d3d']), 4)}",
+                f"{fmt_id(float(rr['n_dxy']), 3)} / {fmt_id(float(rt['n_dxy']), 3)}",
+                f"{fmt_id(float(rr['r2_smp_dxy']), 4)} / {fmt_id(float(rt['r2_smp_dxy']), 4)}",
+                f"{fmt_id(float(rr['n_shift_dxy_vs_d3d_pct']), 2)}% / {fmt_id(float(rt['n_shift_dxy_vs_d3d_pct']), 2)}%",
+            ]
+            if got[1:] != exp:
+                mismatches.append(f"{r02.name} Table 2 row {r_idx} mismatch: got {got[1:]} != {exp}")
+
+    expect_substr(r02, "-76,78", "A2 3.00m raw mean in prose")
+    expect_substr(r02, "-76,32", "A2 3.00m TM20 in prose")
+
+    # 4. Report 03 cell-by-cell audit (9 grid points) & session totals
     r03 = REPORTS_DIR / "03-grid-3x3-rssi-timelines.md"
-    for name, *_ in U_GRID:
-        c1 = ctx["u_raw_stats"][name]["counts"][1]
-        expect_substr(r03, fmt_int_id(c1), f"{name} Port 1 count")
+    for port, lbl in [(1, "Grid A1 total"), (2, "Grid A2 total"), (3, "Grid A3 total")]:
+        cnt_tot = sum(1 for r in ctx["rows_d2"] if int(r["antenna_port"]) == port and "2026-12-07 14:32:00" <= r["received_at_wita"][:19] <= "2026-12-07 15:30:00")
+        expect_substr(r03, fmt_int_id(cnt_tot), lbl)
+    t03 = _parse_md_tables(r03)
+    for idx, (mdr, ug) in enumerate(zip(t03[0][1:], sorted(U_GRID, key=lambda x: x[5]))):
+        name, _gt, t0_s, t1_s, _z, ord_idx, _ori = ug
+        st = ctx["u_raw_stats"][name]
+        got = [_clean_md_cell(x) for x in mdr]
+        exp = [
+            str(ord_idx),
+            f"{t0_s[11:]}–{t1_s[11:]}",
+            f"{fmt_int_id(st['counts'][1])} / {fmt_int_id(st['counts'][2])} / {fmt_int_id(st['counts'][3])}",
+            f"{fmt_id(st['raw_mean'][1], 2)} / {fmt_id(st['raw_mean'][2], 2)} / {fmt_id(st['raw_mean'][3], 2)}",
+            f"{fmt_id(st['tm20'][1], 2)} / {fmt_id(st['tm20'][2], 2)} / {fmt_id(st['tm20'][3], 2)}",
+        ]
+        if [got[0]] + got[2:] != exp:
+            mismatches.append(f"{r03.name} row {name} mismatch: got {[got[0]]+got[2:]} != {exp}")
 
+    # 5. Report 04 & README cell-by-cell audit (all 12 variations)
     r04 = REPORTS_DIR / "04-grid-3x3-evaluation-summary.md"
     readme = THESIS_FD_ROOT / "README.md"
-    for mkey in ("ALL_RAW", "ALL_TM20", ctx["featured_key"], "BEST_COMB_K4_TM20", "FS_N2_PER_ANT", "FS_G4_PER_ANT"):
-        for inf_agg in ("TM20", "RAW_MEAN"):
-            res = ctx["eval_settled"][(mkey, inf_agg)]
-            expect_substr(r04, fmt_id(res["mae_m"], 3), f"{mkey} {inf_agg} MAE")
-            expect_substr(r04, fmt_id(res["rmse_m"], 3), f"{mkey} {inf_agg} RMSE")
-            expect_substr(r04, fmt_id(res["max_err_m"], 3), f"{mkey} {inf_agg} Max e_k")
-            sw_res = ctx["sw_summary"][(mkey, inf_agg, 2.5)]
-            expect_substr(r04, fmt_id(sw_res["terkini_pct"], 2) + "%", f"{mkey} {inf_agg} 2.5s TERKINI")
-            expect_substr(r04, fmt_id(sw_res["anomalous_pct"], 2) + "%", f"{mkey} {inf_agg} 2.5s ANOM")
-            expect_substr(readme, fmt_id(res["mae_m"], 3), f"README {mkey} {inf_agg} MAE")
-            expect_substr(readme, fmt_id(res["rmse_m"], 3), f"README {mkey} {inf_agg} RMSE")
-            expect_substr(readme, fmt_id(res["max_err_m"], 3), f"README {mkey} {inf_agg} Max e_k")
-            expect_substr(readme, fmt_id(sw_res["terkini_pct"], 1) + "%", f"README {mkey} {inf_agg} 2.5s TERKINI")
-            expect_substr(readme, fmt_id(sw_res["anomalous_pct"], 1) + "%", f"README {mkey} {inf_agg} 2.5s ANOM")
+    t04 = _parse_md_tables(r04)
+    trd = _parse_md_tables(readme)
+
+    sw_keys = ["ALL_RAW", "ALL_TM20", ctx["featured_key"], "BEST_COMB_K4_TM20", "FS_N2_PER_ANT", "FS_G4_PER_ANT"]
+    ordered_12 = [(mkey, agg) for mkey in sw_keys for agg in ("TM20", "RAW_MEAN")]
+
+    for idx, (mdr, (mkey, inf_agg)) in enumerate(zip(t04[0][1:], ordered_12)):
+        res = ctx["eval_settled"][(mkey, inf_agg)]
+        got = [_clean_md_cell(x) for x in mdr]
+        exp = [
+            inf_agg,
+            fmt_id(res["mae_m"], 3),
+            fmt_id(res["rmse_m"], 3),
+            fmt_id(res["max_err_m"], 3),
+            f"{res['submeter_count']}/9",
+            f"{res['clamp_count']}/27",
+            f"{fmt_id(res['zone_mae']['inside'], 3)} / {fmt_id(res['zone_mae']['boundary'], 3)} / {fmt_id(res['zone_mae']['outside'], 3)}",
+        ]
+        if got[1:] != exp:
+            mismatches.append(f"{r04.name} Table 1 row {idx} ({mkey} {inf_agg}) mismatch: got {got[1:]} != {exp}")
+
+    for idx, (mdr, (mkey, inf_agg)) in enumerate(zip(t04[1][1:], ordered_12)):
+        sw25 = ctx["sw_summary"][(mkey, inf_agg, 2.5)]
+        sw30 = ctx["sw_summary"][(mkey, inf_agg, 3.0)]
+        got = [_clean_md_cell(x) for x in mdr]
+        s25 = "-" if math.isnan(sw25["mean_sxy_m"]) else fmt_id(sw25["mean_sxy_m"], 3)
+        s30 = "-" if math.isnan(sw30["mean_sxy_m"]) else f"{fmt_id(sw30['mean_sxy_m'], 3)} m"
+        exp = [
+            inf_agg,
+            f"{fmt_id(sw25['terkini_pct'], 2)}%",
+            f"{fmt_id(sw25['insufficient_pct'], 2)}%",
+            f"{fmt_id(sw25['anom_or_oob_pct'], 2)}%",
+            s25,
+            fmt_id(sw25["win_mae_m"], 3),
+            f"{fmt_id(sw30['terkini_pct'], 2)}% / {s30}",
+        ]
+        if got[1:] != exp:
+            mismatches.append(f"{r04.name} Table 2 row {idx} ({mkey} {inf_agg}) mismatch: got {got[1:]} != {exp}")
+
+    for r_idx, (ir, it) in enumerate(pair_csv03):
+        rr, rt = ctx["csv03_rows"][ir], ctx["csv03_rows"][it]
+        got = [_clean_md_cell(x) for x in trd[0][1 + r_idx]]
+        exp = [
+            f"{fmt_id(float(rr['rssi0_d3d_dbm']), 2)} / {fmt_id(float(rt['rssi0_d3d_dbm']), 2)}",
+            f"{fmt_id(float(rr['n_d3d']), 3)} / {fmt_id(float(rt['n_d3d']), 3)}",
+            f"{fmt_id(float(rr['r2_smp_d3d']), 4)} / {fmt_id(float(rt['r2_smp_d3d']), 4)}",
+            f"{fmt_id(float(rr['r2_pt_d3d']), 4)} / {fmt_id(float(rt['r2_pt_d3d']), 4)}",
+            f"{fmt_id(float(rr['rmse_smp_d3d_db']), 2)} / {fmt_id(float(rt['rmse_smp_d3d_db']), 2)}",
+        ]
+        if got[3:] != exp:
+            mismatches.append(f"{readme.name} Table 1.1 row {r_idx} mismatch: got {got[3:]} != {exp}")
+
+    for idx, (mdr, (mkey, inf_agg)) in enumerate(zip(trd[1][1:], ordered_12)):
+        res = ctx["eval_settled"][(mkey, inf_agg)]
+        sw25 = ctx["sw_summary"][(mkey, inf_agg, 2.5)]
+        got = [_clean_md_cell(x) for x in mdr]
+        s25 = "-" if math.isnan(sw25["mean_sxy_m"]) else fmt_id(sw25["mean_sxy_m"], 3)
+        exp = [
+            inf_agg,
+            fmt_id(res["mae_m"], 3),
+            fmt_id(res["rmse_m"], 3),
+            fmt_id(res["max_err_m"], 3),
+            f"{res['submeter_count']}/9",
+            f"{res['clamp_count']}/27",
+            f"{fmt_id(sw25['terkini_pct'], 1)}%",
+            f"{fmt_id(sw25['anom_or_oob_pct'], 1)}%",
+            s25,
+        ]
+        if got[1:] != exp:
+            mismatches.append(f"{readme.name} Table 1.2 row {idx} ({mkey} {inf_agg}) mismatch: got {got[1:]} != {exp}")
+
     eps_tok = fmt_id(EPS_MAX, 2)
     eps_tex = eps_tok.replace(",", "{,}")
-    if eps_tok not in r04.read_text(encoding="utf-8") and eps_tex not in r04.read_text(encoding="utf-8"):
+    r04_text = r04.read_text(encoding="utf-8")
+    if eps_tok not in r04_text and eps_tex not in r04_text:
         mismatches.append(f"{r04.name} missing EPS_MAX: expected `{eps_tok}` or `{eps_tex}`")
+    if "0,6872" not in r04_text and "0{,}6872" not in r04_text:
+        mismatches.append(f"{r04.name} missing exact sigma_d: expected `0,6872` or `0{{,}}6872`")
+    expect_substr(r04, "745", "calibration sub-window count N=745")
 
     if mismatches:
         raise AssertionError("THESIS REPORT AUDIT FAILED:\n  - " + "\n  - ".join(mismatches))
-    print("THESIS REPORT AUDIT PASSED: 0 numeric mismatches across README.md and reports/01..04.")
+    print("THESIS REPORT AUDIT PASSED: 0 numeric, cell, or prose-hygiene mismatches across README.md, AGENTS.md, and reports/01..04.")
 
 
 def print_summary(ctx: dict) -> None:
     print("\n=== 1D EXHAUSTIVE COMBINATION SEARCH SUMMARY (2,065 SUBSETS, RAW & TM20 3D-LDPL) ===")
     for ant in ("A1", "A2", "A3"):
         print(f"\n[{ant}] total combinations = {len(ctx['combos_by_ant'][ant])}")
-        for tag in ("ALL_RAW", "BEST_PREFIX_1M_K4", "BEST_PREFIX_1M_K3", "BEST_CONTIG_ANY_K4", "BEST_COMB_K4", "BEST_COMB_K3"):
+        for tag in ("ALL_RAW", "BEST_COMB_K4", "BEST_COMB_K3"):
             r = ctx["selected_by_ant"][ant][tag]
             print(
                 f"  RAW  {tag:<18} k={r['k_points']:<2} pts=[{r['distances_xy_str']:<42}] "
@@ -2222,7 +2484,7 @@ def print_summary(ctx: dict) -> None:
                 f"R2_pt_tm={r['r2_point_tm20']:.4f} RMSE_smp={r['rmse_sample_tm20_on_raw_db']:.2f}"
             )
 
-    print(f"\n=== FEATURED PHYSICALLY CONTIGUOUS MODEL: {ctx['featured_key']} ({ctx['featured_label']}) ===")
+    print(f"\n=== FEATURED 1D-OPTIMAL MODEL (df >= 2): {ctx['featured_key']} ({ctx['featured_label']}) ===")
     print("\n=== 2D LLS_2D SETTLED EVALUATION (U01-U09, TM20 INFERENCE) ===")
     for r in ctx["csv04_rows"]:
         if r["inference_agg"] == "TM20":
