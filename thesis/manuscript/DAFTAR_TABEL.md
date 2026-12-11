@@ -10,3 +10,15 @@
 | **Tabel 3.3.** | Daftar Kebutuhan Perangkat Keras dan Bahan | 59 |
 | **Tabel 3.4.** | Daftar Kebutuhan Perangkat Lunak | 59 |
 | **Tabel 3.5.** | Rencana Jadwal Kegiatan | 61 |
+| **Tabel 4.1.** | Realisasi Komponen Sistem Lokalisasi | — |
+| **Tabel 4.2.** | Hasil Pengujian *Black Box* `BB-01`–`BB-11` terhadap Kebutuhan Fungsional Inti | — |
+| **Tabel 4.3.** | Ringkasan Data Kalibrasi per Antena | — |
+| **Tabel 4.4.** | Parameter Empat Model Kalibrasi 3D-LDPL per Antena | — |
+| **Tabel 4.5.** | Perbandingan Akurasi Estimasi Jarak Radial pada `23` Titik Kalibrasi | — |
+| **Tabel 4.6.** | Ringkasan Observasi *Grid* `U01`–`U09` | — |
+| **Tabel 4.7.** | Akurasi *Settled Window* pada Dua Belas Variasi Model dan Agregasi | — |
+| **Tabel 4.8.** | Galat per Titik pada Konfigurasi Kalibrasi Terbaik dengan Agregasi *Truncated Mean* | — |
+| **Tabel 4.9.** | Presisi Keterulangan dan Ketersediaan Koordinat pada *Sliding Window* | — |
+| **Tabel 4.10.** | Matriks Pemilihan Konfigurasi Model Final | — |
+| **Tabel 4.11.** | Parameter Konfigurasi Final | — |
+| **Tabel 4.12.** | Hasil Re-Inferensi Data Lapangan `TAG #05` pada Konfigurasi Final | — |

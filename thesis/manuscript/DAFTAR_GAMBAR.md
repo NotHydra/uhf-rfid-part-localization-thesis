@@ -16,3 +16,25 @@
 | **Gambar 3.4.** | *Entity Relationship Diagram* | 52 |
 | **Gambar 3.5.** | *Mockup* Dasbor Pemantauan Spasial 2D | 55 |
 | **Gambar 3.6.** | *Mockup* Riwayat dan Pelacakan Spasial *Part* | 57 |
+| **Gambar 4.1.** | Realisasi Instalasi Fisik Segitiga Antena Setup v2 dan *Fixed Reader* Chainway URA4 (Dokumentasi Lapangan) | — |
+| **Gambar 4.2.** | Visualisasi Denah Area Kerja dan Segitiga Antena pada Antarmuka Pemantauan | — |
+| **Gambar 4.3.** | Peta 2D Hasil Pengujian *Black Box* dengan Pin Terfilter dan Lencana Status | — |
+| **Gambar 4.4.** | *Timeline* RSSI Mentah Kalibrasi Antena 1 | — |
+| **Gambar 4.5.** | *Timeline* RSSI Mentah Kalibrasi Antena 2 | — |
+| **Gambar 4.6.** | *Timeline* RSSI Mentah Kalibrasi Antena 3 | — |
+| **Gambar 4.7.** | Kurva Kalibrasi 3D-LDPL Antena 1 pada Empat Model Kalibrasi | — |
+| **Gambar 4.8.** | Kurva Kalibrasi 3D-LDPL Antena 2 pada Empat Model Kalibrasi | — |
+| **Gambar 4.9.** | Kurva Kalibrasi 3D-LDPL Antena 3 pada Empat Model Kalibrasi | — |
+| **Gambar 4.10.** | Lanskap Pencarian `2.065` Kombinasi Titik Kalibrasi 3D-LDPL | — |
+| **Gambar 4.11.** | Perbandingan Kurva Kalibrasi Tanpa Pemrosesan Awal dan dengan Agregasi *Truncated Mean* | — |
+| **Gambar 4.12.** | Perbandingan Kurva LDPL Empiris dengan Model Ruang Bebas $n = 2{,}0$ dan $\gamma = 4{,}0$ | — |
+| **Gambar 4.13.** | Peta Vektor Galat Lokalisasi 2D pada Dua Belas Variasi Model dan Agregasi | — |
+| **Gambar 4.14.** | Galat Euclidean per Titik Uji pada Dua Belas Variasi | — |
+| **Gambar 4.15.** | Rata-Rata Galat per Zona Geometri Segitiga Antena | — |
+| **Gambar 4.16.** | Presisi Keterulangan per Titik Uji pada Konfigurasi Kalibrasi Terbaik | — |
+| **Gambar 4.17.** | Antarmuka Pemantauan dengan Kartu Status dan Penanda Posisi Ditahan | — |
+| **Gambar 4.18.** | Proporsi Status `TERKINI` pada Dua Belas Variasi Model dan Agregasi | — |
+| **Gambar 4.19.** | Distribusi Status Lokalisasi per Titik Uji pada Konfigurasi Kalibrasi Terbaik | — |
+| **Gambar 4.20.** | Halaman Konfigurasi Model Spasial Aktif Versi 2 | — |
+| **Gambar 4.21.** | Peta 2D Hasil Re-Inferensi Model Final pada Antarmuka Pemantauan | — |
+| **Gambar 4.22.** | Panel Detail *Part* dengan Provenansi Kalibrasi dan Riwayat Koordinat | — |
