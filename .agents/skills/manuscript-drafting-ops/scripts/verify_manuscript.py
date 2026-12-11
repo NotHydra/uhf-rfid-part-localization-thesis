@@ -205,6 +205,9 @@ for file_path in md_files:
                 if term in line.lower():
                     if "DAFTAR_PUSTAKA.md" in file_path and term == "transponder":
                         continue
+                    if term == "current" and "rfid_coordinates_current" in line.lower():
+                        if not re.search(r'\bcurrent\b', line.lower().replace("rfid_coordinates_current", "")):
+                            continue
                     prohibited_found.append((file_path, line_idx + 1, term, line.strip()))
     if re.search(r'[/\\]2\.\d+(?:\.\d+)?_', file_path) or "BAB_2.md" in file_path:
         for term in prohibited_bab2:
