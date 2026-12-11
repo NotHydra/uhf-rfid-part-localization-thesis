@@ -891,127 +891,132 @@ def plot_1d_vs_freespace(
     ant_data: dict[str, tuple[int, list[float], list[np.ndarray], float]],
     selected_by_ant: dict[str, dict[str, dict]],
 ) -> None:
-    """2x3 canonical 3D-LDPL (RAW top, TM20 bottom) vs Free-Space 1-Way (n=2.0) & Backscatter 2-Way (gamma=4.0) on d_3D."""
-    fig, axes = plt.subplots(2, 3, figsize=(15.2, 8.8))
+    """1x3 canonical 3D-LDPL (RAW & TM20 combined) vs Free-Space 1-Way (n=2.0) & Backscatter 2-Way (gamma=4.0) on d_3D."""
+    fig, axes = plt.subplots(1, 3, figsize=(15.4, 5.55))
     rng = np.random.default_rng(77)
 
-    row_specs = [
-        ("RAW", "ALL_RAW", "BEST_COMB_K4", C_ALL, C_BEST),
-        ("TM20", "ALL_TM20", "BEST_COMB_K4_TM20", C_TM20_ALL, C_TM20_BEST),
-    ]
+    for ax, ant in zip(axes, ("A1", "A2", "A3")):
+        port, d_xy_all, samples_all, delta_h = ant_data[ant]
+        d3d_all = [math.hypot(d, delta_h) for d in d_xy_all]
+        sel = selected_by_ant[ant]
 
-    for r_idx, (mode, all_tag, best_tag, c_all, c_best) in enumerate(row_specs):
-        for c_idx, ant in enumerate(("A1", "A2", "A3")):
-            ax = axes[r_idx, c_idx]
-            port, d_xy_all, samples_all, delta_h = ant_data[ant]
-            d3d_all = [math.hypot(d, delta_h) for d in d_xy_all]
-            sel = selected_by_ant[ant]
-            idxs_b = sel[best_tag]["indices"]
-            d3d_b = [d3d_all[i] for i in idxs_b]
-            smp_b = [samples_all[i] for i in idxs_b]
+        fit_all_raw = fit_raw_pooled_ldpl(d3d_all, samples_all)
+        fit_all_tm = fit_tm20_point_ldpl(d3d_all, samples_all)
 
-            if mode == "TM20":
-                fit_all = fit_tm20_point_ldpl(d3d_all, samples_all)
-                fit_best = fit_tm20_point_ldpl(d3d_b, smp_b)
-            else:
-                fit_all = fit_raw_pooled_ldpl(d3d_all, samples_all)
-                fit_best = fit_raw_pooled_ldpl(d3d_b, smp_b)
+        idx_br = sel["BEST_COMB_K4"]["indices"]
+        d3d_br = [d3d_all[i] for i in idx_br]
+        fit_best_raw = fit_raw_pooled_ldpl(d3d_br, [samples_all[i] for i in idx_br])
 
-            all_x = np.concatenate(
-                [np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(d3d_all, samples_all)]
-            )
-            all_y = np.concatenate(samples_all)
-            ax.scatter(
-                all_x,
-                all_y,
-                s=9,
-                alpha=0.20 if mode == "RAW" else 0.13,
-                color="#2563eb",
-                edgecolors="none",
-                rasterized=True,
-                zorder=2,
-            )
+        idx_bt = sel["BEST_COMB_K4_TM20"]["indices"]
+        d3d_bt = [d3d_all[i] for i in idx_bt]
+        fit_best_tm = fit_tm20_point_ldpl(d3d_bt, [samples_all[i] for i in idx_bt])
 
-            if mode == "TM20":
-                tm_pts = [truncated_mean(arr, 0.20) for arr in samples_all]
-                ax.scatter(
-                    d3d_all,
-                    tm_pts,
-                    s=30,
-                    facecolor="#ffffff",
-                    edgecolor=C_NAVY,
-                    linewidth=1.25,
-                    marker="o",
-                    label="Titik TM20 (α = 0,20)",
-                    zorder=7,
-                )
+        all_x = np.concatenate(
+            [np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(d3d_all, samples_all)]
+        )
+        all_y = np.concatenate(samples_all)
+        ax.scatter(
+            all_x,
+            all_y,
+            s=9,
+            alpha=0.14,
+            color="#2563eb",
+            edgecolors="none",
+            rasterized=True,
+            zorder=2,
+        )
 
-            x_lo = np.linspace(0.05, float(d3d_all[0]), 200)
-            x_hi = np.linspace(float(d3d_all[0]), max(d3d_all), 200)
-            x_right = np.linspace(max(d3d_all), 3.88, 80) if max(d3d_all) < 3.87 else None
-            x_full = np.linspace(0.05, 3.88, 400)
+        tm_pts = [truncated_mean(arr, 0.20) for arr in samples_all]
+        ax.scatter(
+            d3d_all,
+            tm_pts,
+            s=32,
+            facecolor="#ffffff",
+            edgecolor=C_NAVY,
+            linewidth=1.25,
+            marker="o",
+            label="Titik TM20 (α = 0,20)",
+            zorder=7,
+        )
 
-            ax.plot(
-                x_hi,
-                fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_hi),
-                color=c_all,
-                lw=2.1,
-                label=f"Kalibrasi Penuh ({mode}, n = {fmt_id(fit_all['n_exp'], 2)})",
-                zorder=5,
-            )
-            ax.plot(x_lo, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_lo), color=c_all, lw=1.5, ls="--", alpha=0.72, zorder=4)
-            if x_right is not None:
-                ax.plot(x_right, fit_all["rssi0"] - 10.0 * fit_all["n_exp"] * np.log10(x_right), color=c_all, lw=1.5, ls="--", alpha=0.72, zorder=4)
+        x_full = np.linspace(0.05, 3.88, 400)
+        emp_curves = [
+            (fit_all_raw, d3d_all[0], d3d_all[-1], C_ALL, "-", 1.9, "Kalibrasi Penuh (RAW)", 4),
+            (fit_all_tm, d3d_all[0], d3d_all[-1], C_TM20_ALL, "--", 2.0, "Kalibrasi Penuh (TM20)", 5),
+            (fit_best_raw, d3d_br[0], d3d_br[-1], C_BEST, "-", 2.3, "Kalibrasi Terbaik (RAW)", 6),
+            (fit_best_tm, d3d_bt[0], d3d_bt[-1], C_TM20_BEST, "--", 2.3, "Kalibrasi Terbaik (TM20)", 6),
+        ]
+        for fobj, d_min_m, d_max_m, col, ls, lw, clbl, zord in emp_curves:
+            x_lo = np.linspace(0.05, float(d_min_m), 150)
+            x_hi = np.linspace(float(d_min_m), float(d_max_m), 180)
+            ax.plot(x_hi, fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_hi), color=col, ls=ls, lw=lw, label=clbl, zorder=zord)
+            ax.plot(x_lo, fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_lo), color=col, ls=":", lw=1.5, alpha=0.75, zorder=3)
+            if float(d_max_m) < 3.87:
+                x_rt = np.linspace(float(d_max_m), 3.88, 90)
+                ax.plot(x_rt, fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_rt), color=col, ls=":", lw=1.5, alpha=0.75, zorder=3)
 
-            d_best_min, d_best_max = d3d_all[idxs_b[0]], d3d_all[idxs_b[-1]]
-            x_lo_b = np.linspace(0.05, d_best_min, 200)
-            x_hi_b = np.linspace(d_best_min, d_best_max, 180)
-            ax.plot(
-                x_hi_b,
-                fit_best["rssi0"] - 10.0 * fit_best["n_exp"] * np.log10(x_hi_b),
-                color=c_best,
-                lw=2.3,
-                label=f"Kalibrasi Terbaik ({mode}, n = {fmt_id(fit_best['n_exp'], 2)})",
-                zorder=6,
-            )
-            ax.plot(x_lo_b, fit_best["rssi0"] - 10.0 * fit_best["n_exp"] * np.log10(x_lo_b), color=c_best, lw=1.6, ls="--", alpha=0.78, zorder=4)
-            if d_best_max < 3.87:
-                x_rb = np.linspace(d_best_max, 3.88, 120)
-                ax.plot(x_rb, fit_best["rssi0"] - 10.0 * fit_best["n_exp"] * np.log10(x_rb), color=c_best, lw=1.6, ls="--", alpha=0.78, zorder=4)
+        # Free-space baselines anchored at (d0 = 1.00 m, RSSI0 of Kalibrasi Terbaik RAW)
+        r0_anchor = fit_best_raw["rssi0"]
+        ax.plot(x_full, r0_anchor - 20.0 * np.log10(x_full), color=C_N2, lw=1.9, ls="-.", label="Ruang Bebas 1-Arah (n = 2,0)", zorder=5)
+        ax.plot(x_full, r0_anchor - 40.0 * np.log10(x_full), color=C_G4, lw=1.9, ls=":", label="Backscatter 2-Arah (γ = 4,0)", zorder=5)
 
-            # Free-space baselines anchored at (d0 = 1.00 m, RSSI0 of Kalibrasi Terbaik 3D-LDPL)
-            r0_anchor = fit_best["rssi0"]
-            ax.plot(x_full, r0_anchor - 20.0 * np.log10(x_full), color=C_N2, lw=1.9, ls="-.", label="Ruang Bebas 1-Arah (n = 2,0)", zorder=5)
-            ax.plot(x_full, r0_anchor - 40.0 * np.log10(x_full), color=C_G4, lw=1.9, ls=":", label="Backscatter 2-Arah (γ = 4,0)", zorder=5)
+        ax.axvline(1.0, color="#64748b", lw=0.9, ls=":", alpha=0.7)
+        ax.scatter(
+            [1.0],
+            [r0_anchor],
+            marker="D",
+            s=54,
+            facecolor="white",
+            edgecolor=C_BEST,
+            linewidth=1.5,
+            label=r"Titik Referensi $d_0 = 1{,}00$ m",
+            zorder=8,
+        )
 
-            ax.axvline(1.0, color="#64748b", lw=0.9, ls=":", alpha=0.7)
-            ax.scatter(
-                [1.0],
-                [r0_anchor],
-                marker="D",
-                s=52,
-                facecolor="white",
-                edgecolor=c_best,
-                linewidth=1.5,
-                label=r"Titik Referensi $d_0 = 1{,}00$ m",
-                zorder=8,
-            )
+        info_txt = (
+            rf"Penuh: RAW $n = {fmt_id(fit_all_raw['n_exp'], 2).replace(',', '{,}')}$  |  TM20 $n = {fmt_id(fit_all_tm['n_exp'], 2).replace(',', '{,}')}$"
+            "\n"
+            rf"Terbaik: RAW $n = {fmt_id(fit_best_raw['n_exp'], 2).replace(',', '{,}')}$  |  TM20 $n = {fmt_id(fit_best_tm['n_exp'], 2).replace(',', '{,}')}$"
+        )
+        ax.text(
+            0.03,
+            0.032,
+            info_txt,
+            transform=ax.transAxes,
+            fontsize=6.8,
+            linespacing=1.38,
+            va="bottom",
+            ha="left",
+            color=C_NAVY,
+            bbox=dict(boxstyle="round,pad=0.40", facecolor="#f8fafc", edgecolor=C_BORDER, linewidth=0.95, alpha=0.96),
+            zorder=8,
+        )
 
-            ax.set_xlim(0.0, 3.88)
-            ax.xaxis.set_major_locator(MultipleLocator(0.5))
-            ax.xaxis.set_major_formatter(id_comma_formatter(1))
-            ax.set_title(f"{PORT_NAMES[port]} ({mode})", fontsize=9.8, pad=6)
-            if r_idx == 1:
-                ax.set_xlabel(r"Jarak Miring 3D dari Antena, $d_{3\mathrm{D}}$ (m)")
-            if c_idx == 0:
-                ax.set_ylabel("RSSI (dBm)")
-            ax.set_ylim(-96.0, -56.0)
-            ax.yaxis.set_major_locator(MultipleLocator(4.0))
-            ax.yaxis.set_major_formatter(id_comma_formatter(0))
-            ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=6.7)
+        ax.set_xlim(0.0, 3.88)
+        ax.xaxis.set_major_locator(MultipleLocator(0.5))
+        ax.xaxis.set_major_formatter(id_comma_formatter(1))
+        ax.set_title(f"{PORT_NAMES[port]}", fontsize=9.8, pad=6)
+        ax.set_xlabel(r"Jarak Miring 3D dari Antena, $d_{3\mathrm{D}}$ (m)")
+        ax.set_ylabel("RSSI (dBm)")
+        ax.set_ylim(-96.0, -56.0)
+        ax.yaxis.set_major_locator(MultipleLocator(4.0))
+        ax.yaxis.set_major_formatter(id_comma_formatter(0))
 
-    fig.suptitle("Kurva 3D-LDPL Empiris dan Model Ruang Bebas", fontsize=11.8, fontweight="bold", y=0.986)
-    fig.tight_layout(rect=[0, 0, 1, 0.955])
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.945),
+        ncol=4,
+        frameon=True,
+        facecolor="#f8fafc",
+        edgecolor=C_BORDER,
+        fontsize=7.6,
+        markerscale=1.05,
+    )
+    fig.suptitle("Kurva 3D-LDPL Empiris dan Model Ruang Bebas", fontsize=11.8, fontweight="bold", y=0.990)
+    fig.tight_layout(rect=[0, 0, 1, 0.855])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
     plt.close(fig)
