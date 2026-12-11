@@ -10,6 +10,7 @@
   - [`rules/manuscript-prose-and-terminology.md`](rules/manuscript-prose-and-terminology.md)
   - [`rules/manuscript-math-and-citations.md`](rules/manuscript-math-and-citations.md)
   - [`rules/manuscript-visuals-and-tables.md`](rules/manuscript-visuals-and-tables.md)
+  - [`rules/thesis-field-evidence-scope.md`](rules/thesis-field-evidence-scope.md)
 - Own the skill discovery manifest [`.agents/skills.json`](skills.json) and the two thesis-scoped skill directories under `.agents/skills/`:
   - [`skills/manuscript-drafting-ops/SKILL.md`](skills/manuscript-drafting-ops/SKILL.md) (and `scripts/verify_manuscript.py`)
   - [`skills/citation-ops/SKILL.md`](skills/citation-ops/SKILL.md)
@@ -20,6 +21,7 @@
 - Every `AGENTS.md`, `.agents/rules/*.md`, and `.agents/skills/*/SKILL.md` file must include valid YAML frontmatter (for rules and skills) and remain strictly under **24,000 bytes**.
 - Execute workspace-relative commands from `<repo-root>` unless a procedure explicitly specifies another working directory.
 - Apply root authorization, Markdown-only semantic-input, quarantine (`reference/temp/`, `reference/itk-students/`, `reference/other-students/`), and thesis lifecycle boundaries to every procedure.
+- When executing TA drafting, analysis, or verification drawing from `field-documentation/`, strictly source empirical data, calculations, charts, UI screenshots, and reports exclusively from [`../field-documentation/thesis/AGENTS.md`](../field-documentation/thesis/AGENTS.md) per [`rules/thesis-field-evidence-scope.md`](rules/thesis-field-evidence-scope.md).
 - Software engineering, hardware bench-testing, transcript curation, session resumption, and `traceability-docs` RTM/DDD auditing skills belong strictly in `<external-workspace>/` and its child repositories—never duplicate them inside `2026-tugas-akhir/.agents/`.
 
 ## Work Guidance

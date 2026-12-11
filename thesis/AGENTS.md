@@ -26,7 +26,9 @@
      - [`../.agents/rules/manuscript-prose-and-terminology.md`](../.agents/rules/manuscript-prose-and-terminology.md)
      - [`../.agents/rules/manuscript-math-and-citations.md`](../.agents/rules/manuscript-math-and-citations.md)
      - [`../.agents/rules/manuscript-visuals-and-tables.md`](../.agents/rules/manuscript-visuals-and-tables.md)
+     - [`../.agents/rules/thesis-field-evidence-scope.md`](../.agents/rules/thesis-field-evidence-scope.md)
    - Use [`../.agents/skills/manuscript-drafting-ops/SKILL.md`](../.agents/skills/manuscript-drafting-ops/SKILL.md) for drafting, compilation, and verification workflows.
+   - **Exclusive Empirical Field Source (`field-documentation/thesis/` Only)**: All empirical field data, calibration constants, 1D/2D calculations, statistical metrics, CSV results, charts, UI screenshots, and findings consumed from `field-documentation/` for any deliverable under `thesis/` must originate exclusively from [`../field-documentation/thesis/AGENTS.md`](../field-documentation/thesis/AGENTS.md); never pull empirical data or results directly from `campaigns/`, `optimization-experiments/`, `briefings/`, `field-instructor-report/`, or `office-experiments/`.
 
 2. **Modular Subchapter & Sub-Subchapter Architecture (`thesis/manuscript/`) & Index Synchronization**:
    - Maintain all 20 parent subchapter files across Bab I (`1.1`–`1.8`), Bab II (`2.1`–`2.6`), and Bab III (`3.1`–`3.6`) together with 29 standalone flat sub-subchapter files (`1.6.1`–`1.6.2`, `2.2.1`–`2.2.4`, `2.3.1`–`2.3.2`, `2.4.1`–`2.4.2`, `2.5.1`–`2.5.5`, `2.6.1`–`2.6.3`, `3.3.1`–`3.3.3`, `3.4.1`–`3.4.5`, `3.5.1`–`3.5.3`)—as well as future Bab IV, Bab V, Lampiran, and Riwayat Penulis files—flat inside `thesis/manuscript/` so same-folder cross-links and uniform `../assets/images/...` figure paths remain intact.

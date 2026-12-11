@@ -19,6 +19,8 @@ Before executing any workflow in this skill, read:
   - [`manuscript-prose-and-terminology.md`](../../rules/manuscript-prose-and-terminology.md)
   - [`manuscript-math-and-citations.md`](../../rules/manuscript-math-and-citations.md)
   - [`manuscript-visuals-and-tables.md`](../../rules/manuscript-visuals-and-tables.md)
+  - [`thesis-field-evidence-scope.md`](../../rules/thesis-field-evidence-scope.md)
+- [Thesis Empirical Package DOX (`field-documentation/thesis/` Only)](../../../field-documentation/thesis/AGENTS.md)
 
 ---
 
@@ -43,6 +45,10 @@ The undergraduate thesis manuscript in `thesis/manuscript/` covers both the Semi
    python3 .agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py
    git diff --check
    ```
+
+### Empirical Field-Data Source Rule (`field-documentation/thesis/` Only)
+
+Whenever drafting, updating, or auditing Bab IV, Bab V, Lampiran, presentations, or correspondence using empirical field results from `field-documentation/`, consume **strictly and exclusively** the verified data, calculations, CSV tables (`results/`), modular reports (`reports/`), charts (`charts/`), and system UI screenshots (`charts/system-ui/`) inside `field-documentation/thesis/`. Never extract, compute from, or cite materials in `campaigns/`, `optimization-experiments/`, `briefings/`, `field-instructor-report/`, or `office-experiments/` directly for TA deliverables.
 
 ---
 

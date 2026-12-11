@@ -19,6 +19,7 @@
 - Preserve upstream identifiers, anchors, ownership, claim statuses, named gates, negative boundaries, and conflicts exactly; missing, gated, contradictory, or unresolved authority remains blocked and must not be inferred or promoted
 - `guide/` Markdown governs academic TA rules, writing, and report structure; KRA Traceability Markdown governs project facts; `reference/` materials are supplementary and cannot override either owning authority
 - Materials in `reference/temp/`, `reference/itk-students/`, `reference/other-students/`, and `field-documentation/office-experiments/` are strictly excluded and quarantined; agents must not extract facts, requirements, methodology, structure, or citations from them
+- When using `field-documentation/` for any undergraduate thesis (TA) purpose, agents must strictly consume empirical data, statistical metrics, parameters, calculations, CSV tables, charts, UI screenshots, and reports exclusively from `field-documentation/thesis/` ([`field-documentation/thesis/AGENTS.md`](field-documentation/thesis/AGENTS.md) and [`.agents/rules/thesis-field-evidence-scope.md`](.agents/rules/thesis-field-evidence-scope.md)); never consume or cite `campaigns/`, `optimization-experiments/`, `briefings/`, `field-instructor-report/`, or `office-experiments/` directly for TA deliverables
 
 ## Ownership
 
@@ -27,6 +28,7 @@
   - [`.agents/rules/manuscript-prose-and-terminology.md`](.agents/rules/manuscript-prose-and-terminology.md) — academic Indonesian prose style, KBBI V lexical discipline, localization status terminology (`TERKINI`, `TERTAHAN`, `BELUM_TERAMATI`), and pre-implementation framing
   - [`.agents/rules/manuscript-math-and-citations.md`](.agents/rules/manuscript-math-and-citations.md) — LaTeX formulations, Equations `(2.1)`–`(2.10)`, Indonesian decimal commas, ITK Harvard citations, and Gold Open Access literature rules
   - [`.agents/rules/manuscript-visuals-and-tables.md`](.agents/rules/manuscript-visuals-and-tables.md) — `Gambar`/`Tabel` numbering, Mermaid diagrams, locked Pre-Machining spatial coordinates ($13{,}00\text{ m} \times 7{,}00\text{ m}$), and $L = 3{,}40\text{ m}$ antenna triangle geometry
+  - [`.agents/rules/thesis-field-evidence-scope.md`](.agents/rules/thesis-field-evidence-scope.md) — strict boundary restricting all TA empirical field data, calculations, charts, UI screenshots, and reports sourced from `field-documentation/` exclusively to `field-documentation/thesis/`
 - Direct child `AGENTS.md` files own the five domain subtrees listed in the Child DOX Index (`thesis/`, `guide/`, `reference/`, `field-documentation/`, `.agents/`)
 
 ## Read Before Editing
@@ -138,6 +140,7 @@ Agents must never violate the following core guardrails:
 12. Introducing unreferenced quantitative thresholds, arbitrary acceptance cutoffs, or ad-hoc heuristic tie-breaking criteria in the thesis manuscript or `field-documentation/thesis/`; every quantitative threshold, gate, or model-selection criterion must be backed by a verified Gold Open Access source ($\ge 2018$) curated under `reference/citation/` or follow strictly from closed-form mathematical/physical definitions.
 13. Violating prose, terminology, LaTeX decimal comma, or visual rules defined in [`.agents/rules/manuscript-prose-and-terminology.md`](.agents/rules/manuscript-prose-and-terminology.md), [`.agents/rules/manuscript-math-and-citations.md`](.agents/rules/manuscript-math-and-citations.md), and [`.agents/rules/manuscript-visuals-and-tables.md`](.agents/rules/manuscript-visuals-and-tables.md).
 14. Executing `git add`, `git stage`, `git restore --staged`, `git reset`, `git commit`, or `git push` without explicit user instruction in the current turn.
+15. Consuming, computing from, or citing empirical data, calculations, charts, datasets, screenshots, or reports from outside `field-documentation/thesis/` (such as `field-documentation/campaigns/`, `optimization-experiments/`, `briefings/`, `field-instructor-report/`, or `office-experiments/`) for undergraduate thesis (TA) purposes.
 
 ## Child DOX Index
 
