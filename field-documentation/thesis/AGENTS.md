@@ -2,7 +2,7 @@
 
 ## Purpose
 
-- Govern the curated, thesis-ready empirical data, statistical CSV tables, modular academic Indonesian reports, `18` publication-grade PNG figures, `12` headless-browser system integration UI screenshots, and `7` curated Setup v2 site photographs under `field-documentation/thesis/` prepared directly for **Bab IV** and **Lampiran** of the undergraduate thesis on continuous 2D heavy-equipment *part* localization in the PT Komatsu Remanufacturing Asia $13.00\text{ m} \times 7.00\text{ m}$ Pre-Machining Area (`Profile A`).
+- Govern the curated, thesis-ready empirical data, statistical CSV tables, modular academic Indonesian reports, `19` publication-grade PNG figures, `12` headless-browser system integration UI screenshots, and `7` curated Setup v2 site photographs under `field-documentation/thesis/` prepared directly for **Bab IV** and **Lampiran** of the undergraduate thesis on continuous 2D heavy-equipment *part* localization in the PT Komatsu Remanufacturing Asia $13.00\text{ m} \times 7.00\text{ m}$ Pre-Machining Area (`Profile A`).
 
 ## Ownership
 
@@ -15,9 +15,9 @@
   - `04_grid_u01_u09_2d_lls_settled.csv` (`12` rows)
   - `05_grid_u01_u09_sliding_window.csv` (`24` rows)
 - `reports/`: `5` modular academic Indonesian reports (`01-calibration-rssi-timelines.md`, `02-ldpl-calibration-and-subset-search.md`, `03-grid-3x3-rssi-timelines.md`, `04-grid-3x3-evaluation-summary.md`, `05-selected-model-and-system-integration.md`)
-- `charts/`: `18` publication-grade PNG analysis charts + `12` verified system UI screenshots organized cleanly into:
+- `charts/`: `19` publication-grade PNG analysis charts + `12` verified system UI screenshots organized cleanly into:
   - `timelines/` (`6` per-antenna chronological raw RSSI timelines with `(WITA)` axis labels: `A1–A3` calibration + `A1–A3` `U01–U09`)
-  - `ldpl-1d/` (`6` canonical 3D-LDPL single-panel / `1×3` charts plotted consistently on $d_{3\text{D}}$ from `0,0 m` to `3,88 m`: `A1–A3` 4-model curves, `2,065`-combination search landscape, 6-curve `1×3` empiris vs. $n = 2.0$ / $\gamma = 4.0$ comparison, and `RAW` vs. `TM20` calibration comparison)
+  - `ldpl-1d/` (`7` canonical 3D-LDPL single-panel / `1×3` charts plotted consistently on $d_{3\text{D}}$ from `0,0 m` to `3,88 m`: `A1–A3` 4-model curves, full-point `ALL_RAW` vs. `ALL_TM20` `1×3` curves, `2,065`-combination search landscape, 6-curve `1×3` empiris vs. $n = 2.0$ / $\gamma = 4.0$ comparison, and `RAW` vs. `TM20` calibration comparison)
   - `grid-2d-summary/` (`6` 2D `U01–U09` summary charts: `2×3` vector map covering all 12 variations, standalone per-point 12-variation error bars, standalone zone error bars, standalone `12`-variation `TERKINI` bars, standalone `Kalibrasi Terbaik (RAW)` per-point `$s_{xy}$` bars, and standalone `Kalibrasi Terbaik (RAW) + TM20` fallback status chart)
   - `system-ui/` (`12` verified headless Chromium screenshots of live `Traceability System` after `CALIB-PREMACHINING-V2-BEST-RAW-20261207` Setup v2 integration: `01_konfigurasi_model_spasial.png`, `02_monitoring_peta_2d.png`, `03_monitoring_drawer_detail_part.png`, plus `9` isolated per-point `U01–U09` captures `u01..u09_monitoring_tag05.png`)
 - `photos/`: `7` curated full-resolution Setup v2 physical site photographs (`v2-01..v2-08*.jpg` excl. `v2-04`, gitignored via `.gitignore`) + `photos/README.md` catalog
