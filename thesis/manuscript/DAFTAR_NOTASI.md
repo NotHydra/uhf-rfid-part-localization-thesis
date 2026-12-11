@@ -66,5 +66,5 @@
 | $\theta$ | Sudut kemiringan mengarah ke bawah (*downtilt*) antena panel acuan ($30^\circ$) | $^\circ$ |
 | $\lambda$ | Panjang gelombang elektromagnetik frekuensi radio UHF | $\text{m}$ |
 | $\sigma$ | Deviasi standar fluktuasi sinyal (*shadowing*) pada model LDPL | $\text{dB}$ |
-| $\sigma_d$ | Simpangan baku galat jarak proyeksi horizontal pada jendela kalibrasi 1D ($0{,}687\text{ m}$) | $\text{m}$ |
+| $\sigma_d$ | Simpangan baku galat jarak proyeksi horizontal pada *settled window* kalibrasi 1D ($0{,}687\text{ m}$) | $\text{m}$ |
 | $\chi^2_{0,999,\,1}$ | Nilai kritis distribusi *chi-square* pada derajat bebas $\text{df} = 1$ dan taraf $\alpha = 0{,}001$ ($10{,}828$) | - |
