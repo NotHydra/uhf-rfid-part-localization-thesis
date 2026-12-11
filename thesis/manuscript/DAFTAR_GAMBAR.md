@@ -22,19 +22,20 @@
 | **Gambar 4.4.** | *Timeline* RSSI Mentah Kalibrasi Antena 1 | — |
 | **Gambar 4.5.** | *Timeline* RSSI Mentah Kalibrasi Antena 2 | — |
 | **Gambar 4.6.** | *Timeline* RSSI Mentah Kalibrasi Antena 3 | — |
-| **Gambar 4.7.** | Lanskap Pencarian `2.065` Kombinasi Titik Kalibrasi 3D-LDPL | — |
-| **Gambar 4.8.** | Perbandingan Kurva Kalibrasi Tanpa Pemrosesan Awal dan dengan Agregasi *Truncated Mean* | — |
-| **Gambar 4.9.** | Kurva Kalibrasi 3D-LDPL Antena 1 pada Empat Model Kalibrasi | — |
-| **Gambar 4.10.** | Kurva Kalibrasi 3D-LDPL Antena 2 pada Empat Model Kalibrasi | — |
-| **Gambar 4.11.** | Kurva Kalibrasi 3D-LDPL Antena 3 pada Empat Model Kalibrasi | — |
-| **Gambar 4.12.** | Perbandingan Kurva LDPL Empiris dengan Model Ruang Bebas $n = 2{,}0$ dan $\gamma = 4{,}0$ | — |
-| **Gambar 4.13.** | Peta Vektor Galat Lokalisasi 2D pada Dua Belas Variasi Model dan Agregasi | — |
-| **Gambar 4.14.** | Galat Euclidean per Titik Uji pada Dua Belas Variasi | — |
-| **Gambar 4.15.** | Rata-Rata Galat per Zona Geometri Segitiga Antena | — |
-| **Gambar 4.16.** | Presisi Keterulangan per Titik Uji pada Konfigurasi Kalibrasi Terbaik | — |
-| **Gambar 4.17.** | Antarmuka Pemantauan dengan Kartu Status dan Penanda Posisi Ditahan | — |
-| **Gambar 4.18.** | Proporsi Status `TERKINI` pada Dua Belas Variasi Model dan Agregasi | — |
-| **Gambar 4.19.** | Distribusi Status Lokalisasi per Titik Uji pada Konfigurasi Kalibrasi Terbaik | — |
-| **Gambar 4.20.** | Halaman Konfigurasi Model Spasial Aktif Versi 2 | — |
-| **Gambar 4.21.** | Peta 2D Hasil Re-Inferensi Model Final pada Antarmuka Pemantauan | — |
-| **Gambar 4.22.** | Panel Detail *Part* dengan Provenansi Kalibrasi dan Riwayat Koordinat | — |
+| **Gambar 4.7.** | Kurva Kalibrasi Penuh 3D-LDPL per Antena pada Kedua Jalur Kalibrasi | — |
+| **Gambar 4.8.** | Lanskap Pencarian `2.065` Kombinasi Titik Kalibrasi 3D-LDPL | — |
+| **Gambar 4.9.** | Perbandingan Kurva Kalibrasi Tanpa Pemrosesan Awal dan dengan Agregasi *Truncated Mean* | — |
+| **Gambar 4.10.** | Kurva Kalibrasi 3D-LDPL Antena 1 pada Empat Model Kalibrasi | — |
+| **Gambar 4.11.** | Kurva Kalibrasi 3D-LDPL Antena 2 pada Empat Model Kalibrasi | — |
+| **Gambar 4.12.** | Kurva Kalibrasi 3D-LDPL Antena 3 pada Empat Model Kalibrasi | — |
+| **Gambar 4.13.** | Perbandingan Kurva LDPL Empiris dengan Model Ruang Bebas $n = 2{,}0$ dan $\gamma = 4{,}0$ | — |
+| **Gambar 4.14.** | Peta Vektor Galat Lokalisasi 2D pada Dua Belas Variasi Model dan Agregasi | — |
+| **Gambar 4.15.** | Galat Euclidean per Titik Uji pada Dua Belas Variasi | — |
+| **Gambar 4.16.** | Rata-Rata Galat per Zona Geometri Segitiga Antena | — |
+| **Gambar 4.17.** | Presisi Keterulangan per Titik Uji pada Konfigurasi Kalibrasi Terbaik | — |
+| **Gambar 4.18.** | Antarmuka Pemantauan dengan Kartu Status dan Penanda Posisi Ditahan | — |
+| **Gambar 4.19.** | Proporsi Status `TERKINI` pada Dua Belas Variasi Model dan Agregasi | — |
+| **Gambar 4.20.** | Distribusi Status Lokalisasi per Titik Uji pada Konfigurasi Kalibrasi Terbaik | — |
+| **Gambar 4.21.** | Halaman Konfigurasi Model Spasial Aktif Versi 2 | — |
+| **Gambar 4.22.** | Peta 2D Hasil Re-Inferensi Model Final pada Antarmuka Pemantauan | — |
+| **Gambar 4.23.** | Panel Detail *Part* dengan Provenansi Kalibrasi dan Riwayat Koordinat | — |
