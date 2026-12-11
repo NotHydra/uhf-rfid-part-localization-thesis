@@ -1,0 +1,299 @@
+{
+  "executed_at_wita": "2026-12-11T14:14:06+08:00",
+  "calibration_version": "CALIB-PREMACHINING-V2-BEST-RAW-20261207",
+  "total_cases": 11,
+  "passed_cases": 11,
+  "pass_rate_pct": 100.0,
+  "db_restored_cleanly": true,
+  "pre_post_raw_obs_count": 469070,
+  "cases": [
+    {
+      "case_id": "BB-01",
+      "fr_code": "FR-01",
+      "title": "Akuisisi dan Penyimpanan Imutabel Observasi 3 Antena URA4",
+      "tested_at_wita": "2026-12-11T14:13:48+08:00",
+      "input_summary": "Batch 30 observasi (10/port, 3 antena URA4 '5c571638') untuk EPC E280689400004035BB000001",
+      "expected_summary": "30 baris tersimpan permanen pada rfid_raw_observations mencakup port 1, 2, dan 3",
+      "actual_summary": "Tersimpan 30 baris pada rfid_raw_observations untuk port [1, 2, 3]",
+      "status": "PASS",
+      "raw_evidence": {
+        "action": {
+          "ingested_count": 30,
+          "ports": [
+            1,
+            2,
+            3
+          ]
+        },
+        "db_count": 30
+      }
+    },
+    {
+      "case_id": "BB-02",
+      "fr_code": "FR-02",
+      "title": "Agregasi Sliding Window dan Penyaringan Truncated Mean (TM20)",
+      "tested_at_wita": "2026-12-11T14:13:48+08:00",
+      "input_summary": "10 sampel/port berisi 4 lonjakan ekstrem (-40..-105 dBm) serta skenario <5 sampel (3 bacaan)",
+      "expected_summary": "TM20 memangkas 20% ekor atas-bawah menjadi -76,5 dBm; skenario <5 sampel merata ke -76,0 dBm",
+      "actual_summary": "TM20=[-76.5, -76.5, -76.5] (n=[10, 10, 10]); fallback=[-76, -76, -76] (n=[3, 3, 3])",
+      "status": "PASS",
+      "raw_evidence": {
+        "tm20_filtered": [
+          -76.5,
+          -76.5,
+          -76.5
+        ],
+        "tm20_counts": [
+          10,
+          10,
+          10
+        ],
+        "fallback_filtered": [
+          -76,
+          -76,
+          -76
+        ],
+        "fallback_counts": [
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "case_id": "BB-03",
+      "fr_code": "FR-03",
+      "title": "Inferensi Jarak 3D-LDPL dan Trilaterasi LLS_2D via HTTP REST",
+      "tested_at_wita": "2026-12-11T14:13:48+08:00",
+      "input_summary": "Vektor TM20 [-76,46; -77,03; -76,75] dBm (n=[10,10,10], profil U05) via FastAPI & Laravel Action",
+      "expected_summary": "HTTP 200 SUCCESS, koordinat (2,114; 4,066) m, sqrt(f)<=2,26 m, status CURRENT (CALIB-PREMACHINING-V2-BEST-RAW-20261207)",
+      "actual_summary": "HTTP 200 SUCCESS: (2.114; 4.066) m, sqrt(f)=0.255 m, DB=CURRENT",
+      "status": "PASS",
+      "raw_evidence": {
+        "fastapi": {
+          "epc": "E280689400004035BB000001",
+          "x_coordinate": 2.1144882405615215,
+          "y_coordinate": 4.065979872266069,
+          "geometric_discrepancy": 0.2551824378338749,
+          "is_valid": true,
+          "estimation_status": "SUCCESS",
+          "failure_reason": null,
+          "recommended_lifecycle_status": "CURRENT",
+          "calibration_version": "CALIB-PREMACHINING-V2-BEST-RAW-20261207",
+          "calculated_at": "2026-12-11T06:13:48.388831Z"
+        },
+        "laravel": {
+          "status": "CURRENT",
+          "x": 2.1144882405615215,
+          "y": 4.065979872266069,
+          "calibration": "CALIB-PREMACHINING-V2-BEST-RAW-20261207"
+        }
+      }
+    },
+    {
+      "case_id": "BB-04",
+      "fr_code": "FR-04",
+      "title": "Penolakan Pengamatan Antena Kurang dari 3 (INSUFFICIENT_OBSERVATIONS)",
+      "tested_at_wita": "2026-12-11T14:13:48+08:00",
+      "input_summary": "Permintaan inferensi dengan read_counts=[10, 10, 0] (Antena 3 tidak membaca)",
+      "expected_summary": "is_valid=false, estimation_status=FAILED, failure_reason=INSUFFICIENT_OBSERVATIONS, koordinat null",
+      "actual_summary": "is_valid=False, status=FAILED, reason=INSUFFICIENT_OBSERVATIONS, coord=(None, None)",
+      "status": "PASS",
+      "raw_evidence": {
+        "epc": "E280689400004035BB000001",
+        "x_coordinate": null,
+        "y_coordinate": null,
+        "geometric_discrepancy": null,
+        "is_valid": false,
+        "estimation_status": "FAILED",
+        "failure_reason": "INSUFFICIENT_OBSERVATIONS",
+        "recommended_lifecycle_status": "STALE",
+        "calibration_version": "CALIB-PREMACHINING-V2-BEST-RAW-20261207",
+        "calculated_at": "2026-12-11T06:13:48.736975Z"
+      }
+    },
+    {
+      "case_id": "BB-05",
+      "fr_code": "FR-04",
+      "title": "Penolakan Anomali Residual Geometris > 2,26 m (EXCEEDED_RESIDUAL_TOLERANCE)",
+      "tested_at_wita": "2026-12-11T14:13:49+08:00",
+      "input_summary": "Vektor RSSI anomali [-73,19; -73,30; -73,10] dBm (profil U04) pada tag berposisi valid (2,114; 4,066)",
+      "expected_summary": "FastAPI EXCEEDED_RESIDUAL_TOLERANCE (sqrt(f)>2,26 m); Laravel menahan koordinat (2,114; 4,066) berstatus STALE",
+      "actual_summary": "FastAPI EXCEEDED_RESIDUAL_TOLERANCE (sqrt(f)=2.444 m); DB status=STALE, pos=(2.114; 4.066)",
+      "status": "PASS",
+      "raw_evidence": {
+        "fastapi": {
+          "epc": "E280689400004035BB000001",
+          "x_coordinate": 2.0623979851327925,
+          "y_coordinate": 4.654276609737568,
+          "geometric_discrepancy": 2.4443499672597704,
+          "is_valid": false,
+          "estimation_status": "FAILED",
+          "failure_reason": "EXCEEDED_RESIDUAL_TOLERANCE",
+          "recommended_lifecycle_status": "STALE",
+          "calibration_version": "CALIB-PREMACHINING-V2-BEST-RAW-20261207",
+          "calculated_at": "2026-12-11T06:13:48.737558Z"
+        },
+        "laravel": {
+          "status": "STALE",
+          "x": 2.114,
+          "y": 4.066
+        }
+      }
+    },
+    {
+      "case_id": "BB-06",
+      "fr_code": "FR-04",
+      "title": "Penolakan Koordinat di Luar Batas Area Kerja Tanpa Clamping (OUT_OF_BOUNDS)",
+      "tested_at_wita": "2026-12-11T14:13:49+08:00",
+      "input_summary": "Vektor RSSI ekstrem [-92,0; -92,0; -64,0] dBm menghasilkan solusi mentah di luar [0,13]x[0,7] m",
+      "expected_summary": "FastAPI OUT_OF_BOUNDS (is_valid=false) tanpa clamping; DB aktif tetap (2,114; 4,066), koordinat mentah dicatat ke riwayat OUT_OF_BOUNDS",
+      "actual_summary": "FastAPI OUT_OF_BOUNDS (175.36; 184.97) m; aktif tetap (2.114; 4.066) m",
+      "status": "PASS",
+      "raw_evidence": {
+        "fastapi": {
+          "epc": "E280689400004035BB000001",
+          "x_coordinate": 175.35556141899227,
+          "y_coordinate": 184.9695454757393,
+          "geometric_discrepancy": 388.7736720844006,
+          "is_valid": false,
+          "estimation_status": "OUT_OF_BOUNDS",
+          "failure_reason": null,
+          "recommended_lifecycle_status": "STALE",
+          "calibration_version": "CALIB-PREMACHINING-V2-BEST-RAW-20261207",
+          "calculated_at": "2026-12-11T06:13:49.068184Z"
+        },
+        "laravel": {
+          "curr_status": "STALE",
+          "curr_x": 2.114,
+          "curr_y": 4.066,
+          "hist_oob_x": 175.356,
+          "hist_oob_y": 184.97
+        }
+      }
+    },
+    {
+      "case_id": "BB-07",
+      "fr_code": "FR-04",
+      "title": "Validasi Skema Ketat (HTTP 422) dan Deteksi Matriks Geometri Singular",
+      "tested_at_wita": "2026-12-11T14:13:49+08:00",
+      "input_summary": "Request calibration_version asing, penyusupan atribut part_name, serta uji geometri kolinear pada solver",
+      "expected_summary": "Penolakan HTTP 422 untuk versi kalibrasi asing dan metadata bisnis; solver mendeteksi SINGULAR_GEOMETRY",
+      "actual_summary": "HTTP 422 (kalibrasi asing), HTTP 422 (atribut terlarang), solver=SINGULAR_GEOMETRY",
+      "status": "PASS",
+      "raw_evidence": {
+        "cal_422": {
+          "error": "Unprocessable Entity",
+          "message": "Requested calibration version 'UNKNOWN-VERSION-X' is not active or available on this instance.",
+          "details": [
+            {
+              "loc": [
+                "body",
+                "calibration_version"
+              ],
+              "msg": "Requested calibration version 'UNKNOWN-VERSION-X' is not active or available on this instance.",
+              "type": "value_error"
+            }
+          ]
+        },
+        "meta_422": {
+          "error": "Unprocessable Entity",
+          "message": "Request payload failed validation schema checks.",
+          "details": [
+            {
+              "type": "extra_forbidden",
+              "loc": [
+                "body",
+                "part_name"
+              ],
+              "msg": "Extra inputs are not permitted",
+              "input": "Heavy Cylinder"
+            }
+          ]
+        },
+        "singular": {
+          "is_valid": false,
+          "reason": "SINGULAR_GEOMETRY"
+        }
+      }
+    },
+    {
+      "case_id": "BB-08",
+      "fr_code": "FR-05",
+      "title": "Manajemen Siklus Status TERKINI, TERTAHAN, dan Fail-Closed BELUM_TERAMATI",
+      "tested_at_wita": "2026-12-11T14:13:50+08:00",
+      "input_summary": "Tag baru gagal gerbang (<5 bacaan Port 3), pemulihan tag BB000001 ke valid, serta tag kedaluwarsa timeout",
+      "expected_summary": "Tag baru tetap NULL (BELUM_TERAMATI, tanpa koordinat (0,0)); tag pulih -> CURRENT; tag lewat batas waktu -> STALE",
+      "actual_summary": "tag_baru_null=True, pemulihan=CURRENT, lewat_timeout=STALE",
+      "status": "PASS",
+      "raw_evidence": {
+        "unseen_is_null": true,
+        "recovered_status": "CURRENT",
+        "historical_stale_status": "STALE",
+        "staleness_timeout_cfg": 30
+      }
+    },
+    {
+      "case_id": "BB-09",
+      "fr_code": "FR-06",
+      "title": "Pencatatan Riwayat Jejak Spasial dan Provenansi Versi Kalibrasi",
+      "tested_at_wita": "2026-12-11T14:13:50+08:00",
+      "input_summary": "Inspeksi seluruh baris rfid_coordinates_history untuk EPC E280689400004035BB000001",
+      "expected_summary": "Tercatat kronologis status CURRENT, FAILED, OUT_OF_BOUNDS beserta provenansi CALIB-PREMACHINING-V2-BEST-RAW-20261207",
+      "actual_summary": "4 entri riwayat, status=['CURRENT', 'FAILED', 'OUT_OF_BOUNDS', 'CURRENT'], kalibrasi=['CALIB-PREMACHINING-V2-BEST-RAW-20261207']",
+      "status": "PASS",
+      "raw_evidence": {
+        "count": 4,
+        "statuses": [
+          "CURRENT",
+          "FAILED",
+          "OUT_OF_BOUNDS",
+          "CURRENT"
+        ],
+        "calibrations": [
+          "CALIB-PREMACHINING-V2-BEST-RAW-20261207"
+        ]
+      }
+    },
+    {
+      "case_id": "BB-10",
+      "fr_code": "FR-07",
+      "title": "Visualisasi Peta 2D, Pencarian/Filter Status, dan Panel Drawer Detail Part",
+      "tested_at_wita": "2026-12-11T14:13:59+08:00",
+      "input_summary": "Navigasi headless Chromium ke /pre-machining/monitoring, filter 'E280689400004035BB000001', buka drawer",
+      "expected_summary": "Peta 2D menampilkan tag uji & lencana status; drawer memuat koordinat, RSSI per antena, versi kalibrasi, & riwayat",
+      "actual_summary": "filter_ok=True, status_ui=True, drawer=True, kalibrasi=True, riwayat=True",
+      "status": "PASS",
+      "raw_evidence": {
+        "url": "/pre-machining/monitoring",
+        "filtered_epc_visible": true,
+        "has_status_badge": true,
+        "drawer_opened": true,
+        "drawer_has_calibration": true,
+        "drawer_has_history": true,
+        "screenshots": [
+          "<repo-root>/thesis/black-box-testing/screenshots/bb11_konfigurasi_model_v2.png",
+          "<repo-root>/thesis/black-box-testing/screenshots/bb10a_monitoring_peta_terkini_filter.png",
+          "<repo-root>/thesis/black-box-testing/screenshots/bb10b_monitoring_drawer_riwayat.png"
+        ]
+      }
+    },
+    {
+      "case_id": "BB-11",
+      "fr_code": "FR-07",
+      "title": "Antarmuka Manajemen Konfigurasi Model Spasial (Versi 2)",
+      "tested_at_wita": "2026-12-11T14:13:59+08:00",
+      "input_summary": "Navigasi headless Chromium ke /pre-machining/configuration",
+      "expected_summary": "Halaman konfigurasi menampilkan status ONLINE, metode LDPL_LLS, interval 2500 ms, dan CALIB-PREMACHINING-V2-BEST-RAW-20261207",
+      "actual_summary": "ONLINE=True, LDPL_LLS=True, interval_2500=True, bundle=True",
+      "status": "PASS",
+      "raw_evidence": {
+        "url": "/pre-machining/configuration",
+        "has_online_badge": true,
+        "has_calibration_version": true,
+        "has_ldpl_lls": true,
+        "has_interval_2500": true
+      }
+    }
+  ]
+}

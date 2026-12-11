@@ -62,7 +62,7 @@ globs: "thesis/manuscript/**/*.md"
 3. **Canonical Hardware & Carrier Nomenclature**:
    - Fixed UHF RFID reader: **Chainway URA4** running Android 13 (never append the synthetic suffix `(A13)`).
    - Directional reader antennas: **3 unit antena direksional Ant-RC05** (5 dBi RHCP, $902\text{--}928\text{ MHz}$) mounted on portable tripods ($z_{\text{ant}} = 1{,}45\text{ m}$, $30^\circ$ downtilt) connected via **$5{,}00\text{ m}$ coaxial feeder cables on Ports 1 and 3** and a **$3{,}00\text{ m}$ coaxial feeder cable on Port 2** (attenuation difference absorbed by independent per-antenna LDPL calibration).
-   - Handheld registration device: **Zebra TC21** paired via BLE with **Chainway R6** UHF RFID sled (used strictly for initial *part* registration and *tag* linking, not continuous coordinate inference).
+   - **Excluded Operational / Edge Auxiliaries**: Handheld **Zebra TC21** + **Chainway R6** BLE onboarding and URA4 offline edge buffering are outside the core localization FR and black-box testing scope (`FR-01`–`FR-07`).
    - Tag attachment medium: Always write `*part-associated tag carrier*` in plain italics (never bolded). Describe it accurately based on field evidence as an industrial laminated card with a yellow border attached to heavy steel *parts* via a wire tie (*kawat pengikat*), carrying two thermal salvage stickers (Work Order barcode and Routing/repair details with QR codes) and an *on-metal* passive UHF RFID *tag*. Avoid over-specifying mechanical minutiae (`laminated hang-tag`, `chamfered corners`, `metal eyelet / mata ayam`, `twist wire / kawat pilin fleksibel`).
 
 4. **Canonical Localization Status Identifiers**:

@@ -15,5 +15,4 @@
 | **Gambar 3.3.** | Diagram Tata Letak Penempatan Tiga Antena | 51 |
 | **Gambar 3.4.** | *Entity Relationship Diagram* | 52 |
 | **Gambar 3.5.** | *Mockup* Dasbor Pemantauan Spasial 2D | 55 |
-| **Gambar 3.6.** | *Mockup* Registrasi dan Penautan *Part* Perangkat Genggam | 56 |
-| **Gambar 3.7.** | *Mockup* Riwayat dan Pelacakan Spasial *Part* | 57 |
+| **Gambar 3.6.** | *Mockup* Riwayat dan Pelacakan Spasial *Part* | 57 |

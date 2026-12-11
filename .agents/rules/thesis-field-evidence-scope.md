@@ -9,7 +9,11 @@ trigger: always_on
 
 Whenever any agent accesses `<repo-root>/field-documentation/` for undergraduate thesis (Tugas Akhir / TA) purposes—including drafting or updating `thesis/manuscript/` (Front Matter, Bab I–V, Lampiran, Riwayat Penulis), `thesis/presentations/`, `thesis/submissions/`, `thesis/correspondence/`, or conducting TA data/result verification—the agent **must strictly use data, information, statistical metrics, model parameters, calculations, CSV tables, charts, system UI screenshots, and narrative reports exclusively from `field-documentation/thesis/`**.
 
-Authorized TA evidence locations inside `field-documentation/` are strictly limited to:
+Notice the functional/evidence split:
+- Functional black-box test verification (`FR-01`–`FR-07`, addressing Rumusan Masalah 1) lives exclusively under `thesis/black-box-testing/`.
+- Empirical RF field data, calculations, charts, system UI screenshots, and 1D/2D performance reports sourced from `field-documentation/` (addressing Rumusan Masalah 2–3) live exclusively under `field-documentation/thesis/`.
+
+Authorized TA empirical evidence locations inside `field-documentation/` are strictly limited to:
 - [`field-documentation/thesis/AGENTS.md`](../../field-documentation/thesis/AGENTS.md) and [`field-documentation/thesis/README.md`](../../field-documentation/thesis/README.md)
 - `field-documentation/thesis/results/*.csv`
 - `field-documentation/thesis/reports/*.md`

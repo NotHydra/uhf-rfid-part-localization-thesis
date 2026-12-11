@@ -11,7 +11,6 @@ Bagian ini memaparkan landasan teori, metodologi rekayasa, dan kajian literatur 
   - [2.2.4. Spesifikasi dan Karakteristik Perangkat Keras Penginderaan](2.2.4_Spesifikasi_dan_Karakteristik_Perangkat_Keras_Penginderaan.md)
 - [2.3. Internet of Things dan Integrasi Sistem Lokalisasi](2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md)
   - [2.3.1. Arsitektur Empat Lapisan *Internet of Things*](2.3.1_Arsitektur_Empat_Lapisan_Internet_of_Things.md)
-  - [2.3.2. *Buffering* Lokal dan Penanganan Data Duplikat](2.3.2_Buffering_Lokal_dan_Penanganan_Data_Duplikat.md)
 - [2.4. Objek dan Lingkungan Lokalisasi](2.4_Objek_dan_Lingkungan_Lokalisasi.md)
   - [2.4.1. Karakteristik Part dan Part-Associated Tag Carrier](2.4.1_Karakteristik_Part_dan_Part_Associated_Tag_Carrier.md)
   - [2.4.2. Karakteristik Tata Letak Terbuka dan Penataan Beban Palet](2.4.2_Karakteristik_Tata_Letak_Terbuka_dan_Penataan_Beban_Palet.md)
