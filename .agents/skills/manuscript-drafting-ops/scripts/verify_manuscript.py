@@ -90,6 +90,8 @@ prohibited_global = [
     "temporer",
     "domain kerja",
     "jendela berjalan",
+    "jendela bersih",
+    "jendela kalibrasi bersih",
     "estimasi sintetik",
     "koordinat semu",
     "posisi semu",

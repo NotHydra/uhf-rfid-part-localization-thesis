@@ -48,6 +48,7 @@ globs: "thesis/manuscript/**/*.md"
    - When a technical term has no precise Indonesian equivalent, or when the English form is the established term in the RF, statistical, or software engineering literature, use the italicized English term instead of a coined Indonesian calque. Representative examples are *clamping*, *outlier*, *boresight*, *settled window*, *sliding window*, *time window*, *timestamp*, *port*, *goodness of fit*, *ground truth*, and *endpoint*. Write *timestamp* directly instead of the coined calque *cap waktu*.
    - Introduce the term in plain italics at its first mention in the chapter, gloss it once in Indonesian within the same sentence, then reuse the same form consistently in the remainder of the chapter.
    - The prohibited-term list enforced by `.agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py` remains the hard floor. Legacy English calques and low-quality Indonesian diction on that list stay prohibited regardless of this allowance.
+   - Write *settled window* for a fixed-position observation segment in which the *tag* is stationary and the RSSI stream has stabilized. The term covers both calibration and evaluation windows, and the verifier rejects `jendela bersih` and `jendela kalibrasi bersih`.
 
 ---
 
