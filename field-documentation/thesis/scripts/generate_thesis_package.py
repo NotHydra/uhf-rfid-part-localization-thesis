@@ -667,7 +667,7 @@ def plot_1d_ldpl_single_antenna(
 ) -> None:
     """Plot single-panel canonical 3D-LDPL combining Kalibrasi Penuh & Terbaik (RAW & TM20) on d_3D."""
     d3d_all = [math.hypot(d, delta_h) for d in d_xy_all]
-    d_extrap_start = 0.85
+    d_extrap_start = 0.25
     d_axis_max = 3.75
 
     fit_all_raw = fit_raw_pooled_ldpl(d3d_all, samples_all)
@@ -784,7 +784,7 @@ def plot_1d_ldpl_single_antenna(
         zorder=9,
     )
 
-    ax.set_xlim(0.75, 3.88)
+    ax.set_xlim(0.0, 3.88)
     ax.xaxis.set_major_locator(MultipleLocator(0.5))
     ax.xaxis.set_major_formatter(id_comma_formatter(1))
     y_lo = min(float(np.min(all_y)), y_c_min) - 5.2
@@ -946,10 +946,10 @@ def plot_1d_vs_freespace(
                     zorder=7,
                 )
 
-            x_lo = np.linspace(0.85, float(d3d_all[0]), 180)
+            x_lo = np.linspace(0.50, float(d3d_all[0]), 180)
             x_hi = np.linspace(float(d3d_all[0]), max(d3d_all), 200)
             x_right = np.linspace(max(d3d_all), 3.75, 80) if max(d3d_all) < 3.74 else None
-            x_full = np.linspace(0.85, 3.75, 360)
+            x_full = np.linspace(0.50, 3.75, 360)
 
             ax.plot(
                 x_hi,
@@ -997,7 +997,7 @@ def plot_1d_vs_freespace(
                 zorder=8,
             )
 
-            ax.set_xlim(0.75, 3.88)
+            ax.set_xlim(0.0, 3.88)
             ax.xaxis.set_major_locator(MultipleLocator(0.5))
             ax.xaxis.set_major_formatter(id_comma_formatter(1))
             ax.set_title(f"{PORT_NAMES[port]} ({mode})", fontsize=9.8, pad=6)
@@ -1005,7 +1005,7 @@ def plot_1d_vs_freespace(
                 ax.set_xlabel(r"Jarak Miring 3D dari Antena, $d_{3\mathrm{D}}$ (m)")
             if c_idx == 0:
                 ax.set_ylabel("RSSI (dBm)")
-            ax.set_ylim(-96.0, -60.0)
+            ax.set_ylim(-96.0, -56.0)
             ax.yaxis.set_major_locator(MultipleLocator(4.0))
             ax.yaxis.set_major_formatter(id_comma_formatter(0))
             ax.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=6.7)
@@ -1047,7 +1047,7 @@ def plot_1d_raw_vs_tm20_comparison(
         tm_pts = [truncated_mean(arr, 0.20) for arr in samples_all]
         ax.scatter(d3d_all, tm_pts, s=38, facecolor="#ffffff", edgecolor=C_NAVY, linewidth=1.3, marker="o", label="Titik TM20 (α = 0,20)", zorder=7)
 
-        x_full = np.linspace(0.85, 3.75, 360)
+        x_full = np.linspace(0.25, 3.75, 360)
         curves = [
             (fit_all_raw, C_ALL, "-", 1.85, "Kalibrasi Penuh (RAW)", 4),
             (fit_all_tm, C_TM20_ALL, "--", 2.00, "Kalibrasi Penuh (TM20)", 5),
@@ -1102,7 +1102,7 @@ def plot_1d_raw_vs_tm20_comparison(
             zorder=8,
         )
 
-        ax.set_xlim(0.75, 3.88)
+        ax.set_xlim(0.0, 3.88)
         ax.xaxis.set_major_locator(MultipleLocator(0.5))
         ax.xaxis.set_major_formatter(id_comma_formatter(1))
         y_lo = min(float(np.min(all_y)), y_c_min) - 4.0
