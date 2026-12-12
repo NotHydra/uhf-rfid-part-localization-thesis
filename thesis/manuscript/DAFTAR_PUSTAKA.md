@@ -22,7 +22,7 @@ Dahiya, S., Chawla, R. dan Fortino, G., 2026. CSL-YMS: Sensor-Fusion and Energy 
 
 Electron, 2026. *EL-UHF-MT05*. Electron Indonesia. https://electron.id/produk/el-uhf-mt05/.
 
-GS1, 2018. *EPC™ Radio-Frequency Identity Protocols Generation-2 UHF RFID Standard: Specification for RFID Air Interface Protocol for Communications at 860 MHz–960 MHz, Release 2.0.1, Ratified Standard*. Brussels: GS1 AISBL. https://www.gs1.org/standards/epc-rfid/uhf-air-interface-protocol.
+GS1, 2018. *EPC™ Radio-Frequency Identity Protocols Generation-2 UHF RFID Standard: Specification for RFID Air Interface Protocol for Communications at 860 MHz–960 MHz, Release 2.1, Ratified Standard*. Brussels: GS1 AISBL. https://www.gs1.org/standards/epc-rfid/uhf-air-interface-protocol.
 
 GS1, 2025. *EPC Tag Data Standard (TDS), Release 2.3, Ratified Standard*. Brussels: GS1 AISBL. https://www.gs1.org/standards/tds.
 
@@ -32,7 +32,7 @@ Illowsky, B. dan Dean, S., 2023. *Introductory Statistics*. 2nd ed. Houston, Tex
 
 Jiang, Z., Li, B., Yang, M. dan Yan, Z., 2020. LC-DFSA: Low Complexity Dynamic Frame Slotted Aloha Anti-Collision Algorithm for RFID System. *Sensors*, 20(1), 228, pp.1–13. https://doi.org/10.3390/s20010228.
 
-Jing, C., Sun, T., Chen, Q., Du, M., Wang, M., Wang, S. dan Wang, J., 2019. A Robust Noise Mitigation Method for the Mobile RFID Location in Built Environment. *Sensors*, 19(9), 2143. https://doi.org/10.3390/s19092143.
+Jing, C., Sun, T., Chen, Q., Du, M., Wang, M., Wang, S. dan Wang, J., 2019. A Robust Noise Mitigation Method for the Mobile RFID Location in Built Environment. *Sensors*, 19(9), 2143, pp.1–16. https://doi.org/10.3390/s19092143.
 
 Jo, H.J. dan Kim, S., 2018. Indoor Smartphone Localization Based on LOS and NLOS Identification. *Sensors*, 18(11), 3987, pp.1–14. https://doi.org/10.3390/s18113987.
 
@@ -45,6 +45,10 @@ Nguyen, T.L.N., Vy, T.D. dan Shin, Y., 2019. An Efficient Hybrid RSS-AoA Localiz
 Olawoye, U. dan Gross, J.N., 2026. Geometric Clustering for Distributed Fault Detection and Identification in Range–Based Cooperative Localization Without Fixed Reference Nodes. *Applied Sciences*, 16(10), 5137, pp.1–24. https://doi.org/10.3390/app16105137.
 
 Pereira, J.S., 2025. Long-Range RFID Indoor Positioning System for an Autonomous Wheelchair. *Sensors*, 25(8), 2542, pp.1–28. https://doi.org/10.3390/s25082542.
+
+PT Komatsu Remanufacturing Asia, 2026. *Home: PT Komatsu Remanufacturing Asia Balikpapan Facility*. Balikpapan: PT Komatsu Remanufacturing Asia. https://kra.co.id/.
+
+Rubio, J.C. dan Bolduc, M., 2026. Flexible Printed RFID Tag Antennas for Scalable and Sustainable IoT: Design Physics, Manufacturing Technologies, and System-Level Validation. *Sensors*, 26(19), 6288, pp.1–40. https://doi.org/10.3390/s26196288.
 
 Schyga, J., Hinckeldeyn, J. dan Kreutzfeldt, J., 2022. Meaningful Test and Evaluation of Indoor Localization Systems in Semi-Controlled Environments. *Sensors*, 22(7), 2797, pp.1–37. https://doi.org/10.3390/s22072797.
 
@@ -59,5 +63,7 @@ Tran, Q.-K. dan Ryoo, Y.-J., 2025. Multi-Sensor Fusion Framework for Reliable Lo
 Wang, Y., Yang, W., Wang, Z., Zhou, W., Li, L. dan Zou, H., 2019. Location of Moving Targets in Substation Non-Line-of-Sight Environment. *Sensors*, 19(23), 5321, pp.1–19. https://doi.org/10.3390/s19235321.
 
 Yu, Z., Liu, Q. dan Qian, Y., 2026. Heteroscedastic Bias-Robust Projected Gradient Descent for UWB Localization in Complex Indoor Environments. *Sensors*, 26(14), 4578, pp.1–21. https://doi.org/10.3390/s26144578.
+
+Zhang, M., Liu, Z., Shen, C., Wu, J. dan Zhao, A., 2022. A Review of Radio Frequency Identification Sensing Systems for Structural Health Monitoring. *Materials*, 15(21), 7851, pp.1–28. https://doi.org/10.3390/ma15217851.
 
 Zhang, Y., Gong, X., Liu, K. dan Zhang, S., 2021. Localization and Tracking of an Indoor Autonomous Vehicle Based on the Phase Difference of Passive UHF RFID Signals. *Sensors*, 21(9), 3286, pp.1–14. https://doi.org/10.3390/s21093286.
