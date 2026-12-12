@@ -8,8 +8,8 @@ globs: "thesis/manuscript/**/*.md"
 ## 1. Figure & Table Numbering, Captions, and Cross-Reference Discipline
 
 1. **Sequential Chapter-Prefixed Numbering**:
-   - Figures use **`Gambar X.Y`** (e.g., `Gambar 2.1` through `Gambar 2.8` in Chapter 2; `Gambar 3.1` through `Gambar 3.5` in Chapter 3).
-   - Tables use **`Tabel X.Y`** (e.g., `Tabel 2.1` in Chapter 2; `Tabel 3.1` through `Tabel 3.5` in Chapter 3).
+   - Figures use **`Gambar X.Y`** (e.g., `Gambar 2.1` through `Gambar 2.8` in Chapter 2; `Gambar 3.1` through `Gambar 3.6` in Chapter 3; `Gambar 4.1` through `Gambar 4.30` in Chapter 4).
+   - Tables use **`Tabel X.Y`** (e.g., `Tabel 2.1` through `Tabel 2.3` in Chapter 2; `Tabel 3.1` through `Tabel 3.5` in Chapter 3; `Tabel 4.1` through `Tabel 4.13` in Chapter 4).
    - **Caption Placement**:
      - **Table captions (`Tabel X.Y ...`)** are placed **above** the table.
      - **Figure captions (`Gambar X.Y ...`)** are placed **below** the figure or Mermaid diagram block.
@@ -26,7 +26,7 @@ globs: "thesis/manuscript/**/*.md"
 
 ## 2. Mermaid Diagram Standards (Chapter 3 Engineering Diagrams)
 
-All system architecture, flowchart, sequence, and spatial layout diagrams in Chapter 3 (`Gambar 3.1` to `Gambar 3.5`) must be authored as native fenced `mermaid` code blocks (and rendered to high-resolution PNGs in `thesis/assets/images/` or `thesis/assets/diagrams/`):
+All system architecture, flowchart, sequence, and spatial layout diagrams in Chapter 3 (`Gambar 3.1` to `Gambar 3.6`) must be authored as native fenced `mermaid` code blocks (and rendered to high-resolution PNGs in `thesis/assets/images/` or `thesis/assets/diagrams/`):
 
 1. **Supported Mermaid Diagram Types & Syntax Safety**:
    - Use only `flowchart TD` / `flowchart LR` or `sequenceDiagram`. Never use ASCII art, PlantUML, or unsupported Mermaid beta types.
