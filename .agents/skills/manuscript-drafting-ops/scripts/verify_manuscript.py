@@ -709,7 +709,7 @@ else:
 print("\n[12] Checking Sequential Gapless Figure & Table Numbering across Bab II, III, IV...")
 numbering_errors = []
 expected_totals = {
-    ("Gambar", 2): 10, ("Gambar", 3): 6, ("Gambar", 4): 30,
+    ("Gambar", 2): 10, ("Gambar", 3): 7, ("Gambar", 4): 30,
     ("Tabel", 2): 4, ("Tabel", 3): 5, ("Tabel", 4): 13,
 }
 for chapter, files in chapter_files.items():
@@ -814,9 +814,9 @@ if os.path.isdir(images_dir):
             )
 
 erd_png = os.path.join(thesis_dir, "assets", "diagrams", "erd-database.png")
-erd_figure = os.path.join(images_dir, "gambar-3.4-erd-database.png")
+erd_figure = os.path.join(images_dir, "gambar-3.5-erd-database.png")
 if os.path.exists(erd_png) and os.path.exists(erd_figure) and _sha256(erd_png) != _sha256(erd_figure):
-    image_errors.append("assets/diagrams/erd-database.png and assets/images/gambar-3.4-erd-database.png are not byte-identical")
+    image_errors.append("assets/diagrams/erd-database.png and assets/images/gambar-3.5-erd-database.png are not byte-identical")
 
 if image_errors:
     print("FAILED: Image asset audit violations found:")

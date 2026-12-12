@@ -15,9 +15,10 @@
 | **Gambar 3.1.** | Diagram Alir Proyek | 38 |
 | **Gambar 3.2.** | Diagram Arsitektur Sistem | 48 |
 | **Gambar 3.3.** | Diagram Tata Letak Penempatan Tiga Antena | 51 |
-| **Gambar 3.4.** | *Entity Relationship Diagram* | 52 |
-| **Gambar 3.5.** | *Mockup* Dasbor Pemantauan Spasial 2D | 55 |
-| **Gambar 3.6.** | *Mockup* Riwayat dan Pelacakan Spasial *Part* | 57 |
+| **Gambar 3.4.** | Diagram Tampak Samping Penampang Vertikal Antena dan Ketinggian *Tag* | — |
+| **Gambar 3.5.** | *Entity Relationship Diagram* | 52 |
+| **Gambar 3.6.** | *Mockup* Dasbor Pemantauan Spasial 2D | 55 |
+| **Gambar 3.7.** | *Mockup* Riwayat dan Pelacakan Spasial *Part* | 57 |
 | **Gambar 4.1.** | Realisasi Instalasi Fisik Segitiga Antena Setup v2 dan *Fixed Reader* Chainway URA4 (Dokumentasi Lapangan) | — |
 | **Gambar 4.2.** | Visualisasi Denah Area Kerja dan Segitiga Antena pada Antarmuka Pemantauan | — |
 | **Gambar 4.3.** | Peta 2D Hasil Pengujian *Black Box* dengan Pin Terfilter dan Lencana Status | — |
