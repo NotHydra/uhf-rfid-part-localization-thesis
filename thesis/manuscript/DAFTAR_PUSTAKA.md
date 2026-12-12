@@ -20,6 +20,8 @@ Costa, F., Genovesi, S., Borgese, M., Michel, A., Dicandia, F.A. dan Manara, G.,
 
 Dahiya, S., Chawla, R. dan Fortino, G., 2026. CSL-YMS: Sensor-Fusion and Energy Efficient Task Scheduling. *Applied Sciences*, 16(4), 1732, pp.1–13. https://doi.org/10.3390/app16041732.
 
+Electron, 2026. *EL-UHF-MT05*. Electron Indonesia. https://electron.id/produk/el-uhf-mt05/.
+
 GS1, 2018. *EPC™ Radio-Frequency Identity Protocols Generation-2 UHF RFID Standard: Specification for RFID Air Interface Protocol for Communications at 860 MHz–960 MHz, Release 2.0.1, Ratified Standard*. Brussels: GS1 AISBL. https://www.gs1.org/standards/epc-rfid/uhf-air-interface-protocol.
 
 GS1, 2025. *EPC Tag Data Standard (TDS), Release 2.3, Ratified Standard*. Brussels: GS1 AISBL. https://www.gs1.org/standards/tds.
