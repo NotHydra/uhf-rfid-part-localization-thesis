@@ -5,11 +5,12 @@
 | Parameter | Source-Grounded Value |
 |---|---|
 | **Citation Key** | `olawoye-dan-gross-2026` |
-| **Source Title** | *Geometric Clustering for Distributed Fault Detection and Identification in Range-Based Cooperative Localization Without Fixed Reference Nodes* |
+| **Source Title** | *Geometric Clustering for Distributed Fault Detection and Identification in Range–Based Cooperative Localization Without Fixed Reference Nodes* |
 | **Authors or Organization** | Uthman Olawoye and Jason N. Gross |
 | **Publication** | *Applied Sciences*, Volume 16, Issue 10, Article 5137 (`pp. 1–24`) |
 | **Publication Date** | 21 May 2026 |
-| **Archival Format** | Gold Open Access article metadata (`10.3390/app16105137`; binary PDF archival blocked in terminal sandbox) |
+| **PDF Length** | 24 pages |
+| **Archival Format** | Gold Open Access PDF (`olawoye-dan-gross-2026.pdf`) |
 | **DOI or Identifier** | [10.3390/app16105137](https://doi.org/10.3390/app16105137) |
 | **Access and License Statement** | Gold Open Access under MDPI Creative Commons Attribution 4.0 (CC BY 4.0) |
 

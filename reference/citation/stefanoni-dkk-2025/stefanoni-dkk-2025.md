@@ -28,14 +28,14 @@
 
 ## 4. Key Mathematical Formulations (Verbatim Concepts)
 
-### Linear Least Squares (LLS) Closed-Form Trilateration (pp. 5–8)
+### Log-Distance Path Loss (LDPL) Relation (`Sec. 2.2.1`, p. 5, Eq. 3)
 
-The survey articulates that trilateration based on distance estimates from multiple fixed reference nodes can be linearized by subtracting circle equations to form a system of linear equations solvable via closed-form Linear Least Squares (LLS), eliminating the divergence risk of iterative non-linear solvers in embedded microservices.
+In Section 2.2.1, the survey summarizes RSSI-based localization using at least three anchors and formulates the Log-Normal Distance Path Loss (LDPL) model (`Eq. 3`), noting that localization accuracy depends on knowing the path-loss exponent $n$ (often estimated via MLE or LLS) and that small-scale shadowing and multipath propagation cause non-monotonic trends:
 
-### Non-Linear Geometric Range Error Cost Function (p. 27, Eq. 32)
+$$PL_d = \overline{PL(d_0)} + 10n \log_{10}\left(\frac{d}{d_0}\right)$$
 
-In geometric range evaluation, consistency between an estimated position $(x, y)$ and radial range measurements $d_i$ across 3 fixed anchor positions $(a_i, b_i)$ is formulated verbatim as the non-linear error function (p. 27, Eq. 32):
+### Non-Linear Geometric Range Error Cost Function (`Sec. 3.1.2`, p. 27, Eq. 32)
+
+In Section 3.1.2 (Trilateration and Multilateration), the survey notes failure modes when anchor points are collinear or distance circles do not intersect at a single point, and presents the non-linear range error function `Eq. (32)` between estimated coordinates $(x, y)$ and anchor positions $(a_i, b_i)$ with measured ranges $d_i$ (noting Taylor-series approximation and iterative minimization):
 
 $$f(x, y) = \sum_{i=1}^{3} \left(\sqrt{(x - a_i)^2 + (y - b_i)^2} - d_i\right)^2$$
-
-In operational quality gating, this geometric range error function (in $\text{m}^2$) evaluates whether intersecting circles converge to a single consistent point ($f(x, y) \approx 0$) or diverge due to severe multi-path propagation anomalies on metallic workshop surfaces, serving as an admission threshold gate $f(x, y) \le \epsilon_{\max}$.

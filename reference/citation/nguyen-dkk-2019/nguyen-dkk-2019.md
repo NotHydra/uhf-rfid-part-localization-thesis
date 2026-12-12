@@ -9,7 +9,7 @@
 | **Authors** | Thu L. N. Nguyen, Tuan D. Vy, and Yoan Shin |
 | **Publication** | *Sensors*, Volume 19, Issue 9, Article 2121, pp. 1–16 |
 | **Publication Date** | 7 May 2019 (Received: 21 March 2019; Revised: 1 May 2019; Accepted: 2 May 2019) |
-| **Length** | 16 pages (pp. 1–16) |
+| **Length** | 16 pages (pp. 1–16; archived `nguyen-dkk-2019.pdf` and `nguyen-dkk-2019.xml`) |
 | **DOI** | [10.3390/s19092121](https://doi.org/10.3390/s19092121) |
 | **Access and License Statement** | Open access article distributed under the Creative Commons Attribution (CC BY 4.0) license (`http://creativecommons.org/licenses/by/4.0/`) |
 

@@ -23,3 +23,4 @@
 - Tests with 10 healthy adults reported squared correlation coefficients of 0.88 for head orientation and 0.83 for left-eye pupil orientation in yaw (p. 1).
 - The tested sensor did not estimate pitch rotations successfully, which the paper attributes to insufficient vertical spacing between the tags (p. 1).
 - The sensing model describes RSSI in terms of transmitted strength, path loss, additional losses such as multipath or antenna misalignment, and tag energy-harvesting loss (Section 2.1, p. 3).
+- In comparing five off-the-shelf passive RFID tag types, the study evaluates both mean RSSI and mean tag read counts per second as empirical indicators of tag reading performance (`Section 2.4`, pp. 5–6, Figure 5c–d).

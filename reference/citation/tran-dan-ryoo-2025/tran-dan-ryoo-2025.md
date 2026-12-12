@@ -9,7 +9,8 @@
 | **Authors or Organization** | Quoc-Khai Tran and Young-Jae Ryoo |
 | **Publication** | *Biomimetics*, Volume 10, Issue 7, Article 478 (`pp. 1–23`) |
 | **Publication Date** | 21 July 2025 |
-| **Archival Format** | Gold Open Access article metadata (`10.3390/biomimetics10070478`, `PMCID: PMC12292735`; binary PDF archival blocked in terminal sandbox) |
+| **PDF Length** | 23 pages |
+| **Archival Format** | Gold Open Access PDF (`tran-dan-ryoo-2025.pdf`) and NCBI PMC JATS XML (`tran-dan-ryoo-2025.xml`) |
 | **DOI or Identifier** | [10.3390/biomimetics10070478](https://doi.org/10.3390/biomimetics10070478), `PMCID: PMC12292735` |
 | **Access and License Statement** | Gold Open Access under MDPI Creative Commons Attribution 4.0 (CC BY 4.0) |
 
