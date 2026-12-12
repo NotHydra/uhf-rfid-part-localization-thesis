@@ -37,5 +37,5 @@
 | **Gambar 4.19.** | Proporsi Status `TERKINI` pada 12 Variasi Model dan Agregasi | — |
 | **Gambar 4.20.** | Distribusi Status Lokalisasi per Titik Uji pada Konfigurasi Kalibrasi Terbaik | — |
 | **Gambar 4.21.** | Halaman Konfigurasi Model Spasial Aktif Versi 2 | — |
-| **Gambar 4.22.** | Tampilan Antarmuka Pemantauan `TAG #05` saat Penahanan Posisi pada Titik `U04` | — |
-| **Gambar 4.23.** | Panel Detail `TAG #05` dengan Pemulihan Status Terkini, Provenansi Kalibrasi, dan Riwayat Koordinat pada Titik `U05` | — |
+| **Gambar 4.22.** | Tampilan Antarmuka Pemantauan *Tag* Uji saat Penahanan Posisi pada Titik `U04` | — |
+| **Gambar 4.23.** | Panel Detail *Part* Uji dengan Pemulihan Status Terkini, Provenansi Kalibrasi, dan Riwayat Koordinat pada Titik `U05` | — |
