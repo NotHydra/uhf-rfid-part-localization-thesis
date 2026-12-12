@@ -14,55 +14,57 @@ globs: "thesis/manuscript/**/*.md"
 
 2. **Display Equation Formatting & Sequential Numbering**:
    - Every display equation must be enclosed in `$$ ... $$` on dedicated lines and numbered sequentially by chapter using `\tag{X.Y}` (e.g., `\tag{2.1}` through `\tag{2.10}` in Chapter 2).
-   - Every symbol and variable appearing in an equation must be explicitly defined in the immediately following prose (`dengan:` or `keterangan:` in flowing narrative or structured symbol definitions) together with its physical SI unit ($\text{dBm}$, $\text{m}$, $\text{s}$, $\text{Hz}$).
+   - Every symbol and variable appearing in an equation must be explicitly defined in the immediately following prose (`dengan:` or `keterangan:` in flowing narrative or structured symbol definitions) together with its physical SI unit (`\text{dBm}`, `\text{m}`, `\text{s}`, `\text{Hz}`).
    - In ODT/DOCX submission outputs (`Proposal_TA_...` / `Laporan_TA_...`, `.odt` and `.docx`), all equations must be rendered as native editable Office Math Markup Language (OMML / StarMath) equation objects—never raw LaTeX strings or rasterized images.
 
 ---
 
 ## 2. Canonical Chapter 2 Equations (2.1 to 2.10) & Literature Attributions
 
-Chapter 2 (`thesis/manuscript/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md` and `thesis/manuscript/2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md`) maintains the **10 numbered display equations** (`(2.1)` to `(2.10)`). Their formulations and scholarly attributions are locked as follows:
+Chapter 2 (`thesis/manuscript/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md` with its children `2.5.1`–`2.5.5`, and `thesis/manuscript/2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md` with its children `2.6.1`–`2.6.3`) maintains the **10 numbered display equations** (`(2.1)` to `(2.10)`) in strictly ascending order of appearance. Their formulations and scholarly attributions are locked as follows:
 
-1. **Equation (2.1) — Time-Windowed RSSI Observation Set**:
-   $$S_i(t) = \{\text{RSSI}_{i,1}, \text{RSSI}_{i,2}, \dots, \text{RSSI}_{i,M_i}\} \tag{2.1}$$
-   - Sliding/discrete observation window $\Delta t = 2\text{--}3\text{ s}$ for antenna $i \in \{1, 2, 3\}$ containing $M_i$ raw samples (attributed to **Tong et al., 2018** for time-windowed RSSI segmentation).
+1. **Equation (2.1) — Alpha-Trimmed Mean (*Truncated Mean Filtering*)** in `2.5.2`:
+   $$f(q; \alpha) = \frac{1}{q - 2\lceil \alpha q \rceil} \sum_{i=\lceil \alpha q \rceil + 1}^{q - \lceil \alpha q \rceil} \mathrm{RSSI}_i \tag{2.1}$$
+   - Symmetric tail-trim proportion $\alpha = 0{,}20$ over $q$ ascending-sorted observations with ceiling rounding $\lceil \alpha q \rceil$ as published (attributed to **Iannizzotto dkk., 2022, p. 10**).
+   - The implemented system adopts $M_{\min} = 5$, applies floor trimming $\lfloor \alpha q \rfloor$ so that $q = 5$ retains $5 - 2\lfloor 0{,}20 \cdot 5 \rfloor = 3$ core samples, and falls back to the direct arithmetic mean (*rataan langsung*) for $1 \le q < 5$. The prose following `(2.1)` states this implementation adaptation explicitly while keeping the literature equation verbatim.
+   - Time-windowed RSSI segmentation at $\Delta t = 2\text{--}3\text{ s}$ is attributed to **Tong dkk., 2018** in the same subchapter and carries no separate equation number.
 
-2. **Equation (2.2) — Order-Statistic Sorting & Trim Count $k$**:
-   $$\text{RSSI}_{i,(1)} \le \text{RSSI}_{i,(2)} \le \dots \le \text{RSSI}_{i,(M_i)}, \quad k = \lfloor \alpha \cdot M_i \rfloor \tag{2.2}$$
-   - Ascending order statistics with tail trim proportion $\alpha = 0{,}20$ (20% lower tail and 20% upper tail) and integer floor rounding $\lfloor \cdot \rfloor$ (attributed to **Iannizzotto et al., 2022**).
+2. **Equation (2.2) — Forward Log-Distance Path Loss (LDPL) Propagation Model** in `2.5.3`:
+   $$P_r = P_t - 10n \log_{10}\left(\frac{d_{3\text{D}}}{d_0}\right) + X_\sigma \tag{2.2}$$
+   - Relates received power $P_r$ to 3D slant distance $d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$ relative to reference distance $d_0 = 1{,}00\text{ m}$, antenna reference power $P_t$, path-loss exponent $n$, and zero-mean Gaussian shadowing term $X_\sigma$ (attributed to **Pereira, 2025, p. 14**).
 
-3. **Equation (2.3) — Alpha-Trimmed Mean (*Truncated Mean Filtering*)**:
-   $$\overline{\text{RSSI}}_i = \frac{1}{M_i - 2k} \sum_{j=k+1}^{M_i - k} \text{RSSI}_{i,(j)} \tag{2.3}$$
-   - Computes the robust filtered RSSI for antenna $i$ when $M_i \ge M_{\min} = 5$ (or falls back to the median when $1 \le M_i < 5$) (attributed to **Iannizzotto et al., 2022**).
+3. **Equation (2.3) — LDPL Distance Inversion & Horizontal Projection** in `2.5.3`:
+   $$\hat{d}_{3\text{D},i} = d_0 \cdot 10^{\frac{P_{t,i} - P_{r,i}}{10n_i}}, \quad \hat{d}_{xy,i} = \sqrt{\max\left(0, \, \hat{d}_{3\text{D},i}^2 - \Delta h^2\right)} \tag{2.3}$$
+   - Inverts the deterministic LDPL relation into 3D slant range and projects it onto the 2D horizontal plane via Pythagorean vertical-offset correction with non-negative real-domain clamping at $0$, using antenna-to-tag elevation offset $\Delta h = z_{\text{ant}} - z_{\text{tag}}$ (attributed to **Pereira, 2025, p. 14**; **Tran dan Ryoo, 2025, Sec. 2**).
 
-4. **Equation (2.4) — Forward Log-Distance Path Loss (LDPL) Propagation Model**:
-   $$\overline{\text{RSSI}}_i = \text{RSSI}_{0,i} - 10 \cdot n_i \cdot \log_{10}\left(\frac{d_i}{d_0}\right) + X_{\sigma,i} \tag{2.4}$$
-   - Relates filtered RSSI to slant distance $d_i$ relative to reference distance $d_0 = 1{,}00\text{ m}$, antenna reference power $\text{RSSI}_{0,i}$, path-loss exponent $n_i$, and zero-mean Gaussian shadowing term $X_{\sigma,i}$ (attributed to **Pereira, 2025**; **Schyga et al., 2022**).
+4. **Equation (2.4) — 2D Circle-Intersection Trilateration System** in `2.5.4`:
+   $$(x - x_i)^2 + (y - y_i)^2 = d_i^2 \tag{2.4}$$
+   - Geometric distance equations from anchor coordinates $(x_i, y_i)$ to the target part coordinate $(x, y)$ (attributed to **Pereira, 2025, p. 14**).
 
-5. **Equation (2.5) — LDPL Distance Inversion & Ground-Plane Slant-Range Projection**:
-   $$\hat{d}_{3\text{D},i} = d_0 \cdot 10^{\left(\frac{\text{RSSI}_{0,i} - \overline{\text{RSSI}}_i}{10 \cdot n_i}\right)}, \quad d_i = \sqrt{\max\left(\hat{d}_{3\text{D},i}^2 - \Delta h_i^2, \, d_{\min}^2\right)} \tag{2.5}$$
-   - Inverts the deterministic LDPL relation into 3D slant range $\hat{d}_{3\text{D},i}$ and projects it onto the 2D horizontal plane via Pythagorean vertical-offset correction with non-negative real-domain clamping using antenna-to-tag elevation offset $\Delta h_i = h_{\text{ant},i} - h_{\text{tag}}$ and lower bound $d_{\min} = 0{,}10\text{ m}$ (attributed to **Pereira, 2025**; **Dahiya et al., 2026**; **Tran dan Ryoo, 2025**).
+5. **Equation (2.5) — Linearized System Matrices $\mathbf{A}_{2,2}\mathbf{X} = \mathbf{B}_{2,1}$** in `2.5.4`:
+   $$\mathbf{A}_{2,2}\mathbf{X} = \mathbf{B}_{2,1} \implies \mathbf{X} = \mathbf{A}_{2,2}^{-1}\mathbf{B}_{2,1} \tag{2.5}$$
+   - Subtracting successive circle equations eliminates the quadratic terms and yields the closed-form system with $\mathbf{A}_{2,2} = \begin{bmatrix} 2(x_1 - x_2) & 2(y_1 - y_2) \\ 2(x_2 - x_3) & 2(y_2 - y_3) \end{bmatrix}$, $\mathbf{X} = [x, y]^T$, and $\mathbf{B}_{2,1} = \begin{bmatrix} x_1^2 - x_2^2 + y_1^2 - y_2^2 - d_1^2 + d_2^2 \\ x_2^2 - x_3^2 + y_2^2 - y_3^2 - d_2^2 + d_3^2 \end{bmatrix}$ as written in the manuscript component block (strictly attributed to **Jo dan Kim, 2018, p. 5**).
 
-6. **Equation (2.6) — 2D Circle-Intersection Trilateration System**:
-   $$(x - x_i)^2 + (y - y_i)^2 = d_i^2, \quad i \in \{1, 2, 3\} \tag{2.6}$$
-   - Geometric distance equations from anchor coordinates $(x_i, y_i)$ to target part coordinate $(x, y)$ (attributed to **Jo dan Kim, 2018**; **Yu et al., 2026**).
+6. **Equation (2.6) — Nonlinear Geometric Residual Cost Function** in `2.5.4`:
+   $$f(x, y) = \sum_{i=1}^{3} \left[\sqrt{(x - a_i)^2 + (y - b_i)^2} - d_i\right]^2 \tag{2.6}$$
+   - Euclidean distance residual cost function $f(x, y)$ in $\text{m}^2$ bounded by the zero-leakage calibration-derived $\chi^2$ anomaly threshold $\sqrt{f(x, y)} \le \epsilon_{\max} = \sigma_d \sqrt{\chi^2_{0,999,\,1}} = 2{,}26\text{ m}$ ($\sigma_d = 0{,}6872\text{ m}$ across 23 1D calibration windows at $\text{df} = m - 2 = 1$ and $\alpha = 0{,}001$, attributed to **Stefanoni dkk., 2025, p. 27**; **Olawoye dan Gross, 2026, Sec. 4.1**; **Wang dkk., 2019**; **Jing dkk., 2019**).
+   - **Critical Attribution Boundary**: Never attribute the linearized matrix subtraction $\mathbf{A}_{2,2}\mathbf{X} = \mathbf{B}_{2,1}$ to Stefanoni dkk. (2025). Jo dan Kim (2018) owns the linearized matrix formulation, while Stefanoni dkk. (2025) owns the nonlinear cost function $f(x,y)$ used for geometric residual validation.
 
-7. **Equation (2.7) — Linearized System Matrices $\mathbf{A}\mathbf{p} = \mathbf{b}$**:
-   $$\mathbf{A} = \begin{bmatrix} 2(x_2 - x_1) & 2(y_2 - y_1) \\ 2(x_3 - x_1) & 2(y_3 - y_1) \end{bmatrix}, \quad \mathbf{p} = \begin{bmatrix} x \\ y \end{bmatrix}, \quad \mathbf{b} = \begin{bmatrix} d_1^2 - d_2^2 + x_2^2 - x_1^2 + y_2^2 - y_1^2 \\ d_1^2 - d_3^2 + x_3^2 - x_1^2 + y_3^2 - y_1^2 \end{bmatrix} \tag{2.7}$$
-   - Subtracting the first anchor equation ($i = 1$) as reference from equations $i = 2, 3$ yields the linear system $\mathbf{A}\mathbf{p} = \mathbf{b}$ (strictly attributed to **Jo dan Kim, 2018**).
+7. **Equation (2.7) — Euclidean Position Error** in `2.6.2`:
+   $$E=\sqrt{(\tilde{x}-x)^2+(\tilde{y}-y)^2} \tag{2.7}$$
+   - Pointwise 2D Euclidean positioning error $E$ between the estimated coordinate $(\tilde{x}, \tilde{y})$ and the reference coordinate $(x, y)$ (attributed to **Dahiya dkk., 2026, p. 5**).
 
-8. **Equation (2.8) — Closed-Form Linear Least Squares (LLS) Normal Equation & Residual Check**:
-   $$\hat{\mathbf{p}} = (\mathbf{A}^T \mathbf{A})^{-1} \mathbf{A}^T \mathbf{b}, \quad \sqrt{f(\hat{x}, \hat{y})} = \sqrt{\sum_{i=1}^{3} \left(\sqrt{(\hat{x} - x_i)^2 + (\hat{y} - y_i)^2} - d_i\right)^2} \le \epsilon_{\max} \tag{2.8}$$
-   - Closed-form LLS estimator $\hat{\mathbf{p}} = [\hat{x}, \hat{y}]^T$ (attributed to **Jo dan Kim, 2018**) paired with the nonlinear Euclidean distance residual cost function $f(\hat{x}, \hat{y})$ (attributed to **Stefanoni et al., 2025**) bounded by the zero-leakage calibration-derived $\chi^2$ anomaly threshold $\epsilon_{\max} = \sigma_d \sqrt{\chi^2_{0,999,\,1}} = 2{,}26\text{ m}$ ($\sigma_d = 0{,}6872\text{ m}$ across 23 1D calibration windows at $\text{df} = m - 2 = 1$ and $\alpha = 0{,}001$, attributed to **Olawoye dan Gross, 2026**; **Wang dkk., 2019**; **Jing dkk., 2019**).
-   - **Critical Attribution Boundary**: Never attribute the linearized matrix subtraction $\mathbf{A}\mathbf{p} = \mathbf{b}$ to Stefanoni et al. (2025). Jo and Kim (2018) owns the linearized LLS matrix formulation; Stefanoni et al. (2025) owns the nonlinear cost function $f(x,y)$ used for geometric residual validation.
+8. **Equation (2.8) — Mean Absolute Error (MAE)** in `2.6.2`:
+   $$\mathrm{MAE}=\frac{1}{T}\sum_{t=1}^{T}d_t \tag{2.8}$$
+   - Mean absolute positioning error across $T$ observations with pointwise Euclidean error $d_t$ (attributed to **Yu dkk., 2026, p. 14**).
 
-9. **Equation (2.9) — Euclidean Localization Error, MAE & RMSE**:
-   $$e_k = \sqrt{(\hat{x}_k - x_k)^2 + (\hat{y}_k - y_k)^2}, \quad \text{MAE} = \frac{1}{N}\sum_{k=1}^{N} e_k, \quad \text{RMSE} = \sqrt{\frac{1}{N}\sum_{k=1}^{N} e_k^2} \tag{2.9}$$
-   - Pointwise 2D Euclidean positioning error $e_k$, Mean Absolute Error ($\text{MAE}$), and Root Mean Square Error ($\text{RMSE}$) across $N$ evaluation trials (attributed to **Iannizzotto et al., 2022**; **Dahiya et al., 2026**). Cumulative Distribution Function (CDF) is excluded per advisor alignment.
+9. **Equation (2.9) — Root Mean Square Error (RMSE)** in `2.6.2`:
+   $$\mathrm{RMSE}=\sqrt{\frac{1}{T}\sum_{t=1}^{T}d_t^2} \tag{2.9}$$
+   - Root mean square positioning error that penalizes large excursions more heavily than MAE (attributed to **Yu dkk., 2026, p. 14**). Cumulative Distribution Function (CDF) is excluded per advisor alignment.
 
-10. **Equation (2.10) — Coordinate Repeatability Precision (Standard Deviation)**:
-    $$s_x = \sqrt{\frac{1}{R - 1}\sum_{r=1}^{R} (\hat{x}_r - \bar{x})^2}, \quad s_y = \sqrt{\frac{1}{R - 1}\sum_{r=1}^{R} (\hat{y}_r - \bar{y})^2}, \quad s_{xy} = \sqrt{s_x^2 + s_y^2} \tag{2.10}$$
-    - Measures spatial dispersion across $R$ repeated estimations at a fixed reference coordinate $(\bar{x}, \bar{y})$.
+10. **Equation (2.10) — Coordinate Repeatability Precision (Sample Standard Deviation)** in `2.6.2`:
+    $$s = \sqrt{\frac{\sum (p - \bar{p})^2}{m - 1}} \tag{2.10}$$
+    - Measures spatial dispersion across $m$ repeated estimations at a fixed reference position, with $p$ as each estimated coordinate component and $\bar{p}$ as its mean (attributed to **Illowsky dan Dean, 2023, p. 109**; repeated-experiment precision framing from **Schyga dkk., 2022, p. 20**). Chapter 4 reports the per-axis components $s_x$ and $s_y$ together with the combined 2D precision $s_{xy} = \sqrt{s_x^2 + s_y^2}$.
 
 11. **Section 2.11 — Empirical LDPL Calibration Invariants & Two-Tier Evaluation Architecture**:
     - **Sequential Single-Tag Calibration Invariant**: Empirical calibration of antenna propagation parameters $(P_{t,i}, n_i)$ must be executed strictly sequentially using exactly 1 physical *part-associated tag carrier* repositioned incrementally along each antenna's boresight axis facing the antenna. Simultaneous multi-tag calibration is strictly prohibited to prevent mutual shadowing, reactive near-field mutual coupling, EPC Gen2 DFSA frame collision degradation, receiver AGC dynamic compression, and confounding tag-to-tag chip manufacturing variance ($\pm 0{,}5\text{--}1{,}5\text{ dB}$).
@@ -106,4 +108,4 @@ Chapter 2 (`thesis/manuscript/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilater
    - **Tong *et al.* (2018)** — Sliding/overlapping time-window RSSI aggregation ($\Delta t$).
    - **Yu *et al.* (2026)** — Trilateration geometry and multi-anchor spatial positioning.
    - **Zhang *et al.* (2021)** — Anti-collision and high-density UHF RFID tag reading characteristics.
-   *(Plus hardware datasheets/manuals for **Chainway (2023)** URA4, **Chainway (2022)** R6, and **Zebra Technologies (2023)** TC21).*
+   *(Plus hardware datasheets/manuals for **Chainway (2023)** URA4, **Chainway (2022)** R6, and **Zebra Technologies (2023)** TC21.)*
