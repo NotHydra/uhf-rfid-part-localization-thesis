@@ -2,7 +2,7 @@
 name: manuscript-drafting-ops
 description: >-
   Operational runbook and standards for drafting modular Tugas Akhir manuscript sections (Proposal
-  Bab I–III with 20 subchapters and 29 sub-subchapters, plus Final TA Report Bab IV–V and Lampiran),
+  Bab I–III with 19 subchapters and 28 sub-subchapters, plus Final TA Report Bab IV–V and Lampiran),
   enforcing academic Indonesian prose style, auditing advisor coaching transcripts against manuscript
   claims, and executing automated integrity verifications (verify_manuscript.py) for the Tugas Akhir project.
 ---
@@ -26,7 +26,7 @@ Before executing any workflow in this skill, read:
 
 ## 1. Modular Thesis Manuscript Architecture (`thesis/manuscript/`)
 
-The undergraduate thesis manuscript in `thesis/manuscript/` covers both the Seminar Proposal (Bab I–III) and the Final TA Report (Bab I–V, Lampiran, Riwayat Penulis). Currently tracked files comprise front matter, chapter navigation indices, `20` parent subchapter files (`1.1`–`3.6`), `28` standalone flat sub-subchapter files (`X.Y.Z_*.md`, preserving uniform `../assets/images/...` paths), and `DAFTAR_PUSTAKA.md`. The `9` split parent files (`1.6`, `2.2`–`2.6`, `3.3`–`3.5`) hold pure introductory prose while `BAB_1.md`–`BAB_3.md` and `DAFTAR_ISI.md` provide full navigation links:
+The undergraduate thesis manuscript in `thesis/manuscript/` covers both the Seminar Proposal (Bab I–III) and the Final TA Report (Bab I–V, Lampiran, Riwayat Penulis). Currently tracked files comprise front matter, chapter navigation indices, `19` parent subchapter files (`1.1`–`3.5`), `28` standalone flat sub-subchapter files (`X.Y.Z_*.md`, preserving uniform `../assets/images/...` paths), and `DAFTAR_PUSTAKA.md`. The `9` split parent files (`1.6`, `2.2`–`2.6`, `3.3`–`3.5`) hold pure introductory prose while `BAB_1.md`–`BAB_3.md` and `DAFTAR_ISI.md` provide full navigation links:
 
 | Group | Files in `thesis/manuscript/` | Scope & Responsibility |
 | :--- | :--- | :--- |
@@ -34,7 +34,7 @@ The undergraduate thesis manuscript in `thesis/manuscript/` covers both the Semi
 | **Chapter Indices** | `BAB_1.md`, `BAB_2.md`, `BAB_3.md`, `BAB_4.md`, `BAB_5.md` | Chapter entrypoints linking all parent subchapters and nested sub-subchapters |
 | **Bab I (`8 + 2` files)** | `1.1_Latar_Belakang.md` – `1.8_Mitra.md`, plus `1.6.1`–`1.6.2` | Background, problem formulation, objectives, project boundaries, urgency, industrial/academic relevance (`1.6.1`–`1.6.2`), research framework, and PT Komatsu Remanufacturing Asia profile |
 | **Bab II (`6 + 15` files)** | `2.1_Penelitian_Terdahulu.md` – `2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md`, plus `2.2.1`–`2.6.3` | Prior research (`Tabel 2.1`), UHF RFID & hardware (`2.2.1`–`2.2.4`, `Gambar 2.1`–`2.5`, `Tabel 2.2`–`2.4`), IoT integration (`2.3.1`, `Gambar 2.6`), Pre-Machining environment & *part-associated tag carrier* (`2.4.1`–`2.4.2`, `Gambar 2.7`), LDPL + LLS trilateration (`2.5.1`–`2.5.5`, `Gambar 2.8`–`2.10`, Equations `(2.1)`–`(2.6)`), and black-box/evaluation metrics (`2.6.1`–`2.6.3`, Equations `(2.7)`–`(2.10)`) |
-| **Bab III (`6 + 11` files)** | `3.1_Garis_Besar_Proyek.md` – `3.6_Rencana_Jadwal.md`, plus `3.3.1`–`3.5.3` | Project overview, flowcharts (`Gambar 3.1`), `FR-01..FR-07` & 3D-LDPL / `U01–U09` procedures (`3.3.1`–`3.3.3`), architecture, physical layout ($13{,}00\text{ m} \times 7{,}00\text{ m}$, $L = 3{,}00\text{ m}$ Setup v2 tripod antenna triangle), schema, API, and web UI (`3.4.1`–`3.4.5`, `Gambar 3.2`–`3.7`), resources (`3.5.1`–`3.5.3`, `Tabel 3.3`–`3.4`), and schedule (`Tabel 3.5`) |
+| **Bab III (`5 + 11` files)** | `3.1_Garis_Besar_Proyek.md` – `3.5_Sumber_Daya.md`, plus `3.3.1`–`3.5.3` | Project overview, flowcharts (`Gambar 3.1`), `FR-01..FR-07` & 3D-LDPL / `U01–U09` procedures (`3.3.1`–`3.3.3`), architecture, physical layout ($13{,}00\text{ m} \times 7{,}00\text{ m}$, $L = 3{,}00\text{ m}$ Setup v2 tripod antenna triangle), schema, API, and web UI (`3.4.1`–`3.4.5`, `Gambar 3.2`–`3.7`), and resources (`3.5.1`–`3.5.3`, `Tabel 3.3`–`3.4`) |
 | **Bibliography** | `DAFTAR_PUSTAKA.md` | Alphabetical ITK Harvard bibliography (100% 1:1 bidirectional parity with in-text citations) |
 
 ### Standard Editing & Synchronization Sequence
