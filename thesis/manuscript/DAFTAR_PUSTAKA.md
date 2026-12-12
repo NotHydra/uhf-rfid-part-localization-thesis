@@ -12,7 +12,9 @@ Cannizzaro, D., Zafiri, M., Pagliari, D.J., Patti, E., Macii, E., Poncino, M. da
 
 Chainway, 2020. *Ant-RC05-145/145 UHF RFID Antenna Data Sheet*. Shenzhen: Shenzhen Chainway Information Technology Co., Ltd. https://www.chainway.net/.
 
-Chainway, 2026. *URA4 Fixed Android RFID Reader*. Model URA4. Shenzhen: Shenzhen Chainway Information Technology Co., Ltd. https://www.chainway.net/Products/Info/173.
+Chainway, 2026a. *Ant-RC05 5dBi Panel Antenna*. Shenzhen: Shenzhen Chainway Information Technology Co., Ltd. https://www.chainway.net/Products/Info/66.
+
+Chainway, 2026b. *URA4 Fixed Android RFID Reader*. Model URA4. Shenzhen: Shenzhen Chainway Information Technology Co., Ltd. https://www.chainway.net/Products/Info/173.
 
 Costa, F., Genovesi, S., Borgese, M., Michel, A., Dicandia, F.A. dan Manara, G., 2021. A Review of RFID Sensors, the New Frontier of Internet of Things. *Sensors*, 21(9), 3138, pp.1–34. https://doi.org/10.3390/s21093138.
 
