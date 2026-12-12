@@ -22,4 +22,4 @@
 | **Tabel 4.10.** | Presisi Keterulangan dan Ketersediaan Koordinat pada *Sliding Window* | — |
 | **Tabel 4.11.** | Matriks Pemilihan Konfigurasi Model Final | — |
 | **Tabel 4.12.** | Parameter Konfigurasi Final | — |
-| **Tabel 4.13.** | Hasil Re-Inferensi Data Lapangan `TAG #05` pada Konfigurasi Final | — |
+| **Tabel 4.13.** | Hasil Re-Inferensi Data Lapangan *Tag* Uji pada Konfigurasi Final | — |
