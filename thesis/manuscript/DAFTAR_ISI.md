@@ -34,13 +34,13 @@
 | [2.3. *Internet of Things* dan Integrasi Sistem Lokalisasi](2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md) | 18 |
 | [2.3.1. Arsitektur Empat Lapisan *Internet of Things*](2.3.1_Arsitektur_Empat_Lapisan_Internet_of_Things.md) | 18 |
 | [2.4. Objek dan Lingkungan Lokalisasi](2.4_Objek_dan_Lingkungan_Lokalisasi.md) | 21 |
-| [2.4.1. Karakteristik *Part* dan *Part-Associated Tag Carrier*](2.4.1_Karakteristik_Part_dan_Part_Associated_Tag_Carrier.md) | 21 |
+| [2.4.1. Karakteristik Part dan Part-Associated Tag Carrier](2.4.1_Karakteristik_Part_dan_Part_Associated_Tag_Carrier.md) | 21 |
 | [2.4.2. Karakteristik Tata Letak Terbuka dan Penataan Beban Palet](2.4.2_Karakteristik_Tata_Letak_Terbuka_dan_Penataan_Beban_Palet.md) | 23 |
-| [2.5. Lokalisasi *Part* Berbasis UHF RFID dan Trilaterasi LDPL](2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md) | 24 |
+| [2.5. Lokalisasi Part Berbasis UHF RFID dan Trilaterasi Log-Distance Path Loss](2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md) | 24 |
 | [2.5.1. Ketidakpastian Observasi UHF RFID di Lingkungan Logam](2.5.1_Ketidakpastian_Observasi_UHF_RFID_di_Lingkungan_Logam.md) | 24 |
 | [2.5.2. *Sliding Window* dan *Truncated Mean*](2.5.2_Sliding_Window_dan_Truncated_Mean.md) | 26 |
-| [2.5.3. Pemodelan LDPL dan Kalibrasi Parameter Empiris](2.5.3_Pemodelan_Log_Distance_Path_Loss_dan_Kalibrasi_Parameter_Empiris.md) | 27 |
-| [2.5.4. Trilaterasi LLS dan Evaluasi Konsistensi Geometris](2.5.4_Trilaterasi_Linear_Least_Squares_dan_Evaluasi_Konsistensi_Geometris.md) | 28 |
+| [2.5.3. Pemodelan Log-Distance Path Loss dan Kalibrasi Parameter Empiris](2.5.3_Pemodelan_Log_Distance_Path_Loss_dan_Kalibrasi_Parameter_Empiris.md) | 27 |
+| [2.5.4. Trilaterasi Linear Least Squares dan Evaluasi Konsistensi Geometris](2.5.4_Trilaterasi_Linear_Least_Squares_dan_Evaluasi_Konsistensi_Geometris.md) | 28 |
 | [2.5.5. Validasi Koordinat dan Status Keteramatan](2.5.5_Validasi_Koordinat_dan_Status_Keteramatan.md) | 31 |
 | [2.6. Pengujian dan Evaluasi Sistem Lokalisasi](2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md) | 32 |
 | [2.6.1. *Black Box Testing*](2.6.1_Black_Box_Testing.md) | 32 |
