@@ -12,13 +12,13 @@
 | $d$ | Jarak fisik antara antena acuan *reader* dan *tag* RFID | $\text{m}$ |
 | $d_0$ | Jarak acuan pengukuran daya terima sinyal ($1\text{ m}$) | $\text{m}$ |
 | $d_{3\text{D}}$ | Jarak miring tiga dimensi antara antena acuan *reader* dan *tag* RFID ($d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$) | $\text{m}$ |
-| $\hat{d}_{3\text{D},i}$ | Estimasi jarak miring tiga dimensi dari antena acuan ke-$i$ menuju *tag* pada Persamaan (2.3) | $\text{m}$ |
+| $\hat{d}_{3\text{D},i}$ | Estimasi jarak miring tiga dimensi dari antena acuan ke-$i$ menuju *tag* pada Subbab 2.5.3 | $\text{m}$ |
 | $d_{\text{far}}$ | Batas jarak minimum medan jauh Fraunhofer (*Fraunhofer far-field distance*) | $\text{m}$ |
 | $d_i$ | Jarak hasil estimasi model propagasi dari antena acuan ke-$i$ | $\text{m}$ |
 | $d_t$ | Galat jarak Euclidean pada pengamatan evaluasi ke-$t$ dalam Persamaan (2.8) dan (2.9) | $\text{m}$ |
-| $\hat{d}_i$ | Estimasi jarak terukur antara antena acuan ke-$i$ dan *tag* RFID | $\text{m}$ |
+| $\hat{d}_i$ | Estimasi jarak terukur antara antena acuan ke-$i$ dan *tag* RFID pada Persamaan (2.3) | $\text{m}$ |
 | $d_{xy}$ | Jarak horizontal dua dimensi antara antena acuan dan posisi *tag* pada bidang lantai | $\text{m}$ |
-| $\hat{d}_{xy,i}$ | Estimasi jarak proyeksi horizontal dari antena acuan ke-$i$ pada Persamaan (2.3) | $\text{m}$ |
+| $\hat{d}_{xy,i}$ | Estimasi jarak proyeksi horizontal dari antena acuan ke-$i$ pada Subbab 2.5.3 | $\text{m}$ |
 | $E$ | Galat jarak posisi Euclidean antara koordinat estimasi dan koordinat acuan aktual | $\text{m}$ |
 | $e_k$ | Galat lokalisasi Euclidean pada titik uji ke-$k$ | $\text{m}$ |
 | $f$ | Frekuensi kerja operasional gelombang radio UHF RFID | $\text{MHz}$ |

@@ -1,6 +1,6 @@
 # LAMPIRAN
 
-Lampiran ini menyajikan *pseudocode* untuk tiga komponen algoritmik inti sistem lokalisasi *part* berbasis UHF RFID pada area *pre-machining* PT Komatsu Remanufacturing Asia, meliputi penyaringan *truncated mean*, solver trilaterasi 3D-LDPL dan *Linear Least Squares*, serta pengaturan siklus status koordinat.
+Lampiran ini menyajikan *pseudocode* untuk tiga komponen algoritmik inti sistem lokalisasi *part* berbasis UHF RFID pada area *pre-machining* PT Komatsu Remanufacturing Asia, meliputi penyaringan *truncated mean*, solver trilaterasi 3D-LDPL dan *Linear Least Squares*, serta pengaturan siklus status koordinat, disertai tautan repositori naskah dan dokumentasi pengujian tugas akhir.
 
 ## Lampiran 1. *Pseudocode* Penyaringan *Truncated Mean* pada *Sliding Window*
 
@@ -126,3 +126,9 @@ ALGORITMA PenjadwalKedaluwarsaKoordinat(batas_detik = 30, waktu_sekarang)
   AKHIR UNTUK
 AKHIR ALGORITMA
 ```
+
+## Lampiran 4. Repositori Naskah dan Dokumentasi Tugas Akhir
+
+Seluruh berkas naskah tugas akhir, dokumentasi pengujian fungsional, data beserta skrip analisis pengujian lapangan, dan pustaka referensi ilmiah tersedia secara terbuka pada tautan repositori daring berikut.
+
+https://github.com/NotHydra/2026-tugas-akhir
