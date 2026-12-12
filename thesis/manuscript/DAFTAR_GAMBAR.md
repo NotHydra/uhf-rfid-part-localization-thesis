@@ -6,11 +6,12 @@
 | **Gambar 2.2.** | Chainway URA4 *Fixed* UHF RFID *Reader* | 15 |
 | **Gambar 2.3.** | Chainway Ant-RC05 UHF RFID *Antenna* | 17 |
 | **Gambar 2.4.** | Pola Radiasi Bidang H dan Bidang E Antena Chainway Ant-RC05 | — |
-| **Gambar 2.5.** | Arsitektur Empat Lapisan IoT | 19 |
-| **Gambar 2.6.** | Bentuk Fisik *Part-Associated Tag Carrier* | 22 |
-| **Gambar 2.7.** | Ilustrasi Propagasi *Line-of-Sight* (LoS) dan *Multipath* pada UHF RFID | 25 |
-| **Gambar 2.8.** | Mekanisme *Overlapping Sliding Window* | 26 |
-| **Gambar 2.9.** | Prinsip Geometri Trilaterasi Berdasarkan Tiga Titik Acuan | 29 |
+| **Gambar 2.5.** | *Tag* Pasif Anti-Logam Electron EL-UHF-MT05 | — |
+| **Gambar 2.6.** | Arsitektur Empat Lapisan IoT | 19 |
+| **Gambar 2.7.** | Bentuk Fisik *Part-Associated Tag Carrier* | 22 |
+| **Gambar 2.8.** | Ilustrasi Propagasi *Line-of-Sight* (LoS) dan *Multipath* pada UHF RFID | 25 |
+| **Gambar 2.9.** | Mekanisme *Overlapping Sliding Window* | 26 |
+| **Gambar 2.10.** | Prinsip Geometri Trilaterasi Berdasarkan Tiga Titik Acuan | 29 |
 | **Gambar 3.1.** | Diagram Alir Proyek | 38 |
 | **Gambar 3.2.** | Diagram Arsitektur Sistem | 48 |
 | **Gambar 3.3.** | Diagram Tata Letak Penempatan Tiga Antena | 51 |
