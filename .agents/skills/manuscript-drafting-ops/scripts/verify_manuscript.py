@@ -677,7 +677,7 @@ else:
 print("\n[11] Checking Heading Parity across DAFTAR_ISI.md, Chapter Indices, and Section Files...")
 heading_errors = []
 link_re = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
-for index_name in ("DAFTAR_ISI.md", "BAB_1.md", "BAB_2.md", "BAB_3.md", "BAB_4.md"):
+for index_name in ("DAFTAR_ISI.md", "BAB_1.md", "BAB_2.md", "BAB_3.md", "BAB_4.md", "BAB_5.md"):
     index_path = os.path.join(manuscript_dir, index_name)
     if not os.path.exists(index_path):
         continue

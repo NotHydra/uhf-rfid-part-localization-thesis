@@ -88,4 +88,7 @@
 | [4.5.2. Model Empiris versus Model Ruang Bebas](4.5.2_Model_Empiris_versus_Model_Ruang_Bebas.md) | — |
 | [4.5.3. Pengaruh Lingkungan Logam dan Geometri Antena](4.5.3_Pengaruh_Lingkungan_Logam_dan_Geometri_Antena.md) | — |
 | [4.5.4. Relevansi dan Keterbatasan untuk PT KRA](4.5.4_Relevansi_dan_Keterbatasan_untuk_PT_KRA.md) | — |
+| [**BAB 5 PENUTUP**](BAB_5.md) | **—** |
+| [5.1. Kesimpulan](5.1_Kesimpulan.md) | — |
+| [5.2. Rekomendasi](5.2_Rekomendasi.md) | — |
 | [**DAFTAR PUSTAKA**](DAFTAR_PUSTAKA.md) | **62** |
