@@ -34,6 +34,6 @@ Disetujui oleh Tim Penguji Tugas Akhir:
 <div align="center">
 
 **BALIKPAPAN**<br>
-**SEPTEMBER, 2026**
+**DESEMBER, 2026**
 
 </div>

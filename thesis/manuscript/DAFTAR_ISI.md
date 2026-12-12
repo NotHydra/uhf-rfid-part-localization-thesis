@@ -92,3 +92,4 @@
 | [5.1. Kesimpulan](5.1_Kesimpulan.md) | — |
 | [5.2. Rekomendasi](5.2_Rekomendasi.md) | — |
 | [**DAFTAR PUSTAKA**](DAFTAR_PUSTAKA.md) | **62** |
+| [**LAMPIRAN**](LAMPIRAN.md) | **—** |

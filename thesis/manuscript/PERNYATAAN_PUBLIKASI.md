@@ -19,7 +19,7 @@ beserta perangkat yang ada (jika diperlukan). Dengan Hak Bebas Royalti Non-Ekskl
 Demikian pernyataan ini saya buat dengan sebenarnya.
 
 <div align="right">
-Balikpapan, 15 September 2026<br><br><br>
+Balikpapan, 12 Desember 2026<br><br><br>
 Rizky Irswanda Ramadhana<br>
 NIM. 11231089
 </div>
