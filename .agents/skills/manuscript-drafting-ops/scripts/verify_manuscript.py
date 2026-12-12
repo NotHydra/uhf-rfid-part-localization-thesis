@@ -581,6 +581,251 @@ if size_errors or frontmatter_errors or link_errors:
 else:
     print("PASSED: All AGENTS.md, rules, and skills are < 24,000 B with valid frontmatter and 0 broken links.")
 
+# ---------------------------------------------------------------------------
+# Extended consistency guards (captions, headings, numbering, visual provenance)
+# ---------------------------------------------------------------------------
+def _read_text(path):
+    with open(path, "r", encoding="utf-8") as fh:
+        return fh.read()
+
+
+def _norm_title(text):
+    cleaned = text.replace("`", "")
+    cleaned = re.sub(r"\*\*|\*|__|_", "", cleaned)
+    cleaned = cleaned.replace("\u2013", "-").replace("\u2014", "-").replace("\u00a0", " ")
+    cleaned = re.sub(r"\s+", " ", cleaned)
+    return cleaned.strip().lower()
+
+
+def _first_heading(path):
+    for line in _read_text(path).splitlines():
+        if line.startswith("#"):
+            return line.lstrip("#").strip()
+    return ""
+
+
+def _sha256(path):
+    import hashlib
+
+    with open(path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()
+
+
+chapter_files = {
+    2: sorted(bab2_files + bab2_subfiles, key=_section_sort_key),
+    3: sorted(bab3_files + bab3_subfiles, key=_section_sort_key),
+    4: sorted(bab4_files, key=_section_sort_key),
+}
+
+# 10. Caption parity between DAFTAR_GAMBAR.md / DAFTAR_TABEL.md and the manuscript
+print("\n[10] Checking Caption Parity between Visual Indices and Manuscript Captions...")
+caption_errors = []
+
+
+def _parse_index_captions(index_filename, label):
+    entries = {}
+    index_path = os.path.join(manuscript_dir, index_filename)
+    if not os.path.exists(index_path):
+        caption_errors.append(f"Missing visual index file {index_filename}")
+        return entries
+    pattern = re.compile(r"^\|\s*\*\*" + label + r" (\d+)\.(\d+)\.\*\*\s*\|\s*(.*?)\s*\|")
+    for row in _read_text(index_path).splitlines():
+        match = pattern.match(row)
+        if match:
+            entries[(int(match.group(1)), int(match.group(2)))] = _norm_title(match.group(3))
+    return entries
+
+
+def _parse_manuscript_captions(label):
+    entries = {}
+    caption_re = re.compile(r"^\*\*" + label + r" (\d+)\.(\d+)\.\*\*\s*(.*)$")
+    for path in md_files:
+        if "AGENTS.md" in path:
+            continue
+        for row in _read_text(path).splitlines():
+            match = caption_re.match(row)
+            if match:
+                key = (int(match.group(1)), int(match.group(2)))
+                entries.setdefault(key, []).append((_norm_title(match.group(3)), os.path.basename(path)))
+    return entries
+
+
+for label, index_filename in (("Gambar", "DAFTAR_GAMBAR.md"), ("Tabel", "DAFTAR_TABEL.md")):
+    index_entries = _parse_index_captions(index_filename, label)
+    manuscript_entries = _parse_manuscript_captions(label)
+    for key, variants in sorted(manuscript_entries.items()):
+        expected_text = index_entries.get(key)
+        for caption_text, source_file in variants:
+            if expected_text is None:
+                caption_errors.append(f"{label} {key[0]}.{key[1]} in {source_file} is missing from {index_filename}")
+            elif caption_text != expected_text:
+                caption_errors.append(
+                    f"{label} {key[0]}.{key[1]} caption mismatch: {source_file} -> '{caption_text}' vs {index_filename} -> '{expected_text}'"
+                )
+    for key in sorted(set(index_entries) - set(manuscript_entries)):
+        caption_errors.append(f"{index_filename} lists {label} {key[0]}.{key[1]} without a manuscript caption")
+
+if caption_errors:
+    print("FAILED: Caption parity violations found:")
+    for err in caption_errors:
+        print(f"  - {err}")
+    sys.exit(1)
+else:
+    print("PASSED: Every Gambar/Tabel caption matches its DAFTAR_GAMBAR.md / DAFTAR_TABEL.md entry.")
+
+# 11. Heading parity between DAFTAR_ISI.md, BAB_1-4.md, and modular section files
+print("\n[11] Checking Heading Parity across DAFTAR_ISI.md, Chapter Indices, and Section Files...")
+heading_errors = []
+link_re = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+for index_name in ("DAFTAR_ISI.md", "BAB_1.md", "BAB_2.md", "BAB_3.md", "BAB_4.md"):
+    index_path = os.path.join(manuscript_dir, index_name)
+    if not os.path.exists(index_path):
+        continue
+    for match in link_re.finditer(_read_text(index_path)):
+        link_text = match.group(1)
+        target = match.group(2).strip()
+        if target.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        target_path = os.path.normpath(os.path.join(manuscript_dir, target.split("#")[0]))
+        if not os.path.exists(target_path):
+            continue
+        heading = _first_heading(target_path)
+        if not re.match(r"^(BAB\s|\d+\.\d+\.)", heading):
+            continue
+        if _norm_title(link_text) != _norm_title(heading):
+            heading_errors.append(
+                f"{index_name} -> '{_norm_title(link_text)}' differs from {os.path.basename(target_path)} heading '{_norm_title(heading)}'"
+            )
+
+if heading_errors:
+    print("FAILED: Navigation heading parity violations found:")
+    for err in heading_errors:
+        print(f"  - {err}")
+    sys.exit(1)
+else:
+    print("PASSED: Every section link title matches the exact heading of its target file.")
+
+# 12. Sequential gapless figure and table numbering per chapter
+print("\n[12] Checking Sequential Gapless Figure & Table Numbering across Bab II, III, IV...")
+numbering_errors = []
+expected_totals = {
+    ("Gambar", 2): 8, ("Gambar", 3): 6, ("Gambar", 4): 30,
+    ("Tabel", 2): 3, ("Tabel", 3): 5, ("Tabel", 4): 13,
+}
+for chapter, files in chapter_files.items():
+    for label in ("Gambar", "Tabel"):
+        numbers = []
+        caption_re = re.compile(r"^\*\*" + label + r" " + str(chapter) + r"\.(\d+)\.\*\*")
+        for path in files:
+            for row in _read_text(path).splitlines():
+                match = caption_re.match(row)
+                if match:
+                    numbers.append(int(match.group(1)))
+        if numbers != list(range(1, len(numbers) + 1)):
+            numbering_errors.append(
+                f"Bab {chapter} {label} numbering is not gapless and ascending: {numbers}"
+            )
+        expected_total = expected_totals.get((label, chapter))
+        if expected_total is not None and len(numbers) != expected_total:
+            numbering_errors.append(
+                f"Bab {chapter} expected {expected_total} {label} captions, found {len(numbers)}"
+            )
+
+if numbering_errors:
+    print("FAILED: Figure/table numbering violations found:")
+    for err in numbering_errors:
+        print(f"  - {err}")
+    sys.exit(1)
+else:
+    totals = ", ".join(
+        f"{label} {'/'.join(str(v) for (lbl, _), v in sorted(expected_totals.items()) if lbl == label)}"
+        for label in ("Gambar", "Tabel")
+    )
+    print(f"PASSED: Gapless sequential numbering verified ({totals}).")
+
+# 13. Every visual must be introduced in preceding prose, with zero vague pointers
+print("\n[13] Checking Narrative Introduction of Every Gambar/Tabel and Zero Vague Pointers...")
+introduction_errors = []
+vague_pointer_re = re.compile(r"\b(gambar|tabel)\s+(di\s+bawah|di\s+atas|berikut|tersebut)\b", re.IGNORECASE)
+for chapter, files in chapter_files.items():
+    chapter_texts = {path: _read_text(path) for path in files}
+    for label in ("Gambar", "Tabel"):
+        caption_re = re.compile(r"^\*\*" + label + r" " + str(chapter) + r"\.(\d+)\.\*\*")
+        for position, path in enumerate(files):
+            text = chapter_texts[path]
+            preceding_chapter_text = "".join(chapter_texts[other] for other in files[:position])
+            for match in caption_re.finditer(text):
+                number = match.group(1)
+                preceding_text = preceding_chapter_text + text[: match.start()]
+                reference_re = re.compile(r"\b" + label + r"\s+" + str(chapter) + r"\." + number + r"\b")
+                if not reference_re.search(preceding_text):
+                    introduction_errors.append(
+                        f"{os.path.basename(path)}: {label} {chapter}.{number} is never introduced in preceding prose"
+                    )
+        for path in files:
+            for line_idx, row in enumerate(chapter_texts[path].splitlines()):
+                if vague_pointer_re.search(row):
+                    introduction_errors.append(
+                        f"{os.path.basename(path)}:{line_idx + 1}: vague visual pointer '{vague_pointer_re.search(row).group(0)}'"
+                    )
+
+if introduction_errors:
+    print("FAILED: Visual introduction audit violations found:")
+    for err in introduction_errors:
+        print(f"  - {err}")
+    sys.exit(1)
+else:
+    print("PASSED: Every Gambar/Tabel is introduced in preceding prose and zero vague pointers remain.")
+
+# 14. Image asset usage and Gambar 4.x empirical provenance hashes
+print("\n[14] Checking Image Asset References and Gambar 4.x Source Hash Parity...")
+image_errors = []
+images_dir = os.path.join(thesis_dir, "assets", "images")
+referenced_images = set()
+image_ref_re = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
+for path in md_files:
+    for match in image_ref_re.finditer(_read_text(path)):
+        referenced_images.add(os.path.basename(match.group(1).strip()))
+
+if os.path.isdir(images_dir):
+    for filename in sorted(os.listdir(images_dir)):
+        file_path = os.path.join(images_dir, filename)
+        if os.path.isfile(file_path) and filename not in referenced_images:
+            image_errors.append(f"assets/images/{filename} is never referenced by the manuscript")
+
+    source_hashes = {}
+    for source_root in (
+        os.path.join(workspace_root, "field-documentation", "thesis"),
+        os.path.join(thesis_dir, "black-box-testing"),
+    ):
+        for root_dir, _dirs, files in os.walk(source_root):
+            for filename in files:
+                if filename.lower().endswith((".png", ".jpg", ".jpeg")):
+                    source_path = os.path.join(root_dir, filename)
+                    source_hashes.setdefault(_sha256(source_path), os.path.relpath(source_path, workspace_root))
+
+    for filename in sorted(os.listdir(images_dir)):
+        if not filename.startswith("gambar-4."):
+            continue
+        file_path = os.path.join(images_dir, filename)
+        if os.path.isfile(file_path) and _sha256(file_path) not in source_hashes:
+            image_errors.append(
+                f"assets/images/{filename} has no byte-identical source under field-documentation/thesis/ or thesis/black-box-testing/"
+            )
+
+erd_png = os.path.join(thesis_dir, "assets", "diagrams", "erd-database.png")
+erd_figure = os.path.join(images_dir, "gambar-3.4-erd-database.png")
+if os.path.exists(erd_png) and os.path.exists(erd_figure) and _sha256(erd_png) != _sha256(erd_figure):
+    image_errors.append("assets/diagrams/erd-database.png and assets/images/gambar-3.4-erd-database.png are not byte-identical")
+
+if image_errors:
+    print("FAILED: Image asset audit violations found:")
+    for err in image_errors:
+        print(f"  - {err}")
+    sys.exit(1)
+else:
+    print("PASSED: All active image assets are referenced and every Gambar 4.x asset matches its empirical source hash.")
+
 print("\n" + "=" * 60)
 print("SUCCESS: ALL MANUSCRIPT VERIFICATION CHECKS PASSED CLEANLY!")
 print("=" * 60)
