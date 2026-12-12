@@ -169,6 +169,7 @@ prohibited_global = [
     "menumbuk",
     "penolakan residual",
     "ditafsirkan bersama",
+    "non-tumpang-tindih",
 ]
 prohibited_bab2 = [
     "antena pengindera",
