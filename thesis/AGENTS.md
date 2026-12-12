@@ -92,7 +92,7 @@
   ```bash
   python3 .agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py
   ```
-- Confirm 0 errors across control characters, prohibited terms (including Bab II strict rules across both `2.X_*.md` and `2.X.Y_*.md`), `20 + 28` modular structure, 1:1 bidirectional citation parity with `DAFTAR_PUSTAKA.md`, single-source citation invariant, Mermaid syntax, sequential `Gambar 2.1`–`2.8` numbering, zero narrative semicolons, `< 24,000` byte DOX/rule/skill limits, relative Markdown/image links, and `git diff --check`.
+- Confirm 0 errors across control characters, prohibited terms (including the relative conjunction `di mana` and Bab II strict rules across both `2.X_*.md` and `2.X.Y_*.md`), `20 + 28` modular structure, 1:1 bidirectional citation parity with `DAFTAR_PUSTAKA.md`, single-source citation invariant, Mermaid syntax, sequential `Gambar 2.1`–`4.30` and `Tabel 2.1`–`4.13` numbering, caption parity with `DAFTAR_GAMBAR.md`/`DAFTAR_TABEL.md`, heading parity with `DAFTAR_ISI.md` and `BAB_1.md`–`BAB_4.md`, narrative introduction of every visual with zero vague pointers, image reference and `Gambar 4.x` source-hash parity, zero narrative semicolons, `< 24,000` byte DOX/rule/skill limits, relative Markdown/image links, and `git diff --check`.
 
 ## Synchronization Status (`11 Dec 2026`)
 
