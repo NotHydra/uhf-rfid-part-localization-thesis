@@ -9,7 +9,7 @@ globs: "thesis/manuscript/**/*.md"
 
 1. **Sequential Chapter-Prefixed Numbering**:
    - Figures use **`Gambar X.Y`** (e.g., `Gambar 2.1` through `Gambar 2.10` in Chapter 2; `Gambar 3.1` through `Gambar 3.7` in Chapter 3; `Gambar 4.1` through `Gambar 4.30` in Chapter 4).
-   - Tables use **`Tabel X.Y`** (e.g., `Tabel 2.1` through `Tabel 2.4` in Chapter 2; `Tabel 3.1` through `Tabel 3.5` in Chapter 3; `Tabel 4.1` through `Tabel 4.13` in Chapter 4).
+   - Tables use **`Tabel X.Y`** (e.g., `Tabel 2.1` through `Tabel 2.4` in Chapter 2; `Tabel 3.1` through `Tabel 3.4` in Chapter 3; `Tabel 4.1` through `Tabel 4.13` in Chapter 4).
    - **Caption Placement**:
      - **Table captions (`Tabel X.Y ...`)** are placed **above** the table.
      - **Figure captions (`Gambar X.Y ...`)** are placed **below** the figure or Mermaid diagram block.
@@ -55,7 +55,7 @@ All text, equations, tables, and diagrams across Chapters 1, 2, and 3 must maint
    - **Boresight Radiation Pattern & $30^\circ$ Downtilt**: Antennas are tilted downward by $\theta = 30^\circ$ from $z_{\text{ant}} = 1{,}45\text{ m}$ so their $80^\circ\text{ H} / 70^\circ\text{ E}$ HPBW main lobes cover all 9 evaluation points `U01`–`U09` ($g = 1{,}10\text{ m}$, inset $0{,}40\text{ m}$, max off-azimuth $36{,}3^\circ \le 40^\circ$) atop steel *parts* ($z_{\text{tag}} \approx 0{,}20\text{--}0{,}30\text{ m}$).
    - **Coaxial Feeder Cable Lengths**: The **Chainway URA4** fixed reader sits on the floor directly beneath Antena 2 at $(0{,}70, 6{,}30, 0{,}00)\text{ m}$, connected via **$5{,}00\text{ m}$ coaxial cables on Ports 1 and 3** (floor+pole route $4{,}45\text{ m}$, slack $0{,}55\text{ m}$) and a **$3{,}00\text{ m}$ coaxial cable on Port 2** (pole route $1{,}45\text{ m}$, slack $1{,}55\text{ m}$); per-port cable attenuation differences are absorbed automatically by independent per-antenna LDPL calibration.
 
-3. **Canonical Chapter 3 Visuals (`Gambar 3.1` to `Gambar 3.7`) & Tables (`Tabel 3.1` to `Tabel 3.5`)**:
+3. **Canonical Chapter 3 Visuals (`Gambar 3.1` to `Gambar 3.7`) & Tables (`Tabel 3.1` to `Tabel 3.4`)**:
    - **`Gambar 3.1`**: Diagram Alir Tahapan Penelitian (*Research Methodology Flowchart*).
    - **`Gambar 3.2`**: Arsitektur Sistem Lokalisasi *Part* Berbasis UHF RFID (*End-to-End System Architecture* showing URA4 Edge $\leftrightarrow$ MQTT Broker / Laravel 13 Application Server $\leftrightarrow$ Python FastAPI Spatial Inference Server via `POST /api/v1/spatial/infer-coordinate` $\leftrightarrow$ PostgreSQL 18; excludes Zebra TC21 + R6).
    - **`Gambar 3.3`**: Denah Tata Letak Fisik Area *Pre-Machining* ($13{,}00\text{ m} \times 7{,}00\text{ m}$), Geometri Segitiga Antena Setup v2 ($L = 3{,}00\text{ m}$), dan *Grid* Evaluasi $3 \times 3$ (`U01`–`U09`).
@@ -67,7 +67,6 @@ All text, equations, tables, and diagrams across Chapters 1, 2, and 3 must maint
    - **`Tabel 3.2`**: *Non-Functional Requirements* (`NFR-01`–`NFR-04`).
    - **`Tabel 3.3`**: Daftar Kebutuhan Perangkat Keras dan Bahan Penelitian (*Bill of Materials* — strictly excludes Zebra TC21 + Chainway R6, passive reference tags, and Main Gate `Electron HW-VX6346KL-V1` reader).
    - **`Tabel 3.4`**: Daftar Kebutuhan Perangkat Lunak.
-   - **`Tabel 3.5`**: Rencana Jadwal Kegiatan (*Research Schedule*).
 
 ---
 

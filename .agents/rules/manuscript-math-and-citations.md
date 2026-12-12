@@ -30,12 +30,12 @@ Chapter 2 (`thesis/manuscript/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilater
    - Time-windowed RSSI segmentation at $\Delta t = 2\text{--}3\text{ s}$ is attributed to **Tong dkk., 2018** in the same subchapter and carries no separate equation number.
 
 2. **Equation (2.2) — Forward Log-Distance Path Loss (LDPL) Propagation Model** in `2.5.3`:
-   $$P_r = P_t - 10n \log_{10}\left(\frac{d_{3\text{D}}}{d_0}\right) + X_\sigma \tag{2.2}$$
-   - Relates received power $P_r$ to 3D slant distance $d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$ relative to reference distance $d_0 = 1{,}00\text{ m}$, antenna reference power $P_t$, path-loss exponent $n$, and zero-mean Gaussian shadowing term $X_\sigma$ (attributed to **Pereira, 2025, p. 14**).
+   $$P_r = P_t - 10n \log_{10}\left(\frac{d}{d_0}\right) + X_\sigma \tag{2.2}$$
+   - Relates received power $P_r$ to distance $d$ relative to reference distance $d_0 = 1{,}00\text{ m}$, reference power $P_t$, path-loss exponent $n$, and zero-mean Gaussian shadowing term $X_\sigma$ verbatim from **Pereira, 2025, p. 14**; the prose explains that in the implemented 3D-LDPL system $d$ represents the 3D slant distance $d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$.
 
-3. **Equation (2.3) — LDPL Distance Inversion & Horizontal Projection** in `2.5.3`:
-   $$\hat{d}_{3\text{D},i} = d_0 \cdot 10^{\frac{P_{t,i} - P_{r,i}}{10n_i}}, \quad \hat{d}_{xy,i} = \sqrt{\max\left(0, \, \hat{d}_{3\text{D},i}^2 - \Delta h^2\right)} \tag{2.3}$$
-   - Inverts the deterministic LDPL relation into 3D slant range and projects it onto the 2D horizontal plane via Pythagorean vertical-offset correction with non-negative real-domain clamping at $0$, using antenna-to-tag elevation offset $\Delta h = z_{\text{ant}} - z_{\text{tag}}$ (attributed to **Pereira, 2025, p. 14**; **Tran dan Ryoo, 2025, Sec. 2**).
+3. **Equation (2.3) — LDPL Distance Inversion** in `2.5.3`:
+   $$\hat{d}_i = d_0 \cdot 10^{\frac{P_{t,i} - P_{r,i}}{10n_i}} \tag{2.3}$$
+   - Inverts the deterministic LDPL relation per antenna $i$ verbatim from **Pereira, 2025, p. 14**; the following prose explains the 3D-LDPL horizontal projection $\hat{d}_{xy,i} = \sqrt{\max(0,\, \hat{d}_{3\text{D},i}^2 - \Delta h^2)}$ with antenna-to-tag elevation offset $\Delta h = z_{\text{ant}} - z_{\text{tag}}$ and non-negative clamping at $0$ (**Tran dan Ryoo, 2025, Sec. 2**).
 
 4. **Equation (2.4) — 2D Circle-Intersection Trilateration System** in `2.5.4`:
    $$(x - x_i)^2 + (y - y_i)^2 = d_i^2 \tag{2.4}$$
