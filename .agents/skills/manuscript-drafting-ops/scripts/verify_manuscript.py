@@ -164,6 +164,11 @@ prohibited_global = [
     "lantai kerja",
     "isolasi fungsional",
     "objek pemantul",
+    # Pola 130 - Diction & Numeral Hygiene in Empirical Reporting
+    "nilai wakil",
+    "menumbuk",
+    "penolakan residual",
+    "ditafsirkan bersama",
 ]
 prohibited_bab2 = [
     "antena pengindera",
