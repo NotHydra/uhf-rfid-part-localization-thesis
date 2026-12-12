@@ -42,7 +42,7 @@ Sistem mengintegrasikan **1 unit *fixed reader* Chainway URA4** (Android 13) den
 - **Bab II — Tinjauan Pustaka ([`BAB_2.md`](thesis/manuscript/BAB_2.md))**:
   - [`2.1_Penelitian_Terdahulu.md`](thesis/manuscript/2.1_Penelitian_Terdahulu.md) | [`2.2_Teknologi_UHF_RFID.md`](thesis/manuscript/2.2_Teknologi_UHF_RFID.md) (`2.2.1`–`2.2.4`) | [`2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md`](thesis/manuscript/2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md) (`2.3.1`–`2.3.2`) | [`2.4_Objek_dan_Lingkungan_Lokalisasi.md`](thesis/manuscript/2.4_Objek_dan_Lingkungan_Lokalisasi.md) (`2.4.1`–`2.4.2`) | [`2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md`](thesis/manuscript/2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md) (`2.5.1`–`2.5.5`) | [`2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md`](thesis/manuscript/2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md) (`2.6.1`–`2.6.3`)
 - **Bab III — Metodologi Penelitian ([`BAB_3.md`](thesis/manuscript/BAB_3.md))**:
-  - [`3.1_Garis_Besar_Proyek.md`](thesis/manuscript/3.1_Garis_Besar_Proyek.md) | [`3.2_Diagram_Alir_atau_Flowchart.md`](thesis/manuscript/3.2_Diagram_Alir_atau_Flowchart.md) | [`3.3_Prosedur.md`](thesis/manuscript/3.3_Prosedur.md) (`3.3.1`–`3.3.3`) | [`3.4_Desain.md`](thesis/manuscript/3.4_Desain.md) (`3.4.1`–`3.4.5`) | [`3.5_Sumber_Daya.md`](thesis/manuscript/3.5_Sumber_Daya.md) (`3.5.1`–`3.5.3`) | [`3.6_Rencana_Jadwal.md`](thesis/manuscript/3.6_Rencana_Jadwal.md)
+  - [`3.1_Garis_Besar_Proyek.md`](thesis/manuscript/3.1_Garis_Besar_Proyek.md) | [`3.2_Diagram_Alir_atau_Flowchart.md`](thesis/manuscript/3.2_Diagram_Alir_atau_Flowchart.md) | [`3.3_Prosedur.md`](thesis/manuscript/3.3_Prosedur.md) (`3.3.1`–`3.3.3`) | [`3.4_Desain.md`](thesis/manuscript/3.4_Desain.md) (`3.4.1`–`3.4.5`) | [`3.5_Sumber_Daya.md`](thesis/manuscript/3.5_Sumber_Daya.md) (`3.5.1`–`3.5.3`)
 - **Daftar Pustaka, Aset, Presentasi, Pengumpulan & Korespondensi**:
   - [`DAFTAR_PUSTAKA.md`](thesis/manuscript/DAFTAR_PUSTAKA.md) | `thesis/assets/` (`images/`, `diagrams/`) | `thesis/presentations/` | `thesis/submissions/` | `thesis/media/`
   - [`thesis/correspondence/DRAFT_EMAIL_PAK_AAN.md`](thesis/correspondence/DRAFT_EMAIL_PAK_AAN.md) | [`thesis/correspondence/DRAFT_EMAIL_PAK_BIMA.md`](thesis/correspondence/DRAFT_EMAIL_PAK_BIMA.md)
@@ -72,7 +72,7 @@ Sistem mengintegrasikan **1 unit *fixed reader* Chainway URA4** (Android 13) den
 
 ## Verifikasi Integritas Naskah
 
-Jalankan skrip verifikasi otomatis berikut dari direktori akar repositori untuk memeriksa kepatuhan diksi akademik, struktur modular 20 subbab dan 29 sub-subbab, paritas sitasi-daftar pustaka 1:1, penomoran gambar, batas ukuran berkas `< 24.000` bita, dan kebersihan tautan Markdown:
+Jalankan skrip verifikasi otomatis berikut dari direktori akar repositori untuk memeriksa kepatuhan diksi akademik, struktur modular 19 subbab dan 28 sub-subbab, paritas sitasi-daftar pustaka 1:1, penomoran gambar, batas ukuran berkas `< 24.000` bita, dan kebersihan tautan Markdown:
 
 ```bash
 python3 .agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py
