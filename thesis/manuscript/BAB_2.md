@@ -9,7 +9,7 @@ Bagian ini memaparkan landasan teori, metodologi rekayasa, dan kajian literatur 
   - [2.2.2. Protokol Anti-Kolisi EPCglobal Gen2 dan Algoritma Q](2.2.2_Protokol_Anti_Kolisi_EPCglobal_Gen2_dan_Algoritma_Q.md)
   - [2.2.3. Parameter Hasil Pembacaan UHF RFID untuk Inferensi Spasial](2.2.3_Parameter_Hasil_Pembacaan_UHF_RFID_untuk_Inferensi_Spasial.md)
   - [2.2.4. Spesifikasi dan Karakteristik Perangkat Keras Penginderaan](2.2.4_Spesifikasi_dan_Karakteristik_Perangkat_Keras_Penginderaan.md)
-- [2.3. Internet of Things dan Integrasi Sistem Lokalisasi](2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md)
+- [2.3. *Internet of Things* dan Integrasi Sistem Lokalisasi](2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md)
   - [2.3.1. Arsitektur Empat Lapisan *Internet of Things*](2.3.1_Arsitektur_Empat_Lapisan_Internet_of_Things.md)
 - [2.4. Objek dan Lingkungan Lokalisasi](2.4_Objek_dan_Lingkungan_Lokalisasi.md)
   - [2.4.1. Karakteristik Part dan Part-Associated Tag Carrier](2.4.1_Karakteristik_Part_dan_Part_Associated_Tag_Carrier.md)
