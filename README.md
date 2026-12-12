@@ -35,7 +35,7 @@ Sistem mengintegrasikan **1 unit *fixed reader* Chainway URA4** (Android 13) den
 
 ### 1. Naskah Tugas Akhir Modular ([`thesis/`](thesis/AGENTS.md))
 - **Halaman Awal & Indeks (`thesis/manuscript/`)**:
-  - [`LEMBAR_PERSETUJUAN.md`](thesis/manuscript/LEMBAR_PERSETUJUAN.md) | [`KATA_PENGANTAR.md`](thesis/manuscript/KATA_PENGANTAR.md) | [`ABSTRAK.md`](thesis/manuscript/ABSTRAK.md) | [`ABSTRACT.md`](thesis/manuscript/ABSTRACT.md)
+  - [`PERNYATAAN_ORISINALITAS.md`](thesis/manuscript/PERNYATAAN_ORISINALITAS.md) | [`PERNYATAAN_PUBLIKASI.md`](thesis/manuscript/PERNYATAAN_PUBLIKASI.md) | [`LEMBAR_PENGESAHAN.md`](thesis/manuscript/LEMBAR_PENGESAHAN.md) | [`KATA_PENGANTAR.md`](thesis/manuscript/KATA_PENGANTAR.md) | [`ABSTRAK.md`](thesis/manuscript/ABSTRAK.md) | [`ABSTRACT.md`](thesis/manuscript/ABSTRACT.md)
   - [`DAFTAR_ISI.md`](thesis/manuscript/DAFTAR_ISI.md) | [`DAFTAR_GAMBAR.md`](thesis/manuscript/DAFTAR_GAMBAR.md) | [`DAFTAR_TABEL.md`](thesis/manuscript/DAFTAR_TABEL.md) | [`DAFTAR_NOTASI.md`](thesis/manuscript/DAFTAR_NOTASI.md)
 - **Bab I — Pendahuluan ([`BAB_1.md`](thesis/manuscript/BAB_1.md))**:
   - [`1.1_Latar_Belakang.md`](thesis/manuscript/1.1_Latar_Belakang.md) | [`1.2_Rumusan_Masalah.md`](thesis/manuscript/1.2_Rumusan_Masalah.md) | [`1.3_Tujuan.md`](thesis/manuscript/1.3_Tujuan.md) | [`1.4_Batasan_Proyek.md`](thesis/manuscript/1.4_Batasan_Proyek.md) | [`1.5_Urgensi.md`](thesis/manuscript/1.5_Urgensi.md) | [`1.6_Relevansi_dengan_Industri_atau_Akademik.md`](thesis/manuscript/1.6_Relevansi_dengan_Industri_atau_Akademik.md) (`1.6.1`–`1.6.2`) | [`1.7_Kerangka_Penelitian.md`](thesis/manuscript/1.7_Kerangka_Penelitian.md) | [`1.8_Mitra.md`](thesis/manuscript/1.8_Mitra.md)

@@ -264,7 +264,7 @@ if len(bab3_subfiles) != 11:
 
 for ch in [
     "BAB_1.md", "BAB_2.md", "BAB_3.md",
-    "LEMBAR_PERSETUJUAN.md", "KATA_PENGANTAR.md", "ABSTRAK.md", "ABSTRACT.md",
+    "KATA_PENGANTAR.md", "ABSTRAK.md", "ABSTRACT.md",
     "DAFTAR_ISI.md", "DAFTAR_GAMBAR.md", "DAFTAR_TABEL.md", "DAFTAR_NOTASI.md",
     "DAFTAR_PUSTAKA.md",
 ]:
