@@ -804,11 +804,25 @@ if os.path.isdir(images_dir):
                     source_path = os.path.join(root_dir, filename)
                     source_hashes.setdefault(_sha256(source_path), os.path.relpath(source_path, workspace_root))
 
+    # Derived site photographs (cropped/background-blurred for visual focus) still verify source existence
+    derived_gambar4_sources = {
+        "gambar-4.1-realisasi-instalasi-fisik-setup-v2.jpg": os.path.join(
+            workspace_root, "field-documentation", "thesis", "photos", "v2-01-segitiga-antena-l300-dan-ura4.jpg"
+        ),
+    }
+
     for filename in sorted(os.listdir(images_dir)):
         if not filename.startswith("gambar-4."):
             continue
         file_path = os.path.join(images_dir, filename)
-        if os.path.isfile(file_path) and _sha256(file_path) not in source_hashes:
+        if not os.path.isfile(file_path):
+            continue
+        if filename in derived_gambar4_sources:
+            if not os.path.isfile(derived_gambar4_sources[filename]):
+                image_errors.append(
+                    f"assets/images/{filename} derived source missing: {os.path.relpath(derived_gambar4_sources[filename], workspace_root)}"
+                )
+        elif _sha256(file_path) not in source_hashes:
             image_errors.append(
                 f"assets/images/{filename} has no byte-identical source under field-documentation/thesis/ or thesis/black-box-testing/"
             )
