@@ -22,6 +22,10 @@ globs: "thesis/manuscript/**/*.md"
      - *"real-time"* $\rightarrow$ *"waktu nyata"* (or italicize *real-time* only on first technical introduction if strictly necessary, preferring *"secara waktu nyata"*)
      - *"interoperabilitas"* (when describing internal software component interfaces) $\rightarrow$ use concrete functional phrasing such as *"keandalan pertukaran data antarkomponen"* or *"keselarasan kontrak komunikasi antarlapisan"*.
      - *"kampanye"* (as a literal calque of *"campaign"* for field testing) $\rightarrow$ *"pengujian lapangan"* or *"rangkaian pengujian"*.
+     - *"nilai wakil"* (as a calque of *"representative value"*) $\rightarrow$ *"nilai agregat"*.
+     - *"menumbuk batas bawah domain"* (physical collision verb for a mathematical bound) $\rightarrow$ *"terpotong pada batas bawah domain"*.
+     - *"penolakan residual"* (unlinked noun compound) $\rightarrow$ *"penolakan oleh gerbang residual"* or *"penerapan gerbang residual"*.
+     - *"ditafsirkan bersama"* (for numeric tables) $\rightarrow$ *"dibaca bersama"*; tables and numeric results are read (*dibaca*), while *ditafsirkan* is reserved for texts, rules, or meanings.
 
 3. **Prohibited Raw English Phrases in Narrative Prose**:
    - Do not leave unassimilated English engineering phrases in Indonesian prose when direct Indonesian terms exist:
@@ -51,6 +55,12 @@ globs: "thesis/manuscript/**/*.md"
    - Write *settled window* for a fixed-position observation segment in which the *tag* is stationary and the RSSI stream has stabilized. The term covers both calibration and evaluation windows, and the verifier rejects every occurrence of the calque `jendela`.
    - Write *window* for a generic observation, aggregation, calibration, or classification segment, and *time window* when the segment is defined by a duration interval. Compound forms keep the foreign head, so write *sub-window*, `Bacaan dalam *Window*`, and $\text{MAE}$ *Window* in table headers. Indonesian modifiers stay after the italicized term, as in *window* terpanjang and *window* berstatus `TERKINI`.
    - Coordinate records *mencantumkan* the configuration version identity that produced them, with the record as the grammatical subject and an active verb.
+
+7. **Numeral Formatting for Counts (Results Chapters)**:
+   - Write cardinal counts of measured, evaluated, or computed items with digits: sample counts, readings, *windows*, sub-*windows*, estimates, test points, valid points, evaluated variations, combinations, *clamping* events, test scenarios, and functional requirements. Representative forms are "12 variasi", "9 titik uji", "11 *settled window*", "7 dari 27 estimasi", and "3 *window* sah".
+   - Keep number words for ordinals and collective numerals ("pertama", "kedua", "ketiga", "keempat", "keenam", "kesembilan", "kesebelas"), for the indefinite article "satu" ("satu *tag* sasaran", "satu nilai agregat"), for fixed technical phrases ("satu arah", "dua arah", "satu dimensi", "dua dimensi", "tiga dimensi", "dua parameter", "satu per sepuluh", "satu pun", "salah satu", "satu-satunya"), and for unit-bearing measures written as words ("satu meter").
+   - A count that would open a sentence is rewritten so the numeral appears inward, using constructions such as "Sebanyak 3 unit antena ..." or "Terdapat 6 titik yang ...".
+   - Captions, table cells, and index rows in `DAFTAR_GAMBAR.md` and `DAFTAR_TABEL.md` use the same numeral forms as the prose they accompany.
 
 ---
 
