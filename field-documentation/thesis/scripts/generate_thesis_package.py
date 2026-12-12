@@ -1607,7 +1607,7 @@ def plot_2d_terkini_12_variations(
     ax_terk.yaxis.set_major_locator(MultipleLocator(15.0))
     ax_terk.yaxis.set_major_formatter(id_comma_formatter(0))
     ax_terk.set_ylabel("Ketersediaan Status TERKINI (%)")
-    ax_terk.set_title("Status TERKINI 12 Variasi (Jendela 2,5 s)", fontsize=11.4, fontweight="bold", pad=10)
+    ax_terk.set_title("Status TERKINI 12 Variasi (Window 2,5 s)", fontsize=11.4, fontweight="bold", pad=10)
     ax_terk.legend(handles=inf_handles, loc="upper right", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.0)
 
     fig.tight_layout()
@@ -1703,7 +1703,7 @@ def plot_2d_status_distribution_best(
     ax2.set_xticklabels(names, fontsize=9.2, fontweight="bold")
     ax2.yaxis.set_major_locator(MultipleLocator(20.0))
     ax2.yaxis.set_major_formatter(id_comma_formatter(0))
-    ax2.set_ylabel("Proporsi Jendela Pengamatan (%)")
+    ax2.set_ylabel("Proporsi Window Pengamatan (%)")
     ax2.set_title("Distribusi Status Lokalisasi per Titik (Kalibrasi Terbaik RAW + TM20)", fontsize=11.4, fontweight="bold", pad=10)
     ax2.legend(loc="upper center", frameon=True, facecolor="white", framealpha=0.95, fontsize=7.6, ncol=3)
 
