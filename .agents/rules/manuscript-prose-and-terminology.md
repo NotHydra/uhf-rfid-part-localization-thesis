@@ -26,6 +26,7 @@ globs: "thesis/manuscript/**/*.md"
      - *"menumbuk batas bawah domain"* (physical collision verb for a mathematical bound) $\rightarrow$ *"terpotong pada batas bawah domain"*.
      - *"penolakan residual"* (unlinked noun compound) $\rightarrow$ *"penolakan oleh gerbang residual"* or *"penerapan gerbang residual"*.
      - *"ditafsirkan bersama"* (for numeric tables) $\rightarrow$ *"dibaca bersama"*; tables and numeric results are read (*dibaca*), while *ditafsirkan* is reserved for texts, rules, or meanings.
+     - *"non-tumpang-tindih"* (a `non-` prefix attached to an Indonesian reduplicative compound) $\rightarrow$ *"yang tidak bertumpang tindih"*.
 
 3. **Prohibited Raw English Phrases in Narrative Prose**:
    - Do not leave unassimilated English engineering phrases in Indonesian prose when direct Indonesian terms exist:
