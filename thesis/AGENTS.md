@@ -100,6 +100,8 @@ Bab I–III (`20` subchapters, `28` sub-subchapters, `29` verified Gold Open Acc
 
 Bab IV (`5` subchapters, `18` sub-subchapters, `13` tables `Tabel 4.1`–`4.13`, `30` figures `Gambar 4.1`–`4.30`, `1.397 m` settled MAE, `1.455 m` RMSE, `0.147 m` repeatability precision, `60.17%` `TERKINI`, and `BEST_RAW + TM20` final bundle `CALIB-PREMACHINING-V2-BEST-RAW-20261207`) is drafted. Every empirical number is traceable to `../field-documentation/thesis/reports/01`–`05` and `../field-documentation/thesis/results/01`–`05`, every functional result to [`black-box-testing/README.md`](black-box-testing/README.md), and all figure assets are copied into `assets/images/gambar-4.*`. `ABSTRAK.md` and `ABSTRACT.md` intentionally remain at their Proposal-stage content until Bab V is drafted. Page numbers in `DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, and `DAFTAR_TABEL.md` remain `—` for Bab IV until the full report is compiled.
 
+A cross-chapter consistency audit on `12 Dec 2026` aligned the *truncated mean* threshold ($M_{\min} = 5$), the inference failure contract, `Tabel 4.9` semantics, the `Gambar 3.4` ERD status literals, and `DAFTAR_NOTASI.md` coverage. The expanded `verify_manuscript.py` now enforces `14` checks, including caption parity, heading parity, gapless numbering, visual-introduction order, vague-pointer absence, image reference coverage, and `Gambar 4.x` source-hash provenance.
+
 ## Child DOX Index
 
 - [`thesis/black-box-testing/AGENTS.md`](black-box-testing/AGENTS.md) — functional black-box test verification (`FR-01`–`FR-07`) for Rumusan Masalah 1 against the live system (`http://localhost:8000` & `http://localhost:8001`).
