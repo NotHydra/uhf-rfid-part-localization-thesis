@@ -17,7 +17,7 @@
 | **Tabel 4.5.** | Parameter Kalibrasi Terbaik 3D-LDPL per Antena | — |
 | **Tabel 4.6.** | Perbandingan Akurasi Estimasi Jarak Radial pada `23` Titik Kalibrasi | — |
 | **Tabel 4.7.** | Ringkasan Observasi *Grid* `U01`–`U09` | — |
-| **Tabel 4.8.** | Akurasi *Settled Window* pada Dua Belas Variasi Model dan Agregasi | — |
+| **Tabel 4.8.** | Akurasi *Settled Window* pada 12 Variasi Model dan Agregasi | — |
 | **Tabel 4.9.** | Galat per Titik pada Konfigurasi Kalibrasi Terbaik dengan Agregasi *Truncated Mean* | — |
 | **Tabel 4.10.** | Presisi Keterulangan dan Ketersediaan Koordinat pada *Sliding Window* | — |
 | **Tabel 4.11.** | Matriks Pemilihan Konfigurasi Model Final | — |
