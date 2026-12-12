@@ -467,15 +467,15 @@ for file_path in sorted(bab2_files + bab2_subfiles, key=_section_sort_key):
         bab2_figs.append((int(m), os.path.basename(file_path)))
 
 fig_numbers = [num for num, _ in bab2_figs]
-expected_numbers = list(range(1, 9)) # [1, 2, 3, 4, 5, 6, 7, 8]
+expected_numbers = list(range(1, 10)) # [1, 2, 3, 4, 5, 6, 7, 8, 9]
 
 if fig_numbers != expected_numbers:
-    print(f"FAILED: Bab 2 figures are not sequentially numbered from 2.1 to 2.8 without gaps!")
+    print(f"FAILED: Bab 2 figures are not sequentially numbered from 2.1 to 2.9 without gaps!")
     print(f"  Found figures: {[f'Gambar 2.{num} ({src})' for num, src in bab2_figs]}")
     print(f"  Expected: {expected_numbers}")
     sys.exit(1)
 else:
-    print(f"PASSED: Exactly 8 figures sequentially numbered (Gambar 2.1 to 2.8) across Bab 2.")
+    print(f"PASSED: Exactly 9 figures sequentially numbered (Gambar 2.1 to 2.9) across Bab 2.")
 
 # 8. Check Zero Narrative Semicolons in Manuscript Prose (Pola 120)
 print("\n[8] Checking Zero Narrative Semicolons in Manuscript Prose (Pola 120)...")
@@ -709,7 +709,7 @@ else:
 print("\n[12] Checking Sequential Gapless Figure & Table Numbering across Bab II, III, IV...")
 numbering_errors = []
 expected_totals = {
-    ("Gambar", 2): 8, ("Gambar", 3): 6, ("Gambar", 4): 30,
+    ("Gambar", 2): 9, ("Gambar", 3): 6, ("Gambar", 4): 30,
     ("Tabel", 2): 3, ("Tabel", 3): 5, ("Tabel", 4): 13,
 }
 for chapter, files in chapter_files.items():
