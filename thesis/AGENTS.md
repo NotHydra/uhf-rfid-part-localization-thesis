@@ -94,7 +94,7 @@
   ```
 - Confirm 0 errors across control characters, prohibited terms (including the relative conjunction `di mana` and Bab II strict rules across both `2.X_*.md` and `2.X.Y_*.md`), `20 + 28` modular structure, 1:1 bidirectional citation parity with `DAFTAR_PUSTAKA.md`, single-source citation invariant, Mermaid syntax, sequential `Gambar 2.1`–`4.30` and `Tabel 2.1`–`4.13` numbering, caption parity with `DAFTAR_GAMBAR.md`/`DAFTAR_TABEL.md`, heading parity with `DAFTAR_ISI.md` and `BAB_1.md`–`BAB_4.md`, narrative introduction of every visual with zero vague pointers, image reference and `Gambar 4.x` source-hash parity, zero narrative semicolons, `< 24,000` byte DOX/rule/skill limits, relative Markdown/image links, and `git diff --check`.
 
-## Synchronization Status (`11 Dec 2026`)
+## Synchronization Status (`12 Dec 2026`)
 
 Bab I–III (`20` subchapters, `28` sub-subchapters, `29` verified Gold Open Access citations in `DAFTAR_PUSTAKA.md`, `FR-01`–`FR-07`, `NFR-01`–`NFR-04`, 4-table PostgreSQL ERD, `30 s` staleness timeout, and dual free-space baseline $n = 2{,}0$ & $\gamma = 4{,}0$ framing) are fully synchronized with `thesis/black-box-testing/` (`BB-01`–`BB-11` `100% PASS`) and `../field-documentation/thesis/` (curated exclusively from Setup v2 archives, including `7` curated `.jpg` site photos under `../field-documentation/thesis/photos/`). Setup v2 field-photo transfers are archived under `../field-documentation/campaigns/02-revised-v2/photos/` (`120` `.jpg`s, gitignored).
 
