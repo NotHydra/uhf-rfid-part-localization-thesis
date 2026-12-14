@@ -12,3 +12,8 @@
 
 # Any PNG screenshots stored inside campaign/experiment photo folders
 field-documentation/**/photos/*.png
+
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
