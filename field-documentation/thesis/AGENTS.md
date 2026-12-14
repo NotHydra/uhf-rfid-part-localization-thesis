@@ -7,7 +7,11 @@
 ## Ownership
 
 - `README.md`: academic Indonesian thesis navigation hub, Bab IV figure/table mapping, executive 1D/2D summary, and complete catalog of all `5` result CSVs, `5` reports, `18` analysis charts, and `12` UI verification screenshots
-- `scripts/generate_thesis_package.py`: reproducible Python generator (`stdlib` + `numpy` + `matplotlib`, zero `pandas`, zero ML, zero leakage) computing all `2,065` 3D-LDPL subset combinations (`k >= 3`) for both `RAW_POOLED_OLS` and Bab III Subbab 3.3.3 `TM20_POINT_OLS`, canonical `LLS_2D` evaluations across all 4 core empirical models (`ALL_RAW`, `BEST_COMB_K4_DIRECT`, `ALL_TM20`, `BEST_COMB_K4_TM20`) plus $n = 2.0$ and $\gamma = 4.0$ free-space baselines on `U01–U09`, `5` CSVs, `18` PNGs, and automated `--verify-stats --audit-reports` parity checks
+- `scripts/`: modular reproducible Python generator (`stdlib` + `numpy` + `matplotlib`, zero `pandas`, zero ML, zero leakage) plus regression tests and navigation guide:
+  - [`scripts/README.md`](scripts/README.md): concept-to-code navigation guide mapping thesis methods (`TM20`, `RAW_POOLED_OLS`, `TM20_POINT_OLS`, clamping, `2,065`-subset search, `LLS_2D`, chi-square residual gate, charts, audits) to exact modules and functions
+  - `scripts/generate_thesis_package.py`: thin backward-compatible CLI entrypoint and symbol facade (`--verify-stats`, `--audit-reports`, `--csv-only`)
+  - `scripts/thesis_package/`: domain-grouped Python modules (`config.py`, `io_utils.py`, `signal_processing.py`, `ldpl.py`, `combination_search.py`, `trilateration.py`, `evaluation_1d.py`, `evaluation_2d.py`, `pipeline.py`, `audit.py`, `reporting.py`, and `charts/{common,timelines,ldpl_1d,grid_2d}.py`) computing all `2,065` 3D-LDPL subset combinations (`k >= 3`), canonical `LLS_2D` evaluations across all 4 core empirical models (`ALL_RAW`, `BEST_COMB_K4_DIRECT`, `ALL_TM20`, `BEST_COMB_K4_TM20`) plus $n = 2.0$ and $\gamma = 4.0$ free-space baselines on `U01–U09`, `5` CSVs, `19` PNGs, and automated parity audits
+  - `scripts/tests/`: serial `pytest` unit, byte-exact CSV, Markdown audit, package structure, and 19-PNG pixel-level regression suite (writes exclusively to `tmp_path`)
 - `results/`: `5` machine-readable CSV tables:
   - `01_calibration_windows_summary.csv`
   - `02_ldpl_combination_search_all.csv` (`2,065` combinations across both `RAW_POOLED_OLS` and `TM20_POINT_OLS`)
@@ -42,6 +46,7 @@
 
 ## Verification
 
+- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B -m pytest <repo-root>/field-documentation/thesis/scripts/tests -v`.
 - Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <repo-root>/field-documentation/thesis/scripts/generate_thesis_package.py --verify-stats --audit-reports`.
 - Run `python3 <repo-root>/field-documentation/scripts/verify_field_docs.py`.
 - Run `git -C <repo-root> diff --check`.
