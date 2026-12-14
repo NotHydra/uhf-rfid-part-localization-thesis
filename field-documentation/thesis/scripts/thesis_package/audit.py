@@ -1,0 +1,341 @@
+"""Zero-write CSV persistence verification and Markdown report cell-by-cell/hygiene audits."""
+
+from __future__ import annotations
+
+import csv
+import math
+import re
+from pathlib import Path
+
+import numpy as np
+
+from .config import EPS_MAX, REPORTS_DIR, RESULTS_DIR, THESIS_FD_ROOT, U_GRID
+from .io_utils import fmt_id, fmt_int_id
+from .signal_processing import truncated_mean
+
+
+def verify_persisted_csvs(ctx: dict, results_dir: Path | None = None) -> None:
+    """Assert exact row count and cell-by-cell parity for all 5 persisted result CSVs."""
+    target_dir = results_dir if results_dir is not None else RESULTS_DIR
+    checks = [
+        ("01_calibration_windows_summary.csv", ctx["csv01_rows"]),
+        ("02_ldpl_combination_search_all.csv", ctx["csv02_rows"]),
+        ("03_ldpl_selected_models_and_dxy_audit.csv", ctx["csv03_rows"]),
+        ("04_grid_u01_u09_2d_lls_settled.csv", ctx["csv04_rows"]),
+        ("05_grid_u01_u09_sliding_window.csv", ctx["csv05_rows"]),
+    ]
+    for fname, expected in checks:
+        path = target_dir / fname
+        if not path.exists():
+            raise AssertionError(f"Missing CSV: {path}")
+        with path.open("r", encoding="utf-8", newline="") as f:
+            actual = list(csv.DictReader(f))
+        if len(actual) != len(expected):
+            raise AssertionError(f"Row count mismatch in {fname}: {len(actual)} vs {len(expected)}")
+        for idx, (a, e) in enumerate(zip(actual, expected)):
+            for k, v in e.items():
+                if str(a.get(k, "")) != str(v):
+                    raise AssertionError(f"Value mismatch in {fname} row {idx} col {k}: {a.get(k)} != {v}")
+    print(f"CSV VERIFICATION PASSED: 5 CSVs verified ({len(ctx['csv02_rows'])} 1D combinations, {len(ctx['csv04_rows'])} 2D settled rows).")
+
+
+def _parse_md_tables(md_path: Path) -> list[list[list[str]]]:
+    tables: list[list[list[str]]] = []
+    cur: list[list[str]] = []
+    for line in md_path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("|") and stripped.endswith("|"):
+            cur.append([c.strip() for c in stripped.strip("|").split("|")])
+        elif cur:
+            tables.append(cur)
+            cur = []
+    if cur:
+        tables.append(cur)
+    cleaned: list[list[list[str]]] = []
+    for tbl in tables:
+        cleaned.append([r for r in tbl if not all(re.fullmatch(r":?-+:?", c) for c in r)])
+    return cleaned
+
+
+def _clean_md_cell(s: str) -> str:
+    return s.replace("**", "").replace("*", "").replace("`", "").strip()
+
+
+def audit_markdown_reports(
+    ctx: dict,
+    thesis_fd_root: Path | None = None,
+    reports_dir: Path | None = None,
+) -> None:
+    """Full cell-by-cell & prose-hygiene audit across README.md, AGENTS.md, and reports/01..04."""
+    root = thesis_fd_root if thesis_fd_root is not None else THESIS_FD_ROOT
+    rep_dir = reports_dir if reports_dir is not None else REPORTS_DIR
+    mismatches: list[str] = []
+
+    def expect_substr(md_path: Path, token: str, desc: str) -> None:
+        if not md_path.exists():
+            mismatches.append(f"Missing report: {md_path.name}")
+            return
+        if token not in md_path.read_text(encoding="utf-8"):
+            mismatches.append(f"{md_path.name} missing {desc}: expected `{token}`")
+
+    # 1. Hygiene scan across every Markdown file in field-documentation/thesis/
+    md_files = [root / "AGENTS.md", root / "README.md"] + sorted(rep_dir.glob("*.md"))
+    banned_tokens = [
+        ("—", "em-dash"),
+        ("pandu gelombang", "banned calque"),
+        ("selubung cembung", "banned calque"),
+        ("melandaikan", "banned verb"),
+        ("peluruhan", "banned noun"),
+        ("di mana", "banned relative conjunction"),
+        ("dimana", "banned relative conjunction"),
+        ("bengkel", "banned term (use area kerja / area Pre-Machining)"),
+        ("LDPL Terbaik", "banned label (use Kalibrasi Terbaik)"),
+        ("Euklidean", "banned spelling (use Euclidean)"),
+        ("et al.", "non-ITK citation style (use dkk.)"),
+        ("06-pak-adi-raw-ldpl-lls-verification.md", "unlinked internal filename"),
+    ]
+    nested_italic_re = re.compile(r"(?<!\*)\*\([^*\n]*\*(?!\*)[^*\n]*\*(?!\*)")
+    for mdp in md_files:
+        if not mdp.exists():
+            mismatches.append(f"Missing markdown file: {mdp.name}")
+            continue
+        txt = mdp.read_text(encoding="utf-8")
+        for tok, reason in banned_tokens:
+            if tok in txt:
+                mismatches.append(f"{mdp.name} contains `{tok}` ({reason})")
+        if nested_italic_re.search(txt):
+            mismatches.append(f"{mdp.name} contains broken nested italics `*(...*...*`")
+
+    # 2. Report 01 cell-by-cell audit (23 calibration windows) & narrative totals
+    r01 = rep_dir / "01-calibration-rssi-timelines.md"
+    for lbl, rows_src, port, t0_s, t1_s in [
+        ("Cal A1 total", ctx["rows_d1"], 1, "2026-12-04 14:04:00", "2026-12-04 14:44:00"),
+        ("Cal A2 total", ctx["rows_d1"], 2, "2026-12-04 16:18:30", "2026-12-04 16:42:30"),
+        ("Cal A3 total", ctx["rows_d2"], 3, "2026-12-07 13:32:30", "2026-12-07 14:13:30"),
+    ]:
+        cnt_tot = sum(1 for r in rows_src if int(r["antenna_port"]) == port and t0_s <= r["received_at_wita"][:19] <= t1_s)
+        expect_substr(r01, fmt_int_id(cnt_tot), lbl)
+    for ant in ("A1", "A2", "A3"):
+        expect_substr(r01, fmt_int_id(ctx["selected_by_ant"][ant]["ALL_RAW"]["n_samples_raw"]), f"{ant} clean sum")
+
+    t01 = _parse_md_tables(r01)
+    r01_rows = t01[0][1:] + t01[1][1:] + t01[2][1:]
+    if len(r01_rows) != len(ctx["csv01_rows"]):
+        mismatches.append(f"{r01.name} row count {len(r01_rows)} != {len(ctx['csv01_rows'])}")
+    else:
+        for idx, (mdr, csvr) in enumerate(zip(r01_rows, ctx["csv01_rows"])):
+            _p, d_list, s_list, _dh = ctx["ant_data"][csvr["antenna"]]
+            s_arr = s_list[d_list.index(float(csvr["d_xy_m"]))]
+            got = [_clean_md_cell(x) for x in mdr]
+            exp = [
+                fmt_id(float(csvr["d_xy_m"]), 2),
+                fmt_id(float(csvr["d_3d_m"]), 4),
+                f"{csvr['window_start_wita'][11:]}–{csvr['window_end_wita'][11:]}",
+                csvr["dwell_sec"],
+                fmt_int_id(int(csvr["n_samples"])),
+                fmt_id(len(s_arr) / float(csvr["dwell_sec"]), 2),
+                fmt_id(float(np.mean(s_arr)), 2),
+                fmt_id(float(np.std(s_arr, ddof=1)), 2),
+                f"[{fmt_id(float(np.min(s_arr)), 2)}; {fmt_id(float(np.max(s_arr)), 2)}]",
+                fmt_id(truncated_mean(s_arr, 0.20), 2),
+            ]
+            if got != exp:
+                mismatches.append(f"{r01.name} row {idx} mismatch: got {got} != exp {exp}")
+
+    # 3. Report 02 cell-by-cell audit (Table 1: 6 full rows; Table 2: 6 best rows; Table 3: 6 audit rows; Table 4: 6 radial rows) & narrative values
+    r02 = rep_dir / "02-ldpl-calibration-and-subset-search.md"
+    t02 = _parse_md_tables(r02)
+
+    def _audit_r02_model_table(table_rows, spec, label):
+        if len(table_rows) != len(spec):
+            mismatches.append(f"{r02.name} {label} row count {len(table_rows)} != {len(spec)}")
+            return
+        for idx, (mdr, (ant, mode, tag)) in enumerate(zip(table_rows, spec)):
+            rec = ctx["selected_by_ant"][ant][tag]
+            got = [_clean_md_cell(x) for x in mdr]
+            if mode == "RAW":
+                exp_vals = [
+                    str(rec["k_points"]),
+                    fmt_id(rec["rssi0_dbm"], 2),
+                    fmt_id(rec["n_exp"], 3),
+                    fmt_id(rec["r2_sample"], 4),
+                    fmt_id(rec["r2_point_mean"], 4),
+                    fmt_id(rec["rmse_sample_db"], 2),
+                ]
+            else:
+                exp_vals = [
+                    str(rec["k_points"]),
+                    fmt_id(rec["rssi0_tm20_dbm"], 2),
+                    fmt_id(rec["n_exp_tm20"], 3),
+                    fmt_id(rec["r2_sample_tm20_on_raw"], 4),
+                    fmt_id(rec["r2_point_tm20"], 4),
+                    fmt_id(rec["rmse_sample_tm20_on_raw_db"], 2),
+                ]
+            if got[2:3] + got[4:] != exp_vals:
+                mismatches.append(f"{r02.name} {label} row {idx} ({ant} {tag}) mismatch: got {got[2:3]+got[4:]} != {exp_vals}")
+
+    spec_full = [
+        ("A1", "RAW", "ALL_RAW"),
+        ("A1", "TM20", "ALL_TM20"),
+        ("A2", "RAW", "ALL_RAW"),
+        ("A2", "TM20", "ALL_TM20"),
+        ("A3", "RAW", "ALL_RAW"),
+        ("A3", "TM20", "ALL_TM20"),
+    ]
+    spec_best = [
+        ("A1", "RAW", "BEST_COMB_K4"),
+        ("A1", "TM20", "BEST_COMB_K4_TM20"),
+        ("A2", "RAW", "BEST_COMB_K4"),
+        ("A2", "TM20", "BEST_COMB_K4_TM20"),
+        ("A3", "RAW", "BEST_COMB_K4"),
+        ("A3", "TM20", "BEST_COMB_K4_TM20"),
+    ]
+    pair_csv03 = [(0, 2), (1, 3), (4, 6), (5, 7), (8, 10), (9, 11)]
+    if len(t02) != 4:
+        mismatches.append(f"{r02.name} table count {len(t02)} != 4")
+    else:
+        _audit_r02_model_table(t02[0][1:], spec_full, "Table 1 (full)")
+        _audit_r02_model_table(t02[1][1:], spec_best, "Table 2 (best)")
+
+        if len(t02[2][1:]) != len(pair_csv03):
+            mismatches.append(f"{r02.name} Table 3 row count {len(t02[2][1:])} != 6")
+        else:
+            for r_idx, (ir, it) in enumerate(pair_csv03):
+                rr, rt = ctx["csv03_rows"][ir], ctx["csv03_rows"][it]
+                got = [_clean_md_cell(x) for x in t02[2][1 + r_idx]]
+                exp = [
+                    f"{fmt_id(float(rr['n_d3d']), 3)} / {fmt_id(float(rt['n_d3d']), 3)}",
+                    f"{fmt_id(float(rr['r2_smp_d3d']), 4)} / {fmt_id(float(rt['r2_smp_d3d']), 4)}",
+                    f"{fmt_id(float(rr['n_dxy']), 3)} / {fmt_id(float(rt['n_dxy']), 3)}",
+                    f"{fmt_id(float(rr['r2_smp_dxy']), 4)} / {fmt_id(float(rt['r2_smp_dxy']), 4)}",
+                    f"{fmt_id(float(rr['n_shift_dxy_vs_d3d_pct']), 2)}% / {fmt_id(float(rt['n_shift_dxy_vs_d3d_pct']), 2)}%",
+                ]
+                if got[1:] != exp:
+                    mismatches.append(f"{r02.name} Table 3 row {r_idx} mismatch: got {got[1:]} != {exp}")
+
+        if len(t02[3][1:]) != len(ctx["radial_1d_eval"]):
+            mismatches.append(f"{r02.name} Table 4 row count {len(t02[3][1:])} != {len(ctx['radial_1d_eval'])}")
+        else:
+            for r_idx, (mdr, rev) in enumerate(zip(t02[3][1:], ctx["radial_1d_eval"])):
+                got = [_clean_md_cell(x) for x in mdr]
+                exp = [
+                    fmt_id(rev["mae_xy_a1"], 3),
+                    fmt_id(rev["mae_xy_a2"], 3),
+                    fmt_id(rev["mae_xy_a3"], 3),
+                    fmt_id(rev["mae_xy_all"], 3),
+                    fmt_id(rev["rmse_xy_all"], 3),
+                    fmt_id(rev["mae_3d_all"], 3),
+                    f"{rev['clamps']}/{rev['total_windows']}",
+                ]
+                if got[1:] != exp:
+                    mismatches.append(f"{r02.name} Table 4 row {r_idx} ({rev['model_key']}) mismatch: got {got[1:]} != {exp}")
+
+    expect_substr(r02, "-76,78", "A2 3.00m raw mean in prose")
+    expect_substr(r02, "-76,32", "A2 3.00m TM20 in prose")
+
+    # 4. Report 03 cell-by-cell audit (9 grid points) & session totals
+    r03 = rep_dir / "03-grid-3x3-rssi-timelines.md"
+    for port, lbl in [(1, "Grid A1 total"), (2, "Grid A2 total"), (3, "Grid A3 total")]:
+        cnt_tot = sum(1 for r in ctx["rows_d2"] if int(r["antenna_port"]) == port and "2026-12-07 14:32:00" <= r["received_at_wita"][:19] <= "2026-12-07 15:30:00")
+        expect_substr(r03, fmt_int_id(cnt_tot), lbl)
+    t03 = _parse_md_tables(r03)
+    for idx, (mdr, ug) in enumerate(zip(t03[0][1:], sorted(U_GRID, key=lambda x: x[5]))):
+        name, _gt, t0_s, t1_s, _z, ord_idx, _ori = ug
+        st = ctx["u_raw_stats"][name]
+        got = [_clean_md_cell(x) for x in mdr]
+        exp = [
+            str(ord_idx),
+            f"{t0_s[11:]}–{t1_s[11:]}",
+            f"{fmt_int_id(st['counts'][1])} / {fmt_int_id(st['counts'][2])} / {fmt_int_id(st['counts'][3])}",
+            f"{fmt_id(st['raw_mean'][1], 2)} / {fmt_id(st['raw_mean'][2], 2)} / {fmt_id(st['raw_mean'][3], 2)}",
+            f"{fmt_id(st['tm20'][1], 2)} / {fmt_id(st['tm20'][2], 2)} / {fmt_id(st['tm20'][3], 2)}",
+        ]
+        if [got[0]] + got[2:] != exp:
+            mismatches.append(f"{r03.name} row {name} mismatch: got {[got[0]]+got[2:]} != {exp}")
+
+    # 5. Report 04 & README cell-by-cell audit (all 12 variations)
+    r04 = rep_dir / "04-grid-3x3-evaluation-summary.md"
+    readme = root / "README.md"
+    t04 = _parse_md_tables(r04)
+    trd = _parse_md_tables(readme)
+
+    sw_keys = ["ALL_RAW", "ALL_TM20", ctx["featured_key"], "BEST_COMB_K4_TM20", "FS_N2_PER_ANT", "FS_G4_PER_ANT"]
+    ordered_12 = [(mkey, agg) for mkey in sw_keys for agg in ("TM20", "RAW_MEAN")]
+
+    for idx, (mdr, (mkey, inf_agg)) in enumerate(zip(t04[0][1:], ordered_12)):
+        res = ctx["eval_settled"][(mkey, inf_agg)]
+        got = [_clean_md_cell(x) for x in mdr]
+        exp = [
+            inf_agg,
+            fmt_id(res["mae_m"], 3),
+            fmt_id(res["rmse_m"], 3),
+            fmt_id(res["max_err_m"], 3),
+            f"{res['submeter_count']}/9",
+            f"{res['clamp_count']}/27",
+            f"{fmt_id(res['zone_mae']['inside'], 3)} / {fmt_id(res['zone_mae']['boundary'], 3)} / {fmt_id(res['zone_mae']['outside'], 3)}",
+        ]
+        if got[1:] != exp:
+            mismatches.append(f"{r04.name} Table 1 row {idx} ({mkey} {inf_agg}) mismatch: got {got[1:]} != {exp}")
+
+    for idx, (mdr, (mkey, inf_agg)) in enumerate(zip(t04[1][1:], ordered_12)):
+        sw25 = ctx["sw_summary"][(mkey, inf_agg, 2.5)]
+        sw30 = ctx["sw_summary"][(mkey, inf_agg, 3.0)]
+        got = [_clean_md_cell(x) for x in mdr]
+        s25 = "-" if math.isnan(sw25["mean_sxy_m"]) else fmt_id(sw25["mean_sxy_m"], 3)
+        s30 = "-" if math.isnan(sw30["mean_sxy_m"]) else f"{fmt_id(sw30['mean_sxy_m'], 3)} m"
+        exp = [
+            inf_agg,
+            f"{fmt_id(sw25['terkini_pct'], 2)}%",
+            f"{fmt_id(sw25['insufficient_pct'], 2)}%",
+            f"{fmt_id(sw25['anom_or_oob_pct'], 2)}%",
+            s25,
+            fmt_id(sw25["win_mae_m"], 3),
+            f"{fmt_id(sw30['terkini_pct'], 2)}% / {s30}",
+        ]
+        if got[1:] != exp:
+            mismatches.append(f"{r04.name} Table 2 row {idx} ({mkey} {inf_agg}) mismatch: got {got[1:]} != {exp}")
+
+    for r_idx, (ir, it) in enumerate(pair_csv03):
+        rr, rt = ctx["csv03_rows"][ir], ctx["csv03_rows"][it]
+        got = [_clean_md_cell(x) for x in trd[0][1 + r_idx]]
+        exp = [
+            f"{fmt_id(float(rr['rssi0_d3d_dbm']), 2)} / {fmt_id(float(rt['rssi0_d3d_dbm']), 2)}",
+            f"{fmt_id(float(rr['n_d3d']), 3)} / {fmt_id(float(rt['n_d3d']), 3)}",
+            f"{fmt_id(float(rr['r2_smp_d3d']), 4)} / {fmt_id(float(rt['r2_smp_d3d']), 4)}",
+            f"{fmt_id(float(rr['r2_pt_d3d']), 4)} / {fmt_id(float(rt['r2_pt_d3d']), 4)}",
+            f"{fmt_id(float(rr['rmse_smp_d3d_db']), 2)} / {fmt_id(float(rt['rmse_smp_d3d_db']), 2)}",
+        ]
+        if got[3:] != exp:
+            mismatches.append(f"{readme.name} Table 1.1 row {r_idx} mismatch: got {got[3:]} != {exp}")
+
+    for idx, (mdr, (mkey, inf_agg)) in enumerate(zip(trd[1][1:], ordered_12)):
+        res = ctx["eval_settled"][(mkey, inf_agg)]
+        sw25 = ctx["sw_summary"][(mkey, inf_agg, 2.5)]
+        got = [_clean_md_cell(x) for x in mdr]
+        s25 = "-" if math.isnan(sw25["mean_sxy_m"]) else fmt_id(sw25["mean_sxy_m"], 3)
+        exp = [
+            inf_agg,
+            fmt_id(res["mae_m"], 3),
+            fmt_id(res["rmse_m"], 3),
+            fmt_id(res["max_err_m"], 3),
+            f"{res['submeter_count']}/9",
+            f"{res['clamp_count']}/27",
+            f"{fmt_id(sw25['terkini_pct'], 1)}%",
+            f"{fmt_id(sw25['anom_or_oob_pct'], 1)}%",
+            s25,
+        ]
+        if got[1:] != exp:
+            mismatches.append(f"{readme.name} Table 1.2 row {idx} ({mkey} {inf_agg}) mismatch: got {got[1:]} != {exp}")
+
+    eps_tok = fmt_id(EPS_MAX, 2)
+    eps_tex = eps_tok.replace(",", "{,}")
+    r04_text = r04.read_text(encoding="utf-8")
+    if eps_tok not in r04_text and eps_tex not in r04_text:
+        mismatches.append(f"{r04.name} missing EPS_MAX: expected `{eps_tok}` or `{eps_tex}`")
+    if "0,6872" not in r04_text and "0{,}6872" not in r04_text:
+        mismatches.append(f"{r04.name} missing exact sigma_d: expected `0,6872` or `0{{,}}6872`")
+    expect_substr(r04, "745", "calibration sub-window count N=745")
+
+    if mismatches:
+        raise AssertionError("THESIS REPORT AUDIT FAILED:\n  - " + "\n  - ".join(mismatches))
+    print("THESIS REPORT AUDIT PASSED: 0 numeric, cell, or prose-hygiene mismatches across README.md, AGENTS.md, and reports/01..04.")
