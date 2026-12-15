@@ -16,7 +16,7 @@
   - Bibliography & Appendix: [`DAFTAR_PUSTAKA.md`](manuscript/DAFTAR_PUSTAKA.md), [`LAMPIRAN.md`](manuscript/LAMPIRAN.md)
 - Own supporting subdirectories under `thesis/`:
   - `thesis/assets/` — active manuscript figures (`assets/images/`), lossless legacy/draft archive (`assets/images/archive/`), and editable `.drawio` diagram sources (`assets/diagrams/`).
-  - `thesis/presentations/` — defense & seminar slide decks (`presentations/seminar-proposal/`, `presentations/supplementary/`, `presentations/sidang-akhir/`).
+  - `thesis/presentations/` — defense & seminar slide decks (`presentations/seminar-proposal/`, `presentations/supplementary/`, `presentations/sidang-akhir/` — 15-slide Academic Minimalist Marp deck `presentasi-sidang-akhir.md`, custom CSS theme `academic-minimalist.css`, native `build_editable_pptx.py`, and compiled `.html`, `.pdf`, `.pptx`, and `_editable.pptx` deliverables).
   - `thesis/submissions/` — dated compiled PDF/Turnitin submission snapshots (`submissions/proposal/`, `submissions/final-report/`).
   - `thesis/media/` — explainer videos (`.mp4`).
   - `thesis/black-box-testing/` — functional black-box test suite, execution logs (`FR-01`–`FR-07`), UI verification screenshots, and Markdown report covering Rumusan Masalah 1 against the live stack (`http://localhost:8000` & `http://localhost:8001`).
