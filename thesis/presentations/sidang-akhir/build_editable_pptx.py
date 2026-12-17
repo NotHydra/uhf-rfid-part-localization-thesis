@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a native, fully editable 15-slide 16:9 Academic Minimalist PPTX
+"""Generate a native, fully editable 16-slide 16:9 Academic Minimalist PPTX
 from the verified thesis/manuscript/ content and thesis/assets/images/ figures.
 
 Run via:
@@ -511,219 +511,191 @@ def build():
         font_size=7.8,
     )
 
-    # ===== SLIDE 7: KALIBRASI PENUH VS 2.065 SUBSET (RM 2) =====
+    # ===== SLIDE 7: TIMELINE RSSI KALIBRASI PER ANTENA =====
+    s = blank_slide(prs)
+    add_chrome(
+        s, "Kalibrasi 3D-LDPL · Pengukuran Lapangan",
+        [("Timeline RSSI Tahap Kalibrasi per Antena", True, False, NAVY)],
+        7,
+    )
+    add_figure_card(s, 0.48, 0.98, 12.37, 2.96, PRES_ASSETS_DIR / "timeline-kalibrasi-a1-wide.png", pad=0.03)
+    add_figure_card(s, 0.48, 4.06, 6.12, 2.96, PRES_ASSETS_DIR / "timeline-kalibrasi-a2-half.png", pad=0.03)
+    add_figure_card(s, 6.73, 4.06, 6.12, 2.96, PRES_ASSETS_DIR / "timeline-kalibrasi-a3-half.png", pad=0.03)
+
+    # ===== SLIDE 8: KALIBRASI PENUH VS 2.065 SUBSET (RM 2) =====
     s = blank_slide(prs)
     add_chrome(
         s, "Kalibrasi 3D-LDPL · Menjawab Rumusan Masalah 2",
         [("Kalibrasi Penuh vs. Seleksi 2.065 Subset 3D-LDPL", True, False, NAVY)],
-        7,
+        8,
     )
-    # 3 sections: Left (3x1 vertical), Middle (2x3 grid), Right (condensed summary)
-    add_figure_card(s, 0.48, 0.98, 2.52, 6.04, PRES_ASSETS_DIR / "kalibrasi-penuh-vertical.png", pad=0.04)
-    add_figure_card(s, 3.12, 0.98, 5.10, 6.04, PRES_ASSETS_DIR / "sebaran-subset-grid-2x3.png", pad=0.04)
+    # 3 symmetrical visual columns: Left (Full 3x1), Middle (2,065 Subset 3x2), Right (Best 4-Point 3x1)
+    add_figure_card(s, 0.48, 0.98, 3.69, 6.04, PRES_ASSETS_DIR / "kalibrasi-penuh-vertical.png", pad=0.03)
+    add_figure_card(s, 4.29, 0.98, 4.75, 6.04, PRES_ASSETS_DIR / "sebaran-subset-grid-2x3.png", pad=0.03)
+    add_figure_card(s, 9.16, 0.98, 3.69, 6.04, PRES_ASSETS_DIR / "kalibrasi-terbaik-vertical.png", pad=0.03)
 
-    add_rect(s, 8.34, 0.98, 4.51, 6.04, fill=SURFACE, line=BORDER, line_pt=0.85, rounded=True)
-    add_rect(s, 8.38, 0.98, 4.43, 0.05, fill=NAVY)
-    add_textbox(s, 8.50, 1.12, 4.20, 0.30, [("Seleksi Subset 3D-LDPL", True, False, NAVY)], size=11.4)
-    add_bullets(
-        s, 8.50, 1.54, 4.20, 3.45,
-        [
-            [("2.065 Subset Terpisah: ", True), ("1.981 (A1), 42 (A2), & 42 (A3) dievaluasi terpisah dari ", False), ("grid", False, True), (" 2D.", False)],
-            [("Kriteria Seleksi: ", True), ("n_i > 0, df ≥ 2, serta R²_smp tertinggi & σ_smp terendah.", False)],
-            [("Konvergensi 4 Titik: ", True), ("Jalur RAW & TM20 memilih ", False), ("4 titik identik", True), (" pada tiap antena.", False)],
-        ],
-        size=10.0, space_after=12,
-    )
-    add_accent_note(
-        s, 8.50, 5.42, 4.20, 1.42,
-        [("Dampak Utama (Antena 3): ", True, False, NAVY), ("Eliminasi titik pantulan 3,00 & 3,50 m memulihkan n₃ dari ", False), ("0,3965 → 1,7208", True), (" dan R²_titik dari ", False), ("0,1221 → 0,9659", True), (".", False)],
-        size=9.5,
-    )
-
-    # ===== SLIDE 8: PARAMETER TERBAIK & AKURASI JARAK RADIAL (RM 2) =====
+    # ===== SLIDE 9: PARAMETER TERBAIK & AKURASI JARAK RADIAL (RM 2) =====
     s = blank_slide(prs)
     add_chrome(
         s, "Kalibrasi 3D-LDPL · Menjawab Rumusan Masalah 2",
         [("Parameter 3D-LDPL Terbaik & Akurasi Jarak Radial", True, False, NAVY)],
-        8,
+        9,
     )
-    add_figure_card(s, 0.48, 0.98, 12.37, 2.65, "gambar-4.10-model-empiris-versus-ruang-bebas.png")
-    add_textbox(s, 0.48, 3.76, 6.2, 0.28, [("Parameter Kalibrasi Terbaik (Jalur Sampel Mentah, k = 4)", True, False, NAVY)], size=10.2)
+    add_figure_card(s, 0.48, 0.98, 12.37, 3.36, PRES_ASSETS_DIR / "ldpl-empiris-vs-ruang-bebas-wide.png", pad=0.03)
+    add_rect(s, 0.48, 4.46, 12.37, 2.56, fill=SURFACE, line=BORDER, line_pt=0.85, rounded=True)
+    add_rect(s, 0.52, 4.46, 12.29, 0.05, fill=NAVY)
+    add_textbox(s, 0.66, 4.56, 12.00, 0.28, [("Akurasi Estimasi Jarak Radial (23 Titik Kalibrasi)", True, False, NAVY)], size=10.8)
     add_table(
-        s, 0.48, 4.08, 6.28, 1.98,
-        ["Antena", "Titik d_xy Terpilih", "RSSI₀ (dBm)", "n_i", "R²_titik"],
-        [
-            ["Antena 1", "1,25 / 2,50 / 3,25 / 3,50 m", "−73,4807", "1,1134", "0,9946"],
-            ["Antena 2", "1,00 / 2,00 / 2,50 / 2,75 m", "−70,7273", "1,4101", "0,9820"],
-            ["Antena 3", "1,00 / 1,50 / 2,00 / 2,50 m", "−68,8215", "1,7208", "0,9659"],
-        ],
-        col_widths=[1.05, 2.18, 1.15, 0.92, 0.98],
-        font_size=8.6,
-    )
-    add_accent_note(
-        s, 0.48, 6.20, 6.28, 0.80,
-        [("Pentingnya Model 3D: ", True, False, NAVY), ("Mengabaikan beda elevasi Δh menyusutkan eksponen n secara sistematis sebesar ", False), ("15,84%–39,15%", True), (".", False)],
-        size=9.3,
-    )
-
-    add_textbox(s, 6.96, 3.76, 5.9, 0.28, [("Akurasi Estimasi Jarak Radial (23 Titik Kalibrasi)", True, False, NAVY)], size=10.2)
-    add_table(
-        s, 6.96, 4.08, 5.89, 2.92,
+        s, 0.66, 4.88, 12.01, 2.02,
         ["Model Perambatan", "MAE d_xy", "RMSE d_xy", "Clamping"],
         [
-            ["Terbaik tanpa pemrosesan awal", "0,380 m", "0,632 m", "0/23"],
-            ["Terbaik + truncated mean", "0,378 m", "0,633 m", "0/23"],
-            ["Kalibrasi penuh (mentah)", "0,957 m", "2,104 m", "1/23"],
-            ["Ruang bebas satu arah (n = 2,0)", "0,980 m", "1,161 m", "0/23"],
-            ["Backscatter dua arah (γ = 4,0)", "1,768 m", "1,887 m", "3/23"],
+            ["Terbaik (RAW)", "0,380 m", "0,632 m", "0/23"],
+            ["Terbaik (TM20)", "0,378 m", "0,633 m", "0/23"],
+            ["Kalibrasi penuh (RAW)", "0,957 m", "2,104 m", "1/23"],
+            ["Ruang bebas 1-arah (n = 2,0)", "0,980 m", "1,161 m", "0/23"],
+            ["Backscatter 2-arah (γ = 4,0)", "1,768 m", "1,887 m", "3/23"],
         ],
-        col_widths=[2.79, 1.05, 1.10, 0.95],
+        col_widths=[5.61, 2.20, 2.20, 2.00],
         hl_rows=[0],
         warn_rows=[4],
-        font_size=8.6,
+        font_size=9.4,
     )
 
-    # ===== SLIDE 9: AKURASI POSISI 2D GRID (RM 3) =====
+    # ===== SLIDE 10: AKURASI POSISI 2D GRID (RM 3) =====
     s = blank_slide(prs)
     add_chrome(
         s, "Evaluasi Lokalisasi 2D · Menjawab Rumusan Masalah 3",
         [("Evaluasi Akurasi Posisi 2D pada ", True, False, NAVY), ("Grid", True, True, NAVY), (" U01–U09", True, False, NAVY)],
-        9,
+        10,
     )
-    add_figure_card(s, 0.48, 0.98, 6.95, 6.04, "gambar-4.14-peta-vektor-galat-12-variasi.png")
-    add_kpi_box(s, 7.60, 0.98, 2.55, 1.25, "1,397 m", [("MAE Konfigurasi Final (>6× lebih kecil vs. kalibrasi penuh)", False, False, RGBColor(0xCB, 0xD5, 0xE1))], style="navy")
-    add_kpi_box(s, 10.30, 0.98, 2.55, 1.25, "1,455 m", [("RMSE Posisi · 2/9 titik < 1,0 m · 3/27 ", False, False, TEXT_MUTED), ("clamping", False, True, TEXT_MUTED)])
+    add_figure_card(s, 0.48, 0.98, 8.10, 6.04, PRES_ASSETS_DIR / "peta-vektor-galat-2x3.png", pad=0.03)
+    add_rect(s, 8.70, 0.98, 4.15, 6.04, fill=SURFACE, line=BORDER, line_pt=0.85, rounded=True)
+    add_rect(s, 8.74, 0.98, 4.07, 0.05, fill=NAVY)
+    add_textbox(s, 8.82, 1.08, 3.92, 0.26, [("Ringkasan 6 Model (12 Variasi)", True, False, NAVY)], size=10.0)
     add_table(
-        s, 7.60, 2.38, 5.25, 3.00,
-        ["Model (Agregasi TM20)", "MAE", "RMSE", "Clamping"],
+        s, 8.80, 1.40, 3.95, 5.48,
+        ["Model", "Inf.", "MAE", "RMSE", "Clamp"],
         [
-            ["Terbaik (RAW) — Final", "1,397 m", "1,455 m", "3/27"],
-            ["Terbaik (TM20)", "1,394 m", "1,449 m", "3/27"],
-            ["Kalibrasi Penuh (RAW)", "8,680 m", "12,679 m", "8/27"],
-            ["Ruang Bebas n = 2,0", "1,337 m", "1,403 m", "7/27"],
-            ["Backscatter γ = 4,0", "1,214 m", "1,293 m", "13/27"],
+            ["Penuh (RAW)", "TM20", "8,680 m", "12,679 m", "8/27"],
+            ["Penuh (RAW)", "Mentah", "8,318 m", "12,168 m", "7/27"],
+            ["Penuh (TM20)", "TM20", "8,077 m", "11,762 m", "8/27"],
+            ["Penuh (TM20)", "Mentah", "7,730 m", "11,265 m", "8/27"],
+            ["Terbaik (RAW)", "TM20", "1,397 m", "1,455 m", "3/27"],
+            ["Terbaik (RAW)", "Mentah", "1,393 m", "1,449 m", "3/27"],
+            ["Terbaik (TM20)", "TM20", "1,394 m", "1,449 m", "3/27"],
+            ["Terbaik (TM20)", "Mentah", "1,391 m", "1,444 m", "3/27"],
+            ["1-Arah (n=2,0)", "TM20", "1,337 m", "1,403 m", "7/27"],
+            ["1-Arah (n=2,0)", "Mentah", "1,332 m", "1,398 m", "7/27"],
+            ["Backscatter γ=4", "TM20", "1,214 m", "1,293 m", "13/27"],
+            ["Backscatter γ=4", "Mentah", "1,212 m", "1,292 m", "13/27"],
         ],
-        col_widths=[2.30, 0.98, 1.05, 0.92],
-        hl_rows=[0],
-        warn_rows=[2],
-        font_size=8.6,
-    )
-    add_accent_note(
-        s, 7.60, 5.54, 5.25, 1.48,
-        [("Mengapa MAE n = 2,0 & γ = 4,0 Bersifat Semu?\n", True, False, NAVY), ("Kurva terlalu curam memaksa ", False), ("7/27", True), (" hingga ", False), ("13/27", True), (" estimasi jarak terpotong (", False), ("clamping", False, True), ("), mendorong hasil mengumpul di tengah segitiga dan memicu penolakan gerbang residual hingga ", False), ("84,33%", True), (".", False)],
-        size=9.2,
+        col_widths=[1.22, 0.61, 0.77, 0.81, 0.54],
+        warn_rows=[0, 1, 2, 3],
+        font_size=7.4,
     )
 
-    # ===== SLIDE 10: SEBARAN GALAT & ZONA GEOMETRI =====
+    # ===== SLIDE 11: SEBARAN GALAT & ZONA GEOMETRI =====
     s = blank_slide(prs)
     add_chrome(
         s, "Analisis Spasial · Evaluasi & Pembahasan",
         [("Sebaran Galat per Titik Uji & Pengaruh Zona Geometri", True, False, NAVY)],
-        10,
+        11,
     )
-    add_figure_card(s, 0.48, 0.98, 12.37, 2.62, "gambar-4.15-galat-per-titik-uji.png")
-    add_figure_card(s, 0.48, 3.74, 6.20, 3.28, "gambar-4.16-rata-rata-galat-per-zona.png")
-    add_rect(s, 6.86, 3.74, 5.99, 3.28, fill=SURFACE, line=BORDER, line_pt=0.85, rounded=True)
-    add_textbox(s, 7.04, 3.86, 5.6, 0.28, [("Temuan Kunci Sebaran Galat", True, False, NAVY)], size=11)
+    add_figure_card(s, 0.48, 0.98, 12.37, 2.94, PRES_ASSETS_DIR / "galat-per-titik-wide.png", pad=0.03)
+    add_figure_card(s, 0.48, 4.04, 7.18, 2.98, PRES_ASSETS_DIR / "galat-per-zona-clean.png", pad=0.03)
+    add_rect(s, 7.80, 4.04, 5.05, 2.98, fill=SURFACE, line=BORDER, line_pt=0.85, rounded=True)
+    add_rect(s, 7.84, 4.04, 4.97, 0.05, fill=NAVY)
+    add_textbox(s, 7.98, 4.18, 4.70, 0.28, [("Temuan Kunci Sebaran Galat", True, False, NAVY)], size=10.8)
     add_bullets(
-        s, 7.04, 4.18, 5.65, 1.85,
+        s, 7.98, 4.54, 4.70, 2.34,
         [
-            [("Terbaik di pusat grid: ", True), ("Galat terendah di U05 (", False), ("0,738 m", True), (") & U04 (", False), ("0,973 m", True), ("); terbesar di tepi jauh U03 (", False), ("2,087 m", True), (") & U01 (", False), ("1,822 m", True), (").", False)],
-            [("Stabilitas antarzona: ", True), ("Pada kalibrasi terbaik, MAE zona Dalam (", False), ("1,415 m", True), ("), Tepi (", False), ("1,380 m", True), ("), dan Luar (", False), ("1,396 m", True), (") relatif seimbang.", False)],
-            [("Pemusatan estimasi: ", True), ("Estimasi berkumpul di x ∈ [1,67; 2,14] m dan y ∈ [4,07; 4,78] m akibat rentang dinamis RSSI sempit di lingkungan logam.", False)],
+            [("Terbaik di Pusat Grid: ", True), ("Terendah di U05 (", False), ("0,738 m", True), (") & U04 (", False), ("0,973 m", True), ("); terbesar di U03 (", False), ("2,087 m", True), (") & U01 (", False), ("1,822 m", True), (").", False)],
+            [("Stabilitas Antarzona: ", True), ("MAE Dalam (", False), ("1,415 m", True), ("), Tepi (", False), ("1,380 m", True), ("), & Luar (", False), ("1,396 m", True), (") relatif seimbang pada kalibrasi terbaik.", False)],
         ],
-        size=9.5, space_after=5,
-    )
-    add_accent_note(
-        s, 7.04, 6.08, 5.63, 0.80,
-        [("Anomali Arah Hadap: ", True, False, NAVY), ("U08 (zona luar) mencatat RSSI terkuat (−71,88 dBm) dibanding U05 (−77,03 dBm) karena interaksi orientasi ", False), ("tag", False, True), (" dan struktur baja.", False)],
-        size=9.1,
+        size=9.8, space_after=12,
     )
 
-    # ===== SLIDE 11: PRESISI & KETERSEDIAAN (RM 3) =====
+    # ===== SLIDE 12: PRESISI & KETERSEDIAAN (RM 3) =====
     s = blank_slide(prs)
     add_chrome(
         s, "Evaluasi Lokalisasi 2D · Menjawab Rumusan Masalah 3",
         [("Presisi Keterulangan & Ketersediaan Status TERKINI", True, False, NAVY)],
-        11,
+        12,
     )
-    add_figure_card(s, 0.48, 0.98, 6.08, 4.18, "gambar-4.19-status-terkini-12-variasi.png")
-    add_figure_card(s, 6.76, 0.98, 6.09, 4.18, "gambar-4.17-presisi-per-titik-uji.png")
-    add_kpi_box(s, 0.48, 5.30, 2.98, 1.72, "60,17%", [("Status TERKINI tertinggi (>2× vs. penuh 25,17%; jauh di atas n=2,0 40,00% & γ=4,0 0,17%)", False, False, OK_TEXT)], style="ok")
-    add_kpi_box(s, 3.61, 5.30, 2.98, 1.72, "0,147 m", [("Presisi s_xy (2,5 s, 9/9 titik) · menajam ke ", False, False, RGBColor(0xCB, 0xD5, 0xE1)), ("0,092 m", True, False, WHITE), (" pada 3,0 s (8/9 titik)", False, False, RGBColor(0xCB, 0xD5, 0xE1))], style="navy")
-    add_kpi_box(s, 6.74, 5.30, 2.98, 1.72, "0,00%", [("Penolakan OUT_OF_BOUNDS (hilang total dari 36,33% pada kalibrasi penuh)", False, False, TEXT_MUTED)])
-    add_kpi_box(s, 9.87, 5.30, 2.98, 1.72, "24,33%", [("Anomali residual terendah (vs. 44,50% n=2,0 & 84,33% γ=4,0; <3 ant. tetap 15,50%)", False, False, TEXT_MUTED)])
+    add_figure_card(s, 0.48, 0.98, 6.12, 4.92, PRES_ASSETS_DIR / "status-terkini-12-variasi-large.png", pad=0.03)
+    add_figure_card(s, 6.73, 0.98, 6.12, 4.92, PRES_ASSETS_DIR / "presisi-per-titik-large.png", pad=0.03)
+    add_kpi_box(s, 0.48, 6.02, 6.12, 1.00, "60,17%", [("Status TERKINI tertinggi (vs. penuh 25,17% & n = 2,0 40,00%)", False, False, OK_TEXT)], style="ok")
+    add_kpi_box(s, 6.73, 6.02, 6.12, 1.00, "0,147 m", [("Presisi s_xy pada 2,5 s (menajam ke ", False, False, RGBColor(0xCB, 0xD5, 0xE1)), ("0,092 m", True, False, WHITE), (" pada 3,0 s)", False, False, RGBColor(0xCB, 0xD5, 0xE1))], style="navy")
 
-    # ===== SLIDE 12: GDOP, TERTAHAN & MODEL FINAL =====
+    # ===== SLIDE 13: GDOP, TERTAHAN & MODEL FINAL =====
     s = blank_slide(prs)
     add_chrome(
         s, "Tata Kelola & Seleksi Model Final",
         [("Efek GDOP, Status TERTAHAN & Penetapan Model Final", True, False, NAVY)],
-        12,
+        13,
     )
-    add_figure_card(s, 0.48, 0.98, 6.85, 6.04, "gambar-4.20-distribusi-status-konfigurasi-final.png")
-    add_rect(s, 7.50, 0.98, 5.35, 1.74, fill=SURFACE, line=BORDER, line_pt=0.85, rounded=True)
-    add_textbox(s, 7.66, 1.08, 5.0, 0.28, [("Kesenjangan Zona Akibat GDOP", True, False, NAVY)], size=10.8)
+    add_figure_card(s, 0.48, 0.98, 6.86, 6.04, PRES_ASSETS_DIR / "distribusi-status-final-tall.png", pad=0.03)
+    add_rect(s, 7.48, 0.98, 5.37, 2.38, fill=SURFACE, line=BORDER, line_pt=0.85, rounded=True)
+    add_rect(s, 7.52, 0.98, 5.29, 0.05, fill=NAVY_MID)
+    add_textbox(s, 7.66, 1.12, 5.02, 0.28, [("Kesenjangan Zona Akibat GDOP", True, False, NAVY)], size=10.8)
     add_bullets(
-        s, 7.66, 1.40, 5.03, 1.24,
+        s, 7.66, 1.48, 5.02, 1.76,
         [
-            [("Dalam / Tepi convex hull: ", True), ("Ketersediaan sangat tinggi pada U03 (", False), ("95,56%", True), (") dan U01 (", False), ("93,94%", True), (").", False)],
-            [("Luar convex hull: ", True), ("Anomali meningkat tajam sehingga TERKINI turun di U08 (", False), ("3,23%", True), (") & U09 (", False), ("18,57%", True), (").", False)],
+            [("Dalam / Tepi Convex Hull: ", True), ("Ketersediaan tinggi di U03 (", False), ("95,56%", True), (") & U01 (", False), ("93,94%", True), (").", False)],
+            [("Luar Convex Hull: ", True), ("Anomali meningkat; TERKINI turun di U08 (", False), ("3,23%", True), (") & U09 (", False), ("18,57%", True), (").", False)],
         ],
-        size=9.4, space_after=5,
+        size=9.6, space_after=10,
     )
-    add_rect(s, 7.50, 2.86, 5.35, 3.10, fill=SURFACE, line=BORDER, line_pt=0.85, rounded=True)
-    add_rect(s, 7.54, 2.86, 5.27, 0.05, fill=NAVY)
-    add_textbox(s, 7.66, 2.98, 5.0, 0.28, [("4 Alasan Penetapan Model Final (RAW + TM20)", True, False, NAVY)], size=10.8)
+    add_rect(s, 7.48, 3.50, 5.37, 2.38, fill=SURFACE, line=BORDER, line_pt=0.85, rounded=True)
+    add_rect(s, 7.52, 3.50, 5.29, 0.05, fill=NAVY)
+    add_textbox(s, 7.66, 3.64, 5.02, 0.28, [("Alasan Penetapan Model Final (RAW + TM20)", True, False, NAVY)], size=10.8)
     add_bullets(
-        s, 7.66, 3.30, 5.03, 2.55,
+        s, 7.66, 4.00, 5.02, 1.76,
         [
-            [("Ketersediaan tertinggi: ", True), ("60,17% TERKINI & 24,33% anomali (terbaik dari 12 variasi).", False)],
-            [("Selisih MAE tak signifikan: ", True), ("Hanya ", False), ("6 mm", True), (" dari kandidat empiris terendah (jauh di bawah s_xy = 0,147 m).", False)],
-            [("Pemisahan peran tepat: ", True), ("Regresi mentah menjaga sebaran kalibrasi; ", False), ("truncated mean", False, True), (" 2,5 s meredam lonjakan.", False)],
-            [("Konsistensi fisis: ", True), ("Ketiga antena memiliki n = 1,1134–1,7208 dan R²_titik ≥ 0,9659.", False)],
+            [("Ketersediaan Tertinggi: ", True), ("60,17% TERKINI & 24,33% anomali (terbaik dari 12 variasi).", False)],
+            [("Konsistensi Fisis: ", True), ("Ketiga antena stabil (n = 1,1134–1,7208; R²_titik ≥ 0,9659).", False)],
         ],
-        size=9.3, space_after=5,
+        size=9.6, space_after=10,
     )
     add_accent_note(
-        s, 7.50, 6.10, 5.35, 0.92,
-        [("Catatan Fail-Closed: ", True, False, NAVY), ("Menahan posisi mencegah pin melompat liar, namun pada perpindahan aktif dapat menimbulkan jeda posisi di zona GDOP tinggi.", False)],
-        size=9.0,
+        s, 7.48, 6.02, 5.37, 1.00,
+        [("Catatan Fail-Closed: ", True, False, NAVY), ("Menahan posisi mencegah pin melompat liar, namun dapat menimbulkan jeda posisi pada zona GDOP tinggi.", False)],
+        size=9.2,
     )
 
-    # ===== SLIDE 13: RE-INFERENSI & ANTARMUKA =====
+    # ===== SLIDE 14: RE-INFERENSI & ANTARMUKA =====
     s = blank_slide(prs)
     add_chrome(
         s, "Verifikasi Integrasi Sistem",
         [("Re-Inferensi Lapangan & Bukti Antarmuka Aktual", True, False, NAVY)],
-        13,
+        14,
     )
     ui_figs = [
-        "gambar-4.21-konfigurasi-model-spasial-aktif.png",
-        "gambar-4.25-antarmuka-re-inferensi-u04.png",
-        "gambar-4.26-antarmuka-re-inferensi-u05.png",
+        PRES_ASSETS_DIR / "ui-konfigurasi-aktif-crop.png",
+        PRES_ASSETS_DIR / "ui-reinferensi-u04-crop.png",
+        PRES_ASSETS_DIR / "ui-reinferensi-u05-crop.png",
     ]
     for i, fn in enumerate(ui_figs):
-        add_figure_card(s, 0.48 + i * 4.19, 0.98, 4.00, 4.44, fn)
+        add_figure_card(s, 0.48 + i * 4.17, 0.98, 4.03, 4.30, fn, pad=0.05)
 
     ui_cards = [
-        ("6/9 Titik Berstatus TERKINI", OK_TEXT, "U09, U06, U03, U02, U01, dan U05 memperbarui posisi pada peta 2D secara deterministik."),
-        ("Transisi Pulih Terbukti", NAVY, "U07–U08 ditolak tanpa pin awal; U04 menahan posisi U01 (2,080; 4,364) m, lalu pulih penuh di U05."),
-        ("Paritas Perhitungan ≤ 3 mm", NAVY_MID, "Re-inferensi FastAPI identik dengan evaluasi analitik; setiap entri membawa ID versi aktif."),
+        ("Konfigurasi Aktif v2 (Paritas ≤ 3 mm)", NAVY_MID, "Parameter terbaik 3 antena aktif di FastAPI & tercatat pada setiap riwayat posisi."),
+        ("Penahanan Posisi (U04)", NAVY, "Anomali ditolak; sistem mempertahankan posisi U01 (2,080; 4,364) m sebagai TERTAHAN."),
+        ("Pemulihan Penuh (U05)", OK_TEXT, "6/9 titik berstatus TERKINI; posisi pulih ke (2,114; 4,066) m beserta riwayat transisi."),
     ]
     for i, (t, bar, desc) in enumerate(ui_cards):
-        cx = 0.48 + i * 4.19
-        add_rect(s, cx, 5.56, 4.00, 1.46, fill=WHITE, line=BORDER, line_pt=0.85, rounded=True)
-        add_rect(s, cx, 5.60, 0.06, 1.38, fill=bar)
-        add_textbox(s, cx + 0.16, 5.66, 3.74, 0.30, [(t, True, False, NAVY)], size=10.6)
-        add_textbox(s, cx + 0.16, 6.00, 3.74, 0.92, [(desc, False, False, TEXT_MUTED)], size=9.4)
+        cx = 0.48 + i * 4.17
+        add_rect(s, cx, 5.42, 4.03, 1.60, fill=WHITE, line=BORDER, line_pt=0.85, rounded=True)
+        add_rect(s, cx, 5.46, 0.06, 1.52, fill=bar)
+        add_textbox(s, cx + 0.16, 5.58, 3.76, 0.30, [(t, True, False, NAVY)], size=10.4)
+        add_textbox(s, cx + 0.16, 5.94, 3.76, 0.92, [(desc, False, False, TEXT_MUTED)], size=9.3)
 
-    # ===== SLIDE 14: KESIMPULAN =====
+    # ===== SLIDE 15: KESIMPULAN =====
     s = blank_slide(prs)
     add_chrome(
         s, "Penutup",
         [("Kesimpulan", True, False, NAVY)],
-        14,
+        15,
     )
     concs = [
         (
@@ -760,7 +732,7 @@ def build():
         add_textbox(s, 3.62, cy + 0.24, 9.00, 0.34, [(ct, True, False, NAVY)], size=12.4)
         add_textbox(s, 3.62, cy + 0.64, 9.00, 1.06, segs, size=10.8, color=TEXT)
 
-    # ===== SLIDE 15: TERIMA KASIH =====
+    # ===== SLIDE 16: TERIMA KASIH =====
     s = blank_slide(prs)
     add_rect(s, 0, 0, 13.333, 0.11, fill=NAVY)
     add_textbox(
