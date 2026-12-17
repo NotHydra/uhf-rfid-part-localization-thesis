@@ -321,31 +321,44 @@ html: true
 
 <div class="slide-head">
   <div class="slide-head-left">
+    <span class="eyebrow">Kalibrasi 3D-LDPL · Pengukuran Lapangan</span>
+    <h2 class="slide-title">Timeline RSSI Tahap Kalibrasi per Antena</h2>
+  </div>
+</div>
+
+<div class="body" style="gap: 10px;">
+<div class="fig-card" style="flex: 1; padding: 3px;">
+  <img src="assets/timeline-kalibrasi-a1-wide.png" style="width: 100%; height: 100%; max-height: 274px; object-fit: contain;" alt="Timeline RSSI Kalibrasi Antena 1">
+</div>
+<div class="grid-2 col-grow" style="gap: 10px;">
+  <div class="fig-card" style="padding: 3px;">
+    <img src="assets/timeline-kalibrasi-a2-half.png" style="width: 100%; height: 100%; max-height: 274px; object-fit: contain;" alt="Timeline RSSI Kalibrasi Antena 2">
+  </div>
+  <div class="fig-card" style="padding: 3px;">
+    <img src="assets/timeline-kalibrasi-a3-half.png" style="width: 100%; height: 100%; max-height: 274px; object-fit: contain;" alt="Timeline RSSI Kalibrasi Antena 3">
+  </div>
+</div>
+</div>
+
+---
+
+<div class="slide-head">
+  <div class="slide-head-left">
     <span class="eyebrow">Kalibrasi 3D-LDPL · Menjawab Rumusan Masalah 2</span>
     <h2 class="slide-title">Kalibrasi Penuh vs. Seleksi 2.065 Subset 3D-LDPL</h2>
   </div>
 </div>
 
 <div class="body">
-<div class="grid-3 col-grow" style="grid-template-columns: 0.62fr 1.26fr 1.12fr; gap: 11px;">
-  <div class="fig-card" style="padding: 4px;">
-    <img src="assets/kalibrasi-penuh-vertical.png" style="max-height: 534px;" alt="Kurva Kalibrasi Penuh 3D-LDPL Antena 1 sampai 3 Vertikal">
+<div class="grid-3 col-grow" style="grid-template-columns: 0.97fr 1.25fr 0.97fr; gap: 10px;">
+  <div class="fig-card" style="padding: 3px;">
+    <img src="assets/kalibrasi-penuh-vertical.png" style="width: 100%; height: 100%; max-height: 550px; object-fit: contain;" alt="Kurva Kalibrasi Penuh 3D-LDPL Antena 1 sampai 3 Vertikal">
   </div>
-  <div class="fig-card" style="padding: 4px;">
-    <img src="assets/sebaran-subset-grid-2x3.png" style="max-height: 534px;" alt="Sebaran 2065 Kombinasi Titik Kalibrasi 3D-LDPL Grid 2x3">
+  <div class="fig-card" style="padding: 3px;">
+    <img src="assets/sebaran-subset-grid-2x3.png" style="width: 100%; height: 100%; max-height: 550px; object-fit: contain;" alt="Sebaran 2065 Kombinasi Titik Kalibrasi 3D-LDPL Grid 2x3">
   </div>
-  <div class="card" style="border-top: 3px solid #0f294a; justify-content: space-between; padding: 13px 15px;">
-    <div style="display: flex; flex-direction: column; gap: 10px;">
-      <div class="card-title">Seleksi Subset 3D-LDPL</div>
-      <ul class="clean compact" style="gap: 10px; font-size: 12.4px;">
-        <li><b>2.065 Subset Terpisah</b> 1.981 (A1), 42 (A2), &amp; 42 (A3) dievaluasi terpisah dari <i>grid</i> 2D.</li>
-        <li><b>Kriteria Seleksi</b> <i>n<sub>i</sub></i> &gt; 0, <i>df</i> ≥ 2, serta <i>R</i><sup>2</sup><sub>smp</sub> tertinggi &amp; <i>σ</i><sub>smp</sub> terendah.</li>
-        <li><b>Konvergensi 4 Titik</b> Jalur RAW &amp; TM20 memilih <b>4 titik identik</b> pada tiap antena.</li>
-      </ul>
-    </div>
-    <div class="card-accent" style="font-size: 12px; padding: 10px 12px;">
-      <b>Dampak Utama (Antena 3)</b> Eliminasi titik pantulan 3,00 &amp; 3,50 m memulihkan <i>n</i><sub>3</sub> dari <b>0,3965 → 1,7208</b> dan <i>R</i><sup>2</sup><sub>titik</sub> dari <b>0,1221 → 0,9659</b>.
-    </div>
+  <div class="fig-card" style="padding: 3px;">
+    <img src="assets/kalibrasi-terbaik-vertical.png" style="width: 100%; height: 100%; max-height: 550px; object-fit: contain;" alt="Kurva Kalibrasi Terbaik 3D-LDPL Antena 1 sampai 3 Vertikal">
   </div>
 </div>
 </div>
@@ -359,96 +372,54 @@ html: true
   </div>
 </div>
 
-<div class="body">
-<div class="fig-card" style="height: 252px;">
-  <img src="../../assets/images/gambar-4.10-model-empiris-versus-ruang-bebas.png" style="max-height: 234px;" alt="Perbandingan Kurva 3D-LDPL Empiris vs Ruang Bebas">
+<div class="body" style="gap: 11px;">
+<div class="fig-card" style="height: 326px; padding: 3px;">
+  <img src="assets/ldpl-empiris-vs-ruang-bebas-wide.png" style="width: 100%; height: 100%; max-height: none; object-fit: contain;" alt="Perbandingan Kurva 3D-LDPL Empiris vs Ruang Bebas">
 </div>
-<div class="grid-2 col-grow" style="grid-template-columns: 1.03fr 0.97fr;">
-  <div style="display: flex; flex-direction: column; gap: 7px;">
-    <div class="card-title">Parameter Kalibrasi Terbaik (Jalur Sampel Mentah, <i>k</i> = 4)</div>
-    <table class="mini">
-      <thead>
-        <tr>
-          <th>Antena</th>
-          <th>Titik <i>d<sub>xy</sub></i> Terpilih</th>
-          <th class="num">RSSI<sub>0</sub> (dBm)</th>
-          <th class="num"><i>n<sub>i</sub></i></th>
-          <th class="num"><i>R</i><sup>2</sup><sub>titik</sub></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><b>Antena 1</b></td>
-          <td>1,25 / 2,50 / 3,25 / 3,50 m</td>
-          <td class="num">−73,4807</td>
-          <td class="num"><b>1,1134</b></td>
-          <td class="num">0,9946</td>
-        </tr>
-        <tr>
-          <td><b>Antena 2</b></td>
-          <td>1,00 / 2,00 / 2,50 / 2,75 m</td>
-          <td class="num">−70,7273</td>
-          <td class="num"><b>1,4101</b></td>
-          <td class="num">0,9820</td>
-        </tr>
-        <tr>
-          <td><b>Antena 3</b></td>
-          <td>1,00 / 1,50 / 2,00 / 2,50 m</td>
-          <td class="num">−68,8215</td>
-          <td class="num"><b>1,7208</b></td>
-          <td class="num">0,9659</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="card-accent" style="font-size: 11.8px; padding: 8px 11px;">
-      <b>Pentingnya Model 3D</b> Mengabaikan beda elevasi <i>Δh</i> menyusutkan eksponen <i>n</i> secara sistematis sebesar <b>15,84%–39,15%</b>.
-    </div>
-  </div>
-  <div style="display: flex; flex-direction: column; gap: 7px;">
-    <div class="card-title">Akurasi Estimasi Jarak Radial (23 Titik Kalibrasi)</div>
-    <table class="mini">
-      <thead>
-        <tr>
-          <th>Model Perambatan</th>
-          <th class="num">MAE <i>d<sub>xy</sub></i></th>
-          <th class="num">RMSE <i>d<sub>xy</sub></i></th>
-          <th class="ctr"><i>Clamping</i></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="hl">
-          <td>Terbaik tanpa pemrosesan awal</td>
-          <td class="num">0,380 m</td>
-          <td class="num">0,632 m</td>
-          <td class="ctr">0/23</td>
-        </tr>
-        <tr>
-          <td>Terbaik + <i>truncated mean</i></td>
-          <td class="num">0,378 m</td>
-          <td class="num">0,633 m</td>
-          <td class="ctr">0/23</td>
-        </tr>
-        <tr>
-          <td>Kalibrasi penuh (mentah)</td>
-          <td class="num">0,957 m</td>
-          <td class="num">2,104 m</td>
-          <td class="ctr">1/23</td>
-        </tr>
-        <tr>
-          <td>Ruang bebas satu arah (<i>n</i> = 2,0)</td>
-          <td class="num">0,980 m</td>
-          <td class="num">1,161 m</td>
-          <td class="ctr">0/23</td>
-        </tr>
-        <tr class="warn">
-          <td><i>Backscatter</i> dua arah (<i>γ</i> = 4,0)</td>
-          <td class="num">1,768 m</td>
-          <td class="num">1,887 m</td>
-          <td class="ctr">3/23</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+<div class="card col-grow" style="border-top: 3px solid #0f294a; padding: 11px 16px; gap: 8px; justify-content: flex-start; min-height: 0;">
+  <div class="card-title" style="font-size: 14px;">Akurasi Estimasi Jarak Radial (23 Titik Kalibrasi)</div>
+  <table class="mini" style="font-size: 12.6px; flex: 1;">
+    <thead>
+      <tr>
+        <th style="font-size: 12px; padding: 6px 10px;">Model Perambatan</th>
+        <th class="num" style="font-size: 12px; padding: 6px 10px;">MAE <i>d<sub>xy</sub></i></th>
+        <th class="num" style="font-size: 12px; padding: 6px 10px;">RMSE <i>d<sub>xy</sub></i></th>
+        <th class="ctr" style="font-size: 12px; padding: 6px 10px;"><i>Clamping</i></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="hl">
+        <td style="padding: 6px 10px;">Terbaik (RAW)</td>
+        <td class="num" style="padding: 6px 10px;">0,380 m</td>
+        <td class="num" style="padding: 6px 10px;">0,632 m</td>
+        <td class="ctr" style="padding: 6px 10px;">0/23</td>
+      </tr>
+      <tr>
+        <td style="padding: 6px 10px;">Terbaik (TM20)</td>
+        <td class="num" style="padding: 6px 10px;">0,378 m</td>
+        <td class="num" style="padding: 6px 10px;">0,633 m</td>
+        <td class="ctr" style="padding: 6px 10px;">0/23</td>
+      </tr>
+      <tr>
+        <td style="padding: 6px 10px;">Kalibrasi penuh (RAW)</td>
+        <td class="num" style="padding: 6px 10px;">0,957 m</td>
+        <td class="num" style="padding: 6px 10px;">2,104 m</td>
+        <td class="ctr" style="padding: 6px 10px;">1/23</td>
+      </tr>
+      <tr>
+        <td style="padding: 6px 10px;">Ruang bebas 1-arah (<i>n</i> = 2,0)</td>
+        <td class="num" style="padding: 6px 10px;">0,980 m</td>
+        <td class="num" style="padding: 6px 10px;">1,161 m</td>
+        <td class="ctr" style="padding: 6px 10px;">0/23</td>
+      </tr>
+      <tr class="warn">
+        <td style="padding: 6px 10px;"><i>Backscatter</i> 2-arah (<i>γ</i> = 4,0)</td>
+        <td class="num" style="padding: 6px 10px;">1,768 m</td>
+        <td class="num" style="padding: 6px 10px;">1,887 m</td>
+        <td class="ctr" style="padding: 6px 10px;">3/23</td>
+      </tr>
+    </tbody>
+  </table>
 </div>
 </div>
 
@@ -462,66 +433,103 @@ html: true
 </div>
 
 <div class="body">
-<div class="grid-2 col-grow" style="grid-template-columns: 1.16fr 0.84fr;">
-  <div class="fig-card">
-    <img src="../../assets/images/gambar-4.14-peta-vektor-galat-12-variasi.png" style="max-height: 540px;" alt="Peta Vektor Galat 12 Variasi">
+<div class="grid-2 col-grow" style="grid-template-columns: 1.32fr 0.68fr; gap: 11px;">
+  <div class="fig-card" style="padding: 3px;">
+    <img src="assets/peta-vektor-galat-2x3.png" style="width: 100%; height: 100%; max-height: 552px; object-fit: contain;" alt="Peta Vektor Galat 6 Model (12 Variasi)">
   </div>
-  <div style="display: flex; flex-direction: column; gap: 10px; justify-content: space-between;">
-    <div class="kpi-strip" style="grid-template-columns: 1fr 1fr;">
-      <div class="kpi-box navy">
-        <div class="kpi-val">1,397 m</div>
-        <div class="kpi-lbl">MAE Konfigurasi Final (&gt;6× lebih kecil vs. kalibrasi penuh)</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-val">1,455 m</div>
-        <div class="kpi-lbl">RMSE Posisi · 2/9 titik &lt; 1,0 m · 3/27 <i>clamping</i></div>
-      </div>
-    </div>
-    <table class="mini">
+  <div class="card" style="border-top: 3px solid #0f294a; padding: 10px 11px; gap: 7px; justify-content: flex-start; min-height: 0;">
+    <div class="card-title" style="font-size: 13px;">Ringkasan 6 Model (12 Variasi)</div>
+    <table class="mini" style="font-size: 10.3px; flex: 1;">
       <thead>
         <tr>
-          <th>Model (Agregasi TM20)</th>
-          <th class="num">MAE</th>
-          <th class="num">RMSE</th>
-          <th class="ctr"><i>Clamping</i></th>
+          <th style="padding: 5px 6px; font-size: 10.2px;">Model</th>
+          <th class="ctr" style="padding: 5px 4px; font-size: 10.2px;">Inf.</th>
+          <th class="num" style="padding: 5px 5px; font-size: 10.2px;">MAE</th>
+          <th class="num" style="padding: 5px 5px; font-size: 10.2px;">RMSE</th>
+          <th class="ctr" style="padding: 5px 4px; font-size: 10.2px;">Clamp</th>
         </tr>
       </thead>
       <tbody>
-        <tr class="hl">
-          <td>Terbaik (RAW) — Final</td>
-          <td class="num">1,397 m</td>
-          <td class="num">1,455 m</td>
-          <td class="ctr">3/27</td>
-        </tr>
-        <tr>
-          <td>Terbaik (TM20)</td>
-          <td class="num">1,394 m</td>
-          <td class="num">1,449 m</td>
-          <td class="ctr">3/27</td>
+        <tr class="warn">
+          <td rowspan="2" style="padding: 4px 6px; font-weight: 700; vertical-align: middle; border-right: 1px solid #e2e8f0;">Penuh (RAW)</td>
+          <td class="ctr" style="padding: 4px 4px;">TM20</td>
+          <td class="num" style="padding: 4px 5px;">8,680 m</td>
+          <td class="num" style="padding: 4px 5px;">12,679 m</td>
+          <td class="ctr" style="padding: 4px 4px;">8/27</td>
         </tr>
         <tr class="warn">
-          <td>Kalibrasi Penuh (RAW)</td>
-          <td class="num">8,680 m</td>
-          <td class="num">12,679 m</td>
-          <td class="ctr">8/27</td>
+          <td class="ctr" style="padding: 4px 4px;">Mentah</td>
+          <td class="num" style="padding: 4px 5px;">8,318 m</td>
+          <td class="num" style="padding: 4px 5px;">12,168 m</td>
+          <td class="ctr" style="padding: 4px 4px;">7/27</td>
+        </tr>
+        <tr class="warn">
+          <td rowspan="2" style="padding: 4px 6px; font-weight: 700; vertical-align: middle; border-right: 1px solid #e2e8f0;">Penuh (TM20)</td>
+          <td class="ctr" style="padding: 4px 4px;">TM20</td>
+          <td class="num" style="padding: 4px 5px;">8,077 m</td>
+          <td class="num" style="padding: 4px 5px;">11,762 m</td>
+          <td class="ctr" style="padding: 4px 4px;">8/27</td>
+        </tr>
+        <tr class="warn">
+          <td class="ctr" style="padding: 4px 4px;">Mentah</td>
+          <td class="num" style="padding: 4px 5px;">7,730 m</td>
+          <td class="num" style="padding: 4px 5px;">11,265 m</td>
+          <td class="ctr" style="padding: 4px 4px;">8/27</td>
         </tr>
         <tr>
-          <td>Ruang Bebas <i>n</i> = 2,0</td>
-          <td class="num">1,337 m</td>
-          <td class="num">1,403 m</td>
-          <td class="ctr">7/27</td>
+          <td rowspan="2" style="padding: 4px 6px; font-weight: 700; vertical-align: middle; border-right: 1px solid #e2e8f0;">Terbaik (RAW)</td>
+          <td class="ctr" style="padding: 4px 4px;">TM20</td>
+          <td class="num" style="padding: 4px 5px;">1,397 m</td>
+          <td class="num" style="padding: 4px 5px;">1,455 m</td>
+          <td class="ctr" style="padding: 4px 4px;">3/27</td>
         </tr>
         <tr>
-          <td><i>Backscatter</i> <i>γ</i> = 4,0</td>
-          <td class="num">1,214 m</td>
-          <td class="num">1,293 m</td>
-          <td class="ctr">13/27</td>
+          <td class="ctr" style="padding: 4px 4px;">Mentah</td>
+          <td class="num" style="padding: 4px 5px;">1,393 m</td>
+          <td class="num" style="padding: 4px 5px;">1,449 m</td>
+          <td class="ctr" style="padding: 4px 4px;">3/27</td>
+        </tr>
+        <tr>
+          <td rowspan="2" style="padding: 4px 6px; font-weight: 700; vertical-align: middle; border-right: 1px solid #e2e8f0;">Terbaik (TM20)</td>
+          <td class="ctr" style="padding: 4px 4px;">TM20</td>
+          <td class="num" style="padding: 4px 5px;">1,394 m</td>
+          <td class="num" style="padding: 4px 5px;">1,449 m</td>
+          <td class="ctr" style="padding: 4px 4px;">3/27</td>
+        </tr>
+        <tr>
+          <td class="ctr" style="padding: 4px 4px;">Mentah</td>
+          <td class="num" style="padding: 4px 5px;">1,391 m</td>
+          <td class="num" style="padding: 4px 5px;">1,444 m</td>
+          <td class="ctr" style="padding: 4px 4px;">3/27</td>
+        </tr>
+        <tr>
+          <td rowspan="2" style="padding: 4px 6px; font-weight: 700; vertical-align: middle; border-right: 1px solid #e2e8f0;">1-Arah (<i>n</i> = 2,0)</td>
+          <td class="ctr" style="padding: 4px 4px;">TM20</td>
+          <td class="num" style="padding: 4px 5px;">1,337 m</td>
+          <td class="num" style="padding: 4px 5px;">1,403 m</td>
+          <td class="ctr" style="padding: 4px 4px;">7/27</td>
+        </tr>
+        <tr>
+          <td class="ctr" style="padding: 4px 4px;">Mentah</td>
+          <td class="num" style="padding: 4px 5px;">1,332 m</td>
+          <td class="num" style="padding: 4px 5px;">1,398 m</td>
+          <td class="ctr" style="padding: 4px 4px;">7/27</td>
+        </tr>
+        <tr>
+          <td rowspan="2" style="padding: 4px 6px; font-weight: 700; vertical-align: middle; border-right: 1px solid #e2e8f0;"><i>Backscatter</i><br>(<i>γ</i> = 4,0)</td>
+          <td class="ctr" style="padding: 4px 4px;">TM20</td>
+          <td class="num" style="padding: 4px 5px;">1,214 m</td>
+          <td class="num" style="padding: 4px 5px;">1,293 m</td>
+          <td class="ctr" style="padding: 4px 4px;">13/27</td>
+        </tr>
+        <tr>
+          <td class="ctr" style="padding: 4px 4px;">Mentah</td>
+          <td class="num" style="padding: 4px 5px;">1,212 m</td>
+          <td class="num" style="padding: 4px 5px;">1,292 m</td>
+          <td class="ctr" style="padding: 4px 4px;">13/27</td>
         </tr>
       </tbody>
     </table>
-    <div class="card-accent" style="font-size: 12px; line-height: 1.36;">
-      <b>Mengapa MAE <i>n</i> = 2,0 &amp; <i>γ</i> = 4,0 Bersifat Semu?</b> Kurva terlalu curam memaksa <b>7/27</b> hingga <b>13/27</b> estimasi jarak terpotong (<i>clamping</i>), mendorong hasil mengumpul di tengah segitiga dan memicu penolakan gerbang residual hingga <b>84,33%</b>.
-    </div>
   </div>
 </div>
 </div>
@@ -535,26 +543,20 @@ html: true
   </div>
 </div>
 
-<div class="body">
-<div class="fig-card" style="height: 248px;">
-  <img src="../../assets/images/gambar-4.15-galat-per-titik-uji.png" style="max-height: 230px;" alt="Galat Euclidean per Titik Uji">
+<div class="body" style="gap: 10px;">
+<div class="fig-card" style="height: 282px; padding: 3px;">
+  <img src="assets/galat-per-titik-wide.png" style="width: 100%; height: 100%; max-height: none; object-fit: contain;" alt="Galat Euclidean per Titik Uji">
 </div>
-<div class="grid-2 col-grow" style="grid-template-columns: 1.02fr 0.98fr;">
-  <div class="fig-card">
-    <img src="../../assets/images/gambar-4.16-rata-rata-galat-per-zona.png" style="max-height: 290px;" alt="Rata-Rata Galat per Zona Geometri">
+<div class="grid-2 col-grow" style="grid-template-columns: 1.18fr 0.82fr; gap: 12px;">
+  <div class="fig-card" style="padding: 3px;">
+    <img src="assets/galat-per-zona-clean.png" style="width: 100%; height: 100%; max-height: none; object-fit: contain;" alt="Rata-Rata Galat per Zona Geometri">
   </div>
-  <div class="card" style="justify-content: space-between;">
-    <div>
-      <div class="card-title" style="margin-bottom: 8px;">Temuan Kunci Sebaran Galat</div>
-      <ul class="clean compact">
-        <li><b>Terbaik di pusat <i>grid</i></b> Galat terendah di <span class="code-inline">U05</span> (<b>0,738 m</b>) dan <span class="code-inline">U04</span> (<b>0,973 m</b>); terbesar di tepi jauh <span class="code-inline">U03</span> (<b>2,087 m</b>) dan <span class="code-inline">U01</span> (<b>1,822 m</b>).</li>
-        <li><b>Stabilitas antarzona</b> Pada kalibrasi terbaik, MAE zona Dalam (<b>1,415 m</b>), Tepi (<b>1,380 m</b>), dan Luar (<b>1,396 m</b>) relatif seimbang.</li>
-        <li><b>Pemusatan estimasi</b> Seluruh estimasi berkumpul pada <i>x</i> ∈ [1,67; 2,14] m dan <i>y</i> ∈ [4,07; 4,78] m akibat rentang dinamis RSSI sempit di lingkungan logam.</li>
-      </ul>
-    </div>
-    <div class="card-accent" style="font-size: 11.6px; padding: 8px 11px;">
-      <b>Anomali Arah Hadap</b> <span class="code-inline">U08</span> (zona luar) justru mencatat RSSI terkuat (−71,88 dBm) dibanding <span class="code-inline">U05</span> (−77,03 dBm) karena interaksi orientasi <i>tag</i> dan pantulan struktur baja.
-    </div>
+  <div class="card" style="border-top: 3px solid #0f294a; padding: 15px 17px; justify-content: flex-start; gap: 11px; min-height: 0;">
+    <div class="card-title" style="font-size: 14.5px;">Temuan Kunci Sebaran Galat</div>
+    <ul class="clean compact" style="gap: 14px; font-size: 12.8px;">
+      <li><b>Terbaik di Pusat <i>Grid</i></b> Terendah di <span class="code-inline">U05</span> (<b>0,738 m</b>) &amp; <span class="code-inline">U04</span> (<b>0,973 m</b>); terbesar di <span class="code-inline">U03</span> (<b>2,087 m</b>) &amp; <span class="code-inline">U01</span> (<b>1,822 m</b>).</li>
+      <li><b>Stabilitas Antarzona</b> MAE Dalam (<b>1,415 m</b>), Tepi (<b>1,380 m</b>), &amp; Luar (<b>1,396 m</b>) relatif seimbang pada kalibrasi terbaik.</li>
+    </ul>
   </div>
 </div>
 </div>
@@ -568,31 +570,23 @@ html: true
   </div>
 </div>
 
-<div class="body">
-<div class="grid-2" style="height: 368px;">
-  <div class="fig-card">
-    <img src="../../assets/images/gambar-4.19-status-terkini-12-variasi.png" style="max-height: 350px;" alt="Proporsi Status TERKINI 12 Variasi">
+<div class="body" style="gap: 10px;">
+<div class="grid-2 col-grow" style="gap: 12px;">
+  <div class="fig-card" style="padding: 3px;">
+    <img src="assets/status-terkini-12-variasi-large.png" style="width: 100%; height: 100%; max-height: 472px; object-fit: contain;" alt="Proporsi Status TERKINI 12 Variasi">
   </div>
-  <div class="fig-card">
-    <img src="../../assets/images/gambar-4.17-presisi-per-titik-uji.png" style="max-height: 350px;" alt="Presisi Keterulangan per Titik Uji">
+  <div class="fig-card" style="padding: 3px;">
+    <img src="assets/presisi-per-titik-large.png" style="width: 100%; height: 100%; max-height: 472px; object-fit: contain;" alt="Presisi Keterulangan per Titik Uji">
   </div>
 </div>
-<div class="kpi-strip" style="grid-template-columns: repeat(4, 1fr);">
-  <div class="kpi-box ok">
-    <div class="kpi-val">60,17%</div>
-    <div class="kpi-lbl">Status <span class="code-inline">TERKINI</span> tertinggi (&gt;2× vs. penuh 25,17%; jauh di atas <i>n</i>=2,0 40,00% &amp; <i>γ</i>=4,0 0,17%)</div>
+<div class="kpi-strip" style="grid-template-columns: 1fr 1fr; gap: 12px; flex-shrink: 0;">
+  <div class="kpi-box ok" style="flex-direction: row; align-items: center; gap: 16px; padding: 12px 18px;">
+    <div class="kpi-val" style="font-size: 26px; flex-shrink: 0;">60,17%</div>
+    <div class="kpi-lbl" style="font-size: 12.2px; line-height: 1.32;">Status <span class="code-inline">TERKINI</span> tertinggi (vs. penuh 25,17% &amp; <i>n</i> = 2,0 40,00%)</div>
   </div>
-  <div class="kpi-box navy">
-    <div class="kpi-val">0,147 m</div>
-    <div class="kpi-lbl">Presisi <i>s<sub>xy</sub></i> (2,5 s, 9/9 titik) · menajam ke <b>0,092 m</b> pada 3,0 s (8/9 titik)</div>
-  </div>
-  <div class="kpi-box">
-    <div class="kpi-val">0,00%</div>
-    <div class="kpi-lbl">Penolakan <span class="code-inline">OUT_OF_BOUNDS</span> (hilang total dari 36,33% pada kalibrasi penuh)</div>
-  </div>
-  <div class="kpi-box">
-    <div class="kpi-val">24,33%</div>
-    <div class="kpi-lbl">Anomali residual terendah (vs. 44,50% pada <i>n</i>=2,0 &amp; 84,33% pada <i>γ</i>=4,0; &lt;3 ant. tetap 15,50%)</div>
+  <div class="kpi-box navy" style="flex-direction: row; align-items: center; gap: 16px; padding: 12px 18px;">
+    <div class="kpi-val" style="font-size: 26px; flex-shrink: 0;">0,147 m</div>
+    <div class="kpi-lbl" style="font-size: 12.2px; line-height: 1.32;">Presisi <i>s<sub>xy</sub></i> pada 2,5 s (menajam ke <b>0,092 m</b> pada 3,0 s)</div>
   </div>
 </div>
 </div>
@@ -607,29 +601,27 @@ html: true
 </div>
 
 <div class="body">
-<div class="grid-2 col-grow" style="grid-template-columns: 1.14fr 0.86fr;">
-  <div class="fig-card">
-    <img src="../../assets/images/gambar-4.20-distribusi-status-konfigurasi-final.png" style="max-height: 540px;" alt="Distribusi Status Lokalisasi per Titik Uji">
+<div class="grid-2 col-grow" style="grid-template-columns: 1.12fr 0.88fr; gap: 12px;">
+  <div class="fig-card" style="padding: 3px;">
+    <img src="assets/distribusi-status-final-tall.png" style="width: 100%; height: 100%; max-height: 552px; object-fit: contain;" alt="Distribusi Status Lokalisasi per Titik Uji">
   </div>
-  <div style="display: flex; flex-direction: column; gap: 9px; justify-content: space-between;">
-    <div class="card" style="padding: 10px 13px; gap: 5px;">
-      <div class="card-title">Kesenjangan Zona Akibat GDOP</div>
-      <ul class="clean compact" style="gap: 4px;">
-        <li><b>Dalam / Tepi <i>convex hull</i></b> Ketersediaan sangat tinggi pada <span class="code-inline">U03</span> (<b>95,56%</b>) dan <span class="code-inline">U01</span> (<b>93,94%</b>).</li>
-        <li><b>Luar <i>convex hull</i></b> Anomali residual meningkat tajam sehingga <span class="code-inline">TERKINI</span> turun di <span class="code-inline">U08</span> (<b>3,23%</b>) dan <span class="code-inline">U09</span> (<b>18,57%</b>).</li>
+  <div style="display: flex; flex-direction: column; gap: 12px; min-height: 0;">
+    <div class="card" style="border-top: 3px solid #1d4e89; flex: 1; padding: 14px 16px; gap: 10px; justify-content: flex-start;">
+      <div class="card-title" style="font-size: 14.5px;">Kesenjangan Zona Akibat GDOP</div>
+      <ul class="clean compact" style="gap: 12px; font-size: 12.6px;">
+        <li><b>Dalam / Tepi <i>Convex Hull</i></b> Ketersediaan tinggi di <span class="code-inline">U03</span> (<b>95,56%</b>) &amp; <span class="code-inline">U01</span> (<b>93,94%</b>).</li>
+        <li><b>Luar <i>Convex Hull</i></b> Anomali meningkat; <span class="code-inline">TERKINI</span> turun di <span class="code-inline">U08</span> (<b>3,23%</b>) &amp; <span class="code-inline">U09</span> (<b>18,57%</b>).</li>
       </ul>
     </div>
-    <div class="card" style="border-top: 3px solid #0f294a; flex: 1; padding: 10px 13px; gap: 5px;">
-      <div class="card-title">4 Alasan Penetapan Model Final (RAW + TM20)</div>
-      <ul class="clean compact" style="gap: 4px;">
-        <li><b>Ketersediaan tertinggi</b> 60,17% <span class="code-inline">TERKINI</span> dan 24,33% anomali (terbaik dari 12 variasi).</li>
-        <li><b>Selisih MAE tak signifikan</b> Hanya <b>6 mm</b> dari kandidat empiris terendah (jauh di bawah <i>s<sub>xy</sub></i> = 0,147 m).</li>
-        <li><b>Pemisahan peran tepat</b> Regresi sampel mentah menjaga sebaran kalibrasi; <i>truncated mean</i> 2,5 s meredam lonjakan <i>real-time</i>.</li>
-        <li><b>Konsistensi fisis</b> Ketiga antena memiliki <i>n</i> = 1,1134–1,7208 dan <i>R</i><sup>2</sup><sub>titik</sub> ≥ 0,9659.</li>
+    <div class="card" style="border-top: 3px solid #0f294a; flex: 1; padding: 14px 16px; gap: 10px; justify-content: flex-start;">
+      <div class="card-title" style="font-size: 14.5px;">Alasan Penetapan Model Final (RAW + TM20)</div>
+      <ul class="clean compact" style="gap: 12px; font-size: 12.6px;">
+        <li><b>Ketersediaan Tertinggi</b> 60,17% <span class="code-inline">TERKINI</span> &amp; 24,33% anomali (terbaik dari 12 variasi).</li>
+        <li><b>Konsistensi Fisis</b> Ketiga antena stabil (<i>n</i> = 1,1134–1,7208; <i>R</i><sup>2</sup><sub>titik</sub> ≥ 0,9659).</li>
       </ul>
     </div>
-    <div class="card-accent" style="font-size: 11.4px; padding: 7px 11px;">
-      <b>Catatan <i>Fail-Closed</i></b> Menahan posisi mencegah pin melompat liar, namun pada perpindahan aktif dapat menimbulkan jeda posisi di zona GDOP tinggi.
+    <div class="card-accent" style="font-size: 12px; padding: 11px 14px; line-height: 1.38;">
+      <b>Catatan <i>Fail-Closed</i></b> Menahan posisi mencegah pin melompat liar, namun dapat menimbulkan jeda posisi pada zona GDOP tinggi.
     </div>
   </div>
 </div>
@@ -644,30 +636,30 @@ html: true
   </div>
 </div>
 
-<div class="body">
-<div class="grid-3" style="height: 398px;">
-  <div class="fig-card">
-    <img src="../../assets/images/gambar-4.21-konfigurasi-model-spasial-aktif.png" style="max-height: 380px;" alt="Halaman Konfigurasi Model Spasial Aktif">
+<div class="body" style="gap: 12px; justify-content: center;">
+<div class="grid-3" style="gap: 12px; height: 396px;">
+  <div class="fig-card" style="padding: 6px; background: #f8fafc;">
+    <img src="assets/ui-konfigurasi-aktif-crop.png" style="width: 100%; height: 100%; max-height: 382px; object-fit: contain; border: 1px solid #cbd5e1; border-radius: 6px;" alt="Halaman Konfigurasi Model Spasial Aktif">
   </div>
-  <div class="fig-card">
-    <img src="../../assets/images/gambar-4.25-antarmuka-re-inferensi-u04.png" style="max-height: 380px;" alt="Antarmuka Penahanan Posisi pada U04">
+  <div class="fig-card" style="padding: 6px; background: #f8fafc;">
+    <img src="assets/ui-reinferensi-u04-crop.png" style="width: 100%; height: 100%; max-height: 382px; object-fit: contain; border: 1px solid #cbd5e1; border-radius: 6px;" alt="Antarmuka Penahanan Posisi pada U04">
   </div>
-  <div class="fig-card">
-    <img src="../../assets/images/gambar-4.26-antarmuka-re-inferensi-u05.png" style="max-height: 380px;" alt="Pemulihan Status Terkini pada U05">
+  <div class="fig-card" style="padding: 6px; background: #f8fafc;">
+    <img src="assets/ui-reinferensi-u05-crop.png" style="width: 100%; height: 100%; max-height: 382px; object-fit: contain; border: 1px solid #cbd5e1; border-radius: 6px;" alt="Pemulihan Status Terkini pada U05">
   </div>
 </div>
-<div class="grid-3" style="flex: 1;">
-  <div class="card-white" style="border-left: 3px solid #166534; justify-content: center;">
-    <div class="card-title">6/9 Titik Berstatus <span class="tag-ok">TERKINI</span></div>
-    <div style="font-size: 12.2px; color: #475569;"><span class="code-inline">U09</span>, <span class="code-inline">U06</span>, <span class="code-inline">U03</span>, <span class="code-inline">U02</span>, <span class="code-inline">U01</span>, dan <span class="code-inline">U05</span> memperbarui posisi pada peta 2D secara deterministik.</div>
+<div class="grid-3" style="gap: 12px; flex: 1;">
+  <div class="card-white" style="border-left: 4px solid #1d4e89; padding: 12px 14px; gap: 6px; justify-content: center;">
+    <div class="card-title" style="font-size: 13.5px;">Konfigurasi Aktif v2 (Paritas ≤ 3 mm)</div>
+    <div style="font-size: 12.2px; color: #475569; line-height: 1.38;">Parameter terbaik 3 antena aktif di FastAPI &amp; tercatat pada setiap riwayat posisi.</div>
   </div>
-  <div class="card-white" style="border-left: 3px solid #0f294a; justify-content: center;">
-    <div class="card-title">Transisi Pulih Terbukti</div>
-    <div style="font-size: 12.2px; color: #475569;"><span class="code-inline">U07</span>–<span class="code-inline">U08</span> ditolak tanpa pin awal; <span class="code-inline">U04</span> menahan posisi <span class="code-inline">U01</span> (2,080; 4,364) m, lalu pulih penuh di <span class="code-inline">U05</span>.</div>
+  <div class="card-white" style="border-left: 4px solid #0f294a; padding: 12px 14px; gap: 6px; justify-content: center;">
+    <div class="card-title" style="font-size: 13.5px;"><span>Penahanan Posisi (<span class="code-inline">U04</span>)</span></div>
+    <div style="font-size: 12.2px; color: #475569; line-height: 1.38;">Anomali ditolak; sistem mempertahankan posisi <span class="code-inline">U01</span> (2,080; 4,364) m sebagai <span class="code-inline">TERTAHAN</span>.</div>
   </div>
-  <div class="card-white" style="border-left: 3px solid #1d4e89; justify-content: center;">
-    <div class="card-title">Paritas Perhitungan ≤ 3 mm</div>
-    <div style="font-size: 12.2px; color: #475569;">Re-inferensi FastAPI identik dengan evaluasi analitik; setiap entri membawa ID versi konfigurasi aktif.</div>
+  <div class="card-white" style="border-left: 4px solid #166534; padding: 12px 14px; gap: 6px; justify-content: center;">
+    <div class="card-title" style="font-size: 13.5px;"><span>Pemulihan Penuh (<span class="code-inline">U05</span>)</span></div>
+    <div style="font-size: 12.2px; color: #475569; line-height: 1.38;">6/9 titik berstatus <span class="code-inline">TERKINI</span>; posisi pulih ke (2,114; 4,066) m beserta riwayat transisi.</div>
   </div>
 </div>
 </div>
