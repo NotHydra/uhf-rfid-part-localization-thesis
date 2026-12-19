@@ -20,7 +20,8 @@
   - `thesis/submissions/` — dated compiled PDF/Turnitin submission snapshots (`submissions/proposal/`, `submissions/final-report/`).
   - `thesis/media/` — explainer videos (`.mp4`).
   - `thesis/black-box-testing/` — functional black-box test suite, execution logs (`FR-01`–`FR-07`), UI verification screenshots, and Markdown report covering Rumusan Masalah 1 against the live stack (`http://localhost:8000` & `http://localhost:8001`).
-  - `thesis/correspondence/` — advisor/examiner correspondence ([`DRAFT_EMAIL_PAK_AAN.md`](correspondence/DRAFT_EMAIL_PAK_AAN.md), [`DRAFT_EMAIL_PAK_BIMA.md`](correspondence/DRAFT_EMAIL_PAK_BIMA.md)).
+  - `thesis/correspondence/` — advisor/examiner drafts ([`DRAFT_EMAIL_PAK_AAN.md`](correspondence/DRAFT_EMAIL_PAK_AAN.md), [`DRAFT_EMAIL_PAK_BIMA.md`](correspondence/DRAFT_EMAIL_PAK_BIMA.md)).
+  - `thesis/sidang-akhir/` — Sidang Akhir (`15 Dec 2026`) local media & Dual-VTT archive ([`sidang-akhir/AGENTS.md`](sidang-akhir/AGENTS.md)).
 
 ## Local Contracts
 
@@ -104,5 +105,6 @@ A `12 Dec 2026` consistency audit aligned *truncated mean* ($M_{\min} = 5$), fai
 
 ## Child DOX Index
 
-- [`thesis/black-box-testing/AGENTS.md`](black-box-testing/AGENTS.md) — functional black-box test verification (`FR-01`–`FR-07`) for Rumusan Masalah 1 against the live system (`http://localhost:8000` & `http://localhost:8001`).
-- Subdirectories `thesis/manuscript/`, `thesis/assets/`, `thesis/presentations/`, `thesis/submissions/`, `thesis/media/`, and `thesis/correspondence/` are governed directly by this contract.
+- [`thesis/black-box-testing/AGENTS.md`](black-box-testing/AGENTS.md) — functional black-box test verification (`FR-01`–`FR-07`, live stack).
+- [`thesis/sidang-akhir/AGENTS.md`](sidang-akhir/AGENTS.md) — Sidang Akhir (`15 Dec 2026`) archival media & Dual-VTTs (`Recording 113`; synthesis in `kra-traceability-workspace/information/`).
+- Subdirectories `manuscript/`, `assets/`, `presentations/`, `submissions/`, `media/`, and `correspondence/` are governed directly here.

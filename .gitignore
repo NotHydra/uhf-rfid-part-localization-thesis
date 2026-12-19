@@ -5,10 +5,16 @@
 *.JPEG
 *.webp
 *.heic
+*.HEIC
 *.mp4
 *.MP4
 *.mov
 *.MOV
+*.aac
+*.AAC
+
+# Raw speech-to-text transcripts (kept local; curated Markdown syntheses remain tracked)
+*.vtt
 
 # Any PNG screenshots stored inside campaign/experiment photo folders
 field-documentation/**/photos/*.png
