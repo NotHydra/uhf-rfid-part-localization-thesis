@@ -31,13 +31,13 @@ Eksekusi tanggal **19 Desember 2026 (`13:29:00–13:29:25 WITA`)** mencatat **11
 | **`BB-08`** | `FR-05` | Siklus Status `TERKINI`, `TERTAHAN`, & *Fail-Closed* `BELUM_TERAMATI` | (a) *Tag* baru `BB000002` gagal gerbang (`<5` bacaan *Port* 3); (b) pemulihan `BB000001`; (c) *tag* melewati *timeout* | (a) *Tag* baru `NULL` (`BELUM_TERAMATI`, tanpa koordinat `(0,0)`); (b) pulih `CURRENT`; (c) kedaluwarsa `STALE` | `tag_baru_null=True`, `pemulihan=CURRENT`, `lewat_timeout=STALE` | **`PASS`** |
 | **`BB-09`** | `FR-06` | Pencatatan Riwayat Jejak Spasial & Provenansi Kalibrasi | Inspeksi `rfid_coordinates_history` untuk `E280689400004035BB000001` | Riwayat kronologis merekam `CURRENT`, `FAILED`, `OUT_OF_BOUNDS` beserta `CALIB-PREMACHINING-V2-BEST-RAW-20261207` | `4` entri riwayat (`['CURRENT', 'FAILED', 'OUT_OF_BOUNDS', 'CURRENT']`), versi kalibrasi cocok 100% | **`PASS`** |
 | **`BB-10`** | `FR-07` | Visualisasi Peta 2D, Pencarian/Filter Status, & Panel *Drawer* | Navigasi Playwright ke `/pre-machining/monitoring`, filter `BB000001`, buka panel *drawer* | Peta 2D & *sidebar* menampilkan pin terfilter; *drawer* memuat koordinat, RSSI antena, kalibrasi, & riwayat | Filter `BB000001`, *badge* `Terbaca Aktif`/`Posisi Ditahan`, *drawer*, kalibrasi, & riwayat tampil valid | **`PASS`** |
-| **`BB-11`** | `FR-07` | Antarmuka Manajemen Konfigurasi Model Spasial (`v2`) & Notifikasi Validasi | Navigasi Playwright ke `/pre-machining/configuration` serta uji penolakan formulir `/create` (versi kalibrasi asing `UNKNOWN-VERSION-X`, 3 antena kolinear, & koordinat antena di luar batas) | Menampilkan status `ONLINE`, `LDPL_LLS`, interval `2500 ms`, `CALIB-PREMACHINING-V2-BEST-RAW-20261207`; formulir menolak seluruh masukan tidak valid dengan notifikasi *error* UI tanpa menerbitkan versi baru | `ONLINE=True`, `LDPL_LLS=True`, `interval_2500=True`, `bundle=True`, ketiga notifikasi *error* UI tampil valid, jumlah versi tetap | **`PASS`** |
+| **`BB-11`** | `FR-07` | Antarmuka Manajemen Konfigurasi Model Spasial (`v2`) & Notifikasi Validasi | Navigasi Playwright ke `/pre-machining/configuration` serta uji penolakan *form* `/create` (versi kalibrasi asing `UNKNOWN-VERSION-X`, 3 antena kolinear, & koordinat antena di luar batas) | Menampilkan status `ONLINE`, `LDPL_LLS`, interval `2500 ms`, `CALIB-PREMACHINING-V2-BEST-RAW-20261207`; *form* menolak seluruh masukan tidak valid dengan notifikasi *error* UI tanpa menerbitkan versi baru | `ONLINE=True`, `LDPL_LLS=True`, `interval_2500=True`, `bundle=True`, ketiga notifikasi *error* UI tampil valid, jumlah versi tetap | **`PASS`** |
 
 ---
 
 ## 3. Bukti *Screenshot* Verifikasi Antarmuka Web (`BB-10` & `BB-11`)
 
-Empat tangkapan layar berikut memverifikasi fungsi visualisasi pemantauan peta 2D terfilter, rincian telemetri serta riwayat pada panel *drawer*, tampilan konfigurasi model spasial aktif versi `v2`, serta notifikasi *error* validasi formulir saat versi kalibrasi tidak tersedia di server inferensi secara langsung pada *browser* *headless Chromium*:
+Empat *screenshot* berikut memverifikasi fungsi visualisasi pemantauan peta 2D terfilter, rincian telemetri serta riwayat pada panel *drawer*, tampilan konfigurasi model spasial aktif versi `v2`, serta notifikasi *error* validasi *form* saat versi kalibrasi tidak tersedia di server inferensi secara langsung pada *browser* *headless Chromium*:
 
 ![Verifikasi Peta 2D dan Filter Pencarian Tag Uji BB000001](screenshots/bb10a_monitoring_peta_terkini_filter.png)
 
@@ -59,14 +59,14 @@ python3 <repo-root>/thesis/black-box-testing/scripts/run_black_box_tests.py
 
 ## 5. Tangkapan Antarmuka Tambahan untuk Bab IV (`11 Desember 2026`)
 
-Dua tangkapan layar tambahan direkam langsung dari *service stack* aktif menggunakan *browser* Chromium *headless* pada 11 Desember 2026 pukul 20:08 WITA, dengan *viewport* `1600 × 1200` dan `deviceScaleFactor = 2`. *Browser* dijalankan mandiri melalui Playwright tanpa *port* *remote debugging* bersama, dan sesi masuk menggunakan akun administrator lokal yang tersedia pada lingkungan pengujian.
+Dua *screenshot* tambahan direkam langsung dari *service stack* aktif menggunakan *browser* Chromium *headless* pada 11 Desember 2026 pukul 20:08 WITA, dengan *viewport* `1600 × 1200` dan `deviceScaleFactor = 2`. *Browser* dijalankan mandiri melalui Playwright tanpa *port* *remote debugging* bersama, dan sesi masuk menggunakan akun administrator lokal yang tersedia pada lingkungan pengujian.
 
 | Berkas | Halaman yang Direkam | Kegunaan dalam Bab IV |
 | :--- | :--- | :--- |
 | [`screenshots/ui_20261211_peta_premachining.png`](screenshots/ui_20261211_peta_premachining.png) | `/pre-machining/monitoring` (panel peta) | Membuktikan realisasi visualisasi denah $13{,}00\text{ m} \times 7{,}00\text{ m}$, segitiga antena, berkas radiasi $80^\circ$ HPBW, legenda status, dan pin posisi |
 | [`screenshots/ui_20261211_monitoring_status.png`](screenshots/ui_20261211_monitoring_status.png) | `/pre-machining/monitoring` (halaman penuh) | Membuktikan kartu ketersediaan koordinat, *badge* `TERTAHAN`, selang waktu pembacaan terakhir, dan jumlah antena aktif per *part* |
 
-Kedua tangkapan layar menggunakan data telemetri historis tanggal 7 Desember 2026, sehingga seluruh *tag* tampil berstatus `TERTAHAN` akibat aturan kedaluwarsa $30$ detik. Tampilan tersebut merupakan perilaku sistem yang dirancang dan bukan kegagalan inferensi.
+Kedua *screenshot* menggunakan data telemetri historis tanggal 7 Desember 2026, sehingga seluruh *tag* tampil berstatus `TERTAHAN` akibat aturan kedaluwarsa $30$ detik. Tampilan tersebut merupakan perilaku sistem yang dirancang dan bukan kegagalan inferensi.
 
 ---
 Kembali ke: [Kontrak DOX Pengujian Black Box](AGENTS.md) | [Kontrak DOX Utama Tugas Akhir](../AGENTS.md)

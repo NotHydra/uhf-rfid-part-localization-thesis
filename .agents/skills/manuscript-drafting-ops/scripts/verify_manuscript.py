@@ -181,6 +181,8 @@ prohibited_global = [
     "repositori daring",
     "notifikasi galat",
     "notifikasi kesalahan",
+    "formulir",
+    "tangkapan layar",
 ]
 prohibited_bab2 = [
     "antena pengindera",
