@@ -12,6 +12,7 @@ from .charts import (
     plot_1d_ldpl_single_antenna,
     plot_1d_raw_vs_tm20_comparison,
     plot_1d_vs_freespace,
+    plot_1d_vs_friis_backscatter,
     plot_2d_error_per_point,
     plot_2d_precision_per_point_best,
     plot_2d_status_distribution_best,
@@ -76,7 +77,7 @@ from .evaluation_2d import (
     extract_grid_observations,
 )
 from .io_utils import fmt_id, fmt_int_id, load_csv_rows, parse_ts, write_csv
-from .ldpl import fit_raw_pooled_ldpl, fit_tm20_point_ldpl, invert_3d_ldpl, ldpl_eq_str, ldpl_eq_tex
+from .ldpl import compute_friis_two_way_backscatter_dbm, fit_raw_pooled_ldpl, fit_tm20_point_ldpl, invert_3d_ldpl, ldpl_eq_str, ldpl_eq_tex
 from .pipeline import compute_all, write_all_csvs
 from .reporting import print_summary
 from .signal_processing import truncated_mean
@@ -127,6 +128,7 @@ __all__ = [
     "build_model_registry",
     "build_selected_models_dxy_audit",
     "compute_all",
+    "compute_friis_two_way_backscatter_dbm",
     "configure_mpl",
     "draw_active_zone_base",
     "evaluate_1d_radial_accuracy",
@@ -150,6 +152,7 @@ __all__ = [
     "plot_1d_ldpl_single_antenna",
     "plot_1d_raw_vs_tm20_comparison",
     "plot_1d_vs_freespace",
+    "plot_1d_vs_friis_backscatter",
     "plot_2d_error_per_point",
     "plot_2d_precision_per_point_best",
     "plot_2d_status_distribution_best",

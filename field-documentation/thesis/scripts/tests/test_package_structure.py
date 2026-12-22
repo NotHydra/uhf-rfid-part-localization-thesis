@@ -12,7 +12,7 @@ MODULE_EXPORTS = [
     ("thesis_package.config", ["THESIS_FD_ROOT", "ANCHORS_2D", "U_GRID", "EPS_MAX"]),
     ("thesis_package.io_utils", ["fmt_id", "fmt_int_id", "parse_ts", "load_csv_rows", "write_csv"]),
     ("thesis_package.signal_processing", ["truncated_mean"]),
-    ("thesis_package.ldpl", ["fit_raw_pooled_ldpl", "fit_tm20_point_ldpl", "invert_3d_ldpl", "ldpl_eq_str", "ldpl_eq_tex"]),
+    ("thesis_package.ldpl", ["compute_friis_two_way_backscatter_dbm", "fit_raw_pooled_ldpl", "fit_tm20_point_ldpl", "invert_3d_ldpl", "ldpl_eq_str", "ldpl_eq_tex"]),
     ("thesis_package.combination_search", ["run_combination_search_for_antenna"]),
     ("thesis_package.trilateration", ["solve_2d_lls", "geom_residual_2d"]),
     ("thesis_package.evaluation_1d", ["extract_calibration_windows", "build_model_registry", "evaluate_1d_radial_accuracy"]),
@@ -23,7 +23,7 @@ MODULE_EXPORTS = [
     ("thesis_package.charts", ["generate_all_charts"]),
     ("thesis_package.charts.common", ["configure_mpl", "id_comma_formatter", "draw_active_zone_base"]),
     ("thesis_package.charts.timelines", ["plot_calibration_timeline", "plot_grid2d_timeline"]),
-    ("thesis_package.charts.ldpl_1d", ["plot_1d_ldpl_single_antenna", "plot_combination_landscape", "plot_1d_vs_freespace", "plot_1d_raw_vs_tm20_comparison", "plot_1d_full_calibration_curves"]),
+    ("thesis_package.charts.ldpl_1d", ["plot_1d_ldpl_single_antenna", "plot_combination_landscape", "plot_1d_vs_freespace", "plot_1d_raw_vs_tm20_comparison", "plot_1d_full_calibration_curves", "plot_1d_vs_friis_backscatter"]),
     ("thesis_package.charts.grid_2d", ["plot_2d_summary_vector_maps", "plot_2d_error_per_point", "plot_2d_zone_comparison", "plot_2d_terkini_12_variations", "plot_2d_precision_per_point_best", "plot_2d_status_distribution_best"]),
 ]
 

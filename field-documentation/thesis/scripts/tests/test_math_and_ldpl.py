@@ -104,3 +104,12 @@ def test_invert_3d_ldpl_normal_and_clamped_domain() -> None:
     assert clamped_c is True
     assert d_3d_c < delta_h
     assert d_xy_c == 0.0
+
+
+def test_friis_two_way_backscatter_decays_40_db_per_decade() -> None:
+    p_1m = gtp.compute_friis_two_way_backscatter_dbm(1.0, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=0.0, tau=1.0, pol_loss_one_way_db=3.0, cable_loss_one_way_db=0.0)
+    p_10m = gtp.compute_friis_two_way_backscatter_dbm(10.0, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=0.0, tau=1.0, pol_loss_one_way_db=3.0, cable_loss_one_way_db=0.0)
+    assert (p_1m - p_10m) == pytest.approx(40.0, abs=1e-9)
+    # Halving tau reduces received backscatter power by 3.0103 dB
+    p_half_tau = gtp.compute_friis_two_way_backscatter_dbm(1.0, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=0.0, tau=0.5, pol_loss_one_way_db=3.0, cable_loss_one_way_db=0.0)
+    assert (p_1m - p_half_tau) == pytest.approx(10.0 * math.log10(2.0), abs=1e-9)

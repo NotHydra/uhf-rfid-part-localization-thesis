@@ -23,7 +23,7 @@ from ..config import (
     PORT_NAMES,
 )
 from ..io_utils import fmt_id
-from ..ldpl import fit_raw_pooled_ldpl, fit_tm20_point_ldpl
+from ..ldpl import compute_friis_two_way_backscatter_dbm, fit_raw_pooled_ldpl, fit_tm20_point_ldpl
 from ..signal_processing import truncated_mean
 from .common import id_comma_formatter
 
@@ -626,6 +626,168 @@ def plot_1d_full_calibration_curves(
     )
     fig.suptitle("Kurva Kalibrasi Penuh 3D-LDPL per Antena pada Kedua Jalur Kalibrasi", fontsize=11.6, fontweight="bold", y=0.990)
     fig.tight_layout(rect=[0, 0, 1, 0.855])
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=DPI)
+    plt.close(fig)
+
+
+def plot_1d_vs_friis_backscatter(
+    out_path: Path,
+    ant_data: dict[str, tuple[int, list[float], list[np.ndarray], float]],
+    selected_by_ant: dict[str, dict[str, dict]],
+) -> None:
+    """1x3 absolute physical Friis two-way backscatter (1/d^4) vs empirical BEST_RAW 3D-LDPL."""
+    fig, axes = plt.subplots(1, 3, figsize=(15.4, 5.65))
+    rng = np.random.default_rng(313)
+
+    # Per-port nominal round-trip coaxial attenuation (Ports 1 & 3: 5.00 m; Port 2: 3.00 m)
+    cable_one_way_nom = {1: 1.5, 2: 0.9, 3: 1.5}
+    x_friis = np.linspace(0.85, 3.88, 320)
+
+    for ax, ant in zip(axes, ("A1", "A2", "A3")):
+        port, d_xy_all, samples_all, delta_h = ant_data[ant]
+        d3d_all = [math.hypot(d, delta_h) for d in d_xy_all]
+        sel = selected_by_ant[ant]
+
+        idx_br = sel["BEST_COMB_K4"]["indices"]
+        d3d_br = [d3d_all[i] for i in idx_br]
+        fit_best_raw = fit_raw_pooled_ldpl(d3d_br, [samples_all[i] for i in idx_br])
+
+        all_x = np.concatenate(
+            [np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(d3d_all, samples_all)]
+        )
+        all_y = np.concatenate(samples_all)
+        ax.scatter(
+            all_x,
+            all_y,
+            s=9,
+            alpha=0.14,
+            color="#2563eb",
+            edgecolors="none",
+            rasterized=True,
+            label="Sampel RSSI Mentah",
+            zorder=2,
+        )
+
+        tm_pts = [truncated_mean(arr, 0.20) for arr in samples_all]
+        ax.scatter(
+            d3d_all,
+            tm_pts,
+            s=34,
+            facecolor="#ffffff",
+            edgecolor=C_NAVY,
+            linewidth=1.25,
+            marker="o",
+            label="Titik TM20 (α = 0,20)",
+            zorder=7,
+        )
+
+        # Empirical BEST_RAW curve (solid inside selected span, dotted outside)
+        x_lo = np.linspace(0.60, float(d3d_br[0]), 100)
+        x_hi = np.linspace(float(d3d_br[0]), float(d3d_br[-1]), 180)
+        ax.plot(x_hi, fit_best_raw["rssi0"] - 10.0 * fit_best_raw["n_exp"] * np.log10(x_hi), color=C_BEST, ls="-", lw=2.4, label="Kalibrasi Terbaik (RAW)", zorder=6)
+        ax.plot(x_lo, fit_best_raw["rssi0"] - 10.0 * fit_best_raw["n_exp"] * np.log10(x_lo), color=C_BEST, ls=":", lw=1.6, alpha=0.80, zorder=5)
+        if float(d3d_br[-1]) < 3.87:
+            x_rt = np.linspace(float(d3d_br[-1]), 3.88, 90)
+            ax.plot(x_rt, fit_best_raw["rssi0"] - 10.0 * fit_best_raw["n_exp"] * np.log10(x_rt), color=C_BEST, ls=":", lw=1.6, alpha=0.80, zorder=5)
+
+        # Theoretical Friis two-way backscatter curves (1/d^4, -40 dB/decade)
+        c_nom = cable_one_way_nom[port]
+        y_friis_ideal = compute_friis_two_way_backscatter_dbm(
+            x_friis, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=0.0, tau=1.0, pol_loss_one_way_db=3.0, cable_loss_one_way_db=0.0
+        )
+        y_friis_hi = compute_friis_two_way_backscatter_dbm(
+            x_friis, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=0.0, tau=0.25, pol_loss_one_way_db=3.0, cable_loss_one_way_db=c_nom - 0.3
+        )
+        y_friis_nom = compute_friis_two_way_backscatter_dbm(
+            x_friis, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=-3.0, tau=0.15, pol_loss_one_way_db=3.0, cable_loss_one_way_db=c_nom
+        )
+        y_friis_lo = compute_friis_two_way_backscatter_dbm(
+            x_friis, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=-6.0, tau=0.05, pol_loss_one_way_db=3.0, cable_loss_one_way_db=c_nom + 0.5
+        )
+
+        ax.plot(
+            x_friis,
+            y_friis_ideal,
+            color=C_G4,
+            ls="--",
+            lw=2.0,
+            label=r"Friis 2-Arah Ideal ($1/d^4$, $\tau = 1{,}0$)",
+            zorder=5,
+        )
+        ax.fill_between(
+            x_friis,
+            y_friis_lo,
+            y_friis_hi,
+            color=C_N2,
+            alpha=0.17,
+            label="Pita Sensitivitas Friis Tag Logam & Kabel",
+            zorder=3,
+        )
+        ax.plot(
+            x_friis,
+            y_friis_nom,
+            color=C_N2,
+            ls="-.",
+            lw=2.0,
+            label=r"Friis 2-Arah Nominal Tag Logam ($1/d^4$)",
+            zorder=5,
+        )
+
+        ax.axvline(1.0, color="#64748b", lw=0.9, ls=":", alpha=0.7, zorder=1)
+
+        n_emp = fmt_id(fit_best_raw["n_exp"], 3).replace(",", "{,}")
+        r0_emp = fmt_id(fit_best_raw["rssi0"], 2).replace(",", "{,}")
+        sig_emp = fmt_id(fit_best_raw["rmse_sample_db"], 2).replace(",", "{,}")
+        info_txt = (
+            rf"Empiris: $\mathrm{{RSSI}}_0 = {r0_emp}\ \mathrm{{dBm}}$, $n = {n_emp}$, $\sigma = {sig_emp}\ \mathrm{{dB}}$"
+            "\n"
+            r"Friis 2-Arah: kemiringan $-40{,}0$ dB/dekade ($\propto 1/d^4$)"
+        )
+        ax.text(
+            0.03,
+            0.032,
+            info_txt,
+            transform=ax.transAxes,
+            fontsize=6.55,
+            linespacing=1.40,
+            va="bottom",
+            ha="left",
+            color=C_NAVY,
+            bbox=dict(boxstyle="round,pad=0.42", facecolor="#f8fafc", edgecolor=C_BORDER, linewidth=0.95, alpha=0.96),
+            zorder=8,
+        )
+
+        ax.set_xlim(0.50, 3.88)
+        ax.xaxis.set_major_locator(MultipleLocator(0.5))
+        ax.xaxis.set_major_formatter(id_comma_formatter(1))
+        ax.set_ylim(-89.0, -24.0)
+        ax.yaxis.set_major_locator(MultipleLocator(10.0))
+        ax.yaxis.set_major_formatter(id_comma_formatter(0))
+        ax.set_title(f"{PORT_NAMES[port]}", fontsize=9.8, pad=6)
+        ax.set_xlabel(r"Jarak Miring 3D dari Antena, $d_{3\mathrm{D}}$ (m)")
+        ax.set_ylabel("RSSI (dBm)")
+
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.942),
+        ncol=3,
+        frameon=True,
+        facecolor="#f8fafc",
+        edgecolor=C_BORDER,
+        fontsize=7.6,
+        markerscale=1.05,
+    )
+    fig.suptitle(
+        r"Kurva Teoretis Friis Backscatter Dua Arah ($1/d^4$) terhadap Model Empiris 3D-LDPL",
+        fontsize=11.6,
+        fontweight="bold",
+        y=0.988,
+    )
+    fig.tight_layout(rect=[0, 0, 1, 0.845])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
     plt.close(fig)

@@ -106,6 +106,42 @@ def invert_3d_ldpl(
     return d_xy, d3d, clamped
 
 
+def compute_friis_two_way_backscatter_dbm(
+    d_3d_m: float | np.ndarray,
+    pt_dbm: float = 30.0,
+    gr_dbi: float = 5.0,
+    gt_dbi: float = 0.0,
+    freq_hz: float = 921.25e6,
+    tau: float = 1.0,
+    pol_loss_one_way_db: float = 3.0,
+    cable_loss_one_way_db: float = 0.0,
+) -> float | np.ndarray:
+    """Compute theoretical monostatic two-way UHF RFID Friis backscatter RSSI in dBm.
+
+    Follows Zhang et al. (2022, Sec. 4.1.1, Eqs. 5-6) combined with two-way
+    polarization coupling (Rubio & Bolduc, 2026, Sec. 2.1) and optional round-trip
+    coaxial feeder attenuation:
+        P_r = P_t * (G_R * G_T * lambda^2 / (4 * pi * d)^2)^2 * tau * rho_pol^2 / L_cable^2
+        RSSI_dBm = 10 * log10(P_r / 1 mW)
+    """
+    c_m_s = 299_792_458.0
+    wavelength_m = c_m_s / freq_hz
+    d_arr = np.asarray(d_3d_m, dtype=float)
+    fspl_two_way_db = 40.0 * np.log10(wavelength_m / (4.0 * math.pi * d_arr))
+    rssi_dbm = (
+        pt_dbm
+        + 2.0 * gr_dbi
+        + 2.0 * gt_dbi
+        + fspl_two_way_db
+        + 10.0 * math.log10(tau)
+        - 2.0 * pol_loss_one_way_db
+        - 2.0 * cable_loss_one_way_db
+    )
+    if np.ndim(d_3d_m) == 0:
+        return float(rssi_dbm)
+    return rssi_dbm
+
+
 def ldpl_eq_str(rssi0: float, n_exp: float, var: str = "d_3D") -> str:
     """Format a plain-text Indonesian LDPL equation string."""
     coef = 10.0 * n_exp

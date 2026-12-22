@@ -1,4 +1,4 @@
-"""Chart generation orchestrator for all 19 publication-grade thesis PNGs."""
+"""Chart generation orchestrator for all 20 publication-grade thesis PNGs."""
 
 from __future__ import annotations
 
@@ -19,13 +19,14 @@ from .ldpl_1d import (
     plot_1d_ldpl_single_antenna,
     plot_1d_raw_vs_tm20_comparison,
     plot_1d_vs_freespace,
+    plot_1d_vs_friis_backscatter,
     plot_combination_landscape,
 )
 from .timelines import plot_calibration_timeline, plot_grid2d_timeline
 
 
 def generate_all_charts(ctx: dict, charts_dir: Path | None = None) -> list[Path]:
-    """Generate all 19 publication-grade PNG charts under charts/{timelines,ldpl-1d,grid-2d-summary}."""
+    """Generate all 20 publication-grade PNG charts under charts/{timelines,ldpl-1d,grid-2d-summary}."""
     configure_mpl()
     root_dir = charts_dir if charts_dir is not None else CHARTS_DIR
     created: list[Path] = []
@@ -99,6 +100,10 @@ def generate_all_charts(ctx: dict, charts_dir: Path | None = None) -> list[Path]
     plot_1d_full_calibration_curves(p, ctx["ant_data"])
     created.append(p)
 
+    p = l_dir / "08_ldpl_3d_vs_friis_two_way_backscatter.png"
+    plot_1d_vs_friis_backscatter(p, ctx["ant_data"], ctx["selected_by_ant"])
+    created.append(p)
+
     # 3. Six 2D summary charts
     fk, fl = ctx["featured_key"], ctx["featured_label"]
     p = s_dir / "01_grid_2d_peta_vektor_ringkasan.png"
@@ -137,6 +142,7 @@ __all__ = [
     "plot_1d_ldpl_single_antenna",
     "plot_1d_raw_vs_tm20_comparison",
     "plot_1d_vs_freespace",
+    "plot_1d_vs_friis_backscatter",
     "plot_2d_error_per_point",
     "plot_2d_precision_per_point_best",
     "plot_2d_status_distribution_best",
