@@ -44,7 +44,7 @@ Seluruh konstanta geometri, bundel kalibrasi empiris, ambang residual $\chi^2$, 
 
 ## 3. Verifikasi Tampilan Sistem dan Re-Inferensi Data Lapangan Asli
 
-Untuk memverifikasi integrasi *end-to-end*, bundel kalibrasi `CALIB-PREMACHINING-V2-BEST-RAW-20261207` diaktifkan pada kontainer `traceability-inference-server` (`GET /health` -> `UP`), konfigurasi versi **`v2`** diterbitkan dengan pemeriksaan kesehatan server aktif pada `traceability-application-server`, kemudian seluruh observasi telemetri asli `rfid_raw_observations` (`TAG #05` sepanjang rangkaian `U07 → U08 → U09 → U06 → U03 → U02 → U01 → U04 → U05` tanggal `7 Desember 2026`, `TAG #10` tanggal `7 Desember 2026`, dan `TAG #09` tanggal `2 Desember 2026`) diproses melalui `InferContinuousCoordinatesAction` ke endpoint `POST /api/v1/spatial/infer-coordinate`.
+Untuk memverifikasi integrasi *end-to-end*, bundel kalibrasi `CALIB-PREMACHINING-V2-BEST-RAW-20261207` diaktifkan pada kontainer `traceability-inference-server` (`GET /health` -> `UP`), konfigurasi versi **`v2`** diaktifkan dengan pemeriksaan kesehatan server aktif pada `traceability-application-server`, kemudian seluruh observasi telemetri asli `rfid_raw_observations` (`TAG #05` sepanjang rangkaian `U07 → U08 → U09 → U06 → U03 → U02 → U01 → U04 → U05` tanggal `7 Desember 2026`, `TAG #10` tanggal `7 Desember 2026`, dan `TAG #09` tanggal `2 Desember 2026`) diproses melalui `InferContinuousCoordinatesAction` ke endpoint `POST /api/v1/spatial/infer-coordinate`.
 
 ### 3.1 Re-Inferensi Sekuensial Data Uji `U01–U09` (`TAG #05`, `7 Desember 2026`)
 

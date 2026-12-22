@@ -37,12 +37,12 @@ ALGORITMA AgregasiTruncatedMean(epc, daftar_observasi)
     JIKA q >= 5 MAKA
       k_pangkas <- FLOOR(0.20 * q)
       sampel_inti <- IRISAN(sampel, k_pangkas, q - k_pangkas)
-      rataan <- RATA_RATA(sampel_inti)
+      rata_rata <- RATA_RATA(sampel_inti)
     SELAIN ITU
-      rataan <- RATA_RATA(sampel)
+      rata_rata <- RATA_RATA(sampel)
     AKHIR JIKA
 
-    TAMBAHKAN BULATKAN(rataan, 2) KE rssi_tersaring
+    TAMBAHKAN BULATKAN(rata_rata, 2) KE rssi_tersaring
   AKHIR UNTUK
 
   KEMBALIKAN (rssi_tersaring, jumlah_baca, waktu_terbaru)

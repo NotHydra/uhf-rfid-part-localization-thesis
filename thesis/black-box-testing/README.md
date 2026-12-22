@@ -23,7 +23,7 @@ Eksekusi tanggal **23 Desember 2026 (`04:54:55–04:55:28 WITA`)** mencatat **23
 | :---: | :---: | :--- | :--- | :---: |
 | **`BB-01`** | `FR-01` | Akuisisi & Penyimpanan Imutabel Observasi 3 Antena URA4 | `30` baris tersimpan di `rfid_raw_observations` untuk *Port* `[1, 2, 3]` | **`PASS`** |
 | **`BB-02`** | `FR-02` | Agregasi *Sliding Window* & Penyaringan `TM20` ($N \ge 5$) | `TM20 = [-76,5; -76,5; -76,5] dBm` (`n=[10, 10, 10]`, 4 lonjakan terbuang) | **`PASS`** |
-| **`BB-03`** | `FR-02` | Mekanisme *Fallback* Rataan Langsung ($N < 5$) | *Fallback* `[-76,0; -76,0; -76,0] dBm` (`n=[3, 3, 3]`) | **`PASS`** |
+| **`BB-03`** | `FR-02` | Mekanisme *Fallback* Rata-rata Langsung ($N < 5$) | *Fallback* `[-76,0; -76,0; -76,0] dBm` (`n=[3, 3, 3]`) | **`PASS`** |
 | **`BB-04`** | `FR-03` | Inferensi Jarak `3D-LDPL` & Trilaterasi `LLS_2D` via HTTP REST | `HTTP 200 SUCCESS`: `(2,114; 4,066) m`, $\sqrt{f} = 0{,}255\text{ m}$, DB `CURRENT` | **`PASS`** |
 | **`BB-05`** | `FR-04` | Penolakan Antena $< 3$ (`INSUFFICIENT_OBSERVATIONS`) | `is_valid=False`, `FAILED`, `INSUFFICIENT_OBSERVATIONS`, `coord=(None, None)` | **`PASS`** |
 | **`BB-06`** | `FR-04` | Penolakan Residual Geometris $> 2{,}26\text{ m}$ | `EXCEEDED_RESIDUAL_TOLERANCE` ($\sqrt{f} = 2{,}444\text{ m}$); DB `STALE` pada `(2,114; 4,066) m` | **`PASS`** |

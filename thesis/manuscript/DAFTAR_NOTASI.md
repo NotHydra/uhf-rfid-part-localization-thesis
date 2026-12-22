@@ -34,7 +34,7 @@
 | $k$ | Jumlah titik kalibrasi per antena pada regresi *ordinary least squares* satu dimensi | - |
 | $L$ | Panjang sisi siku-siku segitiga sama kaki penempatan tiga antena acuan ($3{,}00\text{ m}$) | $\text{m}$ |
 | $\text{MAE}$ | Rata-rata galat posisi absolut (*Mean Absolute Error*) | $\text{m}$ |
-| $M_{\min}$ | Jumlah sampel minimum per antena sebelum *fallback* rataan langsung pada *truncated mean* ($5$) | - |
+| $M_{\min}$ | Jumlah sampel minimum per antena sebelum *fallback* rata-rata langsung pada *truncated mean* ($5$) | - |
 | $m$ | Jumlah pengulangan estimasi pada titik acuan tetap | - |
 | $n$ | Eksponen pelemahan sinyal | - |
 | $n_i$ | Eksponen pelemahan sinyal empiris terkalibrasi pada antena ke-$i$ | - |
@@ -49,7 +49,7 @@
 | $P_{r,\mathrm{Friis}}(\varepsilon_{\mathrm{eff}})$ | Daya *backscatter* teoretis Friis dua arah yang diterima *reader* pada Persamaan (2.3) | $\text{mW}$ |
 | $P_t$ | Daya pancar sinyal radio dari antena *reader* atau daya acuan LDPL | $\text{dBm}$ / $\text{mW}$ |
 | $q$ | Jumlah pembacaan observasi RSSI dalam satu *time window* | - |
-| $q_{\min}$ | Ambang jumlah sampel observasi minimum per antena sebelum *fallback* rataan langsung ($q_{\min} = M_{\min} = 5$) | - |
+| $q_{\min}$ | Ambang jumlah sampel observasi minimum per antena sebelum *fallback* rata-rata langsung ($q_{\min} = M_{\min} = 5$) | - |
 | $Q$ | Parameter bilangan bulat pengatur ukuran *frame* slot pada algoritma Q Gen2 | - |
 | $\text{RMSE}$ | Akar rata-rata kuadrat galat posisi (*Root Mean Square Error*) | $\text{m}$ |
 | $R^2_{\text{smp}}$ | Koefisien determinasi regresi pada tingkat sampel | - |

@@ -30,7 +30,7 @@ Chapter 2 (`2.2.3`, `2.5.2`–`2.5.4`, `2.6.2`) maintains **12 numbered display 
 2. **Equation (2.2) — Alpha-Trimmed Mean (*Truncated Mean Filtering*)** in `2.5.2`:
    $$f(q; \alpha) = \frac{1}{q - 2\lceil \alpha q \rceil} \sum_{i=\lceil \alpha q \rceil + 1}^{q - \lceil \alpha q \rceil} \mathrm{RSSI}_i \tag{2.2}$$
    - Symmetric tail-trim proportion $\alpha = 0{,}20$ over $q$ ascending-sorted observations with ceiling rounding $\lceil \alpha q \rceil$ as published (attributed to **Iannizzotto dkk., 2022, p. 10**).
-   - The implemented system adopts $M_{\min} = 5$, applies floor trimming $\lfloor \alpha q \rfloor$ so that $q = 5$ retains $5 - 2\lfloor 0{,}20 \cdot 5 \rfloor = 3$ core samples, and falls back to the direct arithmetic mean (*rataan langsung*) for $1 \le q < 5$. The prose following `(2.2)` states this implementation adaptation explicitly while keeping the literature equation verbatim.
+   - The implemented system adopts $M_{\min} = 5$, applies floor trimming $\lfloor \alpha q \rfloor$ so that $q = 5$ retains $5 - 2\lfloor 0{,}20 \cdot 5 \rfloor = 3$ core samples, and falls back to the direct arithmetic mean (*rata-rata langsung*) for $1 \le q < 5$. The prose following `(2.2)` states this implementation adaptation explicitly while keeping the literature equation verbatim.
    - Time-windowed RSSI segmentation at $\Delta t = 2\text{--}3\text{ s}$ is attributed to **Tong dkk., 2018** in the same subchapter and carries no separate equation number.
 
 3. **Equation (2.3) — Friis Two-Way UHF RFID Backscatter Propagation ($1/d^4$)** in `2.5.3`:
