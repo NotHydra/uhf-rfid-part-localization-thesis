@@ -32,7 +32,6 @@
 
 - Keep bidirectional links synchronized with the curated synthesis and preceding milestone records in `../../../kra-traceability-workspace/information/` (`2026-10-07-00-00-00-extracted-conversation-93-summary.md`, `2026-12-09-17-00-00-supervision-notes-adi-mahmud-jaya-marindra.md`, and `2026-12-15-00-00-00-extracted-conversation-113-summary.md`) whenever follow-up post-defense revision records are added.
 - If examiners deliver companion written revision notes after the defense, triangulate them against `DIR-001`–`DIR-009` in a new dated addendum or revision pass rather than overwriting historical Q&A provenance.
-- Track post-defense SIDATA FSTI grade/ACC approvals, final TA submission (`FormTA-07`), Yudisium, SKL, and Wisuda milestones in [`../../graduation/POST_DEFENSE_CHECKLIST.md`](../../graduation/POST_DEFENSE_CHECKLIST.md) (governed by [`../../graduation/AGENTS.md`](../../graduation/AGENTS.md)).
 
 ## Verification
 

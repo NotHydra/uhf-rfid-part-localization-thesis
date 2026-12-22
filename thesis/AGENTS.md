@@ -86,7 +86,6 @@
 - Edit the modular subchapter and sub-subchapter files inside `thesis/manuscript/` (`1.1_...` through `5.2_...`, including `X.Y.Z_*.md`, plus future Lampiran files) directly and keep all index files (`BAB_1.md`–`BAB_5.md`, `DAFTAR_*.md`) synchronized.
 - Keep advisor/examiner email drafts in `thesis/correspondence/` aligned with the current manuscript structure and partner nomenclature (`PT Komatsu Remanufacturing Asia`).
 - Store active embedded figures in `thesis/assets/images/`, editable `.drawio` diagrams in `thesis/assets/diagrams/`, and legacy/unreferenced image drafts in `thesis/assets/images/archive/`.
-- Track post-defense administrative closeout (SIDATA FSTI ACC revisions, Turnitin, scientific article, `FormTA-07`, FSTI Yudisium, SKL, and Wisuda ke-22) under [`../graduation/AGENTS.md`](../graduation/AGENTS.md) (`../graduation/POST_DEFENSE_CHECKLIST.md`) rather than mixing operational graduation trackers into `thesis/manuscript/`.
 
 ## Verification
 

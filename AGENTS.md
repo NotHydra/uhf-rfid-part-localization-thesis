@@ -29,7 +29,7 @@
   - [`.agents/rules/manuscript-math-and-citations.md`](.agents/rules/manuscript-math-and-citations.md) — LaTeX formulations, Equations `(2.1)`–`(2.10)`, Indonesian decimal commas, ITK Harvard citations, and Gold Open Access literature rules
   - [`.agents/rules/manuscript-visuals-and-tables.md`](.agents/rules/manuscript-visuals-and-tables.md) — `Gambar`/`Tabel` numbering, Mermaid diagrams, locked Pre-Machining spatial coordinates ($13{,}00\text{ m} \times 7{,}00\text{ m}$), and $L = 3{,}40\text{ m}$ antenna triangle geometry
   - [`.agents/rules/thesis-field-evidence-scope.md`](.agents/rules/thesis-field-evidence-scope.md) — strict boundary restricting all TA empirical field data, calculations, charts, UI screenshots, and reports sourced from `field-documentation/` exclusively to `field-documentation/thesis/`
-- Direct child `AGENTS.md` files own the six domain subtrees listed in the Child DOX Index (`thesis/`, `graduation/`, `guide/`, `reference/`, `field-documentation/`, `.agents/`)
+- Direct child `AGENTS.md` files own the five domain subtrees listed in the Child DOX Index (`thesis/`, `guide/`, `reference/`, `field-documentation/`, `.agents/`)
 
 ## Read Before Editing
 
@@ -146,7 +146,6 @@ Agents must never violate the following core guardrails:
 
 - [`.agents/AGENTS.md`](.agents/AGENTS.md) — local manuscript rules (`.agents/rules/*.md`), skill discovery manifest (`.agents/skills.json`), and operational skills (`manuscript-drafting-ops`, `citation-ops`)
 - [`field-documentation/AGENTS.md`](field-documentation/AGENTS.md) — empirical UHF RFID field testing evidence, physical antenna calibration records, raw telemetry datasets, analytical charts, measurement SOPs, site photography, and quarantined office bench diagnostics for the Pre-Machining Area
-- [`graduation/AGENTS.md`](graduation/AGENTS.md) — post-defense TA closeout, SIDATA FSTI revision/approval status, mandatory scientific article checklist, FSTI Yudisium 8-document tracker, SKL workflow, and Wisuda ke-22 milestones
 - [`guide/AGENTS.md`](guide/AGENTS.md) — official ITK Tugas Akhir writing guidelines and project report structure templates
 - [`thesis/AGENTS.md`](thesis/AGENTS.md) — modular Tugas Akhir manuscript (`thesis/manuscript/`, Proposal Bab I–III & Final Report Bab IV–V/Lampiran), functional black-box verification evidence (`thesis/black-box-testing/`), visual assets, presentations, submission snapshots, explainer media, and advisor/examiner correspondence
 - [`reference/AGENTS.md`](reference/AGENTS.md) — verified Gold Open Access literature (`reference/citation/`), technical calculation guides (`reference/guides/`), and quarantined student archives
