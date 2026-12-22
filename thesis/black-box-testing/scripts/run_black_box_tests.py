@@ -626,6 +626,15 @@ def main() -> int:
         # ------------------------------------------------------------------
         # BB-10 & BB-11 (FR-07): Live Web UI Playwright verification & screenshots
         # ------------------------------------------------------------------
+        # Ensure active configuration head points to v2 (CAL_VERSION) inside the
+        # non-destructive test transaction before launching Playwright UI checks.
+        psql_query(
+            f"UPDATE localization_configuration_head SET active_version_id = "
+            f"(SELECT id FROM localization_configuration_versions WHERE active_model_version = '{CAL_VERSION}' ORDER BY version ASC LIMIT 1) "
+            f"WHERE id = 1;"
+        )
+        pre_cfg_ver_count = int(psql_query("SELECT count(*) FROM localization_configuration_versions;"))
+
         ui_out = run_cmd([
             "node",
             str(UI_SCRIPT),
@@ -633,6 +642,7 @@ def main() -> int:
             str(RESULTS_DIR / "ui_checks.json"),
             TEST_EPC_PRIMARY,
         ])
+        post_cfg_ver_count = int(psql_query("SELECT count(*) FROM localization_configuration_versions;"))
         ui_json = json.loads((RESULTS_DIR / "ui_checks.json").read_text(encoding="utf-8"))
 
         bb10 = ui_json["bb10"]
@@ -653,18 +663,25 @@ def main() -> int:
         ))
 
         bb11 = ui_json["bb11"]
+        cfg_version_unchanged = (post_cfg_ver_count == pre_cfg_ver_count)
+        bb11["config_version_count_unchanged"] = cfg_version_unchanged
         bb11_ok = (
             bb11["has_online_badge"]
             and bb11["has_calibration_version"]
             and bb11["has_ldpl_lls"]
             and bb11["has_interval_2500"]
+            and bb11["unknown_cal_error_visible"]
+            and bb11["collinear_error_visible"]
+            and bb11["oob_antenna_error_visible"]
+            and bb11["stayed_on_create_form"]
+            and cfg_version_unchanged
         )
         cases.append(make_result(
             "BB-11", "FR-07",
-            "Antarmuka Manajemen Konfigurasi Model Spasial (Versi 2)",
-            "Navigasi headless Chromium ke /pre-machining/configuration",
-            f"Halaman konfigurasi menampilkan status ONLINE, metode LDPL_LLS, interval 2500 ms, dan {CAL_VERSION}",
-            f"ONLINE={bb11['has_online_badge']}, LDPL_LLS={bb11['has_ldpl_lls']}, interval_2500={bb11['has_interval_2500']}, bundle={bb11['has_calibration_version']}",
+            "Antarmuka Manajemen Konfigurasi Model Spasial (Versi 2) dan Notifikasi Validasi",
+            "Navigasi headless Chromium ke /pre-machining/configuration serta uji penolakan form /create (versi kalibrasi asing UNKNOWN-VERSION-X, 3 antena kolinear, & koordinat antena di luar batas)",
+            f"Halaman konfigurasi menampilkan ONLINE, LDPL_LLS, interval 2500 ms, {CAL_VERSION}; form menolak ketiga masukan tidak valid dengan notifikasi error UI tanpa menerbitkan versi baru",
+            f"ONLINE={bb11['has_online_badge']}, LDPL_LLS={bb11['has_ldpl_lls']}, interval_2500={bb11['has_interval_2500']}, bundle={bb11['has_calibration_version']}, err_kalibrasi_asing={bb11['unknown_cal_error_visible']}, err_kolinear={bb11['collinear_error_visible']}, err_antena_oob={bb11['oob_antenna_error_visible']}, versi_tidak_bertambah={cfg_version_unchanged}",
             bb11_ok, bb11,
         ))
 
@@ -689,6 +706,7 @@ def main() -> int:
                 "actual_summary",
                 "status",
             ],
+            lineterminator="\n",
         )
         writer.writeheader()
         for row in cases:

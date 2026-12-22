@@ -6,7 +6,7 @@ Dokumen ini merangkum pelaksanaan dan hasil verifikasi fungsional *black box tes
 
 ## 1. Lingkungan Eksekusi Terintegrasi & Ketentuan Uji
 
-Seluruh skenario dieksekusi langsung secara *non-destructive* melalui [`scripts/run_black_box_tests.py`](scripts/run_black_box_tests.py) terhadap tumpukan layanan aktif (`Docker Compose traceability-workspace`) dengan pencadangan dan pemulihan otomatis PostgreSQL (`pre_blackbox_traceability.dump`) sehingga kondisi basis data kembali identik sebelum dan sesudah pengujian (`469.070` baris awal = `469.070` baris akhir):
+Seluruh skenario dieksekusi langsung secara *non-destructive* melalui [`scripts/run_black_box_tests.py`](scripts/run_black_box_tests.py) terhadap tumpukan layanan aktif (`Docker Compose traceability-workspace`) dengan pencadangan dan pemulihan otomatis PostgreSQL (`pre_blackbox_traceability.dump`) sehingga kondisi basis data kembali identik sebelum dan sesudah pengujian (`469.077` baris awal = `469.077` baris akhir):
 
 - ***Application Server* (Laravel 13 + Inertia Vue)**: `http://127.0.0.1:8000` (`traceability-workspace-app-1`)
 - ***Spatial Inference Server* (Python FastAPI + NumPy)**: `http://127.0.0.1:8001` (`traceability-workspace-inference-server-1`), bundel aktif **`CALIB-PREMACHINING-V2-BEST-RAW-20261207`** (`LDPL_LLS`, $\epsilon_{\max} = 2{,}26\text{ m}$)
@@ -17,7 +17,7 @@ Seluruh skenario dieksekusi langsung secara *non-destructive* melalui [`scripts/
 
 ## 2. Matriks Skenario & Hasil Pengujian *Black Box* (`BB-01`–`BB-11`)
 
-Eksekusi tanggal **11 Desember 2026 (`14:13:48–14:13:59 WITA`)** mencatat **11 dari 11 skenario lulus (`PASS`, tingkat kelulusan `100,0%`)** sebagaimana terekam pada [`results/black_box_test_results.csv`](results/black_box_test_results.csv) dan [`results/black_box_execution_log.json`](results/black_box_execution_log.json).
+Eksekusi tanggal **19 Desember 2026 (`13:29:00–13:29:25 WITA`)** mencatat **11 dari 11 skenario lulus (`PASS`, tingkat kelulusan `100,0%`)** sebagaimana terekam pada [`results/black_box_test_results.csv`](results/black_box_test_results.csv) dan [`results/black_box_execution_log.json`](results/black_box_execution_log.json).
 
 | ID Uji | Kode `FR` | Skenario Pengujian | Masukan Uji Utama | Keluaran yang Diharapkan | Keluaran Aktual Sistem | Status |
 | :---: | :---: | :--- | :--- | :--- | :--- | :---: |
@@ -31,19 +31,21 @@ Eksekusi tanggal **11 Desember 2026 (`14:13:48–14:13:59 WITA`)** mencatat **11
 | **`BB-08`** | `FR-05` | Siklus Status `TERKINI`, `TERTAHAN`, & *Fail-Closed* `BELUM_TERAMATI` | (a) *Tag* baru `BB000002` gagal gerbang (`<5` bacaan *Port* 3); (b) pemulihan `BB000001`; (c) *tag* melewati *timeout* | (a) *Tag* baru `NULL` (`BELUM_TERAMATI`, tanpa koordinat `(0,0)`); (b) pulih `CURRENT`; (c) kedaluwarsa `STALE` | `tag_baru_null=True`, `pemulihan=CURRENT`, `lewat_timeout=STALE` | **`PASS`** |
 | **`BB-09`** | `FR-06` | Pencatatan Riwayat Jejak Spasial & Provenansi Kalibrasi | Inspeksi `rfid_coordinates_history` untuk `E280689400004035BB000001` | Riwayat kronologis merekam `CURRENT`, `FAILED`, `OUT_OF_BOUNDS` beserta `CALIB-PREMACHINING-V2-BEST-RAW-20261207` | `4` entri riwayat (`['CURRENT', 'FAILED', 'OUT_OF_BOUNDS', 'CURRENT']`), versi kalibrasi cocok 100% | **`PASS`** |
 | **`BB-10`** | `FR-07` | Visualisasi Peta 2D, Pencarian/Filter Status, & Panel *Drawer* | Navigasi Playwright ke `/pre-machining/monitoring`, filter `BB000001`, buka panel *drawer* | Peta 2D & bilah sisi menampilkan pin terfilter; *drawer* memuat koordinat, RSSI antena, kalibrasi, & riwayat | Filter `BB000001`, lencana `Terbaca Aktif`/`Posisi Ditahan`, *drawer*, kalibrasi, & riwayat tampil valid | **`PASS`** |
-| **`BB-11`** | `FR-07` | Antarmuka Manajemen Konfigurasi Model Spasial (`v2`) | Navigasi Playwright ke `/pre-machining/configuration` | Menampilkan status server `ONLINE`, `LDPL_LLS`, interval `2500 ms`, dan `CALIB-PREMACHINING-V2-BEST-RAW-20261207` | `ONLINE=True`, `LDPL_LLS=True`, `interval_2500=True`, `bundle=True` | **`PASS`** |
+| **`BB-11`** | `FR-07` | Antarmuka Manajemen Konfigurasi Model Spasial (`v2`) & Notifikasi Validasi | Navigasi Playwright ke `/pre-machining/configuration` serta uji penolakan formulir `/create` (versi kalibrasi asing `UNKNOWN-VERSION-X`, 3 antena kolinear, & koordinat antena di luar batas) | Menampilkan status `ONLINE`, `LDPL_LLS`, interval `2500 ms`, `CALIB-PREMACHINING-V2-BEST-RAW-20261207`; formulir menolak seluruh masukan tidak valid dengan notifikasi *error* UI tanpa menerbitkan versi baru | `ONLINE=True`, `LDPL_LLS=True`, `interval_2500=True`, `bundle=True`, ketiga notifikasi *error* UI tampil valid, jumlah versi tetap | **`PASS`** |
 
 ---
 
 ## 3. Bukti *Screenshot* Verifikasi Antarmuka Web (`BB-10` & `BB-11`)
 
-Tiga tangkapan layar berikut memverifikasi fungsi visualisasi pemantauan peta 2D terfilter, rincian telemetri serta riwayat pada panel *drawer*, dan konfigurasi model spasial aktif versi `v2` secara langsung pada peramban *headless Chromium*:
+Empat tangkapan layar berikut memverifikasi fungsi visualisasi pemantauan peta 2D terfilter, rincian telemetri serta riwayat pada panel *drawer*, tampilan konfigurasi model spasial aktif versi `v2`, serta notifikasi galat validasi formulir saat versi kalibrasi tidak tersedia di server inferensi secara langsung pada peramban *headless Chromium*:
 
 ![Verifikasi Peta 2D dan Filter Pencarian Tag Uji BB000001](screenshots/bb10a_monitoring_peta_terkini_filter.png)
 
 ![Verifikasi Panel Drawer Detail Part dan Riwayat Koordinat BB000001](screenshots/bb10b_monitoring_drawer_riwayat.png)
 
 ![Verifikasi Halaman Konfigurasi Model Spasial v2](screenshots/bb11_konfigurasi_model_v2.png)
+
+![Verifikasi Notifikasi Error Validasi Form Konfigurasi Versi Kalibrasi Asing](screenshots/bb11b_konfigurasi_validasi_error.png)
 
 ---
 

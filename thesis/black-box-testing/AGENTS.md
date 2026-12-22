@@ -9,7 +9,7 @@
 - `README.md`: academic Indonesian functional black-box test plan, scenario-to-requirement (`FR-01`–`FR-07`) traceability matrix, execution results (`100%` pass target), and embedded UI screenshots
 - `scripts/run_black_box_tests.py`: reproducible Python black-box verification runner targeting the live stack (`http://localhost:8000` Laravel 13, `http://localhost:8001` Python FastAPI, PostgreSQL 18, and headless Chromium/Playwright) with non-destructive database state restoration
 - `results/`: machine-readable test outputs (`black_box_test_results.csv`, `black_box_execution_log.json`)
-- `screenshots/`: Playwright UI captures verifying Web Monitoring 2D Map filtering, `CoordinatePartDrawer` telemetry & history inspection, `TERTAHAN` fallback rendering, and `Configuration v2` management
+- `screenshots/`: Playwright UI captures verifying Web Monitoring 2D Map filtering, `CoordinatePartDrawer` telemetry & history inspection, `TERTAHAN` fallback rendering, `Configuration v2` management, and live `/pre-machining/configuration/create` form validation error notifications (`bb11b_konfigurasi_validasi_error.png`)
 
 ## Local Contracts
 

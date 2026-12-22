@@ -59,6 +59,62 @@ try {
     await page.screenshot({ path: cfgPath, fullPage: true });
     chmodSync(cfgPath, 0o644);
 
+    // BB-11 (DIR-004): Live UI validation error notifications on /pre-machining/configuration/create
+    await page.goto(`${baseUrl}/pre-machining/configuration/create`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('input#active_model_version', { timeout: 10000 });
+
+    // 11a: Unavailable / unregistered calibration JSON version
+    await page.fill('input#active_model_version', 'UNKNOWN-VERSION-X');
+    await page.click('button[type="submit"]');
+    await page.waitForSelector('p.text-destructive', { timeout: 10000 });
+    await page.waitForTimeout(400);
+    const unknownCalErrorText = (await page.locator('p.text-destructive').first().innerText()).trim();
+    const cfgErrPath = `${outDir}/bb11b_konfigurasi_validasi_error.png`;
+    await page.setViewportSize({ width: 1600, height: 1180 });
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: cfgErrPath, fullPage: true });
+    chmodSync(cfgErrPath, 0o644);
+
+    // 11b: Collinear antenna coordinates -> InvalidAntennaGeometryException notification
+    await page.goto(`${baseUrl}/pre-machining/configuration/create`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('input#active_model_version', { timeout: 10000 });
+    const antRows = page.locator('[data-guided-tour="location-config-form-fields"] .grid.grid-cols-2');
+    for (let i = 0; i < 3; i++) {
+        const inputs = antRows.nth(i).locator('input');
+        const val = String(i + 1);
+        await inputs.nth(1).fill(val); // x_m
+        await inputs.nth(2).fill(val); // y_m
+    }
+    await page.click('button[type="submit"]');
+    await page.waitForSelector('p.text-destructive', { timeout: 10000 });
+    await page.waitForTimeout(350);
+    const collinearErrorText = (await page.locator('p.text-destructive').first().innerText()).trim();
+
+    // 11c: Out-of-bounds antenna coordinate (x_m = 15.0 > 13.0 m)
+    await page.goto(`${baseUrl}/pre-machining/configuration/create`, { waitUntil: 'networkidle' });
+    await page.waitForSelector('input#active_model_version', { timeout: 10000 });
+    const firstAntInputs = page.locator('[data-guided-tour="location-config-form-fields"] .grid.grid-cols-2').first().locator('input');
+    await firstAntInputs.nth(1).fill('15');
+    await page.click('button[type="submit"]');
+    await page.waitForSelector('p.text-destructive', { timeout: 10000 });
+    await page.waitForTimeout(350);
+    const oobAntennaErrorText = (await page.locator('p.text-destructive').first().innerText()).trim();
+
+    // Confirm we remained blocked on /create (never redirected to publish)
+    const stayedOnCreateUrl = page.url().includes('/pre-machining/configuration/create');
+
+    uiSummary.bb11 = {
+        ...uiSummary.bb11,
+        unknown_cal_error_visible: unknownCalErrorText.length > 0,
+        unknown_cal_error_text: unknownCalErrorText,
+        collinear_error_visible: collinearErrorText.length > 0,
+        collinear_error_text: collinearErrorText,
+        oob_antenna_error_visible: oobAntennaErrorText.length > 0,
+        oob_antenna_error_text: oobAntennaErrorText,
+        stayed_on_create_form: stayedOnCreateUrl,
+        validation_error_screenshot: cfgErrPath,
+    };
+
     // BB-10A: Monitoring 2D map & search/filter verification
     await page.goto(`${baseUrl}/pre-machining/monitoring`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(700);
