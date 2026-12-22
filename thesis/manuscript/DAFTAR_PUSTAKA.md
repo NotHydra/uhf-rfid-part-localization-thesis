@@ -48,7 +48,7 @@ Pereira, J.S., 2025. Long-Range RFID Indoor Positioning System for an Autonomous
 
 PT Komatsu Remanufacturing Asia, 2026. *Home: PT Komatsu Remanufacturing Asia Balikpapan Facility*. Balikpapan: PT Komatsu Remanufacturing Asia. https://kra.co.id/.
 
-Retscher, G., 2020. Fundamental Concepts and Evolution of Wi-Fi User Localization: An Overview Based on Different Case Studies. *Sensors*, 20(18), 5121. https://doi.org/10.3390/s20185121.
+Retscher, G., 2020. Fundamental Concepts and Evolution of Wi-Fi User Localization: An Overview Based on Different Case Studies. *Sensors*, 20(18), 5121, pp.1–36. https://doi.org/10.3390/s20185121.
 
 Rubio, J.C. dan Bolduc, M., 2026. Flexible Printed RFID Tag Antennas for Scalable and Sustainable IoT: Design Physics, Manufacturing Technologies, and System-Level Validation. *Sensors*, 26(19), 6288, pp.1–40. https://doi.org/10.3390/s26196288.
 

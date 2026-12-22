@@ -25,7 +25,7 @@ Chapter 2 (`2.2.3`, `2.5.2`–`2.5.4`, `2.6.2`) maintains **12 numbered display 
 
 1. **Equation (2.1) — RF Power-to-dBm Logarithmic Conversion** in `2.2.3`:
    $$P_{\mathrm{dBm}} = 10 \log_{10}\!\left(\frac{P_{\mathrm{mW}}}{1\text{ mW}}\right) \tag{2.1}$$
-   - Converts received linear RF power $P_{\mathrm{mW}}$ (in $\text{mW}$) into logarithmic $\text{dBm}$ referenced to $1\text{ mW}$ (attributed to **Retscher, 2020, Sec. 2.1**), explaining why passive UHF RFID backscatter powers below $1\text{ mW}$ produce negative $\text{dBm}$ values that grow more negative with distance.
+   - Converts linear RF power $P_{\mathrm{mW}}$ (in $\text{mW}$) into logarithmic $\text{dBm}$ referenced to $1\text{ mW}$ (attributed to **Retscher, 2020, Sec. 2.1, p. 4**), explaining why passive UHF RFID backscatter powers below $1\text{ mW}$ produce negative $\text{dBm}$ values that grow more negative with distance.
 
 2. **Equation (2.2) — Alpha-Trimmed Mean (*Truncated Mean Filtering*)** in `2.5.2`:
    $$f(q; \alpha) = \frac{1}{q - 2\lceil \alpha q \rceil} \sum_{i=\lceil \alpha q \rceil + 1}^{q - \lceil \alpha q \rceil} \mathrm{RSSI}_i \tag{2.2}$$
@@ -35,7 +35,7 @@ Chapter 2 (`2.2.3`, `2.5.2`–`2.5.4`, `2.6.2`) maintains **12 numbered display 
 
 3. **Equation (2.3) — Friis Two-Way UHF RFID Backscatter Propagation ($1/d^4$)** in `2.5.3`:
    $$P_{r,\mathrm{Friis}}(\varepsilon_{\mathrm{eff}}) = P_t \left(\frac{G_R \, G_T(\varepsilon_{\mathrm{eff}}) \, \lambda^2}{(4\pi d)^2}\right)^2 \cdot \tau(\varepsilon_{\mathrm{eff}}) \tag{2.3}$$
-   - Theoretical two-way monostatic backscatter power decaying inversely with $d^4$ (`-40 dB/decade` after dBm conversion via `(2.1)`), attributed to **Zhang dkk., 2022, Sec. 4.1.1, p. 6** (with round-trip RHCP-linear polarization coupling $\rho_{\mathrm{pol}}$ per **Rubio dan Bolduc, 2026, Sec. 2.1** and one-way $1/d^2$ contrast per **Retscher, 2020, Sec. 2.2.1**).
+   - Theoretical two-way monostatic backscatter power decaying inversely with $d^4$ (`-40 dB/decade` after dBm conversion via `(2.1)`), attributed to **Zhang dkk., 2022, Sec. 4.1.1, p. 6** (with round-trip RHCP-linear polarization coupling $\rho_{\mathrm{pol}}$ per **Rubio dan Bolduc, 2026, Sec. 2.1** and one-way $1/d^2$ contrast per **Retscher, 2020, Sec. 2.2.1, p. 5**).
 
 4. **Equation (2.4) — Forward Log-Distance Path Loss (LDPL) Propagation Model** in `2.5.3`:
    $$P_r = P_t - 10n \log_{10}\left(\frac{d}{d_0}\right) + X_\sigma \tag{2.4}$$

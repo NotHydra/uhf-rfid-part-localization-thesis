@@ -44,7 +44,7 @@
 | $\bar{p}$ | Nilai rata-rata koordinat posisi dari seluruh pengulangan pengamatan | $\text{m}$ |
 | $\hat{\mathbf{p}}$ | Vektor estimasi posisi koordinat dua dimensi $[\hat{x}, \hat{y}]^T$ | $\text{m}$ |
 | $P_{\mathrm{dBm}}$ | Tingkat daya sinyal pada skala logaritmik desibel-miliwatt pada Persamaan (2.1) | $\text{dBm}$ |
-| $P_{\mathrm{mW}}$ | Daya sinyal terima linier dalam satuan miliwatt terhadap acuan $1\text{ mW}$ pada Persamaan (2.1) | $\text{mW}$ |
+| $P_{\mathrm{mW}}$ | Daya sinyal radio linier dalam satuan miliwatt terhadap acuan $1\text{ mW}$ pada Persamaan (2.1) | $\text{mW}$ |
 | $P_r$ | Daya sinyal *backscatter* yang diterima antena *reader* pada Persamaan (2.4) dan (4.1)–(4.3) | $\text{dBm}$ |
 | $P_{r,\mathrm{Friis}}(\varepsilon_{\mathrm{eff}})$ | Daya *backscatter* teoretis Friis dua arah yang diterima *reader* pada Persamaan (2.3) | $\text{mW}$ |
 | $P_t$ | Daya pancar sinyal radio dari antena *reader* atau daya acuan LDPL | $\text{dBm}$ / $\text{mW}$ |
