@@ -183,6 +183,11 @@ prohibited_global = [
     "notifikasi kesalahan",
     "formulir",
     "tangkapan layar",
+    "konsistensi temporal",
+    "antar-*settled window*",
+    "antartag",
+    "antar-lapisan",
+    "antar-komponen",
 ]
 prohibited_bab2 = [
     "antena pengindera",
