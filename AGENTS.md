@@ -127,7 +127,7 @@ When KRA Traceability information was consumed, also record the consulted upstre
 
 Agents must never violate the following core guardrails:
 1. Returning `machine queue` (*antrean mesin*) or discrete pallet-cell classification as the localization output instead of continuous 2D coordinates $(x,y)$.
-2. Treating the Machining Building or Main Gate reader (`Electron HW-VX6346KL-V1`) as part of the undergraduate thesis scope or listing the Main Gate reader in `Tabel 3.3`.
+2. Treating the Machining Building or Main Gate reader (`Electron HW-VX6346KL-V1`) as part of the undergraduate thesis scope or listing the Main Gate reader in `Tabel 3.4`.
 3. Re-introducing passive reference tags (*tag referensi*) or Machine Learning models into the undergraduate thesis manuscript.
 4. Using placeholder partner pseudonyms (`PT XYZ`) in the thesis manuscript or guides, or fabricating unavailable operational statistics.
 5. Assuming the Pre-Machining Area has enclosing room walls (it is an open workshop bay bounded by $9\text{ cm}$ floor paint markings; antennas mount on portable tripods inset $\ge 0{,}50\text{ m}$ inside the northwestern floor markings at $z_{\text{ant}} = 1{,}45\text{ m}$, $30^\circ$ downtilt, $L = 3{,}00\text{ m}$, with $5{,}00\text{ m}$ coaxial cables on Ports 1 & 3 and $3{,}00\text{ m}$ on Port 2).

@@ -758,7 +758,7 @@ print("\n[12] Checking Sequential Gapless Figure & Table Numbering across Bab II
 numbering_errors = []
 expected_totals = {
     ("Gambar", 2): 10, ("Gambar", 3): 7, ("Gambar", 4): 32,
-    ("Tabel", 2): 4, ("Tabel", 3): 4, ("Tabel", 4): 13,
+    ("Tabel", 2): 4, ("Tabel", 3): 5, ("Tabel", 4): 13,
 }
 for chapter, files in chapter_files.items():
     for label in ("Gambar", "Tabel"):
