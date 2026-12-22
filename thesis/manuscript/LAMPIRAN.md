@@ -129,6 +129,6 @@ AKHIR ALGORITMA
 
 ## Lampiran 4. Repositori Naskah dan Dokumentasi Tugas Akhir
 
-Seluruh berkas naskah tugas akhir, dokumentasi pengujian fungsional, data beserta skrip analisis pengujian lapangan, dan pustaka referensi ilmiah tersedia secara terbuka pada tautan repositori daring berikut.
+Seluruh berkas naskah tugas akhir, dokumentasi pengujian fungsional, data beserta skrip analisis pengujian lapangan, dan pustaka referensi ilmiah tersedia secara terbuka pada tautan repositori *online* berikut.
 
 https://github.com/NotHydra/2026-tugas-akhir

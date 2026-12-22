@@ -172,6 +172,15 @@ prohibited_global = [
     "ditafsirkan bersama",
     "non-tumpang-tindih",
     "derau",
+    # Pola 131 - Non-Destructive DB Testing & Standard Foreign Technical Terms
+    "secara tidak merusak",
+    "dicadangkan",
+    "pencadangan",
+    "rataan cadangan",
+    "waktu nyata",
+    "repositori daring",
+    "notifikasi galat",
+    "notifikasi kesalahan",
 ]
 prohibited_bab2 = [
     "antena pengindera",
