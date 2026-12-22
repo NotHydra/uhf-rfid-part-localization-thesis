@@ -124,8 +124,8 @@ def plot_2d_summary_vector_maps(
         if n_offmap_tm > 0 or n_offmap_rw > 0:
             offmap_line = f"\nPanah putus: {n_offmap_tm}/9 (TM20) dan {n_offmap_rw}/9 (Rata-Rata Mentah) di luar peta"
         badge = (
-            f"TM20: MAE {fmt_id(res_tm['mae_m'], 3)} m | RMSE {fmt_id(res_tm['rmse_m'], 3)} m | Clamp {res_tm['clamp_count']}/27\n"
-            f"Rata-Rata Mentah: MAE {fmt_id(res_rw['mae_m'], 3)} m | RMSE {fmt_id(res_rw['rmse_m'], 3)} m | Clamp {res_rw['clamp_count']}/27"
+            f"TM20: MAE {fmt_id(res_tm['mae_m'], 3)} m | RMSE {fmt_id(res_tm['rmse_m'], 3)} m | Clamping {res_tm['clamp_count']}/27\n"
+            f"Rata-Rata Mentah: MAE {fmt_id(res_rw['mae_m'], 3)} m | RMSE {fmt_id(res_rw['rmse_m'], 3)} m | Clamping {res_rw['clamp_count']}/27"
             f"{offmap_line}"
         )
         ax.text(
@@ -261,7 +261,7 @@ def plot_2d_zone_comparison(
         res = eval_settled[(mkey, "TM20")]
         zvals = [res["zone_mae"][z] for z in zones]
         offset = (idx - (len(stable_models) - 1) / 2.0) * step2
-        bars = ax2.bar(zone_x + offset, zvals, width=w2, color=col, alpha=0.88, edgecolor=C_NAVY, linewidth=0.45, label=f"{mlbl} (Clamp {res['clamp_count']}/27)", zorder=3)
+        bars = ax2.bar(zone_x + offset, zvals, width=w2, color=col, alpha=0.88, edgecolor=C_NAVY, linewidth=0.45, label=f"{mlbl} (Clamping {res['clamp_count']}/27)", zorder=3)
         for bar, v in zip(bars, zvals):
             ax2.text(
                 bar.get_x() + bar.get_width() / 2.0,
