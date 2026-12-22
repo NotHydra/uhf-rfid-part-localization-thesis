@@ -191,6 +191,7 @@ prohibited_global = [
     "suku acak",
     "suku *shadowing*",
     "suku $",
+    "dekade",
 ]
 prohibited_bab2 = [
     "antena pengindera",

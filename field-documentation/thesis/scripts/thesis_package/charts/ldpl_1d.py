@@ -742,7 +742,7 @@ def plot_1d_vs_friis_backscatter(
         info_txt = (
             rf"Empiris: $\mathrm{{RSSI}}_0 = {r0_emp}\ \mathrm{{dBm}}$, $n = {n_emp}$, $\sigma = {sig_emp}\ \mathrm{{dB}}$"
             "\n"
-            r"Friis 2-Arah: kemiringan $-40{,}0$ dB/dekade ($\propto 1/d^4$)"
+            r"Friis 2-Arah: kemiringan $-40{,}0$ dB per $10\times$ jarak ($\propto 1/d^4$)"
         )
         ax.text(
             0.03,
