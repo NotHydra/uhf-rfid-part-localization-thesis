@@ -56,7 +56,7 @@ Kalibrasi pada himpunan titik terpilih menghasilkan parameter perambatan yang ko
 | **`A3`** | Tanpa *Pre-Proc* (`RAW`) | `4` | `1,00; 1,50; 2,00; 2,50` | `-68,82` | `1,721` | `0,8553` | `0,9659` | `0,67` |
 | **`A3`** | Dengan *Pre-Proc* (`TM20`) | `4` | `1,00; 1,50; 2,00; 2,50` | `-68,82` | `1,733` | `0,8549` | `0,9674` | `0,67` |
 
-Pada jalur sampel mentah, Antena 1 menghasilkan $n_1 = 1{,}1134$ dengan $R^2_{\text{titik}} = 0{,}9946$, Antena 2 menghasilkan $n_2 = 1{,}4101$ dengan $R^2_{\text{titik}} = 0{,}9820$, dan Antena 3 menghasilkan $n_3 = 1{,}7208$ dengan $R^2_{\text{titik}} = 0{,}9659$. Dalam bentuk persamaan matematis eksplisit lengkap dengan suku acak *shadowing* Gaussian $X_{\sigma_i} \sim \mathcal{N}(0,\, \sigma_i^2)$ berbasis simpangan baku residual tingkat sampel $\sigma_{\text{smp}}$, ketiga model kalibrasi terbaik jalur sampel mentah dinyatakan sebagai berikut:
+Pada jalur sampel mentah, Antena 1 menghasilkan $n_1 = 1{,}1134$ dengan $R^2_{\text{titik}} = 0{,}9946$, Antena 2 menghasilkan $n_2 = 1{,}4101$ dengan $R^2_{\text{titik}} = 0{,}9820$, dan Antena 3 menghasilkan $n_3 = 1{,}7208$ dengan $R^2_{\text{titik}} = 0{,}9659$. Dalam bentuk persamaan matematis eksplisit lengkap dengan variabel acak *shadowing* Gaussian $X_{\sigma_i} \sim \mathcal{N}(0,\, \sigma_i^2)$ berbasis simpangan baku residual tingkat sampel $\sigma_{\text{smp}}$, ketiga model kalibrasi terbaik jalur sampel mentah dinyatakan sebagai berikut:
 
 $$P_{r,1}(d_{3\text{D}}) = -73{,}4807 - 10(1{,}1134)\log_{10}(d_{3\text{D}}) + X_{\sigma_1}, \quad X_{\sigma_1} \sim \mathcal{N}(0,\; 0{,}8146^2)\text{ dB}$$
 

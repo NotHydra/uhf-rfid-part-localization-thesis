@@ -188,6 +188,9 @@ prohibited_global = [
     "antartag",
     "antar-lapisan",
     "antar-komponen",
+    "suku acak",
+    "suku *shadowing*",
+    "suku $",
 ]
 prohibited_bab2 = [
     "antena pengindera",

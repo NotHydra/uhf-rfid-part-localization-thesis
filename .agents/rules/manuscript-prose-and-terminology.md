@@ -26,6 +26,7 @@ globs: "thesis/manuscript/**/*.md"
      - *"penolakan residual"* (unlinked noun compound) $\rightarrow$ *"penolakan oleh gerbang residual"* or *"penerapan gerbang residual"*.
      - *"ditafsirkan bersama"* (for numeric tables) $\rightarrow$ *"dibaca bersama"*; tables and numeric results are read (*dibaca*), while *ditafsirkan* is reserved for texts, rules, or meanings.
      - *"non-tumpang-tindih"* (a `non-` prefix attached to an Indonesian reduplicative compound) $\rightarrow$ *"yang tidak bertumpang tindih"*.
+     - *"suku"* (literal calque of mathematical *"term"*, e.g. *"suku shadowing Gaussian"*, *"suku acak"*, *"suku $\sqrt{\dots}$"*) $\rightarrow$ *"variabel acak"* for stochastic variables such as $X_\sigma$ (consistent with `2.5.3` and `DAFTAR_NOTASI.md`), or *"ekspresi"* / *"komponen"* for algebraic expressions.
 
 3. **Italicization of Foreign Technical Terms & Prohibition of Informal Hybrid Anglicisms**:
    - Do not leave unitalicized raw English words in Indonesian prose, and avoid colloquial hybrid prefixing (`meng-capture`, `meng-update`, `meng-upload`, `di-backup`, `di-restore`); pair italicized foreign nouns with formal Indonesian verbs/prepositions instead (e.g., `melalui proses *backup* ... dan *restore* ...`).
