@@ -792,8 +792,8 @@ def main() -> int:
                 "BB-23", "bb23",
                 "Validasi Form UI: Penolakan Dimensi Bounding Box di Luar Batas 1,0–100,0 m",
                 "Isi bounding_box_x_meters=0,5 m (<1,0 m) pada /pre-machining/configuration/create lalu submit",
-                "Form menampilkan notifikasi error merah batas minimal bounding_box_x_meters tanpa menambah versi baru",
-                "1",
+                "Form menampilkan notifikasi error merah 'Lebar area kerja X minimal adalah 1,0 m.' tanpa menambah versi baru",
+                "1,0 m",
             ),
         ]
 
