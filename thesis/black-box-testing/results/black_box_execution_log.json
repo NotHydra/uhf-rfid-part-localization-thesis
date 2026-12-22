@@ -1,8 +1,8 @@
 {
-  "executed_at_wita": "2026-12-19T13:29:25+08:00",
+  "executed_at_wita": "2026-12-23T04:55:28+08:00",
   "calibration_version": "CALIB-PREMACHINING-V2-BEST-RAW-20261207",
-  "total_cases": 11,
-  "passed_cases": 11,
+  "total_cases": 23,
+  "passed_cases": 23,
   "pass_rate_pct": 100.0,
   "db_restored_cleanly": true,
   "pre_post_raw_obs_count": 469077,
@@ -11,7 +11,7 @@
       "case_id": "BB-01",
       "fr_code": "FR-01",
       "title": "Akuisisi dan Penyimpanan Imutabel Observasi 3 Antena URA4",
-      "tested_at_wita": "2026-12-19T13:29:00+08:00",
+      "tested_at_wita": "2026-12-23T04:54:55+08:00",
       "input_summary": "Batch 30 observasi (10/port, 3 antena URA4 '5c571638') untuk EPC E280689400004035BB000001",
       "expected_summary": "30 baris tersimpan permanen pada rfid_raw_observations mencakup port 1, 2, dan 3",
       "actual_summary": "Tersimpan 30 baris pada rfid_raw_observations untuk port [1, 2, 3]",
@@ -31,11 +31,11 @@
     {
       "case_id": "BB-02",
       "fr_code": "FR-02",
-      "title": "Agregasi Sliding Window dan Penyaringan Truncated Mean (TM20)",
-      "tested_at_wita": "2026-12-19T13:29:00+08:00",
-      "input_summary": "10 sampel/port berisi 4 lonjakan ekstrem (-40..-105 dBm) serta skenario <5 sampel (3 bacaan)",
-      "expected_summary": "TM20 memangkas 20% ekor atas-bawah menjadi -76,5 dBm; skenario <5 sampel merata ke -76,0 dBm",
-      "actual_summary": "TM20=[-76.5, -76.5, -76.5] (n=[10, 10, 10]); fallback=[-76, -76, -76] (n=[3, 3, 3])",
+      "title": "Agregasi Sliding Window dan Penyaringan Truncated Mean (TM20, N >= 5)",
+      "tested_at_wita": "2026-12-23T04:54:55+08:00",
+      "input_summary": "10 sampel/port berisi 4 lonjakan ekstrem (-40; -45; -99; -105 dBm) dan 6 nilai stabil",
+      "expected_summary": "TM20 memangkas 20% ekor atas-bawah menghasilkan -76,5 dBm pada ketiga port",
+      "actual_summary": "TM20=[-76.5, -76.5, -76.5] (n=[10, 10, 10])",
       "status": "PASS",
       "raw_evidence": {
         "tm20_filtered": [
@@ -47,7 +47,19 @@
           10,
           10,
           10
-        ],
+        ]
+      }
+    },
+    {
+      "case_id": "BB-03",
+      "fr_code": "FR-02",
+      "title": "Mekanisme Fallback Rataan Langsung pada Sampel Sedikit (N < 5)",
+      "tested_at_wita": "2026-12-23T04:54:55+08:00",
+      "input_summary": "3 sampel/port (-75,0; -76,0; -77,0 dBm) di bawah batas M_min = 5",
+      "expected_summary": "Fallback menghitung rataan langsung -76,0 dBm pada ketiga port tanpa pemangkasan ekor",
+      "actual_summary": "fallback=[-76, -76, -76] (n=[3, 3, 3])",
+      "status": "PASS",
+      "raw_evidence": {
         "fallback_filtered": [
           -76,
           -76,
@@ -61,10 +73,10 @@
       }
     },
     {
-      "case_id": "BB-03",
+      "case_id": "BB-04",
       "fr_code": "FR-03",
       "title": "Inferensi Jarak 3D-LDPL dan Trilaterasi LLS_2D via HTTP REST",
-      "tested_at_wita": "2026-12-19T13:29:00+08:00",
+      "tested_at_wita": "2026-12-23T04:54:56+08:00",
       "input_summary": "Vektor TM20 [-76,46; -77,03; -76,75] dBm (n=[10,10,10], profil U05) via FastAPI & Laravel Action",
       "expected_summary": "HTTP 200 SUCCESS, koordinat (2,114; 4,066) m, sqrt(f)<=2,26 m, status CURRENT (CALIB-PREMACHINING-V2-BEST-RAW-20261207)",
       "actual_summary": "HTTP 200 SUCCESS: (2.114; 4.066) m, sqrt(f)=0.255 m, DB=CURRENT",
@@ -80,7 +92,7 @@
           "failure_reason": null,
           "recommended_lifecycle_status": "CURRENT",
           "calibration_version": "CALIB-PREMACHINING-V2-BEST-RAW-20261207",
-          "calculated_at": "2026-12-19T05:29:00.616409Z"
+          "calculated_at": "2026-12-22T20:54:55.976893Z"
         },
         "laravel": {
           "status": "CURRENT",
@@ -91,10 +103,10 @@
       }
     },
     {
-      "case_id": "BB-04",
+      "case_id": "BB-05",
       "fr_code": "FR-04",
       "title": "Penolakan Pengamatan Antena Kurang dari 3 (INSUFFICIENT_OBSERVATIONS)",
-      "tested_at_wita": "2026-12-19T13:29:00+08:00",
+      "tested_at_wita": "2026-12-23T04:54:56+08:00",
       "input_summary": "Permintaan inferensi dengan read_counts=[10, 10, 0] (Antena 3 tidak membaca)",
       "expected_summary": "is_valid=false, estimation_status=FAILED, failure_reason=INSUFFICIENT_OBSERVATIONS, koordinat null",
       "actual_summary": "is_valid=False, status=FAILED, reason=INSUFFICIENT_OBSERVATIONS, coord=(None, None)",
@@ -109,14 +121,14 @@
         "failure_reason": "INSUFFICIENT_OBSERVATIONS",
         "recommended_lifecycle_status": "STALE",
         "calibration_version": "CALIB-PREMACHINING-V2-BEST-RAW-20261207",
-        "calculated_at": "2026-12-19T05:29:00.962521Z"
+        "calculated_at": "2026-12-22T20:54:56.362116Z"
       }
     },
     {
-      "case_id": "BB-05",
+      "case_id": "BB-06",
       "fr_code": "FR-04",
       "title": "Penolakan Anomali Residual Geometris > 2,26 m (EXCEEDED_RESIDUAL_TOLERANCE)",
-      "tested_at_wita": "2026-12-19T13:29:01+08:00",
+      "tested_at_wita": "2026-12-23T04:54:56+08:00",
       "input_summary": "Vektor RSSI anomali [-73,19; -73,30; -73,10] dBm (profil U04) pada tag berposisi valid (2,114; 4,066)",
       "expected_summary": "FastAPI EXCEEDED_RESIDUAL_TOLERANCE (sqrt(f)>2,26 m); Laravel menahan koordinat (2,114; 4,066) berstatus STALE",
       "actual_summary": "FastAPI EXCEEDED_RESIDUAL_TOLERANCE (sqrt(f)=2.444 m); DB status=STALE, pos=(2.114; 4.066)",
@@ -132,7 +144,7 @@
           "failure_reason": "EXCEEDED_RESIDUAL_TOLERANCE",
           "recommended_lifecycle_status": "STALE",
           "calibration_version": "CALIB-PREMACHINING-V2-BEST-RAW-20261207",
-          "calculated_at": "2026-12-19T05:29:00.963251Z"
+          "calculated_at": "2026-12-22T20:54:56.362959Z"
         },
         "laravel": {
           "status": "STALE",
@@ -142,10 +154,10 @@
       }
     },
     {
-      "case_id": "BB-06",
+      "case_id": "BB-07",
       "fr_code": "FR-04",
       "title": "Penolakan Koordinat di Luar Batas Area Kerja Tanpa Clamping (OUT_OF_BOUNDS)",
-      "tested_at_wita": "2026-12-19T13:29:01+08:00",
+      "tested_at_wita": "2026-12-23T04:54:57+08:00",
       "input_summary": "Vektor RSSI ekstrem [-92,0; -92,0; -64,0] dBm menghasilkan solusi mentah di luar [0,13]x[0,7] m",
       "expected_summary": "FastAPI OUT_OF_BOUNDS (is_valid=false) tanpa clamping; DB aktif tetap (2,114; 4,066), koordinat mentah dicatat ke riwayat OUT_OF_BOUNDS",
       "actual_summary": "FastAPI OUT_OF_BOUNDS (175.36; 184.97) m; aktif tetap (2.114; 4.066) m",
@@ -161,7 +173,7 @@
           "failure_reason": null,
           "recommended_lifecycle_status": "STALE",
           "calibration_version": "CALIB-PREMACHINING-V2-BEST-RAW-20261207",
-          "calculated_at": "2026-12-19T05:29:01.309785Z"
+          "calculated_at": "2026-12-22T20:54:56.725500Z"
         },
         "laravel": {
           "curr_status": "STALE",
@@ -173,71 +185,116 @@
       }
     },
     {
-      "case_id": "BB-07",
-      "fr_code": "FR-04",
-      "title": "Validasi Skema Ketat (HTTP 422) dan Deteksi Matriks Geometri Singular",
-      "tested_at_wita": "2026-12-19T13:29:01+08:00",
-      "input_summary": "Request calibration_version asing, penyusupan atribut part_name, serta uji geometri kolinear pada solver",
-      "expected_summary": "Penolakan HTTP 422 untuk versi kalibrasi asing dan metadata bisnis; solver mendeteksi SINGULAR_GEOMETRY",
-      "actual_summary": "HTTP 422 (kalibrasi asing), HTTP 422 (atribut terlarang), solver=SINGULAR_GEOMETRY",
-      "status": "PASS",
-      "raw_evidence": {
-        "cal_422": {
-          "error": "Unprocessable Entity",
-          "message": "Requested calibration version 'UNKNOWN-VERSION-X' is not active or available on this instance.",
-          "details": [
-            {
-              "loc": [
-                "body",
-                "calibration_version"
-              ],
-              "msg": "Requested calibration version 'UNKNOWN-VERSION-X' is not active or available on this instance.",
-              "type": "value_error"
-            }
-          ]
-        },
-        "meta_422": {
-          "error": "Unprocessable Entity",
-          "message": "Request payload failed validation schema checks.",
-          "details": [
-            {
-              "type": "extra_forbidden",
-              "loc": [
-                "body",
-                "part_name"
-              ],
-              "msg": "Extra inputs are not permitted",
-              "input": "Heavy Cylinder"
-            }
-          ]
-        },
-        "singular": {
-          "is_valid": false,
-          "reason": "SINGULAR_GEOMETRY"
-        }
-      }
-    },
-    {
       "case_id": "BB-08",
-      "fr_code": "FR-05",
-      "title": "Manajemen Siklus Status TERKINI, TERTAHAN, dan Fail-Closed BELUM_TERAMATI",
-      "tested_at_wita": "2026-12-19T13:29:02+08:00",
-      "input_summary": "Tag baru gagal gerbang (<5 bacaan Port 3), pemulihan tag BB000001 ke valid, serta tag kedaluwarsa timeout",
-      "expected_summary": "Tag baru tetap NULL (BELUM_TERAMATI, tanpa koordinat (0,0)); tag pulih -> CURRENT; tag lewat batas waktu -> STALE",
-      "actual_summary": "tag_baru_null=True, pemulihan=CURRENT, lewat_timeout=STALE",
+      "fr_code": "FR-04",
+      "title": "Penolakan API terhadap Versi Kalibrasi Tidak Terdaftar (HTTP 422)",
+      "tested_at_wita": "2026-12-23T04:54:57+08:00",
+      "input_summary": "POST /api/v1/spatial/infer-coordinate dengan calibration_version='UNKNOWN-VERSION-X'",
+      "expected_summary": "Server inferensi menolak permintaan dengan HTTP 422 Unprocessable Entity",
+      "actual_summary": "HTTP 422 (kalibrasi asing ditolak)",
       "status": "PASS",
       "raw_evidence": {
-        "unseen_is_null": true,
-        "recovered_status": "CURRENT",
-        "historical_stale_status": "STALE",
-        "staleness_timeout_cfg": 30
+        "error": "Unprocessable Entity",
+        "message": "Requested calibration version 'UNKNOWN-VERSION-X' is not active or available on this instance.",
+        "details": [
+          {
+            "loc": [
+              "body",
+              "calibration_version"
+            ],
+            "msg": "Requested calibration version 'UNKNOWN-VERSION-X' is not active or available on this instance.",
+            "type": "value_error"
+          }
+        ]
       }
     },
     {
       "case_id": "BB-09",
+      "fr_code": "FR-04",
+      "title": "Validasi Independensi Fitur API terhadap Atribut Administratif Part (HTTP 422)",
+      "tested_at_wita": "2026-12-23T04:54:57+08:00",
+      "input_summary": "POST /api/v1/spatial/infer-coordinate menyisipkan atribut terlarang part_name='Heavy Cylinder'",
+      "expected_summary": "Validasi skema ketat FastAPI menolak atribut non-radio dengan HTTP 422",
+      "actual_summary": "HTTP 422 (atribut administratif ditolak)",
+      "status": "PASS",
+      "raw_evidence": {
+        "error": "Unprocessable Entity",
+        "message": "Request payload failed validation schema checks.",
+        "details": [
+          {
+            "type": "extra_forbidden",
+            "loc": [
+              "body",
+              "part_name"
+            ],
+            "msg": "Extra inputs are not permitted",
+            "input": "Heavy Cylinder"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "BB-10",
+      "fr_code": "FR-04",
+      "title": "Deteksi Singularitas Matriks Geometri Tiga Antena Kolinear (SINGULAR_GEOMETRY)",
+      "tested_at_wita": "2026-12-23T04:54:57+08:00",
+      "input_summary": "Uji solver LdplTrilaterationSolver dengan 3 posisi antena kolinear (1,1), (2,2), (3,3)",
+      "expected_summary": "Solver mengembalikan is_valid=false dengan kode failure_reason=SINGULAR_GEOMETRY",
+      "actual_summary": "is_valid=False, reason=SINGULAR_GEOMETRY",
+      "status": "PASS",
+      "raw_evidence": {
+        "is_valid": false,
+        "reason": "SINGULAR_GEOMETRY"
+      }
+    },
+    {
+      "case_id": "BB-11",
+      "fr_code": "FR-05",
+      "title": "Penetapan Fail-Closed Status BELUM_TERAMATI bagi Tag Baru Tanpa Estimasi Sah",
+      "tested_at_wita": "2026-12-23T04:54:57+08:00",
+      "input_summary": "Tag baru E280689400004035BB000002 dengan bacaan Port 3 kurang dari 5 sampel (gagal gerbang)",
+      "expected_summary": "Koordinat aktif tetap NULL (BELUM_TERAMATI) tanpa membuat titik awal sembarang (0,0)",
+      "actual_summary": "tag_baru_null=True",
+      "status": "PASS",
+      "raw_evidence": {
+        "unseen_is_null": true
+      }
+    },
+    {
+      "case_id": "BB-12",
+      "fr_code": "FR-05",
+      "title": "Pemulihan Status Lokasi dari TERTAHAN Kembali ke TERKINI",
+      "tested_at_wita": "2026-12-23T04:54:58+08:00",
+      "input_summary": "Observasi valid 3 antena masuk untuk tag E280689400004035BB000001 yang sebelumnya berstatus STALE",
+      "expected_summary": "Status aktif pulih menjadi CURRENT dengan koordinat valid terbaru",
+      "actual_summary": "recovered_status=CURRENT, pos=(2.114; 4.066) m",
+      "status": "PASS",
+      "raw_evidence": {
+        "recovered_status": "CURRENT",
+        "x": 2.1144882405615215,
+        "y": 4.065979872266069
+      }
+    },
+    {
+      "case_id": "BB-13",
+      "fr_code": "FR-05",
+      "title": "Transisi Kedaluwarsa Status ke TERTAHAN Melewati Batas Waktu 30 Detik",
+      "tested_at_wita": "2026-12-23T04:54:58+08:00",
+      "input_summary": "Evaluasi GetPreMachiningCoordinatesQuery untuk tag uji yang melampaui ambang staleness 30 s",
+      "expected_summary": "Status beralih menjadi STALE sambil mempertahankan koordinat valid terakhir",
+      "actual_summary": "status=STALE, timeout_cfg=30 s, has_coords=True",
+      "status": "PASS",
+      "raw_evidence": {
+        "historical_stale_status": "STALE",
+        "staleness_timeout_cfg": 30,
+        "has_last_coords": true
+      }
+    },
+    {
+      "case_id": "BB-14",
       "fr_code": "FR-06",
       "title": "Pencatatan Riwayat Jejak Spasial dan Provenansi Versi Kalibrasi",
-      "tested_at_wita": "2026-12-19T13:29:02+08:00",
+      "tested_at_wita": "2026-12-23T04:54:58+08:00",
       "input_summary": "Inspeksi seluruh baris rfid_coordinates_history untuk EPC E280689400004035BB000001",
       "expected_summary": "Tercatat kronologis status CURRENT, FAILED, OUT_OF_BOUNDS beserta provenansi CALIB-PREMACHINING-V2-BEST-RAW-20261207",
       "actual_summary": "4 entri riwayat, status=['CURRENT', 'FAILED', 'OUT_OF_BOUNDS', 'CURRENT'], kalibrasi=['CALIB-PREMACHINING-V2-BEST-RAW-20261207']",
@@ -256,12 +313,12 @@
       }
     },
     {
-      "case_id": "BB-10",
+      "case_id": "BB-15",
       "fr_code": "FR-07",
       "title": "Visualisasi Peta 2D, Pencarian/Filter Status, dan Panel Drawer Detail Part",
-      "tested_at_wita": "2026-12-19T13:29:16+08:00",
+      "tested_at_wita": "2026-12-23T04:55:19+08:00",
       "input_summary": "Navigasi headless Chromium ke /pre-machining/monitoring, filter 'E280689400004035BB000001', buka drawer",
-      "expected_summary": "Peta 2D menampilkan tag uji & lencana status; drawer memuat koordinat, RSSI per antena, versi kalibrasi, & riwayat",
+      "expected_summary": "Peta 2D menampilkan pin terfilter & badge status; drawer memuat koordinat, RSSI, versi kalibrasi, & riwayat",
       "actual_summary": "filter_ok=True, status_ui=True, drawer=True, kalibrasi=True, riwayat=True",
       "status": "PASS",
       "raw_evidence": {
@@ -272,20 +329,19 @@
         "drawer_has_calibration": true,
         "drawer_has_history": true,
         "screenshots": [
-          "<repo-root>/thesis/black-box-testing/screenshots/bb11_konfigurasi_model_v2.png",
-          "<repo-root>/thesis/black-box-testing/screenshots/bb10a_monitoring_peta_terkini_filter.png",
-          "<repo-root>/thesis/black-box-testing/screenshots/bb10b_monitoring_drawer_riwayat.png"
+          "<repo-root>/thesis/black-box-testing/screenshots/bb15a_monitoring_peta_terkini_filter.png",
+          "<repo-root>/thesis/black-box-testing/screenshots/bb15b_monitoring_drawer_riwayat.png"
         ]
       }
     },
     {
-      "case_id": "BB-11",
+      "case_id": "BB-16",
       "fr_code": "FR-07",
-      "title": "Antarmuka Manajemen Konfigurasi Model Spasial (Versi 2) dan Notifikasi Validasi",
-      "tested_at_wita": "2026-12-19T13:29:16+08:00",
-      "input_summary": "Navigasi headless Chromium ke /pre-machining/configuration serta uji penolakan form /create (versi kalibrasi asing UNKNOWN-VERSION-X, 3 antena kolinear, & koordinat antena di luar batas)",
-      "expected_summary": "Halaman konfigurasi menampilkan ONLINE, LDPL_LLS, interval 2500 ms, CALIB-PREMACHINING-V2-BEST-RAW-20261207; form menolak ketiga masukan tidak valid dengan notifikasi error UI tanpa menerbitkan versi baru",
-      "actual_summary": "ONLINE=True, LDPL_LLS=True, interval_2500=True, bundle=True, err_kalibrasi_asing=True, err_kolinear=True, err_antena_oob=True, versi_tidak_bertambah=True",
+      "title": "Antarmuka Pengelolaan Konfigurasi Model Spasial Aktif (Versi 2)",
+      "tested_at_wita": "2026-12-23T04:55:19+08:00",
+      "input_summary": "Navigasi headless Chromium ke /pre-machining/configuration",
+      "expected_summary": "Halaman menampilkan status server ONLINE, metode LDPL_LLS, interval 2500 ms, dan CALIB-PREMACHINING-V2-BEST-RAW-20261207",
+      "actual_summary": "ONLINE=True, LDPL_LLS=True, interval_2500=True, bundle=True",
       "status": "PASS",
       "raw_evidence": {
         "url": "/pre-machining/configuration",
@@ -293,14 +349,161 @@
         "has_calibration_version": true,
         "has_ldpl_lls": true,
         "has_interval_2500": true,
-        "unknown_cal_error_visible": true,
-        "unknown_cal_error_text": "Target model inferensi 'UNKNOWN-VERSION-X' gagal verifikasi kesehatan di server inferensi Python: Kalibrasi/model aktif pada server adalah 'CALIB-PREMACHINING-V2-BEST-RAW-20261207', bukan 'UNKNOWN-VERSION-X'.",
-        "collinear_error_visible": true,
-        "collinear_error_text": "Ketiga antena survei tidak boleh segaris (kollinear) untuk menjamin solvabilitas non-singularitas LLS (OI-LOC-002).",
-        "oob_antenna_error_visible": true,
-        "oob_antenna_error_text": "Koordinat survei antena port 1 (15 m, 3.3 m) berada di luar batas operasional [0, 13] x [0, 7].",
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb16_konfigurasi_model_v2.png"
+      }
+    },
+    {
+      "case_id": "BB-17",
+      "fr_code": "FR-07",
+      "title": "Validasi Form UI: Penolakan Versi Kalibrasi JSON Tidak Terdaftar",
+      "tested_at_wita": "2026-12-23T04:55:19+08:00",
+      "input_summary": "Isi active_model_version='UNKNOWN-VERSION-X' pada /pre-machining/configuration/create lalu submit",
+      "expected_summary": "Form menampilkan notifikasi error merah pada active_model_version tanpa menerbitkan versi baru",
+      "actual_summary": "error_ui='Target model inferensi 'UNKNOWN-VERSION-X' gagal verifikasi kesehatan di server inferensi Python: Kalibrasi/model aktif pada server adalah 'CALIB-PREMACHINING-V2-BEST-RAW-20261207', bukan 'UNKNOWN-VERSION-X'.', tetap_di_form=True, versi_tidak_bertambah=True",
+      "status": "PASS",
+      "raw_evidence": {
+        "url": "/pre-machining/configuration/create",
+        "error_visible": true,
+        "error_text": "Target model inferensi 'UNKNOWN-VERSION-X' gagal verifikasi kesehatan di server inferensi Python: Kalibrasi/model aktif pada server adalah 'CALIB-PREMACHINING-V2-BEST-RAW-20261207', bukan 'UNKNOWN-VERSION-X'.",
+        "all_error_texts": [
+          "Target model inferensi 'UNKNOWN-VERSION-X' gagal verifikasi kesehatan di server inferensi Python: Kalibrasi/model aktif pada server adalah 'CALIB-PREMACHINING-V2-BEST-RAW-20261207', bukan 'UNKNOWN-VERSION-X'."
+        ],
         "stayed_on_create_form": true,
-        "validation_error_screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb11b_konfigurasi_validasi_error.png",
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb17_validasi_kalibrasi_asing.png",
+        "crop_screenshot": "<repo-root>/thesis/black-box-testing/screenshots/crops/bb17_crop.png",
+        "config_version_count_unchanged": true
+      }
+    },
+    {
+      "case_id": "BB-18",
+      "fr_code": "FR-07",
+      "title": "Validasi Form UI: Penolakan Geometri Tiga Antena Kolinear",
+      "tested_at_wita": "2026-12-23T04:55:19+08:00",
+      "input_summary": "Isi koordinat 3 antena segaris (1,1), (2,2), (3,3) pada /pre-machining/configuration/create lalu submit",
+      "expected_summary": "Form menampilkan notifikasi error merah kolinearitas pada geometri antena tanpa menerbitkan versi baru",
+      "actual_summary": "error_ui='Ketiga antena survei tidak boleh segaris (kollinear) untuk menjamin solvabilitas non-singularitas LLS (OI-LOC-002).', tetap_di_form=True, versi_tidak_bertambah=True",
+      "status": "PASS",
+      "raw_evidence": {
+        "url": "/pre-machining/configuration/create",
+        "error_visible": true,
+        "error_text": "Ketiga antena survei tidak boleh segaris (kollinear) untuk menjamin solvabilitas non-singularitas LLS (OI-LOC-002).",
+        "all_error_texts": [
+          "Ketiga antena survei tidak boleh segaris (kollinear) untuk menjamin solvabilitas non-singularitas LLS (OI-LOC-002)."
+        ],
+        "stayed_on_create_form": true,
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb18_validasi_kolinear.png",
+        "crop_screenshot": "<repo-root>/thesis/black-box-testing/screenshots/crops/bb18_crop.png",
+        "config_version_count_unchanged": true
+      }
+    },
+    {
+      "case_id": "BB-19",
+      "fr_code": "FR-07",
+      "title": "Validasi Form UI: Penolakan Koordinat Antena di Luar Batas Area Kerja",
+      "tested_at_wita": "2026-12-23T04:55:19+08:00",
+      "input_summary": "Isi x_m=15,0 m (>13,0 m) pada Antena 1 di /pre-machining/configuration/create lalu submit",
+      "expected_summary": "Form menampilkan notifikasi error merah koordinat di luar batas operasional tanpa menerbitkan versi baru",
+      "actual_summary": "error_ui='Koordinat survei antena port 1 (15 m, 3.3 m) berada di luar batas operasional [0, 13] x [0, 7].', tetap_di_form=True, versi_tidak_bertambah=True",
+      "status": "PASS",
+      "raw_evidence": {
+        "url": "/pre-machining/configuration/create",
+        "error_visible": true,
+        "error_text": "Koordinat survei antena port 1 (15 m, 3.3 m) berada di luar batas operasional [0, 13] x [0, 7].",
+        "all_error_texts": [
+          "Koordinat survei antena port 1 (15 m, 3.3 m) berada di luar batas operasional [0, 13] x [0, 7]."
+        ],
+        "stayed_on_create_form": true,
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb19_validasi_antena_oob.png",
+        "crop_screenshot": "<repo-root>/thesis/black-box-testing/screenshots/crops/bb19_crop.png",
+        "config_version_count_unchanged": true
+      }
+    },
+    {
+      "case_id": "BB-20",
+      "fr_code": "FR-07",
+      "title": "Validasi Form UI: Penolakan Posisi Koordinat (X, Y) Dua Antena Duplikat",
+      "tested_at_wita": "2026-12-23T04:55:19+08:00",
+      "input_summary": "Isi koordinat (X, Y) Antena 2 identik dengan Antena 1 (0,70; 3,30) lalu submit",
+      "expected_summary": "Form menampilkan notifikasi error merah posisi koordinat harus saling berbeda tanpa menerbitkan versi baru",
+      "actual_summary": "error_ui='Posisi koordinat (X, Y) untuk ketiga antena harus saling berbeda.', tetap_di_form=True, versi_tidak_bertambah=True",
+      "status": "PASS",
+      "raw_evidence": {
+        "url": "/pre-machining/configuration/create",
+        "error_visible": true,
+        "error_text": "Posisi koordinat (X, Y) untuk ketiga antena harus saling berbeda.",
+        "all_error_texts": [
+          "Posisi koordinat (X, Y) untuk ketiga antena harus saling berbeda."
+        ],
+        "stayed_on_create_form": true,
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb20_validasi_posisi_duplikat.png",
+        "crop_screenshot": null,
+        "config_version_count_unchanged": true
+      }
+    },
+    {
+      "case_id": "BB-21",
+      "fr_code": "FR-07",
+      "title": "Validasi Form UI: Penolakan Nomor Port Antena Duplikat",
+      "tested_at_wita": "2026-12-23T04:55:19+08:00",
+      "input_summary": "Ubah nomor port Antena 2 menjadi 1 (duplikat Port 1, 1, 3) lalu submit",
+      "expected_summary": "Form menampilkan notifikasi error merah 'Nomor port antena tidak boleh duplikat.' tanpa menerbitkan versi baru",
+      "actual_summary": "error_ui='Nomor port antena tidak boleh duplikat.', tetap_di_form=True, versi_tidak_bertambah=True",
+      "status": "PASS",
+      "raw_evidence": {
+        "url": "/pre-machining/configuration/create",
+        "error_visible": true,
+        "error_text": "Nomor port antena tidak boleh duplikat.",
+        "all_error_texts": [
+          "Nomor port antena tidak boleh duplikat.",
+          "Nomor port antena tidak boleh duplikat."
+        ],
+        "stayed_on_create_form": true,
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb21_validasi_port_duplikat.png",
+        "crop_screenshot": null,
+        "config_version_count_unchanged": true
+      }
+    },
+    {
+      "case_id": "BB-22",
+      "fr_code": "FR-07",
+      "title": "Validasi Form UI: Penolakan Interval Pembaruan di Luar Batas 500–60000 ms",
+      "tested_at_wita": "2026-12-23T04:55:19+08:00",
+      "input_summary": "Isi update_interval_ms=300 ms (<500 ms) pada /pre-machining/configuration/create lalu submit",
+      "expected_summary": "Form menampilkan notifikasi error merah 'Interval pembaruan minimal adalah 500 ms.' tanpa menerbitkan versi baru",
+      "actual_summary": "error_ui='Interval pembaruan minimal adalah 500 ms.', tetap_di_form=True, versi_tidak_bertambah=True",
+      "status": "PASS",
+      "raw_evidence": {
+        "url": "/pre-machining/configuration/create",
+        "error_visible": true,
+        "error_text": "Interval pembaruan minimal adalah 500 ms.",
+        "all_error_texts": [
+          "Interval pembaruan minimal adalah 500 ms."
+        ],
+        "stayed_on_create_form": true,
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb22_validasi_interval_batas.png",
+        "crop_screenshot": "<repo-root>/thesis/black-box-testing/screenshots/crops/bb22_crop.png",
+        "config_version_count_unchanged": true
+      }
+    },
+    {
+      "case_id": "BB-23",
+      "fr_code": "FR-07",
+      "title": "Validasi Form UI: Penolakan Dimensi Bounding Box di Luar Batas 1,0–100,0 m",
+      "tested_at_wita": "2026-12-23T04:55:19+08:00",
+      "input_summary": "Isi bounding_box_x_meters=0,5 m (<1,0 m) pada /pre-machining/configuration/create lalu submit",
+      "expected_summary": "Form menampilkan notifikasi error merah batas minimal bounding_box_x_meters tanpa menerbitkan versi baru",
+      "actual_summary": "error_ui='The bounding box x meters field must be at least 1.0.', tetap_di_form=True, versi_tidak_bertambah=True",
+      "status": "PASS",
+      "raw_evidence": {
+        "url": "/pre-machining/configuration/create",
+        "error_visible": true,
+        "error_text": "The bounding box x meters field must be at least 1.0.",
+        "all_error_texts": [
+          "The bounding box x meters field must be at least 1.0."
+        ],
+        "stayed_on_create_form": true,
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb23_validasi_bounding_box.png",
+        "crop_screenshot": null,
         "config_version_count_unchanged": true
       }
     }

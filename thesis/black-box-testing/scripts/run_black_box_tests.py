@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Non-destructive live black-box verification suite (FR-01 to FR-07) for Profile A
-UHF RFID heavy-equipment part localization in the PT KRA Pre-Machining Area.
+Non-destructive live black-box verification suite (FR-01 to FR-07, BB-01 to BB-23)
+for Profile A UHF RFID heavy-equipment part localization in the PT KRA Pre-Machining Area.
 
 Snapshots PostgreSQL before execution, runs live integration scenarios across:
 - Python FastAPI inference service (http://127.0.0.1:8001)
 - Laravel 13 application backend (traceability-workspace-app-1)
 - PostgreSQL 18 persistence (rfid_raw_observations, rfid_coordinates_current, rfid_coordinates_history)
-- Web UI dashboard & Configuration v2 via Playwright Chromium (http://127.0.0.1:8000)
+- Web UI dashboard, Configuration v2, and all 7 UI form validation guards via Playwright Chromium (http://127.0.0.1:8000)
 and restores the pre-test PostgreSQL snapshot cleanly on exit.
 """
 
@@ -15,7 +15,9 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import subprocess
+import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -28,11 +30,12 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = ROOT / "results"
 SCREENSHOTS_DIR = ROOT / "screenshots"
 UI_SCRIPT = ROOT / "scripts" / "verify_ui_blackbox.mjs"
+COMPOSER_SCRIPT = ROOT / "scripts" / "compose_validation_multipanel.py"
 
 PG_CONTAINER = "traceability-workspace-postgres-1"
 APP_CONTAINER = "traceability-workspace-app-1"
 INF_CONTAINER = "traceability-workspace-inference-server-1"
-INFERENCE_BASE = "http://127.0.0.1:8001"
+INFERENCE_BASE = os.environ.get("INFERENCE_BASE", "http://127.0.0.1:8001")
 BACKUP_PATH = Path("/tmp/pre_blackbox_traceability.dump")
 
 TEST_EPC_PRIMARY = "E280689400004035BB000001"
@@ -163,8 +166,6 @@ def main() -> int:
 
     backup_database()
     try:
-        now_iso = datetime.now(timezone.utc).isoformat()
-
         # ------------------------------------------------------------------
         # BB-01 (FR-01): Multi-antenna URA4 raw observation batch ingest
         # ------------------------------------------------------------------
@@ -210,35 +211,17 @@ def main() -> int:
         ))
 
         # ------------------------------------------------------------------
-        # BB-02 (FR-02): Sliding Window + TM20 (alpha=0.20) & <5 median/mean fallback
+        # BB-02 (FR-02): Sliding Window + Truncated Mean (TM20, N >= 5)
         # ------------------------------------------------------------------
         php_bb02 = """
         $agg = app(\\App\\Modules\\Location\\Actions\\AggregateRawObservationsAction::class);
         $now = \\Carbon\\CarbonImmutable::now('UTC');
-        // Case A: 10 readings per port with 2 extreme high & 2 extreme low spikes
         $obsA = collect();
         $samples = [-40.0, -45.0, -76.4, -76.5, -76.6, -76.4, -76.5, -76.6, -99.0, -105.0];
         foreach ([1, 2, 3] as $port) {
             foreach ($samples as $idx => $rssi) {
-                $m = new \\App\\Modules\\Location\\Models\\RfidRawObservation([
+                $obsA->push(new \\App\\Modules\\Location\\Models\\RfidRawObservation([
                     'epc' => 'BB02_TEST_A',
-                    'antenna_port' => $port,
-                    'rssi' => $rssi,
-                    'read_count' => 1,
-                    'source_timestamp' => $now->subMilliseconds(150 * $idx),
-                    'received_at' => $now,
-                    'is_time_skew_valid' => true,
-                ]);
-                $obsA->push($m);
-            }
-        }
-        $resA = $agg->execute('BB02_TEST_A', $obsA);
-        // Case B: < 5 samples fallback (3 readings)
-        $obsB = collect();
-        foreach ([1, 2, 3] as $port) {
-            foreach ([-75.0, -76.0, -77.0] as $idx => $rssi) {
-                $obsB->push(new \\App\\Modules\\Location\\Models\\RfidRawObservation([
-                    'epc' => 'BB02_TEST_B',
                     'antenna_port' => $port,
                     'rssi' => $rssi,
                     'read_count' => 1,
@@ -248,34 +231,64 @@ def main() -> int:
                 ]));
             }
         }
-        $resB = $agg->execute('BB02_TEST_B', $obsB);
+        $resA = $agg->execute('BB02_TEST_A', $obsA);
         echo json_encode([
             'tm20_filtered' => $resA->rssiFiltered,
             'tm20_counts' => $resA->readCounts,
-            'fallback_filtered' => $resB->rssiFiltered,
-            'fallback_counts' => $resB->readCounts,
         ]);
         """
         bb02_res = run_php(php_bb02)
-        bb02_ok = (
-            bb02_res["tm20_filtered"] == [-76.5, -76.5, -76.5]
-            and bb02_res["tm20_counts"] == [10, 10, 10]
-            and bb02_res["fallback_filtered"] == [-76.0, -76.0, -76.0]
-            and bb02_res["fallback_counts"] == [3, 3, 3]
-        )
+        bb02_ok = bb02_res["tm20_filtered"] == [-76.5, -76.5, -76.5] and bb02_res["tm20_counts"] == [10, 10, 10]
         cases.append(make_result(
             "BB-02", "FR-02",
-            "Agregasi Sliding Window dan Penyaringan Truncated Mean (TM20)",
-            "10 sampel/port berisi 4 lonjakan ekstrem (-40..-105 dBm) serta skenario <5 sampel (3 bacaan)",
-            "TM20 memangkas 20% ekor atas-bawah menjadi -76,5 dBm; skenario <5 sampel merata ke -76,0 dBm",
-            f"TM20={bb02_res['tm20_filtered']} (n={bb02_res['tm20_counts']}); fallback={bb02_res['fallback_filtered']} (n={bb02_res['fallback_counts']})",
+            "Agregasi Sliding Window dan Penyaringan Truncated Mean (TM20, N >= 5)",
+            "10 sampel/port berisi 4 lonjakan ekstrem (-40; -45; -99; -105 dBm) dan 6 nilai stabil",
+            "TM20 memangkas 20% ekor atas-bawah menghasilkan -76,5 dBm pada ketiga port",
+            f"TM20={bb02_res['tm20_filtered']} (n={bb02_res['tm20_counts']})",
             bb02_ok, bb02_res,
         ))
 
         # ------------------------------------------------------------------
-        # BB-03 (FR-03): Live 3D-LDPL + LLS_2D inference (FastAPI + Laravel E2E)
+        # BB-03 (FR-02): Direct Mean Fallback when N < 5 samples
         # ------------------------------------------------------------------
-        inf_status_03, inf_body_03 = http_json(
+        php_bb03 = """
+        $agg = app(\\App\\Modules\\Location\\Actions\\AggregateRawObservationsAction::class);
+        $now = \\Carbon\\CarbonImmutable::now('UTC');
+        $obsB = collect();
+        foreach ([1, 2, 3] as $port) {
+            foreach ([-75.0, -76.0, -77.0] as $idx => $rssi) {
+                $obsB->push(new \\App\\Modules\\Location\\Models\\RfidRawObservation([
+                    'epc' => 'BB03_TEST_B',
+                    'antenna_port' => $port,
+                    'rssi' => $rssi,
+                    'read_count' => 1,
+                    'source_timestamp' => $now->subMilliseconds(150 * $idx),
+                    'received_at' => $now,
+                    'is_time_skew_valid' => true,
+                ]));
+            }
+        }
+        $resB = $agg->execute('BB03_TEST_B', $obsB);
+        echo json_encode([
+            'fallback_filtered' => $resB->rssiFiltered,
+            'fallback_counts' => $resB->readCounts,
+        ]);
+        """
+        bb03_res = run_php(php_bb03)
+        bb03_ok = bb03_res["fallback_filtered"] == [-76.0, -76.0, -76.0] and bb03_res["fallback_counts"] == [3, 3, 3]
+        cases.append(make_result(
+            "BB-03", "FR-02",
+            "Mekanisme Fallback Rataan Langsung pada Sampel Sedikit (N < 5)",
+            "3 sampel/port (-75,0; -76,0; -77,0 dBm) di bawah batas M_min = 5",
+            "Fallback menghitung rataan langsung -76,0 dBm pada ketiga port tanpa pemangkasan ekor",
+            f"fallback={bb03_res['fallback_filtered']} (n={bb03_res['fallback_counts']})",
+            bb03_ok, bb03_res,
+        ))
+
+        # ------------------------------------------------------------------
+        # BB-04 (FR-03): Live 3D-LDPL + LLS_2D inference (FastAPI + Laravel E2E)
+        # ------------------------------------------------------------------
+        inf_status_04, inf_body_04 = http_json(
             "POST",
             f"{INFERENCE_BASE}/api/v1/spatial/infer-coordinate",
             {
@@ -287,7 +300,7 @@ def main() -> int:
                 "calibration_version": CAL_VERSION,
             },
         )
-        php_bb03 = f"""
+        php_bb04 = f"""
         $obs = \\App\\Modules\\Location\\Models\\RfidRawObservation::query()
             ->where('epc', '{TEST_EPC_PRIMARY}')
             ->get();
@@ -300,29 +313,29 @@ def main() -> int:
             'calibration' => $curr?->reference_calibration_version,
         ]);
         """
-        laravel_bb03 = run_php(php_bb03)
-        bb03_ok = (
-            inf_status_03 == 200
-            and inf_body_03["is_valid"] is True
-            and inf_body_03["estimation_status"] == "SUCCESS"
-            and round(inf_body_03["x_coordinate"], 3) == 2.114
-            and round(inf_body_03["y_coordinate"], 3) == 4.066
-            and laravel_bb03["status"] == "CURRENT"
-            and laravel_bb03["calibration"] == CAL_VERSION
+        laravel_bb04 = run_php(php_bb04)
+        bb04_ok = (
+            inf_status_04 == 200
+            and inf_body_04["is_valid"] is True
+            and inf_body_04["estimation_status"] == "SUCCESS"
+            and round(inf_body_04["x_coordinate"], 3) == 2.114
+            and round(inf_body_04["y_coordinate"], 3) == 4.066
+            and laravel_bb04["status"] == "CURRENT"
+            and laravel_bb04["calibration"] == CAL_VERSION
         )
         cases.append(make_result(
-            "BB-03", "FR-03",
+            "BB-04", "FR-03",
             "Inferensi Jarak 3D-LDPL dan Trilaterasi LLS_2D via HTTP REST",
             "Vektor TM20 [-76,46; -77,03; -76,75] dBm (n=[10,10,10], profil U05) via FastAPI & Laravel Action",
             f"HTTP 200 SUCCESS, koordinat (2,114; 4,066) m, sqrt(f)<=2,26 m, status CURRENT ({CAL_VERSION})",
-            f"HTTP {inf_status_03} {inf_body_03['estimation_status']}: ({inf_body_03['x_coordinate']:.3f}; {inf_body_03['y_coordinate']:.3f}) m, sqrt(f)={inf_body_03['geometric_discrepancy']:.3f} m, DB={laravel_bb03['status']}",
-            bb03_ok, {"fastapi": inf_body_03, "laravel": laravel_bb03},
+            f"HTTP {inf_status_04} {inf_body_04['estimation_status']}: ({inf_body_04['x_coordinate']:.3f}; {inf_body_04['y_coordinate']:.3f}) m, sqrt(f)={inf_body_04['geometric_discrepancy']:.3f} m, DB={laravel_bb04['status']}",
+            bb04_ok, {"fastapi": inf_body_04, "laravel": laravel_bb04},
         ))
 
         # ------------------------------------------------------------------
-        # BB-04 (FR-04): Missing antenna (<3 ports / <5 samples) -> INSUFFICIENT_OBSERVATIONS
+        # BB-05 (FR-04): Missing antenna (<3 ports) -> INSUFFICIENT_OBSERVATIONS
         # ------------------------------------------------------------------
-        inf_status_04, inf_body_04 = http_json(
+        inf_status_05, inf_body_05 = http_json(
             "POST",
             f"{INFERENCE_BASE}/api/v1/spatial/infer-coordinate",
             {
@@ -334,26 +347,26 @@ def main() -> int:
                 "calibration_version": CAL_VERSION,
             },
         )
-        bb04_ok = (
-            inf_status_04 == 200
-            and inf_body_04["is_valid"] is False
-            and inf_body_04["estimation_status"] == "FAILED"
-            and inf_body_04["failure_reason"] == "INSUFFICIENT_OBSERVATIONS"
-            and inf_body_04["x_coordinate"] is None
+        bb05_ok = (
+            inf_status_05 == 200
+            and inf_body_05["is_valid"] is False
+            and inf_body_05["estimation_status"] == "FAILED"
+            and inf_body_05["failure_reason"] == "INSUFFICIENT_OBSERVATIONS"
+            and inf_body_05["x_coordinate"] is None
         )
         cases.append(make_result(
-            "BB-04", "FR-04",
+            "BB-05", "FR-04",
             "Penolakan Pengamatan Antena Kurang dari 3 (INSUFFICIENT_OBSERVATIONS)",
             "Permintaan inferensi dengan read_counts=[10, 10, 0] (Antena 3 tidak membaca)",
             "is_valid=false, estimation_status=FAILED, failure_reason=INSUFFICIENT_OBSERVATIONS, koordinat null",
-            f"is_valid={inf_body_04['is_valid']}, status={inf_body_04['estimation_status']}, reason={inf_body_04['failure_reason']}, coord=({inf_body_04['x_coordinate']}, {inf_body_04['y_coordinate']})",
-            bb04_ok, inf_body_04,
+            f"is_valid={inf_body_05['is_valid']}, status={inf_body_05['estimation_status']}, reason={inf_body_05['failure_reason']}, coord=({inf_body_05['x_coordinate']}, {inf_body_05['y_coordinate']})",
+            bb05_ok, inf_body_05,
         ))
 
         # ------------------------------------------------------------------
-        # BB-05 (FR-04): Residual discrepancy > 2.26 m -> EXCEEDED_RESIDUAL_TOLERANCE + STALE
+        # BB-06 (FR-04): Residual discrepancy > 2.26 m -> EXCEEDED_RESIDUAL_TOLERANCE + STALE
         # ------------------------------------------------------------------
-        inf_status_05, inf_body_05 = http_json(
+        inf_status_06, inf_body_06 = http_json(
             "POST",
             f"{INFERENCE_BASE}/api/v1/spatial/infer-coordinate",
             {
@@ -365,7 +378,7 @@ def main() -> int:
                 "calibration_version": CAL_VERSION,
             },
         )
-        php_bb05 = f"""
+        php_bb06 = f"""
         $action = app(\\App\\Modules\\Location\\Actions\\InferContinuousCoordinatesAction::class);
         $now = \\Carbon\\CarbonImmutable::now('UTC')->addSeconds(5);
         $obs = collect();
@@ -389,30 +402,30 @@ def main() -> int:
             'y' => $curr?->coordinate_y,
         ]);
         """
-        laravel_bb05 = run_php(php_bb05)
-        bb05_ok = (
-            inf_status_05 == 200
-            and inf_body_05["is_valid"] is False
-            and inf_body_05["estimation_status"] == "FAILED"
-            and inf_body_05["failure_reason"] == "EXCEEDED_RESIDUAL_TOLERANCE"
-            and inf_body_05["geometric_discrepancy"] > 2.26
-            and laravel_bb05["status"] == "STALE"
-            and round(laravel_bb05["x"], 3) == 2.114
-            and round(laravel_bb05["y"], 3) == 4.066
+        laravel_bb06 = run_php(php_bb06)
+        bb06_ok = (
+            inf_status_06 == 200
+            and inf_body_06["is_valid"] is False
+            and inf_body_06["estimation_status"] == "FAILED"
+            and inf_body_06["failure_reason"] == "EXCEEDED_RESIDUAL_TOLERANCE"
+            and inf_body_06["geometric_discrepancy"] > 2.26
+            and laravel_bb06["status"] == "STALE"
+            and round(laravel_bb06["x"], 3) == 2.114
+            and round(laravel_bb06["y"], 3) == 4.066
         )
         cases.append(make_result(
-            "BB-05", "FR-04",
+            "BB-06", "FR-04",
             "Penolakan Anomali Residual Geometris > 2,26 m (EXCEEDED_RESIDUAL_TOLERANCE)",
             "Vektor RSSI anomali [-73,19; -73,30; -73,10] dBm (profil U04) pada tag berposisi valid (2,114; 4,066)",
             "FastAPI EXCEEDED_RESIDUAL_TOLERANCE (sqrt(f)>2,26 m); Laravel menahan koordinat (2,114; 4,066) berstatus STALE",
-            f"FastAPI {inf_body_05['failure_reason']} (sqrt(f)={inf_body_05['geometric_discrepancy']:.3f} m); DB status={laravel_bb05['status']}, pos=({laravel_bb05['x']:.3f}; {laravel_bb05['y']:.3f})",
-            bb05_ok, {"fastapi": inf_body_05, "laravel": laravel_bb05},
+            f"FastAPI {inf_body_06['failure_reason']} (sqrt(f)={inf_body_06['geometric_discrepancy']:.3f} m); DB status={laravel_bb06['status']}, pos=({laravel_bb06['x']:.3f}; {laravel_bb06['y']:.3f})",
+            bb06_ok, {"fastapi": inf_body_06, "laravel": laravel_bb06},
         ))
 
         # ------------------------------------------------------------------
-        # BB-06 (FR-04): Out-of-Bounds [0,13]x[0,7] rejection without clamping
+        # BB-07 (FR-04): Out-of-Bounds [0,13]x[0,7] rejection without clamping
         # ------------------------------------------------------------------
-        inf_status_06, inf_body_06 = http_json(
+        inf_status_07, inf_body_07 = http_json(
             "POST",
             f"{INFERENCE_BASE}/api/v1/spatial/infer-coordinate",
             {
@@ -424,7 +437,7 @@ def main() -> int:
                 "calibration_version": CAL_VERSION,
             },
         )
-        php_bb06 = f"""
+        php_bb07 = f"""
         $action = app(\\App\\Modules\\Location\\Actions\\InferContinuousCoordinatesAction::class);
         $now = \\Carbon\\CarbonImmutable::now('UTC')->addSeconds(10);
         $obs = collect();
@@ -455,26 +468,26 @@ def main() -> int:
             'hist_oob_y' => $oobHist?->coordinate_y,
         ]);
         """
-        laravel_bb06 = run_php(php_bb06)
-        bb06_ok = (
-            inf_status_06 == 200
-            and inf_body_06["is_valid"] is False
-            and inf_body_06["estimation_status"] == "OUT_OF_BOUNDS"
-            and (inf_body_06["x_coordinate"] > 13.0 or inf_body_06["x_coordinate"] < 0.0 or inf_body_06["y_coordinate"] < 0.0)
-            and round(laravel_bb06["curr_x"], 3) == 2.114
-            and laravel_bb06["hist_oob_x"] is not None
+        laravel_bb07 = run_php(php_bb07)
+        bb07_ok = (
+            inf_status_07 == 200
+            and inf_body_07["is_valid"] is False
+            and inf_body_07["estimation_status"] == "OUT_OF_BOUNDS"
+            and (inf_body_07["x_coordinate"] > 13.0 or inf_body_07["x_coordinate"] < 0.0 or inf_body_07["y_coordinate"] < 0.0)
+            and round(laravel_bb07["curr_x"], 3) == 2.114
+            and laravel_bb07["hist_oob_x"] is not None
         )
         cases.append(make_result(
-            "BB-06", "FR-04",
+            "BB-07", "FR-04",
             "Penolakan Koordinat di Luar Batas Area Kerja Tanpa Clamping (OUT_OF_BOUNDS)",
             "Vektor RSSI ekstrem [-92,0; -92,0; -64,0] dBm menghasilkan solusi mentah di luar [0,13]x[0,7] m",
             "FastAPI OUT_OF_BOUNDS (is_valid=false) tanpa clamping; DB aktif tetap (2,114; 4,066), koordinat mentah dicatat ke riwayat OUT_OF_BOUNDS",
-            f"FastAPI OUT_OF_BOUNDS ({inf_body_06['x_coordinate']:.2f}; {inf_body_06['y_coordinate']:.2f}) m; aktif tetap ({laravel_bb06['curr_x']:.3f}; {laravel_bb06['curr_y']:.3f}) m",
-            bb06_ok, {"fastapi": inf_body_06, "laravel": laravel_bb06},
+            f"FastAPI OUT_OF_BOUNDS ({inf_body_07['x_coordinate']:.2f}; {inf_body_07['y_coordinate']:.2f}) m; aktif tetap ({laravel_bb07['curr_x']:.3f}; {laravel_bb07['curr_y']:.3f}) m",
+            bb07_ok, {"fastapi": inf_body_07, "laravel": laravel_bb07},
         ))
 
         # ------------------------------------------------------------------
-        # BB-07 (FR-04): Schema strictness (INV-LOC-003), calibration guard (HTTP 422), & singularity
+        # BB-08 (FR-04): API HTTP 422 on unknown calibration_version
         # ------------------------------------------------------------------
         st_cal, body_cal = http_json(
             "POST",
@@ -488,6 +501,19 @@ def main() -> int:
                 "calibration_version": "UNKNOWN-VERSION-X",
             },
         )
+        bb08_ok = st_cal == 422
+        cases.append(make_result(
+            "BB-08", "FR-04",
+            "Penolakan API terhadap Versi Kalibrasi Tidak Terdaftar (HTTP 422)",
+            "POST /api/v1/spatial/infer-coordinate dengan calibration_version='UNKNOWN-VERSION-X'",
+            "Server inferensi menolak permintaan dengan HTTP 422 Unprocessable Entity",
+            f"HTTP {st_cal} (kalibrasi asing ditolak)",
+            bb08_ok, body_cal,
+        ))
+
+        # ------------------------------------------------------------------
+        # BB-09 (FR-04): API HTTP 422 on forbidden part metadata (INV-LOC-003)
+        # ------------------------------------------------------------------
         st_meta, body_meta = http_json(
             "POST",
             f"{INFERENCE_BASE}/api/v1/spatial/infer-coordinate",
@@ -500,6 +526,19 @@ def main() -> int:
                 "part_name": "Heavy Cylinder",
             },
         )
+        bb09_ok = st_meta == 422
+        cases.append(make_result(
+            "BB-09", "FR-04",
+            "Validasi Independensi Fitur API terhadap Atribut Administratif Part (HTTP 422)",
+            "POST /api/v1/spatial/infer-coordinate menyisipkan atribut terlarang part_name='Heavy Cylinder'",
+            "Validasi skema ketat FastAPI menolak atribut non-radio dengan HTTP 422",
+            f"HTTP {st_meta} (atribut administratif ditolak)",
+            bb09_ok, body_meta,
+        ))
+
+        # ------------------------------------------------------------------
+        # BB-10 (FR-04): Collinear geometry matrix singularity (SINGULAR_GEOMETRY)
+        # ------------------------------------------------------------------
         sing_out = run_cmd([
             "docker", "exec", INF_CONTAINER, "python", "-c",
             (
@@ -510,28 +549,22 @@ def main() -> int:
             ),
         ])
         sing_res = json.loads(sing_out)
-        bb07_ok = (
-            st_cal == 422
-            and st_meta == 422
-            and sing_res["is_valid"] is False
-            and sing_res["reason"] == "SINGULAR_GEOMETRY"
-        )
+        bb10_ok = sing_res["is_valid"] is False and sing_res["reason"] == "SINGULAR_GEOMETRY"
         cases.append(make_result(
-            "BB-07", "FR-04",
-            "Validasi Skema Ketat (HTTP 422) dan Deteksi Matriks Geometri Singular",
-            "Request calibration_version asing, penyusupan atribut part_name, serta uji geometri kolinear pada solver",
-            "Penolakan HTTP 422 untuk versi kalibrasi asing dan metadata bisnis; solver mendeteksi SINGULAR_GEOMETRY",
-            f"HTTP {st_cal} (kalibrasi asing), HTTP {st_meta} (atribut terlarang), solver={sing_res['reason']}",
-            bb07_ok, {"cal_422": body_cal, "meta_422": body_meta, "singular": sing_res},
+            "BB-10", "FR-04",
+            "Deteksi Singularitas Matriks Geometri Tiga Antena Kolinear (SINGULAR_GEOMETRY)",
+            "Uji solver LdplTrilaterationSolver dengan 3 posisi antena kolinear (1,1), (2,2), (3,3)",
+            "Solver mengembalikan is_valid=false dengan kode failure_reason=SINGULAR_GEOMETRY",
+            f"is_valid={sing_res['is_valid']}, reason={sing_res['reason']}",
+            bb10_ok, sing_res,
         ))
 
         # ------------------------------------------------------------------
-        # BB-08 (FR-05): Lifecycle transitions & unseen tag fail-closed (BELUM_TERAMATI)
+        # BB-11 (FR-05): Unseen tag fail-closed -> BELUM_TERAMATI (NULL, no (0,0))
         # ------------------------------------------------------------------
-        php_bb08 = f"""
+        php_bb11 = f"""
         $action = app(\\App\\Modules\\Location\\Actions\\InferContinuousCoordinatesAction::class);
         $now = \\Carbon\\CarbonImmutable::now('UTC');
-        // Unseen tag with insufficient reads (<5 on Port 3) -> must stay NULL in rfid_coordinates_current
         $obsUnseen = collect();
         foreach ([1 => -75.0, 2 => -75.0, 3 => -75.0] as $port => $rssi) {{
             $cnt = ($port === 3) ? 2 : 8;
@@ -548,10 +581,26 @@ def main() -> int:
             }}
         }}
         $unseenCurr = $action->executeForEpc('{TEST_EPC_UNSEEN}', $obsUnseen, '{CAL_VERSION}');
+        echo json_encode(['unseen_is_null' => ($unseenCurr === null)]);
+        """
+        bb11_res = run_php(php_bb11)
+        bb11_ok = bb11_res["unseen_is_null"] is True
+        cases.append(make_result(
+            "BB-11", "FR-05",
+            "Penetapan Fail-Closed Status BELUM_TERAMATI bagi Tag Baru Tanpa Estimasi Sah",
+            f"Tag baru {TEST_EPC_UNSEEN} dengan bacaan Port 3 kurang dari 5 sampel (gagal gerbang)",
+            "Koordinat aktif tetap NULL (BELUM_TERAMATI) tanpa membuat titik awal sembarang (0,0)",
+            f"tag_baru_null={bb11_res['unseen_is_null']}",
+            bb11_ok, bb11_res,
+        ))
 
-        // Transition primary tag back from STALE -> CURRENT on valid observation
+        # ------------------------------------------------------------------
+        # BB-12 (FR-05): Recovery from STALE -> CURRENT on valid observation
+        # ------------------------------------------------------------------
+        php_bb12 = f"""
+        $action = app(\\App\\Modules\\Location\\Actions\\InferContinuousCoordinatesAction::class);
+        $tRec = \\Carbon\\CarbonImmutable::now('UTC')->addSeconds(15);
         $obsRecover = collect();
-        $tRec = $now->addSeconds(15);
         foreach ([1 => -76.46, 2 => -77.03, 3 => -76.75] as $port => $rssi) {{
             for ($i = 0; $i < 8; $i++) {{
                 $obsRecover->push(new \\App\\Modules\\Location\\Models\\RfidRawObservation([
@@ -566,38 +615,51 @@ def main() -> int:
             }}
         }}
         $recCurr = $action->executeForEpc('{TEST_EPC_PRIMARY}', $obsRecover, '{CAL_VERSION}');
-
-        // Check staleness expiry logic (>30s / >120s age evaluation against query)
-        $query = app(\\App\\Modules\\Location\\Queries\\GetPreMachiningCoordinatesQuery::class);
-        $payload = $query->execute();
-        $staleItems = collect($payload['tracked_parts'])->where('epc', 'E280689400004035E34544F1')->first();
-
         echo json_encode([
-            'unseen_is_null' => ($unseenCurr === null),
             'recovered_status' => $recCurr?->status?->value ?? $recCurr?->status,
-            'historical_stale_status' => $staleItems['status'] ?? null,
-            'staleness_timeout_cfg' => $payload['summary']['staleness_timeout_seconds'] ?? null,
+            'x' => $recCurr?->coordinate_x,
+            'y' => $recCurr?->coordinate_y,
         ]);
         """
-        bb08_res = run_php(php_bb08)
-        bb08_ok = (
-            bb08_res["unseen_is_null"] is True
-            and bb08_res["recovered_status"] == "CURRENT"
-            and bb08_res["historical_stale_status"] == "STALE"
-        )
+        bb12_res = run_php(php_bb12)
+        bb12_ok = bb12_res["recovered_status"] == "CURRENT"
         cases.append(make_result(
-            "BB-08", "FR-05",
-            "Manajemen Siklus Status TERKINI, TERTAHAN, dan Fail-Closed BELUM_TERAMATI",
-            "Tag baru gagal gerbang (<5 bacaan Port 3), pemulihan tag BB000001 ke valid, serta tag kedaluwarsa timeout",
-            "Tag baru tetap NULL (BELUM_TERAMATI, tanpa koordinat (0,0)); tag pulih -> CURRENT; tag lewat batas waktu -> STALE",
-            f"tag_baru_null={bb08_res['unseen_is_null']}, pemulihan={bb08_res['recovered_status']}, lewat_timeout={bb08_res['historical_stale_status']}",
-            bb08_ok, bb08_res,
+            "BB-12", "FR-05",
+            "Pemulihan Status Lokasi dari TERTAHAN Kembali ke TERKINI",
+            f"Observasi valid 3 antena masuk untuk tag {TEST_EPC_PRIMARY} yang sebelumnya berstatus STALE",
+            "Status aktif pulih menjadi CURRENT dengan koordinat valid terbaru",
+            f"recovered_status={bb12_res['recovered_status']}, pos=({bb12_res['x']:.3f}; {bb12_res['y']:.3f}) m",
+            bb12_ok, bb12_res,
         ))
 
         # ------------------------------------------------------------------
-        # BB-09 (FR-06): Coordinate trace history & calibration provenance
+        # BB-13 (FR-05): Staleness timeout (>30 s) -> TERTAHAN (STALE)
         # ------------------------------------------------------------------
-        php_bb09 = f"""
+        php_bb13 = """
+        $query = app(\\App\\Modules\\Location\\Queries\\GetPreMachiningCoordinatesQuery::class);
+        $payload = $query->execute();
+        $staleItem = collect($payload['tracked_parts'])->where('epc', 'E280689400004035E34544F1')->first();
+        echo json_encode([
+            'historical_stale_status' => $staleItem['status'] ?? null,
+            'staleness_timeout_cfg' => $payload['summary']['staleness_timeout_seconds'] ?? null,
+            'has_last_coords' => isset($staleItem['coordinate_x'], $staleItem['coordinate_y']),
+        ]);
+        """
+        bb13_res = run_php(php_bb13)
+        bb13_ok = bb13_res["historical_stale_status"] == "STALE" and bb13_res["has_last_coords"] is True
+        cases.append(make_result(
+            "BB-13", "FR-05",
+            "Transisi Kedaluwarsa Status ke TERTAHAN Melewati Batas Waktu 30 Detik",
+            "Evaluasi GetPreMachiningCoordinatesQuery untuk tag uji yang melampaui ambang staleness 30 s",
+            "Status beralih menjadi STALE sambil mempertahankan koordinat valid terakhir",
+            f"status={bb13_res['historical_stale_status']}, timeout_cfg={bb13_res['staleness_timeout_cfg']} s, has_coords={bb13_res['has_last_coords']}",
+            bb13_ok, bb13_res,
+        ))
+
+        # ------------------------------------------------------------------
+        # BB-14 (FR-06): Coordinate trace history & calibration provenance
+        # ------------------------------------------------------------------
+        php_bb14 = f"""
         $hist = \\App\\Modules\\Location\\Models\\RfidCoordinateHistory::query()
             ->where('epc', '{TEST_EPC_PRIMARY}')
             ->orderBy('calculated_at')
@@ -608,26 +670,24 @@ def main() -> int:
             'calibrations' => $hist->pluck('reference_calibration_version')->unique()->values()->all(),
         ]);
         """
-        bb09_res = run_php(php_bb09)
-        bb09_ok = (
-            bb09_res["count"] >= 4
-            and set(["CURRENT", "FAILED", "OUT_OF_BOUNDS"]).issubset(set(bb09_res["statuses"]))
-            and CAL_VERSION in bb09_res["calibrations"]
+        bb14_res = run_php(php_bb14)
+        bb14_ok = (
+            bb14_res["count"] >= 4
+            and {"CURRENT", "FAILED", "OUT_OF_BOUNDS"}.issubset(set(bb14_res["statuses"]))
+            and CAL_VERSION in bb14_res["calibrations"]
         )
         cases.append(make_result(
-            "BB-09", "FR-06",
+            "BB-14", "FR-06",
             "Pencatatan Riwayat Jejak Spasial dan Provenansi Versi Kalibrasi",
             f"Inspeksi seluruh baris rfid_coordinates_history untuk EPC {TEST_EPC_PRIMARY}",
             f"Tercatat kronologis status CURRENT, FAILED, OUT_OF_BOUNDS beserta provenansi {CAL_VERSION}",
-            f"{bb09_res['count']} entri riwayat, status={bb09_res['statuses']}, kalibrasi={bb09_res['calibrations']}",
-            bb09_ok, bb09_res,
+            f"{bb14_res['count']} entri riwayat, status={bb14_res['statuses']}, kalibrasi={bb14_res['calibrations']}",
+            bb14_ok, bb14_res,
         ))
 
         # ------------------------------------------------------------------
-        # BB-10 & BB-11 (FR-07): Live Web UI Playwright verification & screenshots
+        # BB-15..BB-23 (FR-07): Live Web UI Playwright verification & screenshots
         # ------------------------------------------------------------------
-        # Ensure active configuration head points to v2 (CAL_VERSION) inside the
-        # non-destructive test transaction before launching Playwright UI checks.
         psql_query(
             f"UPDATE localization_configuration_head SET active_version_id = "
             f"(SELECT id FROM localization_configuration_versions WHERE active_model_version = '{CAL_VERSION}' ORDER BY version ASC LIMIT 1) "
@@ -635,7 +695,7 @@ def main() -> int:
         )
         pre_cfg_ver_count = int(psql_query("SELECT count(*) FROM localization_configuration_versions;"))
 
-        ui_out = run_cmd([
+        run_cmd([
             "node",
             str(UI_SCRIPT),
             str(SCREENSHOTS_DIR),
@@ -643,47 +703,114 @@ def main() -> int:
             TEST_EPC_PRIMARY,
         ])
         post_cfg_ver_count = int(psql_query("SELECT count(*) FROM localization_configuration_versions;"))
+        cfg_version_unchanged = post_cfg_ver_count == pre_cfg_ver_count
         ui_json = json.loads((RESULTS_DIR / "ui_checks.json").read_text(encoding="utf-8"))
 
-        bb10 = ui_json["bb10"]
-        bb10_ok = (
-            bb10["filtered_epc_visible"]
-            and bb10["has_status_badge"]
-            and bb10["drawer_opened"]
-            and bb10["drawer_has_calibration"]
-            and bb10["drawer_has_history"]
+        # Compose publication-grade 2x2 multi-panel validation figure for Gambar 4.4
+        run_cmd([sys.executable, str(COMPOSER_SCRIPT)])
+
+        # BB-15: Monitoring 2D map, filter, & drawer
+        bb15 = ui_json["bb15"]
+        bb15_ok = (
+            bb15["filtered_epc_visible"]
+            and bb15["has_status_badge"]
+            and bb15["drawer_opened"]
+            and bb15["drawer_has_calibration"]
+            and bb15["drawer_has_history"]
         )
         cases.append(make_result(
-            "BB-10", "FR-07",
+            "BB-15", "FR-07",
             "Visualisasi Peta 2D, Pencarian/Filter Status, dan Panel Drawer Detail Part",
             f"Navigasi headless Chromium ke /pre-machining/monitoring, filter '{TEST_EPC_PRIMARY}', buka drawer",
-            "Peta 2D menampilkan tag uji & lencana status; drawer memuat koordinat, RSSI per antena, versi kalibrasi, & riwayat",
-            f"filter_ok={bb10['filtered_epc_visible']}, status_ui={bb10['has_status_badge']}, drawer={bb10['drawer_opened']}, kalibrasi={bb10['drawer_has_calibration']}, riwayat={bb10['drawer_has_history']}",
-            bb10_ok, bb10,
+            "Peta 2D menampilkan pin terfilter & badge status; drawer memuat koordinat, RSSI, versi kalibrasi, & riwayat",
+            f"filter_ok={bb15['filtered_epc_visible']}, status_ui={bb15['has_status_badge']}, drawer={bb15['drawer_opened']}, kalibrasi={bb15['drawer_has_calibration']}, riwayat={bb15['drawer_has_history']}",
+            bb15_ok, bb15,
         ))
 
-        bb11 = ui_json["bb11"]
-        cfg_version_unchanged = (post_cfg_ver_count == pre_cfg_ver_count)
-        bb11["config_version_count_unchanged"] = cfg_version_unchanged
-        bb11_ok = (
-            bb11["has_online_badge"]
-            and bb11["has_calibration_version"]
-            and bb11["has_ldpl_lls"]
-            and bb11["has_interval_2500"]
-            and bb11["unknown_cal_error_visible"]
-            and bb11["collinear_error_visible"]
-            and bb11["oob_antenna_error_visible"]
-            and bb11["stayed_on_create_form"]
-            and cfg_version_unchanged
+        # BB-16: Happy-path Configuration page
+        bb16 = ui_json["bb16"]
+        bb16_ok = (
+            bb16["has_online_badge"]
+            and bb16["has_calibration_version"]
+            and bb16["has_ldpl_lls"]
+            and bb16["has_interval_2500"]
         )
         cases.append(make_result(
-            "BB-11", "FR-07",
-            "Antarmuka Manajemen Konfigurasi Model Spasial (Versi 2) dan Notifikasi Validasi",
-            "Navigasi headless Chromium ke /pre-machining/configuration serta uji penolakan form /create (versi kalibrasi asing UNKNOWN-VERSION-X, 3 antena kolinear, & koordinat antena di luar batas)",
-            f"Halaman konfigurasi menampilkan ONLINE, LDPL_LLS, interval 2500 ms, {CAL_VERSION}; form menolak ketiga masukan tidak valid dengan notifikasi error UI tanpa menerbitkan versi baru",
-            f"ONLINE={bb11['has_online_badge']}, LDPL_LLS={bb11['has_ldpl_lls']}, interval_2500={bb11['has_interval_2500']}, bundle={bb11['has_calibration_version']}, err_kalibrasi_asing={bb11['unknown_cal_error_visible']}, err_kolinear={bb11['collinear_error_visible']}, err_antena_oob={bb11['oob_antenna_error_visible']}, versi_tidak_bertambah={cfg_version_unchanged}",
-            bb11_ok, bb11,
+            "BB-16", "FR-07",
+            "Antarmuka Pengelolaan Konfigurasi Model Spasial Aktif (Versi 2)",
+            "Navigasi headless Chromium ke /pre-machining/configuration",
+            f"Halaman menampilkan status server ONLINE, metode LDPL_LLS, interval 2500 ms, dan {CAL_VERSION}",
+            f"ONLINE={bb16['has_online_badge']}, LDPL_LLS={bb16['has_ldpl_lls']}, interval_2500={bb16['has_interval_2500']}, bundle={bb16['has_calibration_version']}",
+            bb16_ok, bb16,
         ))
+
+        # BB-17..BB-23: Dedicated negative-path UI form validation scenarios
+        ui_validation_specs = [
+            (
+                "BB-17", "bb17",
+                "Validasi Form UI: Penolakan Versi Kalibrasi JSON Tidak Terdaftar",
+                "Isi active_model_version='UNKNOWN-VERSION-X' pada /pre-machining/configuration/create lalu submit",
+                "Form menampilkan notifikasi error merah pada active_model_version tanpa menerbitkan versi baru",
+                "UNKNOWN-VERSION-X",
+            ),
+            (
+                "BB-18", "bb18",
+                "Validasi Form UI: Penolakan Geometri Tiga Antena Kolinear",
+                "Isi koordinat 3 antena segaris (1,1), (2,2), (3,3) pada /pre-machining/configuration/create lalu submit",
+                "Form menampilkan notifikasi error merah kolinearitas pada geometri antena tanpa menerbitkan versi baru",
+                "kollinear",
+            ),
+            (
+                "BB-19", "bb19",
+                "Validasi Form UI: Penolakan Koordinat Antena di Luar Batas Area Kerja",
+                "Isi x_m=15,0 m (>13,0 m) pada Antena 1 di /pre-machining/configuration/create lalu submit",
+                "Form menampilkan notifikasi error merah koordinat di luar batas operasional tanpa menerbitkan versi baru",
+                "di luar batas",
+            ),
+            (
+                "BB-20", "bb20",
+                "Validasi Form UI: Penolakan Posisi Koordinat (X, Y) Dua Antena Duplikat",
+                "Isi koordinat (X, Y) Antena 2 identik dengan Antena 1 (0,70; 3,30) lalu submit",
+                "Form menampilkan notifikasi error merah posisi koordinat harus saling berbeda tanpa menerbitkan versi baru",
+                "berbeda",
+            ),
+            (
+                "BB-21", "bb21",
+                "Validasi Form UI: Penolakan Nomor Port Antena Duplikat",
+                "Ubah nomor port Antena 2 menjadi 1 (duplikat Port 1, 1, 3) lalu submit",
+                "Form menampilkan notifikasi error merah 'Nomor port antena tidak boleh duplikat.' tanpa menerbitkan versi baru",
+                "duplikat",
+            ),
+            (
+                "BB-22", "bb22",
+                "Validasi Form UI: Penolakan Interval Pembaruan di Luar Batas 500–60000 ms",
+                "Isi update_interval_ms=300 ms (<500 ms) pada /pre-machining/configuration/create lalu submit",
+                "Form menampilkan notifikasi error merah 'Interval pembaruan minimal adalah 500 ms.' tanpa menerbitkan versi baru",
+                "500 ms",
+            ),
+            (
+                "BB-23", "bb23",
+                "Validasi Form UI: Penolakan Dimensi Bounding Box di Luar Batas 1,0–100,0 m",
+                "Isi bounding_box_x_meters=0,5 m (<1,0 m) pada /pre-machining/configuration/create lalu submit",
+                "Form menampilkan notifikasi error merah batas minimal bounding_box_x_meters tanpa menerbitkan versi baru",
+                "1",
+            ),
+        ]
+
+        for cid, key, title, inp, exp, expected_substr in ui_validation_specs:
+            rec = ui_json[key]
+            rec["config_version_count_unchanged"] = cfg_version_unchanged
+            ok = (
+                rec["error_visible"]
+                and expected_substr.lower() in rec["error_text"].lower()
+                and rec["stayed_on_create_form"]
+                and cfg_version_unchanged
+            )
+            cases.append(make_result(
+                cid, "FR-07", title, inp, exp,
+                f"error_ui='{rec['error_text']}', tetap_di_form={rec['stayed_on_create_form']}, versi_tidak_bertambah={cfg_version_unchanged}",
+                ok, rec,
+            ))
 
     finally:
         restore_database()
@@ -725,7 +852,6 @@ def main() -> int:
     }
     log_path.write_text(json.dumps(summary_payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # Remove intermediate ui_checks.json now merged into execution log
     (RESULTS_DIR / "ui_checks.json").unlink(missing_ok=True)
 
     print(json.dumps({

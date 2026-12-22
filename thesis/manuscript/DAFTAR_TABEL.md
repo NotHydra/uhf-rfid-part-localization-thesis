@@ -11,7 +11,7 @@
 | **Tabel 3.3.** | Daftar Kebutuhan Perangkat Keras dan Bahan | 59 |
 | **Tabel 3.4.** | Daftar Kebutuhan Perangkat Lunak | 60 |
 | **Tabel 4.1.** | Realisasi Komponen Sistem Lokalisasi | 62 |
-| **Tabel 4.2.** | Hasil Pengujian *Black Box* `BB-01`–`BB-11` terhadap Kebutuhan Fungsional Inti | 65 |
+| **Tabel 4.2.** | Hasil Pengujian *Black Box* `BB-01`–`BB-23` terhadap Kebutuhan Fungsional Inti | 65 |
 | **Tabel 4.3.** | Ringkasan Data Kalibrasi per Antena | 69 |
 | **Tabel 4.4.** | Parameter Kalibrasi Penuh 3D-LDPL per Antena | 69 |
 | **Tabel 4.5.** | Parameter Kalibrasi Terbaik 3D-LDPL per Antena | 72 |
