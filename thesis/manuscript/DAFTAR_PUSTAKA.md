@@ -58,6 +58,8 @@ Shi, Y., Shi, W., Liu, X. dan Xiao, X., 2020. An RSSI Classification and Tracing
 
 Stefanoni, M., Kovács, I., Sarcevic, P. dan Odry, Á., 2025. A Survey on the Main Techniques Adopted in Indoor and Outdoor Localization. *Electronics*, 14(10), 2069, pp.1–49. https://doi.org/10.3390/electronics14102069.
 
+Thielens, A., Benarrouch, R., Wielandt, S., Anderson, M.G., Moin, A., Cathelin, A. dan Rabaey, J.M., 2018. A Comparative Study of On-Body Radio-Frequency Links in the 420 MHz–2.4 GHz Range. *Sensors*, 18(12), 4165, pp.1–24. https://doi.org/10.3390/s18124165.
+
 Tong, H., Deng, Q., Zhang, T. dan Bi, Y., 2018. A low-cost indoor localization system based on received signal strength indicator by modifying trilateration for harsh environments. *International Journal of Distributed Sensor Networks*, 14(6), pp.1–11. https://doi.org/10.1177/1550147718779680.
 
 Tran, Q.-K. dan Ryoo, Y.-J., 2025. Multi-Sensor Fusion Framework for Reliable Localization and Trajectory Tracking of Mobile Robot by Integrating UWB, Odometry, and AHRS. *Biomimetics*, 10(7), 478, pp.1–23. https://doi.org/10.3390/biomimetics10070478.

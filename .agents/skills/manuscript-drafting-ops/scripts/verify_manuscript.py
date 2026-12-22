@@ -192,6 +192,11 @@ prohibited_global = [
     "suku *shadowing*",
     "suku $",
     "dekade",
+    "jarak pisah",
+    "pencocokan kurva",
+    "teorema limit pusat",
+    "hukum bilangan besar",
+    "kanal",
 ]
 prohibited_bab2 = [
     "antena pengindera",
