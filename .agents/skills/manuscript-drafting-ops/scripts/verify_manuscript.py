@@ -498,12 +498,14 @@ if fig_numbers != expected_numbers:
 else:
     print(f"PASSED: Exactly 10 figures sequentially numbered (Gambar 2.1 to 2.10) across Bab 2.")
 
-# 8. Check Zero Narrative Semicolons in Manuscript Prose (Pola 120)
-print("\n[8] Checking Zero Narrative Semicolons in Manuscript Prose (Pola 120)...")
+# 8. Check Zero Narrative Semicolons & Mid-Sentence Colons in Manuscript Prose (Pola 120 & Pola 132)
+print("\n[8] Checking Zero Narrative Semicolons & Mid-Sentence Colons in Manuscript Prose (Pola 120 & Pola 132)...")
 semicolon_errors = []
+colon_errors = []
 for file_path in md_files:
     if "AGENTS.md" in file_path:
         continue
+    base_name = os.path.basename(file_path)
     with open(file_path, "r", encoding="utf-8") as f:
         lines = f.readlines()
 
@@ -536,13 +538,33 @@ for file_path in md_files:
         if ";" in cleaned:
             semicolon_errors.append((file_path, line_idx + 1, sline))
 
+        # Check mid-sentence explanatory colons in narrative prose (Pola 132)
+        if base_name != "DAFTAR_PUSTAKA.md" and sline and not (
+            sline.startswith("#")
+            or sline.startswith("|")
+            or sline.startswith(">")
+            or sline.startswith("![")
+            or sline.startswith("*(Sumber:")
+            or sline.startswith("_(Sumber:")
+            or sline.startswith("**Kata kunci:**")
+            or sline.startswith("***Keywords:***")
+        ):
+            colon_cleaned = re.sub(r'https?://\S+', '', cleaned)
+            colon_cleaned = re.sub(r'\b\d+:\d+\b', '', colon_cleaned)
+            if re.search(r':\s+\S', colon_cleaned):
+                colon_errors.append((file_path, line_idx + 1, sline))
+
 if semicolon_errors:
     print(f"FAILED: Found narrative semicolons (;) in manuscript prose:")
     for fp, lno, text in semicolon_errors:
         print(f"  - {os.path.basename(fp)}:{lno}: {text}")
     sys.exit(1)
-else:
-    print("PASSED: Zero narrative semicolons found across all manuscript prose.")
+if colon_errors:
+    print(f"FAILED: Found mid-sentence narrative colons (:) in manuscript prose:")
+    for fp, lno, text in colon_errors:
+        print(f"  - {os.path.basename(fp)}:{lno}: {text}")
+    sys.exit(1)
+print("PASSED: Zero narrative semicolons and zero mid-sentence narrative colons found across all manuscript prose.")
 
 # 9. Check DOX, Rule, and Skill File Sizes (< 24,000 Bytes), Frontmatter & Relative Links
 print("\n[9] Checking DOX, Rule & Skill File Sizes (< 24,000 B) and Relative Links...")
