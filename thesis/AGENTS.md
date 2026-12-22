@@ -44,7 +44,7 @@
    - Author: `Rizky Irswanda Ramadhana`, NIM `11231089`, Study Program `Informatika` (`S-1 Informatika`), Department `Jurusan Teknik Elektro, Informatika, dan Bisnis`, Faculty `Fakultas Sains dan Teknologi Informasi`, `Institut Teknologi Kalimantan`.
    - Approval place/date: `Balikpapan, 15 September 2026`.
    - Advisors: Primary Advisor `Boby Mugi Pratama, S.Si., M.Han.` (`[REDACTED-NIP]`); Secondary Advisor `Adi Mahmud Jaya Marindra, S.T., M.Eng., Ph.D.` (`[REDACTED-NIP]`).
-   - Examiners (`LEMBAR_PENGESAHAN.md`): Penguji I `Aninditya Anggari Nuryono, S.T., M.Eng.`; Penguji II `Bima Prihasto, S.Si., M.Si., Ph.D.`.
+   - Examiners (`LEMBAR_PENGESAHAN.md`): Penguji I `Aninditya Anggari Nuryono, S.T., M.Eng.` (`[REDACTED-NIP]`); Penguji II `Bima Prihasto, S.Si., M.Si., Ph.D.` (`[REDACTED-NIP]`).
    - Keywords: `UHF RFID, RSSI, lokalisasi part, trilaterasi, Log-Distance Path Loss` (Indonesian) and `UHF RFID, RSSI, part localization, trilateration, Log-Distance Path Loss` (English).
 
 4. **Bab I Contracts (`1.1_Latar_Belakang.md` – `1.8_Mitra.md`)**:
@@ -86,6 +86,7 @@
 - Edit the modular subchapter and sub-subchapter files inside `thesis/manuscript/` (`1.1_...` through `5.2_...`, including `X.Y.Z_*.md`, plus future Lampiran files) directly and keep all index files (`BAB_1.md`–`BAB_5.md`, `DAFTAR_*.md`) synchronized.
 - Keep advisor/examiner email drafts in `thesis/correspondence/` aligned with the current manuscript structure and partner nomenclature (`PT Komatsu Remanufacturing Asia`).
 - Store active embedded figures in `thesis/assets/images/`, editable `.drawio` diagrams in `thesis/assets/diagrams/`, and legacy/unreferenced image drafts in `thesis/assets/images/archive/`.
+- Track post-defense administrative closeout (SIDATA FSTI ACC revisions, Turnitin, scientific article, `FormTA-07`, FSTI Yudisium, SKL, and Wisuda ke-22) under [`../graduation/AGENTS.md`](../graduation/AGENTS.md) (`../graduation/POST_DEFENSE_CHECKLIST.md`) rather than mixing operational graduation trackers into `thesis/manuscript/`.
 
 ## Verification
 
