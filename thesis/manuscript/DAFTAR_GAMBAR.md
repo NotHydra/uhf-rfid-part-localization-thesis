@@ -30,23 +30,24 @@
 | **Gambar 4.8.** | Lanskap Pencarian `2.065` Kombinasi Titik Kalibrasi 3D-LDPL | 71 |
 | **Gambar 4.9.** | Perbandingan Kurva Kalibrasi Terbaik pada Jalur Tanpa Pemrosesan Awal dan Agregasi *Truncated Mean* | 72 |
 | **Gambar 4.10.** | Perbandingan Kurva 3D-LDPL Empiris dengan Model Ruang Bebas $n = 2{,}0$ dan $\gamma = 4{,}0$ | 73 |
-| **Gambar 4.11.** | *Timeline* RSSI Mentah Evaluasi *Grid* Antena 1 | 75 |
-| **Gambar 4.12.** | *Timeline* RSSI Mentah Evaluasi *Grid* Antena 2 | 76 |
-| **Gambar 4.13.** | *Timeline* RSSI Mentah Evaluasi *Grid* Antena 3 | 76 |
-| **Gambar 4.14.** | Peta Vektor Galat Lokalisasi 2D pada 12 Variasi Model dan Agregasi | 78 |
-| **Gambar 4.15.** | Galat Euclidean per Titik Uji pada 12 Variasi | 78 |
-| **Gambar 4.16.** | Rata-Rata Galat per Zona Geometri Segitiga Antena pada Agregasi *Truncated Mean* | 79 |
-| **Gambar 4.17.** | Presisi Keterulangan per Titik Uji pada Kalibrasi Terbaik Tanpa Pemrosesan Awal | 81 |
-| **Gambar 4.18.** | Antarmuka Pemantauan dengan Kartu Status dan Penanda Posisi Ditahan | 82 |
-| **Gambar 4.19.** | Proporsi Status `TERKINI` pada 12 Variasi Model dan Agregasi | 83 |
-| **Gambar 4.20.** | Distribusi Status Lokalisasi per Titik Uji pada Konfigurasi Kalibrasi Terbaik | 84 |
-| **Gambar 4.21.** | Halaman Konfigurasi Model Spasial Aktif Versi 2 | 87 |
-| **Gambar 4.22.** | Tampilan Antarmuka Pemantauan *Tag* Uji pada Titik `U01` | 89 |
-| **Gambar 4.23.** | Tampilan Antarmuka Pemantauan *Tag* Uji pada Titik `U02` | 90 |
-| **Gambar 4.24.** | Tampilan Antarmuka Pemantauan *Tag* Uji pada Titik `U03` | 91 |
-| **Gambar 4.25.** | Tampilan Antarmuka Pemantauan *Tag* Uji saat Penahanan Posisi pada Titik `U04` | 92 |
-| **Gambar 4.26.** | Panel Detail *Part* Uji dengan Pemulihan Status Terkini, Provenansi Kalibrasi, dan Riwayat Koordinat pada Titik `U05` | 93 |
-| **Gambar 4.27.** | Tampilan Antarmuka Pemantauan *Tag* Uji pada Titik `U06` | 94 |
-| **Gambar 4.28.** | Tampilan Antarmuka Pemantauan *Tag* Uji Tanpa Pin pada Titik `U07` | 95 |
-| **Gambar 4.29.** | Tampilan Antarmuka Pemantauan *Tag* Uji Tanpa Pin pada Titik `U08` | 96 |
-| **Gambar 4.30.** | Tampilan Antarmuka Pemantauan *Tag* Uji pada Titik `U09` | 97 |
+| **Gambar 4.11.** | Kurva Teoretis Friis *Backscatter* Dua Arah ($1/d^4$) terhadap Model Empiris 3D-LDPL | 74 |
+| **Gambar 4.12.** | *Timeline* RSSI Mentah Evaluasi *Grid* Antena 1 | 76 |
+| **Gambar 4.13.** | *Timeline* RSSI Mentah Evaluasi *Grid* Antena 2 | 77 |
+| **Gambar 4.14.** | *Timeline* RSSI Mentah Evaluasi *Grid* Antena 3 | 77 |
+| **Gambar 4.15.** | Peta Vektor Galat Lokalisasi 2D pada 12 Variasi Model dan Agregasi | 79 |
+| **Gambar 4.16.** | Galat Euclidean per Titik Uji pada 12 Variasi | 79 |
+| **Gambar 4.17.** | Rata-Rata Galat per Zona Geometri Segitiga Antena pada Agregasi *Truncated Mean* | 80 |
+| **Gambar 4.18.** | Presisi Keterulangan per Titik Uji pada Kalibrasi Terbaik Tanpa Pemrosesan Awal | 82 |
+| **Gambar 4.19.** | Antarmuka Pemantauan dengan Kartu Status dan Penanda Posisi Ditahan | 83 |
+| **Gambar 4.20.** | Proporsi Status `TERKINI` pada 12 Variasi Model dan Agregasi | 84 |
+| **Gambar 4.21.** | Distribusi Status Lokalisasi per Titik Uji pada Konfigurasi Kalibrasi Terbaik | 85 |
+| **Gambar 4.22.** | Halaman Konfigurasi Model Spasial Aktif Versi 2 | 88 |
+| **Gambar 4.23.** | Tampilan Antarmuka Pemantauan *Tag* Uji pada Titik `U01` | 90 |
+| **Gambar 4.24.** | Tampilan Antarmuka Pemantauan *Tag* Uji pada Titik `U02` | 91 |
+| **Gambar 4.25.** | Tampilan Antarmuka Pemantauan *Tag* Uji pada Titik `U03` | 92 |
+| **Gambar 4.26.** | Tampilan Antarmuka Pemantauan *Tag* Uji saat Penahanan Posisi pada Titik `U04` | 93 |
+| **Gambar 4.27.** | Panel Detail *Part* Uji dengan Pemulihan Status Terkini, Provenansi Kalibrasi, dan Riwayat Koordinat pada Titik `U05` | 94 |
+| **Gambar 4.28.** | Tampilan Antarmuka Pemantauan *Tag* Uji pada Titik `U06` | 95 |
+| **Gambar 4.29.** | Tampilan Antarmuka Pemantauan *Tag* Uji Tanpa Pin pada Titik `U07` | 96 |
+| **Gambar 4.30.** | Tampilan Antarmuka Pemantauan *Tag* Uji Tanpa Pin pada Titik `U08` | 97 |
+| **Gambar 4.31.** | Tampilan Antarmuka Pemantauan *Tag* Uji pada Titik `U09` | 98 |
