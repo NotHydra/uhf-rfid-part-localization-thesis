@@ -22,7 +22,7 @@
 | **Gambar 3.7.** | *Mockup* Riwayat dan Pelacakan Spasial *Part* | 58 |
 | **Gambar 4.1.** | Realisasi Instalasi Fisik Segitiga Antena Setup v2 dan *Fixed Reader* Chainway URA4 (Dokumentasi Lapangan) | 62 |
 | **Gambar 4.2.** | Visualisasi Denah Area Kerja dan Segitiga Antena pada Antarmuka Pemantauan | 64 |
-| **Gambar 4.3.** | Peta 2D Hasil Pengujian *Black Box* dengan Pin Terfilter dan Lencana Status | 66 |
+| **Gambar 4.3.** | Peta 2D Hasil Pengujian *Black Box* dengan Pin Terfilter dan *Badge* Status | 66 |
 | **Gambar 4.4.** | *Timeline* RSSI Mentah Kalibrasi Antena 1 | 68 |
 | **Gambar 4.5.** | *Timeline* RSSI Mentah Kalibrasi Antena 2 | 68 |
 | **Gambar 4.6.** | *Timeline* RSSI Mentah Kalibrasi Antena 3 | 68 |

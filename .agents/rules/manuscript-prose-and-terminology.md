@@ -19,7 +19,6 @@ globs: "thesis/manuscript/**/*.md"
      - *"meng-capture"* $\rightarrow$ *"menangkap"* or *"mengakuisisi"*
      - *"meng-update"* $\rightarrow$ *"memperbarui"*
      - *"meng-upload"* $\rightarrow$ *"mengunggah"*
-     - *"real-time"* $\rightarrow$ *"waktu nyata"* (or italicize *real-time* only on first technical introduction if strictly necessary, preferring *"secara waktu nyata"*)
      - *"interoperabilitas"* (when describing internal software component interfaces) $\rightarrow$ use concrete functional phrasing such as *"keandalan pertukaran data antarkomponen"* or *"keselarasan kontrak komunikasi antarlapisan"*.
      - *"kampanye"* (as a literal calque of *"campaign"* for field testing) $\rightarrow$ *"pengujian lapangan"* or *"rangkaian pengujian"*.
      - *"nilai wakil"* (as a calque of *"representative value"*) $\rightarrow$ *"nilai agregat"*.
@@ -28,18 +27,11 @@ globs: "thesis/manuscript/**/*.md"
      - *"ditafsirkan bersama"* (for numeric tables) $\rightarrow$ *"dibaca bersama"*; tables and numeric results are read (*dibaca*), while *ditafsirkan* is reserved for texts, rules, or meanings.
      - *"non-tumpang-tindih"* (a `non-` prefix attached to an Indonesian reduplicative compound) $\rightarrow$ *"yang tidak bertumpang tindih"*.
 
-3. **Prohibited Raw English Phrases in Narrative Prose**:
-   - Do not leave unassimilated English engineering phrases in Indonesian prose when direct Indonesian terms exist:
-     - `open-bay` $\rightarrow$ *area bengkel terbuka*
-     - `engineering constraints` $\rightarrow$ *kendala rekayasa*
-     - `overhead gantry crane` $\rightarrow$ *derek gantung atas* (*overhead crane* may be italicized once on first mention if needed)
-     - `mutual detuning` $\rightarrow$ *pergeseran frekuensi resonansi timbal balik*
-     - `shadowing` $\rightarrow$ *pembayangan sinyal* in general propagation descriptions, while the italicized *shadowing* term is retained when the term denotes interaction among adjacent *tags*
-     - `multipath fading` $\rightarrow$ *pemudaran lintasan jamak* (*multipath fading* italicized on first definition)
-     - `ground bounce` $\rightarrow$ *pantulan permukaan lantai*
-     - `reader` / `tag` / `frame` / `slot` / `part` $\rightarrow$ always italicize foreign technical terms (*reader*, *tag*, *frame*, *slot*, *part*, *backscatter*, *sliding window*, *truncated mean*, *outlier*, *path loss*, *broker*, *worker*, *daemon*, *payload*) in Markdown (`*tag*`, `*reader*`, `*part*`).
-     - Familiar italicized English technical terms: always write *convex hull* and *waveguide* rather than artificial literal Indonesian calques when standard English RF/geometric terms are clearer.
-     - Standard RF attenuation phrasing: use *"pelemahan sinyal"* or *"penurunan sinyal"* for signal attenuation and *"mengurangi kemiringan"* or *"lebih kecil"* for reduced path-loss slope.
+3. **Italicization of Foreign Technical Terms & Prohibition of Informal Hybrid Anglicisms**:
+   - Do not leave unitalicized raw English words in Indonesian prose, and avoid colloquial hybrid prefixing (`meng-capture`, `meng-update`, `meng-upload`).
+   - Standard RF, statistical, and software engineering terms may be written directly in their italicized English form rather than forced into stiff Indonesian translations (e.g., *real-time*, *offline*, *offline buffering*, *fallback*, *downtilt*, *overhead crane*, *mutual detuning*, *shadowing*, *multipath*, *multipath fading*, *ground bounce*, *backscatter*, *gain*, *chip*, *impedance matching*, *far-field*, *near-field*, *standard error*, *blockage*, *blind spot*, *background job*, *scheduler*, *zoom*, *minimap*, *badge*, *read sensitivity*, *pre-processing*, *polarization loss*, *sensitivity band*, *cable loss*, *boundary clamping*, *subset*, *reader*, *tag*, *frame*, *slot*, *part*, *sliding window*, *truncated mean*, *outlier*, *path loss*, *broker*, *worker*, *daemon*, *payload*, *convex hull*, *waveguide*).
+   - General non-technical English phrases still belong in natural Indonesian (`engineering constraints` $\rightarrow$ *kendala rekayasa*; `open-bay` $\rightarrow$ *area terbuka*).
+   - Standard RF attenuation phrasing: use *"pelemahan sinyal"* or *"penurunan sinyal"* for signal attenuation and *"mengurangi kemiringan"* or *"lebih kecil"* for reduced path-loss slope.
 
 4. **Anti-Redundant Parenthetical Glosses**:
    - Do not insert repetitive English parenthetical translations after already clear Indonesian phrases across every paragraph (e.g., avoid repeating `pemudaran lintasan jamak (*multipath fading*)` on every occurrence). Introduce the italicized foreign term at most once at its primary definition in Chapter 1 or Chapter 2, then use the Indonesian term or the established italicized term consistently thereafter.
@@ -49,9 +41,9 @@ globs: "thesis/manuscript/**/*.md"
    - Academic paragraphs in Chapters 1, 2, and 3 must read as cohesive, well-connected analytical prose.
    - Do not fragment narrative explanations into bulleted listicles where a continuous paragraph is appropriate, and avoid inline mid-sentence colon-delimited label lists (`... terdiri dari: (1) ..., (2) ...` or `- **Label**: penjelasan`) inside standard narrative subchapters unless required by the ITK template (such as `1.2 Rumusan Masalah`, `1.3 Tujuan Penelitian`, `1.4 Manfaat Penelitian`, `1.5 Batasan Masalah`, and `1.7 Sistematika Penulisan`).
 
-6. **Foreign Technical Terms Where the English Form Is the Field Standard**:
-   - When a technical term has no precise Indonesian equivalent, or when the English form is the established term in the RF, statistical, or software engineering literature, use the italicized English term instead of a coined Indonesian calque. Representative examples are *clamping*, *outlier*, *boresight*, *settled window*, *sliding window*, *time window*, *timestamp*, *port*, *goodness of fit*, *ground truth*, and *endpoint*. Write *timestamp* directly instead of the coined calque *cap waktu*.
-   - Introduce the term in plain italics at its first mention in the chapter, gloss it once in Indonesian within the same sentence, then reuse the same form consistently in the remainder of the chapter.
+6. **Preference for Standard Italicized Foreign Technical Terms Over Stiff Translations**:
+   - Per explicit author preference, standard English technical terms in RF, statistics, and software engineering should be used directly in plain italics rather than forced into stiff or artificial Indonesian translations (e.g., *real-time*, *offline*, *fallback*, *downtilt*, *gain*, *chip*, *impedance matching*, *far-field*, *near-field*, *standard error*, *blockage*, *blind spot*, *background job*, *scheduler*, *zoom*, *minimap*, *badge*, *read sensitivity*, *pre-processing*, *polarization loss*, *sensitivity band*, *cable loss*, *mutual detuning*, *boundary clamping*, *clamping*, *outlier*, *boresight*, *settled window*, *sliding window*, *time window*, *timestamp*, *port*, *goodness of fit*, *ground truth*, *endpoint*, *subset*). Write *timestamp* directly instead of *cap waktu*, *badge* instead of *lencana*, *background job* instead of *pekerjaan latar*, and *mutual detuning* instead of *pergeseran frekuensi resonansi timbal balik*.
+   - Keep foreign terms consistently italicized per EYD/ITK rules (outside code spans, equations, and proper names); optional brief Indonesian context may be given only where helpful on first mention without repetitive parenthetical glosses.
    - The prohibited-term list enforced by `.agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py` remains the hard floor. Legacy English calques and low-quality Indonesian diction on that list stay prohibited regardless of this allowance.
    - Write *settled window* for a fixed-position observation segment in which the *tag* is stationary and the RSSI stream has stabilized. The term covers both calibration and evaluation windows, and the verifier rejects every occurrence of the calque `jendela`.
    - Write *window* for a generic observation, aggregation, calibration, or classification segment, and *time window* when the segment is defined by a duration interval. Compound forms keep the foreign head, so write *sub-window*, `Bacaan dalam *Window*`, and $\text{MAE}$ *Window* in table headers. Indonesian modifiers stay after the italicized term, as in *window* terpanjang and *window* berstatus `TERKINI`.

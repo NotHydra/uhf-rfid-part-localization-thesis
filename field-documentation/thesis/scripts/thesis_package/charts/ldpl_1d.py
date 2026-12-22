@@ -517,7 +517,7 @@ def plot_1d_raw_vs_tm20_comparison(
         fontsize=7.9,
         markerscale=1.15,
     )
-    fig.suptitle("Perbandingan Kurva Kalibrasi Terbaik 3D-LDPL Tanpa dan Dengan Prapemrosesan TM20", fontsize=11.6, fontweight="bold", y=0.990)
+    fig.suptitle("Perbandingan Kurva Kalibrasi Terbaik 3D-LDPL Tanpa dan Dengan Pre-Processing TM20", fontsize=11.6, fontweight="bold", y=0.990)
     fig.tight_layout(rect=[0, 0, 1, 0.855])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
@@ -721,7 +721,7 @@ def plot_1d_vs_friis_backscatter(
             y_friis_hi,
             color=C_N2,
             alpha=0.17,
-            label="Pita Sensitivitas Friis Tag Logam & Kabel",
+            label="Sensitivity Band Friis (Tag Logam & Kabel)",
             zorder=3,
         )
         ax.plot(
