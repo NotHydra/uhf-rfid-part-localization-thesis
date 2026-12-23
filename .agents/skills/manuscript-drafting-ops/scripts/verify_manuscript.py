@@ -265,8 +265,8 @@ if prohibited_found:
 else:
     print("PASSED: Zero mentions of prohibited terms (Global & Bab 2 Strict).")
 
-# 3. Check Modular Manuscript Structure (19 subchapters + 28 sub-subchapters across Bab 1, Bab 2, Bab 3; optional Bab 4–5 / Lampiran)
-print("\n[3] Checking Modular Manuscript Structure (Bab 1–3: 19 Subchapters + 28 Sub-Subchapters)...")
+# 3. Check Modular Manuscript Structure (19 subchapters + 30 sub-subchapters across Bab 1, Bab 2, Bab 3; optional Bab 4–5 / Lampiran)
+print("\n[3] Checking Modular Manuscript Structure (Bab 1–3: 19 Subchapters + 30 Sub-Subchapters)...")
 bab1_files = [f for f in md_files if re.search(r'[/\\]1\.\d+_', f)]
 bab2_files = [f for f in md_files if re.search(r'[/\\]2\.\d+_', f)]
 bab3_files = [f for f in md_files if re.search(r'[/\\]3\.\d+_', f)]
@@ -285,8 +285,8 @@ if len(bab3_files) != 5:
     structure_errors.append(f"Bab 3 expected 5 subchapters, found {len(bab3_files)}")
 if len(bab1_subfiles) != 2:
     structure_errors.append(f"Bab 1 expected 2 sub-subchapters, found {len(bab1_subfiles)}")
-if len(bab2_subfiles) != 15:
-    structure_errors.append(f"Bab 2 expected 15 sub-subchapters, found {len(bab2_subfiles)}")
+if len(bab2_subfiles) != 17:
+    structure_errors.append(f"Bab 2 expected 17 sub-subchapters, found {len(bab2_subfiles)}")
 if len(bab3_subfiles) != 11:
     structure_errors.append(f"Bab 3 expected 11 sub-subchapters, found {len(bab3_subfiles)}")
 
@@ -306,12 +306,12 @@ if not os.path.exists(thesis_agents_path):
 
 total_subchapters = len(bab1_files) + len(bab2_files) + len(bab3_files)
 total_subsubchapters = len(bab1_subfiles) + len(bab2_subfiles) + len(bab3_subfiles)
-if structure_errors or total_subchapters != 19 or total_subsubchapters != 28:
+if structure_errors or total_subchapters != 19 or total_subsubchapters != 30:
     print(f"FAILED: Manuscript structure mismatch: {structure_errors}")
     sys.exit(1)
 else:
     extra = f" + {len(bab4_files)} Bab 4 / {len(bab5_files)} Bab 5 files" if (bab4_files or bab5_files) else ""
-    print(f"PASSED: Exactly 19 subchapters (8+6+5) and 28 sub-subchapters (2+15+11) present + Navigation Indices{extra}.")
+    print(f"PASSED: Exactly 19 subchapters (8+6+5) and 30 sub-subchapters (2+17+11) present + Navigation Indices{extra}.")
 
 # 4. Check Citations and Bi-Directional Parity with DAFTAR_PUSTAKA.md
 print("\n[4] Verifying In-Text Citations & Bi-Directional Parity with DAFTAR_PUSTAKA.md...")

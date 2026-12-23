@@ -21,9 +21,9 @@ globs: "thesis/manuscript/**/*.md"
 
 ## 2. Canonical Chapter 2 Equations (2.1 to 2.12) & Literature Attributions
 
-Chapter 2 (`2.2.3`, `2.5.2`–`2.5.4`, `2.6.2`) maintains **12 numbered display equations** (`(2.1)` to `(2.12)`) in strictly ascending order of appearance. Their formulations and scholarly attributions are locked as follows:
+Chapter 2 (`2.2.4`, `2.5.2`–`2.5.5`, `2.6.2`) maintains **12 numbered display equations** (`(2.1)` to `(2.12)`) in strictly ascending order of appearance. Their formulations and scholarly attributions are locked as follows:
 
-1. **Equation (2.1) — RF Power-to-dBm Logarithmic Conversion** in `2.2.3`:
+1. **Equation (2.1) — RF Power-to-dBm Logarithmic Conversion** in `2.2.4`:
    $$P_{\mathrm{dBm}} = 10 \log_{10}\!\left(\frac{P_{\mathrm{mW}}}{1\text{ mW}}\right) \tag{2.1}$$
    - Converts linear RF power $P_{\mathrm{mW}}$ (in $\text{mW}$) into logarithmic $\text{dBm}$ referenced to $1\text{ mW}$ (attributed to **Retscher, 2020, Sec. 2.1, p. 4**), explaining why passive UHF RFID backscatter powers below $1\text{ mW}$ produce negative $\text{dBm}$ values that grow more negative with distance.
 
@@ -37,23 +37,23 @@ Chapter 2 (`2.2.3`, `2.5.2`–`2.5.4`, `2.6.2`) maintains **12 numbered display 
    $$P_{r,\mathrm{Friis}}(\varepsilon_{\mathrm{eff}}) = P_t \left(\frac{G_R \, G_T(\varepsilon_{\mathrm{eff}}) \, \lambda^2}{(4\pi d)^2}\right)^2 \cdot \tau(\varepsilon_{\mathrm{eff}}) \tag{2.3}$$
    - Theoretical two-way monostatic backscatter power decaying inversely with $d^4$ (`-40 dB/decade` after dBm conversion via `(2.1)`), attributed to **Zhang dkk., 2022, Sec. 4.1.1, p. 6** (with round-trip RHCP-linear polarization coupling $\rho_{\mathrm{pol}}$ per **Rubio dan Bolduc, 2026, Sec. 2.1** and one-way $1/d^2$ contrast per **Retscher, 2020, Sec. 2.2.1, p. 5**).
 
-4. **Equation (2.4) — Forward Log-Distance Path Loss (LDPL) Propagation Model** in `2.5.3`:
+4. **Equation (2.4) — Forward Log-Distance Path Loss (LDPL) Propagation Model** in `2.5.4`:
    $$P_r = P_t - 10n \log_{10}\left(\frac{d}{d_0}\right) + X_\sigma \tag{2.4}$$
    - Relates received power $P_r$ to distance $d$ relative to reference distance $d_0 = 1{,}00\text{ m}$, reference power $P_t$, path-loss exponent $n$, and zero-mean Gaussian shadowing term $X_\sigma$ verbatim from **Pereira, 2025, p. 14**; the prose explains that in the implemented 3D-LDPL system $d$ represents the 3D slant distance $d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$.
 
-5. **Equation (2.5) — LDPL Distance Inversion** in `2.5.3`:
+5. **Equation (2.5) — LDPL Distance Inversion** in `2.5.4`:
    $$\hat{d}_i = d_0 \cdot 10^{\frac{P_{t,i} - P_{r,i}}{10n_i}} \tag{2.5}$$
    - Inverts the deterministic LDPL relation per antenna $i$ verbatim from **Pereira, 2025, p. 14**; the following prose explains the 3D-LDPL horizontal projection $\hat{d}_{xy,i} = \sqrt{\max(0,\, \hat{d}_{3\text{D},i}^2 - \Delta h^2)}$ with antenna-to-tag elevation offset $\Delta h = z_{\text{ant}} - z_{\text{tag}}$ and non-negative clamping at $0$ (**Tran dan Ryoo, 2025, Sec. 2**).
 
-6. **Equation (2.6) — 2D Circle-Intersection Trilateration System** in `2.5.4`:
+6. **Equation (2.6) — 2D Circle-Intersection Trilateration System** in `2.5.5`:
    $$(x - x_i)^2 + (y - y_i)^2 = d_i^2 \tag{2.6}$$
    - Geometric distance equations from anchor coordinates $(x_i, y_i)$ to the target part coordinate $(x, y)$ (attributed to **Pereira, 2025, p. 14**).
 
-7. **Equation (2.7) — Linearized System Matrices $\mathbf{A}_{2,2}\mathbf{X} = \mathbf{B}_{2,1}$** in `2.5.4`:
+7. **Equation (2.7) — Linearized System Matrices $\mathbf{A}_{2,2}\mathbf{X} = \mathbf{B}_{2,1}$** in `2.5.5`:
    $$\mathbf{A}_{2,2}\mathbf{X} = \mathbf{B}_{2,1} \implies \mathbf{X} = \mathbf{A}_{2,2}^{-1}\mathbf{B}_{2,1} \tag{2.7}$$
    - Subtracting successive circle equations eliminates the quadratic terms and yields the closed-form system with $\mathbf{A}_{2,2} = \begin{bmatrix} 2(x_1 - x_2) & 2(y_1 - y_2) \\ 2(x_2 - x_3) & 2(y_2 - y_3) \end{bmatrix}$, $\mathbf{X} = [x, y]^T$, and $\mathbf{B}_{2,1} = \begin{bmatrix} x_1^2 - x_2^2 + y_1^2 - y_2^2 - d_1^2 + d_2^2 \\ x_2^2 - x_3^2 + y_2^2 - y_3^2 - d_2^2 + d_3^2 \end{bmatrix}$ as written in the manuscript component block (strictly attributed to **Jo dan Kim, 2018, p. 5**).
 
-8. **Equation (2.8) — Nonlinear Geometric Residual Cost Function** in `2.5.4`:
+8. **Equation (2.8) — Nonlinear Geometric Residual Cost Function** in `2.5.5`:
    $$f(x, y) = \sum_{i=1}^{3} \left[\sqrt{(x - a_i)^2 + (y - b_i)^2} - d_i\right]^2 \tag{2.8}$$
    - Euclidean distance residual cost function $f(x, y)$ in $\text{m}^2$ bounded by the zero-leakage calibration-derived $\chi^2$ anomaly threshold $\sqrt{f(x, y)} \le \epsilon_{\max} = \sigma_d \sqrt{\chi^2_{0,999,\,1}} = 2{,}26\text{ m}$ ($\sigma_d = 0{,}6872\text{ m}$ across 23 1D calibration windows at $\text{df} = m - 2 = 1$ and $\alpha = 0{,}001$, attributed to **Stefanoni dkk., 2025, p. 27**; **Olawoye dan Gross, 2026, Sec. 4.1**; **Wang dkk., 2019**; **Jing dkk., 2019**).
    - **Critical Attribution Boundary**: Never attribute the linearized matrix subtraction $\mathbf{A}_{2,2}\mathbf{X} = \mathbf{B}_{2,1}$ to Stefanoni dkk. (2025). Jo dan Kim (2018) owns the linearized matrix formulation, while Stefanoni dkk. (2025) owns the nonlinear cost function $f(x,y)$ used for geometric residual validation.

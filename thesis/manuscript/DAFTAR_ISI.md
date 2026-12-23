@@ -29,7 +29,8 @@
 | [2.2.1. Konsep Dasar UHF RFID dan Komunikasi *Modulated Backscatter*](2.2.1_Konsep_Dasar_UHF_RFID_dan_Komunikasi_Modulated_Backscatter.md) | 13 |
 | [2.2.2. Protokol Anti-Kolisi EPCglobal Gen2 dan Algoritma Q](2.2.2_Protokol_Anti_Kolisi_EPCglobal_Gen2_dan_Algoritma_Q.md) | 14 |
 | [2.2.3. Parameter Hasil Pembacaan UHF RFID untuk Inferensi Spasial](2.2.3_Parameter_Hasil_Pembacaan_UHF_RFID_untuk_Inferensi_Spasial.md) | 15 |
-| [2.2.4. Spesifikasi dan Karakteristik Perangkat Keras Penginderaan](2.2.4_Spesifikasi_dan_Karakteristik_Perangkat_Keras_Penginderaan.md) | 16 |
+| [2.2.4. Konversi Daya Sinyal Radio ke Skala Logaritmik dBm](2.2.4_Konversi_Daya_Sinyal_Radio_ke_Skala_Logaritmik_dBm.md) | 16 |
+| [2.2.5. Spesifikasi dan Karakteristik Perangkat Keras Penginderaan](2.2.5_Spesifikasi_dan_Karakteristik_Perangkat_Keras_Penginderaan.md) | 16 |
 | [2.3. *Internet of Things* dan Integrasi Sistem Lokalisasi](2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md) | 22 |
 | [2.3.1. Arsitektur Empat Lapisan *Internet of Things*](2.3.1_Arsitektur_Empat_Lapisan_Internet_of_Things.md) | 22 |
 | [2.4. Objek dan Lingkungan Lokalisasi](2.4_Objek_dan_Lingkungan_Lokalisasi.md) | 25 |
@@ -38,9 +39,10 @@
 | [2.5. Lokalisasi Part Berbasis UHF RFID dan Trilaterasi Log-Distance Path Loss](2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md) | 28 |
 | [2.5.1. Ketidakpastian Observasi UHF RFID di Lingkungan Logam](2.5.1_Ketidakpastian_Observasi_UHF_RFID_di_Lingkungan_Logam.md) | 28 |
 | [2.5.2. *Sliding Window* dan *Truncated Mean*](2.5.2_Sliding_Window_dan_Truncated_Mean.md) | 30 |
-| [2.5.3. Pemodelan Log-Distance Path Loss dan Kalibrasi Parameter Empiris](2.5.3_Pemodelan_Log_Distance_Path_Loss_dan_Kalibrasi_Parameter_Empiris.md) | 31 |
-| [2.5.4. Trilaterasi Linear Least Squares dan Evaluasi Konsistensi Geometris](2.5.4_Trilaterasi_Linear_Least_Squares_dan_Evaluasi_Konsistensi_Geometris.md) | 33 |
-| [2.5.5. Validasi Koordinat dan Status Keteramatan](2.5.5_Validasi_Koordinat_dan_Status_Keteramatan.md) | 36 |
+| [2.5.3. Model Propagasi Ruang Bebas dan Friis *Backscatter* Dua Arah](2.5.3_Model_Propagasi_Ruang_Bebas_dan_Friis_Backscatter_Dua_Arah.md) | 31 |
+| [2.5.4. Pemodelan Log-Distance Path Loss dan Kalibrasi Parameter Empiris](2.5.4_Pemodelan_Log_Distance_Path_Loss_dan_Kalibrasi_Parameter_Empiris.md) | 32 |
+| [2.5.5. Trilaterasi Linear Least Squares dan Evaluasi Konsistensi Geometris](2.5.5_Trilaterasi_Linear_Least_Squares_dan_Evaluasi_Konsistensi_Geometris.md) | 34 |
+| [2.5.6. Validasi Koordinat dan Status Keteramatan](2.5.6_Validasi_Koordinat_dan_Status_Keteramatan.md) | 37 |
 | [2.6. Pengujian dan Evaluasi Sistem Lokalisasi](2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md) | 37 |
 | [2.6.1. *Black Box Testing*](2.6.1_Black_Box_Testing.md) | 37 |
 | [2.6.2. Evaluasi Akurasi dan Presisi Sistem Lokalisasi](2.6.2_Evaluasi_Akurasi_dan_Presisi_Sistem_Lokalisasi.md) | 38 |

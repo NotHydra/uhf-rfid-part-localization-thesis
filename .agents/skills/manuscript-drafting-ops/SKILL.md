@@ -2,7 +2,7 @@
 name: manuscript-drafting-ops
 description: >-
   Operational runbook and standards for drafting modular Tugas Akhir manuscript sections (Proposal
-  Bab I–III with 19 subchapters and 28 sub-subchapters, plus Final TA Report Bab IV–V and Lampiran),
+  Bab I–III with 19 subchapters and 30 sub-subchapters, plus Final TA Report Bab IV–V and Lampiran),
   enforcing academic Indonesian prose style, auditing advisor coaching transcripts against manuscript
   claims, and executing automated integrity verifications (verify_manuscript.py) for the Tugas Akhir project.
 ---
@@ -26,14 +26,14 @@ Before executing any workflow in this skill, read:
 
 ## 1. Modular Thesis Manuscript Architecture (`thesis/manuscript/`)
 
-The undergraduate thesis manuscript in `thesis/manuscript/` covers both the Seminar Proposal (Bab I–III) and the Final TA Report (Bab I–V, Lampiran, Riwayat Penulis). Currently tracked files comprise front matter, chapter navigation indices, `19` parent subchapter files (`1.1`–`3.5`), `28` standalone flat sub-subchapter files (`X.Y.Z_*.md`, preserving uniform `../assets/images/...` paths), and `DAFTAR_PUSTAKA.md`. The `9` split parent files (`1.6`, `2.2`–`2.6`, `3.3`–`3.5`) hold pure introductory prose while `BAB_1.md`–`BAB_3.md` and `DAFTAR_ISI.md` provide full navigation links:
+The undergraduate thesis manuscript in `thesis/manuscript/` covers both the Seminar Proposal (Bab I–III) and the Final TA Report (Bab I–V, Lampiran, Riwayat Penulis). Currently tracked files comprise front matter, chapter navigation indices, `19` parent subchapter files (`1.1`–`3.5`), `30` standalone flat sub-subchapter files (`X.Y.Z_*.md`, preserving uniform `../assets/images/...` paths), and `DAFTAR_PUSTAKA.md`. The `9` split parent files (`1.6`, `2.2`–`2.6`, `3.3`–`3.5`) hold pure introductory prose while `BAB_1.md`–`BAB_3.md` and `DAFTAR_ISI.md` provide full navigation links:
 
 | Group | Files in `thesis/manuscript/` | Scope & Responsibility |
 | :--- | :--- | :--- |
 | **Front Matter & Indices** | `PERNYATAAN_ORISINALITAS.md`, `PERNYATAAN_PUBLIKASI.md`, `LEMBAR_PENGESAHAN.md`, `KATA_PENGANTAR.md`, `ABSTRAK.md`, `ABSTRACT.md`, `DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, `DAFTAR_TABEL.md`, `DAFTAR_NOTASI.md` | Endorsement (`Balikpapan, Desember 2026`), Indonesian & English abstracts, and master lists of contents, figures, tables, and mathematical symbols |
 | **Chapter Indices** | `BAB_1.md`, `BAB_2.md`, `BAB_3.md`, `BAB_4.md`, `BAB_5.md` | Chapter entrypoints linking all parent subchapters and nested sub-subchapters |
 | **Bab I (`8 + 2` files)** | `1.1_Latar_Belakang.md` – `1.8_Mitra.md`, plus `1.6.1`–`1.6.2` | Background, problem formulation, objectives, project boundaries, urgency, industrial/academic relevance (`1.6.1`–`1.6.2`), research framework, and PT Komatsu Remanufacturing Asia profile |
-| **Bab II (`6 + 15` files)** | `2.1_Penelitian_Terdahulu.md` – `2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md`, plus `2.2.1`–`2.6.3` | Prior research (`Tabel 2.1`), UHF RFID, dBm conversion & hardware (`2.2.1`–`2.2.4`, `Gambar 2.1`–`2.5`, `Tabel 2.2`–`2.4`, Equation `(2.1)`), IoT integration (`2.3.1`, `Gambar 2.6`), Pre-Machining environment & *part-associated tag carrier* (`2.4.1`–`2.4.2`, `Gambar 2.7`), Friis $1/d^4$ + LDPL + LLS trilateration (`2.5.1`–`2.5.5`, `Gambar 2.8`–`2.10`, Equations `(2.2)`–`(2.8)`), and black-box/evaluation metrics (`2.6.1`–`2.6.3`, Equations `(2.9)`–`(2.12)`) |
+| **Bab II (`6 + 17` files)** | `2.1_Penelitian_Terdahulu.md` – `2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md`, plus `2.2.1`–`2.6.3` | Prior research (`Tabel 2.1`), UHF RFID, dBm conversion & hardware (`2.2.1`–`2.2.5`, `Gambar 2.1`–`2.5`, `Tabel 2.2`–`2.4`, Equation `(2.1)`), IoT integration (`2.3.1`, `Gambar 2.6`), Pre-Machining environment & *part-associated tag carrier* (`2.4.1`–`2.4.2`, `Gambar 2.7`), Friis $1/d^4$ + LDPL + LLS trilateration (`2.5.1`–`2.5.6`, `Gambar 2.8`–`2.10`, Equations `(2.2)`–`(2.8)`), and black-box/evaluation metrics (`2.6.1`–`2.6.3`, Equations `(2.9)`–`(2.12)`) |
 | **Bab III (`5 + 11` files)** | `3.1_Garis_Besar_Proyek.md` – `3.5_Sumber_Daya.md`, plus `3.3.1`–`3.5.3` | Project overview, flowcharts (`Gambar 3.1`), `FR-01..FR-07`, black-box design matrix (`Tabel 3.1`–`3.3`), & 3D-LDPL / `U01–U09` procedures (`3.3.1`–`3.3.3`), architecture, physical layout ($13{,}00\text{ m} \times 7{,}00\text{ m}$, $L = 3{,}00\text{ m}$ Setup v2 tripod antenna triangle), schema, API, and web UI (`3.4.1`–`3.4.5`, `Gambar 3.2`–`3.7`), and resources (`3.5.1`–`3.5.3`, `Tabel 3.4`–`3.5`) |
 | **Bibliography** | `DAFTAR_PUSTAKA.md` | Alphabetical ITK Harvard bibliography (100% 1:1 bidirectional parity with in-text citations) |
 
@@ -74,7 +74,7 @@ When generating or updating binary submission documents (`ODT` / `DOCX`) upon ex
 When auditing the thesis manuscript against newly curated academic advisor coaching or defense examination transcripts from `../kra-traceability-workspace/information/`:
 
 1. Extract every concrete advisor directive, examiner question, or scope ruling from the curated transcript record.
-2. Classify each item against the current modular manuscript files (`20` subchapters + `28` sub-subchapters in Bab I–III, plus any drafted Bab IV–V sections) using the **Four-Status Manuscript Audit Matrix**:
+2. Classify each item against the current modular manuscript files (`19` subchapters + `30` sub-subchapters in Bab I–III, plus any drafted Bab IV–V sections) using the **Four-Status Manuscript Audit Matrix**:
    - **`ALIGNED`**: Manuscript prose, equations, tables, and diagrams already satisfy the directive completely.
    - **`PARTIAL`**: Addressed in one subchapter (e.g., Bab III) but missing corresponding synchronization in another section (e.g., `1.4_Batasan_Proyek.md` or `ABSTRAK.md`).
    - **`CONFLICTING`**: Manuscript text contradicts the advisor's ruling and requires immediate remediation.
@@ -92,7 +92,7 @@ When auditing the thesis manuscript against newly curated academic advisor coach
 Always run `python3 .agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py` before closing out any edit in `2026-tugas-akhir`. The verifier enforces:
 
 1. **Control Character & Banned Diction Check**: Scans `thesis/manuscript/*.md` for illegal control characters, banned informal/colloquial words, raw English database status enums (`CURRENT`, `STALE`, `UNOBSERVED`), and Bab II strict diction rules across both `2.X_*.md` and `2.X.Y_*.md`.
-2. **Modular Structure Check (`20 + 28` Bab I–III Files + Optional Bab IV–V)**: Verifies all 8 Bab I subchapters (`+ 2` sub-subchapters), 6 Bab II subchapters (`+ 15` sub-subchapters), 6 Bab III subchapters (`+ 11` sub-subchapters), chapter indices, front matter, `DAFTAR_PUSTAKA.md`, and `thesis/AGENTS.md` (and automatically includes any future Bab IV–V/Lampiran files in all quality checks).
+2. **Modular Structure Check (`19 + 30` Bab I–III Files + Optional Bab IV–V)**: Verifies all 8 Bab I subchapters (`+ 2` sub-subchapters), 6 Bab II subchapters (`+ 17` sub-subchapters), 5 Bab III subchapters (`+ 11` sub-subchapters), chapter indices, front matter, `DAFTAR_PUSTAKA.md`, and `thesis/AGENTS.md` (and automatically includes any future Bab IV–V/Lampiran files in all quality checks).
 3. **1:1 Bidirectional Citation Parity & Single-Source Invariant**: Verifies that every in-text citation matches `DAFTAR_PUSTAKA.md`, zero orphaned bibliography entries exist, author conjunctions use `dan` (never `and`), and zero multi-source semicolon citations appear in prose.
 4. **Mermaid Cleanliness, Caption Parity & Heading Parity**: Validates Mermaid sequence diagram syntax, exact caption parity between `DAFTAR_GAMBAR.md`/`DAFTAR_TABEL.md` and every `**Gambar X.Y.**`/`**Tabel X.Y.**` caption, and exact title parity between `DAFTAR_ISI.md`/`BAB_1.md`–`BAB_5.md` links and the heading of each target section file (emphasis markers and dashes normalized).
 5. **Gapless Numbering, Visual Introduction & Provenance**: Verifies gapless ascending `Gambar 2.1`–`4.32` and `Tabel 2.1`–`4.13` numbering in reading order, confirms every visual is introduced by its explicit identifier in preceding prose with zero vague pointers (`gambar di bawah`, `tabel berikut`, and similar), checks that every active image in `thesis/assets/images/` (outside `archive/`) is referenced, and requires each `gambar-4.*` asset to be byte-identical to a source under `field-documentation/thesis/` or `thesis/black-box-testing/`.
