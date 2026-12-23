@@ -28,6 +28,13 @@ from ..signal_processing import truncated_mean
 from .common import id_comma_formatter
 
 
+def _left_extrap_grid(d_min_m: float, x_start: float = 1e-4) -> np.ndarray:
+    """Dense left-side extrapolation grid extending smoothly to the left/top plot edge."""
+    if d_min_m <= 0.05:
+        return np.geomspace(x_start, d_min_m, 120)
+    return np.concatenate([np.geomspace(x_start, 0.05, 80, endpoint=False), np.linspace(0.05, d_min_m, 120)])
+
+
 def plot_1d_ldpl_single_antenna(
     out_path: Path,
     ant_label: str,
@@ -39,7 +46,6 @@ def plot_1d_ldpl_single_antenna(
 ) -> None:
     """Plot single-panel canonical 3D-LDPL combining Kalibrasi Penuh & Terbaik (RAW & TM20) on d_3D."""
     d3d_all = [math.hypot(d, delta_h) for d in d_xy_all]
-    d_extrap_start = 0.05
     d_axis_max = 3.88
 
     fit_all_raw = fit_raw_pooled_ldpl(d3d_all, samples_all)
@@ -94,7 +100,7 @@ def plot_1d_ldpl_single_antenna(
 
     y_c_min, y_c_max = float("inf"), float("-inf")
     for fobj, d_min_m, d_max_m, col, ls, lw, clbl, zord in curves:
-        x_left = np.linspace(d_extrap_start, float(d_min_m), 120)
+        x_left = _left_extrap_grid(float(d_min_m))
         y_left = fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_left)
         ax.plot(x_left, y_left, color=col, ls=":", lw=1.6, alpha=0.75, zorder=3)
 
@@ -311,7 +317,7 @@ def plot_1d_vs_freespace(
             zorder=7,
         )
 
-        x_full = np.linspace(0.05, 3.88, 400)
+        x_full = np.concatenate([np.geomspace(1e-4, 0.05, 80, endpoint=False), np.linspace(0.05, 3.88, 400)])
         emp_curves = [
             (fit_all_raw, d3d_all[0], d3d_all[-1], C_ALL, "-", 1.9, "Kalibrasi Penuh (RAW)", 4),
             (fit_all_tm, d3d_all[0], d3d_all[-1], C_TM20_ALL, "--", 2.0, "Kalibrasi Penuh (TM20)", 5),
@@ -319,11 +325,11 @@ def plot_1d_vs_freespace(
             (fit_best_tm, d3d_bt[0], d3d_bt[-1], C_TM20_BEST, "--", 2.3, "Kalibrasi Terbaik (TM20)", 6),
         ]
         for fobj, d_min_m, d_max_m, col, ls, lw, clbl, zord in emp_curves:
-            x_lo = np.linspace(0.05, float(d_min_m), 150)
+            x_lo = _left_extrap_grid(float(d_min_m))
             x_hi = np.linspace(float(d_min_m), float(d_max_m), 180)
             ax.plot(x_hi, fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_hi), color=col, ls=ls, lw=lw, label=clbl, zorder=zord)
             ax.plot(x_lo, fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_lo), color=col, ls=":", lw=1.5, alpha=0.75, zorder=3)
-            if float(d_max_m) < 3.87:
+            if float(d_max_m) < 3.88 - 1e-6:
                 x_rt = np.linspace(float(d_max_m), 3.88, 90)
                 ax.plot(x_rt, fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_rt), color=col, ls=":", lw=1.5, alpha=0.75, zorder=3)
 
@@ -441,7 +447,7 @@ def plot_1d_raw_vs_tm20_comparison(
         ]
         y_c_min, y_c_max = float("inf"), float("-inf")
         for fobj, d_min_m, d_max_m, col, ls, lw, clbl, zord in curves:
-            x_lo = np.linspace(0.05, float(d_min_m), 130)
+            x_lo = _left_extrap_grid(float(d_min_m))
             ax.plot(x_lo, fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_lo), color=col, ls=":", lw=1.5, alpha=0.75, zorder=3)
 
             x_meas = np.linspace(float(d_min_m), float(d_max_m), 200)
@@ -450,7 +456,7 @@ def plot_1d_raw_vs_tm20_comparison(
             y_c_min = min(y_c_min, float(np.min(y_meas)))
             y_c_max = max(y_c_max, float(np.max(y_meas)), float(fobj["rssi0"] - 10.0 * fobj["n_exp"] * math.log10(0.25)))
 
-            if float(d_max_m) < 3.87:
+            if float(d_max_m) < 3.88 - 1e-6:
                 x_rt = np.linspace(float(d_max_m), 3.88, 90)
                 y_rt = fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_rt)
                 ax.plot(x_rt, y_rt, color=col, ls=":", lw=1.5, alpha=0.75, zorder=3)
@@ -552,7 +558,7 @@ def plot_1d_full_calibration_curves(
         ]
         y_c_min, y_c_max = float("inf"), float("-inf")
         for fobj, col, ls, lw, clbl, zord in curves:
-            x_left = np.linspace(0.05, d3d_all[0], 120)
+            x_left = _left_extrap_grid(d3d_all[0])
             ax.plot(x_left, fobj["rssi0"] - 10.0 * fobj["n_exp"] * np.log10(x_left), color=col, ls=":", lw=1.6, alpha=0.75, zorder=3)
 
             x_meas = np.linspace(d3d_all[0], d3d_all[-1], 220)
@@ -642,7 +648,7 @@ def plot_1d_vs_friis_backscatter(
 
     # Per-port nominal round-trip coaxial attenuation (Ports 1 & 3: 5.00 m; Port 2: 3.00 m)
     cable_one_way_nom = {1: 1.5, 2: 0.9, 3: 1.5}
-    x_friis = np.linspace(0.85, 3.88, 320)
+    x_friis = np.linspace(0.50, 3.88, 400)
 
     for ax, ant in zip(axes, ("A1", "A2", "A3")):
         port, d_xy_all, samples_all, delta_h = ant_data[ant]
@@ -683,11 +689,11 @@ def plot_1d_vs_friis_backscatter(
         )
 
         # Empirical BEST_RAW curve (solid inside selected span, dotted outside)
-        x_lo = np.linspace(0.60, float(d3d_br[0]), 100)
+        x_lo = np.linspace(0.50, float(d3d_br[0]), 120)
         x_hi = np.linspace(float(d3d_br[0]), float(d3d_br[-1]), 180)
         ax.plot(x_hi, fit_best_raw["rssi0"] - 10.0 * fit_best_raw["n_exp"] * np.log10(x_hi), color=C_BEST, ls="-", lw=2.4, label="Kalibrasi Terbaik (RAW)", zorder=6)
         ax.plot(x_lo, fit_best_raw["rssi0"] - 10.0 * fit_best_raw["n_exp"] * np.log10(x_lo), color=C_BEST, ls=":", lw=1.6, alpha=0.80, zorder=5)
-        if float(d3d_br[-1]) < 3.87:
+        if float(d3d_br[-1]) < 3.88 - 1e-6:
             x_rt = np.linspace(float(d3d_br[-1]), 3.88, 90)
             ax.plot(x_rt, fit_best_raw["rssi0"] - 10.0 * fit_best_raw["n_exp"] * np.log10(x_rt), color=C_BEST, ls=":", lw=1.6, alpha=0.80, zorder=5)
 
