@@ -38,6 +38,8 @@ Jo, H.J. dan Kim, S., 2018. Indoor Smartphone Localization Based on LOS and NLOS
 
 Jo, J. dan Park, H.T., 2025. Battery-free head orientation measurement using passive RFID tags. *Wearable Technologies*, 6, e7, pp.1–13. https://doi.org/10.1017/wtc.2024.26.
 
+Khan, S.I., Ray, B.R. dan Karmakar, N.C., 2024. RFID localization in construction with IoT and security integration. *Automation in Construction*, 159, 105249, pp.1–12. https://doi.org/10.1016/j.autcon.2023.105249.
+
 Kommey, B., Addo, E.O. dan Tamakloe, E., 2023. Systematic design and prototyping of a low-cost passive UHF-RFID transponder. *Engineering Reports*, 5(8), e12636, pp.1–18. https://doi.org/10.1002/eng2.12636.
 
 Nguyen, T.L.N., Vy, T.D. dan Shin, Y., 2019. An Efficient Hybrid RSS-AoA Localization for 3D Wireless Sensor Networks. *Sensors*, 19(9), 2121, pp.1–16. https://doi.org/10.3390/s19092121.

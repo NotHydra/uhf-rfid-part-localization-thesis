@@ -694,16 +694,16 @@ def plot_1d_vs_friis_backscatter(
         # Theoretical Friis two-way backscatter curves (1/d^4, -40 dB/decade)
         c_nom = cable_one_way_nom[port]
         y_friis_ideal = compute_friis_two_way_backscatter_dbm(
-            x_friis, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=0.0, tau=1.0, pol_loss_one_way_db=3.0, cable_loss_one_way_db=0.0
+            x_friis, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=0.0, loss_factor=1.0, pol_loss_one_way_db=3.0, cable_loss_one_way_db=0.0
         )
         y_friis_hi = compute_friis_two_way_backscatter_dbm(
-            x_friis, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=0.0, tau=0.25, pol_loss_one_way_db=3.0, cable_loss_one_way_db=c_nom - 0.3
+            x_friis, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=0.0, loss_factor=0.25, pol_loss_one_way_db=3.0, cable_loss_one_way_db=c_nom - 0.3
         )
         y_friis_nom = compute_friis_two_way_backscatter_dbm(
-            x_friis, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=-3.0, tau=0.15, pol_loss_one_way_db=3.0, cable_loss_one_way_db=c_nom
+            x_friis, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=-3.0, loss_factor=0.15, pol_loss_one_way_db=3.0, cable_loss_one_way_db=c_nom
         )
         y_friis_lo = compute_friis_two_way_backscatter_dbm(
-            x_friis, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=-6.0, tau=0.05, pol_loss_one_way_db=3.0, cable_loss_one_way_db=c_nom + 0.5
+            x_friis, pt_dbm=30.0, gr_dbi=5.0, gt_dbi=-6.0, loss_factor=0.05, pol_loss_one_way_db=3.0, cable_loss_one_way_db=c_nom + 0.5
         )
 
         ax.plot(
@@ -712,7 +712,7 @@ def plot_1d_vs_friis_backscatter(
             color=C_G4,
             ls="--",
             lw=2.0,
-            label=r"Friis 2-Arah Ideal ($1/d^4$, $\tau = 1{,}0$)",
+            label=r"Friis 2-Arah Ideal ($1/d^4$, $L = 1{,}0$)",
             zorder=5,
         )
         ax.fill_between(

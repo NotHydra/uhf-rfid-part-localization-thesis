@@ -25,14 +25,14 @@
 | $f(q; \alpha)$ | Estimasi daya terima bersih hasil pemfilteran *truncated mean* pada Persamaan (2.2) | $\text{dBm}$ |
 | $f(x, y)$ | Nilai fungsi galat nonlinier akumulasi kuadrat selisih jarak geometris pada Persamaan (2.8) | $\text{m}^2$ |
 | $g$ | Spasi antartitik pada *grid* evaluasi spasial $3 \times 3$ ($1{,}10\text{ m}$) | $\text{m}$ |
-| $G_R$ | *Gain* linier antena *reader* pada persamaan Friis *backscatter* dua arah Persamaan (2.3) | - |
+| $G_R$ | *Gain* linier antena penerima pada *reader* dalam persamaan Friis *backscatter* dua arah Persamaan (2.3) | - |
 | $G_r$ | *Gain* antena penerima pada *tag* RFID | $\text{dBi}$ |
-| $G_T(\varepsilon_{\mathrm{eff}})$ | *Gain* linier antena *tag* bergantung pada permitivitas efektif lingkungan pada Persamaan (2.3) | - |
+| $G_T$ | *Gain* linier antena *tag* pada persamaan Friis *backscatter* dua arah Persamaan (2.3) | - |
 | $G_t$ | *Gain* antena pemancar pada *reader* RFID | $\text{dBi}$ |
 | $i$ | Indeks penomoran antena acuan perimeter ($i \in \{1, 2, 3\}$) | - |
 | $j$ | Indeks urutan data observasi atau nomor sampel pengujian | - |
 | $k$ | Jumlah titik kalibrasi per antena pada regresi *ordinary least squares* satu dimensi | - |
-| $L$ | Panjang sisi siku-siku segitiga sama kaki penempatan tiga antena acuan ($3{,}00\text{ m}$) | $\text{m}$ |
+| $L$ | Panjang sisi siku-siku segitiga sama kaki penempatan tiga antena acuan ($3{,}00\text{ m}$). Pada Persamaan (2.3), faktor rugi transmisi *backscatter* tak berdimensi | $\text{m}$ / - |
 | $\text{MAE}$ | Rata-rata galat posisi absolut (*Mean Absolute Error*) | $\text{m}$ |
 | $M_{\min}$ | Jumlah sampel minimum per antena sebelum *fallback* rata-rata langsung pada *truncated mean* ($5$) | - |
 | $m$ | Jumlah pengulangan estimasi pada titik acuan tetap | - |
@@ -46,15 +46,15 @@
 | $P_{\mathrm{dBm}}$ | Tingkat daya sinyal pada skala logaritmik desibel-miliwatt pada Persamaan (2.1) | $\text{dBm}$ |
 | $P_{\mathrm{mW}}$ | Daya sinyal radio linier dalam satuan miliwatt terhadap acuan $1\text{ mW}$ pada Persamaan (2.1) | $\text{mW}$ |
 | $P_r$ | Daya sinyal *backscatter* yang diterima antena *reader* pada Persamaan (2.4) dan (4.1)–(4.3) | $\text{dBm}$ |
-| $P_{r,\mathrm{Friis}}(\varepsilon_{\mathrm{eff}})$ | Daya *backscatter* teoretis Friis dua arah yang diterima *reader* pada Persamaan (2.3) | $\text{mW}$ |
-| $P_t$ | Daya pancar sinyal radio dari antena *reader* atau daya acuan LDPL | $\text{dBm}$ / $\text{mW}$ |
+| $P_T$ | Daya pancar *reader* pada persamaan Friis *backscatter* dua arah Persamaan (2.3) | $\text{mW}$ / $\text{dBm}$ |
+| $P_t$ | Daya acuan pada jarak referensi $d_0$ dalam model LDPL Persamaan (2.4) | $\text{dBm}$ |
 | $q$ | Jumlah pembacaan observasi RSSI dalam satu *time window* | - |
 | $q_{\min}$ | Ambang jumlah sampel observasi minimum per antena sebelum *fallback* rata-rata langsung ($q_{\min} = M_{\min} = 5$) | - |
 | $Q$ | Parameter bilangan bulat pengatur ukuran *frame* slot pada algoritma Q Gen2 | - |
 | $\text{RMSE}$ | Akar rata-rata kuadrat galat posisi (*Root Mean Square Error*) | $\text{m}$ |
 | $R^2_{\text{smp}}$ | Koefisien determinasi regresi pada tingkat sampel | - |
 | $R^2_{\text{titik}}$ | Koefisien determinasi regresi pada nilai agregat setiap titik jarak | - |
-| $\text{RSSI}$ | Indikator kekuatan sinyal terima (*Received Signal Strength Indicator*) | $\text{dBm}$ |
+| $\text{RSSI}$ | Indikator kekuatan sinyal terima (*Received Signal Strength Indicator*), dalam skala linier $\text{mW}$ pada Persamaan (2.3) sebelum konversi ke $\text{dBm}$ | $\text{dBm}$ / $\text{mW}$ |
 | $\text{RSSI}_0$ | Kekuatan sinyal rata-rata pada jarak acuan $d_0 = 1\text{ m}$ | $\text{dBm}$ |
 | $\text{RSSI}_{0,i}$ | Kekuatan sinyal acuan terkalibrasi khusus pada antena ke-$i$ | $\text{dBm}$ |
 | $\text{RSSI}_{(j)}$ | Nilai RSSI pada urutan ke-$j$ setelah pengurutan sampel secara monotonik naik | $\text{dBm}$ |
@@ -78,7 +78,6 @@
 | $\gamma$ | Eksponen pelemahan lintasan gabungan model *modulated backscatter* dua arah ($4{,}0$) | - |
 | $\Delta h$ | Selisih elevasi vertikal antara antena acuan dan *tag* RFID ($\Delta h = z_{\text{ant}} - z_{\text{tag}}$) | $\text{m}$ |
 | $\Delta t$ | Durasi *time window* pengelompokan data observasi | $\text{s}$ |
-| $\varepsilon_{\mathrm{eff}}$ | Permitivitas dielektrik efektif substrat *tag* dan struktur logam sekitar pada Persamaan (2.3) | - |
 | $\epsilon_{\max}$ | Nilai ambang batas toleransi evaluasi konsistensi geometris berbasis distribusi *chi-square* ($\epsilon_{\max} = \sigma_d \sqrt{\chi^2_{0,999,\,1}} = 2{,}26\text{ m}$) | $\text{m}$ |
 | $\theta$ | Sudut kemiringan mengarah ke bawah (*downtilt*) antena panel acuan ($30^\circ$) | $^\circ$ |
 | $\lambda$ | Panjang gelombang elektromagnetik frekuensi radio UHF | $\text{m}$ |
@@ -86,5 +85,4 @@
 | $\sigma$ | Deviasi standar fluktuasi sinyal (*shadowing*) pada model LDPL | $\text{dB}$ |
 | $\sigma_d$ | Simpangan baku galat jarak proyeksi horizontal pada *settled window* kalibrasi 1D ($0{,}687\text{ m}$) | $\text{m}$ |
 | $\sigma_{\text{smp}}$ | Simpangan baku residual regresi *ordinary least squares* pada tingkat sampel | $\text{dB}$ |
-| $\tau(\varepsilon_{\mathrm{eff}})$ | Koefisien transmisi *impedance matching* antara *chip* dan antena *tag* pada Persamaan (2.3) | - |
 | $\chi^2_{0,999,\,1}$ | Nilai kritis distribusi *chi-square* pada derajat bebas $\text{df} = 1$ dan taraf $\alpha = 0{,}001$ ($10{,}828$) | - |

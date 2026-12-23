@@ -34,8 +34,8 @@ Chapter 2 (`2.2.4`, `2.5.2`–`2.5.5`, `2.6.2`) maintains **12 numbered display 
    - Time-windowed RSSI segmentation at $\Delta t = 2\text{--}3\text{ s}$ is attributed to **Tong dkk., 2018** in the same subchapter and carries no separate equation number.
 
 3. **Equation (2.3) — Friis Two-Way UHF RFID Backscatter Propagation ($1/d^4$)** in `2.5.3`:
-   $$P_{r,\mathrm{Friis}}(\varepsilon_{\mathrm{eff}}) = P_t \left(\frac{G_R \, G_T(\varepsilon_{\mathrm{eff}}) \, \lambda^2}{(4\pi d)^2}\right)^2 \cdot \tau(\varepsilon_{\mathrm{eff}}) \tag{2.3}$$
-   - Theoretical two-way monostatic backscatter power decaying inversely with $d^4$ (`-40 dB/decade` after dBm conversion via `(2.1)`), attributed to **Zhang dkk., 2022, Sec. 4.1.1, p. 6** (with round-trip RHCP-linear polarization coupling $\rho_{\mathrm{pol}}$ per **Rubio dan Bolduc, 2026, Sec. 2.1** and one-way $1/d^2$ contrast per **Retscher, 2020, Sec. 2.2.1, p. 5**).
+   $$\mathrm{RSSI} = \frac{G_T^2 \, G_R^2 \, \lambda^4 \, P_T \, L}{(4\pi)^4 \, d^4} \tag{2.3}$$
+   - Theoretical two-way monostatic backscatter radar equation decaying inversely with $d^4$ (`-40 dB` per $10\times$ distance after dBm conversion via `(2.1)`), attributed to **Khan dkk., 2024, Sec. 3.1, p. 3, Eq. 1** (with round-trip RHCP-linear polarization coupling $\rho_{\mathrm{pol}}$ per **Rubio dan Bolduc, 2026, Sec. 2.1**, one-way $1/d^2$ contrast per **Retscher, 2020, Sec. 2.2.1, p. 5**, and metallic surface impedance-matching/gain degradation per **Zhang dkk., 2022, Sec. 5.1.1**).
 
 4. **Equation (2.4) — Forward Log-Distance Path Loss (LDPL) Propagation Model** in `2.5.4`:
    $$P_r = P_t - 10n \log_{10}\left(\frac{d}{d_0}\right) + X_\sigma \tag{2.4}$$
