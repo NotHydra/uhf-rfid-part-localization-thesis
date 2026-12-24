@@ -1,4 +1,4 @@
-"""Chart generation orchestrator for all 20 publication-grade thesis PNGs."""
+"""Chart generation orchestrator for all 19 publication-grade thesis PNGs."""
 
 from __future__ import annotations
 
@@ -11,22 +11,21 @@ from .grid_2d import (
     plot_2d_precision_per_point_best,
     plot_2d_status_distribution_best,
     plot_2d_summary_vector_maps,
-    plot_2d_terkini_12_variations,
+    plot_2d_terkini_6_variations,
     plot_2d_zone_comparison,
 )
 from .ldpl_1d import (
+    plot_1d_best_calibration_curves,
     plot_1d_full_calibration_curves,
     plot_1d_ldpl_single_antenna,
-    plot_1d_raw_vs_tm20_comparison,
-    plot_1d_vs_freespace,
-    plot_1d_vs_friis_backscatter,
+    plot_1d_three_model_comparison,
     plot_combination_landscape,
 )
 from .timelines import plot_calibration_timeline, plot_grid2d_timeline
 
 
 def generate_all_charts(ctx: dict, charts_dir: Path | None = None) -> list[Path]:
-    """Generate all 20 publication-grade PNG charts under charts/{timelines,ldpl-1d,grid-2d-summary}."""
+    """Generate all 19 publication-grade PNG charts under charts/{timelines,ldpl-1d,grid-2d-summary}."""
     configure_mpl()
     root_dir = charts_dir if charts_dir is not None else CHARTS_DIR
     created: list[Path] = []
@@ -77,7 +76,7 @@ def generate_all_charts(ctx: dict, charts_dir: Path | None = None) -> list[Path]
         plot_grid2d_timeline(p, port, ctx["rows_d2"])
         created.append(p)
 
-    # 2. Seven 1D 3D-LDPL charts
+    # 2. Seven 1D 3D-LDPL charts (RAW calibration + unified 3-model comparison with Friis 1/d^4)
     for idx, ant in enumerate(("A1", "A2", "A3"), 1):
         port, d_xy_all, smp_all, dh = ctx["ant_data"][ant]
         p = l_dir / f"0{idx}_ldpl_3d_antena{port}_kurva_kalibrasi.png"
@@ -88,23 +87,19 @@ def generate_all_charts(ctx: dict, charts_dir: Path | None = None) -> list[Path]
     plot_combination_landscape(p, ctx["combos_by_ant"], ctx["selected_by_ant"])
     created.append(p)
 
-    p = l_dir / "05_ldpl_3d_vs_ruang_bebas_n2_gamma4.png"
-    plot_1d_vs_freespace(p, ctx["ant_data"], ctx["selected_by_ant"])
-    created.append(p)
-
-    p = l_dir / "06_ldpl_3d_perbandingan_raw_vs_tm20.png"
-    plot_1d_raw_vs_tm20_comparison(p, ctx["ant_data"], ctx["selected_by_ant"])
-    created.append(p)
-
-    p = l_dir / "07_ldpl_3d_kalibrasi_penuh_per_antena.png"
+    p = l_dir / "05_ldpl_3d_kalibrasi_penuh_per_antena.png"
     plot_1d_full_calibration_curves(p, ctx["ant_data"])
     created.append(p)
 
-    p = l_dir / "08_ldpl_3d_vs_friis_two_way_backscatter.png"
-    plot_1d_vs_friis_backscatter(p, ctx["ant_data"], ctx["selected_by_ant"])
+    p = l_dir / "06_ldpl_3d_kalibrasi_terbaik_per_antena.png"
+    plot_1d_best_calibration_curves(p, ctx["ant_data"], ctx["selected_by_ant"])
     created.append(p)
 
-    # 3. Six 2D summary charts
+    p = l_dir / "07_ldpl_3d_perbandingan_tiga_model_dan_friis.png"
+    plot_1d_three_model_comparison(p, ctx["ant_data"], ctx["selected_by_ant"])
+    created.append(p)
+
+    # 3. Six 2D summary charts (6 variations: 3 core models x TM20 & RAW_MEAN)
     fk, fl = ctx["featured_key"], ctx["featured_label"]
     p = s_dir / "01_grid_2d_peta_vektor_ringkasan.png"
     plot_2d_summary_vector_maps(p, ctx["eval_settled"], fk, fl)
@@ -118,8 +113,8 @@ def generate_all_charts(ctx: dict, charts_dir: Path | None = None) -> list[Path]
     plot_2d_zone_comparison(p, ctx["eval_settled"], fk, fl)
     created.append(p)
 
-    p = s_dir / "04_grid_2d_status_terkini_12_variasi.png"
-    plot_2d_terkini_12_variations(p, ctx["sw_summary"], fk)
+    p = s_dir / "04_grid_2d_status_terkini_6_variasi.png"
+    plot_2d_terkini_6_variations(p, ctx["sw_summary"], fk)
     created.append(p)
 
     p = s_dir / "05_grid_2d_presisi_per_titik_best_raw.png"
@@ -138,16 +133,15 @@ __all__ = [
     "draw_active_zone_base",
     "generate_all_charts",
     "id_comma_formatter",
+    "plot_1d_best_calibration_curves",
     "plot_1d_full_calibration_curves",
     "plot_1d_ldpl_single_antenna",
-    "plot_1d_raw_vs_tm20_comparison",
-    "plot_1d_vs_freespace",
-    "plot_1d_vs_friis_backscatter",
+    "plot_1d_three_model_comparison",
     "plot_2d_error_per_point",
     "plot_2d_precision_per_point_best",
     "plot_2d_status_distribution_best",
     "plot_2d_summary_vector_maps",
-    "plot_2d_terkini_12_variations",
+    "plot_2d_terkini_6_variations",
     "plot_2d_zone_comparison",
     "plot_calibration_timeline",
     "plot_combination_landscape",
