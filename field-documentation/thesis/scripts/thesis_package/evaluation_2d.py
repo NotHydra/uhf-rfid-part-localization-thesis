@@ -45,7 +45,7 @@ def evaluate_2d_settled(
     u_raw_stats: dict[str, dict],
     model_registry: ModelRegistry,
 ) -> tuple[dict[tuple[str, str], dict], list[dict]]:
-    """Evaluate all 12 settled LLS_2D variations (6 models x TM20/RAW_MEAN) and build CSV 04 rows."""
+    """Evaluate all 6 settled LLS_2D variations (3 models x TM20/RAW_MEAN) and build CSV 04 rows."""
     eval_settled: dict[tuple[str, str], dict] = {}
     csv04_rows: list[dict] = []
     for mkey, mlabel, params in model_registry:
@@ -130,11 +130,8 @@ def evaluate_2d_sliding_window(
     """Evaluate 2.5 s and 3.0 s sliding windows with M_MIN, bounds, and chi-square EPS_MAX gates (CSV 05)."""
     sw_keys = [
         "ALL_RAW",
-        "ALL_TM20",
         "BEST_COMB_K4_DIRECT",
-        "BEST_COMB_K4_TM20",
-        "FS_N2_PER_ANT",
-        "FS_G4_PER_ANT",
+        "FRIIS_METAL_2WAY",
     ]
     params_map = {k: p for k, _, p in model_registry}
     label_map = {k: l for k, l, _ in model_registry}

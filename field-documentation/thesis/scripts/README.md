@@ -22,9 +22,9 @@ Skrip utama [`generate_thesis_package.py`](generate_thesis_package.py) berperan 
 | Orkestrasi alur komputasi utama & penulisan 5 berkas CSV | `thesis_package/pipeline.py` | `compute_all`, `write_all_csvs` |
 | Konfigurasi gaya Matplotlib & peta dasar zona aktif `3,00 m x 3,00 m` | `thesis_package/charts/common.py` | `configure_mpl`, `id_comma_formatter`, `draw_active_zone_base` |
 | `6` grafik *timeline* kronologis RSSI mentah (`charts/timelines/01..06`) | `thesis_package/charts/timelines.py` | `plot_calibration_timeline`, `plot_grid2d_timeline` |
-| `8` grafik kurva 3D-LDPL, sebaran `2.065` kombinasi, ruang bebas, `RAW` vs. `TM20`, & Friis dua arah $1/d^4$ (`charts/ldpl-1d/01..08`) | `thesis_package/charts/ldpl_1d.py` | `plot_1d_ldpl_single_antenna`, `plot_combination_landscape`, `plot_1d_vs_freespace`, `plot_1d_raw_vs_tm20_comparison`, `plot_1d_full_calibration_curves`, `plot_1d_vs_friis_backscatter` |
-| `6` grafik ringkasan evaluasi 2D (`charts/grid-2d-summary/01..06`) | `thesis_package/charts/grid_2d.py` | `plot_2d_summary_vector_maps`, `plot_2d_error_per_point`, `plot_2d_zone_comparison`, `plot_2d_terkini_12_variations`, `plot_2d_precision_per_point_best`, `plot_2d_status_distribution_best` |
-| Orkestrator pembangkit seluruh `20` grafik PNG | `thesis_package/charts/__init__.py` | `generate_all_charts` |
+| `7` grafik kurva 3D-LDPL, sebaran `2.065` kombinasi, kalibrasi penuh/terbaik, & perbandingan 3 model dengan Friis dua arah $1/d^4$ (`charts/ldpl-1d/01..07`) | `thesis_package/charts/ldpl_1d.py` | `plot_1d_ldpl_single_antenna`, `plot_combination_landscape`, `plot_1d_full_calibration_curves`, `plot_1d_best_calibration_curves`, `plot_1d_three_model_comparison` |
+| `6` grafik ringkasan evaluasi 2D (`charts/grid-2d-summary/01..06`) | `thesis_package/charts/grid_2d.py` | `plot_2d_summary_vector_maps`, `plot_2d_error_per_point`, `plot_2d_zone_comparison`, `plot_2d_terkini_6_variations`, `plot_2d_precision_per_point_best`, `plot_2d_status_distribution_best` |
+| Orkestrator pembangkit seluruh `19` grafik PNG | `thesis_package/charts/__init__.py` | `generate_all_charts` |
 | Verifikasi 5 CSV tersimpan & audit angka/higiene laporan Markdown | `thesis_package/audit.py` | `verify_persisted_csvs`, `audit_markdown_reports` |
 | Cetak ringkasan hasil 1D/2D ke konsol | `thesis_package/reporting.py` | `print_summary` |
 
@@ -42,7 +42,7 @@ Seluruh perintah dijalankan dari direktori akar repositori `<repo-root>`:
   --verify-stats --audit-reports
 ```
 
-### Regenerasi CSV dan Seluruh `20` Grafik PNG
+### Regenerasi CSV dan Seluruh `19` Grafik PNG
 
 ```bash
 <external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \
@@ -51,7 +51,7 @@ Seluruh perintah dijalankan dari direktori akar repositori `<repo-root>`:
 
 ### Menjalankan Rangkaian Uji Regresi (`tests/`)
 
-Rangkaian uji di `tests/` memverifikasi unit matematika (`TM20`, OLS, inversi/*clamping*, Friis $1/d^4$, `LLS_2D`, pencarian subset), paritas byte-per-byte ke-5 CSV, audit laporan Markdown, struktur paket, serta regresi piksel ke-20 grafik PNG di dalam `tmp_path` tanpa mengubah berkas hasil yang sudah ada:
+Rangkaian uji di `tests/` memverifikasi unit matematika (`TM20`, OLS, inversi/*clamping*, Friis $1/d^4$, `LLS_2D`, pencarian subset), paritas byte-per-byte ke-5 CSV, audit laporan Markdown, struktur paket, serta regresi piksel ke-19 grafik PNG di dalam `tmp_path` tanpa mengubah berkas hasil yang sudah ada:
 
 ```bash
 <external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \

@@ -7,8 +7,17 @@ import math
 import numpy as np
 
 from .combination_search import run_combination_search_for_antenna
+from .config import (
+    FRIIS_CABLE_LOSS_ONE_WAY_DB,
+    FRIIS_FREQ_HZ,
+    FRIIS_GR_DBI,
+    FRIIS_GT_METAL_DBI,
+    FRIIS_LOSS_FACTOR_METAL,
+    FRIIS_POL_LOSS_ONE_WAY_DB,
+    FRIIS_PT_DBM,
+)
 from .io_utils import parse_ts
-from .ldpl import fit_raw_pooled_ldpl, fit_tm20_point_ldpl, invert_3d_ldpl, ldpl_eq_str
+from .ldpl import compute_friis_two_way_backscatter_dbm, fit_raw_pooled_ldpl, invert_3d_ldpl, ldpl_eq_str
 from .signal_processing import truncated_mean
 
 ModelRegistry = list[tuple[str, str, dict[int, tuple[float, float]]]]
@@ -63,7 +72,7 @@ def extract_calibration_windows(
 def run_all_antenna_combination_searches(
     ant_data: dict[str, tuple[int, list[float], list[np.ndarray], float]],
 ) -> tuple[dict[str, list[dict]], dict[str, dict[str, dict]], list[dict]]:
-    """Run exhaustive 2,065-combination 3D-LDPL search across A1-A3 and build CSV 02 rows."""
+    """Run exhaustive 2,065-combination 3D-LDPL search across A1-A3 (RAW pooled OLS) and build CSV 02 rows."""
     combos_by_ant: dict[str, list[dict]] = {}
     selected_by_ant: dict[str, dict[str, dict]] = {}
     csv02_rows: list[dict] = []
@@ -94,16 +103,6 @@ def run_all_antenna_combination_searches(
                     "positive_decay": "YES" if r["positive_decay"] else "NO",
                     "strictly_monotonic_means": "YES" if r["strictly_monotonic_means"] else "NO",
                     "selection_tags": "|".join(r["selection_tags"]),
-                    "rank_1d_tm20": r["rank_1d_tm20"],
-                    "rssi0_tm20_dbm": f"{r['rssi0_tm20_dbm']:.4f}",
-                    "n_exp_tm20": f"{r['n_exp_tm20']:.4f}",
-                    "r2_point_tm20": f"{r['r2_point_tm20']:.4f}",
-                    "rmse_point_tm20_db": f"{r['rmse_point_tm20_db']:.4f}",
-                    "r2_sample_tm20_on_raw": f"{r['r2_sample_tm20_on_raw']:.4f}",
-                    "rmse_sample_tm20_on_raw_db": f"{r['rmse_sample_tm20_on_raw_db']:.4f}",
-                    "positive_decay_tm20": "YES" if r["positive_decay_tm20"] else "NO",
-                    "strictly_monotonic_tm20": "YES" if r["strictly_monotonic_tm20"] else "NO",
-                    "selection_tags_tm20": "|".join(r["selection_tags_tm20"]),
                 }
             )
     return combos_by_ant, selected_by_ant, csv02_rows
@@ -113,13 +112,11 @@ def build_selected_models_dxy_audit(
     ant_data: dict[str, tuple[int, list[float], list[np.ndarray], float]],
     selected_by_ant: dict[str, dict[str, dict]],
 ) -> list[dict]:
-    """Audit selected 1D models on d_3D vs d_xy sensitivity (CSV 03: 4 empirical models x 3 antennas)."""
+    """Audit selected 1D empirical models on d_3D vs d_xy sensitivity (CSV 03: 2 empirical models x 3 antennas)."""
     csv03_rows: list[dict] = []
     spec_csv03 = [
         ("RAW_POOLED_OLS", "ALL_RAW"),
         ("RAW_POOLED_OLS", "BEST_COMB_K4"),
-        ("TM20_POINT_OLS", "ALL_TM20"),
-        ("TM20_POINT_OLS", "BEST_COMB_K4_TM20"),
     ]
     for ant in ("A1", "A2", "A3"):
         _, d_xy_all, smp_all, dh = ant_data[ant]
@@ -129,20 +126,10 @@ def build_selected_models_dxy_audit(
             idxs = rec["indices"]
             dxy_sub = [d_xy_all[i] for i in idxs]
             smp_sub = [smp_all[i] for i in idxs]
-            if cal_method == "RAW_POOLED_OLS":
-                fit_2d = fit_raw_pooled_ldpl(dxy_sub, smp_sub)
-                r0_d3d, n_d3d = rec["rssi0_dbm"], rec["n_exp"]
-                r2_smp_d3d, r2_pt_d3d, rmse_smp_d3d = rec["r2_sample"], rec["r2_point_mean"], rec["rmse_sample_db"]
-                r2_smp_dxy = fit_2d["r2_sample"]
-            else:
-                fit_2d = fit_tm20_point_ldpl(dxy_sub, smp_sub)
-                r0_d3d, n_d3d = rec["rssi0_tm20_dbm"], rec["n_exp_tm20"]
-                r2_smp_d3d, r2_pt_d3d, rmse_smp_d3d = (
-                    rec["r2_sample_tm20_on_raw"],
-                    rec["r2_point_tm20"],
-                    rec["rmse_sample_tm20_on_raw_db"],
-                )
-                r2_smp_dxy = fit_2d["r2_sample_on_raw"]
+            fit_2d = fit_raw_pooled_ldpl(dxy_sub, smp_sub)
+            r0_d3d, n_d3d = rec["rssi0_dbm"], rec["n_exp"]
+            r2_smp_d3d, r2_pt_d3d, rmse_smp_d3d = rec["r2_sample"], rec["r2_point_mean"], rec["rmse_sample_db"]
+            r2_smp_dxy = fit_2d["r2_sample"]
             n_shift_pct = (fit_2d["n_exp"] - n_d3d) / n_d3d * 100.0 if abs(n_d3d) > 1e-9 else float("nan")
             csv03_rows.append(
                 {
@@ -169,7 +156,7 @@ def build_selected_models_dxy_audit(
 
 
 def build_model_registry(selected_by_ant: dict[str, dict[str, dict]]) -> ModelRegistry:
-    """Assemble the 6 evaluated models: 4 empirical (RAW & TM20) + 2 theoretical baselines."""
+    """Assemble the 3 core models: Kalibrasi Penuh, Kalibrasi Terbaik, and Friis 2-Way Metal Tag."""
     p1_all, p2_all, p3_all = (
         selected_by_ant["A1"]["ALL_RAW"],
         selected_by_ant["A2"]["ALL_RAW"],
@@ -180,47 +167,40 @@ def build_model_registry(selected_by_ant: dict[str, dict[str, dict]]) -> ModelRe
         selected_by_ant["A2"]["BEST_COMB_K4"],
         selected_by_ant["A3"]["BEST_COMB_K4"],
     )
-    p1_tm_all, p2_tm_all, p3_tm_all = (
-        selected_by_ant["A1"]["ALL_TM20"],
-        selected_by_ant["A2"]["ALL_TM20"],
-        selected_by_ant["A3"]["ALL_TM20"],
-    )
-    p1_tm_cb4, p2_tm_cb4, p3_tm_cb4 = (
-        selected_by_ant["A1"]["BEST_COMB_K4_TM20"],
-        selected_by_ant["A2"]["BEST_COMB_K4_TM20"],
-        selected_by_ant["A3"]["BEST_COMB_K4_TM20"],
-    )
+    friis_params = {
+        port: (
+            float(
+                compute_friis_two_way_backscatter_dbm(
+                    1.0,
+                    pt_dbm=FRIIS_PT_DBM,
+                    gr_dbi=FRIIS_GR_DBI,
+                    gt_dbi=FRIIS_GT_METAL_DBI,
+                    freq_hz=FRIIS_FREQ_HZ,
+                    loss_factor=FRIIS_LOSS_FACTOR_METAL,
+                    pol_loss_one_way_db=FRIIS_POL_LOSS_ONE_WAY_DB,
+                    cable_loss_one_way_db=FRIIS_CABLE_LOSS_ONE_WAY_DB[port],
+                )
+            ),
+            4.0,
+        )
+        for port in (1, 2, 3)
+    }
 
     return [
         (
             "ALL_RAW",
-            "Kalibrasi Penuh Tanpa Pre-Processing (RAW)",
+            "Kalibrasi Penuh (Seluruh Titik)",
             {1: (p1_all["rssi0_dbm"], p1_all["n_exp"]), 2: (p2_all["rssi0_dbm"], p2_all["n_exp"]), 3: (p3_all["rssi0_dbm"], p3_all["n_exp"])},
         ),
         (
-            "ALL_TM20",
-            "Kalibrasi Penuh Dengan Pre-Processing (TM20)",
-            {1: (p1_tm_all["rssi0_tm20_dbm"], p1_tm_all["n_exp_tm20"]), 2: (p2_tm_all["rssi0_tm20_dbm"], p2_tm_all["n_exp_tm20"]), 3: (p3_tm_all["rssi0_tm20_dbm"], p3_tm_all["n_exp_tm20"])},
-        ),
-        (
             "BEST_COMB_K4_DIRECT",
-            "Kalibrasi Terbaik Tanpa Pre-Processing (RAW, 4 Titik)",
+            "Kalibrasi Terbaik (4 Titik)",
             {1: (p1_cb4["rssi0_dbm"], p1_cb4["n_exp"]), 2: (p2_cb4["rssi0_dbm"], p2_cb4["n_exp"]), 3: (p3_cb4["rssi0_dbm"], p3_cb4["n_exp"])},
         ),
         (
-            "BEST_COMB_K4_TM20",
-            "Kalibrasi Terbaik Dengan Pre-Processing (TM20, 4 Titik)",
-            {1: (p1_tm_cb4["rssi0_tm20_dbm"], p1_tm_cb4["n_exp_tm20"]), 2: (p2_tm_cb4["rssi0_tm20_dbm"], p2_tm_cb4["n_exp_tm20"]), 3: (p3_tm_cb4["rssi0_tm20_dbm"], p3_tm_cb4["n_exp_tm20"])},
-        ),
-        (
-            "FS_N2_PER_ANT",
-            "Ruang Bebas 1-Arah (n = 2,0, RSSI₀ Per-Antena)",
-            {1: (p1_cb4["rssi0_dbm"], 2.0), 2: (p2_cb4["rssi0_dbm"], 2.0), 3: (p3_cb4["rssi0_dbm"], 2.0)},
-        ),
-        (
-            "FS_G4_PER_ANT",
-            "Backscatter 2-Arah (γ = 4,0, RSSI₀ Per-Antena)",
-            {1: (p1_cb4["rssi0_dbm"], 4.0), 2: (p2_cb4["rssi0_dbm"], 4.0), 3: (p3_cb4["rssi0_dbm"], 4.0)},
+            "FRIIS_METAL_2WAY",
+            "Friis Backscatter 2-Arah (Tag Logam, 1/d^4)",
+            friis_params,
         ),
     ]
 

@@ -3,14 +3,14 @@
 
 Thin CLI entrypoint and backward-compatible facade delegating all domain logic
 to the modular `thesis_package` library:
-  - `thesis_package.config`: paths, Setup v2 geometry, windows, palette
+  - `thesis_package.config`: paths, Setup v2 geometry, Friis constants, windows, palette
   - `thesis_package.signal_processing`: TM20 truncated mean filtering
-  - `thesis_package.ldpl`: 3D-LDPL OLS calibration (`RAW` & `TM20`) & clamping inversion
+  - `thesis_package.ldpl`: 3D-LDPL OLS calibration (`RAW`), clamping inversion, & Friis 2-way backscatter
   - `thesis_package.combination_search`: 2,065-subset exhaustive 1D search (`n > 0`, `df >= 2`)
   - `thesis_package.trilateration`: closed-form 2D LLS trilateration & chi-square residual
-  - `thesis_package.evaluation_1d` & `evaluation_2d`: 1D radial & 2D U01-U09 evaluation
+  - `thesis_package.evaluation_1d` & `evaluation_2d`: 1D radial & 2D U01-U09 evaluation (3 models x 2 runtime aggs)
   - `thesis_package.pipeline`: `compute_all` & CSV persistence
-  - `thesis_package.charts`: 20 publication-grade PNG generators (`timelines`, `ldpl_1d`, `grid_2d`)
+  - `thesis_package.charts`: 19 publication-grade PNG generators (`timelines`, `ldpl_1d`, `grid_2d`)
   - `thesis_package.audit`: CSV verification & Markdown report parity/hygiene checks
   - `thesis_package.reporting`: console summary table output
 
@@ -34,12 +34,9 @@ from thesis_package import (
     C_ALL,
     C_BEST,
     C_BORDER,
-    C_G4,
-    C_N2,
+    C_FRIIS,
     C_NAVY,
     C_SLATE,
-    C_TM20_ALL,
-    C_TM20_BEST,
     CHARTS_DIR,
     CSV_DAY1,
     CSV_DAY2,
@@ -48,6 +45,13 @@ from thesis_package import (
     DPI,
     EPS_MAX,
     FIELD_ROOT,
+    FRIIS_CABLE_LOSS_ONE_WAY_DB,
+    FRIIS_FREQ_HZ,
+    FRIIS_GR_DBI,
+    FRIIS_GT_METAL_DBI,
+    FRIIS_LOSS_FACTOR_METAL,
+    FRIIS_POL_LOSS_ONE_WAY_DB,
+    FRIIS_PT_DBM,
     M_MIN,
     OBS_XMAX,
     OBS_XMIN,
@@ -80,16 +84,15 @@ from thesis_package import (
     ldpl_eq_tex,
     load_csv_rows,
     parse_ts,
+    plot_1d_best_calibration_curves,
     plot_1d_full_calibration_curves,
     plot_1d_ldpl_single_antenna,
-    plot_1d_raw_vs_tm20_comparison,
-    plot_1d_vs_freespace,
-    plot_1d_vs_friis_backscatter,
+    plot_1d_three_model_comparison,
     plot_2d_error_per_point,
     plot_2d_precision_per_point_best,
     plot_2d_status_distribution_best,
     plot_2d_summary_vector_maps,
-    plot_2d_terkini_12_variations,
+    plot_2d_terkini_6_variations,
     plot_2d_zone_comparison,
     plot_calibration_timeline,
     plot_combination_landscape,

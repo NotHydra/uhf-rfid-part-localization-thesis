@@ -36,6 +36,15 @@ EPS_MAX = 2.26  # sigma_d * sqrt(chi^2_{0.999, df=1}) = 0.6872 * 3.2905 = 2.261 
 M_MIN = 5
 DPI = 200
 
+# Hardware-grounded Friis two-way backscatter (1/d^4) nominal metal-tag parameters
+FRIIS_PT_DBM = 30.0
+FRIIS_GR_DBI = 5.0
+FRIIS_GT_METAL_DBI = -3.0
+FRIIS_FREQ_HZ = 921.25e6
+FRIIS_LOSS_FACTOR_METAL = 0.15
+FRIIS_POL_LOSS_ONE_WAY_DB = 3.0
+FRIIS_CABLE_LOSS_ONE_WAY_DB: dict[int, float] = {1: 1.5, 2: 0.9, 3: 1.5}
+
 # ---------------------------------------------------------------------------
 # 1D Calibration Measurement Windows (WITA)
 # ---------------------------------------------------------------------------
@@ -95,9 +104,6 @@ PORT_NAMES: dict[int, str] = {1: "Antena 1", 2: "Antena 2", 3: "Antena 3"}
 C_NAVY = "#0f172a"
 C_SLATE = "#475569"
 C_BORDER = "#cbd5e1"
-C_BEST = "#059669"       # Emerald: Kalibrasi Terbaik (Tanpa Pre-Proc RAW)
-C_TM20_BEST = "#0284c7"  # Sky blue: Kalibrasi Terbaik (Pre-Proc TM20)
-C_ALL = "#dc2626"        # Crimson: Kalibrasi Penuh (Tanpa Pre-Proc RAW)
-C_TM20_ALL = "#db2777"   # Rose/Magenta: Kalibrasi Penuh (Pre-Proc TM20)
-C_N2 = "#d97706"         # Amber: Free-space 1-way n = 2.0
-C_G4 = "#7c3aed"         # Purple: Free-space 2-way backscatter gamma = 4.0
+C_BEST = "#059669"       # Emerald: Kalibrasi Terbaik (4 Titik)
+C_ALL = "#dc2626"        # Crimson: Kalibrasi Penuh (Seluruh Titik)
+C_FRIIS = "#7c3aed"      # Purple: Friis Backscatter 2-Arah (Tag Logam, 1/d^4)
