@@ -506,10 +506,33 @@ if fig_numbers != expected_numbers:
 else:
     print(f"PASSED: Exactly 10 figures sequentially numbered (Gambar 2.1 to 2.10) across Bab 2.")
 
-# 8. Check Zero Narrative Semicolons & Mid-Sentence Colons in Manuscript Prose (Pola 120 & Pola 132)
-print("\n[8] Checking Zero Narrative Semicolons & Mid-Sentence Colons in Manuscript Prose (Pola 120 & Pola 132)...")
+# 8. Check Zero Narrative Semicolons, Mid-Sentence Colons & Parenthetical Prose Asides
+print("\n[8] Checking Zero Narrative Semicolons, Mid-Sentence Colons & Parenthetical Prose Asides...")
 semicolon_errors = []
 colon_errors = []
+parenthetical_errors = []
+_paren_skip_files = {
+    "DAFTAR_PUSTAKA.md", "DAFTAR_NOTASI.md", "DAFTAR_ISI.md",
+    "DAFTAR_GAMBAR.md", "DAFTAR_TABEL.md",
+    "PERNYATAAN_ORISINALITAS.md", "PERNYATAAN_PUBLIKASI.md",
+    "LEMBAR_PENGESAHAN.md", "KATA_PENGANTAR.md",
+}
+_paren_citation_re = re.compile(r"^\([A-Z][^()]*,\s*(?:19|20)\d\d[a-z]?(?:,\s*[^()]+)?\)$")
+_paren_year_cite_re = re.compile(r"^\((?:19|20)\d\d[a-z]?(?:,\s*[^()]+)?\)$")
+_paren_eq_re = re.compile(r"^\(\d+\.\d+\)$")
+_paren_source_re = re.compile(r"^\(Sumber:.*\)$")
+_paren_italic_gloss_re = re.compile(r"^\((?:(?:\*|_)[A-Za-z0-9\-\s]+(?:\*|_)(?:\s+(?:dan|atau)\s+)?)+(?:\*|_)?\)$")
+_paren_acronym_re = re.compile(
+    r"^\((?:[A-Z][A-Z0-9/\-\.\&]{0,10}(?:\s+[A-Z0-9][A-Za-z0-9/\-\.]{0,6}){0,2}"
+    r"|dBm|dBi|mW|MHz|GHz|kHz|IoT|LoS|NLoS|LoRa|S\.Kom|S\.T\.|M\.Eng\.|Ph\.D\.)\)$"
+)
+_paren_math_symbol_re = re.compile(
+    r"^\(\$(?:"
+    r"\\text\{(?:mW|m|s|Hz|MHz|GHz|dBm|dBi|dB|W)\}(?:\^\d+)?"
+    r"|1/[A-Za-z](?:\^\d+)?"
+    r"|(?:\\?[A-Za-z]+)(?:_\{?[A-Za-z0-9\\]+\}?|\^\{?[A-Za-z0-9\\]+\}?)*(?:\([A-Za-z,\s]+\))?"
+    r")\$\)$"
+)
 for file_path in md_files:
     if "AGENTS.md" in file_path:
         continue
@@ -562,6 +585,47 @@ for file_path in md_files:
             if re.search(r':\s+\S', colon_cleaned):
                 colon_errors.append((file_path, line_idx + 1, sline))
 
+        # Check disallowed parenthetical prose asides in running narrative prose
+        if base_name not in _paren_skip_files and sline and not (
+            sline.startswith("#")
+            or sline.startswith("|")
+            or sline.startswith(">")
+            or sline.startswith("![")
+            or sline.startswith("**Gambar")
+            or sline.startswith("**Tabel")
+            or sline.startswith("*(Sumber:")
+            or sline.startswith("_(Sumber:")
+            or sline.startswith("**Kata kunci:**")
+            or sline.startswith("***Keywords:***")
+        ):
+            paren_line = re.sub(r'\$\$.*?\$\$', '', sline)
+            paren_line = re.sub(r'\[[^\]]*\]\([^)]*\)', '', paren_line)
+            in_im = False
+            in_tk = False
+            stack = []
+            for ch_idx, ch in enumerate(paren_line):
+                if ch == '`' and not in_im:
+                    in_tk = not in_tk
+                elif ch == '$' and not in_tk:
+                    in_im = not in_im
+                elif not in_im and not in_tk:
+                    if ch == '(':
+                        stack.append(ch_idx)
+                    elif ch == ')' and stack:
+                        st = stack.pop()
+                        if not stack:
+                            seg = paren_line[st:ch_idx + 1]
+                            if not (
+                                _paren_citation_re.match(seg)
+                                or _paren_year_cite_re.match(seg)
+                                or _paren_eq_re.match(seg)
+                                or _paren_source_re.match(seg)
+                                or _paren_italic_gloss_re.match(seg)
+                                or _paren_acronym_re.match(seg)
+                                or _paren_math_symbol_re.match(seg)
+                            ):
+                                parenthetical_errors.append((file_path, line_idx + 1, seg))
+
 if semicolon_errors:
     print(f"FAILED: Found narrative semicolons (;) in manuscript prose:")
     for fp, lno, text in semicolon_errors:
@@ -572,7 +636,12 @@ if colon_errors:
     for fp, lno, text in colon_errors:
         print(f"  - {os.path.basename(fp)}:{lno}: {text}")
     sys.exit(1)
-print("PASSED: Zero narrative semicolons and zero mid-sentence narrative colons found across all manuscript prose.")
+if parenthetical_errors:
+    print(f"FAILED: Found disallowed parenthetical prose asides in manuscript prose:")
+    for fp, lno, seg in parenthetical_errors:
+        print(f"  - {os.path.basename(fp)}:{lno}: {seg}")
+    sys.exit(1)
+print("PASSED: Zero narrative semicolons, mid-sentence colons, and disallowed parenthetical prose asides found across all manuscript prose.")
 
 # 9. Check DOX, Rule, and Skill File Sizes (< 24,000 Bytes), Frontmatter & Relative Links
 print("\n[9] Checking DOX, Rule & Skill File Sizes (< 24,000 B) and Relative Links...")
