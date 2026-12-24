@@ -75,7 +75,6 @@
 | $\alpha$ | Proporsi pemangkasan data ekstrem pada algoritma *truncated mean* ($\alpha = 0{,}20$) | - |
 | $\lceil \alpha q \rceil$ | Jumlah sampel nilai ekstrem yang dipangkas dengan pembulatan ke atas pada Persamaan (2.2) | - |
 | $\lfloor \alpha q \rfloor$ | Jumlah sampel nilai ekstrem yang dipangkas dengan pembulatan ke bawah pada implementasi sistem | - |
-| $\gamma$ | Eksponen pelemahan lintasan gabungan model *modulated backscatter* dua arah ($4{,}0$) | - |
 | $\Delta h$ | Selisih elevasi vertikal antara antena acuan dan *tag* RFID ($\Delta h = z_{\text{ant}} - z_{\text{tag}}$) | $\text{m}$ |
 | $\Delta t$ | Durasi *time window* pengelompokan data observasi | $\text{s}$ |
 | $\epsilon_{\max}$ | Nilai ambang batas toleransi evaluasi konsistensi geometris berbasis distribusi *chi-square* ($\epsilon_{\max} = \sigma_d \sqrt{\chi^2_{0,999,\,1}} = 2{,}26\text{ m}$) | $\text{m}$ |
