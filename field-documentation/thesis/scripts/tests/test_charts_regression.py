@@ -1,4 +1,4 @@
-"""Pixel-level visual regression test for all 20 generated thesis PNG charts."""
+"""Pixel-level visual regression test for all 19 generated thesis PNG charts."""
 
 from __future__ import annotations
 
@@ -22,14 +22,13 @@ EXPECTED_CHART_RELPATHS = sorted(
         "ldpl-1d/02_ldpl_3d_antena2_kurva_kalibrasi.png",
         "ldpl-1d/03_ldpl_3d_antena3_kurva_kalibrasi.png",
         "ldpl-1d/04_ldpl_3d_perbandingan_kombinasi_titik.png",
-        "ldpl-1d/05_ldpl_3d_vs_ruang_bebas_n2_gamma4.png",
-        "ldpl-1d/06_ldpl_3d_perbandingan_raw_vs_tm20.png",
-        "ldpl-1d/07_ldpl_3d_kalibrasi_penuh_per_antena.png",
-        "ldpl-1d/08_ldpl_3d_vs_friis_two_way_backscatter.png",
+        "ldpl-1d/05_ldpl_3d_kalibrasi_penuh_per_antena.png",
+        "ldpl-1d/06_ldpl_3d_kalibrasi_terbaik_per_antena.png",
+        "ldpl-1d/07_ldpl_3d_perbandingan_tiga_model_dan_friis.png",
         "grid-2d-summary/01_grid_2d_peta_vektor_ringkasan.png",
         "grid-2d-summary/02_grid_2d_galat_per_titik.png",
         "grid-2d-summary/03_grid_2d_galat_per_zona.png",
-        "grid-2d-summary/04_grid_2d_status_terkini_12_variasi.png",
+        "grid-2d-summary/04_grid_2d_status_terkini_6_variasi.png",
         "grid-2d-summary/05_grid_2d_presisi_per_titik_best_raw.png",
         "grid-2d-summary/06_grid_2d_distribusi_status_best_raw.png",
     ]

@@ -23,8 +23,8 @@ MODULE_EXPORTS = [
     ("thesis_package.charts", ["generate_all_charts"]),
     ("thesis_package.charts.common", ["configure_mpl", "id_comma_formatter", "draw_active_zone_base"]),
     ("thesis_package.charts.timelines", ["plot_calibration_timeline", "plot_grid2d_timeline"]),
-    ("thesis_package.charts.ldpl_1d", ["plot_1d_ldpl_single_antenna", "plot_combination_landscape", "plot_1d_vs_freespace", "plot_1d_raw_vs_tm20_comparison", "plot_1d_full_calibration_curves", "plot_1d_vs_friis_backscatter"]),
-    ("thesis_package.charts.grid_2d", ["plot_2d_summary_vector_maps", "plot_2d_error_per_point", "plot_2d_zone_comparison", "plot_2d_terkini_12_variations", "plot_2d_precision_per_point_best", "plot_2d_status_distribution_best"]),
+    ("thesis_package.charts.ldpl_1d", ["plot_1d_ldpl_single_antenna", "plot_combination_landscape", "plot_1d_full_calibration_curves", "plot_1d_best_calibration_curves", "plot_1d_three_model_comparison"]),
+    ("thesis_package.charts.grid_2d", ["plot_2d_summary_vector_maps", "plot_2d_error_per_point", "plot_2d_zone_comparison", "plot_2d_terkini_6_variations", "plot_2d_precision_per_point_best", "plot_2d_status_distribution_best"]),
 ]
 
 

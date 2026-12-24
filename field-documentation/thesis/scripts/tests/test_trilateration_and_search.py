@@ -65,15 +65,10 @@ def test_run_combination_search_filters_rebound_and_respects_df_and_positive_dec
         "ALL_RAW",
         "BEST_COMB_K4",
         "BEST_COMB_K3",
-        "ALL_TM20",
-        "BEST_COMB_K4_TM20",
-        "BEST_COMB_K3_TM20",
     }
     # Best df >= 2 (k >= 4) subset must exclude the rebounding 5th point (index 4)
     assert selected["BEST_COMB_K4"]["indices"] == (0, 1, 2, 3)
-    assert selected["BEST_COMB_K4_TM20"]["indices"] == (0, 1, 2, 3)
     assert selected["BEST_COMB_K4"]["positive_decay"] is True
     assert selected["BEST_COMB_K4"]["r2_sample"] > selected["ALL_RAW"]["r2_sample"]
     # Ranks must be dense 1..16
     assert sorted(r["rank_1d_all"] for r in records) == list(range(1, 17))
-    assert sorted(r["rank_1d_tm20"] for r in records) == list(range(1, 17))

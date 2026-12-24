@@ -25,9 +25,9 @@ def test_compute_all_row_counts_and_headline_metrics(computed_ctx: dict) -> None
     assert len(computed_ctx["combos_by_ant"]["A2"]) == 42
     assert len(computed_ctx["combos_by_ant"]["A3"]) == 42
     assert len(computed_ctx["csv02_rows"]) == 2065
-    assert len(computed_ctx["csv03_rows"]) == 12
-    assert len(computed_ctx["csv04_rows"]) == 12
-    assert len(computed_ctx["csv05_rows"]) == 24
+    assert len(computed_ctx["csv03_rows"]) == 6
+    assert len(computed_ctx["csv04_rows"]) == 6
+    assert len(computed_ctx["csv05_rows"]) == 12
     assert computed_ctx["featured_key"] == "BEST_COMB_K4_DIRECT"
 
     # Lock verified Bab IV / V headline numbers for BEST_COMB_K4_DIRECT + TM20
