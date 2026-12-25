@@ -29,6 +29,7 @@
   - [`.agents/rules/manuscript-math-and-citations.md`](.agents/rules/manuscript-math-and-citations.md) — LaTeX formulations, Equations `(2.1)`–`(2.12)` and `(4.1)`–`(4.3)`, Indonesian decimal commas, ITK Harvard citations, and Gold Open Access literature rules
   - [`.agents/rules/manuscript-visuals-and-tables.md`](.agents/rules/manuscript-visuals-and-tables.md) — `Gambar`/`Tabel` numbering (`Gambar 4.1`–`4.32`, `Tabel 4.1`–`4.15`), Mermaid diagrams, locked Pre-Machining spatial coordinates ($13{,}00\text{ m} \times 7{,}00\text{ m}$), and $L = 3{,}00\text{ m}$ antenna triangle geometry
   - [`.agents/rules/thesis-field-evidence-scope.md`](.agents/rules/thesis-field-evidence-scope.md) — strict boundary restricting all TA empirical field data, calculations, charts, UI screenshots, and reports sourced from `field-documentation/` exclusively to `field-documentation/thesis/`
+  - [`.agents/rules/submission-build-standards.md`](.agents/rules/submission-build-standards.md) — OOXML component-cloning, LaTeX-to-OMML, Headless Chrome Cover/Bio rendering, Ghostscript prepress merging, and parallel visual QA standards for `thesis/submissions/`
 - Direct child `AGENTS.md` files own the five domain subtrees listed in the Child DOX Index (`thesis/`, `guide/`, `reference/`, `field-documentation/`, `.agents/`)
 
 ## Read Before Editing
@@ -144,7 +145,7 @@ Agents must never violate the following core guardrails:
 
 ## Child DOX Index
 
-- [`.agents/AGENTS.md`](.agents/AGENTS.md) — local manuscript rules (`.agents/rules/*.md`), skill discovery manifest (`.agents/skills.json`), and operational skills (`manuscript-drafting-ops`, `citation-ops`)
+- [`.agents/AGENTS.md`](.agents/AGENTS.md) — local manuscript & submission rules (`.agents/rules/*.md`), skill discovery manifest (`.agents/skills.json`), and operational skills (`manuscript-drafting-ops`, `thesis-submission-build`, `citation-ops`)
 - [`field-documentation/AGENTS.md`](field-documentation/AGENTS.md) — empirical UHF RFID field testing evidence, physical antenna calibration records, raw telemetry datasets, analytical charts, measurement SOPs, site photography, and quarantined office bench diagnostics for the Pre-Machining Area
 - [`guide/AGENTS.md`](guide/AGENTS.md) — official ITK Tugas Akhir writing guidelines and project report structure templates
 - [`thesis/AGENTS.md`](thesis/AGENTS.md) — modular Tugas Akhir manuscript (`thesis/manuscript/`, Proposal Bab I–III & Final Report Bab IV–V/Lampiran), functional black-box verification evidence (`thesis/black-box-testing/`), visual assets, presentations, submission snapshots, explainer media, and advisor/examiner correspondence

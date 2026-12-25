@@ -54,20 +54,12 @@ Whenever drafting, updating, or auditing Bab IV, Bab V, Lampiran, presentations,
 
 ---
 
-## 2. Native Equation (OMML / StarMath) & Submission Document Standards
+## 2. Native Equation (OMML) & Submission Document Compilation
 
-When generating or updating binary submission documents (`ODT` / `DOCX`) upon explicit user request:
+When compiling Final Tugas Akhir submission artifacts (`11231089_Tugas Akhir_Skema Proyek.docx`, `11231089_Tugas Akhir_Skema Proyek.pdf`, `Cover TA.pdf`, and merged `Draft Laporan TA_Rizky Irswanda Ramadhana_11231089.pdf`) under `thesis/submissions/final-report/`, follow the dedicated runbook and standards:
 
-1. **Mermaid Diagram Rasterization Pre-Pass**:
-   - Render all Mermaid diagrams in `thesis/manuscript/` into high-resolution PNG files (`thesis/assets/images/`, minimum width `1800px`, scale `2` or `3`) using `@mermaid-js/mermaid-cli` (`mmdc`).
-   - Keep fenced `mermaid` blocks intact in the tracked Markdown source files.
-
-2. **Native Editable Equations (Zero Raw LaTeX / Zero Raster Equations)**:
-   - Every inline math expression (`$...$`) and display equation (`$$...$$`) must convert into native **Office Math Markup Language (OMML)** in `.docx` and native **StarMath / MathML** in `.odt`.
-
-3. **Typography & Page Layout Compliance (ITK 2025 Guide)**:
-   - Font family: `Times New Roman`, 12 pt body text, 14 pt chapter titles (`BAB I`, `BAB II`, `BAB III`), 10 pt table cells and captions.
-   - Line spacing: `1.5` lines for body paragraphs; `1.0` (single spacing) for `ABSTRAK`, `ABSTRACT`, table contents, figure/table captions, and bibliography entries.
+- **Compilation Skill**: [`../thesis-submission-build/SKILL.md`](../thesis-submission-build/SKILL.md) (`scripts/build_submission.py`, `build_docx.py`, `extract_page_map.py`, `build_cover.py`, `merge_submission_pdf.py`).
+- **Layout & Visual QA Rule**: [`../../rules/submission-build-standards.md`](../../rules/submission-build-standards.md) — semantic OOXML component-cloning, 100% native Office Math Markup Language (`m:oMath`), two-pass LibreOffice Writer page-number synchronization, Headless Chrome 3-page `Cover TA.pdf` rendering driven by `RIWAYAT_PENULIS.md`, Ghostscript `/prepress` PDF merging, and 4-way parallel read-only visual QA subagent audits.
 
 ---
 

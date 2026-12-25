@@ -1,0 +1,2473 @@
+#!/usr/bin/env python3
+"""Build Final Tugas Akhir DOCX via semantic OOXML component-cloning and native LaTeX-to-OMML."""
+
+import argparse
+import copy
+import glob
+import json
+import re
+import sys
+import zipfile
+from pathlib import Path
+import xml.etree.ElementTree as ET
+from PIL import Image
+
+W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+WP_NS = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
+PIC_NS = "http://schemas.openxmlformats.org/drawingml/2006/picture"
+W14_NS = "http://schemas.microsoft.com/office/word/2010/wordml"
+REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
+CT_NS = "http://schemas.openxmlformats.org/package/2006/content-types"
+
+NAMESPACES = {
+    "w": W_NS,
+    "m": M_NS,
+    "r": R_NS,
+    "wp": WP_NS,
+    "a": A_NS,
+    "pic": PIC_NS,
+    "w14": W14_NS,
+    "mc": "http://schemas.openxmlformats.org/markup-compatibility/2006",
+    "o": "urn:schemas-microsoft-com:office:office",
+    "v": "urn:schemas-microsoft-com:vml",
+    "w10": "urn:schemas-microsoft-com:office:word",
+    "wne": "http://schemas.microsoft.com/office/word/2006/wordml",
+    "w15": "http://schemas.microsoft.com/office/2012/wordml",
+    "w16": "http://schemas.microsoft.com/office/2018/wordml",
+    "w16cex": "http://schemas.microsoft.com/office/2018/wordml/cex",
+    "w16cid": "http://schemas.microsoft.com/office/2016/wordml/cid",
+}
+for _pfx, _uri in NAMESPACES.items():
+    ET.register_namespace(_pfx, _uri)
+
+W = f"{{{W_NS}}}"
+M = f"{{{M_NS}}}"
+R = f"{{{R_NS}}}"
+WP = f"{{{WP_NS}}}"
+A = f"{{{A_NS}}}"
+PIC = f"{{{PIC_NS}}}"
+W14 = f"{{{W14_NS}}}"
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPT_DIR.parents[3]
+DEFAULT_MS_DIR = REPO_ROOT / "thesis" / "manuscript"
+
+# ---------------------------------------------------------------------------
+# Deterministic LaTeX -> OMML (<m:oMath>) converter
+# ---------------------------------------------------------------------------
+
+LATEX_SYMBOLS = {
+    "alpha": "α",
+    "beta": "β",
+    "gamma": "γ",
+    "delta": "δ",
+    "Delta": "Δ",
+    "epsilon": "ε",
+    "theta": "θ",
+    "lambda": "λ",
+    "mu": "μ",
+    "pi": "π",
+    "rho": "ρ",
+    "sigma": "σ",
+    "chi": "χ",
+    "Omega": "Ω",
+    "pm": "±",
+    "times": "×",
+    "cdot": "·",
+    "le": "≤",
+    "ge": "≥",
+    "ne": "≠",
+    "approx": "≈",
+    "sim": "∼",
+    "in": "∈",
+    "implies": "⟹",
+    "circ": "°",
+    ",": " ",
+    ";": " ",
+    ":": " ",
+    " ": " ",
+    "!": "",
+    "quad": "    ",
+}
+
+UPRIGHT_FUNCS = {"log", "ln", "max", "min", "det", "sin", "cos", "tan", "exp"}
+
+
+def _make_m_rpr(sty="p", bold=False, scr=None, font="Cambria Math", sz=24):
+    rpr = ET.Element(f"{M}rPr")
+    if scr:
+        sc = ET.SubElement(rpr, f"{M}scr")
+        sc.set(f"{M}val", scr)
+    if bold and sty == "p":
+        st = ET.SubElement(rpr, f"{M}sty")
+        st.set(f"{M}val", "b")
+    elif sty != "i":
+        st = ET.SubElement(rpr, f"{M}sty")
+        st.set(f"{M}val", sty)
+    wrpr = ET.SubElement(rpr, f"{W}rPr")
+    rf = ET.SubElement(wrpr, f"{W}rFonts")
+    rf.set(f"{W}ascii", font)
+    rf.set(f"{W}hAnsi", font)
+    if bold:
+        b = ET.SubElement(wrpr, f"{W}b")
+        b.set(f"{W}val", "1")
+    if sz is not None and sz != 24:
+        ET.SubElement(wrpr, f"{W}sz").set(f"{W}val", str(sz))
+        ET.SubElement(wrpr, f"{W}szCs").set(f"{W}val", str(sz))
+    sp = ET.SubElement(wrpr, f"{W}spacing")
+    sp.set(f"{W}val", "0")
+    return rpr
+
+
+def _make_m_run(text, sty="i", bold=False, scr=None, sz=24):
+    r = ET.Element(f"{M}r")
+    if sty != "i" or bold or scr or (sz is not None and sz != 24):
+        r.append(_make_m_rpr(sty=sty, bold=bold, scr=scr, sz=sz))
+    else:
+        rpr = ET.Element(f"{M}rPr")
+        wrpr = ET.SubElement(rpr, f"{W}rPr")
+        sp = ET.SubElement(wrpr, f"{W}spacing")
+        sp.set(f"{W}val", "0")
+        r.append(rpr)
+    t = ET.SubElement(r, f"{M}t")
+    t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+    t.text = text
+    return r
+
+
+def _tokenize_latex(s):
+    tokens = []
+    i = 0
+    n = len(s)
+    while i < n:
+        ch = s[i]
+        if ch.isspace():
+            i += 1
+            continue
+        if ch == "\\":
+            if i + 1 < n and s[i + 1] in (",", ";", ":", "!", " ", "{", "}", "\\", "|"):
+                tokens.append("\\" + s[i + 1])
+                i += 2
+            else:
+                j = i + 1
+                while j < n and s[j].isalpha():
+                    j += 1
+                tokens.append(s[i:j])
+                i = j
+        elif ch in "{}_^&":
+            tokens.append(ch)
+            i += 1
+        elif ch.isdigit() or ch == ".":
+            j = i
+            while j < n and (s[j].isdigit() or s[j] == "."):
+                j += 1
+            tokens.append(s[i:j])
+            i = j
+        else:
+            tokens.append(ch)
+            i += 1
+    return tokens
+
+
+class LatexParser:
+    def __init__(self, tokens):
+        self.toks = tokens
+        self.pos = 0
+
+    def peek(self):
+        return self.toks[self.pos] if self.pos < len(self.toks) else None
+
+    def pop(self):
+        t = self.toks[self.pos]
+        self.pos += 1
+        return t
+
+    def parse_group_nodes(self):
+        if self.peek() == "{":
+            self.pop()
+            if self.peek() == "," and self.pos + 1 < len(self.toks) and self.toks[self.pos + 1] == "}":
+                self.pop()
+                self.pop()
+                return [_make_m_run(",", sty="p")]
+            nodes = self.parse_expr(stop={"}"})
+            if self.peek() == "}":
+                self.pop()
+            return nodes
+        node = self.parse_atom()
+        return [node] if node is not None else []
+
+    def parse_text_group(self):
+        """Read raw text inside \\text{...}, \\mathrm{...}, \\mathbf{...}, or \\mathcal{...}."""
+        if self.peek() == "{":
+            self.pop()
+            depth = 1
+            parts = []
+            while self.pos < len(self.toks) and depth > 0:
+                t = self.pop()
+                if t == "{":
+                    depth += 1
+                elif t == "}":
+                    depth -= 1
+                elif t in ("\\,", "\\;", "\\:", "\\ "):
+                    parts.append(" ")
+                elif t == "\\!":
+                    continue
+                elif t.startswith("\\") and t[1:] in LATEX_SYMBOLS:
+                    parts.append(LATEX_SYMBOLS[t[1:]])
+                else:
+                    parts.append(t)
+            return "".join(parts).replace("--", "–")
+        return (self.pop() if self.peek() else "").replace("--", "–")
+
+    def parse_atom(self):
+        t = self.peek()
+        if t is None:
+            return None
+        if t == "{":
+            nodes = self.parse_group_nodes()
+            if len(nodes) == 1:
+                return nodes[0]
+            e = ET.Element(f"{M}e")
+            for nd in nodes:
+                e.append(nd)
+            return e
+        if t in ("^", "_"):
+            return _make_m_run("", sty="p")
+        self.pop()
+
+        if t == "\\frac":
+            num_nodes = self.parse_group_nodes()
+            den_nodes = self.parse_group_nodes()
+            f = ET.Element(f"{M}f")
+            num = ET.SubElement(f, f"{M}num")
+            den = ET.SubElement(f, f"{M}den")
+            for nd in num_nodes:
+                num.append(nd)
+            for nd in den_nodes:
+                den.append(nd)
+            return f
+
+        if t == "\\sqrt":
+            arg_nodes = self.parse_group_nodes()
+            rad = ET.Element(f"{M}rad")
+            rpr = ET.SubElement(rad, f"{M}radPr")
+            dh = ET.SubElement(rpr, f"{M}degHide")
+            dh.set(f"{M}val", "1")
+            ET.SubElement(rad, f"{M}deg")
+            e = ET.SubElement(rad, f"{M}e")
+            for nd in arg_nodes:
+                e.append(nd)
+            return rad
+
+        if t == "\\sum":
+            sub_nodes, sup_nodes = [], []
+            for _ in range(2):
+                if self.peek() == "_":
+                    self.pop()
+                    sub_nodes = self.parse_group_nodes()
+                elif self.peek() == "^":
+                    self.pop()
+                    sup_nodes = self.parse_group_nodes()
+            nary = ET.Element(f"{M}nary")
+            npr = ET.SubElement(nary, f"{M}naryPr")
+            chr_el = ET.SubElement(npr, f"{M}chr")
+            chr_el.set(f"{M}val", "∑")
+            ll = ET.SubElement(npr, f"{M}limLoc")
+            ll.set(f"{M}val", "undOvr")
+            if not sub_nodes:
+                ET.SubElement(npr, f"{M}subHide").set(f"{M}val", "1")
+            if not sup_nodes:
+                ET.SubElement(npr, f"{M}supHide").set(f"{M}val", "1")
+            sub = ET.SubElement(nary, f"{M}sub")
+            for nd in sub_nodes:
+                sub.append(nd)
+            sup = ET.SubElement(nary, f"{M}sup")
+            for nd in sup_nodes:
+                sup.append(nd)
+            e = ET.SubElement(nary, f"{M}e")
+            body_nodes = self.parse_expr(stop={"+", "-", "=", ",", "}", ")", "]", "\\right"})
+            for nd in body_nodes:
+                e.append(nd)
+            return nary
+
+        if t in ("\\lceil", "\\lfloor"):
+            close_tok = "\\rceil" if t == "\\lceil" else "\\rfloor"
+            beg = "⌈" if t == "\\lceil" else "⌊"
+            end = "⌉" if t == "\\lceil" else "⌋"
+            inner = self.parse_expr(stop={close_tok})
+            if self.peek() == close_tok:
+                self.pop()
+            return self._wrap_delim(inner, beg, end)
+
+        if t == "\\left":
+            beg = self.pop() if self.peek() else "("
+            if beg in ("\\{", "\\["):
+                beg = beg[1:]
+            inner = self.parse_expr(stop={"\\right"})
+            end = ")"
+            if self.peek() == "\\right":
+                self.pop()
+                end = self.pop() if self.peek() else ")"
+                if end in ("\\}", "\\]"):
+                    end = end[1:]
+            return self._wrap_delim(inner, beg, end)
+
+        if t == "\\begin":
+            _env = self.parse_text_group()
+            rows = [[]]
+            while self.pos < len(self.toks):
+                if self.peek() == "\\end":
+                    self.pop()
+                    self.parse_text_group()
+                    break
+                if self.peek() == "\\\\":
+                    self.pop()
+                    rows.append([])
+                    continue
+                if self.peek() == "&":
+                    self.pop()
+                    continue
+                cell_nodes = self.parse_expr(stop={"&", "\\\\", "\\end"})
+                rows[-1].append(cell_nodes)
+            m_el = ET.Element(f"{M}m")
+            for row in rows:
+                mr = ET.SubElement(m_el, f"{M}mr")
+                for cell in row:
+                    me = ET.SubElement(mr, f"{M}e")
+                    for nd in cell:
+                        me.append(nd)
+            return self._wrap_delim([m_el], "[", "]")
+
+        if t in ("\\text", "\\mathrm"):
+            return _make_m_run(self.parse_text_group(), sty="p")
+
+        if t == "\\mathbf":
+            return _make_m_run(self.parse_text_group(), sty="p", bold=True)
+
+        if t == "\\mathcal":
+            return _make_m_run(self.parse_text_group(), sty="i", scr="script")
+
+        if t in ("\\hat", "\\tilde", "\\bar", "\\overline"):
+            inner = self.parse_group_nodes()
+            if t in ("\\bar", "\\overline"):
+                bar = ET.Element(f"{M}bar")
+                bpr = ET.SubElement(bar, f"{M}barPr")
+                ET.SubElement(bpr, f"{M}pos").set(f"{M}val", "top")
+                e = ET.SubElement(bar, f"{M}e")
+                for nd in inner:
+                    e.append(nd)
+                return bar
+            acc = ET.Element(f"{M}acc")
+            apr = ET.SubElement(acc, f"{M}accPr")
+            ET.SubElement(apr, f"{M}chr").set(f"{M}val", "̂" if t == "\\hat" else "̃")
+            e = ET.SubElement(acc, f"{M}e")
+            for nd in inner:
+                e.append(nd)
+            return acc
+
+        if t == "\\tag":
+            self.parse_text_group()
+            return None
+
+        if t.startswith("\\"):
+            name = t[1:]
+            if name in UPRIGHT_FUNCS:
+                return _make_m_run(name, sty="p")
+            if name in LATEX_SYMBOLS:
+                sym = LATEX_SYMBOLS[name]
+                return _make_m_run(sym, sty="p") if sym else None
+            return _make_m_run(name, sty="p")
+
+        if t == "[":
+            inner = self.parse_expr(stop={"]", "}"})
+            if self.peek() == "]":
+                self.pop()
+                return self._wrap_delim(inner, "[", "]")
+            e = ET.Element(f"{M}e")
+            e.append(_make_m_run("[", sty="p"))
+            for nd in inner:
+                e.append(nd)
+            return e
+
+        if t[0].isdigit() or t in "+-=(),.;:/|<>!~":
+            return _make_m_run(t, sty="p")
+        return _make_m_run(t, sty="i")
+
+    def _wrap_delim(self, inner_nodes, beg, end):
+        d = ET.Element(f"{M}d")
+        dpr = ET.SubElement(d, f"{M}dPr")
+        ET.SubElement(dpr, f"{M}begChr").set(f"{M}val", beg)
+        ET.SubElement(dpr, f"{M}endChr").set(f"{M}val", end)
+        e = ET.SubElement(d, f"{M}e")
+        for nd in inner_nodes:
+            e.append(nd)
+        return d
+
+    def parse_scripted(self):
+        base = self.parse_atom()
+        if base is None:
+            return None
+        sub_nodes = None
+        sup_nodes = None
+        while self.peek() in ("_", "^"):
+            op = self.pop()
+            nodes = self.parse_group_nodes()
+            if op == "_":
+                sub_nodes = nodes
+            else:
+                sup_nodes = nodes
+        if sub_nodes is not None and sup_nodes is not None:
+            el = ET.Element(f"{M}sSubSup")
+            e = ET.SubElement(el, f"{M}e")
+            self._append_base(e, base)
+            sub = ET.SubElement(el, f"{M}sub")
+            for nd in sub_nodes:
+                sub.append(nd)
+            sup = ET.SubElement(el, f"{M}sup")
+            for nd in sup_nodes:
+                sup.append(nd)
+            return el
+        if sub_nodes is not None:
+            el = ET.Element(f"{M}sSub")
+            e = ET.SubElement(el, f"{M}e")
+            self._append_base(e, base)
+            sub = ET.SubElement(el, f"{M}sub")
+            for nd in sub_nodes:
+                sub.append(nd)
+            return el
+        if sup_nodes is not None:
+            el = ET.Element(f"{M}sSup")
+            e = ET.SubElement(el, f"{M}e")
+            self._append_base(e, base)
+            sup = ET.SubElement(el, f"{M}sup")
+            for nd in sup_nodes:
+                sup.append(nd)
+            return el
+        return base
+
+    def _append_base(self, parent_e, base):
+        if base.tag == f"{M}e":
+            for ch in list(base):
+                parent_e.append(ch)
+        else:
+            parent_e.append(base)
+
+    def parse_expr(self, stop=None):
+        stop = stop or set()
+        nodes = []
+        while self.pos < len(self.toks):
+            if self.peek() in stop:
+                break
+            nd = self.parse_scripted()
+            if nd is not None:
+                if nd.tag == f"{M}e":
+                    nodes.extend(list(nd))
+                else:
+                    nodes.append(nd)
+        return nodes
+
+
+def latex_to_omath(latex_str, sz=24):
+    latex_str = re.sub(r"\\tag\{[^}]*\}", "", latex_str).strip()
+    if latex_str == "^\\circ":
+        omath = ET.Element(f"{M}oMath")
+        omath.append(_make_m_run("°", sty="p", sz=sz))
+        return omath
+    tokens = _tokenize_latex(latex_str)
+    parser = LatexParser(tokens)
+    nodes = parser.parse_expr()
+    omath = ET.Element(f"{M}oMath")
+    for nd in nodes:
+        omath.append(nd)
+    if sz is not None and sz != 24:
+        for mr in omath.findall(f".//{M}r"):
+            rpr = mr.find(f"{M}rPr")
+            if rpr is None:
+                rpr = ET.Element(f"{M}rPr")
+                mr.insert(0, rpr)
+            wrpr = rpr.find(f"{W}rPr")
+            if wrpr is None:
+                wrpr = ET.SubElement(rpr, f"{W}rPr")
+            if wrpr.find(f"{W}sz") is None:
+                ET.SubElement(wrpr, f"{W}sz").set(f"{W}val", str(sz))
+                ET.SubElement(wrpr, f"{W}szCs").set(f"{W}val", str(sz))
+    return omath
+
+
+# ---------------------------------------------------------------------------
+# Inline Markdown -> Word runs / OMML
+# ---------------------------------------------------------------------------
+
+INLINE_TOKEN_RE = re.compile(
+    r"(\$\$.*?\$\$|\$[^$\n]+?\$|\*\*\*[^*]+?\*\*\*|\*\*[^*]+?\*\*|\*[^*\n]+?\*|`[^`\n]+?`|_[^_\n]+?_)"
+)
+
+
+def make_run(text, bold=False, italic=False, sz=24, font="Times New Roman", color=None):
+    r = ET.Element(f"{W}r")
+    rpr = ET.SubElement(r, f"{W}rPr")
+    rf = ET.SubElement(rpr, f"{W}rFonts")
+    rf.set(f"{W}ascii", font)
+    rf.set(f"{W}cs", font)
+    rf.set(f"{W}eastAsia", font)
+    rf.set(f"{W}hAnsi", font)
+    if bold:
+        ET.SubElement(rpr, f"{W}b").set(f"{W}val", "1")
+        ET.SubElement(rpr, f"{W}bCs").set(f"{W}val", "1")
+    if italic:
+        ET.SubElement(rpr, f"{W}i").set(f"{W}val", "1")
+        ET.SubElement(rpr, f"{W}iCs").set(f"{W}val", "1")
+    if color:
+        ET.SubElement(rpr, f"{W}color").set(f"{W}val", color)
+    ET.SubElement(rpr, f"{W}spacing").set(f"{W}val", "0")
+    if sz is not None and sz != 24:
+        ET.SubElement(rpr, f"{W}sz").set(f"{W}val", str(sz))
+        ET.SubElement(rpr, f"{W}szCs").set(f"{W}val", str(sz))
+    ET.SubElement(rpr, f"{W}rtl").set(f"{W}val", "0")
+    t = ET.SubElement(r, f"{W}t")
+    t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+    t.text = text
+    return r
+
+
+def append_inline_markdown(p_el, text, base_bold=False, base_italic=False, sz=24):
+    lines = text.split("<br>")
+    for li, segment in enumerate(lines):
+        if li > 0:
+            r_br = ET.Element(f"{W}r")
+            ET.SubElement(r_br, f"{W}br")
+            p_el.append(r_br)
+        segment = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", segment)
+        pos = 0
+        for m in INLINE_TOKEN_RE.finditer(segment):
+            if m.start() > pos:
+                p_el.append(make_run(segment[pos:m.start()], bold=base_bold, italic=base_italic, sz=sz))
+            tok = m.group(0)
+            if tok.startswith("$$") and tok.endswith("$$"):
+                p_el.append(latex_to_omath(tok[2:-2], sz=sz))
+            elif tok.startswith("$") and tok.endswith("$"):
+                p_el.append(latex_to_omath(tok[1:-1], sz=sz))
+            elif tok.startswith("***") and tok.endswith("***"):
+                append_inline_markdown(p_el, tok[3:-3], base_bold=True, base_italic=True, sz=sz)
+            elif tok.startswith("**") and tok.endswith("**"):
+                append_inline_markdown(p_el, tok[2:-2], base_bold=True, base_italic=base_italic, sz=sz)
+            elif tok.startswith("*") and tok.endswith("*"):
+                append_inline_markdown(p_el, tok[1:-1], base_bold=base_bold, base_italic=True, sz=sz)
+            elif tok.startswith("_") and tok.endswith("_"):
+                inner = tok[1:-1]
+                if " " in inner or all(c.isalpha() or c == "-" for c in inner):
+                    append_inline_markdown(p_el, inner, base_bold=base_bold, base_italic=True, sz=sz)
+                else:
+                    p_el.append(make_run(tok, bold=base_bold, italic=base_italic, sz=sz))
+            elif tok.startswith("`") and tok.endswith("`"):
+                p_el.append(make_run(tok[1:-1], bold=base_bold, italic=base_italic, sz=sz))
+            pos = m.end()
+        if pos < len(segment):
+            p_el.append(make_run(segment[pos:], bold=base_bold, italic=base_italic, sz=sz))
+
+
+def clear_para_content(p_el):
+    pPr = p_el.find(f"{W}pPr")
+    for ch in list(p_el):
+        if ch is not pPr:
+            p_el.remove(ch)
+
+
+def set_para_text(p_el, md_text, base_bold=False, base_italic=False, sz=24):
+    clear_para_content(p_el)
+    append_inline_markdown(p_el, md_text, base_bold=base_bold, base_italic=base_italic, sz=sz)
+
+
+def el_text(el):
+    return "".join(t.text for t in el.findall(f".//{W}t") if t.text).strip()
+
+
+def p_style(el):
+    if el.tag != f"{W}p":
+        return ""
+    ps = el.find(f"{W}pPr/{W}pStyle")
+    return ps.attrib.get(f"{W}val", "") if ps is not None else ""
+
+
+# ---------------------------------------------------------------------------
+# Numbering Manager (Idempotent Lookup + Cloning)
+# ---------------------------------------------------------------------------
+
+class NumberingManager:
+    def __init__(self, num_root):
+        self.root = num_root
+        self.max_abs = max(
+            int(a.attrib.get(f"{W}abstractNumId", 0))
+            for a in num_root.findall(f"{W}abstractNum")
+        )
+        self.max_num = max(
+            int(n.attrib.get(f"{W}numId", 0))
+            for n in num_root.findall(f"{W}num")
+        )
+
+    def _abs_by_id(self, aid):
+        for a in self.root.findall(f"{W}abstractNum"):
+            if a.attrib.get(f"{W}abstractNumId") == str(aid):
+                return a
+        return None
+
+    def find_num_by_lvl_text(self, target_lvl_text, ilvl="0", fmt=None):
+        """Return existing (numId, ilvl) if a numbering definition already matches lvlText."""
+        for n in self.root.findall(f"{W}num"):
+            aid_el = n.find(f"{W}abstractNumId")
+            if aid_el is None:
+                continue
+            abs_el = self._abs_by_id(aid_el.attrib.get(f"{W}val"))
+            if abs_el is None:
+                continue
+            for lvl in abs_el.findall(f"{W}lvl"):
+                if ilvl is not None and lvl.attrib.get(f"{W}ilvl") != str(ilvl):
+                    continue
+                lt = lvl.find(f"{W}lvlText")
+                nf = lvl.find(f"{W}numFmt")
+                if lt is not None and lt.attrib.get(f"{W}val") == target_lvl_text:
+                    if fmt is None or (nf is not None and nf.attrib.get(f"{W}val") == fmt):
+                        return n.attrib.get(f"{W}numId"), lvl.attrib.get(f"{W}ilvl", "0")
+        return None
+
+    def clone_num_with_prefix(self, template_num_id, lvl0_text, bullet=False):
+        tpl_abs_id = None
+        for n in self.root.findall(f"{W}num"):
+            if n.attrib.get(f"{W}numId") == str(template_num_id):
+                tpl_abs_id = n.find(f"{W}abstractNumId").attrib.get(f"{W}val")
+                break
+        tpl_abs = self._abs_by_id(tpl_abs_id)
+        if tpl_abs is None:
+            raise RuntimeError(f"Template numId={template_num_id} not found in numbering.xml")
+        new_abs = copy.deepcopy(tpl_abs)
+        self.max_abs += 1
+        new_abs.set(f"{W}abstractNumId", str(self.max_abs))
+        for lvl in new_abs.findall(f"{W}lvl"):
+            if lvl.attrib.get(f"{W}ilvl") == "0":
+                lt = lvl.find(f"{W}lvlText")
+                if lt is not None and lvl0_text is not None:
+                    lt.set(f"{W}val", lvl0_text)
+                if bullet:
+                    nf = lvl.find(f"{W}numFmt")
+                    if nf is not None:
+                        nf.set(f"{W}val", "bullet")
+        first_num_idx = next(i for i, ch in enumerate(self.root) if ch.tag == f"{W}num")
+        self.root.insert(first_num_idx, new_abs)
+
+        self.max_num += 1
+        new_num = ET.Element(f"{W}num")
+        new_num.set(f"{W}numId", str(self.max_num))
+        ET.SubElement(new_num, f"{W}abstractNumId").set(f"{W}val", str(self.max_abs))
+        self.root.append(new_num)
+        return str(self.max_num)
+
+    def ensure_heading_num(self, pattern, template_num_id):
+        """Find or clone a clean ilvl=0/1 numbering definition for pattern (e.g., '4.%1.')."""
+        hit = self.find_num_by_lvl_text(pattern, ilvl=None)
+        if hit is not None:
+            return hit
+        nid = self.clone_num_with_prefix(template_num_id, pattern)
+        return nid, "0"
+
+    def fresh_list_num(self, template_num_id):
+        return self.clone_num_with_prefix(template_num_id, None)
+
+
+# ---------------------------------------------------------------------------
+# Element Builders
+# ---------------------------------------------------------------------------
+
+def build_caption_para(tpl_cap, label_bold, title_md, keep_next=False):
+    p = copy.deepcopy(tpl_cap)
+    clear_para_content(p)
+    pPr = p.find(f"{W}pPr")
+    if pPr is not None:
+        sp = pPr.find(f"{W}spacing")
+        if sp is not None:
+            sp.set(f"{W}line", "240")
+            sp.set(f"{W}before", "60")
+            sp.set(f"{W}after", "60")
+        if pPr.find(f"{W}keepLines") is None:
+            ET.SubElement(pPr, f"{W}keepLines")
+        if keep_next and pPr.find(f"{W}keepNext") is None:
+            ET.SubElement(pPr, f"{W}keepNext")
+    p.append(make_run(label_bold, bold=True, sz=24))
+    append_inline_markdown(p, " " + title_md, sz=24)
+    return p
+
+
+def build_image_para(tpl_img_p, img_path, rId, doc_pr_id):
+    p = copy.deepcopy(tpl_img_p)
+    pPr = p.find(f"{W}pPr")
+    if pPr is not None and pPr.find(f"{W}keepNext") is None:
+        ET.SubElement(pPr, f"{W}keepNext")
+    with Image.open(img_path) as im:
+        w_px, h_px = im.size
+    max_cx = 4991100  # 7860 dxa * 635 EMU/dxa (~13.86 cm)
+    max_cy = 6500000  # ~18.0 cm so figure + caption stay together on one page
+    scale = min(max_cx / w_px, max_cy / h_px)
+    cx = int(round(w_px * scale))
+    cy = int(round(h_px * scale))
+
+    for ext in p.findall(f".//{WP}extent"):
+        ext.set("cx", str(cx))
+        ext.set("cy", str(cy))
+    for ext in p.findall(f".//{A}ext"):
+        ext.set("cx", str(cx))
+        ext.set("cy", str(cy))
+    for dp in p.findall(f".//{WP}docPr"):
+        dp.set("id", str(doc_pr_id))
+        dp.set("name", img_path.name)
+    for blip in p.findall(f".//{A}blip"):
+        blip.set(f"{R}embed", rId)
+    return p
+
+
+def _visible_table_text(s):
+    s = re.sub(
+        r"\\(?:text|mathrm|mathbf|mathcal)\{([^}]*)\}",
+        lambda m: m.group(1),
+        s,
+    )
+    s = s.replace("{,}", ",").replace("\\,", " ").replace("\\;", " ").replace("\\:", " ").replace("\\ ", " ").replace("\\!", "").replace("--", "–")
+    for k, v in (
+        ("\\le", "≤"),
+        ("\\ge", "≥"),
+        ("\\ne", "≠"),
+        ("\\approx", "≈"),
+        ("\\sim", "∼"),
+        ("\\times", "×"),
+        ("\\cdot", "·"),
+        ("\\mu", "μ"),
+        ("\\pi", "π"),
+        ("\\rho", "ρ"),
+        ("\\sigma", "σ"),
+        ("\\lambda", "λ"),
+        ("\\pm", "±"),
+        ("\\circ", "°"),
+    ):
+        s = s.replace(k, v)
+    s = s.replace("$", "")
+    s = re.sub(r"\*\*|\*|`|\{|\}|\\", "", s)
+    return s
+
+
+def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=False):
+    tbl = copy.deepcopy(tpl_tbl)
+    tblPr = tbl.find(f"{W}tblPr")
+    ncols = len(headers)
+    total_w = 12780 if landscape else 7860
+    tbl_ind = 2058
+
+    tblW = tblPr.find(f"{W}tblW")
+    if tblW is not None:
+        tblW.set(f"{W}w", str(total_w))
+    tblInd_el = tblPr.find(f"{W}tblInd")
+    if tblInd_el is not None:
+        tblInd_el.set(f"{W}w", str(tbl_ind))
+    tblLay = tblPr.find(f"{W}tblLayout")
+    if tblLay is not None:
+        tblLay.set(f"{W}type", "fixed")
+
+    char_dxa = 95 if font_sz <= 16 else (105 if font_sz <= 17 else 125)
+    col_mins = []
+    col_targets = []
+    for ci in range(ncols):
+        h_clean = _visible_table_text(headers[ci])
+        max_len = max(len(h_clean), 4)
+        max_tok = max(
+            ((int(len(tk) * 1.45) if tk.isupper() else int(len(tk) * 1.18)) for tk in h_clean.split()),
+            default=4,
+        )
+        max_math = max((len(_visible_table_text(m)) for m in re.findall(r"\$([^$\n]+?)\$", headers[ci])), default=0)
+        for row in rows:
+            if ci < len(row):
+                c_clean = _visible_table_text(row[ci])
+                max_len = max(max_len, min(len(c_clean), 44))
+                seg_max = max((len(_visible_table_text(m)) for m in re.findall(r"\$([^$\n]+?)\$", row[ci])), default=0)
+                max_math = max(max_math, seg_max)
+                for tk in re.split(r"[\s/]+", c_clean.replace("_", "_\u200b")):
+                    tl = int(len(tk) * 1.32) if tk.isupper() else len(tk)
+                    max_tok = max(max_tok, min(tl, 16))
+        pad_dxa = 85 if ncols >= 7 else 120
+        if max_math >= 22:
+            floor_w = min(max(max_tok, max_math, 3) * char_dxa + pad_dxa + 120, int(total_w * 0.52))
+            target_w = max(floor_w, max_math * char_dxa + pad_dxa + 200)
+        else:
+            floor_w = min(max(max_tok, min(max_math, 14), 3) * char_dxa + pad_dxa, int(total_w * 0.40))
+            target_w = max(floor_w, min(max_len, 24) * char_dxa + pad_dxa + 40)
+        col_mins.append(floor_w)
+        col_targets.append(target_w)
+
+    if sum(col_mins) <= total_w:
+        extra = total_w - sum(col_mins)
+        deltas = [max(0, t - m) for t, m in zip(col_targets, col_mins)]
+        dsum = sum(deltas)
+        if dsum > 0:
+            col_widths = [m + int(round(extra * d / dsum)) for m, d in zip(col_mins, deltas)]
+        else:
+            col_widths = [m + extra // ncols for m in col_mins]
+    else:
+        msum = sum(col_mins)
+        col_widths = [int(round(total_w * m / msum)) for m in col_mins]
+    col_widths[-1] += total_w - sum(col_widths)
+
+    tblGrid = tbl.find(f"{W}tblGrid")
+    for ch in list(tblGrid):
+        tblGrid.remove(ch)
+    for cw in col_widths:
+        ET.SubElement(tblGrid, f"{W}gridCol").set(f"{W}w", str(cw))
+
+    existing_rows = tbl.findall(f"{W}tr")
+    hdr_tpl = copy.deepcopy(existing_rows[0])
+    body_tpl = copy.deepcopy(existing_rows[1])
+    for r in existing_rows:
+        tbl.remove(r)
+
+    hpad = "25" if ncols >= 7 else "60"
+
+    def make_row(tr_tpl, cells, is_hdr=False, is_last=False, keep_next=False):
+        tr = copy.deepcopy(tr_tpl)
+        trPr = tr.find(f"{W}trPr")
+        if trPr is None:
+            trPr = ET.Element(f"{W}trPr")
+            tr.insert(0, trPr)
+        cs = trPr.find(f"{W}cantSplit")
+        if cs is None:
+            cs = ET.SubElement(trPr, f"{W}cantSplit")
+        cs.set(f"{W}val", "1")
+        if is_hdr and trPr.find(f"{W}tblHeader") is None:
+            ET.SubElement(trPr, f"{W}tblHeader")
+        elif not is_hdr and trPr.find(f"{W}tblHeader") is not None:
+            trPr.remove(trPr.find(f"{W}tblHeader"))
+        th = trPr.find(f"{W}trHeight")
+        if th is not None:
+            th.set(f"{W}val", "260" if is_hdr else "0")
+
+        tcs = tr.findall(f"{W}tc")
+        tc_tpl = copy.deepcopy(tcs[0])
+        for tc in tcs:
+            tr.remove(tc)
+        for ci, txt in enumerate(cells[:ncols]):
+            tc = copy.deepcopy(tc_tpl)
+            tcPr = tc.find(f"{W}tcPr")
+            if tcPr is None:
+                tcPr = ET.Element(f"{W}tcPr")
+                tc.insert(0, tcPr)
+            tcW = tcPr.find(f"{W}tcW")
+            if tcW is None:
+                tcW = ET.SubElement(tcPr, f"{W}tcW")
+            tcW.set(f"{W}w", str(col_widths[ci]))
+            tcW.set(f"{W}type", "dxa")
+
+            borders = tcPr.find(f"{W}tcBorders")
+            if borders is None:
+                borders = ET.SubElement(tcPr, f"{W}tcBorders")
+            for bname in list(borders):
+                borders.remove(bname)
+            if is_hdr:
+                for bn in ("top", "bottom"):
+                    b = ET.SubElement(borders, f"{W}{bn}")
+                    b.set(f"{W}val", "single")
+                    b.set(f"{W}sz", "6")
+                    b.set(f"{W}space", "0")
+                    b.set(f"{W}color", "000000")
+            else:
+                for bn, bsz in (("top", "4"), ("bottom", "6" if is_last else "4")):
+                    b = ET.SubElement(borders, f"{W}{bn}")
+                    b.set(f"{W}val", "single")
+                    b.set(f"{W}sz", bsz)
+                    b.set(f"{W}space", "0")
+                    b.set(f"{W}color", "000000")
+
+            tcMar = tcPr.find(f"{W}tcMar")
+            if tcMar is None:
+                tcMar = ET.SubElement(tcPr, f"{W}tcMar")
+            for side, val in (("top", "45"), ("bottom", "45"), ("left", hpad), ("right", hpad)):
+                el_m = tcMar.find(f"{W}{side}")
+                if el_m is None:
+                    el_m = ET.SubElement(tcMar, f"{W}{side}")
+                el_m.set(f"{W}w", val)
+                el_m.set(f"{W}type", "dxa")
+
+            p = tc.find(f"{W}p")
+            pPr = p.find(f"{W}pPr")
+            if pPr is not None:
+                ind = pPr.find(f"{W}ind")
+                if ind is not None:
+                    pPr.remove(ind)
+                sp = pPr.find(f"{W}spacing")
+                if sp is not None:
+                    sp.set(f"{W}line", "240")
+                    sp.set(f"{W}before", "0")
+                    sp.set(f"{W}after", "0")
+                jc = pPr.find(f"{W}jc")
+                if jc is None:
+                    jc = ET.SubElement(pPr, f"{W}jc")
+                if is_hdr:
+                    jc.set(f"{W}val", "center")
+                elif alignments and ci < len(alignments):
+                    al = alignments[ci]
+                    if al == "left" and len(_visible_table_text(txt)) > 48 and col_widths[ci] >= 2200:
+                        al = "both"
+                    jc.set(f"{W}val", al)
+                else:
+                    jc.set(f"{W}val", "left")
+                if keep_next and pPr.find(f"{W}keepNext") is None:
+                    ET.SubElement(pPr, f"{W}keepNext")
+                elif not keep_next and pPr.find(f"{W}keepNext") is not None:
+                    pPr.remove(pPr.find(f"{W}keepNext"))
+
+            cell_txt = txt.replace("INSUFFICIENT_OBSERVATIONS", "INSUFFICIENT_\u200bOBSERVATIONS")
+            cell_txt = cell_txt.replace("EXCEEDED_RESIDUAL_TOLERANCE", "EXCEEDED_RESIDUAL_\u200bTOLERANCE")
+            cell_txt = re.sub(r"(?<![\w,])-(?=\d)", "-\u2060", cell_txt)
+
+            def _simplify_table_math(m_obj):
+                inner = m_obj.group(1)
+                if any(
+                    cmd in inner
+                    for cmd in (
+                        "\\frac",
+                        "\\sqrt",
+                        "\\sum",
+                        "\\hat",
+                        "\\bar",
+                        "\\tilde",
+                        "\\overline",
+                        "\\lceil",
+                        "\\lfloor",
+                        "\\chi",
+                        "\\sigma",
+                        "\\alpha",
+                        "\\gamma",
+                        "\\Delta",
+                        "\\epsilon",
+                        "\\mathcal",
+                        "\\log",
+                        "^",
+                        "_",
+                    )
+                ):
+                    return m_obj.group(0)
+                return _visible_table_text(inner)
+
+            cell_txt = re.sub(r"\$([^$\n]+?)\$", _simplify_table_math, cell_txt)
+            if is_hdr:
+                cell_txt = cell_txt.replace("$< 1{,}0\\text{ m}$", "< 1,0 m")
+            set_para_text(p, cell_txt, base_bold=is_hdr, sz=font_sz)
+            tr.append(tc)
+        return tr
+
+    tbl.append(make_row(hdr_tpl, headers, is_hdr=True, keep_next=True))
+    for ri, row in enumerate(rows):
+        tbl.append(
+            make_row(
+                body_tpl,
+                row,
+                is_hdr=False,
+                is_last=(ri == len(rows) - 1),
+                keep_next=(ri == 0 and len(rows) > 1),
+            )
+        )
+    return tbl
+
+
+def build_pseudocode_box(tpl_tbl, code_lines):
+    tbl = copy.deepcopy(tpl_tbl)
+    tblPr = tbl.find(f"{W}tblPr")
+    tblW = tblPr.find(f"{W}tblW")
+    if tblW is not None:
+        tblW.set(f"{W}w", "7860")
+    tblInd_el = tblPr.find(f"{W}tblInd")
+    if tblInd_el is not None:
+        tblInd_el.set(f"{W}w", "2070")
+    tblGrid = tbl.find(f"{W}tblGrid")
+    for ch in list(tblGrid):
+        tblGrid.remove(ch)
+    ET.SubElement(tblGrid, f"{W}gridCol").set(f"{W}w", "7860")
+
+    rows = tbl.findall(f"{W}tr")
+    row_tpl = copy.deepcopy(rows[1])
+    for r in rows:
+        tbl.remove(r)
+
+    tr = copy.deepcopy(row_tpl)
+    trPr = tr.find(f"{W}trPr")
+    if trPr is not None:
+        th = trPr.find(f"{W}tblHeader")
+        if th is not None:
+            trPr.remove(th)
+        cs = trPr.find(f"{W}cantSplit")
+        if cs is not None:
+            cs.set(f"{W}val", "0")
+    tcs = tr.findall(f"{W}tc")
+    tc = copy.deepcopy(tcs[0])
+    for old_tc in tcs:
+        tr.remove(old_tc)
+    tcPr = tc.find(f"{W}tcPr")
+    tcW = tcPr.find(f"{W}tcW")
+    if tcW is None:
+        tcW = ET.SubElement(tcPr, f"{W}tcW")
+    tcW.set(f"{W}w", "7860")
+    tcW.set(f"{W}type", "dxa")
+    borders = tcPr.find(f"{W}tcBorders")
+    if borders is None:
+        borders = ET.SubElement(tcPr, f"{W}tcBorders")
+    for ch in list(borders):
+        borders.remove(ch)
+    for bn in ("top", "bottom", "left", "right"):
+        b = ET.SubElement(borders, f"{W}{bn}")
+        b.set(f"{W}val", "single")
+        b.set(f"{W}sz", "4")
+        b.set(f"{W}space", "0")
+        b.set(f"{W}color", "BFBFBF")
+    shd = tcPr.find(f"{W}shd")
+    if shd is None:
+        shd = ET.SubElement(tcPr, f"{W}shd")
+    shd.set(f"{W}val", "clear")
+    shd.set(f"{W}color", "auto")
+    shd.set(f"{W}fill", "F7F7F7")
+
+    p_tpl = copy.deepcopy(tc.find(f"{W}p"))
+    for ch in list(tc):
+        if ch is not tcPr:
+            tc.remove(ch)
+    for line in code_lines:
+        p = copy.deepcopy(p_tpl)
+        pPr = p.find(f"{W}pPr")
+        if pPr is not None:
+            ind = pPr.find(f"{W}ind")
+            if ind is not None:
+                pPr.remove(ind)
+            jc = pPr.find(f"{W}jc")
+            if jc is None:
+                jc = ET.SubElement(pPr, f"{W}jc")
+            jc.set(f"{W}val", "left")
+            sp = pPr.find(f"{W}spacing")
+            if sp is not None:
+                sp.set(f"{W}line", "240")
+                sp.set(f"{W}before", "0")
+                sp.set(f"{W}after", "0")
+        clear_para_content(p)
+        p.append(make_run(line if line else " ", sz=20))
+        tc.append(p)
+    tr.append(tc)
+    tbl.append(tr)
+    return tbl
+
+
+# ---------------------------------------------------------------------------
+# Markdown Parsing
+# ---------------------------------------------------------------------------
+
+def parse_md_table(lines, start_idx):
+    hdr = [c.strip() for c in lines[start_idx].strip().strip("|").split("|")]
+    sep = [c.strip() for c in lines[start_idx + 1].strip().strip("|").split("|")]
+    aligns = []
+    for s in sep:
+        if s.startswith(":") and s.endswith(":"):
+            aligns.append("center")
+        elif s.endswith(":"):
+            aligns.append("right")
+        else:
+            aligns.append("left")
+    rows = []
+    idx = start_idx + 2
+    while idx < len(lines) and lines[idx].strip().startswith("|"):
+        row = [c.strip() for c in lines[idx].strip().strip("|").split("|")]
+        rows.append(row)
+        idx += 1
+    return hdr, aligns, rows, idx
+
+
+def parse_md_lines(lines):
+    """Parse markdown lines into structured blocks."""
+    blocks = []
+    i = 0
+    while i < len(lines):
+        line = lines[i].rstrip()
+        s = line.strip()
+        if not s:
+            i += 1
+            continue
+        if s.startswith("# "):
+            blocks.append(("h1", s[2:].strip()))
+            i += 1
+        elif s.startswith("## "):
+            blocks.append(("h2", s[3:].strip()))
+            i += 1
+        elif s.startswith("### "):
+            blocks.append(("h3", s[4:].strip()))
+            i += 1
+        elif s.startswith("$$"):
+            if s.endswith("$$") and len(s) > 4:
+                blocks.append(("display_eq", s[2:-2].strip()))
+                i += 1
+            else:
+                eq_lines = [s[2:]]
+                i += 1
+                while i < len(lines) and not lines[i].strip().endswith("$$"):
+                    eq_lines.append(lines[i])
+                    i += 1
+                if i < len(lines):
+                    eq_lines.append(lines[i].strip()[:-2])
+                    i += 1
+                blocks.append(("display_eq", "\n".join(eq_lines).strip()))
+        elif s.startswith("```"):
+            code_lines = []
+            i += 1
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                code_lines.append(lines[i].rstrip())
+                i += 1
+            if i < len(lines):
+                i += 1
+            blocks.append(("code", code_lines))
+        elif s.startswith("!["):
+            m = re.match(r"!\[([^\]]*)\]\(([^)]+)\)", s)
+            if m:
+                blocks.append(("image", (m.group(1), m.group(2))))
+            i += 1
+        elif re.match(r"^\*\*Gambar \d+\.\d+\.\*\*", s):
+            m = re.match(r"^\*\*(Gambar \d+\.\d+\.)\*\*\s*(.+)$", s)
+            if m:
+                blocks.append(("fig_cap", (m.group(1), m.group(2))))
+            i += 1
+        elif re.match(r"^\*\*Tabel \d+\.\d+\.\*\*", s):
+            m = re.match(r"^\*\*(Tabel \d+\.\d+\.)\*\*\s*(.+)$", s)
+            if m:
+                blocks.append(("tbl_cap", (m.group(1), m.group(2))))
+            i += 1
+        elif s.startswith("|") and i + 1 < len(lines) and re.match(r"^\|[\s:\-|]+\|$", lines[i + 1].strip()):
+            hdr, aligns, rows, next_i = parse_md_table(lines, i)
+            blocks.append(("table", (hdr, aligns, rows)))
+            i = next_i
+        elif re.match(r"^\d+\.\s+", s) or s.startswith("- "):
+            items = []
+            ordered = bool(re.match(r"^\d+\.\s+", s))
+            while i < len(lines):
+                cur = lines[i].strip()
+                if ordered and re.match(r"^\d+\.\s+", cur):
+                    item_txt = re.sub(r"^\d+\.\s+", "", cur)
+                    sub_paras = []
+                    i += 1
+                    while (
+                        i < len(lines)
+                        and lines[i].startswith("   ")
+                        and lines[i].strip()
+                        and not re.match(r"^\d+\.\s+", lines[i].strip())
+                    ):
+                        sub_paras.append(lines[i].strip())
+                        i += 1
+                    items.append((item_txt, sub_paras))
+                elif not ordered and cur.startswith("- "):
+                    items.append((cur[2:].strip(), []))
+                    i += 1
+                elif cur == "" and i + 1 < len(lines) and (
+                    (ordered and re.match(r"^\d+\.\s+", lines[i + 1].strip()))
+                    or (not ordered and lines[i + 1].strip().startswith("- "))
+                ):
+                    i += 1
+                else:
+                    break
+            blocks.append(("list", (ordered, items)))
+        else:
+            para_lines = [s]
+            i += 1
+            while i < len(lines):
+                nxt = lines[i].strip()
+                if (
+                    not nxt
+                    or nxt.startswith("#")
+                    or nxt.startswith("$$")
+                    or nxt.startswith("```")
+                    or nxt.startswith("![")
+                    or nxt.startswith("|")
+                    or re.match(r"^\*\*(Gambar|Tabel) \d+\.\d+\.\*\*", nxt)
+                    or re.match(r"^\d+\.\s+", nxt)
+                    or nxt.startswith("- ")
+                ):
+                    break
+                para_lines.append(nxt)
+                i += 1
+            blocks.append(("para", " ".join(para_lines)))
+    return blocks
+
+
+def parse_md_blocks(md_path):
+    return parse_md_lines(Path(md_path).read_text(encoding="utf-8").splitlines())
+
+
+def clean_heading_title(raw_title):
+    return re.sub(r"^\d+(?:\.\d+)*\.\s*", "", raw_title).strip()
+
+
+def iter_chapter_indices(ms_dir):
+    """Discover BAB_1.md .. BAB_N.md in ascending numeric order."""
+    found = []
+    for p in Path(ms_dir).glob("BAB_*.md"):
+        m = re.match(r"^BAB_(\d+)\.md$", p.name)
+        if m:
+            found.append((int(m.group(1)), p.name))
+    return sorted(found, key=lambda x: x[0])
+
+
+def make_pageref_runs(bookmark_name, cached_text="—", bold=False, sz=24):
+    runs = []
+    for ftype in ("begin", "separate", "end"):
+        r = ET.Element(f"{W}r")
+        if bold or sz != 24:
+            rpr = ET.SubElement(r, f"{W}rPr")
+            rf = ET.SubElement(rpr, f"{W}rFonts")
+            rf.set(f"{W}ascii", "Times New Roman")
+            rf.set(f"{W}cs", "Times New Roman")
+            rf.set(f"{W}eastAsia", "Times New Roman")
+            rf.set(f"{W}hAnsi", "Times New Roman")
+            if bold:
+                ET.SubElement(rpr, f"{W}b").set(f"{W}val", "1")
+                ET.SubElement(rpr, f"{W}bCs").set(f"{W}val", "1")
+            if sz != 24:
+                ET.SubElement(rpr, f"{W}sz").set(f"{W}val", str(sz))
+                ET.SubElement(rpr, f"{W}szCs").set(f"{W}val", str(sz))
+        ET.SubElement(r, f"{W}fldChar").set(f"{W}fldCharType", ftype)
+        runs.append(r)
+        if ftype == "begin":
+            ri = ET.Element(f"{W}r")
+            it = ET.SubElement(ri, f"{W}instrText")
+            it.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+            it.text = f" PAGEREF {bookmark_name} \\h "
+            runs.append(ri)
+        elif ftype == "separate":
+            runs.append(make_run(cached_text, bold=bold, sz=sz))
+    return runs
+
+
+def make_toc_entry(tpl_p, text, page_str, bookmark_name, indent_left, bold=False, use_pageref=True):
+    p = copy.deepcopy(tpl_p)
+    pPr = p.find(f"{W}pPr")
+    if pPr is not None:
+        ind = pPr.find(f"{W}ind")
+        if ind is not None:
+            ind.set(f"{W}left", str(indent_left))
+            ind.set(f"{W}right", "1150")
+            ind.set(f"{W}firstLine", "0")
+        sp = pPr.find(f"{W}spacing")
+        if sp is not None:
+            sp.set(f"{W}before", "12")
+            sp.set(f"{W}line", "200")
+        if pPr.find(f"{W}keepLines") is None:
+            ET.SubElement(pPr, f"{W}keepLines")
+    clear_para_content(p)
+    clean = re.sub(r"\*([^*]+)\*|`([^`]+)`", lambda m: m.group(1) or m.group(2), text)
+    if bookmark_name:
+        hl = ET.Element(f"{W}hyperlink")
+        hl.set(f"{W}anchor", bookmark_name)
+        hl.append(make_run(clean, bold=bold, sz=24))
+        r_tab = ET.Element(f"{W}r")
+        ET.SubElement(r_tab, f"{W}tab")
+        hl.append(r_tab)
+        p.append(hl)
+    else:
+        p.append(make_run(clean, bold=bold, sz=24))
+        r_tab = ET.Element(f"{W}r")
+        ET.SubElement(r_tab, f"{W}tab")
+        p.append(r_tab)
+    if use_pageref and bookmark_name:
+        for r_pg in make_pageref_runs(bookmark_name, cached_text=page_str, bold=bold, sz=24):
+            p.append(r_pg)
+    else:
+        p.append(make_run(page_str, bold=bold, sz=24))
+    return p
+
+
+# ---------------------------------------------------------------------------
+# Semantic Prototype & Front-Matter Discovery
+# ---------------------------------------------------------------------------
+
+def discover_latest_seed_docx(repo_root=REPO_ROOT):
+    pattern = str(repo_root / "thesis" / "submissions" / "final-report" / "*" / "11231089_Tugas Akhir_Skema Proyek.docx")
+    matches = sorted(glob.glob(pattern))
+    if not matches:
+        raise FileNotFoundError(f"No seed DOCX found matching {pattern}")
+    return Path(matches[-1])
+
+
+def find_heading_idx(children, prefix, start=0, end=None, exact=False):
+    stop = len(children) if end is None else end
+    p_up = prefix.upper()
+    for i in range(start, stop):
+        ch = children[i]
+        if p_style(ch) == "Heading1":
+            t = el_text(ch).upper()
+            if (exact and t == p_up) or (not exact and t.startswith(p_up)):
+                return i
+    return None
+
+
+def find_next_sect_idx(children, start):
+    for i in range(start, len(children)):
+        if children[i].tag == f"{W}p" and children[i].find(f"{W}pPr/{W}sectPr") is not None:
+            return i
+    return None
+
+
+def extract_semantic_templates(body_children, bab1_idx, daftar_isi_idx, daftar_gambar_idx, daftar_notasi_idx):
+    """Extract canonical OOXML prototypes semantically (zero hardcoded body indices)."""
+    tpl = {}
+    tpl["h1"] = copy.deepcopy(body_children[bab1_idx])
+    nxt = body_children[bab1_idx + 1]
+    if nxt.tag == f"{W}p" and not el_text(nxt):
+        tpl["h1_spacer"] = copy.deepcopy(nxt)
+    else:
+        p_sp = ET.Element(f"{W}p")
+        pPr = ET.SubElement(p_sp, f"{W}pPr")
+        sp = ET.SubElement(pPr, f"{W}spacing")
+        sp.set(f"{W}before", "0")
+        sp.set(f"{W}after", "0")
+        sp.set(f"{W}line", "240")
+        tpl["h1_spacer"] = p_sp
+
+    dp_idx = find_heading_idx(body_children, "DAFTAR PUSTAKA", start=bab1_idx) or len(body_children)
+
+    for i in range(bab1_idx, len(body_children)):
+        ch = body_children[i]
+        st = p_style(ch)
+        if "h2" not in tpl and st == "Heading2":
+            tpl["h2"] = copy.deepcopy(ch)
+        if "h3" not in tpl and st == "Heading3":
+            tpl["h3"] = copy.deepcopy(ch)
+        if (
+            "body_p" not in tpl
+            and ch.tag == f"{W}p"
+            and not st
+            and ch.find(f"{W}pPr/{W}numPr") is None
+            and ch.find(f"{W}pPr/{W}ind") is not None
+            and ch.find(f"{W}pPr/{W}ind").attrib.get(f"{W}firstLine") == "630"
+            and len(el_text(ch)) > 80
+        ):
+            tpl["body_p"] = copy.deepcopy(ch)
+        if "list_num" not in tpl and ch.tag == f"{W}p" and not st and ch.find(f"{W}pPr/{W}numPr") is not None:
+            tpl["list_num"] = copy.deepcopy(ch)
+        if (
+            "eq" not in tpl
+            and ch.tag == f"{W}p"
+            and ch.find(f".//{M}oMath") is not None
+            and ch.find(f"{W}pPr/{W}tabs") is not None
+        ):
+            tpl["eq"] = copy.deepcopy(ch)
+        if "img_p" not in tpl and ch.tag == f"{W}p" and ch.find(f".//{W}drawing") is not None:
+            tpl["img_p"] = copy.deepcopy(ch)
+        if "cap" not in tpl and ch.tag == f"{W}p" and el_text(ch).startswith("Gambar "):
+            tpl["cap"] = copy.deepcopy(ch)
+        if "tbl" not in tpl and ch.tag == f"{W}tbl":
+            tpl["tbl"] = copy.deepcopy(ch)
+        if (
+            "pagebreak" not in tpl
+            and ch.tag == f"{W}p"
+            and any(b.attrib.get(f"{W}type") == "page" for b in ch.findall(f".//{W}br"))
+        ):
+            tpl["pagebreak"] = copy.deepcopy(ch)
+
+    for i in range(dp_idx + 1, len(body_children)):
+        ch = body_children[i]
+        ind = ch.find(f"{W}pPr/{W}ind")
+        if ch.tag == f"{W}p" and ind is not None and ind.attrib.get(f"{W}hanging") == "630" and el_text(ch):
+            tpl["bib"] = copy.deepcopy(ch)
+            break
+
+    # Front-matter templates
+    sdt = next((body_children[i] for i in range(daftar_isi_idx, daftar_gambar_idx) if body_children[i].tag == f"{W}sdt"), None)
+    if sdt is None:
+        raise RuntimeError("Could not locate DAFTAR ISI <w:sdt> in seed DOCX")
+    tpl["toc_p"] = copy.deepcopy(sdt.find(f".//{W}sdtContent/{W}p"))
+
+    dg_end = find_next_sect_idx(body_children, daftar_gambar_idx)
+    list_fig_p = next(
+        (body_children[i] for i in range(daftar_gambar_idx + 1, dg_end) if body_children[i].tag == f"{W}p" and el_text(body_children[i])),
+        None,
+    )
+    if list_fig_p is None:
+        raise RuntimeError("Could not locate DAFTAR GAMBAR entry prototype in seed DOCX")
+    tpl["list_fig_p"] = copy.deepcopy(list_fig_p)
+
+    notasi_tbl = next((body_children[i] for i in range(daftar_notasi_idx + 1, bab1_idx) if body_children[i].tag == f"{W}tbl"), None)
+    if notasi_tbl is None:
+        raise RuntimeError("Could not locate DAFTAR NOTASI <w:tbl> in seed DOCX")
+    tpl["notasi_tbl"] = copy.deepcopy(notasi_tbl)
+
+    # Final Arabic Portrait sectPr (ensure portrait A4 even if seed ended after landscape)
+    sect_el = copy.deepcopy(body_children[-1])
+    if sect_el.tag != f"{W}sectPr":
+        raise RuntimeError("Seed DOCX body does not end with <w:sectPr>")
+    pgSz = sect_el.find(f"{W}pgSz")
+    if pgSz is not None:
+        pgSz.set(f"{W}w", "11920")
+        pgSz.set(f"{W}h", "16840")
+        if f"{W}orient" in pgSz.attrib:
+            del pgSz.attrib[f"{W}orient"]
+    pgn = sect_el.find(f"{W}pgNumType")
+    if pgn is None:
+        pgn = ET.SubElement(sect_el, f"{W}pgNumType")
+    pgn.set(f"{W}start", "1")
+    if f"{W}fmt" in pgn.attrib:
+        del pgn.attrib[f"{W}fmt"]
+    tpl["final_sectPr"] = sect_el
+
+    required = ("h1", "h1_spacer", "h2", "h3", "body_p", "list_num", "eq", "img_p", "cap", "tbl", "pagebreak", "bib")
+    missing = [k for k in required if k not in tpl]
+    if missing:
+        raise RuntimeError(f"Missing required OOXML prototypes in seed DOCX: {missing}")
+    return tpl
+
+
+def _extract_date_from_md(md_path):
+    txt = Path(md_path).read_text(encoding="utf-8")
+    m = re.search(r"Balikpapan,\s*\d{1,2}\s+[A-Za-z]+\s+\d{4}", txt)
+    return m.group(0) if m else None
+
+
+def _extract_month_year_from_pengesahan(md_path):
+    txt = Path(md_path).read_text(encoding="utf-8")
+    m = re.search(r"\*\*([A-Z]+,\s*\d{4})\*\*", txt)
+    return m.group(1) if m else None
+
+
+def _replace_balikpapan_date(el, new_date):
+    if not new_date:
+        return
+    for t in el.findall(f".//{W}t"):
+        if t.text and re.search(r"Balikpapan,\s*\d{1,2}\s+[A-Za-z]+\s+\d{4}", t.text):
+            t.text = re.sub(r"Balikpapan,\s*\d{1,2}\s+[A-Za-z]+\s+\d{4}", new_date, t.text)
+
+
+# ---------------------------------------------------------------------------
+# Built-In OOXML Package Validator
+# ---------------------------------------------------------------------------
+
+def validate_docx(docx_path):
+    """Verify XML well-formedness, relationship resolution, and zero raw syntax leaks."""
+    errors = []
+    with zipfile.ZipFile(docx_path, "r") as zin:
+        names = set(zin.namelist())
+        for name in sorted(names):
+            if name.endswith(".xml") or name.endswith(".rels"):
+                try:
+                    ET.fromstring(zin.read(name))
+                except ET.ParseError as exc:
+                    errors.append(f"Malformed XML in {name}: {exc}")
+
+        doc_root = ET.fromstring(zin.read("word/document.xml"))
+        rels_root = ET.fromstring(zin.read("word/_rels/document.xml.rels"))
+        rel_map = {r.attrib["Id"]: r.attrib for r in rels_root}
+
+        # Verify all image blips and external hyperlinks resolve
+        for blip in doc_root.findall(f".//{A}blip"):
+            rid = blip.attrib.get(f"{R}embed")
+            if rid not in rel_map:
+                errors.append(f"Unresolved image r:embed={rid}")
+            else:
+                target = "word/" + rel_map[rid]["Target"]
+                if target not in names:
+                    errors.append(f"Missing media file {target} for {rid}")
+
+        for hl in doc_root.findall(f".//{W}hyperlink"):
+            rid = hl.attrib.get(f"{R}id")
+            if rid and rid not in rel_map:
+                errors.append(f"Unresolved hyperlink r:id={rid}")
+
+        # Check raw Markdown/LaTeX leaks in text nodes
+        for tag in (f"{W}t", f"{M}t"):
+            for t in doc_root.findall(f".//{tag}"):
+                txt = t.text or ""
+                if "$" in txt or "**" in txt or "`" in txt:
+                    errors.append(f"Raw syntax leak in {tag}: {txt[:80]!r}")
+                if tag == f"{M}t" and "\\" in txt:
+                    errors.append(f"Unhandled LaTeX backslash in m:t: {txt[:80]!r}")
+
+    return errors
+
+
+# ---------------------------------------------------------------------------
+# Main Document Builder
+# ---------------------------------------------------------------------------
+
+def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None, validate=True):
+    source_docx = Path(source_docx)
+    out_docx = Path(out_docx)
+    ms_dir = Path(ms_dir)
+    page_map = json.loads(Path(page_map_path).read_text(encoding="utf-8")) if page_map_path else {}
+
+    with zipfile.ZipFile(source_docx, "r") as zin:
+        entries = {name: zin.read(name) for name in zin.namelist()}
+
+    doc_root = ET.fromstring(entries["word/document.xml"])
+    num_root = ET.fromstring(entries["word/numbering.xml"])
+    rels_root = ET.fromstring(entries["word/_rels/document.xml.rels"])
+    ct_root = ET.fromstring(entries["[Content_Types].xml"])
+
+    body = doc_root.find(f"{W}body")
+    body_children = list(body)
+
+    # Locate front-matter landmarks semantically
+    idx_oris = find_heading_idx(body_children, "PERNYATAAN ORISINALITAS")
+    idx_publ = find_heading_idx(body_children, "PERNYATAAN PERSETUJUAN PUBLIKASI")
+    idx_peng = find_heading_idx(body_children, "LEMBAR PENGESAHAN")
+    idx_pers = find_heading_idx(body_children, "LEMBAR PERSETUJUAN")  # Proposal-only, removed if present
+    idx_kp = find_heading_idx(body_children, "KATA PENGANTAR")
+    idx_abs_id = find_heading_idx(body_children, "ABSTRAK", exact=True)
+    idx_abs_en = find_heading_idx(body_children, "ABSTRACT", exact=True)
+    idx_toc = find_heading_idx(body_children, "DAFTAR ISI", exact=True)
+    idx_lof = find_heading_idx(body_children, "DAFTAR GAMBAR", exact=True)
+    idx_lot = find_heading_idx(body_children, "DAFTAR TABEL", exact=True)
+    idx_not = find_heading_idx(body_children, "DAFTAR NOTASI", exact=True)
+    idx_bab1 = find_heading_idx(body_children, "BAB 1")
+
+    for name, val in (
+        ("PERNYATAAN ORISINALITAS", idx_oris),
+        ("PERNYATAAN PERSETUJUAN PUBLIKASI", idx_publ),
+        ("LEMBAR PENGESAHAN", idx_peng),
+        ("KATA PENGANTAR", idx_kp),
+        ("ABSTRAK", idx_abs_id),
+        ("ABSTRACT", idx_abs_en),
+        ("DAFTAR ISI", idx_toc),
+        ("DAFTAR GAMBAR", idx_lof),
+        ("DAFTAR TABEL", idx_lot),
+        ("DAFTAR NOTASI", idx_not),
+        ("BAB 1", idx_bab1),
+    ):
+        if val is None:
+            raise RuntimeError(f"Required section '{name}' not found in seed DOCX {source_docx}")
+
+    tpl = extract_semantic_templates(body_children, idx_bab1, idx_toc, idx_lof, idx_not)
+
+    # Ensure Content_Types has png/jpg/jpeg
+    existing_exts = {el.attrib.get("Extension", "").lower() for el in ct_root.findall(f"{{{CT_NS}}}Default")}
+    for ext, ctype in (("png", "image/png"), ("jpg", "image/jpeg"), ("jpeg", "image/jpeg")):
+        if ext not in existing_exts:
+            d_el = ET.SubElement(ct_root, f"{{{CT_NS}}}Default")
+            d_el.set("Extension", ext)
+            d_el.set("ContentType", ctype)
+
+    # Relationships helper
+    max_rid = max((int(r.attrib["Id"][3:]) for r in rels_root if r.attrib.get("Id", "").startswith("rId")), default=0)
+
+    def add_rel(rel_type, target, target_mode=None):
+        nonlocal max_rid
+        max_rid += 1
+        rid = f"rId{max_rid}"
+        rel = ET.SubElement(rels_root, f"{{{REL_NS}}}Relationship")
+        rel.set("Id", rid)
+        rel.set("Type", rel_type)
+        rel.set("Target", target)
+        if target_mode:
+            rel.set("TargetMode", target_mode)
+        return rid
+
+    # 1. Dynamic Roman footer for Front Matter (idempotent)
+    roman_ftr_rid = None
+    for rel in rels_root:
+        if rel.attrib.get("Target") == "footer_roman.xml":
+            roman_ftr_rid = rel.attrib["Id"]
+            break
+    if "word/footer_roman.xml" not in entries:
+        entries["word/footer_roman.xml"] = entries["word/footer13.xml"]
+    if not any(el.attrib.get("PartName") == "/word/footer_roman.xml" for el in ct_root.findall(f"{{{CT_NS}}}Override")):
+        ov = ET.SubElement(ct_root, f"{{{CT_NS}}}Override")
+        ov.set("PartName", "/word/footer_roman.xml")
+        ov.set("ContentType", "application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml")
+    if roman_ftr_rid is None:
+        roman_ftr_rid = add_rel(
+            "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer",
+            "footer_roman.xml",
+        )
+
+    # Enable updateFields in word/settings.xml
+    settings_root = ET.fromstring(entries["word/settings.xml"])
+    if settings_root.find(f"{W}updateFields") is None:
+        uf = ET.Element(f"{W}updateFields")
+        uf.set(f"{W}val", "true")
+        settings_root.insert(0, uf)
+    entries["word/settings.xml"] = ET.tostring(settings_root, encoding="utf-8", xml_declaration=True)
+
+    first_roman_set = False
+    for idx in range(0, idx_bab1):
+        sp = body_children[idx].find(f"{W}pPr/{W}sectPr")
+        if sp is None:
+            continue
+        ftrs = sp.findall(f"{W}footerReference")
+        if not ftrs:
+            continue
+        for ftr in ftrs:
+            ftr.set(f"{R}id", roman_ftr_rid)
+        pgn = sp.find(f"{W}pgNumType")
+        if pgn is None:
+            pgn = ET.SubElement(sp, f"{W}pgNumType")
+        pgn.set(f"{W}fmt", "lowerRoman")
+        if not first_roman_set:
+            pgn.set(f"{W}start", "1")
+            first_roman_set = True
+        elif f"{W}start" in pgn.attrib:
+            del pgn.attrib[f"{W}start"]
+
+    # 2. Update Front Matter content dynamically from thesis/manuscript/*.md
+    oris_date = _extract_date_from_md(ms_dir / "PERNYATAAN_ORISINALITAS.md")
+    for idx in range(idx_oris, idx_publ):
+        _replace_balikpapan_date(body_children[idx], oris_date)
+
+    publ_date = _extract_date_from_md(ms_dir / "PERNYATAAN_PUBLIKASI.md")
+    for idx in range(idx_publ, idx_peng):
+        _replace_balikpapan_date(body_children[idx], publ_date)
+
+    # LEMBAR PENGESAHAN normalization & examiner table sync
+    peng_end = find_next_sect_idx(body_children, idx_peng)
+    peng_month_year = _extract_month_year_from_pengesahan(ms_dir / "LEMBAR_PENGESAHAN.md")
+    peng_blocks = parse_md_blocks(ms_dir / "LEMBAR_PENGESAHAN.md")
+    peng_tbl_data = next((b[1] for b in peng_blocks if b[0] == "table"), None)
+    for idx in range(idx_peng, peng_end + 1):
+        el_lp = body_children[idx]
+        if el_lp.tag == f"{W}p":
+            for r in el_lp.findall(f".//{W}r"):
+                c = r.find(f"{W}rPr/{W}color")
+                if c is not None:
+                    r.find(f"{W}rPr").remove(c)
+            pPr_lp = el_lp.find(f"{W}pPr")
+            t_lp = el_text(el_lp)
+            if pPr_lp is not None and t_lp:
+                ind_lp = pPr_lp.find(f"{W}ind")
+                if ind_lp is None:
+                    ind_lp = ET.SubElement(pPr_lp, f"{W}ind")
+                ind_lp.set(f"{W}left", "2058")
+                ind_lp.set(f"{W}right", "720")
+                ind_lp.set(f"{W}firstLine", "0")
+                if f"{W}hanging" in ind_lp.attrib:
+                    del ind_lp.attrib[f"{W}hanging"]
+                jc_lp = pPr_lp.find(f"{W}jc")
+                if jc_lp is None:
+                    jc_lp = ET.SubElement(pPr_lp, f"{W}jc")
+                jc_lp.set(f"{W}val", "center")
+            for t in el_lp.findall(f".//{W}t"):
+                if t.text and "NIM." in t.text:
+                    t.text = re.sub(r"NIM\.\s*", "NIM. ", t.text)
+                if peng_month_year and t.text and re.search(r"[A-Z]+,\s*\d{4}", t.text):
+                    t.text = re.sub(r"[A-Z]+,\s*\d{4}", peng_month_year, t.text)
+        elif el_lp.tag == f"{W}tbl":
+            lp_cols = (5400, 2560, 700)
+            lp_tblPr = el_lp.find(f"{W}tblPr")
+            if lp_tblPr is not None:
+                if lp_tblPr.find(f"{W}tblW") is not None:
+                    lp_tblPr.find(f"{W}tblW").set(f"{W}w", str(sum(lp_cols)))
+                if lp_tblPr.find(f"{W}tblInd") is not None:
+                    lp_tblPr.find(f"{W}tblInd").set(f"{W}w", "1600")
+            lp_grid = el_lp.find(f"{W}tblGrid")
+            if lp_grid is not None:
+                for ch in list(lp_grid):
+                    lp_grid.remove(ch)
+                for cw in lp_cols:
+                    ET.SubElement(lp_grid, f"{W}gridCol").set(f"{W}w", str(cw))
+            trs = el_lp.findall(f"{W}tr")
+            if peng_tbl_data is not None and trs:
+                _hdr, _al, peng_rows = peng_tbl_data
+                row_tpl_lp = copy.deepcopy(trs[0])
+                for tr in trs:
+                    el_lp.remove(tr)
+                for prow in peng_rows:
+                    tr = copy.deepcopy(row_tpl_lp)
+                    th = tr.find(f"{W}trPr/{W}trHeight")
+                    if th is not None:
+                        th.set(f"{W}val", "520")
+                    for ci, tc in enumerate(tr.findall(f"{W}tc")[:3]):
+                        tcPr = tc.find(f"{W}tcPr")
+                        if tcPr is None:
+                            tcPr = ET.Element(f"{W}tcPr")
+                            tc.insert(0, tcPr)
+                        tcW = tcPr.find(f"{W}tcW")
+                        if tcW is None:
+                            tcW = ET.SubElement(tcPr, f"{W}tcW")
+                        tcW.set(f"{W}w", str(lp_cols[ci]))
+                        tcW.set(f"{W}type", "dxa")
+                        tcMar = tcPr.find(f"{W}tcMar")
+                        if tcMar is None:
+                            tcMar = ET.SubElement(tcPr, f"{W}tcMar")
+                        for side, mval in (("left", "0"), ("right", "60")):
+                            sm = tcMar.find(f"{W}{side}")
+                            if sm is None:
+                                sm = ET.SubElement(tcMar, f"{W}{side}")
+                            sm.set(f"{W}w", mval)
+                            sm.set(f"{W}type", "dxa")
+                        p_cell = tc.find(f"{W}p")
+                        if p_cell is not None:
+                            sp_c = p_cell.find(f"{W}pPr/{W}spacing")
+                            if sp_c is not None:
+                                sp_c.set(f"{W}line", "240")
+                                sp_c.set(f"{W}before", "60")
+                                sp_c.set(f"{W}after", "60")
+                            set_para_text(p_cell, prow[ci] if ci < len(prow) else "", sz=24)
+                    el_lp.append(tr)
+
+    # KATA PENGANTAR (dynamic 1..N items, atomic signature block)
+    kp_end = find_next_sect_idx(body_children, idx_kp)
+    kp_lines = (ms_dir / "KATA_PENGANTAR.md").read_text(encoding="utf-8").splitlines()
+    kp_nonempty = [
+        l.strip()
+        for l in kp_lines
+        if l.strip() and not l.strip().startswith("#") and not l.strip().startswith("<")
+    ]
+    kp_intro = kp_nonempty[0]
+    kp_items = [re.sub(r"^\d+\.\s*", "", l) for l in kp_nonempty if re.match(r"^\d+\.\s*", l)]
+    kp_outro = next(
+        l
+        for l in kp_nonempty[1:]
+        if not re.match(r"^\d+\.\s*", l)
+        and not l.startswith("Balikpapan")
+        and l not in ("Penulis,", "Rizky Irswanda Ramadhana")
+    )
+    kp_date = _extract_date_from_md(ms_dir / "KATA_PENGANTAR.md")
+
+    kp_list_indices = [
+        i
+        for i in range(idx_kp + 1, kp_end + 1)
+        if body_children[i].tag == f"{W}p" and body_children[i].find(f"{W}pPr/{W}numPr") is not None
+    ]
+    kp_intro_idx = next(
+        i
+        for i in range(idx_kp + 1, kp_list_indices[0])
+        if body_children[i].tag == f"{W}p" and el_text(body_children[i])
+    )
+    kp_outro_idx = next(
+        i
+        for i in range(kp_list_indices[-1] + 1, kp_end + 1)
+        if body_children[i].tag == f"{W}p" and el_text(body_children[i])
+    )
+    set_para_text(body_children[kp_intro_idx], kp_intro)
+    set_para_text(body_children[kp_outro_idx], kp_outro)
+
+    kp_list_tpl = copy.deepcopy(body_children[kp_list_indices[0]])
+    kp_new_list_els = []
+    for li, item_txt in enumerate(kp_items):
+        ep = copy.deepcopy(kp_list_tpl)
+        sp_ep = ep.find(f"{W}pPr/{W}spacing")
+        if sp_ep is not None:
+            sp_ep.set(f"{W}after", "200" if li == len(kp_items) - 1 else "0")
+        set_para_text(ep, item_txt)
+        kp_new_list_els.append(ep)
+
+    for idx_k in range(kp_outro_idx, kp_end + 1):
+        el_k = body_children[idx_k]
+        _replace_balikpapan_date(el_k, kp_date)
+        pPr_k = el_k.find(f"{W}pPr")
+        if pPr_k is None:
+            pPr_k = ET.Element(f"{W}pPr")
+            el_k.insert(0, pPr_k)
+        if idx_k < kp_end:
+            if pPr_k.find(f"{W}keepNext") is None:
+                ET.SubElement(pPr_k, f"{W}keepNext")
+        if pPr_k.find(f"{W}keepLines") is None:
+            ET.SubElement(pPr_k, f"{W}keepLines")
+    sp_kp_name = body_children[kp_end].find(f"{W}pPr/{W}spacing")
+    if sp_kp_name is not None:
+        sp_kp_name.set(f"{W}before", "140")
+
+    # ABSTRAK & ABSTRACT
+    abs_id_end = find_next_sect_idx(body_children, idx_abs_id)
+    abs_id_lines = (ms_dir / "ABSTRAK.md").read_text(encoding="utf-8").splitlines()
+    abs_id_body = next(l.strip() for l in abs_id_lines[5:] if l.strip() and not l.startswith("**Kata") and not l.startswith("#") and not l.startswith("|") and not l.startswith("**RANCANG") and not l.startswith("Nama") and not l.startswith("NIM") and not l.startswith("Pembimbing"))
+    abs_id_kw = next(l.strip() for l in abs_id_lines if l.strip().startswith("**Kata"))
+    abs_id_body_idx = next(i for i in range(idx_abs_id + 1, abs_id_end + 1) if body_children[i].tag == f"{W}p" and el_text(body_children[i]) and not el_text(body_children[i]).startswith("Kata kunci"))
+    abs_id_kw_idx = next(i for i in range(idx_abs_id + 1, abs_id_end + 1) if body_children[i].tag == f"{W}p" and el_text(body_children[i]).startswith("Kata kunci"))
+    set_para_text(body_children[abs_id_body_idx], abs_id_body)
+    set_para_text(body_children[abs_id_kw_idx], abs_id_kw)
+
+    abs_en_end = find_next_sect_idx(body_children, idx_abs_en)
+    abs_en_lines = (ms_dir / "ABSTRACT.md").read_text(encoding="utf-8").splitlines()
+    abs_en_body = next(l.strip() for l in abs_en_lines[5:] if l.strip() and not l.startswith("***Keywords") and not l.startswith("**Keywords") and not l.startswith("#") and not l.startswith("|") and not l.startswith("**DESIGN") and not l.startswith("Student") and not l.startswith("NIM") and not l.startswith("Supervisor") and not l.startswith("Primary") and not l.startswith("Secondary"))
+    abs_en_kw = next(l.strip() for l in abs_en_lines if l.strip().startswith("***Keywords") or l.strip().startswith("**Keywords"))
+    abs_en_body_idx = next(i for i in range(idx_abs_en + 1, abs_en_end + 1) if body_children[i].tag == f"{W}p" and el_text(body_children[i]) and not el_text(body_children[i]).startswith("Keywords"))
+    abs_en_kw_idx = next(i for i in range(idx_abs_en + 1, abs_en_end + 1) if body_children[i].tag == f"{W}p" and el_text(body_children[i]).startswith("Keywords"))
+    set_para_text(body_children[abs_en_body_idx], abs_en_body)
+    set_para_text(body_children[abs_en_kw_idx], abs_en_kw)
+
+    # 3. Rebuild DAFTAR NOTASI as one unified Table2 with tblHeader
+    notasi_blocks = parse_md_blocks(ms_dir / "DAFTAR_NOTASI.md")
+    notasi_hdr, _notasi_aligns, notasi_rows = next(b[1] for b in notasi_blocks if b[0] == "table")
+    new_notasi_tbl = copy.deepcopy(tpl["notasi_tbl"])
+    n_rows_old = new_notasi_tbl.findall(f"{W}tr")
+    n_hdr_tpl = copy.deepcopy(n_rows_old[0])
+    n_body_tpl = copy.deepcopy(n_rows_old[1])
+    for r in n_rows_old:
+        new_notasi_tbl.remove(r)
+
+    def make_notasi_row(tpl_r, cells, is_hdr=False, is_last=False):
+        tr = copy.deepcopy(tpl_r)
+        trPr = tr.find(f"{W}trPr")
+        if trPr is None:
+            trPr = ET.Element(f"{W}trPr")
+            tr.insert(0, trPr)
+        if is_hdr and trPr.find(f"{W}tblHeader") is None:
+            ET.SubElement(trPr, f"{W}tblHeader")
+        elif not is_hdr and trPr.find(f"{W}tblHeader") is not None:
+            trPr.remove(trPr.find(f"{W}tblHeader"))
+        for ci, tc in enumerate(tr.findall(f"{W}tc")):
+            tcPr = tc.find(f"{W}tcPr")
+            if is_last and tcPr is not None:
+                borders = tcPr.find(f"{W}tcBorders")
+                if borders is None:
+                    borders = ET.SubElement(tcPr, f"{W}tcBorders")
+                for old_b in list(borders.findall(f"{W}bottom")):
+                    borders.remove(old_b)
+                b = ET.SubElement(borders, f"{W}bottom")
+                b.set(f"{W}val", "single")
+                b.set(f"{W}sz", "6")
+                b.set(f"{W}space", "0")
+                b.set(f"{W}color", "000000")
+            p = tc.find(f"{W}p")
+            set_para_text(p, cells[ci], base_bold=is_hdr, sz=20)
+        return tr
+
+    new_notasi_tbl.append(make_notasi_row(n_hdr_tpl, notasi_hdr, is_hdr=True))
+    for ri, row in enumerate(notasi_rows):
+        new_notasi_tbl.append(make_notasi_row(n_body_tpl, row, is_last=(ri == len(notasi_rows) - 1)))
+
+    # 4. Numbering manager (dynamic, idempotent)
+    num_mgr = NumberingManager(num_root)
+    list_tpl_num_id = tpl["list_num"].find(f"{W}pPr/{W}numPr/{W}numId").attrib.get(f"{W}val")
+    h2_tpl_num_id = tpl["h2"].find(f"{W}pPr/{W}numPr/{W}numId").attrib.get(f"{W}val")
+    h3_tpl_num_id = tpl["h3"].find(f"{W}pPr/{W}numPr/{W}numId").attrib.get(f"{W}val")
+
+    bul_hit = num_mgr.find_num_by_lvl_text("•", ilvl="0", fmt="bullet")
+    bullet_num_id = bul_hit[0] if bul_hit else num_mgr.clone_num_with_prefix(list_tpl_num_id, "•", bullet=True)
+
+    h2_num_cache = {}
+    h3_num_cache = {}
+
+    def get_h2_num(chap_num):
+        if chap_num not in h2_num_cache:
+            pat = f"{chap_num}.%2." if chap_num == 2 and num_mgr.find_num_by_lvl_text("2.%2.", ilvl="1") else f"{chap_num}.%1."
+            h2_num_cache[chap_num] = num_mgr.ensure_heading_num(pat, h2_tpl_num_id)
+        return h2_num_cache[chap_num]
+
+    def get_h3_num(sec_pfx):
+        if sec_pfx not in h3_num_cache:
+            h3_num_cache[sec_pfx] = num_mgr.ensure_heading_num(f"{sec_pfx}.%1.", h3_tpl_num_id)
+        return h3_num_cache[sec_pfx]
+
+    # 5. Build Body Chapters (BAB 1..N), DAFTAR PUSTAKA, LAMPIRAN
+    new_body_elements = []
+    toc_headings = []
+    fig_list_entries = []
+    tbl_list_entries = []
+    bookmark_id = 100
+    doc_pr_id = 50
+    image_rel_cache = {}
+    used_media_targets = set()
+
+    # Preserve front-matter media (e.g., signature image5.png)
+    rel_id_to_target = {r.attrib["Id"]: r.attrib.get("Target", "") for r in rels_root}
+    for idx in range(0, idx_bab1):
+        for blip in body_children[idx].findall(f".//{A}blip"):
+            rid = blip.attrib.get(f"{R}embed")
+            if rid in rel_id_to_target:
+                used_media_targets.add(rel_id_to_target[rid])
+
+    def add_bookmark(p_el, bname):
+        nonlocal bookmark_id
+        bookmark_id += 1
+        bs = ET.Element(f"{W}bookmarkStart")
+        bs.set(f"{W}id", str(bookmark_id))
+        bs.set(f"{W}name", bname)
+        be = ET.Element(f"{W}bookmarkEnd")
+        be.set(f"{W}id", str(bookmark_id))
+        pPr = p_el.find(f"{W}pPr")
+        ins = list(p_el).index(pPr) + 1 if pPr is not None else 0
+        p_el.insert(ins, bs)
+        p_el.insert(ins + 1, be)
+
+    def get_image_rel(img_rel_path):
+        resolved = (ms_dir / img_rel_path).resolve()
+        key = str(resolved)
+        if key in image_rel_cache:
+            return resolved, image_rel_cache[key]
+        media_name = f"media/{resolved.name}"
+        entries[f"word/{media_name}"] = resolved.read_bytes()
+        used_media_targets.add(media_name)
+        existing_rid = next(
+            (r.attrib["Id"] for r in rels_root if r.attrib.get("Target") == media_name),
+            None,
+        )
+        rid = existing_rid or add_rel(
+            "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image",
+            media_name,
+        )
+        image_rel_cache[key] = rid
+        return resolved, rid
+
+    arabic_started = False
+
+    def emit_blocks(blocks, chap_num=None, section_prefix=None):
+        nonlocal arabic_started, doc_pr_id
+        skip_next = False
+        for bi, (btype, val) in enumerate(blocks):
+            if skip_next:
+                skip_next = False
+                continue
+            if btype == "h1":
+                if (chap_num and chap_num > 1) or chap_num is None:
+                    new_body_elements.append(copy.deepcopy(tpl["pagebreak"]))
+                p = copy.deepcopy(tpl["h1"])
+                set_para_text(p, val, base_bold=True, sz=28)
+                bname = f"_sec_{re.sub(r'[^a-zA-Z0-9]+', '_', val).strip('_')}"
+                add_bookmark(p, bname)
+                new_body_elements.append(p)
+                new_body_elements.append(copy.deepcopy(tpl["h1_spacer"]))
+                toc_headings.append((1, val, bname))
+            elif btype == "h2":
+                if chap_num is not None:
+                    p = copy.deepcopy(tpl["h2"])
+                    nid, ilvl = get_h2_num(chap_num)
+                    np = p.find(f"{W}pPr/{W}numPr")
+                    np.find(f"{W}numId").set(f"{W}val", nid)
+                    np.find(f"{W}ilvl").set(f"{W}val", ilvl)
+                    set_para_text(p, clean_heading_title(val), base_bold=True, sz=24)
+                    bname = f"_sec_{re.sub(r'[^a-zA-Z0-9]+', '_', val).strip('_')}"
+                    add_bookmark(p, bname)
+                    new_body_elements.append(p)
+                    toc_headings.append((2, val, bname))
+                else:
+                    p = copy.deepcopy(tpl["body_p"])
+                    pPr = p.find(f"{W}pPr")
+                    pPr.find(f"{W}ind").set(f"{W}firstLine", "0")
+                    sp = pPr.find(f"{W}spacing")
+                    sp.set(f"{W}before", "160")
+                    sp.set(f"{W}after", "40")
+                    sp.set(f"{W}line", "240")
+                    if pPr.find(f"{W}keepNext") is None:
+                        ET.SubElement(pPr, f"{W}keepNext")
+                    set_para_text(p, val, base_bold=True, sz=24)
+                    bname = f"_sec_{re.sub(r'[^a-zA-Z0-9]+', '_', val).strip('_')}"
+                    add_bookmark(p, bname)
+                    new_body_elements.append(p)
+                    toc_headings.append((2, val, bname))
+            elif btype == "h3":
+                p = copy.deepcopy(tpl["h3"])
+                nid, ilvl = get_h3_num(section_prefix)
+                np = p.find(f"{W}pPr/{W}numPr")
+                np.find(f"{W}numId").set(f"{W}val", nid)
+                np.find(f"{W}ilvl").set(f"{W}val", ilvl)
+                set_para_text(p, clean_heading_title(val), base_bold=True, sz=24)
+                bname = f"_sec_{re.sub(r'[^a-zA-Z0-9]+', '_', val).strip('_')}"
+                add_bookmark(p, bname)
+                new_body_elements.append(p)
+                toc_headings.append((3, val, bname))
+            elif btype == "para":
+                p = copy.deepcopy(tpl["body_p"])
+                if chap_num is None and bi + 1 < len(blocks) and blocks[bi + 1][0] == "code":
+                    pPr = p.find(f"{W}pPr")
+                    if pPr is not None and pPr.find(f"{W}keepNext") is None:
+                        ET.SubElement(pPr, f"{W}keepNext")
+                m_url = re.search(r"(https?://[^\s<>]+?)([.,;:)]*)$", val.strip())
+                if m_url:
+                    clear_para_content(p)
+                    before = val.strip()[:m_url.start()]
+                    url = m_url.group(1)
+                    trail = m_url.group(2)
+                    if before:
+                        append_inline_markdown(p, before, sz=24)
+                    else:
+                        ind = p.find(f"{W}pPr/{W}ind")
+                        if ind is not None:
+                            ind.set(f"{W}firstLine", "0")
+                        jc = p.find(f"{W}pPr/{W}jc")
+                        if jc is not None:
+                            jc.set(f"{W}val", "left")
+                    rid = add_rel(
+                        "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+                        url,
+                        target_mode="External",
+                    )
+                    hl = ET.Element(f"{W}hyperlink")
+                    hl.set(f"{R}id", rid)
+                    hl.append(make_run(url, sz=24))
+                    p.append(hl)
+                    if trail:
+                        p.append(make_run(trail, sz=24))
+                else:
+                    set_para_text(p, val, sz=24)
+                new_body_elements.append(p)
+            elif btype == "list":
+                ordered, items = val
+                nid = num_mgr.fresh_list_num(list_tpl_num_id) if ordered else bullet_num_id
+                for item_txt, sub_paras in items:
+                    p = copy.deepcopy(tpl["list_num"])
+                    p.find(f"{W}pPr/{W}numPr/{W}numId").set(f"{W}val", nid)
+                    if sub_paras:
+                        pPr_l = p.find(f"{W}pPr")
+                        if pPr_l is not None and pPr_l.find(f"{W}keepNext") is None:
+                            ET.SubElement(pPr_l, f"{W}keepNext")
+                    set_para_text(p, item_txt, sz=24)
+                    new_body_elements.append(p)
+                    for sp_txt in sub_paras:
+                        sp_p = copy.deepcopy(tpl["body_p"])
+                        ind = sp_p.find(f"{W}pPr/{W}ind")
+                        if ind is not None:
+                            ind.set(f"{W}left", "2700")
+                            ind.set(f"{W}firstLine", "0")
+                        set_para_text(sp_p, sp_txt, sz=24)
+                        new_body_elements.append(sp_p)
+            elif btype == "display_eq":
+                m_tag = re.search(r"\\tag\{([^}]+)\}", val)
+                eq_clean = re.sub(r"\\tag\{[^}]*\}", "", val).strip()
+                vis_len = len(_visible_table_text(eq_clean))
+                if vis_len > 60 and "\\quad" in eq_clean:
+                    # Borderless 2-col table (7060 + 800 = 7860 dxa aligned with body margins)
+                    # splits multi-clause display equations cleanly across 2 lines with vertically centered tag
+                    parts = [pt.strip() for pt in eq_clean.split("\\quad") if pt.strip()]
+                    eq_tbl = copy.deepcopy(tpl["tbl"])
+                    et_pr = eq_tbl.find(f"{W}tblPr")
+                    if et_pr.find(f"{W}tblW") is not None:
+                        et_pr.find(f"{W}tblW").set(f"{W}w", "7860")
+                    if et_pr.find(f"{W}tblInd") is not None:
+                        et_pr.find(f"{W}tblInd").set(f"{W}w", "2058")
+                    et_bdr = et_pr.find(f"{W}tblBorders")
+                    if et_bdr is None:
+                        et_bdr = ET.SubElement(et_pr, f"{W}tblBorders")
+                    for ch in list(et_bdr):
+                        et_bdr.remove(ch)
+                    for bn in ("top", "left", "bottom", "right", "insideH", "insideV"):
+                        ET.SubElement(et_bdr, f"{W}{bn}").set(f"{W}val", "none")
+                    et_grid = eq_tbl.find(f"{W}tblGrid")
+                    for ch in list(et_grid):
+                        et_grid.remove(ch)
+                    for cw in (7060, 800):
+                        ET.SubElement(et_grid, f"{W}gridCol").set(f"{W}w", str(cw))
+                    old_trs = eq_tbl.findall(f"{W}tr")
+                    tr_eq = copy.deepcopy(old_trs[1])
+                    for r in old_trs:
+                        eq_tbl.remove(r)
+                    trPr = tr_eq.find(f"{W}trPr")
+                    if trPr is not None:
+                        if trPr.find(f"{W}tblHeader") is not None:
+                            trPr.remove(trPr.find(f"{W}tblHeader"))
+                        if trPr.find(f"{W}trHeight") is not None:
+                            trPr.find(f"{W}trHeight").set(f"{W}val", "0")
+                    tcs = tr_eq.findall(f"{W}tc")
+                    tc_tpl_eq = copy.deepcopy(tcs[0])
+                    for tc in tcs:
+                        tr_eq.remove(tc)
+                    for ci, cw in enumerate((7060, 800)):
+                        tc = copy.deepcopy(tc_tpl_eq)
+                        tcPr = tc.find(f"{W}tcPr")
+                        tcPr.find(f"{W}tcW").set(f"{W}w", str(cw))
+                        bdrs = tcPr.find(f"{W}tcBorders")
+                        if bdrs is None:
+                            bdrs = ET.SubElement(tcPr, f"{W}tcBorders")
+                        for ch in list(bdrs):
+                            bdrs.remove(ch)
+                        for bn in ("top", "left", "bottom", "right"):
+                            ET.SubElement(bdrs, f"{W}{bn}").set(f"{W}val", "none")
+                        va = tcPr.find(f"{W}vAlign")
+                        if va is None:
+                            va = ET.SubElement(tcPr, f"{W}vAlign")
+                        va.set(f"{W}val", "center")
+                        tcMar = tcPr.find(f"{W}tcMar")
+                        if tcMar is None:
+                            tcMar = ET.SubElement(tcPr, f"{W}tcMar")
+                        for side, mval in (("top", "40"), ("bottom", "40"), ("left", "0"), ("right", "0")):
+                            sm = tcMar.find(f"{W}{side}")
+                            if sm is None:
+                                sm = ET.SubElement(tcMar, f"{W}{side}")
+                            sm.set(f"{W}w", mval)
+                            sm.set(f"{W}type", "dxa")
+                        p_tpl_c = copy.deepcopy(tc.find(f"{W}p"))
+                        for ch in list(tc):
+                            if ch is not tcPr:
+                                tc.remove(ch)
+                        if ci == 0:
+                            for seg in parts:
+                                pc = copy.deepcopy(p_tpl_c)
+                                clear_para_content(pc)
+                                pPr_c = pc.find(f"{W}pPr")
+                                if pPr_c is not None:
+                                    if pPr_c.find(f"{W}ind") is not None:
+                                        pPr_c.remove(pPr_c.find(f"{W}ind"))
+                                    jc = pPr_c.find(f"{W}jc")
+                                    if jc is None:
+                                        jc = ET.SubElement(pPr_c, f"{W}jc")
+                                    jc.set(f"{W}val", "center")
+                                    sp = pPr_c.find(f"{W}spacing")
+                                    if sp is not None:
+                                        sp.set(f"{W}line", "280")
+                                        sp.set(f"{W}before", "20")
+                                        sp.set(f"{W}after", "20")
+                                pc.append(latex_to_omath(seg))
+                                tc.append(pc)
+                        else:
+                            pc = copy.deepcopy(p_tpl_c)
+                            clear_para_content(pc)
+                            pPr_c = pc.find(f"{W}pPr")
+                            if pPr_c is not None:
+                                if pPr_c.find(f"{W}ind") is not None:
+                                    pPr_c.remove(pPr_c.find(f"{W}ind"))
+                                jc = pPr_c.find(f"{W}jc")
+                                if jc is None:
+                                    jc = ET.SubElement(pPr_c, f"{W}jc")
+                                jc.set(f"{W}val", "right")
+                                sp = pPr_c.find(f"{W}spacing")
+                                if sp is not None:
+                                    sp.set(f"{W}line", "240")
+                                    sp.set(f"{W}before", "0")
+                                    sp.set(f"{W}after", "0")
+                            if m_tag:
+                                pc.append(make_run(f"({m_tag.group(1)})", sz=24))
+                            tc.append(pc)
+                        tr_eq.append(tc)
+                    eq_tbl.append(tr_eq)
+                    new_body_elements.append(eq_tbl)
+                else:
+                    p = copy.deepcopy(tpl["eq"])
+                    clear_para_content(p)
+                    r_tab1 = ET.Element(f"{W}r")
+                    ET.SubElement(r_tab1, f"{W}tab")
+                    p.append(r_tab1)
+                    p.append(latex_to_omath(eq_clean))
+                    if m_tag:
+                        r_tab2 = ET.Element(f"{W}r")
+                        ET.SubElement(r_tab2, f"{W}tab")
+                        p.append(r_tab2)
+                        p.append(make_run(f"({m_tag.group(1)})", sz=24))
+                    new_body_elements.append(p)
+            elif btype == "image":
+                doc_pr_id += 1
+                img_path, rid = get_image_rel(val[1])
+                new_body_elements.append(build_image_para(tpl["img_p"], img_path, rid, doc_pr_id))
+            elif btype == "fig_cap":
+                label, title = val
+                cap_title_doc = title
+                if bi + 1 < len(blocks) and blocks[bi + 1][0] == "para":
+                    nxt_s = blocks[bi + 1][1].strip()
+                    m_src = re.match(r"^[*_]\(Sumber:\s*([^)]+)\)[*_]$", nxt_s)
+                    if m_src:
+                        src_inner = re.sub(r",\s*p+\.\s*\d+(?:–\d+)?", "", m_src.group(1))
+                        src_inner = re.sub(r",?\s*telah diolah\b", "", src_inner, flags=re.IGNORECASE).strip()
+                        cap_title_doc = f"{title} ({src_inner})"
+                        skip_next = True
+                cap_p = build_caption_para(tpl["cap"], label, cap_title_doc)
+                sp_cap = cap_p.find(f"{W}pPr/{W}spacing")
+                if sp_cap is not None:
+                    sp_cap.set(f"{W}after", "120")
+                bname = f"_fig_{re.sub(r'[^0-9]+', '_', label).strip('_')}"
+                add_bookmark(cap_p, bname)
+                new_body_elements.append(cap_p)
+                fig_list_entries.append((label, title, bname))
+            elif btype == "tbl_cap":
+                label, title = val
+                if bi + 1 < len(blocks) and blocks[bi + 1][0] == "para":
+                    nxt_s = blocks[bi + 1][1].strip()
+                    if re.match(r"^[*_]\(Sumber:\s*[^)]+\)[*_]$", nxt_s):
+                        skip_next = True
+                cap_p = build_caption_para(tpl["cap"], label, title, keep_next=True)
+                bname = f"_tbl_{re.sub(r'[^0-9]+', '_', label).strip('_')}"
+                add_bookmark(cap_p, bname)
+                new_body_elements.append(cap_p)
+                tbl_list_entries.append((label, title, bname))
+            elif btype == "table":
+                hdr, aligns, rows = val
+                max_single_math = max(
+                    (
+                        len(_visible_table_text(m))
+                        for row in rows
+                        for cell in row
+                        for m in re.findall(r"\$([^$\n]+?)\$", cell)
+                    ),
+                    default=0,
+                )
+                is_land = len(hdr) >= 10 or (max_single_math >= 42 and len(hdr) >= 4)
+                fsz = 17 if is_land else (16 if len(hdr) >= 8 else (17 if len(hdr) == 7 else 20))
+                if is_land:
+                    p_port = ET.Element(f"{W}p")
+                    pPr_s = ET.SubElement(p_port, f"{W}pPr")
+                    port_sp = copy.deepcopy(tpl["final_sectPr"])
+                    pgn_p = port_sp.find(f"{W}pgNumType")
+                    if not arabic_started:
+                        arabic_started = True
+                    elif pgn_p is not None:
+                        port_sp.remove(pgn_p)
+                    pPr_s.append(port_sp)
+                    cap_el = new_body_elements.pop()
+                    new_body_elements.append(p_port)
+                    new_body_elements.append(cap_el)
+                    new_body_elements.append(build_table(tpl["tbl"], hdr, rows, aligns, font_sz=fsz, landscape=True))
+                    p_land = ET.Element(f"{W}p")
+                    pPr_l = ET.SubElement(p_land, f"{W}pPr")
+                    land_sp = copy.deepcopy(tpl["final_sectPr"])
+                    pgn = land_sp.find(f"{W}pgNumType")
+                    if pgn is not None:
+                        land_sp.remove(pgn)
+                    pgSz = land_sp.find(f"{W}pgSz")
+                    pgSz.set(f"{W}w", "16840")
+                    pgSz.set(f"{W}h", "11920")
+                    pgSz.set(f"{W}orient", "landscape")
+                    pPr_l.append(land_sp)
+                    new_body_elements.append(p_land)
+                else:
+                    new_body_elements.append(build_table(tpl["tbl"], hdr, rows, aligns, font_sz=fsz))
+                tbl_sp = copy.deepcopy(tpl["h1_spacer"])
+                sp_el = tbl_sp.find(f"{W}pPr/{W}spacing")
+                if sp_el is not None:
+                    sp_el.set(f"{W}before", "0")
+                    sp_el.set(f"{W}after", "0")
+                    sp_el.set(f"{W}line", "200")
+                new_body_elements.append(tbl_sp)
+            elif btype == "code":
+                new_body_elements.append(build_pseudocode_box(tpl["tbl"], val))
+
+    # Dynamic chapter traversal from BAB_1.md .. BAB_N.md
+    for chap_num, idx_name in iter_chapter_indices(ms_dir):
+        idx_lines = (ms_dir / idx_name).read_text(encoding="utf-8").splitlines()
+        intro_lines = []
+        sub_links = []
+        in_list = False
+        for line in idx_lines:
+            if line.strip() == "## Daftar Subbab":
+                in_list = True
+                continue
+            if not in_list:
+                intro_lines.append(line)
+            else:
+                m = re.match(r"^\s*-\s+\[[^\]]+\]\(([^)]+)\)", line)
+                if m:
+                    sub_links.append(m.group(1))
+        emit_blocks(parse_md_lines(intro_lines), chap_num=chap_num)
+        for rel_file in sub_links:
+            m_sub = re.match(r"^(\d+\.\d+)(?:\.\d+)?_", rel_file)
+            sec_pfx = m_sub.group(1) if m_sub else None
+            emit_blocks(parse_md_blocks(ms_dir / rel_file), chap_num=chap_num, section_prefix=sec_pfx)
+
+    # DAFTAR PUSTAKA
+    new_body_elements.append(copy.deepcopy(tpl["pagebreak"]))
+    dp_h1 = copy.deepcopy(tpl["h1"])
+    set_para_text(dp_h1, "DAFTAR PUSTAKA", base_bold=True, sz=28)
+    add_bookmark(dp_h1, "_sec_DAFTAR_PUSTAKA")
+    new_body_elements.append(dp_h1)
+    new_body_elements.append(copy.deepcopy(tpl["h1_spacer"]))
+    toc_headings.append((1, "DAFTAR PUSTAKA", "_sec_DAFTAR_PUSTAKA"))
+
+    for line in (ms_dir / "DAFTAR_PUSTAKA.md").read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        p = copy.deepcopy(tpl["bib"])
+        clear_para_content(p)
+        m_url = re.search(r"(https?://[^\s]+?)(\.?)$", s)
+        if m_url:
+            before, url, trail = s[:m_url.start()], m_url.group(1), m_url.group(2)
+            append_inline_markdown(p, before, sz=24)
+            rid = add_rel(
+                "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+                url,
+                target_mode="External",
+            )
+            hl = ET.Element(f"{W}hyperlink")
+            hl.set(f"{R}id", rid)
+            hl.append(make_run(url, sz=24))
+            p.append(hl)
+            if trail:
+                p.append(make_run(trail, sz=24))
+        else:
+            append_inline_markdown(p, s, sz=24)
+        new_body_elements.append(p)
+
+    # LAMPIRAN
+    emit_blocks(parse_md_blocks(ms_dir / "LAMPIRAN.md"), chap_num=None)
+
+    # 6. Populate DAFTAR ISI (Front Matter + Body + Back Matter incl. RIWAYAT PENULIS)
+    sdt_el = next(body_children[i] for i in range(idx_toc, idx_lof) if body_children[i].tag == f"{W}sdt")
+    sdt_content = sdt_el.find(f"{W}sdtContent")
+    for ch in list(sdt_content):
+        sdt_content.remove(ch)
+
+    front_toc = [
+        ("PERNYATAAN ORISINALITAS TUGAS AKHIR", "_toc_pernyataan_orisinalitas", idx_oris, "i"),
+        ("PERNYATAAN PERSETUJUAN PUBLIKASI TUGAS AKHIR UNTUK KEPENTINGAN AKADEMIS", "_toc_pernyataan_publikasi", idx_publ, "ii"),
+        ("LEMBAR PENGESAHAN", "_toc_lembar_pengesahan", idx_peng, "iii"),
+        ("KATA PENGANTAR", "_toc_kata_pengantar", idx_kp, "iv"),
+        ("ABSTRAK", "_toc_abstrak", idx_abs_id, "vi"),
+        ("ABSTRACT", "_toc_abstract", idx_abs_en, "vii"),
+        ("DAFTAR ISI", "_toc_daftar_isi", idx_toc, "viii"),
+        ("DAFTAR GAMBAR", "_toc_daftar_gambar", idx_lof, "xi"),
+        ("DAFTAR TABEL", "_toc_daftar_tabel", idx_lot, "xiii"),
+        ("DAFTAR NOTASI", "_toc_daftar_notasi", idx_not, "xiv"),
+    ]
+    for title, bname, h_idx, default_pg in front_toc:
+        existing_bms = {b.attrib.get(f"{W}name") for b in body_children[h_idx].findall(f"{W}bookmarkStart")}
+        if bname not in existing_bms:
+            add_bookmark(body_children[h_idx], bname)
+        pg = page_map.get("front", {}).get(title, default_pg)
+        sdt_content.append(make_toc_entry(tpl["toc_p"], title, pg, bname, indent_left=1980, bold=True, use_pageref=False))
+
+    for lvl, title, bname in toc_headings:
+        pg = page_map.get("headings", {}).get(title, "—")
+        indent = 1980 if lvl == 1 else (2180 if lvl == 2 else 2430)
+        sdt_content.append(make_toc_entry(tpl["toc_p"], title, pg, bname, indent_left=indent, bold=(lvl == 1)))
+
+    # Append RIWAYAT PENULIS to DAFTAR ISI (rendered as Page 3 of Cover TA.pdf, merged at last_body_page + 1)
+    if (ms_dir / "RIWAYAT_PENULIS.md").is_file():
+        rp_pg = page_map.get("back", {}).get("RIWAYAT PENULIS", "—")
+        sdt_content.append(
+            make_toc_entry(tpl["toc_p"], "RIWAYAT PENULIS", rp_pg, None, indent_left=1980, bold=True, use_pageref=False)
+        )
+
+    # 7. Assemble final body cleanly (preserving section breaks)
+    for el in body_children[idx_bab1:]:
+        body.remove(el)
+
+    # Replace KATA PENGANTAR numbered list items in-place
+    kp_insert_pos = list(body).index(body_children[kp_list_indices[0]])
+    for i in kp_list_indices:
+        body.remove(body_children[i])
+    for ep in kp_new_list_els:
+        body.insert(kp_insert_pos, ep)
+        kp_insert_pos += 1
+
+    # Rebuild DAFTAR GAMBAR between heading and its section-break paragraph
+    lof_end_el = body_children[find_next_sect_idx(body_children, idx_lof)]
+    lof_cur = list(body)
+    lof_start_pos = lof_cur.index(body_children[idx_lof]) + 1
+    lof_end_pos = lof_cur.index(lof_end_el)
+    # Keep single blank spacer right after heading if present
+    if lof_start_pos < lof_end_pos and not el_text(lof_cur[lof_start_pos]):
+        lof_start_pos += 1
+    for el in lof_cur[lof_start_pos:lof_end_pos]:
+        body.remove(el)
+    ins_pos = list(body).index(lof_end_el)
+    for label, title, bname in fig_list_entries:
+        p = copy.deepcopy(tpl["list_fig_p"])
+        pPr_fg = p.find(f"{W}pPr")
+        if pPr_fg is not None:
+            ind = pPr_fg.find(f"{W}ind")
+            if ind is not None:
+                ind.set(f"{W}right", "1150")
+            if pPr_fg.find(f"{W}keepLines") is None:
+                ET.SubElement(pPr_fg, f"{W}keepLines")
+        clear_para_content(p)
+        p.append(make_run(label, bold=True, sz=24))
+        append_inline_markdown(p, " " + title, sz=24)
+        r_tab = ET.Element(f"{W}r")
+        ET.SubElement(r_tab, f"{W}tab")
+        p.append(r_tab)
+        pg = page_map.get("figures", {}).get(label, "—")
+        for r_pg in make_pageref_runs(bname, cached_text=pg, sz=24):
+            p.append(r_pg)
+        body.insert(ins_pos, p)
+        ins_pos += 1
+
+    # Rebuild DAFTAR TABEL between heading and its section-break paragraph
+    lot_end_el = body_children[find_next_sect_idx(body_children, idx_lot)]
+    lot_cur = list(body)
+    lot_start_pos = lot_cur.index(body_children[idx_lot]) + 1
+    lot_end_pos = lot_cur.index(lot_end_el)
+    if lot_start_pos < lot_end_pos and not el_text(lot_cur[lot_start_pos]):
+        lot_start_pos += 1
+    for el in lot_cur[lot_start_pos:lot_end_pos]:
+        body.remove(el)
+    ins_pos = list(body).index(lot_end_el)
+    for label, title, bname in tbl_list_entries:
+        p = copy.deepcopy(tpl["list_fig_p"])
+        pPr_tb = p.find(f"{W}pPr")
+        if pPr_tb is not None:
+            ind = pPr_tb.find(f"{W}ind")
+            if ind is not None:
+                ind.set(f"{W}right", "1150")
+            if pPr_tb.find(f"{W}keepLines") is None:
+                ET.SubElement(pPr_tb, f"{W}keepLines")
+        clear_para_content(p)
+        p.append(make_run(label, bold=True, sz=24))
+        append_inline_markdown(p, " " + title, sz=24)
+        r_tab = ET.Element(f"{W}r")
+        ET.SubElement(r_tab, f"{W}tab")
+        p.append(r_tab)
+        pg = page_map.get("tables", {}).get(label, "—")
+        for r_pg in make_pageref_runs(bname, cached_text=pg, sz=24):
+            p.append(r_pg)
+        body.insert(ins_pos, p)
+        ins_pos += 1
+
+    # Replace DAFTAR NOTASI table(s) cleanly
+    not_end_el = body_children[find_next_sect_idx(body_children, idx_not)]
+    not_cur = list(body)
+    not_start_pos = not_cur.index(body_children[idx_not]) + 1
+    not_end_pos = not_cur.index(not_end_el)
+    if not_start_pos < not_end_pos and not el_text(not_cur[not_start_pos]):
+        not_start_pos += 1
+    for el in not_cur[not_start_pos:not_end_pos]:
+        body.remove(el)
+    body.insert(list(body).index(not_end_el), new_notasi_tbl)
+
+    # Remove Proposal-only LEMBAR PERSETUJUAN if present in an older seed
+    if idx_pers is not None:
+        pers_end = find_next_sect_idx(body_children, idx_pers)
+        for i in range(idx_pers, pers_end + 1):
+            if body_children[i] in list(body):
+                body.remove(body_children[i])
+
+    # Append rebuilt body elements + final sectPr
+    for el in new_body_elements:
+        body.append(el)
+    final_sp = copy.deepcopy(tpl["final_sectPr"])
+    if arabic_started:
+        pgn_f = final_sp.find(f"{W}pgNumType")
+        if pgn_f is not None:
+            final_sp.remove(pgn_f)
+    body.append(final_sp)
+
+    # Prune unused media & stale image rels
+    for rel in list(rels_root):
+        if rel.attrib.get("Type", "").endswith("/image"):
+            if rel.attrib.get("Target") not in used_media_targets:
+                rels_root.remove(rel)
+    for k in list(entries.keys()):
+        if k.startswith("word/media/") and k[5:] not in used_media_targets:
+            del entries[k]
+
+    entries["word/document.xml"] = ET.tostring(doc_root, encoding="utf-8", xml_declaration=True)
+    entries["word/numbering.xml"] = ET.tostring(num_root, encoding="utf-8", xml_declaration=True)
+    ET.register_namespace("", REL_NS)
+    entries["word/_rels/document.xml.rels"] = ET.tostring(rels_root, encoding="utf-8", xml_declaration=True)
+    ET.register_namespace("", CT_NS)
+    entries["[Content_Types].xml"] = ET.tostring(ct_root, encoding="utf-8", xml_declaration=True)
+
+    out_docx.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(out_docx, "w", zipfile.ZIP_DEFLATED) as zout:
+        for name, data in entries.items():
+            zout.writestr(name, data)
+
+    print(
+        f"Wrote {out_docx} ({len(new_body_elements)} body elements, "
+        f"{len(fig_list_entries)} figures, {len(tbl_list_entries)} tables)"
+    )
+
+    if validate:
+        errs = validate_docx(out_docx)
+        if errs:
+            print("DOCX VALIDATION FAILED:", file=sys.stderr)
+            for e in errs[:20]:
+                print(f"  - {e}", file=sys.stderr)
+            sys.exit(1)
+        print("DOCX validation PASSED (0 XML, relationship, or raw-syntax errors).")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Build Final TA DOCX via semantic OOXML component-cloning.")
+    ap.add_argument("--source", default=None, help="Seed DOCX path (defaults to latest tracked final-report DOCX)")
+    ap.add_argument("--output", required=True, help="Output DOCX path")
+    ap.add_argument("--manuscript-dir", default=str(DEFAULT_MS_DIR), help="Path to thesis/manuscript directory")
+    ap.add_argument("--page-map", default=None, help="Optional JSON page map from extract_page_map.py")
+    ap.add_argument("--no-validate", action="store_true", help="Skip post-write XML/asset validation")
+    args = ap.parse_args()
+
+    src = Path(args.source) if args.source else discover_latest_seed_docx()
+    build_docx(src, args.output, ms_dir=args.manuscript_dir, page_map_path=args.page_map, validate=not args.no_validate)
+
+
+if __name__ == "__main__":
+    main()

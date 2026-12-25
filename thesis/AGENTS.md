@@ -31,7 +31,7 @@
      - [`../.agents/rules/manuscript-math-and-citations.md`](../.agents/rules/manuscript-math-and-citations.md)
      - [`../.agents/rules/manuscript-visuals-and-tables.md`](../.agents/rules/manuscript-visuals-and-tables.md)
      - [`../.agents/rules/thesis-field-evidence-scope.md`](../.agents/rules/thesis-field-evidence-scope.md)
-   - Use [`../.agents/skills/manuscript-drafting-ops/SKILL.md`](../.agents/skills/manuscript-drafting-ops/SKILL.md) for drafting, compilation, and verification workflows.
+   - Use [`../.agents/skills/manuscript-drafting-ops/SKILL.md`](../.agents/skills/manuscript-drafting-ops/SKILL.md) for drafting and verification workflows, and [`../.agents/skills/thesis-submission-build/SKILL.md`](../.agents/skills/thesis-submission-build/SKILL.md) plus [`../.agents/rules/submission-build-standards.md`](../.agents/rules/submission-build-standards.md) for compiling `thesis/submissions/` deliverables.
    - **Exclusive Empirical Field Source (`field-documentation/thesis/` Only)**: All empirical field data, calibration constants, 1D/2D calculations, statistical metrics, CSV results, charts, UI screenshots, and findings consumed from `field-documentation/` for any deliverable under `thesis/` must originate exclusively from [`../field-documentation/thesis/AGENTS.md`](../field-documentation/thesis/AGENTS.md); never pull empirical data or results directly from `campaigns/`, `optimization-experiments/`, `briefings/`, `field-instructor-report/`, or `office-experiments/`.
 
 2. **Modular Subchapter & Sub-Subchapter Architecture (`thesis/manuscript/`) & Index Synchronization**:

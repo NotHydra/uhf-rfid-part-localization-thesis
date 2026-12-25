@@ -11,8 +11,10 @@
   - [`rules/manuscript-math-and-citations.md`](rules/manuscript-math-and-citations.md)
   - [`rules/manuscript-visuals-and-tables.md`](rules/manuscript-visuals-and-tables.md)
   - [`rules/thesis-field-evidence-scope.md`](rules/thesis-field-evidence-scope.md)
-- Own the skill discovery manifest [`.agents/skills.json`](skills.json) and the two thesis-scoped skill directories under `.agents/skills/`:
+  - [`rules/submission-build-standards.md`](rules/submission-build-standards.md)
+- Own the skill discovery manifest [`.agents/skills.json`](skills.json) and the three thesis-scoped skill directories under `.agents/skills/`:
   - [`skills/manuscript-drafting-ops/SKILL.md`](skills/manuscript-drafting-ops/SKILL.md) (and `scripts/verify_manuscript.py`)
+  - [`skills/thesis-submission-build/SKILL.md`](skills/thesis-submission-build/SKILL.md) (and `scripts/build_*.py`, `extract_page_map.py`, `merge_submission_pdf.py`)
   - [`skills/citation-ops/SKILL.md`](skills/citation-ops/SKILL.md)
 
 ## Local Contracts
@@ -36,4 +38,4 @@
 
 ## Child DOX Index
 
-- None. The rule directory `.agents/rules/` and skill directories `manuscript-drafting-ops` and `citation-ops` are owned directly here.
+- None. The rule directory `.agents/rules/` and skill directories `manuscript-drafting-ops`, `thesis-submission-build`, and `citation-ops` are owned directly here.
