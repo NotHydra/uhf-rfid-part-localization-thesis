@@ -1387,27 +1387,96 @@ def iter_chapter_indices(ms_dir):
     return sorted(found, key=lambda x: x[0])
 
 
+def _make_tnr_rpr(bold=False, sz=24):
+    rpr = ET.Element(f"{W}rPr")
+    rf = ET.SubElement(rpr, f"{W}rFonts")
+    rf.set(f"{W}ascii", "Times New Roman")
+    rf.set(f"{W}cs", "Times New Roman")
+    rf.set(f"{W}eastAsia", "Times New Roman")
+    rf.set(f"{W}hAnsi", "Times New Roman")
+    ET.SubElement(rpr, f"{W}b").set(f"{W}val", "1" if bold else "0")
+    ET.SubElement(rpr, f"{W}bCs").set(f"{W}val", "1" if bold else "0")
+    ET.SubElement(rpr, f"{W}sz").set(f"{W}val", str(sz))
+    ET.SubElement(rpr, f"{W}szCs").set(f"{W}val", str(sz))
+    return rpr
+
+
+def make_tab_run(sz=24):
+    r = ET.Element(f"{W}r")
+    r.append(_make_tnr_rpr(bold=False, sz=sz))
+    ET.SubElement(r, f"{W}tab")
+    return r
+
+
+def _normalize_index_ppr(pPr, tab_pos="9900", bold=False, sz=24):
+    if pPr is None:
+        return
+    tabs = pPr.find(f"{W}tabs")
+    if tabs is not None:
+        for t in tabs.findall(f"{W}tab"):
+            if t.get(f"{W}val") == "right":
+                t.set(f"{W}pos", str(tab_pos))
+                t.set(f"{W}leader", "dot")
+    old_rpr = pPr.find(f"{W}rPr")
+    if old_rpr is not None:
+        pPr.remove(old_rpr)
+    rpr = _make_tnr_rpr(bold=bold, sz=sz)
+    ET.SubElement(rpr, f"{W}color").set(f"{W}val", "000000")
+    ET.SubElement(rpr, f"{W}spacing").set(f"{W}val", "0")
+    ET.SubElement(rpr, f"{W}u").set(f"{W}val", "none")
+    pPr.append(rpr)
+
+
+def _normalize_styles_xml(xml_bytes):
+    """Replace template Calibri defaults with Times New Roman so dynamic fields/tabs never fall back to sans-serif."""
+    root = ET.fromstring(xml_bytes)
+    for rf in root.iter(f"{W}rFonts"):
+        for attr in (f"{W}ascii", f"{W}cs", f"{W}eastAsia", f"{W}hAnsi"):
+            if rf.attrib.get(attr) == "Calibri":
+                rf.set(attr, "Times New Roman")
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
+def _normalize_page_footer_xml(xml_bytes):
+    """Ensure PAGE field runs in footers are split cleanly with explicit Times New Roman 12 pt formatting."""
+    root = ET.fromstring(xml_bytes)
+    p = root.find(f"{W}p")
+    if p is None:
+        return xml_bytes
+    pPr = p.find(f"{W}pPr")
+    for ch in list(p):
+        if ch is not pPr:
+            p.remove(ch)
+    if pPr is not None:
+        old_rpr = pPr.find(f"{W}rPr")
+        if old_rpr is not None:
+            pPr.remove(old_rpr)
+        pPr.append(_make_tnr_rpr(bold=False, sz=24))
+    for ftype in ("begin", "separate", "end"):
+        r = ET.Element(f"{W}r")
+        r.append(_make_tnr_rpr(bold=False, sz=24))
+        ET.SubElement(r, f"{W}fldChar").set(f"{W}fldCharType", ftype)
+        p.append(r)
+        if ftype == "begin":
+            ri = ET.Element(f"{W}r")
+            ri.append(_make_tnr_rpr(bold=False, sz=24))
+            it = ET.SubElement(ri, f"{W}instrText")
+            it.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+            it.text = " PAGE "
+            p.append(ri)
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
 def make_pageref_runs(bookmark_name, cached_text="—", bold=False, sz=24):
     runs = []
     for ftype in ("begin", "separate", "end"):
         r = ET.Element(f"{W}r")
-        if bold or sz != 24:
-            rpr = ET.SubElement(r, f"{W}rPr")
-            rf = ET.SubElement(rpr, f"{W}rFonts")
-            rf.set(f"{W}ascii", "Times New Roman")
-            rf.set(f"{W}cs", "Times New Roman")
-            rf.set(f"{W}eastAsia", "Times New Roman")
-            rf.set(f"{W}hAnsi", "Times New Roman")
-            if bold:
-                ET.SubElement(rpr, f"{W}b").set(f"{W}val", "1")
-                ET.SubElement(rpr, f"{W}bCs").set(f"{W}val", "1")
-            if sz != 24:
-                ET.SubElement(rpr, f"{W}sz").set(f"{W}val", str(sz))
-                ET.SubElement(rpr, f"{W}szCs").set(f"{W}val", str(sz))
+        r.append(_make_tnr_rpr(bold=bold, sz=sz))
         ET.SubElement(r, f"{W}fldChar").set(f"{W}fldCharType", ftype)
         runs.append(r)
         if ftype == "begin":
             ri = ET.Element(f"{W}r")
+            ri.append(_make_tnr_rpr(bold=bold, sz=sz))
             it = ET.SubElement(ri, f"{W}instrText")
             it.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
             it.text = f" PAGEREF {bookmark_name} \\h "
@@ -1433,21 +1502,17 @@ def make_toc_entry(tpl_p, text, page_str, bookmark_name, indent_left, bold=False
             sp.set(f"{W}line", "188")
         if pPr.find(f"{W}keepLines") is None:
             ET.SubElement(pPr, f"{W}keepLines")
+        _normalize_index_ppr(pPr, tab_pos="9900", bold=False, sz=24)
     clear_para_content(p)
-    clean = re.sub(r"\*([^*]+)\*|`([^`]+)`", lambda m: m.group(1) or m.group(2), text)
     if bookmark_name:
         hl = ET.Element(f"{W}hyperlink")
         hl.set(f"{W}anchor", bookmark_name)
-        hl.append(make_run(clean, bold=bold, sz=24))
-        r_tab = ET.Element(f"{W}r")
-        ET.SubElement(r_tab, f"{W}tab")
-        hl.append(r_tab)
+        append_inline_markdown(hl, text, base_bold=bold, sz=24)
+        hl.append(make_tab_run(sz=24))
         p.append(hl)
     else:
-        p.append(make_run(clean, bold=bold, sz=24))
-        r_tab = ET.Element(f"{W}r")
-        ET.SubElement(r_tab, f"{W}tab")
-        p.append(r_tab)
+        append_inline_markdown(p, text, base_bold=bold, sz=24)
+        p.append(make_tab_run(sz=24))
     if use_pageref and bookmark_name:
         for r_pg in make_pageref_runs(bookmark_name, cached_text=page_str, bold=bold, sz=24):
             p.append(r_pg)
@@ -1739,14 +1804,19 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
             rel.set("TargetMode", target_mode)
         return rid
 
+    # 0. Sanitize default style fonts (Calibri -> Times New Roman) and normalize PAGE footers
+    if "word/styles.xml" in entries:
+        entries["word/styles.xml"] = _normalize_styles_xml(entries["word/styles.xml"])
+    if "word/footer13.xml" in entries:
+        entries["word/footer13.xml"] = _normalize_page_footer_xml(entries["word/footer13.xml"])
+
     # 1. Dynamic Roman footer for Front Matter (idempotent)
     roman_ftr_rid = None
     for rel in rels_root:
         if rel.attrib.get("Target") == "footer_roman.xml":
             roman_ftr_rid = rel.attrib["Id"]
             break
-    if "word/footer_roman.xml" not in entries:
-        entries["word/footer_roman.xml"] = entries["word/footer13.xml"]
+    entries["word/footer_roman.xml"] = _normalize_page_footer_xml(entries["word/footer13.xml"])
     if not any(el.attrib.get("PartName") == "/word/footer_roman.xml" for el in ct_root.findall(f"{{{CT_NS}}}Override")):
         ov = ET.SubElement(ct_root, f"{{{CT_NS}}}Override")
         ov.set("PartName", "/word/footer_roman.xml")
@@ -2569,23 +2639,23 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
         sdt_content.remove(ch)
 
     front_toc = [
-        ("PERNYATAAN ORISINALITAS TUGAS AKHIR", "_toc_pernyataan_orisinalitas", idx_oris, "i"),
-        ("PERNYATAAN PERSETUJUAN PUBLIKASI TUGAS AKHIR UNTUK KEPENTINGAN AKADEMIS", "_toc_pernyataan_publikasi", idx_publ, "ii"),
-        ("LEMBAR PENGESAHAN", "_toc_lembar_pengesahan", idx_peng, "iii"),
-        ("KATA PENGANTAR", "_toc_kata_pengantar", idx_kp, "iv"),
-        ("ABSTRAK", "_toc_abstrak", idx_abs_id, "vi"),
-        ("ABSTRACT", "_toc_abstract", idx_abs_en, "vii"),
-        ("DAFTAR ISI", "_toc_daftar_isi", idx_toc, "viii"),
-        ("DAFTAR GAMBAR", "_toc_daftar_gambar", idx_lof, "xi"),
-        ("DAFTAR TABEL", "_toc_daftar_tabel", idx_lot, "xiii"),
-        ("DAFTAR NOTASI", "_toc_daftar_notasi", idx_not, "xiv"),
+        ("PERNYATAAN ORISINALITAS TUGAS AKHIR", "PERNYATAAN ORISINALITAS TUGAS AKHIR", "_toc_pernyataan_orisinalitas", idx_oris, "i"),
+        ("PERNYATAAN PERSETUJUAN PUBLIKASI TUGAS AKHIR UNTUK KEPENTINGAN AKADEMIS", "PERNYATAAN PERSETUJUAN PUBLIKASI TUGAS AKHIR UNTUK KEPENTINGAN AKADEMIS", "_toc_pernyataan_publikasi", idx_publ, "ii"),
+        ("LEMBAR PENGESAHAN", "LEMBAR PENGESAHAN", "_toc_lembar_pengesahan", idx_peng, "iii"),
+        ("KATA PENGANTAR", "KATA PENGANTAR", "_toc_kata_pengantar", idx_kp, "iv"),
+        ("ABSTRAK", "ABSTRAK", "_toc_abstrak", idx_abs_id, "vi"),
+        ("ABSTRACT", "*ABSTRACT*", "_toc_abstract", idx_abs_en, "vii"),
+        ("DAFTAR ISI", "DAFTAR ISI", "_toc_daftar_isi", idx_toc, "viii"),
+        ("DAFTAR GAMBAR", "DAFTAR GAMBAR", "_toc_daftar_gambar", idx_lof, "xi"),
+        ("DAFTAR TABEL", "DAFTAR TABEL", "_toc_daftar_tabel", idx_lot, "xiii"),
+        ("DAFTAR NOTASI", "DAFTAR NOTASI", "_toc_daftar_notasi", idx_not, "xiv"),
     ]
-    for title, bname, h_idx, default_pg in front_toc:
+    for title_key, title_disp, bname, h_idx, default_pg in front_toc:
         existing_bms = {b.attrib.get(f"{W}name") for b in body_children[h_idx].findall(f"{W}bookmarkStart")}
         if bname not in existing_bms:
             add_bookmark(body_children[h_idx], bname)
-        pg = page_map.get("front", {}).get(title, default_pg)
-        sdt_content.append(make_toc_entry(tpl["toc_p"], title, pg, bname, indent_left=1980, bold=True, use_pageref=False))
+        pg = page_map.get("front", {}).get(title_key, default_pg)
+        sdt_content.append(make_toc_entry(tpl["toc_p"], title_disp, pg, bname, indent_left=1980, bold=True, use_pageref=False))
 
     for lvl, title, bname in toc_headings:
         pg = page_map.get("headings", {}).get(title, "—")
@@ -2631,12 +2701,11 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 ind.set(f"{W}right", "1150")
             if pPr_fg.find(f"{W}keepLines") is None:
                 ET.SubElement(pPr_fg, f"{W}keepLines")
+            _normalize_index_ppr(pPr_fg, tab_pos="9900", bold=False, sz=24)
         clear_para_content(p)
         p.append(make_run(label, bold=True, sz=24))
         append_inline_markdown(p, " " + title, sz=24)
-        r_tab = ET.Element(f"{W}r")
-        ET.SubElement(r_tab, f"{W}tab")
-        p.append(r_tab)
+        p.append(make_tab_run(sz=24))
         pg = page_map.get("figures", {}).get(label, "—")
         for r_pg in make_pageref_runs(bname, cached_text=pg, sz=24):
             p.append(r_pg)
@@ -2662,12 +2731,11 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 ind.set(f"{W}right", "1150")
             if pPr_tb.find(f"{W}keepLines") is None:
                 ET.SubElement(pPr_tb, f"{W}keepLines")
+            _normalize_index_ppr(pPr_tb, tab_pos="9900", bold=False, sz=24)
         clear_para_content(p)
         p.append(make_run(label, bold=True, sz=24))
         append_inline_markdown(p, " " + title, sz=24)
-        r_tab = ET.Element(f"{W}r")
-        ET.SubElement(r_tab, f"{W}tab")
-        p.append(r_tab)
+        p.append(make_tab_run(sz=24))
         pg = page_map.get("tables", {}).get(label, "—")
         for r_pg in make_pageref_runs(bname, cached_text=pg, sz=24):
             p.append(r_pg)

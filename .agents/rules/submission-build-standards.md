@@ -11,8 +11,10 @@ globs: "thesis/submissions/**/*"
    - Never build submission `.docx` files from scratch via `pandoc`, naive `python-docx`, or Google Docs API synchronization.
    - Always operate directly on an existing ITK-formatted OOXML `.docx` seed package (auto-seeded from the latest tracked `thesis/submissions/final-report/*/11231089_Tugas Akhir_Skema Proyek.docx`) by **cloning canonical XML prototypes** (`Heading1`, `Heading1` spacer, page break, `Heading2`, `Heading3`, body paragraph, numbered/bulleted lists, display equation row, image paragraph, caption paragraph, content table, bibliography item, `DAFTAR ISI` SDT entry, `DAFTAR GAMBAR`/`DAFTAR TABEL` entry, and `DAFTAR NOTASI` table) and overwriting their contents.
    - Resolve all XML prototypes semantically (by style, XML tag, or heading marker), never by brittle hardcoded numeric element indices, so the compiler remains idempotent across consecutive rebuilds.
-2. **XML Namespace & Word Field Hygiene**:
+2. **XML Namespace, Font Defaults & Word Field Hygiene**:
    - Serialize `[Content_Types].xml` and `word/_rels/document.xml.rels` with default XML namespaces (`xmlns="..."`) so LibreOffice Writer and Microsoft Word load the archive without errors.
+   - Normalize `word/styles.xml` by replacing any template `Calibri` `<w:rFonts>` defaults with `Times New Roman`, split dynamic `PAGE` footer fields (`word/footer_roman.xml` and `word/footer13.xml`) into explicit `Times New Roman 12 pt` runs, and attach explicit `Times New Roman 12 pt` `<w:rPr>` to every `PAGEREF` field run (`begin`, `instrText`, `separate`, cached text, `end`) and `<w:tab/>` dot-leader run so LibreOffice never falls back to sans-serif (`NotoSans`) in `DAFTAR ISI`, `DAFTAR GAMBAR`, `DAFTAR TABEL`, or page footers.
+   - Align `DAFTAR ISI`, `DAFTAR GAMBAR`, and `DAFTAR TABEL` uniformly to a `9900 dxa` right dot-leader tab stop with consistent inline Markdown italics (`*...*`) and regular `Times New Roman 12 pt` dot leaders.
    - Set `<w:updateFields w:val="true"/>` in `word/settings.xml` and preserve all active relationships while pruning unreferenced `word/media/*` assets (retaining front-matter signature `media/image5.png`).
 
 ---

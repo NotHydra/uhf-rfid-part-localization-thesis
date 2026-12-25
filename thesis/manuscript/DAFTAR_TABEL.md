@@ -20,9 +20,9 @@
 | **Tabel 4.7.** | Perbandingan Persamaan Matematis Model Propagasi 1D per Antena | 82 |
 | **Tabel 4.8.** | Perbandingan Akurasi Estimasi Jarak Radial pada 23 Titik Kalibrasi | 83 |
 | **Tabel 4.9.** | Ringkasan Observasi *Grid* `U01`–`U09` | 85 |
-| **Tabel 4.10.** | Akurasi *Settled Window* pada 3 Model Propagasi | 88 |
+| **Tabel 4.10.** | Akurasi *Settled Window* pada 3 Model Propagasi | 87 |
 | **Tabel 4.11.** | Galat per Titik pada Konfigurasi Kalibrasi Terbaik | 88 |
-| **Tabel 4.12.** | Presisi Keterulangan dan Ketersediaan Koordinat pada *Sliding Window* | 91 |
+| **Tabel 4.12.** | Presisi Keterulangan dan Ketersediaan Koordinat pada *Sliding Window* | 90 |
 | **Tabel 4.13.** | Matriks Pemilihan Konfigurasi Model Final | 95 |
 | **Tabel 4.14.** | Parameter Konfigurasi Final | 96 |
 | **Tabel 4.15.** | Hasil Re-Inferensi Data Lapangan *Tag* Uji pada Konfigurasi Final | 98 |

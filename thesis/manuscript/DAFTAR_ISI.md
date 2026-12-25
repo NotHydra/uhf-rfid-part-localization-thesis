@@ -40,7 +40,7 @@
 | [2.5.1. Ketidakpastian Observasi UHF RFID di Lingkungan Logam](2.5.1_Ketidakpastian_Observasi_UHF_RFID_di_Lingkungan_Logam.md) | 29 |
 | [2.5.2. *Sliding Window* dan *Truncated Mean*](2.5.2_Sliding_Window_dan_Truncated_Mean.md) | 31 |
 | [2.5.3. Model Propagasi Ruang Bebas dan Friis *Backscatter* Dua Arah](2.5.3_Model_Propagasi_Ruang_Bebas_dan_Friis_Backscatter_Dua_Arah.md) | 32 |
-| [2.5.4. Pemodelan *Log-Distance Path Loss* dan Kalibrasi Parameter Empiris](2.5.4_Pemodelan_Log_Distance_Path_Loss_dan_Kalibrasi_Parameter_Empiris.md) | 34 |
+| [2.5.4. Pemodelan *Log-Distance Path Loss* dan Kalibrasi Parameter Empiris](2.5.4_Pemodelan_Log_Distance_Path_Loss_dan_Kalibrasi_Parameter_Empiris.md) | 33 |
 | [2.5.5. Trilaterasi *Linear Least Squares* dan Evaluasi Konsistensi Geometris](2.5.5_Trilaterasi_Linear_Least_Squares_dan_Evaluasi_Konsistensi_Geometris.md) | 36 |
 | [2.5.6. Validasi Koordinat dan Status Keteramatan](2.5.6_Validasi_Koordinat_dan_Status_Keteramatan.md) | 39 |
 | [2.6. Pengujian dan Evaluasi Sistem Lokalisasi](2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md) | 40 |
@@ -59,7 +59,7 @@
 | [3.4.2. Desain Tata Letak Fisik dan Penataan Spasial Perangkat Keras](3.4.2_Desain_Tata_Letak_Fisik_dan_Penataan_Spasial_Perangkat_Keras.md) | 56 |
 | [3.4.3. Skema *Database* Relasional](3.4.3_Skema_Database_Relasional.md) | 58 |
 | [3.4.4. Kontrak Komunikasi Sistem](3.4.4_Kontrak_Komunikasi_Sistem.md) | 60 |
-| [3.4.5. Desain Antarmuka Pengguna](3.4.5_Desain_Antarmuka_Pengguna.md) | 61 |
+| [3.4.5. Desain Antarmuka Pengguna](3.4.5_Desain_Antarmuka_Pengguna.md) | 60 |
 | [3.5. Sumber Daya](3.5_Sumber_Daya.md) | 62 |
 | [3.5.1. Sumber Daya Manusia](3.5.1_Sumber_Daya_Manusia.md) | 62 |
 | [3.5.2. Perangkat Keras dan Bahan](3.5.2_Perangkat_Keras_dan_Bahan.md) | 63 |
@@ -79,7 +79,7 @@
 | [4.3.1. Akuisisi Data pada *Grid* `U01`–`U09`](4.3.1_Akuisisi_Data_pada_Grid_U01_U09.md) | 85 |
 | [4.3.2. Evaluasi Akurasi pada *Settled Window*](4.3.2_Evaluasi_Akurasi_pada_Settled_Window.md) | 87 |
 | [4.3.3. Evaluasi Presisi Keterulangan](4.3.3_Evaluasi_Presisi_Keterulangan.md) | 90 |
-| [4.3.4. Ketersediaan Koordinat dan Mekanisme Status Tertahan](4.3.4_Ketersediaan_Koordinat_dan_Mekanisme_Status_Tertahan.md) | 92 |
+| [4.3.4. Ketersediaan Koordinat dan Mekanisme Status Tertahan](4.3.4_Ketersediaan_Koordinat_dan_Mekanisme_Status_Tertahan.md) | 91 |
 | [4.4. Penetapan Model Final dan Verifikasi Integrasi](4.4_Penetapan_Model_Final_dan_Verifikasi_Integrasi.md) | 94 |
 | [4.4.1. Justifikasi Pemilihan Konfigurasi Final](4.4.1_Justifikasi_Pemilihan_Konfigurasi_Final.md) | 94 |
 | [4.4.2. Parameter Konfigurasi Final](4.4.2_Parameter_Konfigurasi_Final.md) | 95 |

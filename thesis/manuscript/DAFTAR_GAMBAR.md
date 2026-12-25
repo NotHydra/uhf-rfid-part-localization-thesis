@@ -33,10 +33,10 @@
 | **Gambar 4.11.** | Kurva Kalibrasi Terbaik 3D-LDPL per Antena | 81 |
 | **Gambar 4.12.** | Perbandingan Kurva 3D-LDPL Empiris terhadap Model Teoretis Friis *Backscatter* Dua Arah ($1/d^4$) | 84 |
 | **Gambar 4.13.** | *Timeline* RSSI Mentah Evaluasi *Grid* Antena 1 | 86 |
-| **Gambar 4.14.** | *Timeline* RSSI Mentah Evaluasi *Grid* Antena 2 | 87 |
+| **Gambar 4.14.** | *Timeline* RSSI Mentah Evaluasi *Grid* Antena 2 | 86 |
 | **Gambar 4.15.** | *Timeline* RSSI Mentah Evaluasi *Grid* Antena 3 | 87 |
 | **Gambar 4.16.** | Peta Vektor Galat Lokalisasi 2D pada 3 Model Propagasi | 89 |
-| **Gambar 4.17.** | Galat Euclidean per Titik Uji pada 3 Model Propagasi | 90 |
+| **Gambar 4.17.** | Galat Euclidean per Titik Uji pada 3 Model Propagasi | 89 |
 | **Gambar 4.18.** | Rata-Rata Galat per Zona Geometri Segitiga Antena | 90 |
 | **Gambar 4.19.** | Presisi Keterulangan per Titik Uji pada Kalibrasi Terbaik | 91 |
 | **Gambar 4.20.** | Antarmuka Pemantauan dengan Kartu Status dan Penanda Posisi Ditahan | 92 |
