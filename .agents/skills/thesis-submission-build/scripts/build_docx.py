@@ -2386,6 +2386,11 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                     if wc is None:
                         wc = ET.SubElement(pPr, f"{W}widowControl")
                     wc.set(f"{W}val", "1")
+                    prev_bt_para = blocks[bi - 1][0] if bi > 0 else None
+                    if prev_bt_para == "display_eq":
+                        ind_eq = pPr.find(f"{W}ind")
+                        if ind_eq is not None:
+                            ind_eq.set(f"{W}firstLine", "0")
                     next_bt = blocks[bi + 1][0] if bi + 1 < len(blocks) else None
                     if (chap_num is None and next_bt == "code") or (
                         val.strip().endswith(":") and next_bt == "code"
@@ -2397,7 +2402,7 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                     elif next_bt == "image":
                         # Only pair a paragraph with its following image inside dedicated sequential
                         # single-figure galleries (preceded by a figure caption, tall figure >= 4.4 in,
-                        # short dedicated paragraph <= 680 chars that does not discuss the preceding
+                        # short dedicated paragraph <= 780 chars that does not discuss the preceding
                         # figure or any table) so general academic prose flows naturally without voids.
                         nxt_img_path = (ms_dir / blocks[bi + 1][1][1]).resolve()
                         prev_bt = blocks[bi - 1][0] if bi > 0 else None
