@@ -2013,6 +2013,27 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
     )
     set_para_text(body_children[kp_intro_idx], kp_intro)
     set_para_text(body_children[kp_outro_idx], kp_outro)
+    sp_kp_outro = body_children[kp_outro_idx].find(f"{W}pPr/{W}spacing")
+    if sp_kp_outro is not None:
+        sp_kp_outro.set(f"{W}after", "120")
+
+    kp_extra_blanks = []
+    # Keep at most 1 blank spacer between KATA PENGANTAR heading and intro paragraph
+    kp_head_blanks = [
+        body_children[i]
+        for i in range(idx_kp + 1, kp_intro_idx)
+        if body_children[i].tag == f"{W}p" and not el_text(body_children[i]) and body_children[i].find(f".//{W}drawing") is None
+    ]
+    if len(kp_head_blanks) > 1:
+        kp_extra_blanks.extend(kp_head_blanks[1:])
+    # Remove extra blank spacer between closing paragraph and Balikpapan date line (replaced by after="120")
+    kp_date_idx = next(
+        (i for i in range(kp_outro_idx + 1, kp_end + 1) if "Balikpapan" in el_text(body_children[i])),
+        kp_end,
+    )
+    for i in range(kp_outro_idx + 1, kp_date_idx):
+        if body_children[i].tag == f"{W}p" and not el_text(body_children[i]) and body_children[i].find(f".//{W}drawing") is None:
+            kp_extra_blanks.append(body_children[i])
 
     kp_list_tpl = copy.deepcopy(body_children[kp_list_indices[0]])
     kp_new_list_els = []
@@ -2020,7 +2041,11 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
         ep = copy.deepcopy(kp_list_tpl)
         sp_ep = ep.find(f"{W}pPr/{W}spacing")
         if sp_ep is not None:
-            sp_ep.set(f"{W}after", "200" if li == len(kp_items) - 1 else "0")
+            sp_ep.set(f"{W}after", "100" if li == len(kp_items) - 1 else "0")
+        ind_ep = ep.find(f"{W}pPr/{W}ind")
+        if ind_ep is not None:
+            ind_ep.set(f"{W}left", "1211")
+            ind_ep.set(f"{W}hanging", "360")
         set_para_text(ep, item_txt)
         kp_new_list_els.append(ep)
 
@@ -2690,13 +2715,16 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
     for el in body_children[idx_bab1:]:
         body.remove(el)
 
-    # Replace KATA PENGANTAR numbered list items in-place
+    # Replace KATA PENGANTAR numbered list items in-place & prune excess blank spacers for 1-page fit
     kp_insert_pos = list(body).index(body_children[kp_list_indices[0]])
     for i in kp_list_indices:
         body.remove(body_children[i])
     for ep in kp_new_list_els:
         body.insert(kp_insert_pos, ep)
         kp_insert_pos += 1
+    for bl in kp_extra_blanks:
+        if bl in list(body):
+            body.remove(bl)
 
     # Rebuild DAFTAR GAMBAR between heading and its section-break paragraph
     lof_end_el = body_children[find_next_sect_idx(body_children, idx_lof)]

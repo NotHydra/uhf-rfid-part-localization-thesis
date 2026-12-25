@@ -6,12 +6,12 @@
 | [**PERNYATAAN PERSETUJUAN PUBLIKASI TUGAS AKHIR UNTUK KEPENTINGAN AKADEMIS**](PERNYATAAN_PUBLIKASI.md) | **ii** |
 | [**LEMBAR PENGESAHAN**](LEMBAR_PENGESAHAN.md) | **iii** |
 | [**KATA PENGANTAR**](KATA_PENGANTAR.md) | **iv** |
-| [**ABSTRAK**](ABSTRAK.md) | **vi** |
-| [***ABSTRACT***](ABSTRACT.md) | **vii** |
-| [**DAFTAR ISI**](DAFTAR_ISI.md) | **viii** |
-| [**DAFTAR GAMBAR**](DAFTAR_GAMBAR.md) | **x** |
-| [**DAFTAR TABEL**](DAFTAR_TABEL.md) | **xii** |
-| [**DAFTAR NOTASI**](DAFTAR_NOTASI.md) | **xiii** |
+| [**ABSTRAK**](ABSTRAK.md) | **v** |
+| [***ABSTRACT***](ABSTRACT.md) | **vi** |
+| [**DAFTAR ISI**](DAFTAR_ISI.md) | **vii** |
+| [**DAFTAR GAMBAR**](DAFTAR_GAMBAR.md) | **ix** |
+| [**DAFTAR TABEL**](DAFTAR_TABEL.md) | **xi** |
+| [**DAFTAR NOTASI**](DAFTAR_NOTASI.md) | **xii** |
 | [**BAB 1 PENDAHULUAN**](BAB_1.md) | **1** |
 | [1.1. Latar Belakang](1.1_Latar_Belakang.md) | 1 |
 | [1.2. Rumusan Masalah](1.2_Rumusan_Masalah.md) | 3 |
