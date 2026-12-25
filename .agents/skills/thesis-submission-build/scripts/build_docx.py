@@ -733,18 +733,19 @@ def build_caption_para(tpl_cap, label_bold, title_md, keep_next=False):
     return p
 
 
+def _calc_image_emu(img_path, max_cx=4991100, max_cy=6500000):
+    with Image.open(img_path) as im:
+        w_px, h_px = im.size
+    scale = min(max_cx / w_px, max_cy / h_px)
+    return int(round(w_px * scale)), int(round(h_px * scale))
+
+
 def build_image_para(tpl_img_p, img_path, rId, doc_pr_id):
     p = copy.deepcopy(tpl_img_p)
     pPr = p.find(f"{W}pPr")
     if pPr is not None and pPr.find(f"{W}keepNext") is None:
         ET.SubElement(pPr, f"{W}keepNext")
-    with Image.open(img_path) as im:
-        w_px, h_px = im.size
-    max_cx = 4991100  # 7860 dxa * 635 EMU/dxa (~13.86 cm)
-    max_cy = 6500000  # ~18.0 cm so figure + caption stay together on one page
-    scale = min(max_cx / w_px, max_cy / h_px)
-    cx = int(round(w_px * scale))
-    cy = int(round(h_px * scale))
+    cx, cy = _calc_image_emu(img_path)
 
     for ext in p.findall(f".//{WP}extent"):
         ext.set("cx", str(cx))
@@ -2302,6 +2303,22 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                     ):
                         if pPr.find(f"{W}keepNext") is None:
                             ET.SubElement(pPr, f"{W}keepNext")
+                    elif next_bt == "image":
+                        # Keep dedicated figure-discussion paragraphs paired on the same page as their figure.
+                        # Cap at <= 950 chars (or right after a table/fig_cap) so long 14+ line prose paragraphs
+                        # do not get pulled whole off a sparse preceding page in LibreOffice Writer.
+                        nxt_img_path = (ms_dir / blocks[bi + 1][1][1]).resolve()
+                        prev_bt = blocks[bi - 1][0] if bi > 0 else None
+                        if nxt_img_path.is_file():
+                            _, nxt_cy = _calc_image_emu(nxt_img_path)
+                            img_h_in = nxt_cy / 914400.0
+                            est_lines = max(1, int((len(val) + 83) // 84))
+                            est_para_in = est_lines * 0.25
+                            if (len(val) <= 950 or prev_bt in ("table", "fig_cap")) and (est_para_in + img_h_in <= 8.95):
+                                if pPr.find(f"{W}keepNext") is None:
+                                    ET.SubElement(pPr, f"{W}keepNext")
+                                if len(val) <= 950 and pPr.find(f"{W}keepLines") is None:
+                                    ET.SubElement(pPr, f"{W}keepLines")
                 m_url = re.search(r"(https?://[^\s<>]+?)([.,;:)]*)$", val.strip())
                 if m_url:
                     clear_para_content(p)
