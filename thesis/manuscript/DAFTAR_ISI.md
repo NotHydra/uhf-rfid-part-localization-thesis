@@ -31,71 +31,71 @@
 | [2.2.3. Parameter Hasil Pembacaan UHF RFID untuk Inferensi Spasial](2.2.3_Parameter_Hasil_Pembacaan_UHF_RFID_untuk_Inferensi_Spasial.md) | 16 |
 | [2.2.4. Konversi Daya Sinyal Radio ke Skala Logaritmik dBm](2.2.4_Konversi_Daya_Sinyal_Radio_ke_Skala_Logaritmik_dBm.md) | 17 |
 | [2.2.5. Spesifikasi dan Karakteristik Perangkat Keras Penginderaan](2.2.5_Spesifikasi_dan_Karakteristik_Perangkat_Keras_Penginderaan.md) | 18 |
-| [2.3. *Internet of Things* dan Integrasi Sistem Lokalisasi](2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md) | 25 |
-| [2.3.1. Arsitektur Empat Lapisan *Internet of Things*](2.3.1_Arsitektur_Empat_Lapisan_Internet_of_Things.md) | 26 |
-| [2.4. Objek dan Lingkungan Lokalisasi](2.4_Objek_dan_Lingkungan_Lokalisasi.md) | 28 |
-| [2.4.1. Karakteristik *Part* dan *Part-Associated Tag Carrier*](2.4.1_Karakteristik_Part_dan_Part_Associated_Tag_Carrier.md) | 28 |
-| [2.4.2. Karakteristik Tata Letak Terbuka dan Penataan Beban Palet](2.4.2_Karakteristik_Tata_Letak_Terbuka_dan_Penataan_Beban_Palet.md) | 31 |
-| [2.5. Lokalisasi *Part* Berbasis UHF RFID dan Trilaterasi *Log-Distance Path Loss*](2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md) | 32 |
-| [2.5.1. Ketidakpastian Observasi UHF RFID di Lingkungan Logam](2.5.1_Ketidakpastian_Observasi_UHF_RFID_di_Lingkungan_Logam.md) | 32 |
-| [2.5.2. *Sliding Window* dan *Truncated Mean*](2.5.2_Sliding_Window_dan_Truncated_Mean.md) | 34 |
-| [2.5.3. Model Propagasi Ruang Bebas dan Friis *Backscatter* Dua Arah](2.5.3_Model_Propagasi_Ruang_Bebas_dan_Friis_Backscatter_Dua_Arah.md) | 35 |
-| [2.5.4. Pemodelan *Log-Distance Path Loss* dan Kalibrasi Parameter Empiris](2.5.4_Pemodelan_Log_Distance_Path_Loss_dan_Kalibrasi_Parameter_Empiris.md) | 36 |
-| [2.5.5. Trilaterasi *Linear Least Squares* dan Evaluasi Konsistensi Geometris](2.5.5_Trilaterasi_Linear_Least_Squares_dan_Evaluasi_Konsistensi_Geometris.md) | 39 |
-| [2.5.6. Validasi Koordinat dan Status Keteramatan](2.5.6_Validasi_Koordinat_dan_Status_Keteramatan.md) | 43 |
-| [2.6. Pengujian dan Evaluasi Sistem Lokalisasi](2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md) | 43 |
-| [2.6.1. *Black Box Testing*](2.6.1_Black_Box_Testing.md) | 43 |
-| [2.6.2. Evaluasi Akurasi dan Presisi Sistem Lokalisasi](2.6.2_Evaluasi_Akurasi_dan_Presisi_Sistem_Lokalisasi.md) | 44 |
-| [2.6.3. Parameter Kinerja dan Indikator Keberhasilan Sistem](2.6.3_Parameter_Kinerja_dan_Indikator_Keberhasilan_Sistem.md) | 46 |
-| [**BAB 3 RANCANGAN PROYEK**](BAB_3.md) | **47** |
-| [3.1. Garis Besar Proyek](3.1_Garis_Besar_Proyek.md) | 47 |
-| [3.2. Diagram Alir atau *Flowchart*](3.2_Diagram_Alir_atau_Flowchart.md) | 49 |
-| [3.3. Prosedur](3.3_Prosedur.md) | 50 |
-| [3.3.1. Analisis Kebutuhan Sistem](3.3.1_Analisis_Kebutuhan_Sistem.md) | 51 |
-| [3.3.2. Prosedur Teknis Pengolahan Data dan Estimasi Spasial](3.3.2_Prosedur_Teknis_Pengolahan_Data_dan_Estimasi_Spasial.md) | 52 |
-| [3.3.3. Prosedur Pengujian dan Evaluasi Sistem](3.3.3_Prosedur_Pengujian_dan_Evaluasi_Sistem.md) | 54 |
-| [3.4. Desain](3.4_Desain.md) | 58 |
-| [3.4.1. Desain Arsitektur Sistem Terdistribusi](3.4.1_Desain_Arsitektur_Sistem_Terdistribusi.md) | 59 |
-| [3.4.2. Desain Tata Letak Fisik dan Penataan Spasial Perangkat Keras](3.4.2_Desain_Tata_Letak_Fisik_dan_Penataan_Spasial_Perangkat_Keras.md) | 60 |
-| [3.4.3. Skema *Database* Relasional](3.4.3_Skema_Database_Relasional.md) | 63 |
-| [3.4.4. Kontrak Komunikasi Sistem](3.4.4_Kontrak_Komunikasi_Sistem.md) | 64 |
-| [3.4.5. Desain Antarmuka Pengguna](3.4.5_Desain_Antarmuka_Pengguna.md) | 65 |
-| [3.5. Sumber Daya](3.5_Sumber_Daya.md) | 66 |
-| [3.5.1. Sumber Daya Manusia](3.5.1_Sumber_Daya_Manusia.md) | 67 |
-| [3.5.2. Perangkat Keras dan Bahan](3.5.2_Perangkat_Keras_dan_Bahan.md) | 67 |
-| [3.5.3. Perangkat Lunak](3.5.3_Perangkat_Lunak.md) | 68 |
-| [**BAB 4 HASIL PROYEK**](BAB_4.md) | **69** |
-| [4.1. Implementasi dan Verifikasi Fungsional Sistem](4.1_Implementasi_dan_Verifikasi_Fungsional_Sistem.md) | 69 |
-| [4.1.1. Realisasi Sistem Lokalisasi](4.1.1_Realisasi_Sistem_Lokalisasi.md) | 70 |
-| [4.1.2. Implementasi Pengolahan Spasial dan Antarmuka](4.1.2_Implementasi_Pengolahan_Spasial_dan_Antarmuka.md) | 72 |
-| [4.1.3. Hasil Pengujian *Black Box*](4.1.3_Hasil_Pengujian_Black_Box.md) | 74 |
-| [4.2. Hasil Kalibrasi dan Evaluasi Model 3D-LDPL](4.2_Hasil_Kalibrasi_dan_Evaluasi_Model_3D_LDPL.md) | 77 |
-| [4.2.1. Karakteristik Data RSSI Kalibrasi](4.2.1_Karakteristik_Data_RSSI_Kalibrasi.md) | 77 |
-| [4.2.2. Pemodelan Teoretis Friis *Backscatter* Dua Arah](4.2.2_Pemodelan_Teoretis_Friis_Backscatter_Dua_Arah.md) | 80 |
-| [4.2.3. Kalibrasi 3D-LDPL pada Seluruh Titik Kalibrasi](4.2.3_Kalibrasi_3D_LDPL_pada_Seluruh_Titik_Kalibrasi.md) | 82 |
-| [4.2.4. Pemilihan Kombinasi Titik dan Kalibrasi Terbaik](4.2.4_Pemilihan_Kombinasi_Titik_dan_Kalibrasi_Terbaik.md) | 84 |
-| [4.2.5. Perbandingan Akurasi Estimasi Jarak Radial](4.2.5_Perbandingan_Akurasi_Estimasi_Jarak_Radial.md) | 85 |
-| [4.3. Hasil Evaluasi Akurasi dan Presisi Lokalisasi 2D](4.3_Hasil_Evaluasi_Akurasi_dan_Presisi_Lokalisasi_2D.md) | 90 |
-| [4.3.1. Akuisisi Data pada *Grid* `U01`–`U09`](4.3.1_Akuisisi_Data_pada_Grid_U01_U09.md) | 90 |
-| [4.3.2. Evaluasi Akurasi pada *Settled Window*](4.3.2_Evaluasi_Akurasi_pada_Settled_Window.md) | 92 |
-| [4.3.3. Evaluasi Presisi Keterulangan](4.3.3_Evaluasi_Presisi_Keterulangan.md) | 95 |
-| [4.3.4. Ketersediaan Koordinat dan Mekanisme Status Tertahan](4.3.4_Ketersediaan_Koordinat_dan_Mekanisme_Status_Tertahan.md) | 97 |
-| [4.4. Penetapan Model Final dan Verifikasi Integrasi](4.4_Penetapan_Model_Final_dan_Verifikasi_Integrasi.md) | 99 |
-| [4.4.1. Justifikasi Pemilihan Konfigurasi Final](4.4.1_Justifikasi_Pemilihan_Konfigurasi_Final.md) | 100 |
-| [4.4.2. Parameter Konfigurasi Final](4.4.2_Parameter_Konfigurasi_Final.md) | 101 |
-| [4.4.3. Verifikasi Re-Inferensi dan Antarmuka Sistem](4.4.3_Verifikasi_Re_Inferensi_dan_Antarmuka_Sistem.md) | 103 |
-| [4.5. Pembahasan Hasil Proyek](4.5_Pembahasan_Hasil_Proyek.md) | 112 |
-| [4.5.1. Peran Penyaringan Sinyal dan Pemilihan Titik Kalibrasi](4.5.1_Peran_Penyaringan_Sinyal_dan_Pemilihan_Titik_Kalibrasi.md) | 113 |
-| [4.5.2. Model Empiris versus Model Ruang Bebas](4.5.2_Model_Empiris_versus_Model_Ruang_Bebas.md) | 114 |
-| [4.5.3. Pengaruh Lingkungan Logam dan Geometri Antena](4.5.3_Pengaruh_Lingkungan_Logam_dan_Geometri_Antena.md) | 115 |
-| [4.5.4. Relevansi dan Keterbatasan untuk PT KRA](4.5.4_Relevansi_dan_Keterbatasan_untuk_PT_KRA.md) | 116 |
-| [**BAB 5 PENUTUP**](BAB_5.md) | **118** |
-| [5.1. Kesimpulan](5.1_Kesimpulan.md) | 118 |
-| [5.2. Rekomendasi](5.2_Rekomendasi.md) | 120 |
-| [**DAFTAR PUSTAKA**](DAFTAR_PUSTAKA.md) | **122** |
-| [**LAMPIRAN**](LAMPIRAN.md) | **127** |
-| [Lampiran 1. *Pseudocode* Penyaringan *Truncated Mean* pada *Sliding Window*](LAMPIRAN.md#lampiran-1-pseudocode-penyaringan-truncated-mean-pada-sliding-window) | 127 |
-| [Lampiran 2. *Pseudocode Solver* Trilaterasi 3D-LDPL dan *Linear Least Squares*](LAMPIRAN.md#lampiran-2-pseudocode-solver-trilaterasi-3d-ldpl-dan-linear-least-squares) | 128 |
-| [Lampiran 3. *Pseudocode* Pengaturan Siklus Status `TERKINI` dan `TERTAHAN`](LAMPIRAN.md#lampiran-3-pseudocode-pengaturan-siklus-status-terkini-dan-tertahan) | 129 |
-| [Lampiran 4. Repositori Naskah dan Dokumentasi Tugas Akhir](LAMPIRAN.md#lampiran-4-repositori-naskah-dan-dokumentasi-tugas-akhir) | 129 |
-| [**RIWAYAT PENULIS**](RIWAYAT_PENULIS.md) | **130** |
+| [2.3. *Internet of Things* dan Integrasi Sistem Lokalisasi](2.3_Internet_of_Things_dan_Integrasi_Sistem_Lokalisasi.md) | 24 |
+| [2.3.1. Arsitektur Empat Lapisan *Internet of Things*](2.3.1_Arsitektur_Empat_Lapisan_Internet_of_Things.md) | 25 |
+| [2.4. Objek dan Lingkungan Lokalisasi](2.4_Objek_dan_Lingkungan_Lokalisasi.md) | 27 |
+| [2.4.1. Karakteristik *Part* dan *Part-Associated Tag Carrier*](2.4.1_Karakteristik_Part_dan_Part_Associated_Tag_Carrier.md) | 27 |
+| [2.4.2. Karakteristik Tata Letak Terbuka dan Penataan Beban Palet](2.4.2_Karakteristik_Tata_Letak_Terbuka_dan_Penataan_Beban_Palet.md) | 29 |
+| [2.5. Lokalisasi *Part* Berbasis UHF RFID dan Trilaterasi *Log-Distance Path Loss*](2.5_Lokalisasi_Part_Berbasis_UHF_RFID_dan_Trilaterasi_Log_Distance_Path_Loss.md) | 30 |
+| [2.5.1. Ketidakpastian Observasi UHF RFID di Lingkungan Logam](2.5.1_Ketidakpastian_Observasi_UHF_RFID_di_Lingkungan_Logam.md) | 30 |
+| [2.5.2. *Sliding Window* dan *Truncated Mean*](2.5.2_Sliding_Window_dan_Truncated_Mean.md) | 32 |
+| [2.5.3. Model Propagasi Ruang Bebas dan Friis *Backscatter* Dua Arah](2.5.3_Model_Propagasi_Ruang_Bebas_dan_Friis_Backscatter_Dua_Arah.md) | 33 |
+| [2.5.4. Pemodelan *Log-Distance Path Loss* dan Kalibrasi Parameter Empiris](2.5.4_Pemodelan_Log_Distance_Path_Loss_dan_Kalibrasi_Parameter_Empiris.md) | 34 |
+| [2.5.5. Trilaterasi *Linear Least Squares* dan Evaluasi Konsistensi Geometris](2.5.5_Trilaterasi_Linear_Least_Squares_dan_Evaluasi_Konsistensi_Geometris.md) | 37 |
+| [2.5.6. Validasi Koordinat dan Status Keteramatan](2.5.6_Validasi_Koordinat_dan_Status_Keteramatan.md) | 40 |
+| [2.6. Pengujian dan Evaluasi Sistem Lokalisasi](2.6_Pengujian_dan_Evaluasi_Sistem_Lokalisasi.md) | 40 |
+| [2.6.1. *Black Box Testing*](2.6.1_Black_Box_Testing.md) | 41 |
+| [2.6.2. Evaluasi Akurasi dan Presisi Sistem Lokalisasi](2.6.2_Evaluasi_Akurasi_dan_Presisi_Sistem_Lokalisasi.md) | 41 |
+| [2.6.3. Parameter Kinerja dan Indikator Keberhasilan Sistem](2.6.3_Parameter_Kinerja_dan_Indikator_Keberhasilan_Sistem.md) | 43 |
+| [**BAB 3 RANCANGAN PROYEK**](BAB_3.md) | **45** |
+| [3.1. Garis Besar Proyek](3.1_Garis_Besar_Proyek.md) | 45 |
+| [3.2. Diagram Alir atau *Flowchart*](3.2_Diagram_Alir_atau_Flowchart.md) | 46 |
+| [3.3. Prosedur](3.3_Prosedur.md) | 48 |
+| [3.3.1. Analisis Kebutuhan Sistem](3.3.1_Analisis_Kebutuhan_Sistem.md) | 48 |
+| [3.3.2. Prosedur Teknis Pengolahan Data dan Estimasi Spasial](3.3.2_Prosedur_Teknis_Pengolahan_Data_dan_Estimasi_Spasial.md) | 50 |
+| [3.3.3. Prosedur Pengujian dan Evaluasi Sistem](3.3.3_Prosedur_Pengujian_dan_Evaluasi_Sistem.md) | 52 |
+| [3.4. Desain](3.4_Desain.md) | 56 |
+| [3.4.1. Desain Arsitektur Sistem Terdistribusi](3.4.1_Desain_Arsitektur_Sistem_Terdistribusi.md) | 57 |
+| [3.4.2. Desain Tata Letak Fisik dan Penataan Spasial Perangkat Keras](3.4.2_Desain_Tata_Letak_Fisik_dan_Penataan_Spasial_Perangkat_Keras.md) | 58 |
+| [3.4.3. Skema *Database* Relasional](3.4.3_Skema_Database_Relasional.md) | 60 |
+| [3.4.4. Kontrak Komunikasi Sistem](3.4.4_Kontrak_Komunikasi_Sistem.md) | 61 |
+| [3.4.5. Desain Antarmuka Pengguna](3.4.5_Desain_Antarmuka_Pengguna.md) | 62 |
+| [3.5. Sumber Daya](3.5_Sumber_Daya.md) | 63 |
+| [3.5.1. Sumber Daya Manusia](3.5.1_Sumber_Daya_Manusia.md) | 64 |
+| [3.5.2. Perangkat Keras dan Bahan](3.5.2_Perangkat_Keras_dan_Bahan.md) | 64 |
+| [3.5.3. Perangkat Lunak](3.5.3_Perangkat_Lunak.md) | 65 |
+| [**BAB 4 HASIL PROYEK**](BAB_4.md) | **66** |
+| [4.1. Implementasi dan Verifikasi Fungsional Sistem](4.1_Implementasi_dan_Verifikasi_Fungsional_Sistem.md) | 66 |
+| [4.1.1. Realisasi Sistem Lokalisasi](4.1.1_Realisasi_Sistem_Lokalisasi.md) | 67 |
+| [4.1.2. Implementasi Pengolahan Spasial dan Antarmuka](4.1.2_Implementasi_Pengolahan_Spasial_dan_Antarmuka.md) | 69 |
+| [4.1.3. Hasil Pengujian *Black Box*](4.1.3_Hasil_Pengujian_Black_Box.md) | 71 |
+| [4.2. Hasil Kalibrasi dan Evaluasi Model 3D-LDPL](4.2_Hasil_Kalibrasi_dan_Evaluasi_Model_3D_LDPL.md) | 74 |
+| [4.2.1. Karakteristik Data RSSI Kalibrasi](4.2.1_Karakteristik_Data_RSSI_Kalibrasi.md) | 74 |
+| [4.2.2. Pemodelan Teoretis Friis *Backscatter* Dua Arah](4.2.2_Pemodelan_Teoretis_Friis_Backscatter_Dua_Arah.md) | 77 |
+| [4.2.3. Kalibrasi 3D-LDPL pada Seluruh Titik Kalibrasi](4.2.3_Kalibrasi_3D_LDPL_pada_Seluruh_Titik_Kalibrasi.md) | 79 |
+| [4.2.4. Pemilihan Kombinasi Titik dan Kalibrasi Terbaik](4.2.4_Pemilihan_Kombinasi_Titik_dan_Kalibrasi_Terbaik.md) | 81 |
+| [4.2.5. Perbandingan Akurasi Estimasi Jarak Radial](4.2.5_Perbandingan_Akurasi_Estimasi_Jarak_Radial.md) | 82 |
+| [4.3. Hasil Evaluasi Akurasi dan Presisi Lokalisasi 2D](4.3_Hasil_Evaluasi_Akurasi_dan_Presisi_Lokalisasi_2D.md) | 87 |
+| [4.3.1. Akuisisi Data pada *Grid* `U01`–`U09`](4.3.1_Akuisisi_Data_pada_Grid_U01_U09.md) | 87 |
+| [4.3.2. Evaluasi Akurasi pada *Settled Window*](4.3.2_Evaluasi_Akurasi_pada_Settled_Window.md) | 89 |
+| [4.3.3. Evaluasi Presisi Keterulangan](4.3.3_Evaluasi_Presisi_Keterulangan.md) | 92 |
+| [4.3.4. Ketersediaan Koordinat dan Mekanisme Status Tertahan](4.3.4_Ketersediaan_Koordinat_dan_Mekanisme_Status_Tertahan.md) | 94 |
+| [4.4. Penetapan Model Final dan Verifikasi Integrasi](4.4_Penetapan_Model_Final_dan_Verifikasi_Integrasi.md) | 96 |
+| [4.4.1. Justifikasi Pemilihan Konfigurasi Final](4.4.1_Justifikasi_Pemilihan_Konfigurasi_Final.md) | 97 |
+| [4.4.2. Parameter Konfigurasi Final](4.4.2_Parameter_Konfigurasi_Final.md) | 98 |
+| [4.4.3. Verifikasi Re-Inferensi dan Antarmuka Sistem](4.4.3_Verifikasi_Re_Inferensi_dan_Antarmuka_Sistem.md) | 100 |
+| [4.5. Pembahasan Hasil Proyek](4.5_Pembahasan_Hasil_Proyek.md) | 109 |
+| [4.5.1. Peran Penyaringan Sinyal dan Pemilihan Titik Kalibrasi](4.5.1_Peran_Penyaringan_Sinyal_dan_Pemilihan_Titik_Kalibrasi.md) | 110 |
+| [4.5.2. Model Empiris versus Model Ruang Bebas](4.5.2_Model_Empiris_versus_Model_Ruang_Bebas.md) | 111 |
+| [4.5.3. Pengaruh Lingkungan Logam dan Geometri Antena](4.5.3_Pengaruh_Lingkungan_Logam_dan_Geometri_Antena.md) | 112 |
+| [4.5.4. Relevansi dan Keterbatasan untuk PT KRA](4.5.4_Relevansi_dan_Keterbatasan_untuk_PT_KRA.md) | 113 |
+| [**BAB 5 PENUTUP**](BAB_5.md) | **115** |
+| [5.1. Kesimpulan](5.1_Kesimpulan.md) | 115 |
+| [5.2. Rekomendasi](5.2_Rekomendasi.md) | 117 |
+| [**DAFTAR PUSTAKA**](DAFTAR_PUSTAKA.md) | **119** |
+| [**LAMPIRAN**](LAMPIRAN.md) | **124** |
+| [Lampiran 1. *Pseudocode* Penyaringan *Truncated Mean* pada *Sliding Window*](LAMPIRAN.md#lampiran-1-pseudocode-penyaringan-truncated-mean-pada-sliding-window) | 124 |
+| [Lampiran 2. *Pseudocode Solver* Trilaterasi 3D-LDPL dan *Linear Least Squares*](LAMPIRAN.md#lampiran-2-pseudocode-solver-trilaterasi-3d-ldpl-dan-linear-least-squares) | 125 |
+| [Lampiran 3. *Pseudocode* Pengaturan Siklus Status `TERKINI` dan `TERTAHAN`](LAMPIRAN.md#lampiran-3-pseudocode-pengaturan-siklus-status-terkini-dan-tertahan) | 126 |
+| [Lampiran 4. Repositori Naskah dan Dokumentasi Tugas Akhir](LAMPIRAN.md#lampiran-4-repositori-naskah-dan-dokumentasi-tugas-akhir) | 126 |
+| [**RIWAYAT PENULIS**](RIWAYAT_PENULIS.md) | **127** |
