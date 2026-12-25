@@ -230,48 +230,52 @@ def audit_markdown_reports(
         if [got[0]] + got[2:] != exp:
             mismatches.append(f"{r03.name} row {name} mismatch: got {[got[0]]+got[2:]} != {exp}")
 
-    # 5. Report 04 & README cell-by-cell audit (all 6 variations: 3 models x TM20/RAW_MEAN)
+    # 5. Report 04 & README cell-by-cell audit (3 core models under uniform TM20 inference)
     r04 = rep_dir / "04-grid-3x3-evaluation-summary.md"
     readme = root / "README.md"
     t04 = _parse_md_tables(r04)
     trd = _parse_md_tables(readme)
 
     sw_keys = ["ALL_RAW", ctx["featured_key"], "FRIIS_METAL_2WAY"]
-    ordered_6 = [(mkey, agg) for mkey in sw_keys for agg in ("TM20", "RAW_MEAN")]
+    ordered_3 = [(mkey, "TM20") for mkey in sw_keys]
 
-    for idx, (mdr, (mkey, inf_agg)) in enumerate(zip(t04[0][1:], ordered_6)):
-        res = ctx["eval_settled"][(mkey, inf_agg)]
-        got = [_clean_md_cell(x) for x in mdr]
-        exp = [
-            inf_agg,
-            fmt_id(res["mae_m"], 3),
-            fmt_id(res["rmse_m"], 3),
-            fmt_id(res["max_err_m"], 3),
-            f"{res['submeter_count']}/9",
-            f"{res['clamp_count']}/27",
-            f"{fmt_id(res['zone_mae']['inside'], 3)} / {fmt_id(res['zone_mae']['boundary'], 3)} / {fmt_id(res['zone_mae']['outside'], 3)}",
-        ]
-        if got[1:] != exp:
-            mismatches.append(f"{r04.name} Table 1 row {idx} ({mkey} {inf_agg}) mismatch: got {got[1:]} != {exp}")
+    if len(t04[0][1:]) != len(ordered_3):
+        mismatches.append(f"{r04.name} Table 1 row count {len(t04[0][1:])} != {len(ordered_3)}")
+    else:
+        for idx, (mdr, (mkey, inf_agg)) in enumerate(zip(t04[0][1:], ordered_3)):
+            res = ctx["eval_settled"][(mkey, inf_agg)]
+            got = [_clean_md_cell(x) for x in mdr]
+            exp = [
+                fmt_id(res["mae_m"], 3),
+                fmt_id(res["rmse_m"], 3),
+                fmt_id(res["max_err_m"], 3),
+                f"{res['submeter_count']}/9",
+                f"{res['clamp_count']}/27",
+                f"{fmt_id(res['zone_mae']['inside'], 3)} / {fmt_id(res['zone_mae']['boundary'], 3)} / {fmt_id(res['zone_mae']['outside'], 3)}",
+            ]
+            if got[1:] != exp:
+                mismatches.append(f"{r04.name} Table 1 row {idx} ({mkey} {inf_agg}) mismatch: got {got[1:]} != {exp}")
 
-    for idx, (mdr, (mkey, inf_agg)) in enumerate(zip(t04[1][1:], ordered_6)):
-        sw25 = ctx["sw_summary"][(mkey, inf_agg, 2.5)]
-        sw30 = ctx["sw_summary"][(mkey, inf_agg, 3.0)]
-        got = [_clean_md_cell(x) for x in mdr]
-        s25 = "-" if math.isnan(sw25["mean_sxy_m"]) else fmt_id(sw25["mean_sxy_m"], 3)
-        m25 = "-" if math.isnan(sw25["win_mae_m"]) else fmt_id(sw25["win_mae_m"], 3)
-        s30 = "-" if math.isnan(sw30["mean_sxy_m"]) else f"{fmt_id(sw30['mean_sxy_m'], 3)} m"
-        exp = [
-            inf_agg,
-            f"{fmt_id(sw25['terkini_pct'], 2)}%",
-            f"{fmt_id(sw25['insufficient_pct'], 2)}%",
-            f"{fmt_id(sw25['anom_or_oob_pct'], 2)}%",
-            s25,
-            m25,
-            f"{fmt_id(sw30['terkini_pct'], 2)}% / {s30}",
-        ]
-        if got[1:] != exp:
-            mismatches.append(f"{r04.name} Table 2 row {idx} ({mkey} {inf_agg}) mismatch: got {got[1:]} != {exp}")
+    if len(t04[1][1:]) != len(ordered_3):
+        mismatches.append(f"{r04.name} Table 2 row count {len(t04[1][1:])} != {len(ordered_3)}")
+    else:
+        for idx, (mdr, (mkey, inf_agg)) in enumerate(zip(t04[1][1:], ordered_3)):
+            sw25 = ctx["sw_summary"][(mkey, inf_agg, 2.5)]
+            sw30 = ctx["sw_summary"][(mkey, inf_agg, 3.0)]
+            got = [_clean_md_cell(x) for x in mdr]
+            s25 = "-" if math.isnan(sw25["mean_sxy_m"]) else fmt_id(sw25["mean_sxy_m"], 3)
+            m25 = "-" if math.isnan(sw25["win_mae_m"]) else fmt_id(sw25["win_mae_m"], 3)
+            s30 = "-" if math.isnan(sw30["mean_sxy_m"]) else f"{fmt_id(sw30['mean_sxy_m'], 3)} m"
+            exp = [
+                f"{fmt_id(sw25['terkini_pct'], 2)}%",
+                f"{fmt_id(sw25['insufficient_pct'], 2)}%",
+                f"{fmt_id(sw25['anom_or_oob_pct'], 2)}%",
+                s25,
+                m25,
+                f"{fmt_id(sw30['terkini_pct'], 2)}% / {s30}",
+            ]
+            if got[1:] != exp:
+                mismatches.append(f"{r04.name} Table 2 row {idx} ({mkey} {inf_agg}) mismatch: got {got[1:]} != {exp}")
 
     for r_idx, rr in enumerate(ctx["csv03_rows"]):
         got = [_clean_md_cell(x) for x in trd[0][1 + r_idx]]
@@ -285,24 +289,26 @@ def audit_markdown_reports(
         if got[3:] != exp:
             mismatches.append(f"{readme.name} Table 1.1 row {r_idx} mismatch: got {got[3:]} != {exp}")
 
-    for idx, (mdr, (mkey, inf_agg)) in enumerate(zip(trd[1][1:], ordered_6)):
-        res = ctx["eval_settled"][(mkey, inf_agg)]
-        sw25 = ctx["sw_summary"][(mkey, inf_agg, 2.5)]
-        got = [_clean_md_cell(x) for x in mdr]
-        s25 = "-" if math.isnan(sw25["mean_sxy_m"]) else fmt_id(sw25["mean_sxy_m"], 3)
-        exp = [
-            inf_agg,
-            fmt_id(res["mae_m"], 3),
-            fmt_id(res["rmse_m"], 3),
-            fmt_id(res["max_err_m"], 3),
-            f"{res['submeter_count']}/9",
-            f"{res['clamp_count']}/27",
-            f"{fmt_id(sw25['terkini_pct'], 1)}%",
-            f"{fmt_id(sw25['anom_or_oob_pct'], 1)}%",
-            s25,
-        ]
-        if got[1:] != exp:
-            mismatches.append(f"{readme.name} Table 1.2 row {idx} ({mkey} {inf_agg}) mismatch: got {got[1:]} != {exp}")
+    if len(trd[1][1:]) != len(ordered_3):
+        mismatches.append(f"{readme.name} Table 1.2 row count {len(trd[1][1:])} != {len(ordered_3)}")
+    else:
+        for idx, (mdr, (mkey, inf_agg)) in enumerate(zip(trd[1][1:], ordered_3)):
+            res = ctx["eval_settled"][(mkey, inf_agg)]
+            sw25 = ctx["sw_summary"][(mkey, inf_agg, 2.5)]
+            got = [_clean_md_cell(x) for x in mdr]
+            s25 = "-" if math.isnan(sw25["mean_sxy_m"]) else fmt_id(sw25["mean_sxy_m"], 3)
+            exp = [
+                fmt_id(res["mae_m"], 3),
+                fmt_id(res["rmse_m"], 3),
+                fmt_id(res["max_err_m"], 3),
+                f"{res['submeter_count']}/9",
+                f"{res['clamp_count']}/27",
+                f"{fmt_id(sw25['terkini_pct'], 1)}%",
+                f"{fmt_id(sw25['anom_or_oob_pct'], 1)}%",
+                s25,
+            ]
+            if got[1:] != exp:
+                mismatches.append(f"{readme.name} Table 1.2 row {idx} ({mkey} {inf_agg}) mismatch: got {got[1:]} != {exp}")
 
     eps_tok = fmt_id(EPS_MAX, 2)
     eps_tex = eps_tok.replace(",", "{,}")

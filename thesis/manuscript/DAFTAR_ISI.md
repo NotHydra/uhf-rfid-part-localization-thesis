@@ -84,7 +84,7 @@
 | [4.4.2. Parameter Konfigurasi Final](4.4.2_Parameter_Konfigurasi_Final.md) | 86 |
 | [4.4.3. Verifikasi Re-Inferensi dan Antarmuka Sistem](4.4.3_Verifikasi_Re_Inferensi_dan_Antarmuka_Sistem.md) | 88 |
 | [4.5. Pembahasan Hasil Proyek](4.5_Pembahasan_Hasil_Proyek.md) | 97 |
-| [4.5.1. Pengaruh Penyaringan dan Pemilihan Kalibrasi](4.5.1_Pengaruh_Penyaringan_dan_Pemilihan_Kalibrasi.md) | 98 |
+| [4.5.1. Peran Penyaringan Sinyal dan Pemilihan Titik Kalibrasi](4.5.1_Peran_Penyaringan_Sinyal_dan_Pemilihan_Titik_Kalibrasi.md) | 98 |
 | [4.5.2. Model Empiris versus Model Ruang Bebas](4.5.2_Model_Empiris_versus_Model_Ruang_Bebas.md) | 98 |
 | [4.5.3. Pengaruh Lingkungan Logam dan Geometri Antena](4.5.3_Pengaruh_Lingkungan_Logam_dan_Geometri_Antena.md) | 99 |
 | [4.5.4. Relevansi dan Keterbatasan untuk PT KRA](4.5.4_Relevansi_dan_Keterbatasan_untuk_PT_KRA.md) | 100 |

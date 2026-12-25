@@ -11,7 +11,7 @@ from .grid_2d import (
     plot_2d_precision_per_point_best,
     plot_2d_status_distribution_best,
     plot_2d_summary_vector_maps,
-    plot_2d_terkini_6_variations,
+    plot_2d_terkini_3_models,
     plot_2d_zone_comparison,
 )
 from .ldpl_1d import (
@@ -99,7 +99,7 @@ def generate_all_charts(ctx: dict, charts_dir: Path | None = None) -> list[Path]
     plot_1d_three_model_comparison(p, ctx["ant_data"], ctx["selected_by_ant"])
     created.append(p)
 
-    # 3. Six 2D summary charts (6 variations: 3 core models x TM20 & RAW_MEAN)
+    # 3. Six 2D summary charts (3 core models under uniform TM20 inference)
     fk, fl = ctx["featured_key"], ctx["featured_label"]
     p = s_dir / "01_grid_2d_peta_vektor_ringkasan.png"
     plot_2d_summary_vector_maps(p, ctx["eval_settled"], fk, fl)
@@ -113,8 +113,8 @@ def generate_all_charts(ctx: dict, charts_dir: Path | None = None) -> list[Path]
     plot_2d_zone_comparison(p, ctx["eval_settled"], fk, fl)
     created.append(p)
 
-    p = s_dir / "04_grid_2d_status_terkini_6_variasi.png"
-    plot_2d_terkini_6_variations(p, ctx["sw_summary"], fk)
+    p = s_dir / "04_grid_2d_status_terkini_3_model.png"
+    plot_2d_terkini_3_models(p, ctx["sw_summary"], fk)
     created.append(p)
 
     p = s_dir / "05_grid_2d_presisi_per_titik_best_raw.png"
@@ -141,7 +141,7 @@ __all__ = [
     "plot_2d_precision_per_point_best",
     "plot_2d_status_distribution_best",
     "plot_2d_summary_vector_maps",
-    "plot_2d_terkini_6_variations",
+    "plot_2d_terkini_3_models",
     "plot_2d_zone_comparison",
     "plot_calibration_timeline",
     "plot_combination_landscape",

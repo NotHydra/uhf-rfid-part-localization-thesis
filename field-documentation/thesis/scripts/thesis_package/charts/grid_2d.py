@@ -30,7 +30,7 @@ def plot_2d_summary_vector_maps(
     featured_key: str,
     featured_label: str,
 ) -> None:
-    """1x3 aggregate vector map comparing all 6 variations (3 core models x TM20 & RAW_MEAN)."""
+    """1x3 aggregate vector map comparing 3 core propagation models under TM20 inference."""
     panels = [
         ("ALL_RAW", "Kalibrasi Penuh (Seluruh Titik)", C_ALL),
         (featured_key, "Kalibrasi Terbaik (4 Titik)", C_BEST),
@@ -42,65 +42,49 @@ def plot_2d_summary_vector_maps(
     for ax, (mkey, mtitle, col) in zip(axes.flat, panels):
         draw_active_zone_base(ax)
         res_tm = eval_settled[(mkey, "TM20")]
-        res_rw = eval_settled[(mkey, "RAW_MEAN")]
         n_offmap_tm = 0
-        n_offmap_rw = 0
         for name, gt, *_ in U_GRID:
             gx, gy = gt
             ax.scatter([gx], [gy], marker="*", s=110, color="#f59e0b", edgecolor=C_NAVY, linewidth=0.7, zorder=6)
 
-            for agg_tag, res_a, is_tm in (("RAW_MEAN", res_rw, False), ("TM20", res_tm, True)):
-                ex, ey = res_a["points"][name]["est_x"], res_a["points"][name]["est_y"]
-                in_bounds = (xlo + 0.08 <= ex <= xhi - 0.08) and (ylo + 0.08 <= ey <= yhi - 0.08)
-                if in_bounds:
-                    if is_tm:
-                        ax.scatter([ex], [ey], marker="o", s=48, color=col, edgecolor=C_NAVY, linewidth=0.7, zorder=6)
-                        ax.annotate(
-                            "",
-                            xy=(ex, ey),
-                            xytext=(gx, gy),
-                            arrowprops=dict(arrowstyle="->", color=col, lw=1.25, alpha=0.82),
-                            zorder=5,
-                        )
-                    else:
-                        ax.scatter([ex], [ey], marker="D", s=22, facecolor="white", edgecolor=C_NAVY, linewidth=0.75, zorder=7)
-                        ax.annotate(
-                            "",
-                            xy=(ex, ey),
-                            xytext=(gx, gy),
-                            arrowprops=dict(arrowstyle="->", color="#64748b", lw=0.85, ls=":", alpha=0.68),
-                            zorder=4,
-                        )
-                else:
-                    if is_tm:
-                        n_offmap_tm += 1
-                    else:
-                        n_offmap_rw += 1
-                    dx, dy = ex - gx, ey - gy
-                    t_candidates = []
-                    if dx > 1e-9:
-                        t_candidates.append((xhi - 0.14 - gx) / dx)
-                    elif dx < -1e-9:
-                        t_candidates.append((xlo + 0.14 - gx) / dx)
-                    if dy > 1e-9:
-                        t_candidates.append((yhi - 0.14 - gy) / dy)
-                    elif dy < -1e-9:
-                        t_candidates.append((ylo + 0.14 - gy) / dy)
-                    t_edge = min([t for t in t_candidates if t > 0] + [1.0])
-                    bx, by = gx + t_edge * dx, gy + t_edge * dy
-                    ax.annotate(
-                        "",
-                        xy=(bx, by),
-                        xytext=(gx, gy),
-                        arrowprops=dict(
-                            arrowstyle="-|>",
-                            color=col if is_tm else "#64748b",
-                            lw=1.45 if is_tm else 0.95,
-                            ls="--" if is_tm else ":",
-                            alpha=0.90 if is_tm else 0.70,
-                        ),
-                        zorder=6 if is_tm else 4,
-                    )
+            ex, ey = res_tm["points"][name]["est_x"], res_tm["points"][name]["est_y"]
+            in_bounds = (xlo + 0.08 <= ex <= xhi - 0.08) and (ylo + 0.08 <= ey <= yhi - 0.08)
+            if in_bounds:
+                ax.scatter([ex], [ey], marker="o", s=52, color=col, edgecolor=C_NAVY, linewidth=0.75, zorder=6)
+                ax.annotate(
+                    "",
+                    xy=(ex, ey),
+                    xytext=(gx, gy),
+                    arrowprops=dict(arrowstyle="->", color=col, lw=1.35, alpha=0.86),
+                    zorder=5,
+                )
+            else:
+                n_offmap_tm += 1
+                dx, dy = ex - gx, ey - gy
+                t_candidates = []
+                if dx > 1e-9:
+                    t_candidates.append((xhi - 0.14 - gx) / dx)
+                elif dx < -1e-9:
+                    t_candidates.append((xlo + 0.14 - gx) / dx)
+                if dy > 1e-9:
+                    t_candidates.append((yhi - 0.14 - gy) / dy)
+                elif dy < -1e-9:
+                    t_candidates.append((ylo + 0.14 - gy) / dy)
+                t_edge = min([t for t in t_candidates if t > 0] + [1.0])
+                bx, by = gx + t_edge * dx, gy + t_edge * dy
+                ax.annotate(
+                    "",
+                    xy=(bx, by),
+                    xytext=(gx, gy),
+                    arrowprops=dict(
+                        arrowstyle="-|>",
+                        color=col,
+                        lw=1.45,
+                        ls="--",
+                        alpha=0.90,
+                    ),
+                    zorder=6,
+                )
 
             dx_u, dy_u = (0.11, 0.14) if name == "U05" else (0.06, 0.07)
             ax.text(
@@ -115,11 +99,10 @@ def plot_2d_summary_vector_maps(
             )
 
         offmap_line = ""
-        if n_offmap_tm > 0 or n_offmap_rw > 0:
-            offmap_line = f"\nPanah putus: {n_offmap_tm}/9 (TM20) dan {n_offmap_rw}/9 (Rata-Rata Mentah) di luar peta"
+        if n_offmap_tm > 0:
+            offmap_line = f"\nPanah putus: {n_offmap_tm}/9 estimasi di luar batas peta"
         badge = (
-            f"TM20: MAE {fmt_id(res_tm['mae_m'], 3)} m | RMSE {fmt_id(res_tm['rmse_m'], 3)} m | Clamping {res_tm['clamp_count']}/27\n"
-            f"Rata-Rata Mentah: MAE {fmt_id(res_rw['mae_m'], 3)} m | RMSE {fmt_id(res_rw['rmse_m'], 3)} m | Clamping {res_rw['clamp_count']}/27"
+            f"MAE {fmt_id(res_tm['mae_m'], 3)} m | RMSE {fmt_id(res_tm['rmse_m'], 3)} m | Clamping {res_tm['clamp_count']}/27"
             f"{offmap_line}"
         )
         ax.text(
@@ -129,23 +112,22 @@ def plot_2d_summary_vector_maps(
             transform=ax.transAxes,
             ha="right",
             va="bottom",
-            fontsize=5.85,
-            linespacing=1.32,
+            fontsize=6.5,
+            linespacing=1.35,
             fontweight="bold",
             color=C_NAVY,
-            bbox=dict(boxstyle="round,pad=0.34", facecolor="#f8fafc", edgecolor=col, linewidth=1.1, alpha=0.96),
+            bbox=dict(boxstyle="round,pad=0.36", facecolor="#f8fafc", edgecolor=col, linewidth=1.1, alpha=0.96),
             zorder=9,
         )
-        ax.set_title(mtitle, fontsize=10.0, pad=8)
+        ax.set_title(mtitle, fontsize=10.2, pad=8)
 
     handles = [
         Line2D([0], [0], marker="*", color="w", markerfacecolor="#f59e0b", markeredgecolor=C_NAVY, ms=10, label="Koordinat Aktual (U01–U09)"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_SLATE, markeredgecolor=C_NAVY, ms=7, label="Estimasi TM20"),
-        Line2D([0], [0], marker="D", color="w", markerfacecolor="white", markeredgecolor=C_NAVY, ms=5.5, label="Estimasi Rata-Rata Mentah"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_SLATE, markeredgecolor=C_NAVY, ms=7, label="Estimasi Posisi"),
         Line2D([0], [0], color=C_SLATE, lw=1.5, ls="--", label="Batas Segitiga Antena"),
     ]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.938), ncol=4, frameon=True, facecolor="white")
-    fig.suptitle("Peta Vektor Galat Lokalisasi 2D: 6 Variasi Model Propagasi dan Agregasi", fontsize=12.0, fontweight="bold", y=0.988)
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.938), ncol=3, frameon=True, facecolor="white")
+    fig.suptitle("Peta Vektor Galat Lokalisasi 2D pada 3 Model Propagasi", fontsize=12.0, fontweight="bold", y=0.988)
     fig.tight_layout(rect=[0, 0, 1, 0.885])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
@@ -158,8 +140,8 @@ def plot_2d_error_per_point(
     featured_key: str,
     featured_label: str,
 ) -> None:
-    """Standalone per-point 6-variation Euclidean error chart (U01-U09, TM20 vs RAW_MEAN)."""
-    fig, ax1 = plt.subplots(figsize=(13.2, 5.2))
+    """Standalone per-point 3-model Euclidean error chart (U01-U09, TM20 inference)."""
+    fig, ax1 = plt.subplots(figsize=(12.6, 5.2))
     names = [g[0] for g in U_GRID]
     x = np.arange(len(names))
 
@@ -168,60 +150,55 @@ def plot_2d_error_per_point(
         ("ALL_RAW", "Kalibrasi Penuh", C_ALL),
         ("FRIIS_METAL_2WAY", r"Friis 2-Arah Tag Logam ($1/d^4$)", C_FRIIS),
     ]
-    pair_step = 0.255
-    w_half = 0.115
+    step = 0.27
+    w_bar = 0.245
     y_cap = 3.2
     for idx, (mkey, mlbl, col) in enumerate(models):
         errs_tm = [eval_settled[(mkey, "TM20")]["points"][n]["err_m"] for n in names]
-        errs_rw = [eval_settled[(mkey, "RAW_MEAN")]["points"][n]["err_m"] for n in names]
-        center_off = (idx - (len(models) - 1) / 2.0) * pair_step
-        x_tm = x + center_off - w_half / 2.0
-        x_rw = x + center_off + w_half / 2.0
+        x_pos = x + (idx - (len(models) - 1) / 2.0) * step
 
         ax1.bar(
-            x_tm,
+            x_pos,
             [min(e, y_cap) for e in errs_tm],
-            width=w_half,
+            width=w_bar,
             color=col,
             alpha=0.90,
             edgecolor=C_NAVY,
-            linewidth=0.45,
+            linewidth=0.55,
             label=mlbl,
             zorder=3,
         )
-        ax1.bar(
-            x_rw,
-            [min(e, y_cap) for e in errs_rw],
-            width=w_half,
-            color=col,
-            alpha=0.38,
-            hatch="///",
-            edgecolor=C_NAVY,
-            linewidth=0.45,
-            zorder=3,
-        )
-        for bx_t, bx_r, et, er in zip(x_tm, x_rw, errs_tm, errs_rw):
+        for bx, et in zip(x_pos, errs_tm):
             if et > y_cap:
-                ax1.text(bx_t, y_cap + 0.08, fmt_id(et, 1), ha="center", va="bottom", fontsize=6.2, fontweight="bold", color=col, rotation=90)
-            if er > y_cap:
-                ax1.text(bx_r, y_cap + 0.08, fmt_id(er, 1), ha="center", va="bottom", fontsize=6.2, color=col, rotation=90)
+                ax1.text(bx, y_cap + 0.08, fmt_id(et, 1), ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=col, rotation=90, zorder=6)
+            else:
+                ax1.text(
+                    bx,
+                    et + 0.05,
+                    fmt_id(et, 2),
+                    ha="center",
+                    va="bottom",
+                    fontsize=6.6,
+                    fontweight="bold",
+                    color=C_NAVY,
+                    bbox=dict(boxstyle="round,pad=0.06", facecolor="white", edgecolor="none", alpha=0.88),
+                    zorder=6,
+                )
 
-    ax1.axhline(1.0, color="#0f172a", lw=1.1, ls="--", zorder=4)
+    ax1.axhline(1.0, color="#0f172a", lw=1.15, ls="--", zorder=2)
     legend_handles = [
         mpatches.Patch(facecolor=col, edgecolor=C_NAVY, alpha=0.90, label=mlbl)
         for _mk, mlbl, col in models
     ] + [
-        mpatches.Patch(facecolor=C_SLATE, edgecolor=C_NAVY, alpha=0.90, label="Solid: TM20 (α = 0,20)"),
-        mpatches.Patch(facecolor=C_SLATE, edgecolor=C_NAVY, alpha=0.38, hatch="///", label="Arsir: Rata-Rata Mentah"),
-        Line2D([0], [0], color="#0f172a", lw=1.1, ls="--", label="Target 1,00 m"),
+        Line2D([0], [0], color="#0f172a", lw=1.15, ls="--", label="Target 1,00 m"),
     ]
     ax1.set_xticks(x)
     ax1.set_xticklabels(names, fontweight="bold")
-    ax1.set_ylim(0.0, 4.75)
+    ax1.set_ylim(0.0, 4.55)
     ax1.yaxis.set_major_formatter(id_comma_formatter(1))
     ax1.set_ylabel(r"Galat Euclidean 2D, $e_k$ (m) [dipotong di 3,2 m]")
-    ax1.set_title("Galat Euclidean per Titik Uji (6 Variasi: TM20 vs. Rata-Rata Mentah)", fontsize=11.4, fontweight="bold", pad=10)
-    ax1.legend(handles=legend_handles, loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=7.8, ncol=3)
+    ax1.set_title("Galat Euclidean per Titik Uji pada 3 Model Propagasi", fontsize=11.4, fontweight="bold", pad=10)
+    ax1.legend(handles=legend_handles, loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=8.2, ncol=2)
 
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -270,7 +247,7 @@ def plot_2d_zone_comparison(
     ax2.yaxis.set_major_locator(MultipleLocator(0.5))
     ax2.yaxis.set_major_formatter(id_comma_formatter(1))
     ax2.set_ylabel("Rata-Rata Galat Zona, MAE (m)")
-    ax2.set_title("Rata-Rata Galat per Zona Segitiga (TM20)", fontsize=11.4, fontweight="bold", pad=10)
+    ax2.set_title("Rata-Rata Galat per Zona Segitiga", fontsize=11.4, fontweight="bold", pad=10)
     ax2.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.0, ncol=1)
 
     fig.tight_layout()
@@ -279,44 +256,33 @@ def plot_2d_zone_comparison(
     plt.close(fig)
 
 
-def plot_2d_terkini_6_variations(
+def plot_2d_terkini_3_models(
     out_path: Path,
     sw_rows_by_key: dict[tuple[str, str, float], dict],
     featured_key: str,
 ) -> None:
-    """Standalone 6-variation TERKINI (%) comparison on 2.5 s sliding windows."""
-    fig, ax_terk = plt.subplots(figsize=(8.8, 4.9))
+    """Standalone 3-model TERKINI (%) comparison on 2.5 s sliding windows (TM20 inference)."""
+    fig, ax_terk = plt.subplots(figsize=(8.6, 4.9))
     model_order = [
         ("ALL_RAW", "Kalibrasi Penuh\n(Seluruh Titik)", C_ALL),
         (featured_key, "Kalibrasi Terbaik\n(4 Titik)", C_BEST),
-        ("FRIIS_METAL_2WAY", "Friis Backscatter 2-Arah\n(Tag Logam, 1/d^4)", C_FRIIS),
+        ("FRIIS_METAL_2WAY", "Friis Backscatter 2-Arah\n" + r"(Tag Logam, $1/d^4$)", C_FRIIS),
     ]
     x3 = np.arange(len(model_order))
-    w3 = 0.30
+    w3 = 0.46
     for idx, (mkey, _mlbl, col) in enumerate(model_order):
         sw_tm = sw_rows_by_key[(mkey, "TM20", 2.5)]
-        sw_rw = sw_rows_by_key[(mkey, "RAW_MEAN", 2.5)]
-        bx_tm = x3[idx] - w3 / 2.0 - 0.02
-        bx_rw = x3[idx] + w3 / 2.0 + 0.02
+        t_tm = sw_tm["terkini_pct"]
+        ax_terk.bar([x3[idx]], [t_tm], width=w3, color=col, alpha=0.90, edgecolor=C_NAVY, linewidth=0.6, zorder=3)
+        ax_terk.text(x3[idx], t_tm + 1.4, f"{fmt_id(t_tm, 2)}%", ha="center", va="bottom", fontsize=9.0, fontweight="bold", color=C_NAVY)
 
-        t_tm, t_rw = sw_tm["terkini_pct"], sw_rw["terkini_pct"]
-        ax_terk.bar([bx_tm], [t_tm], width=w3, color=col, alpha=0.90, edgecolor=C_NAVY, linewidth=0.55, zorder=3)
-        ax_terk.bar([bx_rw], [t_rw], width=w3, color=col, alpha=0.38, hatch="///", edgecolor=C_NAVY, linewidth=0.55, zorder=3)
-        ax_terk.text(bx_tm, t_tm + 1.2, f"{fmt_id(t_tm, 2)}%", ha="center", va="bottom", fontsize=8.0, fontweight="bold", color=C_NAVY)
-        ax_terk.text(bx_rw, t_rw + 1.2, f"{fmt_id(t_rw, 2)}%", ha="center", va="bottom", fontsize=8.0, color=C_SLATE)
-
-    inf_handles = [
-        mpatches.Patch(facecolor=C_SLATE, edgecolor=C_NAVY, alpha=0.90, label="Inferensi TM20 (α = 0,20)"),
-        mpatches.Patch(facecolor=C_SLATE, edgecolor=C_NAVY, alpha=0.38, hatch="///", label="Inferensi Rata-Rata Mentah (tanpa filter)"),
-    ]
     ax_terk.set_xticks(x3)
     ax_terk.set_xticklabels([m[1] for m in model_order], fontsize=8.8, fontweight="bold")
-    ax_terk.set_ylim(0.0, 78.0)
+    ax_terk.set_ylim(0.0, 74.0)
     ax_terk.yaxis.set_major_locator(MultipleLocator(15.0))
     ax_terk.yaxis.set_major_formatter(id_comma_formatter(0))
     ax_terk.set_ylabel("Ketersediaan Status TERKINI (%)")
-    ax_terk.set_title("Status TERKINI 6 Variasi (Window 2,5 s)", fontsize=11.4, fontweight="bold", pad=10)
-    ax_terk.legend(handles=inf_handles, loc="upper right", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.2)
+    ax_terk.set_title("Status TERKINI 3 Model Propagasi (Window 2,5 s)", fontsize=11.4, fontweight="bold", pad=10)
 
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -329,35 +295,58 @@ def plot_2d_precision_per_point_best(
     sw_rows_by_key: dict[tuple[str, str, float], dict],
     featured_key: str,
 ) -> None:
-    """Standalone per-point 2.5 s repeatability s_xy chart for Kalibrasi Terbaik (TM20 vs RAW_MEAN)."""
+    """Standalone per-point 2.5 s repeatability s_xy chart for Kalibrasi Terbaik (TM20 inference)."""
     fig, ax1 = plt.subplots(figsize=(9.2, 4.9))
     names = [g[0] for g in U_GRID]
     x = np.arange(len(names))
 
     tm = sw_rows_by_key[(featured_key, "TM20", 2.5)]
-    rw = sw_rows_by_key[(featured_key, "RAW_MEAN", 2.5)]
-
     sxy_tm = [tm["points"][n]["sxy_m"] for n in names]
-    sxy_rw = [rw["points"][n]["sxy_m"] for n in names]
 
-    w = 0.34
-    b1 = ax1.bar(x - w / 2 - 0.015, sxy_tm, width=w, color=C_BEST, edgecolor=C_NAVY, linewidth=0.5, label=f"TM20 (α = 0,20; rata-rata {fmt_id(tm['mean_sxy_m'],3)} m)", zorder=3)
-    b2 = ax1.bar(x + w / 2 + 0.015, sxy_rw, width=w, color="#94a3b8", edgecolor=C_NAVY, linewidth=0.5, label=f"Rata-Rata Mentah (tanpa filter; rata-rata {fmt_id(rw['mean_sxy_m'],3)} m)", zorder=3)
-    for bar, v in zip(b1, sxy_tm):
+    w = 0.56
+    bars = ax1.bar(
+        x,
+        sxy_tm,
+        width=w,
+        color=C_BEST,
+        alpha=0.90,
+        edgecolor=C_NAVY,
+        linewidth=0.55,
+        label="Presisi per Titik",
+        zorder=3,
+    )
+    mean_sxy = tm["mean_sxy_m"]
+    ax1.axhline(
+        mean_sxy,
+        color=C_NAVY,
+        lw=1.3,
+        ls="--",
+        label=f"Rata-Rata 9 Titik ($s_{{xy}}$ = {fmt_id(mean_sxy, 3)} m)",
+        zorder=2,
+    )
+    for bar, v in zip(bars, sxy_tm):
         if not math.isnan(v):
-            ax1.text(bar.get_x() + bar.get_width() / 2 - 0.02, v + 0.009, fmt_id(v, 2), ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=C_BEST)
-    for bar, v in zip(b2, sxy_rw):
-        if not math.isnan(v):
-            ax1.text(bar.get_x() + bar.get_width() / 2 + 0.02, v + 0.009, fmt_id(v, 2), ha="center", va="bottom", fontsize=7.4, color=C_SLATE)
+            ax1.text(
+                bar.get_x() + bar.get_width() / 2.0,
+                v + 0.011,
+                fmt_id(v, 2),
+                ha="center",
+                va="bottom",
+                fontsize=8.2,
+                fontweight="bold",
+                color=C_NAVY,
+                bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.95),
+                zorder=6,
+            )
 
-    ymax_s = max([v for v in sxy_tm + sxy_rw if not math.isnan(v)] + [0.4]) * 1.24
+    ymax_s = max([v for v in sxy_tm if not math.isnan(v)] + [0.4]) * 1.24
     ax1.set_ylim(0.0, ymax_s)
     ax1.set_xticks(x)
     ax1.set_xticklabels(names, fontsize=9.2, fontweight="bold")
     ax1.yaxis.set_major_formatter(id_comma_formatter(2))
     ax1.set_ylabel(r"Simpangan Baku Presisi 2D, $s_{xy}$ (m)")
     ax1.set_title("Presisi Pengulangan per Titik Uji (Kalibrasi Terbaik)", fontsize=11.4, fontweight="bold", pad=10)
-    ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.2)
+    ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.4)
 
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -412,7 +401,7 @@ def plot_2d_status_distribution_best(
     ax2.yaxis.set_major_locator(MultipleLocator(20.0))
     ax2.yaxis.set_major_formatter(id_comma_formatter(0))
     ax2.set_ylabel("Proporsi Window Pengamatan (%)")
-    ax2.set_title("Distribusi Status Lokalisasi per Titik (Kalibrasi Terbaik + TM20)", fontsize=11.4, fontweight="bold", pad=10)
+    ax2.set_title("Distribusi Status Lokalisasi per Titik (Kalibrasi Terbaik)", fontsize=11.4, fontweight="bold", pad=10)
     ax2.legend(loc="upper center", frameon=True, facecolor="white", framealpha=0.95, fontsize=7.6, ncol=3)
 
     fig.tight_layout()

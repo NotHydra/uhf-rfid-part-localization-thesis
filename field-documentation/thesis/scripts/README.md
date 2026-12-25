@@ -23,7 +23,7 @@ Skrip utama [`generate_thesis_package.py`](generate_thesis_package.py) berperan 
 | Konfigurasi gaya Matplotlib & peta dasar zona aktif `3,00 m x 3,00 m` | `thesis_package/charts/common.py` | `configure_mpl`, `id_comma_formatter`, `draw_active_zone_base` |
 | `6` grafik *timeline* kronologis RSSI mentah (`charts/timelines/01..06`) | `thesis_package/charts/timelines.py` | `plot_calibration_timeline`, `plot_grid2d_timeline` |
 | `7` grafik kurva 3D-LDPL, sebaran `2.065` kombinasi, kalibrasi penuh/terbaik, & perbandingan 3 model dengan Friis dua arah $1/d^4$ (`charts/ldpl-1d/01..07`) | `thesis_package/charts/ldpl_1d.py` | `plot_1d_ldpl_single_antenna`, `plot_combination_landscape`, `plot_1d_full_calibration_curves`, `plot_1d_best_calibration_curves`, `plot_1d_three_model_comparison` |
-| `6` grafik ringkasan evaluasi 2D (`charts/grid-2d-summary/01..06`) | `thesis_package/charts/grid_2d.py` | `plot_2d_summary_vector_maps`, `plot_2d_error_per_point`, `plot_2d_zone_comparison`, `plot_2d_terkini_6_variations`, `plot_2d_precision_per_point_best`, `plot_2d_status_distribution_best` |
+| `6` grafik ringkasan evaluasi 2D (`charts/grid-2d-summary/01..06`) | `thesis_package/charts/grid_2d.py` | `plot_2d_summary_vector_maps`, `plot_2d_error_per_point`, `plot_2d_zone_comparison`, `plot_2d_terkini_3_models`, `plot_2d_precision_per_point_best`, `plot_2d_status_distribution_best` |
 | Orkestrator pembangkit seluruh `19` grafik PNG | `thesis_package/charts/__init__.py` | `generate_all_charts` |
 | Verifikasi 5 CSV tersimpan & audit angka/higiene laporan Markdown | `thesis_package/audit.py` | `verify_persisted_csvs`, `audit_markdown_reports` |
 | Cetak ringkasan hasil 1D/2D ke konsol | `thesis_package/reporting.py` | `print_summary` |

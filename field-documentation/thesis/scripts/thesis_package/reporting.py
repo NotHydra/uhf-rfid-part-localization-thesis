@@ -17,14 +17,14 @@ def print_summary(ctx: dict) -> None:
             )
 
     print(f"\n=== FEATURED 1D-OPTIMAL MODEL (df >= 2): {ctx['featured_key']} ({ctx['featured_label']}) ===")
-    print("\n=== 2D LLS_2D SETTLED EVALUATION (U01-U09, TM20 & RAW_MEAN INFERENCE) ===")
+    print("\n=== 2D LLS_2D SETTLED EVALUATION (U01-U09, TM20 INFERENCE) ===")
     for r in ctx["csv04_rows"]:
         print(
             f"  {r['model_key']:<22} {r['inference_agg']:<8} MAE={r['mae_m']} RMSE={r['rmse_m']} Max={r['max_err_m']} "
             f"<1m={r['submeter_count']}/9 Clamp={r['clamp_count_of_27']}/27 "
             f"Zone(I/B/O)={r['mae_inside_m']}/{r['mae_boundary_m']}/{r['mae_outside_m']}"
         )
-    print("\n=== 2D LLS_2D SLIDING WINDOW (2.5 s, TM20 vs RAW_MEAN) ===")
+    print("\n=== 2D LLS_2D SLIDING WINDOW (2.5 s, TM20 INFERENCE) ===")
     for r in ctx["csv05_rows"]:
         if r["window_sec"] == "2.5":
             print(

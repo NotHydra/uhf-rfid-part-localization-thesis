@@ -28,7 +28,7 @@ EXPECTED_CHART_RELPATHS = sorted(
         "grid-2d-summary/01_grid_2d_peta_vektor_ringkasan.png",
         "grid-2d-summary/02_grid_2d_galat_per_titik.png",
         "grid-2d-summary/03_grid_2d_galat_per_zona.png",
-        "grid-2d-summary/04_grid_2d_status_terkini_6_variasi.png",
+        "grid-2d-summary/04_grid_2d_status_terkini_3_model.png",
         "grid-2d-summary/05_grid_2d_presisi_per_titik_best_raw.png",
         "grid-2d-summary/06_grid_2d_distribusi_status_best_raw.png",
     ]

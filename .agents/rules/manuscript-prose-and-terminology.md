@@ -56,7 +56,7 @@ globs: "thesis/manuscript/**/*.md"
    - Coordinate records *mencantumkan* the configuration version identity that produced them, with the record as the grammatical subject and an active verb.
 
 7. **Numeral Formatting for Counts (Results Chapters)**:
-   - Write cardinal counts of measured, evaluated, or computed items with digits: sample counts, readings, *windows*, sub-*windows*, estimates, test points, valid points, evaluated variations, combinations, *clamping* events, test scenarios, and functional requirements. Representative forms are "6 variasi", "9 titik uji", "11 *settled window*", "7 dari 27 estimasi", and "3 *window* sah".
+   - Write cardinal counts of measured, evaluated, or computed items with digits: sample counts, readings, *windows*, sub-*windows*, estimates, test points, valid points, evaluated models, combinations, *clamping* events, test scenarios, and functional requirements. Representative forms are "3 model", "9 titik uji", "11 *settled window*", "8 dari 27 estimasi", and "3 *window* sah".
    - Keep number words for ordinals and collective numerals ("pertama", "kedua", "ketiga", "keempat", "keenam", "kesembilan", "kesebelas"), for the indefinite article "satu" ("satu *tag* sasaran", "satu nilai agregat"), for fixed technical phrases ("satu arah", "dua arah", "satu dimensi", "dua dimensi", "tiga dimensi", "dua parameter", "satu per sepuluh", "satu pun", "salah satu", "satu-satunya"), and for unit-bearing measures written as words ("satu meter").
    - A count that would open a sentence is rewritten so the numeral appears inward, using constructions such as "Sebanyak 3 unit antena ..." or "Terdapat 6 titik yang ...".
    - Captions, table cells, and index rows in `DAFTAR_GAMBAR.md` and `DAFTAR_TABEL.md` use the same numeral forms as the prose they accompany.
@@ -106,4 +106,4 @@ globs: "thesis/manuscript/**/*.md"
    - Present the Log-Distance Path Loss (LDPL) and Linear Least Squares (LLS) trilateration method objectively alongside its physical limitations:
      - Sensitivity of UHF RSSI to metallic *multipath fading* and *non-line-of-sight* (NLOS) obstruction by heavy steel engine blocks, forklifts, or overhead crane hooks.
      - Geometric dilution of precision (GDOP) and spatial decoupling caused by the right-angled isosceles tripod antenna triangle ($L = 3{,}00\text{ m}$, $z_{\text{ant}} = 1{,}45\text{ m}$, $30^\circ$ downtilt) in the northwestern quadrant, especially for test points outside the triangle *convex hull* (`U06`, `U08`, `U09`).
-     - Mandatory empirical comparison against the unfiltered raw-RSSI LLS baseline in Chapter 3 to quantify the actual contribution of *Truncated Mean Filtering*.
+     - Comparative empirical evaluation across full-point calibration, selective calibration, and the hardware-grounded Friis two-way backscatter free-space model under uniform *Truncated Mean Filtering* (`TM20`) inference.

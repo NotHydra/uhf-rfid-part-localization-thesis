@@ -34,12 +34,12 @@
 | **Gambar 4.12.** | *Timeline* RSSI Mentah Evaluasi *Grid* Antena 1 | 75 |
 | **Gambar 4.13.** | *Timeline* RSSI Mentah Evaluasi *Grid* Antena 2 | 76 |
 | **Gambar 4.14.** | *Timeline* RSSI Mentah Evaluasi *Grid* Antena 3 | 76 |
-| **Gambar 4.15.** | Peta Vektor Galat Lokalisasi 2D pada 6 Variasi Model dan Agregasi | 78 |
-| **Gambar 4.16.** | Galat Euclidean per Titik Uji pada 6 Variasi | 78 |
-| **Gambar 4.17.** | Rata-Rata Galat per Zona Geometri Segitiga Antena pada Agregasi *Truncated Mean* | 79 |
+| **Gambar 4.15.** | Peta Vektor Galat Lokalisasi 2D pada 3 Model Propagasi | 78 |
+| **Gambar 4.16.** | Galat Euclidean per Titik Uji pada 3 Model Propagasi | 78 |
+| **Gambar 4.17.** | Rata-Rata Galat per Zona Geometri Segitiga Antena | 79 |
 | **Gambar 4.18.** | Presisi Keterulangan per Titik Uji pada Kalibrasi Terbaik | 81 |
 | **Gambar 4.19.** | Antarmuka Pemantauan dengan Kartu Status dan Penanda Posisi Ditahan | 82 |
-| **Gambar 4.20.** | Proporsi Status `TERKINI` pada 6 Variasi Model dan Agregasi | 83 |
+| **Gambar 4.20.** | Proporsi Status `TERKINI` pada 3 Model Propagasi | 83 |
 | **Gambar 4.21.** | Distribusi Status Lokalisasi per Titik Uji pada Konfigurasi Kalibrasi Terbaik | 84 |
 | **Gambar 4.22.** | Halaman Konfigurasi Model Spasial Aktif Versi 2 | 87 |
 | **Gambar 4.23.** | Tampilan Antarmuka Pemantauan *Tag* Uji pada Titik `U01` | 89 |

@@ -8,7 +8,7 @@ to the modular `thesis_package` library:
   - `thesis_package.ldpl`: 3D-LDPL OLS calibration (`RAW`), clamping inversion, & Friis 2-way backscatter
   - `thesis_package.combination_search`: 2,065-subset exhaustive 1D search (`n > 0`, `df >= 2`)
   - `thesis_package.trilateration`: closed-form 2D LLS trilateration & chi-square residual
-  - `thesis_package.evaluation_1d` & `evaluation_2d`: 1D radial & 2D U01-U09 evaluation (3 models x 2 runtime aggs)
+  - `thesis_package.evaluation_1d` & `evaluation_2d`: 1D radial & 2D U01-U09 evaluation (3 models, TM20 inference)
   - `thesis_package.pipeline`: `compute_all` & CSV persistence
   - `thesis_package.charts`: 19 publication-grade PNG generators (`timelines`, `ldpl_1d`, `grid_2d`)
   - `thesis_package.audit`: CSV verification & Markdown report parity/hygiene checks
@@ -92,7 +92,7 @@ from thesis_package import (
     plot_2d_precision_per_point_best,
     plot_2d_status_distribution_best,
     plot_2d_summary_vector_maps,
-    plot_2d_terkini_6_variations,
+    plot_2d_terkini_3_models,
     plot_2d_zone_comparison,
     plot_calibration_timeline,
     plot_combination_landscape,

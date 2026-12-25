@@ -45,11 +45,11 @@ def evaluate_2d_settled(
     u_raw_stats: dict[str, dict],
     model_registry: ModelRegistry,
 ) -> tuple[dict[tuple[str, str], dict], list[dict]]:
-    """Evaluate all 6 settled LLS_2D variations (3 models x TM20/RAW_MEAN) and build CSV 04 rows."""
+    """Evaluate all 3 settled LLS_2D propagation models (TM20 inference) and build CSV 04 rows."""
     eval_settled: dict[tuple[str, str], dict] = {}
     csv04_rows: list[dict] = []
     for mkey, mlabel, params in model_registry:
-        for inf_agg in ("TM20", "RAW_MEAN"):
+        for inf_agg in ("TM20",):
             pts_out: dict[str, dict] = {}
             zone_errs: dict[str, list[float]] = {"inside": [], "boundary": [], "outside": []}
             all_errs: list[float] = []
@@ -140,7 +140,7 @@ def evaluate_2d_sliding_window(
     csv05_rows: list[dict] = []
     for mkey in sw_keys:
         params = params_map[mkey]
-        for inf_agg in ("TM20", "RAW_MEAN"):
+        for inf_agg in ("TM20",):
             for win_s in (2.5, 3.0):
                 pts_sw: dict[str, dict] = {}
                 tot_w = tot_ok = tot_ins = tot_ano = tot_oob = 0
