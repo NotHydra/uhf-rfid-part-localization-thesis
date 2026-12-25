@@ -1123,7 +1123,26 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
         return tr
 
     tbl.append(make_row(hdr_tpl, headers, is_hdr=True, keep_next=True))
-    keep_all = len(rows) <= 5
+    hpad_int = int(hpad)
+    est_row_lines = [
+        max(
+            (
+                max(
+                    1,
+                    int(
+                        (len(_visible_table_text(cell)) + max(1, (cw - 2 * hpad_int) // max(1, char_dxa)) - 1)
+                        // max(1, (cw - 2 * hpad_int) // max(1, char_dxa))
+                    ),
+                )
+                for cell, cw in zip(row, col_widths)
+            ),
+            default=1,
+        )
+        for row in rows
+    ]
+    est_total_lines = sum(est_row_lines)
+    keep_all = len(rows) <= 5 and est_total_lines <= 10
+    keep_first_pair = len(rows) > 1 and (est_row_lines[0] + est_row_lines[1] <= 5)
     for ri, row in enumerate(rows):
         tbl.append(
             make_row(
@@ -1131,7 +1150,7 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
                 row,
                 is_hdr=False,
                 is_last=(ri == len(rows) - 1),
-                keep_next=((ri < len(rows) - 1) if keep_all else (ri == 0 and len(rows) > 1)),
+                keep_next=((ri < len(rows) - 1) if keep_all else (ri == 0 and keep_first_pair)),
             )
         )
     return tbl
@@ -2369,25 +2388,33 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                     wc.set(f"{W}val", "1")
                     next_bt = blocks[bi + 1][0] if bi + 1 < len(blocks) else None
                     if (chap_num is None and next_bt == "code") or (
-                        val.strip().endswith(":") and next_bt in ("display_eq", "code")
+                        val.strip().endswith(":") and next_bt == "code"
+                    ) or (
+                        val.strip().endswith(":") and next_bt == "display_eq" and len(val) <= 180
                     ):
                         if pPr.find(f"{W}keepNext") is None:
                             ET.SubElement(pPr, f"{W}keepNext")
                     elif next_bt == "image":
-                        # Keep dedicated figure-discussion paragraphs paired on the same page as their figure.
-                        # Cap at <= 950 chars (or right after a table/fig_cap) so long 14+ line prose paragraphs
-                        # do not get pulled whole off a sparse preceding page in LibreOffice Writer.
+                        # Only pair a paragraph with its following image inside dedicated sequential
+                        # single-figure galleries (preceded by a figure caption, tall figure >= 4.4 in,
+                        # short dedicated paragraph <= 680 chars that does not discuss the preceding
+                        # figure or any table) so general academic prose flows naturally without voids.
                         nxt_img_path = (ms_dir / blocks[bi + 1][1][1]).resolve()
                         prev_bt = blocks[bi - 1][0] if bi > 0 else None
-                        if nxt_img_path.is_file():
+                        prev_fig_num = blocks[bi - 1][1][0].rstrip(".") if prev_bt == "fig_cap" else None
+                        refs_prev = bool(
+                            (prev_fig_num and prev_fig_num in val)
+                            or re.search(r"\bTabel\s+\d+\.\d+", val)
+                        )
+                        if prev_bt == "fig_cap" and not refs_prev and len(val) <= 780 and nxt_img_path.is_file():
                             _, nxt_cy = _calc_image_emu(nxt_img_path)
                             img_h_in = nxt_cy / 914400.0
                             est_lines = max(1, int((len(val) + 83) // 84))
                             est_para_in = est_lines * 0.25
-                            if (len(val) <= 950 or prev_bt in ("table", "fig_cap")) and (est_para_in + img_h_in <= 8.95):
+                            if img_h_in >= 4.40 and (est_para_in + img_h_in <= 8.95):
                                 if pPr.find(f"{W}keepNext") is None:
                                     ET.SubElement(pPr, f"{W}keepNext")
-                                if len(val) <= 950 and pPr.find(f"{W}keepLines") is None:
+                                if pPr.find(f"{W}keepLines") is None:
                                     ET.SubElement(pPr, f"{W}keepLines")
                 m_url = re.search(r"(https?://[^\s<>]+?)([.,;:)]*)$", val.strip())
                 if m_url:
