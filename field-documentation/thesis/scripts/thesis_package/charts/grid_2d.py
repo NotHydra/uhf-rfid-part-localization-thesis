@@ -134,14 +134,40 @@ def plot_2d_summary_vector_maps(
     plt.close(fig)
 
 
+def _add_broken_yaxis_marks(
+    ax_top: plt.Axes,
+    ax_bot: plt.Axes,
+    height_ratios: tuple[float, float],
+) -> None:
+    """Style a clean two-panel broken Y-axis with matched-angle diagonal slash marks on the left spine."""
+    ax_top.spines["bottom"].set_visible(False)
+    ax_bot.spines["top"].set_visible(False)
+    ax_top.tick_params(axis="x", which="both", bottom=False, top=False, labelbottom=False)
+
+    h_top, h_bot = height_ratios
+    dx = 0.0085
+    dy_bot = 0.028
+    dy_top = dy_bot * (h_bot / h_top)
+    mark_kw = dict(color=C_NAVY, lw=1.25, clip_on=False, zorder=10)
+    ax_top.plot((-dx, +dx), (-dy_top, +dy_top), transform=ax_top.transAxes, **mark_kw)
+    ax_bot.plot((-dx, +dx), (1.0 - dy_bot, 1.0 + dy_bot), transform=ax_bot.transAxes, **mark_kw)
+
+
 def plot_2d_error_per_point(
     out_path: Path,
     eval_settled: dict[tuple[str, str], dict],
     featured_key: str,
     featured_label: str,
 ) -> None:
-    """Standalone per-point 3-model Euclidean error chart (U01-U09, TM20 inference)."""
-    fig, ax1 = plt.subplots(figsize=(12.6, 5.2))
+    """Standalone per-point 3-model Euclidean error chart (U01-U09) with true two-panel broken Y-axis."""
+    height_ratios = (1.05, 1.85)
+    fig, (ax_top, ax_bot) = plt.subplots(
+        2,
+        1,
+        sharex=True,
+        figsize=(12.6, 5.75),
+        gridspec_kw={"height_ratios": height_ratios, "hspace": 0.08},
+    )
     names = [g[0] for g in U_GRID]
     x = np.arange(len(names))
 
@@ -152,27 +178,42 @@ def plot_2d_error_per_point(
     ]
     step = 0.27
     w_bar = 0.245
-    y_cap = 3.2
+    y_bot_hi = 3.25
+    y_top_lo, y_top_hi = 3.8, 29.0
+
     for idx, (mkey, mlbl, col) in enumerate(models):
         errs_tm = [eval_settled[(mkey, "TM20")]["points"][n]["err_m"] for n in names]
         x_pos = x + (idx - (len(models) - 1) / 2.0) * step
 
-        ax1.bar(
-            x_pos,
-            [min(e, y_cap) for e in errs_tm],
-            width=w_bar,
-            color=col,
-            alpha=0.90,
-            edgecolor=C_NAVY,
-            linewidth=0.55,
-            label=mlbl,
-            zorder=3,
-        )
+        for ax in (ax_top, ax_bot):
+            ax.bar(
+                x_pos,
+                errs_tm,
+                width=w_bar,
+                color=col,
+                alpha=0.90,
+                edgecolor=C_NAVY,
+                linewidth=0.55,
+                label=mlbl,
+                zorder=3,
+            )
+
         for bx, et in zip(x_pos, errs_tm):
-            if et > y_cap:
-                ax1.text(bx, y_cap + 0.08, fmt_id(et, 1), ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=col, rotation=90, zorder=6)
+            if et > y_bot_hi:
+                ax_top.text(
+                    bx,
+                    et + 0.55,
+                    fmt_id(et, 2),
+                    ha="center",
+                    va="bottom",
+                    fontsize=7.6,
+                    fontweight="bold",
+                    color=col,
+                    bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.92),
+                    zorder=6,
+                )
             else:
-                ax1.text(
+                ax_bot.text(
                     bx,
                     et + 0.05,
                     fmt_id(et, 2),
@@ -185,22 +226,40 @@ def plot_2d_error_per_point(
                     zorder=6,
                 )
 
-    ax1.axhline(1.0, color="#0f172a", lw=1.15, ls="--", zorder=2)
+    ax_bot.axhline(1.0, color="#0f172a", lw=1.15, ls="--", zorder=2)
     legend_handles = [
         mpatches.Patch(facecolor=col, edgecolor=C_NAVY, alpha=0.90, label=mlbl)
         for _mk, mlbl, col in models
     ] + [
         Line2D([0], [0], color="#0f172a", lw=1.15, ls="--", label="Target 1,00 m"),
     ]
-    ax1.set_xticks(x)
-    ax1.set_xticklabels(names, fontweight="bold")
-    ax1.set_ylim(0.0, 4.55)
-    ax1.yaxis.set_major_formatter(id_comma_formatter(1))
-    ax1.set_ylabel(r"Galat Euclidean 2D, $e_k$ (m) [dipotong di 3,2 m]")
-    ax1.set_title("Galat Euclidean per Titik Uji pada 3 Model Propagasi", fontsize=11.4, fontweight="bold", pad=10)
-    ax1.legend(handles=legend_handles, loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=8.2, ncol=2)
 
-    fig.tight_layout()
+    ax_top.set_ylim(y_top_lo, y_top_hi)
+    ax_top.set_yticks([5.0, 10.0, 15.0, 20.0, 25.0])
+    ax_top.yaxis.set_major_formatter(id_comma_formatter(1))
+
+    ax_bot.set_ylim(0.0, y_bot_hi)
+    ax_bot.set_yticks([0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0])
+    ax_bot.yaxis.set_major_formatter(id_comma_formatter(1))
+    ax_bot.set_xticks(x)
+    ax_bot.set_xticklabels(names, fontweight="bold")
+
+    _add_broken_yaxis_marks(ax_top, ax_bot, height_ratios)
+
+    fig.supylabel(r"Galat Euclidean 2D, $e_k$ (m)", x=0.016, y=0.47, fontsize=9.6, fontweight="bold")
+    fig.legend(
+        handles=legend_handles,
+        loc="upper center",
+        bbox_to_anchor=(0.525, 0.928),
+        ncol=4,
+        frameon=True,
+        facecolor="white",
+        framealpha=0.96,
+        fontsize=8.3,
+    )
+    fig.suptitle("Galat Euclidean per Titik Uji pada 3 Model Propagasi", fontsize=11.6, fontweight="bold", y=0.978)
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.845, bottom=0.095, hspace=0.08)
+
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
     plt.close(fig)
@@ -212,8 +271,15 @@ def plot_2d_zone_comparison(
     featured_key: str,
     featured_label: str,
 ) -> None:
-    """Standalone zone MAE comparison chart across all 3 models (capped at 3.2 m)."""
-    fig, ax2 = plt.subplots(figsize=(9.4, 5.15))
+    """Standalone zone MAE comparison chart across all 3 models with true two-panel broken Y-axis."""
+    height_ratios = (1.0, 1.85)
+    fig, (ax_top, ax_bot) = plt.subplots(
+        2,
+        1,
+        sharex=True,
+        figsize=(9.4, 5.55),
+        gridspec_kw={"height_ratios": height_ratios, "hspace": 0.08},
+    )
     zones = ["inside", "boundary", "outside"]
     zone_x = np.arange(len(zones))
     zone_lbls = ["Dalam Segitiga\n(U01, U02, U04)", "Tepi Segitiga\n(U03, U05, U07)", "Luar Segitiga\n(U06, U08, U09)"]
@@ -224,28 +290,32 @@ def plot_2d_zone_comparison(
     ]
     w2 = 0.24
     step2 = 0.265
-    y_cap = 3.2
+    y_bot_hi = 2.78
+    y_top_lo, y_top_hi = 9.0, 15.8
+
     for idx, (mkey, mlbl, col) in enumerate(models):
         res = eval_settled[(mkey, "TM20")]
         zvals = [res["zone_mae"][z] for z in zones]
         offset = (idx - (len(models) - 1) / 2.0) * step2
-        bars = ax2.bar(
-            zone_x + offset,
-            [min(v, y_cap) for v in zvals],
-            width=w2,
-            color=col,
-            alpha=0.90,
-            edgecolor=C_NAVY,
-            linewidth=0.55,
-            label=mlbl,
-            zorder=3,
-        )
-        for bar, v in zip(bars, zvals):
-            bx = bar.get_x() + bar.get_width() / 2.0
-            if v > y_cap:
-                ax2.text(
+
+        for ax in (ax_top, ax_bot):
+            ax.bar(
+                zone_x + offset,
+                zvals,
+                width=w2,
+                color=col,
+                alpha=0.90,
+                edgecolor=C_NAVY,
+                linewidth=0.55,
+                label=mlbl,
+                zorder=3,
+            )
+
+        for bx, v in zip(zone_x + offset, zvals):
+            if v > y_bot_hi:
+                ax_top.text(
                     bx,
-                    y_cap + 0.07,
+                    v + 0.18,
                     fmt_id(v, 2),
                     ha="center",
                     va="bottom",
@@ -256,9 +326,9 @@ def plot_2d_zone_comparison(
                     zorder=6,
                 )
             else:
-                ax2.text(
+                ax_bot.text(
                     bx,
-                    v + 0.06,
+                    v + 0.05,
                     fmt_id(v, 2),
                     ha="center",
                     va="bottom",
@@ -269,23 +339,42 @@ def plot_2d_zone_comparison(
                     zorder=6,
                 )
 
-    ax2.axhline(1.0, color="#0f172a", lw=1.15, ls="--", zorder=2)
+    ax_bot.axhline(1.0, color="#0f172a", lw=1.15, ls="--", zorder=2)
     legend_handles = [
         mpatches.Patch(facecolor=col, edgecolor=C_NAVY, alpha=0.90, label=mlbl)
         for _mk, mlbl, col in models
     ] + [
         Line2D([0], [0], color="#0f172a", lw=1.15, ls="--", label="Target 1,00 m"),
     ]
-    ax2.set_xticks(zone_x)
-    ax2.set_xticklabels(zone_lbls, fontsize=8.8, fontweight="bold")
-    ax2.set_ylim(0.0, 4.55)
-    ax2.yaxis.set_major_locator(MultipleLocator(0.5))
-    ax2.yaxis.set_major_formatter(id_comma_formatter(1))
-    ax2.set_ylabel("Rata-Rata Galat Zona, MAE (m) [dipotong di 3,2 m]")
-    ax2.set_title("Rata-Rata Galat per Zona Segitiga", fontsize=11.4, fontweight="bold", pad=10)
-    ax2.legend(handles=legend_handles, loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=8.2, ncol=2)
 
-    fig.tight_layout()
+    ax_top.set_ylim(y_top_lo, y_top_hi)
+    ax_top.set_yticks([10.0, 12.0, 14.0])
+    ax_top.yaxis.set_major_formatter(id_comma_formatter(1))
+
+    ax_bot.set_ylim(0.0, y_bot_hi)
+    ax_bot.set_yticks([0.0, 0.5, 1.0, 1.5, 2.0, 2.5])
+    ax_bot.yaxis.set_major_formatter(id_comma_formatter(1))
+    ax_bot.set_xticks(zone_x)
+    ax_bot.set_xticklabels(zone_lbls, fontsize=8.8, fontweight="bold")
+
+    _add_broken_yaxis_marks(ax_top, ax_bot, height_ratios)
+
+    fig.supylabel("Rata-Rata Galat Zona, MAE (m)", x=0.018, y=0.47, fontsize=9.6, fontweight="bold")
+    fig.legend(
+        handles=legend_handles,
+        loc="upper center",
+        bbox_to_anchor=(0.535, 0.926),
+        ncol=4,
+        frameon=True,
+        facecolor="white",
+        framealpha=0.96,
+        fontsize=7.9,
+        columnspacing=1.1,
+        handletextpad=0.5,
+    )
+    fig.suptitle("Rata-Rata Galat per Zona Segitiga", fontsize=11.6, fontweight="bold", y=0.978)
+    fig.subplots_adjust(left=0.095, right=0.985, top=0.840, bottom=0.115, hspace=0.08)
+
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
     plt.close(fig)
