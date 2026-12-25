@@ -3,9 +3,9 @@
 | | | |
 |---|---|---:|
 | **Tabel 2.1.** | Penelitian Terdahulu | 11 |
-| **Tabel 2.2.** | Spesifikasi Chainway URA4 | 17 |
+| **Tabel 2.2.** | Spesifikasi Chainway URA4 | 18 |
 | **Tabel 2.3.** | Spesifikasi Chainway Ant-RC05 | 19 |
-| **Tabel 2.4.** | Spesifikasi Electron EL-UHF-MT05 | 21 |
+| **Tabel 2.4.** | Spesifikasi Electron EL-UHF-MT05 | 22 |
 | **Tabel 3.1.** | *Functional Requirements* | 45 |
 | **Tabel 3.2.** | *Non-Functional Requirements* | 46 |
 | **Tabel 3.3.** | Rancangan Skenario Pengujian *Black Box* `BB-01`–`BB-23` terhadap Kebutuhan Fungsional Inti | 49 |

@@ -116,7 +116,7 @@ Never load dozens of rendered PDF page PNGs directly into the main conversation 
 3. **Tables & Figures**:
    - Every portrait table aligns exactly with left/right body margins (`7860 dxa`), every landscape table (`>= 10` cols) rotates cleanly with continuous Arabic footer numbering.
    - Horizontal rules present on every row; zero clipped words (`Clampin/g`, `TERTAHA/N`), zero split negative signs (`-` / `73,50`), zero missing table borders.
-   - Every figure sharp, properly scaled, attached to its caption on the same page, with clean inline `(Author, Year)` citation (no `telah diolah`, no separate `Sumber:` lines, no table sources).
+   - Every figure sharp, properly scaled, attached to its caption on the same page, with clean inline `(Author, Year)` citations across all body prose, tables, and captions (zero `p.`/`pp.`/`Sec.` locators or `telah diolah` before `DAFTAR PUSTAKA`, no separate `Sumber:` lines, no table sources).
 4. **Back Matter**:
    - `DAFTAR PUSTAKA`: hanging indent `630 dxa`, clickable DOIs/URLs, zero orphaned lines.
    - `LAMPIRAN`: `Lampiran 1..N` intro paragraphs attached to bordered/shaded `10 pt` Times New Roman code frames; URLs clean without stretched justification.

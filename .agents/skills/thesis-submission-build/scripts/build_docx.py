@@ -533,6 +533,19 @@ def make_run(text, bold=False, italic=False, sz=24, font="Times New Roman", colo
     return r
 
 
+CITATION_LOCATOR_RE = re.compile(
+    r"(\((?:[^()\n]*?,\s*)?(?:19|20)\d\d[a-z]?)"
+    r",\s*(?:pp?\.|Sec\.|Ch\.|Fig\.|Tab\.|Table|Eq\.|Art\.|hlm\.|hal\.|Bab|§)\s*[^()\n]*"
+    r"(\))",
+    flags=re.IGNORECASE,
+)
+
+
+def strip_citation_locators(text):
+    """Strip page/section locators from parenthetical & narrative Harvard citations for submission output."""
+    return CITATION_LOCATOR_RE.sub(r"\1\2", text)
+
+
 def _insert_soft_breaks(text):
     """Allow clean line breaks after '_' and '/' in long identifiers/paths (outside math)."""
     text = re.sub(
@@ -1776,6 +1789,18 @@ def validate_docx(docx_path):
                 if tag == f"{M}t" and "\\" in txt:
                     errors.append(f"Unhandled LaTeX backslash in m:t: {txt[:80]!r}")
 
+        # Verify zero in-text citation locators (p., pp., Sec., etc.) remain before DAFTAR PUSTAKA
+        body_el = doc_root.find(f"{W}body")
+        if body_el is not None:
+            for ch in body_el:
+                if ch.tag == f"{W}p" and p_style(ch) == "Heading1" and el_text(ch).strip().upper() == "DAFTAR PUSTAKA":
+                    break
+                for p_node in ([ch] if ch.tag == f"{W}p" else ch.findall(f".//{W}p")):
+                    ptxt = el_text(p_node)
+                    m_loc = CITATION_LOCATOR_RE.search(ptxt)
+                    if m_loc:
+                        errors.append(f"Citation locator leak in body/table: {m_loc.group(0)!r}")
+
     return errors
 
 
@@ -2379,6 +2404,7 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 new_body_elements.append(p)
                 toc_headings.append((3, val, bname))
             elif btype == "para":
+                val = strip_citation_locators(val)
                 p = copy.deepcopy(tpl["body_p"])
                 pPr = p.find(f"{W}pPr")
                 if pPr is not None:
@@ -2454,6 +2480,7 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 ordered, items = val
                 nid = num_mgr.fresh_list_num(list_tpl_num_id) if ordered else bullet_num_id
                 for item_txt, sub_paras in items:
+                    item_txt = strip_citation_locators(item_txt)
                     p = copy.deepcopy(tpl["list_num"])
                     p.find(f"{W}pPr/{W}numPr/{W}numId").set(f"{W}val", nid)
                     if sub_paras:
@@ -2463,6 +2490,7 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                     set_para_text(p, item_txt, sz=24)
                     new_body_elements.append(p)
                     for sp_txt in sub_paras:
+                        sp_txt = strip_citation_locators(sp_txt)
                         sp_p = copy.deepcopy(tpl["body_p"])
                         ind = sp_p.find(f"{W}pPr/{W}ind")
                         if ind is not None:
@@ -2598,12 +2626,13 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 new_body_elements.append(build_image_para(tpl["img_p"], img_path, rid, doc_pr_id))
             elif btype == "fig_cap":
                 label, title = val
+                title = strip_citation_locators(title)
                 cap_title_doc = title
                 if bi + 1 < len(blocks) and blocks[bi + 1][0] == "para":
                     nxt_s = blocks[bi + 1][1].strip()
                     m_src = re.match(r"^[*_]\(Sumber:\s*([^)]+)\)[*_]$", nxt_s)
                     if m_src:
-                        src_inner = re.sub(r",\s*p+\.\s*\d+(?:–\d+)?", "", m_src.group(1))
+                        src_inner = strip_citation_locators(f"({m_src.group(1)})")[1:-1]
                         src_inner = re.sub(r",?\s*telah diolah\b", "", src_inner, flags=re.IGNORECASE).strip()
                         cap_title_doc = f"{title} ({src_inner})"
                         skip_next = True
@@ -2617,6 +2646,7 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 fig_list_entries.append((label, title, bname))
             elif btype == "tbl_cap":
                 label, title = val
+                title = strip_citation_locators(title)
                 if bi + 1 < len(blocks) and blocks[bi + 1][0] == "para":
                     nxt_s = blocks[bi + 1][1].strip()
                     if re.match(r"^[*_]\(Sumber:\s*[^)]+\)[*_]$", nxt_s):
@@ -2628,6 +2658,8 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 tbl_list_entries.append((label, title, bname))
             elif btype == "table":
                 hdr, aligns, rows = val
+                hdr = [strip_citation_locators(c) for c in hdr]
+                rows = [[strip_citation_locators(c) for c in row] for row in rows]
                 max_single_math = max(
                     (
                         len(_visible_table_text(m))

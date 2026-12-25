@@ -4,8 +4,8 @@
 |---|---|---:|
 | **Gambar 1.1.** | Fasilitas Produksi PT Komatsu Remanufacturing Asia di Balikpapan (PT Komatsu Remanufacturing Asia, 2026) | 9 |
 | **Gambar 2.1.** | Prinsip Operasional dan Komunikasi *Modulated Backscatter* Sistem RFID Pasif | 14 |
-| **Gambar 2.2.** | Chainway URA4 *Fixed* UHF RFID *Reader* | 17 |
-| **Gambar 2.3.** | Chainway Ant-RC05 UHF RFID *Antenna* | 18 |
+| **Gambar 2.2.** | Chainway URA4 *Fixed* UHF RFID *Reader* | 18 |
+| **Gambar 2.3.** | Chainway Ant-RC05 UHF RFID *Antenna* | 19 |
 | **Gambar 2.4.** | Pola Radiasi Bidang H dan Bidang E Antena Chainway Ant-RC05 | 20 |
 | **Gambar 2.5.** | *Tag* Pasif Anti-Logam Electron EL-UHF-MT05 | 21 |
 | **Gambar 2.6.** | Arsitektur Empat Lapisan IoT | 23 |
