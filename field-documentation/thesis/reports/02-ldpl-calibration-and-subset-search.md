@@ -25,7 +25,7 @@ Perbandingan langsung antara kurva teoretis Friis *backscatter* dua arah dan seb
 
 ![Kurva Model Teoretis Friis Backscatter Dua Arah per Antena](../charts/ldpl-1d/08_ldpl_3d_model_teoretis_friis_per_antena.png)
 
-Kurva teoretis tersebut berada `3,8` hingga `20,8 dB` di atas rata-rata pengukuran lapangan (`10,1–20,8 dB` pada `A1`, `10,8–19,9 dB` pada `A2`, dan `3,8–17,7 dB` pada `A3`) pada rentang $d_{3\text{D}} \in [1{,}56;\, 3{,}72]\text{ m}$ serta menurun jauh lebih curam (`-40,0 dB` per kelipatan 10 kali jarak) dibandingkan tren RSSI area kerja logam. Selisih sistematis ini memotivasi perlunya kalibrasi empiris 3D-LDPL mandiri per antena pada Subbagian 2 dan 3.
+Kurva teoretis tersebut berada `3,8` hingga `20,8 dB` di atas rata-rata pengukuran lapangan (`10,1–20,8 dB` pada `A1`, `10,8–19,9 dB` pada `A2`, dan `3,8–17,7 dB` pada `A3`) pada rentang $d_{3\text{D}} \in [1{,}56;\, 3{,}72]\text{ m}$ serta menurun jauh lebih curam (`-40,0 dB` per kelipatan 10 kali jarak) dibandingkan tren RSSI area kerja logam. Selisih sistematis ini memotivasi perlunya kalibrasi empiris 3D-LDPL mandiri per antena pada Subbagian 2 hingga 4.
 
 ---
 
@@ -112,7 +112,7 @@ Tabel berikut membuktikan bahwa pengabaian elevasi $\Delta h = 1{,}20\text{–}1
 | `A3` **Kalibrasi Penuh** | `0,397` | `0,1265` | `0,328` | `0,1800` | `-17,40%` |
 | `A3` **Kalibrasi Terbaik** | **`1,721`** | `0,8553` | `1,054` | `0,8382` | `-38,76%` |
 
-Untuk pembanding teoretis yang konsisten secara fisika terhadap sistem UHF RFID pasif, kurva daya terima teoretis absolut dari persamaan transmisi Friis *backscatter* dua arah ($\mathrm{RSSI} \propto 1/d^4$, kemiringan $-40{,}0\text{ dB}$ per kelipatan 10 kali jarak; Khan dkk., 2024, Sec. 3.1, p. 3, Eq. 1) diturunkan menggunakan parameter perangkat keras aktual: $P_T = +30{,}0\text{ dBm}$, $G_R = 5{,}0\text{ dBi}$, $f = 921{,}25\text{ MHz}$ ($\lambda = 0{,}3254\text{ m}$), *polarization loss* RHCP-linier dua arah $-6{,}0\text{ dB}$ (Rubio dan Bolduc, 2026, Sec. 2.1), parameter nominal *tag* logam ($G_T = -3{,}0\text{ dBi}$ dan $L = 0{,}15$ mengikuti penurunan *gain* serta pergeseran *impedance matching* di atas permukaan logam; Zhang dkk., 2022, Sec. 5.1.1), serta *cable loss* koaksial dua arah (`3,0 dB` untuk kabel `5,00 m` pada *Port* 1 & 3 dan `1,8 dB` untuk kabel `3,00 m` pada *Port* 2). Persamaan matematis eksplisit ketiga model pada seluruh antena dirangkum pada tabel berikut.
+Untuk membandingkan secara utuh model teoretis Friis *backscatter* dua arah ($1/d^4$, Tag Logam) yang telah dirinci pada Subbagian 1 bersama hasil kalibrasi empiris penuh pada Subbagian 2 dan kalibrasi terbaik pada Subbagian 4, persamaan matematis eksplisit ketiga model pada seluruh antena dirangkum pada tabel berikut.
 
 | Model Propagasi 1D | Antena | Persamaan Model Propagasi ($d_0 = 1{,}00\text{ m}$) | Eksponen | $\sigma_{\text{smp}}$ / Keterangan |
 | :--- | :---: | :--- | :---: | :--- |

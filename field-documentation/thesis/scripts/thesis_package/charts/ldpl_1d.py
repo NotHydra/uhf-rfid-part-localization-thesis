@@ -576,7 +576,7 @@ def plot_1d_friis_backscatter_curves(
 
         info_txt = (
             rf"$P_{{r,0}} = {fmt_id(r0_friis, 2).replace(',', '{,}')}\ \mathrm{{dBm}}$, "
-            rf"$n = 4{{,}}00$, kabel $= {fmt_id(2.0 * c_nom, 1).replace(',', '{,}')}\ \mathrm{{dB}}$"
+            rf"$n = 4{{,}}00$, kabel $= {fmt_id(-2.0 * c_nom, 1).replace(',', '{,}')}\ \mathrm{{dB}}$"
             "\n"
             rf"Selisih vs lapangan: ${fmt_id(gap_min, 1).replace(',', '{,}')}$–${fmt_id(gap_max, 1).replace(',', '{,}')}\ \mathrm{{dB}}$"
         )

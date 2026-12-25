@@ -25,8 +25,8 @@
 | $f(q; \alpha)$ | Estimasi daya terima bersih hasil pemfilteran *truncated mean* pada Persamaan (2.2) | $\text{dBm}$ |
 | $f(x, y)$ | Nilai fungsi galat nonlinier akumulasi kuadrat selisih jarak geometris pada Persamaan (2.8) | $\text{m}^2$ |
 | $g$ | Spasi antartitik pada *grid* evaluasi spasial $3 \times 3$ ($1{,}10\text{ m}$) | $\text{m}$ |
-| $G_R$ | *Gain* linier antena penerima pada *reader* dalam persamaan Friis *backscatter* dua arah Persamaan (2.3) | - |
-| $G_T$ | *Gain* linier antena *tag* pada persamaan Friis *backscatter* dua arah Persamaan (2.3) | - |
+| $G_R$ | *Gain* antena penerima pada *reader* dalam persamaan Friis *backscatter* dua arah Persamaan (2.3), dinyatakan dalam skala linier atau skala logaritmik $\text{dBi}$ pada Subbab 4.2.2 | - / $\text{dBi}$ |
+| $G_T$ | *Gain* antena *tag* pada persamaan Friis *backscatter* dua arah Persamaan (2.3), dinyatakan dalam skala linier atau skala logaritmik $\text{dBi}$ pada Subbab 4.2.2 | - / $\text{dBi}$ |
 | $i$ | Indeks penomoran antena acuan perimeter ($i \in \{1, 2, 3\}$) atau urutan observasi terurut pada Persamaan (2.2) | - |
 | $k$ | Jumlah titik kalibrasi per antena pada regresi *ordinary least squares* satu dimensi | - |
 | $L$ | Panjang sisi siku-siku segitiga sama kaki penempatan tiga antena acuan ($3{,}00\text{ m}$). Pada Persamaan (2.3), faktor rugi transmisi *backscatter* tak berdimensi | $\text{m}$ / - |
@@ -43,8 +43,9 @@
 | $P_{\mathrm{dBm}}$ | Tingkat daya sinyal pada skala logaritmik desibel-miliwatt pada Persamaan (2.1) | $\text{dBm}$ |
 | $P_{\mathrm{mW}}$ | Daya sinyal radio linier dalam satuan miliwatt terhadap acuan $1\text{ mW}$ pada Persamaan (2.1) | $\text{mW}$ |
 | $P_r$ | Daya sinyal *backscatter* yang diterima antena *reader* pada Persamaan (2.4) | $\text{dBm}$ |
+| $P_{r,0}$ | Daya terima acuan teoretis model Friis *backscatter* dua arah pada jarak $d_0 = 1{,}00\text{ m}$ dalam Subbab 4.2.2 | $\text{dBm}$ |
 | $P_{r,i}$ | Daya sinyal terima pada antena acuan ke-$i$ dalam Persamaan (2.5) dan Persamaan (4.1)–(4.3) | $\text{dBm}$ |
-| $P_T$ | Daya pancar linier *reader* pada persamaan Friis *backscatter* dua arah Persamaan (2.3) | $\text{mW}$ |
+| $P_T$ | Daya pancar *reader* pada persamaan Friis *backscatter* dua arah Persamaan (2.3), dinyatakan dalam skala linier $\text{mW}$ atau skala logaritmik $\text{dBm}$ pada Subbab 4.2.2 | $\text{mW}$ / $\text{dBm}$ |
 | $P_t$ | Daya acuan pada jarak referensi $d_0$ dalam model LDPL Persamaan (2.4) | $\text{dBm}$ |
 | $P_{t,i}$ | Daya acuan terkalibrasi pada jarak $d_0$ untuk antena ke-$i$ dalam Persamaan (2.5) | $\text{dBm}$ |
 | $q$ | Jumlah pembacaan observasi RSSI dalam satu *time window* | - |
