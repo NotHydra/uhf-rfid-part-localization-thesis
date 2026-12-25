@@ -2259,14 +2259,28 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 continue
             if btype == "h1":
                 p = copy.deepcopy(tpl["h1"])
+                pPr_h1 = p.find(f"{W}pPr")
+                if pPr_h1 is None:
+                    pPr_h1 = ET.Element(f"{W}pPr")
+                    p.insert(0, pPr_h1)
                 if (chap_num and chap_num > 1) or chap_num is None:
-                    pPr_h1 = p.find(f"{W}pPr")
-                    if pPr_h1 is None:
-                        pPr_h1 = ET.Element(f"{W}pPr")
-                        p.insert(0, pPr_h1)
                     if pPr_h1.find(f"{W}pageBreakBefore") is None:
                         ET.SubElement(pPr_h1, f"{W}pageBreakBefore")
-                set_para_text(p, val, base_bold=True, sz=28)
+                m_bab = re.match(r"^(BAB\s+\d+)\s+(.+)$", val.strip(), re.IGNORECASE)
+                if m_bab:
+                    sp_h1 = pPr_h1.find(f"{W}spacing")
+                    if sp_h1 is not None:
+                        sp_h1.set(f"{W}line", "276")
+                    clear_para_content(p)
+                    append_inline_markdown(p, m_bab.group(1), base_bold=True, sz=28)
+                    r_br = make_run("", bold=True, sz=28)
+                    for t_el in list(r_br.findall(f"{W}t")):
+                        r_br.remove(t_el)
+                    r_br.append(ET.Element(f"{W}br"))
+                    p.append(r_br)
+                    append_inline_markdown(p, m_bab.group(2), base_bold=True, sz=28)
+                else:
+                    set_para_text(p, val, base_bold=True, sz=28)
                 bname = f"_sec_{re.sub(r'[^a-zA-Z0-9]+', '_', val).strip('_')}"
                 add_bookmark(p, bname)
                 new_body_elements.append(p)

@@ -6,9 +6,9 @@
 | **Tabel 2.2.** | Spesifikasi Chainway URA4 | 19 |
 | **Tabel 2.3.** | Spesifikasi Chainway Ant-RC05 | 21 |
 | **Tabel 2.4.** | Spesifikasi Electron EL-UHF-MT05 | 25 |
-| **Tabel 3.1.** | *Functional Requirements* | 50 |
+| **Tabel 3.1.** | *Functional Requirements* | 51 |
 | **Tabel 3.2.** | *Non-Functional Requirements* | 52 |
-| **Tabel 3.3.** | Rancangan Skenario Pengujian *Black Box* `BB-01`–`BB-23` terhadap Kebutuhan Fungsional Inti | 54 |
+| **Tabel 3.3.** | Rancangan Skenario Pengujian *Black Box* `BB-01`–`BB-23` terhadap Kebutuhan Fungsional Inti | 55 |
 | **Tabel 3.4.** | Daftar Kebutuhan Perangkat Keras dan Bahan | 67 |
 | **Tabel 3.5.** | Daftar Kebutuhan Perangkat Lunak | 68 |
 | **Tabel 4.1.** | Realisasi Komponen Sistem Lokalisasi | 71 |

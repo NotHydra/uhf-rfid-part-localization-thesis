@@ -13,7 +13,7 @@
 | **Gambar 2.8.** | Ilustrasi Propagasi *Line-of-Sight* (LoS) dan *Multipath* pada UHF RFID | 33 |
 | **Gambar 2.9.** | Mekanisme *Overlapping Sliding Window* | 34 |
 | **Gambar 2.10.** | Prinsip Geometri Trilaterasi Berdasarkan Tiga Titik Acuan | 40 |
-| **Gambar 3.1.** | Diagram Alir Proyek | 48 |
+| **Gambar 3.1.** | Diagram Alir Proyek | 49 |
 | **Gambar 3.2.** | Diagram Arsitektur Sistem | 59 |
 | **Gambar 3.3.** | Diagram Tata Letak Penempatan Tiga Antena | 61 |
 | **Gambar 3.4.** | Diagram Tampak Samping Penampang Vertikal Antena dan Ketinggian *Tag* | 62 |
