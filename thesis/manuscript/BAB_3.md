@@ -1,6 +1,6 @@
 # BAB 3 RANCANGAN PROYEK
 
-Pada bagian ini menguraikan rancangan proyek rekayasa sistem lokalisasi *part* berbasis UHF RFID dan trilaterasi *Log-Distance Path Loss* (LDPL) secara komprehensif. Pembahasan dalam bab ini mencakup garis besar proyek, diagram alir pelaksanaan proyek, prosedur operasional dan evaluasi sistem, desain arsitektur perangkat keras dan perangkat lunak terdistribusi, serta kebutuhan sumber daya.
+Bab ini menguraikan rancangan proyek rekayasa sistem lokalisasi *part* berbasis UHF RFID dan trilaterasi *Log-Distance Path Loss* (LDPL) secara komprehensif. Pembahasan dalam bab ini mencakup garis besar proyek, diagram alir pelaksanaan proyek, prosedur operasional dan evaluasi sistem, desain arsitektur perangkat keras dan perangkat lunak terdistribusi, serta kebutuhan sumber daya.
 
 ## Daftar Subbab
 - [3.1. Garis Besar Proyek](3.1_Garis_Besar_Proyek.md)

@@ -24,9 +24,9 @@ globs: "thesis/manuscript/**/*.md"
 
 ---
 
-## 2. Mermaid Diagram Standards (Chapter 3 Engineering Diagrams)
+## 2. Engineering Diagram Standards (Chapter 3 `.drawio`, Mockups & Mermaid)
 
-All system architecture, flowchart, sequence, and spatial layout diagrams in Chapter 3 (`Gambar 3.1` to `Gambar 3.7`) must be authored as native fenced `mermaid` code blocks (and rendered to high-resolution PNGs in `thesis/assets/images/` or `thesis/assets/diagrams/`):
+System architecture, flowchart, spatial layout, vertical elevation, and database ERD diagrams in Chapter 3 (`Gambar 3.1` to `Gambar 3.5`) are maintained as editable Draw.io sources (`thesis/assets/diagrams/*.drawio`) exported to high-resolution PNGs (`--scale 2 --border 12`) in `thesis/assets/images/`, while `Gambar 3.6` and `Gambar 3.7` store UI mockups. Any fenced `mermaid` code blocks authored in manuscript or documentation files must obey the following syntax and terminology rules:
 
 1. **Supported Mermaid Diagram Types & Syntax Safety**:
    - Use only `flowchart TD` / `flowchart LR` or `sequenceDiagram`. Never use ASCII art, PlantUML, or unsupported Mermaid beta types.
@@ -34,7 +34,7 @@ All system architecture, flowchart, sequence, and spatial layout diagrams in Cha
    - Avoid HTML tags (`<br/>`, `<b>`, `<i>`, `<sub>`) inside Mermaid labels; use newline escapes or clean concise Indonesian text so `mmdc` (Mermaid CLI) renders cleanly without raw HTML artifacts.
 
 2. **Clean Indonesian Labels & Canonical Identifiers**:
-   - All diagram node descriptions and edge labels must use formal Indonesian technical terms alongside canonical uppercase status identifiers (`TERKINI`, `TERTAHAN`, `BELUM_TERAMATI`, `INSUFFICIENT_OBSERVATION`, `ANOMALOUS_GEOMETRY`).
+   - All diagram node descriptions and edge labels must use formal Indonesian technical terms alongside canonical uppercase status identifiers (`TERKINI`, `TERTAHAN`, `BELUM_TERAMATI`, `INSUFFICIENT_OBSERVATIONS`, `ANOMALOUS_GEOMETRY`).
    - Never expose raw English database enum literals (`CURRENT`, `STALE`, `UNOBSERVED`) or internal traceability requirement codes (`BR-*`, `DEC-*`, `INV-*`, `UC-*`) inside manuscript diagrams.
 
 ---

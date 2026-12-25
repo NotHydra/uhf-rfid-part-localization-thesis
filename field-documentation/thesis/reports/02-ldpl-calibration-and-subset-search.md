@@ -101,7 +101,7 @@ Untuk pembanding teoretis yang konsisten secara fisika terhadap sistem UHF RFID 
 | **Kalibrasi Terbaik Empiris (`BEST_RAW`)** | `A2` | $P_{r,2}(d_{3\text{D}}) = -70{,}7273 - 10(1{,}4101)\log_{10}(d_{3\text{D}}) + X_{\sigma_2}$ | `1,4101` | $\sigma_2 = 0{,}9831\text{ dB}$ (`4` titik) |
 | **Kalibrasi Terbaik Empiris (`BEST_RAW`)** | `A3` | $P_{r,3}(d_{3\text{D}}) = -68{,}8215 - 10(1{,}7208)\log_{10}(d_{3\text{D}}) + X_{\sigma_3}$ | `1,7208` | $\sigma_3 = 0{,}6663\text{ dB}$ (`4` titik) |
 
-Perbandingan visual ketiga model utama pada rentang jarak kalibrasi terukur ($d_{3\text{D}} \in [1{,}60;\, 3{,}72]\text{ m}$) ditunjukkan pada gambar berikut.
+Perbandingan visual ketiga model utama pada rentang jarak kalibrasi terukur ($d_{3\text{D}} \in [1{,}56;\, 3{,}72]\text{ m}$) ditunjukkan pada gambar berikut.
 
 ![Perbandingan Kurva 3D-LDPL Empiris terhadap Model Teoretis Friis Backscatter Dua Arah](../charts/ldpl-1d/07_ldpl_3d_perbandingan_tiga_model_dan_friis.png)
 

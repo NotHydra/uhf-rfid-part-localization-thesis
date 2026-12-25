@@ -28,7 +28,7 @@
 | **Gambar 4.6.** | *Timeline* RSSI Mentah Kalibrasi Antena 2 | 68 |
 | **Gambar 4.7.** | *Timeline* RSSI Mentah Kalibrasi Antena 3 | 68 |
 | **Gambar 4.8.** | Kurva Kalibrasi Penuh 3D-LDPL per Antena | 70 |
-| **Gambar 4.9.** | Lanskap Pencarian `2.065` Kombinasi Titik Kalibrasi 3D-LDPL | 71 |
+| **Gambar 4.9.** | Lanskap Pencarian 2.065 Kombinasi Titik Kalibrasi 3D-LDPL | 71 |
 | **Gambar 4.10.** | Kurva Kalibrasi Terbaik 3D-LDPL per Antena | 72 |
 | **Gambar 4.11.** | Perbandingan Kurva 3D-LDPL Empiris terhadap Model Teoretis Friis *Backscatter* Dua Arah ($1/d^4$) | 73 |
 | **Gambar 4.12.** | *Timeline* RSSI Mentah Evaluasi *Grid* Antena 1 | 75 |

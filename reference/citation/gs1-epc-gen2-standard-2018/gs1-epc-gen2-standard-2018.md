@@ -12,10 +12,11 @@
 | **Document Date** | July 2018 (PDF pp. 1–2) |
 | **PDF Length** | 157 pages |
 | **Copyright Statement** | © 2018 GS1 AISBL (p. 2) |
+| **Official Standard URL** | https://www.gs1.org/standards/epc-rfid/uhf-air-interface-protocol |
 
 ## 2. Standard Citation (Harvard Style)
 
-> GS1, 2018. *EPC™ Radio-Frequency Identity Protocols Generation-2 UHF RFID Standard: Specification for RFID Air Interface Protocol for Communications at 860 MHz–960 MHz*. Release 2.1, Ratified. GS1 AISBL.
+> GS1, 2018. *EPC™ Radio-Frequency Identity Protocols Generation-2 UHF RFID Standard: Specification for RFID Air Interface Protocol for Communications at 860 MHz–960 MHz, Release 2.1, Ratified Standard*. Brussels: GS1 AISBL. https://www.gs1.org/standards/epc-rfid/uhf-air-interface-protocol.
 
 ## 3. Source-Supported Summary
 

@@ -16,9 +16,9 @@ Dari ketiga kandidat model propagasi yang dievaluasi pada uji grid $3 \times 3$ 
 
 Penetapan **`BEST_RAW + TM20`** sebagai satu-satunya konfigurasi produksi pada sistem *Traceability* didasarkan pada empat argumen teknis dan metodologis berikut.
 
-1. **Ketersediaan Operasional `TERKINI` Tertinggi dan Penolakan Anomali Terendah**: Pada skenario jendela geser `2,5 detik` yang menjadi interval operasional sistem, `BEST_RAW + TM20` mencatat persentase pembaruan **`TERKINI` tertinggi (`60,17%`)** serta proporsi penolakan residual/keluar-batas **`ANOM/OOB` terendah (`24,33%`)**. Model teoretis Friis *backscatter* dua arah tidak layak digunakan karena overestimasi jarak memicu penolakan gerbang residual $\chi^2$ sebesar `84,33%` (`TERKINI` hanya `0,17%`).
+1. **Ketersediaan Operasional `TERKINI` Tertinggi dan Penolakan Anomali Terendah**: Pada skenario *sliding window* `2,5 detik` yang menjadi interval operasional sistem, `BEST_RAW + TM20` mencatat persentase pembaruan **`TERKINI` tertinggi (`60,17%`)** serta proporsi penolakan residual/keluar-batas **`ANOM/OOB` terendah (`24,33%`)**. Model teoretis Friis *backscatter* dua arah tidak layak digunakan karena overestimasi jarak memicu penolakan gerbang residual $\chi^2$ sebesar `84,33%` (`TERKINI` hanya `0,17%`).
 2. **Keunggulan Akurasi Spasial dan Presisi Keterulangan**: `BEST_RAW + TM20` mencatat `MAE` *settled* terendah (`1,397 m`) dan `RMSE` terendah (`1,455 m`) dengan `2/9` titik sub-meter (`U05 = 0,738 m` dan `U04 = 0,973 m`), *clamping* rendah (`3/27`), serta presisi keterulangan paling rapat ($s_{xy} = 0{,}147\text{ m}$ di `2,5 s` pada seluruh `9/9` titik dan $0{,}092\text{ m}$ pada `8/9` titik di `3,0 s`), jauh melampaui `ALL_RAW` (`MAE 8,680 m`, $s_{xy} = 0{,}318\text{ m}$ pada `5/9` titik) maupun Friis (`MAE 1,686 m`, $s_{xy}$ tak terdefinisi).
-3. **Integritas Regresi Kalibrasi dan Ketahanan *Outlier* saat Inferensi**: Pada tahap kalibrasi luring (`60–90 s`, $\ge 100$ sampel per titik), `RAW_POOLED_OLS` (`BEST_RAW`) merepresentasikan struktur varian dan jumlah sampel aktual pada setiap jarak tanpa mereduksi sampel menjadi rata-rata ringkas, sejalan dengan **Pereira (2025)**. Sebaliknya, pada jalur inferensi *real-time* berdurasi pendek (`2,5 detik`, $M_{\min} = 5$), penerapan **`Truncated Mean` `TM20`** ($\alpha = 0{,}20$ per sisi) menjaga proteksi terhadap lonjakan atau pelemahan sinyal sesaat sebelum inversi jarak eksponensial LDPL (**Tong dkk., 2018**; **Cannizzaro dkk., 2020**; **Iannizzotto dkk., 2022**), selaras penuh dengan rancangan `FR-02` dan uji `BB-02`–`BB-03`.
+3. **Integritas Regresi Kalibrasi dan Ketahanan *Outlier* saat Inferensi**: Pada tahap kalibrasi luring (`70–180 s`, `84–1.000` sampel per titik), `RAW_POOLED_OLS` (`BEST_RAW`) merepresentasikan struktur varian dan jumlah sampel aktual pada setiap jarak tanpa mereduksi sampel menjadi rata-rata ringkas, sejalan dengan **Pereira (2025)**. Sebaliknya, pada jalur inferensi *real-time* berdurasi pendek (`2,5 detik`, $M_{\min} = 5$), penerapan **`Truncated Mean` `TM20`** ($\alpha = 0{,}20$ per sisi) menjaga proteksi terhadap lonjakan atau pelemahan sinyal sesaat sebelum inversi jarak eksponensial LDPL (**Tong dkk., 2018**; **Cannizzaro dkk., 2020**; **Iannizzotto dkk., 2022**), selaras penuh dengan rancangan `FR-02` dan uji `BB-02`–`BB-03`.
 4. **Kualitas Kecocokan 1D 3D-LDPL yang Terverifikasi**: Keempat kombinasi titik terpilih pada `A1`, `A2`, dan `A3` menghasilkan eksponen *path loss* fisik yang positif dan konsisten ($n_1 = 1{,}1134$, $n_2 = 1{,}4101$, $n_3 = 1{,}7208$) dengan $R^2_{\text{titik}} = 0{,}9659\text{--}0{,}9946$ dan simpangan baku residual $\sigma_{\text{smp}} = 0{,}67\text{--}0{,}98\text{ dB}$.
 
 ---
@@ -34,7 +34,7 @@ Seluruh konstanta geometri, bundel kalibrasi empiris, ambang residual $\chi^2$, 
 | **Parameter 3D-LDPL `Antena 2`** | $(0{,}70;\; 6{,}30;\; 1{,}45)\text{ m}$, azimut $-45^\circ$, $\text{RSSI}_0 = -70{,}7273\text{ dBm}$, $n_2 = 1{,}4101$ (`1,00; 2,00; 2,50; 2,75 m`) | `calibration_bundle_field.json`, `src/config.py`, `LocalizationConfigurationSeeder.php` |
 | **Parameter 3D-LDPL `Antena 3`** | $(3{,}70;\; 6{,}30;\; 1{,}45)\text{ m}$, azimut $225^\circ$, $\text{RSSI}_0 = -68{,}8215\text{ dBm}$, $n_3 = 1{,}7208$ (`1,00; 1,50; 2,00; 2,50 m`) | `calibration_bundle_field.json`, `src/config.py`, `LocalizationConfigurationSeeder.php` |
 | **Geometri Segitiga & Elevasi** | Bidang $[0{,}00, 13{,}00] \times [0{,}00, 7{,}00]\text{ m}$, $L = 3{,}00\text{ m}$, *Ant-RC05 (RHCP)*, $z_{\text{tag}} = 0{,}25\text{ m}$ | `src/config.py`, `src/services/solver.py`, `GetPreMachiningCoordinatesQuery.php`, `Configuration.vue`, `PreMachiningMap.vue` |
-| **Prapemrosesan & *Gating* $\chi^2$** | `TM20` ($\alpha = 0{,}20$, $M_{\min} = 5$), jendela agregasi `2500 ms` (`2,5 detik`), batas residual $\epsilon_{\max} = 2{,}26\text{ m}$ | `AggregateRawObservationsAction.php`, `src/config.py`, `InferContinuousCoordinatesAction.php`, `AutoRefreshControl.vue` |
+| **Prapemrosesan & *Gating* $\chi^2$** | `TM20` ($\alpha = 0{,}20$, $M_{\min} = 5$), *window* agregasi `2500 ms` (`2,5 detik`), batas residual $\epsilon_{\max} = 2{,}26\text{ m}$ | `AggregateRawObservationsAction.php`, `src/config.py`, `InferContinuousCoordinatesAction.php`, `AutoRefreshControl.vue` |
 
 ---
 
@@ -56,7 +56,7 @@ Untuk memverifikasi integrasi *end-to-end*, bundel kalibrasi `CALIB-PREMACHINING
 | `#8` · `U04` | `(1,10; 4,80)` | `[1166, 1166, 1167]` | `[-73,19; -73,30; -73,10]` | *Tertahan di* `(2,080; 4,364)` | `2,444` (`> 2,26`) | `TERTAHAN` |
 | `#9` · `U05` | `(2,20; 4,80)` | `[1064, 891, 1059]` | `[-76,46; -77,03; -76,75]` | **`(2,114; 4,066)`** | **`0,255`** | **`TERKINI`** |
 
-Hasil eksekusi *pipeline* Laravel hingga FastAPI di atas cocok hingga tiga angka di belakang koma terhadap perhitungan analitik teraudit pada [`04-grid-3x3-evaluation-summary.md`](04-grid-3x3-evaluation-summary.md), serta mendemonstrasikan mekanisme *fail-closed* secara nyata saat titik `U04` ($\sqrt{f} = 2{,}444\text{ m} > 2{,}26\text{ m}$) ditahan pada posisi valid `U01` sebelum kembali diperbarui di `U05` (`(2,114; 4,066) m`). Selain itu, re-inferensi jendela 3-*port* valid terakhir untuk `TAG #10` (`7 Desember 2026`) menempatkan pin pada `(3,605; 4,016) m` ($\sqrt{f} = 1{,}210\text{ m}$) dan `TAG #09` (`2 Desember 2026`) pada `(2,439; 4,355) m` ($\sqrt{f} = 2{,}053\text{ m}$).
+Hasil eksekusi *pipeline* Laravel hingga FastAPI di atas bersesuaian dengan perhitungan analitik teraudit pada [`04-grid-3x3-evaluation-summary.md`](04-grid-3x3-evaluation-summary.md) dengan selisih maksimal `0,003 m` (`3 mm`) akibat pembulatan dua angka di belakang koma pada agregat RSSI, serta mendemonstrasikan mekanisme *fail-closed* secara nyata saat titik `U04` ($\sqrt{f} = 2{,}444\text{ m} > 2{,}26\text{ m}$) ditahan pada posisi valid `U01` sebelum kembali diperbarui di `U05` (`(2,114; 4,066) m`). Selain itu, re-inferensi *window* 3-*port* valid terakhir untuk `TAG #10` (`7 Desember 2026`) menempatkan pin pada `(3,605; 4,016) m` ($\sqrt{f} = 1{,}210\text{ m}$) dan `TAG #09` (`2 Desember 2026`) pada `(2,439; 4,355) m` ($\sqrt{f} = 2{,}053\text{ m}$).
 
 ### 3.2 *Screenshot* Verifikasi Antarmuka Sistem *Traceability*
 
@@ -70,7 +70,7 @@ Tangkapan layar `/pre-machining/monitoring` memvisualisasikan denah aktif $13{,}
 
 ![Panel Drawer Detail Part TAG #05 dengan Provenansi Kalibrasi dan Riwayat Koordinat](../charts/system-ui/03_monitoring_drawer_detail_part.png)
 
-Tangkapan layar panel *slide-over drawer* `CoordinatePartDrawer` pada `TAG #05` memverifikasi judul `Part Belum Terdaftar - TAG #05`, estimasi koordinat final `U05` sebesar **`KOORDINAT X: 2.114 m`** dan **`KOORDINAT Y: 4.066 m`** (galat Euclidean `0,738 m` terhadap titik referensi `(2,20; 4,80) m`), visualisasi RSSI per antena dari `10` sampel terakhir di sekitar jendela inferensi (`Antena 1: -76.9 dBm`, `Antena 2: -77.4 dBm`, `Antena 3: -77.2 dBm`), label provenansi **`Versi Kalibrasi Aktif: CALIB-PREMACHINING-V2-BEST-RAW-20261207`**, fokus peta pada perbesaran `250%` tanpa garis pergerakan historis bawaan, serta tabel `RIWAYAT KOORDINAT TERBARU (15)`.
+Tangkapan layar panel *slide-over drawer* `CoordinatePartDrawer` pada `TAG #05` memverifikasi judul `Part Belum Terdaftar - TAG #05`, estimasi koordinat final `U05` sebesar **`KOORDINAT X: 2.114 m`** dan **`KOORDINAT Y: 4.066 m`** (galat Euclidean `0,739 m` terhadap titik referensi `(2,20; 4,80) m`), visualisasi RSSI per antena dari `10` sampel terakhir di sekitar *window* inferensi (`Antena 1: -76.9 dBm`, `Antena 2: -77.4 dBm`, `Antena 3: -77.2 dBm`), label provenansi **`Versi Kalibrasi Aktif: CALIB-PREMACHINING-V2-BEST-RAW-20261207`**, fokus peta pada perbesaran `250%` tanpa garis pergerakan historis bawaan, serta tabel `RIWAYAT KOORDINAT TERBARU (15)`.
 
 ### 3.3 Katalog *Screenshot* Per Titik Uji `U01–U09` (`TAG #05`, Terisolasi)
 
@@ -94,7 +94,7 @@ Untuk memvalidasi respons antarmuka pada masing-masing dari `9` titik uji grid `
 
 ![Tampilan Sistem pada Titik Uji U05](../charts/system-ui/u05_monitoring_tag05.png)
 
-*`U05` (`2,20; 4,80 m`)*: lolos gerbang ($\sqrt{f} = 0{,}255\text{ m}$), tampil `Terbaca Aktif` pada **`(2,114; 4,066) m`** (`e_k = 0,738 m`, sub-meter).
+*`U05` (`2,20; 4,80 m`)*: lolos gerbang ($\sqrt{f} = 0{,}255\text{ m}$), tampil `Terbaca Aktif` pada **`(2,114; 4,066) m`** (`e_k = 0,739 m`, sub-meter).
 
 ![Tampilan Sistem pada Titik Uji U06](../charts/system-ui/u06_monitoring_tag05.png)
 

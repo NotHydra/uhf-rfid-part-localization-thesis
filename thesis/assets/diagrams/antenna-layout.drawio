@@ -646,7 +646,7 @@
                 <mxCell id="leg_ant_icon" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=1;" value="" vertex="1">
                     <mxGeometry height="12" width="12" x="614" y="570" as="geometry"/>
                 </mxCell>
-                <mxCell id="leg_ant_txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#111827;" value="Antena Ant-RC05 (L = 3,00 m, z = 1,45 m, downtilt 30°)" vertex="1">
+                <mxCell id="leg_ant_txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#111827;" value="Antena Ant-RC05 (L = 3,00 m, z&lt;sub&gt;ant&lt;/sub&gt; = 1,45 m, downtilt 30°)" vertex="1">
                     <mxGeometry height="18" width="305" x="636" y="567" as="geometry"/>
                 </mxCell>
                 <mxCell id="leg_ura_icon" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
@@ -658,19 +658,19 @@
                 <mxCell id="leg_in_icon" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#16a34a;strokeColor=#14532d;strokeWidth=1.5;" value="" vertex="1">
                     <mxGeometry height="12" width="12" x="614" y="622" as="geometry"/>
                 </mxCell>
-                <mxCell id="leg_in_txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#111827;" value="Zona Inside Segitiga (3 titik): U01, U02, U04" vertex="1">
+                <mxCell id="leg_in_txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#111827;" value="Zona Dalam Segitiga (3 titik): U01, U02, U04" vertex="1">
                     <mxGeometry height="18" width="305" x="636" y="619" as="geometry"/>
                 </mxCell>
                 <mxCell id="leg_bd_icon" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d97706;strokeColor=#78350f;strokeWidth=1.5;" value="" vertex="1">
                     <mxGeometry height="12" width="12" x="614" y="648" as="geometry"/>
                 </mxCell>
-                <mxCell id="leg_bd_txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#111827;" value="Zona Boundary Hipotenusa (3 titik): U03, U05, U07" vertex="1">
+                <mxCell id="leg_bd_txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#111827;" value="Zona Tepi Hipotenusa (3 titik): U03, U05, U07" vertex="1">
                     <mxGeometry height="18" width="305" x="636" y="645" as="geometry"/>
                 </mxCell>
                 <mxCell id="leg_out_icon" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dc2626;strokeColor=#7f1d1d;strokeWidth=1.5;" value="" vertex="1">
                     <mxGeometry height="12" width="12" x="614" y="674" as="geometry"/>
                 </mxCell>
-                <mxCell id="leg_out_txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#111827;" value="Zona Outside Segitiga (3 titik): U06, U08, U09" vertex="1">
+                <mxCell id="leg_out_txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontFamily=Helvetica;fontColor=#111827;" value="Zona Luar Segitiga (3 titik): U06, U08, U09" vertex="1">
                     <mxGeometry height="18" width="305" x="636" y="671" as="geometry"/>
                 </mxCell>
                 <mxCell id="leg_grid_txt" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontStyle=2;fontFamily=Helvetica;fontColor=#374151;" value="Zona aktif 3,00 × 3,00 m | Inset 0,40 m | Spasi g = 1,10 m" vertex="1">

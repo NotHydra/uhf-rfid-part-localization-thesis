@@ -30,7 +30,7 @@ ALGORITMA AgregasiTruncatedMean(epc, daftar_observasi)
     TAMBAHKAN q KE jumlah_baca
 
     JIKA q == 0 MAKA
-      TAMBAHKAN -120.0 KE rssi_tersaring
+      TAMBAHKAN NULL KE rssi_tersaring
       LANJUTKAN
     AKHIR JIKA
 
@@ -51,11 +51,11 @@ AKHIR ALGORITMA
 
 ## Lampiran 2. *Pseudocode* Solver Trilaterasi 3D-LDPL dan *Linear Least Squares*
 
-*Pseudocode* berikut merepresentasikan inversi RSSI menjadi jarak horizontal 2D, penyelesaian sistem persamaan linier $\mathbf{A}\mathbf{p} = \mathbf{b}$, serta validasi gerbang *fail-closed* terhadap batas area dan ambang residual $\epsilon_{\max} = 2{,}26\text{ m}$.
+*Pseudocode* berikut merepresentasikan inversi RSSI menjadi jarak horizontal 2D dengan batas bawah numerik $0{,}05\text{ m}$ pada implementasi *solver* produksi, penyelesaian sistem persamaan linier yang ekuivalen dengan $\mathbf{A}_{2,2}\mathbf{X} = \mathbf{B}_{2,1}$ pada Persamaan (2.7) menggunakan Antena 3 sebagai acuan eliminasi, serta validasi gerbang *fail-closed* terhadap batas area dan ambang residual $\epsilon_{\max} = 2{,}26\text{ m}$.
 
 ```text
 ALGORITMA TrilaterasiLDPL_LLS(rssi_tersaring, posisi_antena, parameter_kalibrasi, epsilon_max = 2.26)
-  port_valid <- [p UNTUK p DALAM {1, 2, 3} JIKA rssi_tersaring[p] TERDEFINISI]
+  port_valid <- [p UNTUK p DALAM {1, 2, 3} JIKA rssi_tersaring[p] != NULL]
   JIKA PANJANG(port_valid) < 3 MAKA
     KEMBALIKAN Hasil(valid=SALAH, status="FAILED", alasan="INSUFFICIENT_OBSERVATIONS")
   AKHIR JIKA
@@ -98,20 +98,18 @@ AKHIR ALGORITMA
 
 ## Lampiran 3. *Pseudocode* Pengaturan Siklus Status `TERKINI` dan `TERTAHAN`
 
-*Pseudocode* berikut merepresentasikan pembaruan status aktif serta riwayat koordinat setelah inferensi, dan transisi kedaluwarsa oleh penjadwal setiap `30` detik.
+*Pseudocode* berikut merepresentasikan pembaruan status aktif serta riwayat koordinat setelah inferensi, dan transisi kedaluwarsa oleh penjadwal setiap menit dengan batas kedaluwarsa 30 detik.
 
 ```text
 ALGORITMA PerbaruiStatusKoordinat(epc, hasil_inferensi, waktu_observasi)
   JIKA hasil_inferensi.valid == BENAR MAKA
-    SIMPAN_ATAS_TERKINI(epc, hasil_inferensi.x, hasil_inferensi.y, status="TERKINI", observed_at=waktu_observasi)
+    SIMPAN_ATAU_PERBARUI_TERKINI(epc, hasil_inferensi.x, hasil_inferensi.y, status="TERKINI", observed_at=waktu_observasi)
     TAMBAH_RIWAYAT(epc, hasil_inferensi.x, hasil_inferensi.y, status="TERKINI", observed_at=waktu_observasi)
   SELAIN ITU
+    TAMBAH_RIWAYAT(epc, hasil_inferensi.x, hasil_inferensi.y, status=hasil_inferensi.status, alasan=hasil_inferensi.alasan, observed_at=waktu_observasi)
     koordinat_lama <- AMBIL_TERKINI(epc)
     JIKA koordinat_lama != NULL MAKA
       UBAH_STATUS(koordinat_lama, status="TERTAHAN")
-      TAMBAH_RIWAYAT(epc, koordinat_lama.x, koordinat_lama.y, status="TERTAHAN", alasan=hasil_inferensi.alasan)
-    SELAIN ITU
-      TAMBAH_RIWAYAT(epc, NULL, NULL, status="BELUM_TERAMATI", alasan=hasil_inferensi.alasan)
     AKHIR JIKA
   AKHIR JIKA
 AKHIR ALGORITMA

@@ -14,8 +14,8 @@
                 <mxCell id="f_obs_rssi" parent="tbl_obs" style="text;fontFamily=Helvetica;fontSize=11;" value="+ rssi : NUMERIC(6,2)" vertex="1"><mxGeometry height="24" width="320" y="124" as="geometry"/></mxCell>
                 <mxCell id="f_obs_freq" parent="tbl_obs" style="text;fontFamily=Helvetica;fontSize=11;" value="+ frequency_mhz : NUMERIC(7,3)" vertex="1"><mxGeometry height="24" width="320" y="148" as="geometry"/></mxCell>
                 <mxCell id="f_obs_cnt" parent="tbl_obs" style="text;fontFamily=Helvetica;fontSize=11;" value="+ read_count : INTEGER" vertex="1"><mxGeometry height="24" width="320" y="172" as="geometry"/></mxCell>
-                <mxCell id="f_obs_st" parent="tbl_obs" style="text;fontFamily=Helvetica;fontSize=11;" value="+ source_timestamp : TIMESTAMPTZ" vertex="1"><mxGeometry height="24" width="320" y="196" as="geometry"/></mxCell>
-                <mxCell id="f_obs_rat" parent="tbl_obs" style="text;fontFamily=Helvetica;fontSize=11;" value="+ received_at : TIMESTAMPTZ [INDEX]" vertex="1"><mxGeometry height="24" width="320" y="220" as="geometry"/></mxCell>
+                <mxCell id="f_obs_st" parent="tbl_obs" style="text;fontFamily=Helvetica;fontSize=11;" value="+ source_timestamp : TIMESTAMPTZ(0)" vertex="1"><mxGeometry height="24" width="320" y="196" as="geometry"/></mxCell>
+                <mxCell id="f_obs_rat" parent="tbl_obs" style="text;fontFamily=Helvetica;fontSize=11;" value="+ received_at : TIMESTAMPTZ(0) [INDEX]" vertex="1"><mxGeometry height="24" width="320" y="220" as="geometry"/></mxCell>
 
                 <mxCell id="tbl_curr" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;fontFamily=Helvetica;fontSize=12;swimlaneFillColor=#ffffff;" value="rfid_coordinates_current" vertex="1">
                     <mxGeometry height="244" width="340" x="480" y="30" as="geometry"/>
@@ -28,7 +28,7 @@
                 <mxCell id="f_curr_st" parent="tbl_curr" style="text;fontFamily=Helvetica;fontSize=11;" value="+ status : VARCHAR(30) [TERKINI | TERTAHAN]" vertex="1"><mxGeometry height="24" width="340" y="148" as="geometry"/></mxCell>
                 <mxCell id="f_curr_cal" parent="tbl_curr" style="text;fontFamily=Helvetica;fontSize=11;" value="+ reference_calibration_version : VARCHAR(50)" vertex="1"><mxGeometry height="24" width="340" y="172" as="geometry"/></mxCell>
                 <mxCell id="f_curr_mod" parent="tbl_curr" style="text;fontFamily=Helvetica;fontSize=11;" value="+ model_version : VARCHAR(50)" vertex="1"><mxGeometry height="24" width="340" y="196" as="geometry"/></mxCell>
-                <mxCell id="f_curr_obs" parent="tbl_curr" style="text;fontFamily=Helvetica;fontSize=11;" value="+ observed_at / calculated_at : TIMESTAMPTZ" vertex="1"><mxGeometry height="24" width="340" y="220" as="geometry"/></mxCell>
+                <mxCell id="f_curr_obs" parent="tbl_curr" style="text;fontFamily=Helvetica;fontSize=11;" value="+ observed_at / calculated_at : TIMESTAMPTZ(0)" vertex="1"><mxGeometry height="24" width="340" y="220" as="geometry"/></mxCell>
 
                 <mxCell id="tbl_cfg" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Helvetica;fontSize=12;swimlaneFillColor=#ffffff;" value="localization_configuration_versions" vertex="1">
                     <mxGeometry height="244" width="320" x="40" y="330" as="geometry"/>
@@ -41,7 +41,7 @@
                 <mxCell id="f_cfg_mn" parent="tbl_cfg" style="text;fontFamily=Helvetica;fontSize=11;" value="+ active_model_name : VARCHAR(100)" vertex="1"><mxGeometry height="24" width="320" y="148" as="geometry"/></mxCell>
                 <mxCell id="f_cfg_mv" parent="tbl_cfg" style="text;fontFamily=Helvetica;fontSize=11;" value="+ active_model_version : VARCHAR(100)" vertex="1"><mxGeometry height="24" width="320" y="172" as="geometry"/></mxCell>
                 <mxCell id="f_cfg_geom" parent="tbl_cfg" style="text;fontFamily=Helvetica;fontSize=11;" value="+ antennas_survey_geometry : JSONB" vertex="1"><mxGeometry height="24" width="320" y="196" as="geometry"/></mxCell>
-                <mxCell id="f_cfg_eff" parent="tbl_cfg" style="text;fontFamily=Helvetica;fontSize=11;" value="+ effective_at : TIMESTAMPTZ" vertex="1"><mxGeometry height="24" width="320" y="220" as="geometry"/></mxCell>
+                <mxCell id="f_cfg_eff" parent="tbl_cfg" style="text;fontFamily=Helvetica;fontSize=11;" value="+ effective_at : TIMESTAMPTZ(0)" vertex="1"><mxGeometry height="24" width="320" y="220" as="geometry"/></mxCell>
 
                 <mxCell id="tbl_hist" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Helvetica;fontSize=12;swimlaneFillColor=#ffffff;" value="rfid_coordinates_history" vertex="1">
                     <mxGeometry height="244" width="340" x="480" y="330" as="geometry"/>
@@ -51,12 +51,12 @@
                 <mxCell id="f_hist_ident" parent="tbl_hist" style="text;fontFamily=Helvetica;fontSize=11;" value="+ identification_number : VARCHAR(50)" vertex="1"><mxGeometry height="24" width="340" y="76" as="geometry"/></mxCell>
                 <mxCell id="f_hist_x" parent="tbl_hist" style="text;fontFamily=Helvetica;fontSize=11;" value="+ coordinate_x : NUMERIC(8,3)" vertex="1"><mxGeometry height="24" width="340" y="100" as="geometry"/></mxCell>
                 <mxCell id="f_hist_y" parent="tbl_hist" style="text;fontFamily=Helvetica;fontSize=11;" value="+ coordinate_y : NUMERIC(8,3)" vertex="1"><mxGeometry height="24" width="340" y="124" as="geometry"/></mxCell>
-                <mxCell id="f_hist_st" parent="tbl_hist" style="text;fontFamily=Helvetica;fontSize=11;" value="+ status : VARCHAR(30) [TERKINI | FAILED | OUT_OF_BOUNDS]" vertex="1"><mxGeometry height="24" width="340" y="148" as="geometry"/></mxCell>
+                <mxCell id="f_hist_st" parent="tbl_hist" style="text;fontFamily=Helvetica;fontSize=11;" value="+ status : VARCHAR(30) [TERKINI | TERTAHAN | FAILED | OOB]" vertex="1"><mxGeometry height="24" width="340" y="148" as="geometry"/></mxCell>
                 <mxCell id="f_hist_cal" parent="tbl_hist" style="text;fontFamily=Helvetica;fontSize=11;" value="+ reference_calibration_version : VARCHAR(50)" vertex="1"><mxGeometry height="24" width="340" y="172" as="geometry"/></mxCell>
                 <mxCell id="f_hist_mod" parent="tbl_hist" style="text;fontFamily=Helvetica;fontSize=11;" value="+ model_version : VARCHAR(50)" vertex="1"><mxGeometry height="24" width="340" y="196" as="geometry"/></mxCell>
-                <mxCell id="f_hist_obs" parent="tbl_hist" style="text;fontFamily=Helvetica;fontSize=11;" value="+ observed_at / calculated_at : TIMESTAMPTZ" vertex="1"><mxGeometry height="24" width="340" y="220" as="geometry"/></mxCell>
+                <mxCell id="f_hist_obs" parent="tbl_hist" style="text;fontFamily=Helvetica;fontSize=11;" value="+ observed_at / calculated_at : TIMESTAMPTZ(0)" vertex="1"><mxGeometry height="24" width="340" y="220" as="geometry"/></mxCell>
 
-                <mxCell id="edge_obs_curr" edge="1" parent="1" source="tbl_obs" target="tbl_curr" value="epc (1:N)"><mxGeometry relative="1" as="geometry"/></mxCell>
+                <mxCell id="edge_obs_curr" edge="1" parent="1" source="tbl_obs" target="tbl_curr" value="epc (N:1)"><mxGeometry relative="1" as="geometry"/></mxCell>
                 <mxCell id="edge_curr_hist" edge="1" parent="1" source="tbl_curr" target="tbl_hist" value="epc (1:N)"><mxGeometry relative="1" as="geometry"/></mxCell>
                 <mxCell id="edge_cfg_hist" edge="1" parent="1" source="tbl_cfg" target="tbl_hist" value="provenansi"><mxGeometry relative="1" as="geometry"/></mxCell>
             </root>

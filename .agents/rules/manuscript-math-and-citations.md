@@ -1,5 +1,5 @@
 ---
-description: Mandatory standards for LaTeX mathematical formulations, equation numbering (2.1 to 2.12), Indonesian decimal comma formatting, ITK Harvard citations, and Gold Open Access literature rules
+description: Mandatory standards for LaTeX mathematical formulations, equation numbering (2.1 to 2.12 and 4.1 to 4.3), Indonesian decimal comma formatting, ITK Harvard citations, and Gold Open Access literature rules
 globs: "thesis/manuscript/**/*.md"
 ---
 
@@ -78,8 +78,8 @@ Chapter 2 (`2.2.4`, `2.5.2`–`2.5.5`, `2.6.2`) maintains **12 numbered display 
     - **Sequential Single-Tag Calibration Invariant**: Empirical calibration of antenna propagation parameters $(P_{t,i}, n_i)$ must be executed strictly sequentially using exactly 1 physical *part-associated tag carrier* repositioned incrementally along each antenna's boresight axis facing the antenna. Simultaneous multi-tag calibration is strictly prohibited to prevent mutual shadowing, reactive near-field mutual coupling, EPC Gen2 DFSA frame collision degradation, receiver AGC dynamic compression, and confounding tag-to-tag chip manufacturing variance ($\pm 0{,}5\text{--}1{,}5\text{ dB}$).
     - **Floor Marking Boundary Clipping & Independent Per-Antenna 3D-Slant Regressions**: Ordinary Least Squares (OLS) regression is performed independently per antenna against 3D slant distance $d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$ over the $1{,}00\text{--}3{,}50\text{ m}$ horizontal range (`6` core points at $0{,}50\text{ m}$ step up to `11` points `F1.00–F3.50` at $0{,}25\text{ m}$ step), stopping safely in front of opposing tripods and absorbing per-port cable attenuation differences (`3,00 m` Port 2 vs. `5,00 m` Ports 1/3).
     - **Two-Tier Evaluation Hierarchy**:
-      - *Tier 1 (Propagation Model Calibration Quality)*: Evaluated per antenna using strictly literature-backed OLS goodness-of-fit metrics (positive path-loss decay $n_i > 0$, Pereira, 2025; residual degrees of freedom $\text{df} = k - 2 \ge 2$, Illowsky dan Dean, 2023; coefficient of determination $R^2$ as the primary regression evaluation metric alongside residual RMSE $\sigma$, Chicco *et al.*, 2021) and 1D distance estimation errors $|\hat{d}_{3\text{D},i} - d_{3\text{D},i}|$, strictly separated from 2D test coordinates to prevent data leakage (Kapoor dan Narayanan, 2023; Schyga *et al.*, 2022; Li *et al.*, 2026).
-      - *Tier 2 (2D Spatial Localization System Performance)*: Evaluated separately using **9 independent test reference positions** arranged in a forklift-safe $3 \times 3$ grid (`U01`–`U09`, $g = 1{,}10\text{ m}$, inset $0{,}40\text{ m}$ inside the $3{,}00\text{ m} \times 3{,}00\text{ m}$ active zone, stratified into inside/boundary/outside *convex hull* zones), measuring 2D Euclidean localization error ($e_k$), MAE, RMSE, and repeatability precision ($s_x, s_y, s_{xy}$) (Pereira, 2025; Schyga et al., 2022).
+      - *Tier 1 (Propagation Model Calibration Quality)*: Evaluated per antenna using strictly literature-backed OLS goodness-of-fit metrics (positive path-loss decay $n_i > 0$, Pereira, 2025; residual degrees of freedom $\text{df} = k - 2 \ge 2$, Illowsky dan Dean, 2023; coefficient of determination $R^2$ as the primary regression evaluation metric alongside residual RMSE $\sigma$, Chicco dkk., 2021) and 1D distance estimation errors $|\hat{d}_{3\text{D},i} - d_{3\text{D},i}|$, strictly separated from 2D test coordinates to prevent data leakage (Kapoor dan Narayanan, 2023; Schyga dkk., 2022; Li dkk., 2026).
+      - *Tier 2 (2D Spatial Localization System Performance)*: Evaluated separately using **9 independent test reference positions** arranged in a forklift-safe $3 \times 3$ grid (`U01`–`U09`, $g = 1{,}10\text{ m}$, inset $0{,}40\text{ m}$ inside the $3{,}00\text{ m} \times 3{,}00\text{ m}$ active zone, stratified into inside/boundary/outside *convex hull* zones), measuring 2D Euclidean localization error ($e_k$), MAE, RMSE, and repeatability precision ($s_x, s_y, s_{xy}$) (Pereira, 2025; Schyga dkk., 2022).
 
 ---
 
@@ -96,24 +96,23 @@ Chapter 2 (`2.2.4`, `2.5.2`–`2.5.5`, `2.6.2`) maintains **12 numbered display 
 3. **ITK Harvard In-Text Citation Formatting**:
    - **1 Author**: `Pereira (2025)` (narrative) or `(Pereira, 2025)` (parenthetical).
    - **2 Authors**: Always join with Indonesian `dan` (never `&` or `and`): `Jo dan Kim (2018)` or `(Jo dan Kim, 2018)`.
-   - **3 or More Authors**: Use first author surname followed by italicized `*et al.*`: `Iannizzotto *et al.* (2022)` or `(Iannizzotto *et al.*, 2022)`.
-   - **Multiple Citations in One Parenthesis**: Separate with semicolons in chronological or alphabetical order: `(Jo dan Kim, 2018; Iannizzotto *et al.*, 2022)`.
+   - **3 or More Authors**: Use first author surname followed by plain `dkk.` (never `*et al.*`): `Iannizzotto dkk. (2022)` or `(Iannizzotto dkk., 2022)`.
+   - **Single-Source Citation Invariant**: Cite strictly one primary reference per parenthetical citation; never combine multiple sources with semicolons `(Source A; Source B)` in narrative prose (enforced automatically by `verify_manuscript.py`).
 
 4. **1:1 Bidirectional Bibliography Synchronization (`thesis/manuscript/DAFTAR_PUSTAKA.md`)**:
    - Every in-text citation in the manuscript must appear in `thesis/manuscript/DAFTAR_PUSTAKA.md`, and every entry in `thesis/manuscript/DAFTAR_PUSTAKA.md` must be cited at least once in the manuscript.
-   - Bibliography entries must be sorted strictly alphabetically by first author surname and formatted in ITK Harvard style with complete author lists, publication year, title, italicized journal/proceedings name, volume(issue), page/article numbers, and DOI/URL.
-   - **Single-Source Citation Invariant**: Cite at most one primary reference per parenthetical citation (never combine multiple sources with semicolons `(Source A; Source B)` in narrative prose).
+   - Bibliography entries must be sorted strictly alphabetically by first author surname and formatted in ITK Harvard style with complete author lists (joined with `dan`), publication year, title, italicized journal/proceedings name, volume(issue), page/article numbers, and DOI/URL.
 
 5. **Canonical 11 Retained Primary Academic References**:
-   - **Cannizzaro *et al.* (2020)** — Industrial UHF RFID RSSI propagation and multipath impairments.
-   - **Dahiya *et al.* (2026)** — RSSI-based indoor distance estimation and MAE/RMSE localization evaluation.
-   - **Iannizzotto *et al.* (2022)** — Alpha-trimmed (*truncated mean*) RSSI filtering and outlier suppression.
-   - **Jiang *et al.* (2020)** — Passive UHF RFID tag behavior and metallic interference analysis.
-   - **Jo dan Kim (2018)** — Linearized trilateration matrix formulation $\mathbf{A}\mathbf{p} = \mathbf{b}$ and closed-form LLS solver $\hat{\mathbf{p}} = (\mathbf{A}^T\mathbf{A})^{-1}\mathbf{A}^T\mathbf{b}$.
+   - **Cannizzaro dkk. (2020)** — Industrial UHF RFID RSSI propagation and multipath impairments.
+   - **Dahiya dkk. (2026)** — RSSI-based indoor distance estimation and MAE/RMSE localization evaluation.
+   - **Iannizzotto dkk. (2022)** — Alpha-trimmed (*truncated mean*) RSSI filtering and outlier suppression.
+   - **Jiang dkk. (2020)** — Passive UHF RFID tag behavior and metallic interference analysis.
+   - **Jo dan Kim (2018)** — Linearized trilateration matrix formulation $\mathbf{A}_{2,2}\mathbf{X} = \mathbf{B}_{2,1}$ and closed-form LLS solver.
    - **Pereira (2025)** — Log-Distance Path Loss (LDPL) empirical calibration ($n$, $\text{RSSI}_0$) and distance inversion.
-   - **Schyga *et al.* (2022)** — UHF RFID propagation modeling in industrial logistics/metal environments.
-   - **Stefanoni *et al.* (2025)** — 2D trilateration nonlinear residual cost function $f(x,y)$ and geometric anomaly validation.
-   - **Tong *et al.* (2018)** — Sliding/overlapping time-window RSSI aggregation ($\Delta t$).
-   - **Yu *et al.* (2026)** — Trilateration geometry and multi-anchor spatial positioning.
-   - **Zhang *et al.* (2021)** — Anti-collision and high-density UHF RFID tag reading characteristics.
-   *(Plus hardware datasheets/manuals for **Chainway (2023)** URA4, **Chainway (2022)** R6, and **Zebra Technologies (2023)** TC21.)*
+   - **Schyga dkk. (2022)** — UHF RFID propagation modeling in industrial logistics/metal environments.
+   - **Stefanoni dkk. (2025)** — 2D trilateration nonlinear residual cost function $f(x,y)$ and geometric anomaly validation.
+   - **Tong dkk. (2018)** — Sliding/overlapping time-window RSSI aggregation ($\Delta t$).
+   - **Yu dkk. (2026)** — Trilateration geometry and multi-anchor spatial positioning.
+   - **Zhang dkk. (2021)** — Anti-collision and high-density UHF RFID tag reading characteristics.
+   *(Plus verified supplementary Gold OA physics/statistics papers and official hardware datasheets/standards in `DAFTAR_PUSTAKA.md`: **Chainway (2020)** Ant-RC05 datasheet, **Chainway (2026a)** Ant-RC05 product page, **Chainway (2026b)** URA4 datasheet, **Electron (2026)** EL-UHF-MT05, **GS1 (2018, 2025)**, and **PT Komatsu Remanufacturing Asia (2026)**.)*

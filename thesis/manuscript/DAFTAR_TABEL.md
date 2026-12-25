@@ -17,7 +17,7 @@
 | **Tabel 4.4.** | Parameter Kalibrasi Penuh 3D-LDPL per Antena | 69 |
 | **Tabel 4.5.** | Parameter Kalibrasi Terbaik 3D-LDPL per Antena | 72 |
 | **Tabel 4.6.** | Perbandingan Persamaan Matematis Model Propagasi 1D per Antena | 73 |
-| **Tabel 4.7.** | Perbandingan Akurasi Estimasi Jarak Radial pada `23` Titik Kalibrasi | 73 |
+| **Tabel 4.7.** | Perbandingan Akurasi Estimasi Jarak Radial pada 23 Titik Kalibrasi | 73 |
 | **Tabel 4.8.** | Ringkasan Observasi *Grid* `U01`–`U09` | 74 |
 | **Tabel 4.9.** | Akurasi *Settled Window* pada 3 Model Propagasi | 76 |
 | **Tabel 4.10.** | Galat per Titik pada Konfigurasi Kalibrasi Terbaik | 77 |

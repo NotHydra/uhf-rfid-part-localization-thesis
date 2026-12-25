@@ -12,10 +12,11 @@
 | **Document Date** | October 2025 (PDF pp. 1–2) |
 | **PDF Length** | 448 pages |
 | **Copyright Statement** | © 2025 GS1 AISBL (p. 2) |
+| **Official Standard URL** | https://www.gs1.org/standards/tds |
 
 ## 2. Standard Citation (Harvard Style)
 
-> GS1, 2025. *EPC Tag Data Standard TDS*. Release 2.3, Ratified. GS1 AISBL.
+> GS1, 2025. *EPC Tag Data Standard (TDS), Release 2.3, Ratified Standard*. Brussels: GS1 AISBL. https://www.gs1.org/standards/tds.
 
 ## 3. Source-Supported Summary
 
