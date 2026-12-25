@@ -75,7 +75,7 @@ Dua *screenshot* tambahan direkam langsung dari *service stack* aktif menggunaka
 | Berkas | Halaman yang Direkam | Kegunaan dalam Bab IV |
 | :--- | :--- | :--- |
 | [`screenshots/ui_20261211_peta_premachining.png`](screenshots/ui_20261211_peta_premachining.png) | `/pre-machining/monitoring` (panel peta) | Membuktikan realisasi visualisasi denah $13{,}00\text{ m} \times 7{,}00\text{ m}$, segitiga antena, berkas radiasi $80^\circ$ HPBW, legenda status, dan pin posisi (`Gambar 4.2`) |
-| [`screenshots/ui_20261211_monitoring_status.png`](screenshots/ui_20261211_monitoring_status.png) | `/pre-machining/monitoring` (halaman penuh) | Membuktikan kartu ketersediaan koordinat, *badge* `TERTAHAN`, selang waktu pembacaan terakhir, dan jumlah antena aktif per *part* (`Gambar 4.19`) |
+| [`screenshots/ui_20261211_monitoring_status.png`](screenshots/ui_20261211_monitoring_status.png) | `/pre-machining/monitoring` (halaman penuh) | Membuktikan kartu ketersediaan koordinat, *badge* `TERTAHAN`, selang waktu pembacaan terakhir, dan jumlah antena aktif per *part* (`Gambar 4.20`) |
 
 ---
 Kembali ke: [Kontrak DOX Pengujian Black Box](AGENTS.md) | [Kontrak DOX Utama Tugas Akhir](../AGENTS.md)

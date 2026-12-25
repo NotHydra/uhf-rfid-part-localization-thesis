@@ -1,10 +1,35 @@
-# Bagian 2: Kalibrasi 3D-LDPL Seluruh Titik, Pencarian `2.065` Kombinasi, dan Kalibrasi Terbaik
+# Bagian 2: Pemodelan Teoretis Friis, Kalibrasi 3D-LDPL Seluruh Titik, Pencarian `2.065` Kombinasi, dan Kalibrasi Terbaik
 
-Bagian ini menyajikan kalibrasi **3D-LDPL** kanonis ($\text{RSSI}(d_{3\text{D}}) = \text{RSSI}_{0,i} - 10\,n_i\log_{10}(d_{3\text{D}})$, dengan $d_0 = 1{,}00\text{ m}$ dan $d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$) dalam tiga tahap berurutan berbasis regresi *Ordinary Least Squares* pada seluruh sampel RSSI mentah valid (`RAW_POOLED_OLS`). Tahap pertama menggunakan seluruh titik kalibrasi yang tersedia pada tiap antena. Tahap kedua mengevaluasi seluruh **`2.065` kombinasi subset titik** ($k \ge 3$; `A1`: `1.981` dari `11` titik, `A2`: `42` dari `6` titik, `A3`: `42` dari `6` titik) pada [`02_ldpl_combination_search_all.csv`](../results/02_ldpl_combination_search_all.csv). Tahap ketiga menjalankan kalibrasi pada himpunan titik terbaik, merangkum audit jarak miring terhadap jarak datar pada [`03_ldpl_selected_models_and_dxy_audit.csv`](../results/03_ldpl_selected_models_and_dxy_audit.csv), serta membandingkan persamaan dan akurasi estimasi jarak radial 3 model utama: **Kalibrasi Penuh**, **Kalibrasi Terbaik**, dan **Model Teoretis Friis *Backscatter* Dua Arah ($1/d^4$, Tag Logam)**.
+Bagian ini menyajikan penurunan model teoretis **Friis *Backscatter* Dua Arah ($1/d^4$, Tag Logam)** berbasis spesifikasi perangkat keras aktual diikuti kalibrasi empiris **3D-LDPL** kanonis ($\text{RSSI}(d_{3\text{D}}) = \text{RSSI}_{0,i} - 10\,n_i\log_{10}(d_{3\text{D}})$, dengan $d_0 = 1{,}00\text{ m}$ dan $d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$) berbasis regresi *Ordinary Least Squares* pada seluruh sampel RSSI mentah valid (`RAW_POOLED_OLS`). Evaluasi mencakup seluruh **`2.065` kombinasi subset titik** ($k \ge 3$; `A1`: `1.981` dari `11` titik, `A2`: `42` dari `6` titik, `A3`: `42` dari `6` titik) pada [`02_ldpl_combination_search_all.csv`](../results/02_ldpl_combination_search_all.csv), audit jarak miring terhadap jarak datar pada [`03_ldpl_selected_models_and_dxy_audit.csv`](../results/03_ldpl_selected_models_and_dxy_audit.csv), serta perbandingan persamaan dan akurasi estimasi jarak radial ketiga model utama.
 
 ---
 
-## 1. Kalibrasi Penuh Seluruh Titik (`ALL_RAW`)
+## 1. Model Teoretis Friis *Backscatter* Dua Arah ($1/d^4$, Tag Logam)
+
+Sebagai *baseline* fisika ruang bebas bagi sistem UHF RFID pasif monostatik, daya terima teoretis absolut diturunkan dari persamaan transmisi Friis *backscatter* dua arah ($\mathrm{RSSI} \propto 1/d^4$, kemiringan `-40,0 dB` per kelipatan 10 kali jarak; Khan dkk., 2024, Sec. 3.1, p. 3, Eq. 1) yang dikonversi ke skala dBm menggunakan parameter perangkat keras aktual Setup v2 dan *tag* logam. Tabel berikut merinci seluruh komponen *link budget* pada jarak acuan $d_0 = 1{,}00\text{ m}$.
+
+| Komponen *Link Budget* | Nilai | Keterangan dan Rujukan |
+| :--- | :---: | :--- |
+| Daya pancar *reader* ($P_T$) | `+30,0000 dBm` | Daya keluaran `1.000 mW` (Chainway, 2026b) |
+| *Gain* antena *reader* dua arah ($2 G_R$) | `+10,0000 dB` | Antena Ant-RC05 $G_R = 5{,}0\text{ dBi}$ (Chainway, 2020) |
+| *Gain* nominal *tag* logam dua arah ($2 G_T$) | `-6,0000 dB` | Estimasi $G_T = -3{,}0\text{ dBi}$ di atas baja (Zhang dkk., 2022) |
+| Rugi lintasan ruang bebas dua arah di $d_0 = 1{,}00\text{ m}$ | `-63,4707 dB` | $40\log_{10}(\lambda / (4\pi d_0))$, $f = 921{,}25\text{ MHz}$, $\lambda = 0{,}3254\text{ m}$ (Khan dkk., 2024) |
+| Faktor rugi transmisi *backscatter* ($10\log_{10} L$) | `-8,2391 dB` | Nominal $L = 0{,}15$ *tag* anti-logam (Zhang dkk., 2022) |
+| *Polarization loss* RHCP ke linier dua arah | `-6,0000 dB` | Rugi `-3,0 dB` per arah (Rubio dan Bolduc, 2026) |
+| *Cable loss* koaksial dua arah *Port* 1 & 3 | `-3,0000 dB` | Kabel `5,00 m` (`-1,5 dB` satu arah) |
+| *Cable loss* koaksial dua arah *Port* 2 | `-1,8000 dB` | Kabel `3,00 m` (`-0,9 dB` satu arah) |
+| **Total daya acuan $P_{r,0}$ pada $d_0 = 1{,}00\text{ m}$ (*Port* 1 & 3)** | **`-46,7098 dBm`** | Persamaan teoretis $P_{r,i}(d_{3\text{D}}) = -46{,}7098 - 40{,}0000\log_{10}(d_{3\text{D}})$ |
+| **Total daya acuan $P_{r,0}$ pada $d_0 = 1{,}00\text{ m}$ (*Port* 2)** | **`-45,5098 dBm`** | Persamaan teoretis $P_{r,2}(d_{3\text{D}}) = -45{,}5098 - 40{,}0000\log_{10}(d_{3\text{D}})$ |
+
+Perbandingan langsung antara kurva teoretis Friis *backscatter* dua arah dan sebaran data RSSI lapangan pada masing-masing antena ditunjukkan pada gambar berikut.
+
+![Kurva Model Teoretis Friis Backscatter Dua Arah per Antena](../charts/ldpl-1d/08_ldpl_3d_model_teoretis_friis_per_antena.png)
+
+Kurva teoretis tersebut berada `3,8` hingga `20,8 dB` di atas rata-rata pengukuran lapangan (`10,1–20,8 dB` pada `A1`, `10,8–19,9 dB` pada `A2`, dan `3,8–17,7 dB` pada `A3`) pada rentang $d_{3\text{D}} \in [1{,}56;\, 3{,}72]\text{ m}$ serta menurun jauh lebih curam (`-40,0 dB` per kelipatan 10 kali jarak) dibandingkan tren RSSI area kerja logam. Selisih sistematis ini memotivasi perlunya kalibrasi empiris 3D-LDPL mandiri per antena pada Subbagian 2 dan 3.
+
+---
+
+## 2. Kalibrasi Penuh Seluruh Titik (`ALL_RAW`)
 
 Kalibrasi penuh menggunakan seluruh titik yang tersedia pada setiap antena, yaitu `11` titik Antena 1, `6` titik Antena 2, dan `6` titik Antena 3 melalui regresi langsung pada seluruh sampel RSSI mentah valid (`RAW_POOLED_OLS`). Tabel berikut merangkum parameter kalibrasi penuh ketiga antena.
 
@@ -20,13 +45,13 @@ Kurva kalibrasi penuh untuk ketiga antena ditunjukkan pada gambar berikut. Setia
 
 ![Kurva Kalibrasi Penuh 3D-LDPL per Antena](../charts/ldpl-1d/05_ldpl_3d_kalibrasi_penuh_per_antena.png)
 
-Perbedaan antara $R^2_{\text{smp}}$ dan $R^2_{\text{titik}}$ perlu dinyatakan secara eksplisit. Nilai $R^2_{\text{smp}}$ menyatakan proporsi varians RSSI yang dijelaskan model pada seluruh sampel individual sehingga tertekan oleh keragaman di dalam setiap *window*, sedangkan $R^2_{\text{titik}}$ menyatakan proporsi varians yang dijelaskan pada rata-rata setiap titik jarak. Pemeringkatan kombinasi titik pada Subbagian 2 menggunakan $R^2_{\text{smp}}$ sebagai kriteria utama pada tingkat sampel, sedangkan $R^2_{\text{titik}}$ dilaporkan untuk menunjukkan kualitas kecocokan terhadap tren rata-rata titik.
+Perbedaan antara $R^2_{\text{smp}}$ dan $R^2_{\text{titik}}$ perlu dinyatakan secara eksplisit. Nilai $R^2_{\text{smp}}$ menyatakan proporsi varians RSSI yang dijelaskan model pada seluruh sampel individual sehingga tertekan oleh keragaman di dalam setiap *window*, sedangkan $R^2_{\text{titik}}$ menyatakan proporsi varians yang dijelaskan pada rata-rata setiap titik jarak. Pemeringkatan kombinasi titik pada Subbagian 3 menggunakan $R^2_{\text{smp}}$ sebagai kriteria utama pada tingkat sampel, sedangkan $R^2_{\text{titik}}$ dilaporkan untuk menunjukkan kualitas kecocokan terhadap tren rata-rata titik.
 
-Kegagalan kalibrasi penuh pada Antena 3 dan tertekannya $R^2_{\text{smp}}$ pada Antena 1 dan Antena 2 menunjukkan bahwa seluruh titik tidak membentuk satu tren pelemahan yang konsisten. Pemilihan titik secara manual tidak dapat dipertanggungjawabkan karena setiap peneliti dapat memilih himpunan yang berbeda. Subbagian 2 mengevaluasi seluruh kombinasi subset titik secara sistematis untuk menetapkan himpunan yang menghasilkan kualitas regresi terbaik tanpa melibatkan data uji.
+Kegagalan kalibrasi penuh pada Antena 3 dan tertekannya $R^2_{\text{smp}}$ pada Antena 1 dan Antena 2 menunjukkan bahwa seluruh titik tidak membentuk satu tren pelemahan yang konsisten. Pemilihan titik secara manual tidak dapat dipertanggungjawabkan karena setiap peneliti dapat memilih himpunan yang berbeda. Subbagian 3 mengevaluasi seluruh kombinasi subset titik secara sistematis untuk menetapkan himpunan yang menghasilkan kualitas regresi terbaik tanpa melibatkan data uji.
 
 ---
 
-## 2. Pencarian `2.065` Kombinasi Titik
+## 3. Pencarian `2.065` Kombinasi Titik
 
 Pemeringkatan `2.065` subset dijalankan berbasis regresi sampel mentah (`RAW_POOLED_OLS`) hanya pada metrik regresi 1D tanpa menggunakan data `U01–U09` guna mencegah *data leakage* (Kapoor dan Narayanan, 2023; Schyga dkk., 2022; Li dkk., 2026). Sesuai prinsip OLS dua parameter ($\text{df} = k - 2 \ge 2$; Illowsky dan Dean, 2023), pelemahan sinyal positif ($n_i > 0$; Pereira, 2025), serta evaluasi kualitas regresi (Chicco dkk., 2021), kombinasi hanya diterima apabila menghasilkan eksponen pelemahan positif dan menyisakan derajat kebebasan residual sekurang-kurangnya dua. Di antara kombinasi yang memenuhi kedua syarat tersebut, peringkat tertinggi diberikan kepada kombinasi dengan $R^2_{\text{smp}}$ terbesar dan simpangan baku residual terkecil.
 
@@ -34,11 +59,11 @@ Hasil pemeringkatan menetapkan himpunan 4 titik terbaik pada masing-masing anten
 
 ![Sebaran Kombinasi Titik Kalibrasi LDPL](../charts/ldpl-1d/04_ldpl_3d_perbandingan_kombinasi_titik.png)
 
-Kombinasi yang terpilih pada Antena 3 secara khusus mengeluarkan dua titik terjauh, yaitu `3,00` dan `3,50 m`. Pembuangan tersebut diperlukan karena kedua titik tersebut menunjukkan penguatan kembali sinyal akibat pantulan konstruktif sebagaimana dilaporkan pada Subbagian 1, sehingga keberadaannya memaksa kurva regresi berbalik arah dan menurunkan eksponen pelemahan menjadi `0,397`. Setelah kedua titik tersebut dikeluarkan, eksponen Antena 3 meningkat menjadi `1,721` dan $R^2_{\text{titik}}$ meningkat dari `0,1221` menjadi `0,9659`.
+Kombinasi yang terpilih pada Antena 3 secara khusus mengeluarkan dua titik terjauh, yaitu `3,00` dan `3,50 m`. Pembuangan tersebut diperlukan karena kedua titik tersebut menunjukkan penguatan kembali sinyal akibat pantulan konstruktif sebagaimana dilaporkan pada Subbagian 2, sehingga keberadaannya memaksa kurva regresi berbalik arah dan menurunkan eksponen pelemahan menjadi `0,397`. Setelah kedua titik tersebut dikeluarkan, eksponen Antena 3 meningkat menjadi `1,721` dan $R^2_{\text{titik}}$ meningkat dari `0,1221` menjadi `0,9659`.
 
 ---
 
-## 3. Kalibrasi Terbaik (`BEST_RAW`)
+## 4. Kalibrasi Terbaik (`BEST_RAW`)
 
 Kalibrasi pada himpunan titik terpilih menghasilkan parameter perambatan yang konsisten pada ketiga antena. Tabel berikut merangkum parameter kalibrasi terbaik.
 
@@ -62,7 +87,7 @@ Seluruh eksponen berada pada kisaran `1,113` hingga `1,721`, yaitu jauh lebih ke
 
 ---
 
-## 4. Kurva Perbandingan Penuh versus Terbaik per Antena
+## 5. Kurva Perbandingan Penuh versus Terbaik per Antena
 
 Perbandingan rinci antara kurva kalibrasi penuh dan kalibrasi terbaik untuk masing-masing antena secara individual ditunjukkan pada ketiga gambar berikut.
 
@@ -74,7 +99,7 @@ Perbandingan rinci antara kurva kalibrasi penuh dan kalibrasi terbaik untuk masi
 
 ---
 
-## 5. Audit Jarak Miring versus Jarak Datar dan Perbandingan Tiga Model Utama
+## 6. Audit Jarak Miring versus Jarak Datar dan Perbandingan Tiga Model Utama
 
 Tabel berikut membuktikan bahwa pengabaian elevasi $\Delta h = 1{,}20\text{–}1{,}25\text{ m}$ menekan eksponen $n_i$ secara sistematis sebesar `17,40%` hingga `39,15%` sehingga mengurangi kemiringan kurva pelemahan sinyal secara artifisial dibandingkan jarak rambat aktual 3D.
 
@@ -105,11 +130,11 @@ Perbandingan visual ketiga model utama pada rentang jarak kalibrasi terukur ($d_
 
 ![Perbandingan Kurva 3D-LDPL Empiris terhadap Model Teoretis Friis Backscatter Dua Arah](../charts/ldpl-1d/07_ldpl_3d_perbandingan_tiga_model_dan_friis.png)
 
-Grafik perbandingan tersebut memperlihatkan dua kesenjangan fisika utama antara teori ruang bebas dan area kerja logam. Pertama, tingkat daya terima empiris berada sekitar `9` hingga `21 dB` di bawah kurva teoretis Friis nominal *tag* logam akibat rugi *backscatter* aktual dan pergeseran *impedance matching* di atas struktur baja (Zhang dkk., 2022, Sec. 5.1.1). Kedua, laju penurunan RSSI empiris (`-11,1` hingga `-17,2 dB` per kelipatan 10 kali jarak) jauh lebih landai daripada penurunan teoretis $1/d^4$ (`-40,0 dB` per kelipatan 10 kali jarak) karena pantulan *multipath* dari permukaan baja memandu energi sinyal pada jarak lebih jauh.
+Grafik perbandingan tersebut memperlihatkan dua kesenjangan fisika utama antara teori ruang bebas dan area kerja logam. Pertama, tingkat daya terima empiris berada `3,8` hingga `20,8 dB` di bawah kurva teoretis Friis nominal *tag* logam akibat rugi *backscatter* aktual dan pergeseran *impedance matching* di atas struktur baja (Zhang dkk., 2022, Sec. 5.1.1). Kedua, laju penurunan RSSI empiris (`-11,1` hingga `-17,2 dB` per kelipatan 10 kali jarak) jauh lebih landai daripada penurunan teoretis $1/d^4$ (`-40,0 dB` per kelipatan 10 kali jarak) karena pantulan *multipath* dari permukaan baja memandu energi sinyal pada jarak lebih jauh.
 
 ---
 
-## 6. Akurasi Estimasi Jarak Radial
+## 7. Akurasi Estimasi Jarak Radial
 
 Perbandingan akurasi estimasi jarak radial dilakukan pada `23` titik kalibrasi (`A1` `11` titik, `A2` `6` titik, `A3` `6` titik) dengan membalik persamaan propagasi terhadap nilai RSSI `TM20` per *window* menggunakan $\hat{d}_{3\text{D}} = 10^{(\text{RSSI}_{0,i} - \text{RSSI}_i)/(10\,n_i)}$ dan proyeksi horizontal $\hat{d}_{xy} = \sqrt{\max(0, \hat{d}_{3\text{D}}^2 - \Delta h^2)}$.
 

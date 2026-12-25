@@ -8,8 +8,8 @@ globs: "thesis/manuscript/**/*.md"
 ## 1. Figure & Table Numbering, Captions, and Cross-Reference Discipline
 
 1. **Sequential Chapter-Prefixed Numbering**:
-   - Figures use **`Gambar X.Y`** (e.g., `Gambar 2.1` through `Gambar 2.10` in Chapter 2; `Gambar 3.1` through `Gambar 3.7` in Chapter 3; `Gambar 4.1` through `Gambar 4.31` in Chapter 4).
-   - Tables use **`Tabel X.Y`** (e.g., `Tabel 2.1` through `Tabel 2.4` in Chapter 2; `Tabel 3.1` through `Tabel 3.5` in Chapter 3; `Tabel 4.1` through `Tabel 4.14` in Chapter 4).
+   - Figures use **`Gambar X.Y`** (e.g., `Gambar 2.1` through `Gambar 2.10` in Chapter 2; `Gambar 3.1` through `Gambar 3.7` in Chapter 3; `Gambar 4.1` through `Gambar 4.32` in Chapter 4).
+   - Tables use **`Tabel X.Y`** (e.g., `Tabel 2.1` through `Tabel 2.4` in Chapter 2; `Tabel 3.1` through `Tabel 3.5` in Chapter 3; `Tabel 4.1` through `Tabel 4.15` in Chapter 4).
    - **Caption Placement**:
      - **Table captions (`Tabel X.Y ...`)** are placed **above** the table.
      - **Figure captions (`Gambar X.Y ...`)** are placed **below** the figure or Mermaid diagram block.

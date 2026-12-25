@@ -1,4 +1,4 @@
-"""Chart generation orchestrator for all 19 publication-grade thesis PNGs."""
+"""Chart generation orchestrator for all 20 publication-grade thesis PNGs."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from .grid_2d import (
 )
 from .ldpl_1d import (
     plot_1d_best_calibration_curves,
+    plot_1d_friis_backscatter_curves,
     plot_1d_full_calibration_curves,
     plot_1d_ldpl_single_antenna,
     plot_1d_three_model_comparison,
@@ -25,7 +26,7 @@ from .timelines import plot_calibration_timeline, plot_grid2d_timeline
 
 
 def generate_all_charts(ctx: dict, charts_dir: Path | None = None) -> list[Path]:
-    """Generate all 19 publication-grade PNG charts under charts/{timelines,ldpl-1d,grid-2d-summary}."""
+    """Generate all 20 publication-grade PNG charts under charts/{timelines,ldpl-1d,grid-2d-summary}."""
     configure_mpl()
     root_dir = charts_dir if charts_dir is not None else CHARTS_DIR
     created: list[Path] = []
@@ -76,7 +77,7 @@ def generate_all_charts(ctx: dict, charts_dir: Path | None = None) -> list[Path]
         plot_grid2d_timeline(p, port, ctx["rows_d2"])
         created.append(p)
 
-    # 2. Seven 1D 3D-LDPL charts (RAW calibration + unified 3-model comparison with Friis 1/d^4)
+    # 2. Eight 1D 3D-LDPL charts (RAW calibration, standalone Friis 1/d^4, & unified 3-model comparison)
     for idx, ant in enumerate(("A1", "A2", "A3"), 1):
         port, d_xy_all, smp_all, dh = ctx["ant_data"][ant]
         p = l_dir / f"0{idx}_ldpl_3d_antena{port}_kurva_kalibrasi.png"
@@ -97,6 +98,10 @@ def generate_all_charts(ctx: dict, charts_dir: Path | None = None) -> list[Path]
 
     p = l_dir / "07_ldpl_3d_perbandingan_tiga_model_dan_friis.png"
     plot_1d_three_model_comparison(p, ctx["ant_data"], ctx["selected_by_ant"])
+    created.append(p)
+
+    p = l_dir / "08_ldpl_3d_model_teoretis_friis_per_antena.png"
+    plot_1d_friis_backscatter_curves(p, ctx["ant_data"])
     created.append(p)
 
     # 3. Six 2D summary charts (3 core models under uniform TM20 inference)
@@ -134,6 +139,7 @@ __all__ = [
     "generate_all_charts",
     "id_comma_formatter",
     "plot_1d_best_calibration_curves",
+    "plot_1d_friis_backscatter_curves",
     "plot_1d_full_calibration_curves",
     "plot_1d_ldpl_single_antenna",
     "plot_1d_three_model_comparison",

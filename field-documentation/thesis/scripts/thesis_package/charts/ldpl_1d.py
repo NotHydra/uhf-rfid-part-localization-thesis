@@ -469,6 +469,167 @@ def plot_1d_best_calibration_curves(
     plt.close(fig)
 
 
+def plot_1d_friis_backscatter_curves(
+    out_path: Path,
+    ant_data: dict[str, tuple[int, list[float], list[np.ndarray], float]],
+) -> None:
+    """1x3 standalone hardware-grounded Friis two-way backscatter (1/d^4, metal tag) curves vs field RSSI."""
+    fig, axes = plt.subplots(1, 3, figsize=(15.4, 5.45))
+    rng = np.random.default_rng(409)
+    x_friis = np.linspace(0.50, 3.88, 400)
+
+    for ax, ant in zip(axes, ("A1", "A2", "A3")):
+        port, d_xy_all, samples_all, delta_h = ant_data[ant]
+        d3d_all = [math.hypot(d, delta_h) for d in d_xy_all]
+
+        all_x = np.concatenate(
+            [np.full(len(arr), d) + rng.uniform(-0.016, 0.016, size=len(arr)) for d, arr in zip(d3d_all, samples_all)]
+        )
+        all_y = np.concatenate(samples_all)
+        ax.scatter(
+            all_x,
+            all_y,
+            s=9,
+            alpha=0.14,
+            color="#2563eb",
+            edgecolors="none",
+            rasterized=True,
+            label="Sampel RSSI Mentah",
+            zorder=2,
+        )
+
+        mean_pts = [float(np.mean(arr)) for arr in samples_all]
+        ax.scatter(
+            d3d_all,
+            mean_pts,
+            s=38,
+            facecolor="#ffffff",
+            edgecolor=C_NAVY,
+            linewidth=1.3,
+            marker="o",
+            label="Rata-Rata Mentah per Titik",
+            zorder=7,
+        )
+
+        c_nom = FRIIS_CABLE_LOSS_ONE_WAY_DB[port]
+        y_friis = compute_friis_two_way_backscatter_dbm(
+            x_friis,
+            pt_dbm=FRIIS_PT_DBM,
+            gr_dbi=FRIIS_GR_DBI,
+            gt_dbi=FRIIS_GT_METAL_DBI,
+            freq_hz=FRIIS_FREQ_HZ,
+            loss_factor=FRIIS_LOSS_FACTOR_METAL,
+            pol_loss_one_way_db=FRIIS_POL_LOSS_ONE_WAY_DB,
+            cable_loss_one_way_db=c_nom,
+        )
+        r0_friis = float(
+            compute_friis_two_way_backscatter_dbm(
+                1.0,
+                pt_dbm=FRIIS_PT_DBM,
+                gr_dbi=FRIIS_GR_DBI,
+                gt_dbi=FRIIS_GT_METAL_DBI,
+                freq_hz=FRIIS_FREQ_HZ,
+                loss_factor=FRIIS_LOSS_FACTOR_METAL,
+                pol_loss_one_way_db=FRIIS_POL_LOSS_ONE_WAY_DB,
+                cable_loss_one_way_db=c_nom,
+            )
+        )
+        friis_at_pts = np.asarray(
+            compute_friis_two_way_backscatter_dbm(
+                np.asarray(d3d_all, dtype=float),
+                pt_dbm=FRIIS_PT_DBM,
+                gr_dbi=FRIIS_GR_DBI,
+                gt_dbi=FRIIS_GT_METAL_DBI,
+                freq_hz=FRIIS_FREQ_HZ,
+                loss_factor=FRIIS_LOSS_FACTOR_METAL,
+                pol_loss_one_way_db=FRIIS_POL_LOSS_ONE_WAY_DB,
+                cable_loss_one_way_db=c_nom,
+            ),
+            dtype=float,
+        )
+        gaps = friis_at_pts - np.asarray(mean_pts, dtype=float)
+        gap_min = float(np.min(gaps))
+        gap_max = float(np.max(gaps))
+
+        ax.plot(
+            x_friis,
+            y_friis,
+            color=C_FRIIS,
+            ls="-.",
+            lw=2.3,
+            label=r"Friis Backscatter 2-Arah Tag Logam ($1/d^4$)",
+            zorder=5,
+        )
+
+        ax.axvline(1.0, color="#64748b", ls=":", lw=0.9, alpha=0.7, zorder=1)
+        ax.scatter(
+            [1.0],
+            [r0_friis],
+            marker="D",
+            s=48,
+            facecolor="none",
+            edgecolor=C_FRIIS,
+            linewidth=1.5,
+            label=r"Titik Referensi $d_0 = 1{,}00$ m",
+            zorder=8,
+        )
+
+        info_txt = (
+            rf"$P_{{r,0}} = {fmt_id(r0_friis, 2).replace(',', '{,}')}\ \mathrm{{dBm}}$, "
+            rf"$n = 4{{,}}00$, kabel $= {fmt_id(2.0 * c_nom, 1).replace(',', '{,}')}\ \mathrm{{dB}}$"
+            "\n"
+            rf"Selisih vs lapangan: ${fmt_id(gap_min, 1).replace(',', '{,}')}$–${fmt_id(gap_max, 1).replace(',', '{,}')}\ \mathrm{{dB}}$"
+        )
+        ax.text(
+            0.03,
+            0.032,
+            info_txt,
+            transform=ax.transAxes,
+            fontsize=7.0,
+            linespacing=1.42,
+            va="bottom",
+            ha="left",
+            color=C_NAVY,
+            bbox=dict(boxstyle="round,pad=0.45", facecolor="#f8fafc", edgecolor=C_BORDER, linewidth=0.95, alpha=0.96),
+            zorder=8,
+        )
+
+        cable_len_str = "3,00 m" if port == 2 else "5,00 m"
+        ax.set_xlim(0.50, 3.88)
+        ax.xaxis.set_major_locator(MultipleLocator(0.5))
+        ax.xaxis.set_major_formatter(id_comma_formatter(1))
+        ax.set_ylim(-92.0, -32.0)
+        ax.yaxis.set_major_locator(MultipleLocator(10.0))
+        ax.yaxis.set_major_formatter(id_comma_formatter(0))
+        ax.set_title(f"{PORT_NAMES[port]} (kabel {cable_len_str})", fontsize=9.8, pad=6)
+        ax.set_xlabel(r"Jarak Miring 3D dari Antena, $d_{3\mathrm{D}}$ (m)")
+        ax.set_ylabel("RSSI (dBm)")
+
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.942),
+        ncol=4,
+        frameon=True,
+        facecolor="#f8fafc",
+        edgecolor=C_BORDER,
+        fontsize=7.8,
+        markerscale=1.08,
+    )
+    fig.suptitle(
+        r"Kurva Model Teoretis Friis Backscatter Dua Arah ($1/d^4$) terhadap Data RSSI Lapangan per Antena",
+        fontsize=11.4,
+        fontweight="bold",
+        y=0.988,
+    )
+    fig.tight_layout(rect=[0, 0, 1, 0.875])
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=DPI)
+    plt.close(fig)
+
+
 def plot_1d_three_model_comparison(
     out_path: Path,
     ant_data: dict[str, tuple[int, list[float], list[np.ndarray], float]],

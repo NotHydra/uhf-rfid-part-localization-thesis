@@ -14,14 +14,15 @@
 | **Tabel 4.1.** | Realisasi Komponen Sistem Lokalisasi | 62 |
 | **Tabel 4.2.** | Hasil Pengujian *Black Box* `BB-01`–`BB-23` terhadap Kebutuhan Fungsional Inti | 65 |
 | **Tabel 4.3.** | Ringkasan Data Kalibrasi per Antena | 69 |
-| **Tabel 4.4.** | Parameter Kalibrasi Penuh 3D-LDPL per Antena | 69 |
-| **Tabel 4.5.** | Parameter Kalibrasi Terbaik 3D-LDPL per Antena | 72 |
-| **Tabel 4.6.** | Perbandingan Persamaan Matematis Model Propagasi 1D per Antena | 73 |
-| **Tabel 4.7.** | Perbandingan Akurasi Estimasi Jarak Radial pada 23 Titik Kalibrasi | 73 |
-| **Tabel 4.8.** | Ringkasan Observasi *Grid* `U01`–`U09` | 74 |
-| **Tabel 4.9.** | Akurasi *Settled Window* pada 3 Model Propagasi | 76 |
-| **Tabel 4.10.** | Galat per Titik pada Konfigurasi Kalibrasi Terbaik | 77 |
-| **Tabel 4.11.** | Presisi Keterulangan dan Ketersediaan Koordinat pada *Sliding Window* | 80 |
-| **Tabel 4.12.** | Matriks Pemilihan Konfigurasi Model Final | 85 |
-| **Tabel 4.13.** | Parameter Konfigurasi Final | 86 |
-| **Tabel 4.14.** | Hasil Re-Inferensi Data Lapangan *Tag* Uji pada Konfigurasi Final | 88 |
+| **Tabel 4.4.** | Rincian Parameter *Link Budget* Model Teoretis Friis *Backscatter* Dua Arah pada $d_0 = 1{,}00\text{ m}$ | 69 |
+| **Tabel 4.5.** | Parameter Kalibrasi Penuh 3D-LDPL per Antena | 70 |
+| **Tabel 4.6.** | Parameter Kalibrasi Terbaik 3D-LDPL per Antena | 72 |
+| **Tabel 4.7.** | Perbandingan Persamaan Matematis Model Propagasi 1D per Antena | 73 |
+| **Tabel 4.8.** | Perbandingan Akurasi Estimasi Jarak Radial pada 23 Titik Kalibrasi | 73 |
+| **Tabel 4.9.** | Ringkasan Observasi *Grid* `U01`–`U09` | 74 |
+| **Tabel 4.10.** | Akurasi *Settled Window* pada 3 Model Propagasi | 76 |
+| **Tabel 4.11.** | Galat per Titik pada Konfigurasi Kalibrasi Terbaik | 77 |
+| **Tabel 4.12.** | Presisi Keterulangan dan Ketersediaan Koordinat pada *Sliding Window* | 80 |
+| **Tabel 4.13.** | Matriks Pemilihan Konfigurasi Model Final | 85 |
+| **Tabel 4.14.** | Parameter Konfigurasi Final | 86 |
+| **Tabel 4.15.** | Hasil Re-Inferensi Data Lapangan *Tag* Uji pada Konfigurasi Final | 88 |

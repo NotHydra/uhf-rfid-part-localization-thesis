@@ -1,4 +1,4 @@
-"""Pixel-level visual regression test for all 19 generated thesis PNG charts."""
+"""Pixel-level visual regression test for all 20 generated thesis PNG charts."""
 
 from __future__ import annotations
 
@@ -25,6 +25,7 @@ EXPECTED_CHART_RELPATHS = sorted(
         "ldpl-1d/05_ldpl_3d_kalibrasi_penuh_per_antena.png",
         "ldpl-1d/06_ldpl_3d_kalibrasi_terbaik_per_antena.png",
         "ldpl-1d/07_ldpl_3d_perbandingan_tiga_model_dan_friis.png",
+        "ldpl-1d/08_ldpl_3d_model_teoretis_friis_per_antena.png",
         "grid-2d-summary/01_grid_2d_peta_vektor_ringkasan.png",
         "grid-2d-summary/02_grid_2d_galat_per_titik.png",
         "grid-2d-summary/03_grid_2d_galat_per_zona.png",

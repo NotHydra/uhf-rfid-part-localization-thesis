@@ -9,8 +9,22 @@ from pathlib import Path
 
 import numpy as np
 
-from .config import EPS_MAX, REPORTS_DIR, RESULTS_DIR, THESIS_FD_ROOT, U_GRID
+from .config import (
+    EPS_MAX,
+    FRIIS_CABLE_LOSS_ONE_WAY_DB,
+    FRIIS_FREQ_HZ,
+    FRIIS_GR_DBI,
+    FRIIS_GT_METAL_DBI,
+    FRIIS_LOSS_FACTOR_METAL,
+    FRIIS_POL_LOSS_ONE_WAY_DB,
+    FRIIS_PT_DBM,
+    REPORTS_DIR,
+    RESULTS_DIR,
+    THESIS_FD_ROOT,
+    U_GRID,
+)
 from .io_utils import fmt_id, fmt_int_id
+from .ldpl import compute_friis_two_way_backscatter_dbm
 from .signal_processing import truncated_mean
 
 
@@ -143,8 +157,9 @@ def audit_markdown_reports(
                 mismatches.append(f"{r01.name} row {idx} mismatch: got {got} != exp {exp}")
 
     # 3. Report 02 cell-by-cell audit
-    # Table 1: 3 full rows; Table 2: 3 best rows; Table 3: 6 d_3D vs d_xy audit rows;
-    # Table 4: 9 explicit equations (3 models x 3 antennas); Table 5: 3 radial accuracy rows.
+    # Table 1: 10 Friis link-budget rows; Table 2: 3 full rows; Table 3: 3 best rows;
+    # Table 4: 6 d_3D vs d_xy audit rows; Table 5: 9 explicit equations (3 models x 3 antennas);
+    # Table 6: 3 radial accuracy rows.
     r02 = rep_dir / "02-ldpl-calibration-and-subset-search.md"
     t02 = _parse_md_tables(r02)
 
@@ -167,16 +182,52 @@ def audit_markdown_reports(
             if got[1:2] + got[3:] != exp_vals:
                 mismatches.append(f"{r02.name} {label} row {idx} ({ant} {tag}) mismatch: got {got[1:2]+got[3:]} != {exp_vals}")
 
-    if len(t02) != 5:
-        mismatches.append(f"{r02.name} table count {len(t02)} != 5")
+    if len(t02) != 6:
+        mismatches.append(f"{r02.name} table count {len(t02)} != 6")
     else:
-        _audit_r02_model_table(t02[0][1:], "ALL_RAW", "Table 1 (full)")
-        _audit_r02_model_table(t02[1][1:], "BEST_COMB_K4", "Table 2 (best)")
-
-        if len(t02[2][1:]) != len(ctx["csv03_rows"]):
-            mismatches.append(f"{r02.name} Table 3 row count {len(t02[2][1:])} != {len(ctx['csv03_rows'])}")
+        if len(t02[0][1:]) != 10:
+            mismatches.append(f"{r02.name} Table 1 (Friis link budget) row count {len(t02[0][1:])} != 10")
         else:
-            for r_idx, (mdr, rr) in enumerate(zip(t02[2][1:], ctx["csv03_rows"])):
+            p0_p13 = float(
+                compute_friis_two_way_backscatter_dbm(
+                    1.0,
+                    pt_dbm=FRIIS_PT_DBM,
+                    gr_dbi=FRIIS_GR_DBI,
+                    gt_dbi=FRIIS_GT_METAL_DBI,
+                    freq_hz=FRIIS_FREQ_HZ,
+                    loss_factor=FRIIS_LOSS_FACTOR_METAL,
+                    pol_loss_one_way_db=FRIIS_POL_LOSS_ONE_WAY_DB,
+                    cable_loss_one_way_db=FRIIS_CABLE_LOSS_ONE_WAY_DB[1],
+                )
+            )
+            p0_p2 = float(
+                compute_friis_two_way_backscatter_dbm(
+                    1.0,
+                    pt_dbm=FRIIS_PT_DBM,
+                    gr_dbi=FRIIS_GR_DBI,
+                    gt_dbi=FRIIS_GT_METAL_DBI,
+                    freq_hz=FRIIS_FREQ_HZ,
+                    loss_factor=FRIIS_LOSS_FACTOR_METAL,
+                    pol_loss_one_way_db=FRIIS_POL_LOSS_ONE_WAY_DB,
+                    cable_loss_one_way_db=FRIIS_CABLE_LOSS_ONE_WAY_DB[2],
+                )
+            )
+            got_p13 = _clean_md_cell(t02[0][1:][8][1])
+            got_p2 = _clean_md_cell(t02[0][1:][9][1])
+            exp_p13 = f"{fmt_id(p0_p13, 4)} dBm"
+            exp_p2 = f"{fmt_id(p0_p2, 4)} dBm"
+            if got_p13 != exp_p13:
+                mismatches.append(f"{r02.name} Table 1 row 8 (Port 1 & 3 Pr,0) mismatch: got {got_p13} != {exp_p13}")
+            if got_p2 != exp_p2:
+                mismatches.append(f"{r02.name} Table 1 row 9 (Port 2 Pr,0) mismatch: got {got_p2} != {exp_p2}")
+
+        _audit_r02_model_table(t02[1][1:], "ALL_RAW", "Table 2 (full)")
+        _audit_r02_model_table(t02[2][1:], "BEST_COMB_K4", "Table 3 (best)")
+
+        if len(t02[3][1:]) != len(ctx["csv03_rows"]):
+            mismatches.append(f"{r02.name} Table 4 row count {len(t02[3][1:])} != {len(ctx['csv03_rows'])}")
+        else:
+            for r_idx, (mdr, rr) in enumerate(zip(t02[3][1:], ctx["csv03_rows"])):
                 got = [_clean_md_cell(x) for x in mdr]
                 exp = [
                     fmt_id(float(rr["n_d3d"]), 3),
@@ -186,15 +237,15 @@ def audit_markdown_reports(
                     f"{fmt_id(float(rr['n_shift_dxy_vs_d3d_pct']), 2)}%",
                 ]
                 if got[1:] != exp:
-                    mismatches.append(f"{r02.name} Table 3 row {r_idx} mismatch: got {got[1:]} != {exp}")
+                    mismatches.append(f"{r02.name} Table 4 row {r_idx} mismatch: got {got[1:]} != {exp}")
 
-        if len(t02[3][1:]) != 9:
-            mismatches.append(f"{r02.name} Table 4 (equations) row count {len(t02[3][1:])} != 9")
+        if len(t02[4][1:]) != 9:
+            mismatches.append(f"{r02.name} Table 5 (equations) row count {len(t02[4][1:])} != 9")
 
-        if len(t02[4][1:]) != len(ctx["radial_1d_eval"]):
-            mismatches.append(f"{r02.name} Table 5 row count {len(t02[4][1:])} != {len(ctx['radial_1d_eval'])}")
+        if len(t02[5][1:]) != len(ctx["radial_1d_eval"]):
+            mismatches.append(f"{r02.name} Table 6 row count {len(t02[5][1:])} != {len(ctx['radial_1d_eval'])}")
         else:
-            for r_idx, (mdr, rev) in enumerate(zip(t02[4][1:], ctx["radial_1d_eval"])):
+            for r_idx, (mdr, rev) in enumerate(zip(t02[5][1:], ctx["radial_1d_eval"])):
                 got = [_clean_md_cell(x) for x in mdr]
                 exp = [
                     fmt_id(rev["mae_xy_a1"], 3),
@@ -206,7 +257,7 @@ def audit_markdown_reports(
                     f"{rev['clamps']}/{rev['total_windows']}",
                 ]
                 if got[1:] != exp:
-                    mismatches.append(f"{r02.name} Table 5 row {r_idx} ({rev['model_key']}) mismatch: got {got[1:]} != {exp}")
+                    mismatches.append(f"{r02.name} Table 6 row {r_idx} ({rev['model_key']}) mismatch: got {got[1:]} != {exp}")
 
     expect_substr(r02, "-76,78", "A2 3.00m raw mean in prose")
 

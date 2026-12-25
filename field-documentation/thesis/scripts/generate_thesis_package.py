@@ -10,7 +10,7 @@ to the modular `thesis_package` library:
   - `thesis_package.trilateration`: closed-form 2D LLS trilateration & chi-square residual
   - `thesis_package.evaluation_1d` & `evaluation_2d`: 1D radial & 2D U01-U09 evaluation (3 models, TM20 inference)
   - `thesis_package.pipeline`: `compute_all` & CSV persistence
-  - `thesis_package.charts`: 19 publication-grade PNG generators (`timelines`, `ldpl_1d`, `grid_2d`)
+  - `thesis_package.charts`: 20 publication-grade PNG generators (`timelines`, `ldpl_1d`, `grid_2d`)
   - `thesis_package.audit`: CSV verification & Markdown report parity/hygiene checks
   - `thesis_package.reporting`: console summary table output
 
@@ -85,6 +85,7 @@ from thesis_package import (
     load_csv_rows,
     parse_ts,
     plot_1d_best_calibration_curves,
+    plot_1d_friis_backscatter_curves,
     plot_1d_full_calibration_curves,
     plot_1d_ldpl_single_antenna,
     plot_1d_three_model_comparison,
