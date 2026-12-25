@@ -1,6 +1,6 @@
 # KATA PENGANTAR
 
-Puji dan syukur penulis panjatkan ke hadirat Tuhan Yang Maha Esa atas rahmat dan karunia-Nya, sehingga laporan tugas akhir berjudul "Rancang Bangun Sistem Lokalisasi *Part* Alat Berat Berbasis UHF RFID Menggunakan Trilaterasi dan Model *Log-Distance Path Loss* pada Area *Pre-Machining* PT Komatsu Remanufacturing Asia" ini dapat diselesaikan untuk memenuhi salah satu syarat memperoleh gelar Sarjana Komputer (S.Kom.) pada Program Studi Informatika, Institut Teknologi Kalimantan. Penulis menyampaikan terima kasih sebesar-besarnya kepada:
+Laporan tugas akhir berjudul "Rancang Bangun Sistem Lokalisasi *Part* Alat Berat Berbasis UHF RFID Menggunakan Trilaterasi dan Model *Log-Distance Path Loss* pada Area *Pre-Machining* PT Komatsu Remanufacturing Asia" ini disusun untuk memenuhi salah satu syarat memperoleh gelar Sarjana Komputer (S.Kom.) pada Program Studi Informatika, Institut Teknologi Kalimantan. Atas dukungan dan bantuan berbagai pihak selama penyusunan laporan ini, penulis menyampaikan terima kasih kepada:
 
 1. Bapak Boby Mugi Pratama, S.Si., M.Han., selaku Dosen Pembimbing Utama, atas arahan ilmiah, bimbingan metodologis, kesabaran, dan motivasi sejak awal penelitian hingga terselesaikannya laporan tugas akhir ini.
 2. Bapak Adi Mahmud Jaya Marindra, S.T., M.Eng., Ph.D., selaku Dosen Pembimbing Pendamping, atas telaah kritis, wawasan teknologi nirkabel dan frekuensi radio, serta masukan konstruktif dalam perancangan, kalibrasi, dan evaluasi sistem.
