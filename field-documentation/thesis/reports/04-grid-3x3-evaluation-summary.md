@@ -10,9 +10,9 @@ Berbeda dari tahap kalibrasi luring yang meregresi seluruh sampel mentah agar va
 
 | Model Propagasi + `LLS_2D` | `MAE` (`m`) | `RMSE` (`m`) | Maks $e_k$ (`m`) | `< 1,0 m` | *Clamp* | `MAE` Dalam / Tepi / Luar (`m`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Friis *Backscatter* 2-Arah (`FRIIS_METAL_2WAY`)** | `1,686` | `1,770` | `2,800` | `2/9` | `0/27` | `2,194 / 1,764 / 1,100` |
 | **Kalibrasi Penuh (`ALL_RAW`)** | `8,680` | `12,679` | `24,496` | `0/9` | `8/27` | `1,422 / 13,502 / 11,117` |
 | **Kalibrasi Terbaik (`BEST_RAW`)** *(Utama)* | **`1,397`** | **`1,455`** | `2,087` | **`2/9`** | `3/27` | `1,415 / 1,380 / 1,396` |
-| **Friis *Backscatter* 2-Arah (`FRIIS_METAL_2WAY`)** | `1,686` | `1,770` | `2,800` | `2/9` | `0/27` | `2,194 / 1,764 / 1,100` |
 
 ![Peta Vektor Galat Lokalisasi 2D pada 3 Model Propagasi](../charts/grid-2d-summary/01_grid_2d_peta_vektor_ringkasan.png)
 
@@ -28,9 +28,9 @@ Evaluasi *sliding window* yang tidak bertumpang tindih (**`600` *window* pada `2
 
 | Model (`LLS_2D`, `TM20`) | `2,5 s` `TERKINI` | `2,5 s` `INSUFF` | `2,5 s` `ANOM/OOB` | `2,5 s` $s_{xy}$ (`m`) | `2,5 s` `MAE` (`m`) | `3,0 s` `TERKINI` / $s_{xy}$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Friis *Backscatter* 2-Arah (`FRIIS_METAL_2WAY`)** | **`0,17%`** | `15,50%` | **`84,33%`** | `-` | `3,058` | **`0,00% / -`** |
 | **Kalibrasi Penuh (`ALL_RAW`)** | `25,17%` | `15,50%` | `59,33%` | `0,318` | `1,398` | `25,10% / 0,314 m` |
 | **Kalibrasi Terbaik (`BEST_RAW`)** | **`60,17%`** | `15,50%` | **`24,33%`** | **`0,147`** | `1,509` | `61,85% / 0,092 m` |
-| **Friis *Backscatter* 2-Arah (`FRIIS_METAL_2WAY`)** | **`0,17%`** | `15,50%` | **`84,33%`** | `-` | `3,058` | **`0,00% / -`** |
 
 Catatan metodologi evaluasi *sliding window*: (a) Nilai rata-rata $s_{xy}$ pada `2,5 s` dihitung hanya atas titik uji yang memiliki $\ge 2$ *window* `TERKINI` (`9/9` titik untuk `BEST_RAW` di `2,5 s`, `8/9` di `3,0 s` karena `U08` turun di bawah `2` *window* valid; `5/9` untuk `ALL_RAW`; `0/9` untuk `FRIIS_METAL_2WAY`); (b) pada `ALL_RAW`, penegakan batas area $[0{,}00, 13{,}00]\text{ m} \times [0{,}00, 7{,}00]\text{ m}$ menolak `36,33%` *window* berkoordinat negatif (`U01`, `U02`, `U06`) sebagai `TERTAHAN`, sedangkan `BEST_RAW` dan `FRIIS_METAL_2WAY` mencatat `0,00%` keluar batas; serta (c) kolom `received_at_wita` pada CSV sumber direkam beresolusi detik bulat (`1 s`), sehingga *window* `2,5 s` berurutan secara deterministik bergantian merangkum `3` dan `2` stempel detik bulat.
 

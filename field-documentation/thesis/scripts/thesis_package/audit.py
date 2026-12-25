@@ -236,7 +236,7 @@ def audit_markdown_reports(
     t04 = _parse_md_tables(r04)
     trd = _parse_md_tables(readme)
 
-    sw_keys = ["ALL_RAW", ctx["featured_key"], "FRIIS_METAL_2WAY"]
+    sw_keys = ["FRIIS_METAL_2WAY", "ALL_RAW", ctx["featured_key"]]
     ordered_3 = [(mkey, "TM20") for mkey in sw_keys]
 
     if len(t04[0][1:]) != len(ordered_3):

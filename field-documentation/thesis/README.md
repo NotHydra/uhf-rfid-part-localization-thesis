@@ -23,9 +23,9 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 
 | Model Kalibrasi / Teoretis | `MAE` (`m`) | `RMSE` (`m`) | Maks $e_k$ (`m`) | `< 1,0 m` | *Clamp* | `2,5 s` `TERKINI` | `2,5 s` `ANOM/OOB` | `2,5 s` $s_{xy}$ (`m`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Friis *Backscatter* 2-Arah (`FRIIS_METAL_2WAY`)** | `1,686` | `1,770` | `2,800` | `2/9` | `0/27` | `0,2%` | `84,3%` | `-` |
 | **Kalibrasi Penuh (`ALL_RAW`)** | `8,680` | `12,679` | `24,496` | `0/9` | `8/27` | `25,2%` | `59,3%` | `0,318` |
 | **Kalibrasi Terbaik (`BEST_RAW`)** *(Utama)* | **`1,397`** | **`1,455`** | `2,087` | **`2/9`** | `3/27` | **`60,2%`** | **`24,3%`** | **`0,147`** |
-| **Friis *Backscatter* 2-Arah (`FRIIS_METAL_2WAY`)** | `1,686` | `1,770` | `2,800` | `2/9` | `0/27` | `0,2%` | `84,3%` | `-` |
 
 ---
 

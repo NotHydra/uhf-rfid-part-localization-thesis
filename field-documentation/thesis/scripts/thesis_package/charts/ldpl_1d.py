@@ -518,25 +518,7 @@ def plot_1d_three_model_comparison(
             zorder=7,
         )
 
-        # Curve 1: Kalibrasi Penuh (Empiris, seluruh titik)
-        x_lo_a = np.linspace(0.50, float(d3d_all[0]), 120)
-        x_hi_a = np.linspace(float(d3d_all[0]), float(d3d_all[-1]), 180)
-        ax.plot(x_hi_a, fit_all_raw["rssi0"] - 10.0 * fit_all_raw["n_exp"] * np.log10(x_hi_a), color=C_ALL, ls="--", lw=2.1, label="Kalibrasi Penuh (Empiris)", zorder=5)
-        ax.plot(x_lo_a, fit_all_raw["rssi0"] - 10.0 * fit_all_raw["n_exp"] * np.log10(x_lo_a), color=C_ALL, ls=":", lw=1.5, alpha=0.75, zorder=4)
-        if float(d3d_all[-1]) < 3.88 - 1e-6:
-            x_rt_a = np.linspace(float(d3d_all[-1]), 3.88, 90)
-            ax.plot(x_rt_a, fit_all_raw["rssi0"] - 10.0 * fit_all_raw["n_exp"] * np.log10(x_rt_a), color=C_ALL, ls=":", lw=1.5, alpha=0.75, zorder=4)
-
-        # Curve 2: Kalibrasi Terbaik (Empiris, 4 titik terpilih)
-        x_lo_b = np.linspace(0.50, float(d3d_br[0]), 120)
-        x_hi_b = np.linspace(float(d3d_br[0]), float(d3d_br[-1]), 180)
-        ax.plot(x_hi_b, fit_best_raw["rssi0"] - 10.0 * fit_best_raw["n_exp"] * np.log10(x_hi_b), color=C_BEST, ls="-", lw=2.4, label="Kalibrasi Terbaik (Empiris, 4 Titik)", zorder=6)
-        ax.plot(x_lo_b, fit_best_raw["rssi0"] - 10.0 * fit_best_raw["n_exp"] * np.log10(x_lo_b), color=C_BEST, ls=":", lw=1.6, alpha=0.80, zorder=5)
-        if float(d3d_br[-1]) < 3.88 - 1e-6:
-            x_rt_b = np.linspace(float(d3d_br[-1]), 3.88, 90)
-            ax.plot(x_rt_b, fit_best_raw["rssi0"] - 10.0 * fit_best_raw["n_exp"] * np.log10(x_rt_b), color=C_BEST, ls=":", lw=1.6, alpha=0.80, zorder=5)
-
-        # Curve 3: Single hardware-grounded Friis two-way backscatter (1/d^4, nominal metal tag)
+        # Curve 1: Single hardware-grounded Friis two-way backscatter (1/d^4, nominal metal tag)
         c_nom = FRIIS_CABLE_LOSS_ONE_WAY_DB[port]
         y_friis = compute_friis_two_way_backscatter_dbm(
             x_friis,
@@ -569,6 +551,24 @@ def plot_1d_three_model_comparison(
             label=r"Friis Backscatter 2-Arah Tag Logam ($1/d^4$)",
             zorder=5,
         )
+
+        # Curve 2: Kalibrasi Penuh (Empiris, seluruh titik)
+        x_lo_a = np.linspace(0.50, float(d3d_all[0]), 120)
+        x_hi_a = np.linspace(float(d3d_all[0]), float(d3d_all[-1]), 180)
+        ax.plot(x_hi_a, fit_all_raw["rssi0"] - 10.0 * fit_all_raw["n_exp"] * np.log10(x_hi_a), color=C_ALL, ls="--", lw=2.1, label="Kalibrasi Penuh (Empiris)", zorder=5)
+        ax.plot(x_lo_a, fit_all_raw["rssi0"] - 10.0 * fit_all_raw["n_exp"] * np.log10(x_lo_a), color=C_ALL, ls=":", lw=1.5, alpha=0.75, zorder=4)
+        if float(d3d_all[-1]) < 3.88 - 1e-6:
+            x_rt_a = np.linspace(float(d3d_all[-1]), 3.88, 90)
+            ax.plot(x_rt_a, fit_all_raw["rssi0"] - 10.0 * fit_all_raw["n_exp"] * np.log10(x_rt_a), color=C_ALL, ls=":", lw=1.5, alpha=0.75, zorder=4)
+
+        # Curve 3: Kalibrasi Terbaik (Empiris, 4 titik terpilih)
+        x_lo_b = np.linspace(0.50, float(d3d_br[0]), 120)
+        x_hi_b = np.linspace(float(d3d_br[0]), float(d3d_br[-1]), 180)
+        ax.plot(x_hi_b, fit_best_raw["rssi0"] - 10.0 * fit_best_raw["n_exp"] * np.log10(x_hi_b), color=C_BEST, ls="-", lw=2.4, label="Kalibrasi Terbaik (Empiris, 4 Titik)", zorder=6)
+        ax.plot(x_lo_b, fit_best_raw["rssi0"] - 10.0 * fit_best_raw["n_exp"] * np.log10(x_lo_b), color=C_BEST, ls=":", lw=1.6, alpha=0.80, zorder=5)
+        if float(d3d_br[-1]) < 3.88 - 1e-6:
+            x_rt_b = np.linspace(float(d3d_br[-1]), 3.88, 90)
+            ax.plot(x_rt_b, fit_best_raw["rssi0"] - 10.0 * fit_best_raw["n_exp"] * np.log10(x_rt_b), color=C_BEST, ls=":", lw=1.6, alpha=0.80, zorder=5)
 
         ax.axvline(1.0, color="#64748b", lw=0.9, ls=":", alpha=0.7, zorder=1)
 

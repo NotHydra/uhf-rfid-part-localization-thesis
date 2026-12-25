@@ -129,9 +129,9 @@ def evaluate_2d_sliding_window(
 ) -> tuple[dict[tuple[str, str, float], dict], list[dict]]:
     """Evaluate 2.5 s and 3.0 s sliding windows with M_MIN, bounds, and chi-square EPS_MAX gates (CSV 05)."""
     sw_keys = [
+        "FRIIS_METAL_2WAY",
         "ALL_RAW",
         "BEST_COMB_K4_DIRECT",
-        "FRIIS_METAL_2WAY",
     ]
     params_map = {k: p for k, _, p in model_registry}
     label_map = {k: l for k, l, _ in model_registry}

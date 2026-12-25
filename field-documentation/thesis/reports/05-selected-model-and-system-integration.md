@@ -10,9 +10,9 @@ Dari ketiga kandidat model propagasi yang dievaluasi pada uji grid $3 \times 3$ 
 
 | Kandidat Model Propagasi (`TM20`) | `MAE` *Settled* (`m`) | `RMSE` *Settled* (`m`) | `< 1,0 m` | *Clamp* | `2,5 s` `TERKINI` | `2,5 s` `ANOM/OOB` | `2,5 s` $s_{xy}$ (`m`) | Status Keputusan |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`BEST_RAW` (`BEST_COMB_K4`)** | **`1,397`** | **`1,455`** | **`2/9`** | **`3/27`** | **`60,17%`** | **`24,33%`** | **`0,147`** | **Dipilih (Konfigurasi Final)** |
-| `ALL_RAW` (`11/6/6` titik penuh) | `8,680` | `12,679` | `0/9` | `8/27` | `25,17%` | `59,33%` | `0,318` | Ditolak (bias pantulan `A3`) |
 | Friis *Backscatter* 2-Arah ($1/d^4$) | `1,686` | `1,770` | `2/9` | `0/27` | `0,17%` | `84,33%` | `-` | Ditolak (kolaps `ANOM 84,33%`) |
+| `ALL_RAW` (`11/6/6` titik penuh) | `8,680` | `12,679` | `0/9` | `8/27` | `25,17%` | `59,33%` | `0,318` | Ditolak (bias pantulan `A3`) |
+| **`BEST_RAW` (`BEST_COMB_K4`)** | **`1,397`** | **`1,455`** | **`2/9`** | **`3/27`** | **`60,17%`** | **`24,33%`** | **`0,147`** | **Dipilih (Konfigurasi Final)** |
 
 Penetapan **`BEST_RAW + TM20`** sebagai satu-satunya konfigurasi produksi pada sistem *Traceability* didasarkan pada empat argumen teknis dan metodologis berikut.
 

@@ -115,9 +115,9 @@ Perbandingan akurasi estimasi jarak radial dilakukan pada `23` titik kalibrasi (
 
 | Model Kalibrasi / Teoretis | `MAE` $d_{xy}$ `A1` (`m`) | `MAE` $d_{xy}$ `A2` (`m`) | `MAE` $d_{xy}$ `A3` (`m`) | `MAE` $d_{xy}$ Total (`m`) | `RMSE` $d_{xy}$ Total (`m`) | `MAE` $d_{3\text{D}}$ Total (`m`) | *Clamping* (`/23`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Friis *Backscatter* 2-Arah (`FRIIS_METAL_2WAY`)** | `3,680` | `3,489` | `2,477` | `3,317` | `3,406` | `3,100` | `0/23` |
 | **Kalibrasi Penuh (`ALL_RAW`)** | `0,494` | `0,232` | `2,531` | `0,957` | `2,104` | `0,857` | `1/23` |
 | **Kalibrasi Terbaik (`BEST_RAW`)** | **`0,317`** | **`0,237`** | **`0,640`** | **`0,380`** | **`0,632`** | **`0,332`** | **`0/23`** |
-| **Friis *Backscatter* 2-Arah (`FRIIS_METAL_2WAY`)** | `3,680` | `3,489` | `2,477` | `3,317` | `3,406` | `3,100` | `0/23` |
 
 Model **Kalibrasi Terbaik (`BEST_RAW`)** menghasilkan galat estimasi jarak radial terendah dengan `MAE` $d_{xy} = 0{,}380\text{ m}$ dan `RMSE` $d_{xy} = 0{,}632\text{ m}$ (`0/23` *clamping*). Pada **Kalibrasi Penuh (`ALL_RAW`)**, pantulan konstruktif `A3` pada `3,00–3,50 m` ($n_3 = 0{,}397$) membuat `MAE` `A3` melonjak ke `2,531 m` (`RMSE` total `2,104 m`). Sebaliknya, model teoretis **Friis *Backscatter* 2-Arah** menghasilkan galat terbesar (`MAE` $d_{xy} = 3{,}317\text{ m}$, `RMSE` `3,406 m`) karena tingkat daya terima teoretis yang lebih tinggi daripada pengukuran nyata di lingkungan logam menyebabkan hasil inversi jarak selalu berlebih (*overestimation*).
 

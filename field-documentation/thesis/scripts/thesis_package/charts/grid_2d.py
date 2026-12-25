@@ -32,9 +32,9 @@ def plot_2d_summary_vector_maps(
 ) -> None:
     """1x3 aggregate vector map comparing 3 core propagation models under TM20 inference."""
     panels = [
+        ("FRIIS_METAL_2WAY", r"Friis Backscatter 2-Arah ($1/d^4$)", C_FRIIS),
         ("ALL_RAW", "Kalibrasi Penuh (Seluruh Titik)", C_ALL),
         (featured_key, "Kalibrasi Terbaik (4 Titik)", C_BEST),
-        ("FRIIS_METAL_2WAY", r"Friis Backscatter 2-Arah ($1/d^4$)", C_FRIIS),
     ]
     xlo, xhi = 0.25, 4.15
     ylo, yhi = 2.52, 6.75
@@ -146,9 +146,9 @@ def plot_2d_error_per_point(
     x = np.arange(len(names))
 
     models = [
-        (featured_key, "Kalibrasi Terbaik (4 Titik)", C_BEST),
-        ("ALL_RAW", "Kalibrasi Penuh", C_ALL),
         ("FRIIS_METAL_2WAY", r"Friis 2-Arah Tag Logam ($1/d^4$)", C_FRIIS),
+        ("ALL_RAW", "Kalibrasi Penuh", C_ALL),
+        (featured_key, "Kalibrasi Terbaik (4 Titik)", C_BEST),
     ]
     step = 0.27
     w_bar = 0.245
@@ -212,43 +212,78 @@ def plot_2d_zone_comparison(
     featured_key: str,
     featured_label: str,
 ) -> None:
-    """Standalone zone MAE comparison chart across inside/boundary/outside triangle zones (TM20)."""
-    fig, ax2 = plt.subplots(figsize=(8.6, 5.0))
+    """Standalone zone MAE comparison chart across all 3 models (capped at 3.2 m)."""
+    fig, ax2 = plt.subplots(figsize=(9.4, 5.15))
     zones = ["inside", "boundary", "outside"]
     zone_x = np.arange(len(zones))
     zone_lbls = ["Dalam Segitiga\n(U01, U02, U04)", "Tepi Segitiga\n(U03, U05, U07)", "Luar Segitiga\n(U06, U08, U09)"]
-    stable_models = [
-        (featured_key, "Kalibrasi Terbaik (4 Titik)", C_BEST),
+    models = [
         ("FRIIS_METAL_2WAY", r"Friis 2-Arah Tag Logam ($1/d^4$)", C_FRIIS),
+        ("ALL_RAW", "Kalibrasi Penuh", C_ALL),
+        (featured_key, "Kalibrasi Terbaik (4 Titik)", C_BEST),
     ]
-    w2 = 0.28
-    step2 = 0.31
-    for idx, (mkey, mlbl, col) in enumerate(stable_models):
+    w2 = 0.24
+    step2 = 0.265
+    y_cap = 3.2
+    for idx, (mkey, mlbl, col) in enumerate(models):
         res = eval_settled[(mkey, "TM20")]
         zvals = [res["zone_mae"][z] for z in zones]
-        offset = (idx - (len(stable_models) - 1) / 2.0) * step2
-        bars = ax2.bar(zone_x + offset, zvals, width=w2, color=col, alpha=0.88, edgecolor=C_NAVY, linewidth=0.5, label=f"{mlbl} (Clamping {res['clamp_count']}/27)", zorder=3)
+        offset = (idx - (len(models) - 1) / 2.0) * step2
+        bars = ax2.bar(
+            zone_x + offset,
+            [min(v, y_cap) for v in zvals],
+            width=w2,
+            color=col,
+            alpha=0.90,
+            edgecolor=C_NAVY,
+            linewidth=0.55,
+            label=mlbl,
+            zorder=3,
+        )
         for bar, v in zip(bars, zvals):
-            ax2.text(
-                bar.get_x() + bar.get_width() / 2.0,
-                v + 0.04,
-                fmt_id(v, 2),
-                ha="center",
-                va="bottom",
-                fontsize=8.2,
-                fontweight="bold",
-                color=C_NAVY,
-            )
+            bx = bar.get_x() + bar.get_width() / 2.0
+            if v > y_cap:
+                ax2.text(
+                    bx,
+                    y_cap + 0.07,
+                    fmt_id(v, 2),
+                    ha="center",
+                    va="bottom",
+                    fontsize=8.2,
+                    fontweight="bold",
+                    color=col,
+                    bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="none", alpha=0.92),
+                    zorder=6,
+                )
+            else:
+                ax2.text(
+                    bx,
+                    v + 0.06,
+                    fmt_id(v, 2),
+                    ha="center",
+                    va="bottom",
+                    fontsize=8.2,
+                    fontweight="bold",
+                    color=C_NAVY,
+                    bbox=dict(boxstyle="round,pad=0.08", facecolor="white", edgecolor="none", alpha=0.88),
+                    zorder=6,
+                )
 
-    ax2.axhline(1.0, color="#0f172a", lw=1.1, ls="--", label="Target 1,00 m", zorder=4)
+    ax2.axhline(1.0, color="#0f172a", lw=1.15, ls="--", zorder=2)
+    legend_handles = [
+        mpatches.Patch(facecolor=col, edgecolor=C_NAVY, alpha=0.90, label=mlbl)
+        for _mk, mlbl, col in models
+    ] + [
+        Line2D([0], [0], color="#0f172a", lw=1.15, ls="--", label="Target 1,00 m"),
+    ]
     ax2.set_xticks(zone_x)
     ax2.set_xticklabels(zone_lbls, fontsize=8.8, fontweight="bold")
-    ax2.set_ylim(0.0, 2.70)
+    ax2.set_ylim(0.0, 4.55)
     ax2.yaxis.set_major_locator(MultipleLocator(0.5))
     ax2.yaxis.set_major_formatter(id_comma_formatter(1))
-    ax2.set_ylabel("Rata-Rata Galat Zona, MAE (m)")
+    ax2.set_ylabel("Rata-Rata Galat Zona, MAE (m) [dipotong di 3,2 m]")
     ax2.set_title("Rata-Rata Galat per Zona Segitiga", fontsize=11.4, fontweight="bold", pad=10)
-    ax2.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.0, ncol=1)
+    ax2.legend(handles=legend_handles, loc="upper left", frameon=True, facecolor="white", framealpha=0.95, fontsize=8.2, ncol=2)
 
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -264,9 +299,9 @@ def plot_2d_terkini_3_models(
     """Standalone 3-model TERKINI (%) comparison on 2.5 s sliding windows (TM20 inference)."""
     fig, ax_terk = plt.subplots(figsize=(8.6, 4.9))
     model_order = [
+        ("FRIIS_METAL_2WAY", "Friis Backscatter 2-Arah\n" + r"(Tag Logam, $1/d^4$)", C_FRIIS),
         ("ALL_RAW", "Kalibrasi Penuh\n(Seluruh Titik)", C_ALL),
         (featured_key, "Kalibrasi Terbaik\n(4 Titik)", C_BEST),
-        ("FRIIS_METAL_2WAY", "Friis Backscatter 2-Arah\n" + r"(Tag Logam, $1/d^4$)", C_FRIIS),
     ]
     x3 = np.arange(len(model_order))
     w3 = 0.46

@@ -156,7 +156,7 @@ def build_selected_models_dxy_audit(
 
 
 def build_model_registry(selected_by_ant: dict[str, dict[str, dict]]) -> ModelRegistry:
-    """Assemble the 3 core models: Kalibrasi Penuh, Kalibrasi Terbaik, and Friis 2-Way Metal Tag."""
+    """Assemble the 3 core models in progression order: Friis 2-Way Metal Tag, Kalibrasi Penuh, Kalibrasi Terbaik."""
     p1_all, p2_all, p3_all = (
         selected_by_ant["A1"]["ALL_RAW"],
         selected_by_ant["A2"]["ALL_RAW"],
@@ -188,6 +188,11 @@ def build_model_registry(selected_by_ant: dict[str, dict[str, dict]]) -> ModelRe
 
     return [
         (
+            "FRIIS_METAL_2WAY",
+            "Friis Backscatter 2-Arah (Tag Logam, 1/d^4)",
+            friis_params,
+        ),
+        (
             "ALL_RAW",
             "Kalibrasi Penuh (Seluruh Titik)",
             {1: (p1_all["rssi0_dbm"], p1_all["n_exp"]), 2: (p2_all["rssi0_dbm"], p2_all["n_exp"]), 3: (p3_all["rssi0_dbm"], p3_all["n_exp"])},
@@ -196,11 +201,6 @@ def build_model_registry(selected_by_ant: dict[str, dict[str, dict]]) -> ModelRe
             "BEST_COMB_K4_DIRECT",
             "Kalibrasi Terbaik (4 Titik)",
             {1: (p1_cb4["rssi0_dbm"], p1_cb4["n_exp"]), 2: (p2_cb4["rssi0_dbm"], p2_cb4["n_exp"]), 3: (p3_cb4["rssi0_dbm"], p3_cb4["n_exp"])},
-        ),
-        (
-            "FRIIS_METAL_2WAY",
-            "Friis Backscatter 2-Arah (Tag Logam, 1/d^4)",
-            friis_params,
         ),
     ]
 
