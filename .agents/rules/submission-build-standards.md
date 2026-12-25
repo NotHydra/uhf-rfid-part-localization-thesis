@@ -23,13 +23,15 @@ globs: "thesis/submissions/**/*"
    - Portrait A4 (`w=11920`, `h=16840` dxa) with inner left content alignment supplied via paragraph indent (`w:left="2070"`, `w:firstLine="630"`, `w:line="360"`, `w:jc="both"`).
    - Landscape A4 (`w=16840`, `h=11920`, `w:orient="landscape"`) automatically applied to wide tables (`>= 10` columns) or `>= 4`-column tables containing a single unbreakable `$...$` OMML formula `>= 42` visible chars (such as `Tabel 4.7`). Keep Arabic page numbering continuous across portrait/landscape section breaks by setting `<w:pgNumType w:start="1"/>` only once on the first Arabic section.
    - Front Matter uses a dynamic `lowerRoman` Word `PAGE` field (`word/footer_roman.xml`, `i, ii, iii, ...`), never hardcoded per-page static Roman strings.
-2. **Headings & List Indentation**:
-   - Insert the cloned `Heading1` spacer paragraph immediately after every `Heading1` (`BAB 1`–`BAB 5`, `DAFTAR PUSTAKA`, `LAMPIRAN`).
+2. **Headings, Page Breaks & List Indentation**:
+   - Start `BAB 2`–`BAB 5`, `DAFTAR PUSTAKA`, and `LAMPIRAN` via native `<w:pageBreakBefore/>` on `Heading1` (never standalone blank page-break paragraphs that risk empty separator pages), followed by the cloned `Heading1` spacer paragraph. Enable `<w:widowControl w:val="1"/>` on body/bibliography paragraphs and `<w:keepNext/>` on colon-terminated lead-in paragraphs directly preceding display equations or code frames.
    - Keep `Heading2` and `Heading3` `spacing after="0"` and bind each chapter/subchapter prefix to cloned `word/numbering.xml` definitions (`4.%1.`, `4.1.%1.`, `5.%1.`, etc.).
    - Restart every numbered prose list with a fresh `numId` cloned from the template list definition; align explanatory sub-paragraphs underneath list items at `w:left="2700"`, `w:firstLine="0"`.
-3. **Typography & Code/Pseudocode**:
+3. **Typography, Identifier Wrapping & Code/Pseudocode**:
    - Body text uses `Times New Roman 12 pt` (`sz="24"`), `1.5` line spacing; `ABSTRAK`, `ABSTRACT`, captions, table cells, and `LAMPIRAN` listings use single spacing (`line="240"`).
-   - Render inline backticked identifiers (`U01`, `TERKINI`, `epc`, etc.) and `LAMPIRAN` pseudocode in regular **Times New Roman** (never monospace Courier/Consolas). Render `LAMPIRAN` pseudocode at `10 pt` (`sz="20"`) inside a bordered, lightly shaded single-cell frame aligned to `tblInd="2070"` with `keepNext` on its introductory paragraph.
+   - Render inline backticked identifiers (`U01`, `TERKINI`, `epc`, etc.) and `LAMPIRAN` pseudocode in regular **Times New Roman** (never monospace Courier/Consolas). Insert soft break opportunities (`\u200b`) after `_` and `/` in long technical identifiers/API paths and bibliography display URLs, attach Word Joiners (`\u2060`) before trailing punctuation, and absorb tight outer parentheses around inline math (`($...$)` $\rightarrow$ `$(...)$`) so LibreOffice never strands `(` at line ends.
+   - Render `LAMPIRAN` subheadings left-aligned and `LAMPIRAN` pseudocode at `10 pt` (`sz="20"`) inside a multi-row 1-column bordered, lightly shaded (`#F7F7F7`) frame aligned to `tblInd="2070"` with `keepNext` on its introductory paragraph and first 3 code lines so long listings split cleanly across pages without leaving sparse intro pages.
+   - Keep `DAFTAR PUSTAKA` entries atomic across page breaks via `<w:keepLines/>`.
 
 ---
 
@@ -45,7 +47,7 @@ globs: "thesis/submissions/**/*"
 3. **Table Alignment, Borders & Wrapping Guards**:
    - Lock outer table width and indentation to match body text margins exactly: Portrait `tblW="7860"`, `tblInd="2058"`; Landscape `tblW="12780"`, `tblInd="2058"`.
    - Render thin horizontal dividers (`sz="4"`) on every data row with `sz="6"` header and final closing borders, `<w:tblHeader/>` on row 0, `<w:cantSplit/>` on every row, and a clean spacer paragraph (`line="200"`) after every table.
-   - Apply font scaling (`20` half-pt for `<= 6` cols, `17` for `7` cols or landscape tables, `16` for `8`–`9` cols), `1.18x` header width floors, `1.45x` bold uppercase header and `1.32x` uppercase body width floors (preventing splits such as `TERKIN/I` or `TERTAHA/N`), unbreakable-formula width floors up to `52%` of table width, non-breaking hyphens/minus signs (`-\u2060`) so negative numeric values never wrap across lines, justified alignment only for wide long-narrative columns (`> 48` chars and `>= 2200` dxa), and left alignment for narrow/short labels.
+   - Apply font scaling (`20` half-pt for `<= 6` cols, `17` for `7` cols or landscape tables, `16` for `8`–`9` cols), content-proportional width allocation (no `24`-char cap, prioritizing compact single-line labels/triples while scaling prose columns by `0.65·avg + 0.35·max`), ceiling-rounded conservative token floors (`1.22x` normal headers, `1.45x` uppercase headers, `1.42x` uppercase body tokens, `1.15x` atomic numeric+unit strings `<= 14` chars, splitting on spaces/`_`/`/`), 12 pt StarMath equation width budgeting (`~112 dxa/char` up to `45%` on landscape equation tables), atomic `keepNext` on short tables (`<= 5` rows), adaptive vertical cell padding (`32`/`36`/`45 dxa`), simplified plain Unicode degrees (`80°`, `−40°C`), non-breaking hyphens/minus signs (`-\u2060`), non-breaking numeric units (`\u00a0m`, `\u00a0dBm`, `\u2060%`), non-breaking 2D coordinates `(x,\u00a0y)`, non-breaking short model codes (`EL\u2011UHF\u2011MT05`), exact-size italic-subscript `s_xy` in compact `<= 8.5 pt` headers, and clean left alignment for left-aligned table body cells.
 
 ---
 
@@ -53,7 +55,7 @@ globs: "thesis/submissions/**/*"
 
 1. **Final Report Front-Matter Boundaries**:
    - Exclude Proposal-only sections (`LEMBAR PERSETUJUAN` and `3.6 Rencana Jadwal`) from Final TA builds.
-   - Fit `LEMBAR PENGESAHAN`, `ABSTRAK`, and `ABSTRACT` cleanly on 1 page each; keep `KATA PENGANTAR` closing paragraph through author name atomic (`keepNext` + `keepLines`, `before="140"` below signature stroke); merge `DAFTAR NOTASI` into a single repeating-header `Table2`.
+   - Fit `LEMBAR PENGESAHAN`, `ABSTRAK`, and `ABSTRACT` cleanly on 1 page each (normalizing `Ph.D.` punctuation across abstract headers); center the floating signature on `PERNYATAAN PERSETUJUAN PUBLIKASI` (`1186700 × 840000`, `posOffset=350000`) cleanly between date and author name; keep `KATA PENGANTAR` closing paragraph through author name atomic (`keepNext` + `keepLines`, `before="140"` below signature stroke); keep `DAFTAR ISI` compact (`before="0"`, `line="188"`) without sparse trailing pages; merge `DAFTAR NOTASI` into a single repeating-header `Table2` (`1240/5440/1180 dxa` across `7860 dxa` with explicit `<w:tblCellMar top="10" bottom="10"/>` and `9.5 pt` body text so it spans 3 balanced pages without 1-row orphans).
 2. **Cover & `RIWAYAT PENULIS` Single Source of Truth**:
    - Generate the 3-page A4 `Cover TA.pdf` (`596pt × 842pt`) via Headless Chrome (`google-chrome --headless --disable-gpu --no-pdf-header-footer --print-to-pdf`) using background banners and the 3×4 portrait photo auto-extracted via `pdfimages` from `thesis/submissions/final-report/Cover TA.pdf`.
    - Drive Page 3 (`RIWAYAT PENULIS`, `Times New Roman 10.5 pt`, `line-height: 1.45`, floated `112pt × 149.3pt` photo) strictly from `thesis/manuscript/RIWAYAT_PENULIS.md`. Index `RIWAYAT PENULIS` as the final bold `DAFTAR ISI` entry at `last_body_page + 1` without duplicating it inside the `.docx` body.

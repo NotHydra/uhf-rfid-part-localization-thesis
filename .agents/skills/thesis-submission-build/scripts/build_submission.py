@@ -29,9 +29,10 @@ def run_step(label, cmd):
 def convert_docx_to_pdf(docx_path, out_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    # Isolated user profile prevents LibreOffice lock collisions across concurrent/repeated runs
-    with tempfile.TemporaryDirectory(prefix="lo_prof_") as prof:
-        subprocess.run(
+    target_pdf = out_dir / (Path(docx_path).stem + ".pdf")
+    # Convert inside a clean temp directory (avoids LibreOffice 0x11b overwrite failures on existing/open PDFs)
+    with tempfile.TemporaryDirectory(prefix="lo_prof_") as prof, tempfile.TemporaryDirectory(prefix="lo_out_") as lo_out:
+        proc = subprocess.run(
             [
                 "soffice",
                 f"-env:UserInstallation=file://{prof}",
@@ -39,15 +40,24 @@ def convert_docx_to_pdf(docx_path, out_dir):
                 "--convert-to",
                 "pdf",
                 "--outdir",
-                str(out_dir),
+                lo_out,
                 str(docx_path),
             ],
+            capture_output=True,
+            text=True,
             check=True,
         )
-    pdf_path = out_dir / (Path(docx_path).stem + ".pdf")
-    if not pdf_path.is_file():
-        raise RuntimeError(f"LibreOffice did not emit expected PDF at {pdf_path}")
-    return pdf_path
+        if proc.stdout:
+            print(proc.stdout.strip())
+        if proc.stderr:
+            print(proc.stderr.strip(), file=sys.stderr)
+        if "impl_store" in (proc.stdout + proc.stderr) or "Error: Please verify input parameters" in (proc.stdout + proc.stderr):
+            raise RuntimeError(f"LibreOffice PDF export error:\n{proc.stdout}\n{proc.stderr}")
+        tmp_pdf = Path(lo_out) / (Path(docx_path).stem + ".pdf")
+        if not tmp_pdf.is_file() or tmp_pdf.stat().st_size < 1024:
+            raise RuntimeError(f"LibreOffice did not emit expected PDF at {tmp_pdf}")
+        shutil.copy2(tmp_pdf, target_pdf)
+    return target_pdf
 
 
 def main():

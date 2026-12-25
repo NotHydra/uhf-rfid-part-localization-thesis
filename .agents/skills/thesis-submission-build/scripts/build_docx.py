@@ -533,6 +533,21 @@ def make_run(text, bold=False, italic=False, sz=24, font="Times New Roman", colo
     return r
 
 
+def _insert_soft_breaks(text):
+    """Allow clean line breaks after '_' and '/' in long identifiers/paths (outside math)."""
+    text = re.sub(
+        r"\b[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+\b",
+        lambda m: m.group(0).replace("_", "_\u200b") if len(m.group(0)) >= 10 else m.group(0),
+        text,
+    )
+    text = re.sub(
+        r"/[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)+",
+        lambda m: m.group(0).replace("/", "/\u200b"),
+        text,
+    )
+    return text
+
+
 def append_inline_markdown(p_el, text, base_bold=False, base_italic=False, sz=24):
     lines = text.split("<br>")
     for li, segment in enumerate(lines):
@@ -541,32 +556,51 @@ def append_inline_markdown(p_el, text, base_bold=False, base_italic=False, sz=24
             ET.SubElement(r_br, f"{W}br")
             p_el.append(r_br)
         segment = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", segment)
+        # Absorb tight outer parentheses around inline math so LibreOffice never strands '(' at line end
+        segment = re.sub(r"\(\$([^$\n]+?)\$\)", r"$(\1)$", segment)
         pos = 0
+        prev_was_special = False
         for m in INLINE_TOKEN_RE.finditer(segment):
-            if m.start() > pos:
-                p_el.append(make_run(segment[pos:m.start()], bold=base_bold, italic=base_italic, sz=sz))
             tok = m.group(0)
+            is_math = (tok.startswith("$$") and tok.endswith("$$")) or (tok.startswith("$") and tok.endswith("$"))
+            if m.start() > pos:
+                plain = _insert_soft_breaks(segment[pos:m.start()])
+                if prev_was_special and plain and plain[0] in ",.;:)":
+                    plain = "\u2060" + plain
+                if is_math and plain and plain[-1] in "([":
+                    plain = plain + "\u2060"
+                p_el.append(make_run(plain, bold=base_bold, italic=base_italic, sz=sz))
             if tok.startswith("$$") and tok.endswith("$$"):
                 p_el.append(latex_to_omath(tok[2:-2], sz=sz))
+                prev_was_special = True
             elif tok.startswith("$") and tok.endswith("$"):
                 p_el.append(latex_to_omath(tok[1:-1], sz=sz))
+                prev_was_special = True
             elif tok.startswith("***") and tok.endswith("***"):
                 append_inline_markdown(p_el, tok[3:-3], base_bold=True, base_italic=True, sz=sz)
+                prev_was_special = False
             elif tok.startswith("**") and tok.endswith("**"):
                 append_inline_markdown(p_el, tok[2:-2], base_bold=True, base_italic=base_italic, sz=sz)
+                prev_was_special = False
             elif tok.startswith("*") and tok.endswith("*"):
                 append_inline_markdown(p_el, tok[1:-1], base_bold=base_bold, base_italic=True, sz=sz)
+                prev_was_special = False
             elif tok.startswith("_") and tok.endswith("_"):
                 inner = tok[1:-1]
                 if " " in inner or all(c.isalpha() or c == "-" for c in inner):
                     append_inline_markdown(p_el, inner, base_bold=base_bold, base_italic=True, sz=sz)
                 else:
-                    p_el.append(make_run(tok, bold=base_bold, italic=base_italic, sz=sz))
+                    p_el.append(make_run(_insert_soft_breaks(tok), bold=base_bold, italic=base_italic, sz=sz))
+                prev_was_special = False
             elif tok.startswith("`") and tok.endswith("`"):
-                p_el.append(make_run(tok[1:-1], bold=base_bold, italic=base_italic, sz=sz))
+                p_el.append(make_run(_insert_soft_breaks(tok[1:-1]), bold=base_bold, italic=base_italic, sz=sz))
+                prev_was_special = True
             pos = m.end()
         if pos < len(segment):
-            p_el.append(make_run(segment[pos:], bold=base_bold, italic=base_italic, sz=sz))
+            plain = _insert_soft_breaks(segment[pos:])
+            if prev_was_special and plain and plain[0] in ",.;:)":
+                plain = "\u2060" + plain
+            p_el.append(make_run(plain, bold=base_bold, italic=base_italic, sz=sz))
 
 
 def clear_para_content(p_el):
@@ -746,6 +780,16 @@ def _visible_table_text(s):
         ("\\rho", "ρ"),
         ("\\sigma", "σ"),
         ("\\lambda", "λ"),
+        ("\\Omega", "Ω"),
+        ("\\omega", "ω"),
+        ("\\theta", "θ"),
+        ("\\phi", "φ"),
+        ("\\beta", "β"),
+        ("\\delta", "δ"),
+        ("\\eta", "η"),
+        ("\\tau", "τ"),
+        ("\\in", "∈"),
+        ("\\infty", "∞"),
         ("\\pm", "±"),
         ("\\circ", "°"),
     ):
@@ -772,44 +816,96 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
     if tblLay is not None:
         tblLay.set(f"{W}type", "fixed")
 
-    char_dxa = 95 if font_sz <= 16 else (105 if font_sz <= 17 else 125)
+    # Proportional Times New Roman average character width (dxa):
+    # Use tighter proportional widths for desired_w, and safe conservative widths for floor_w so no word ever splits
+    char_dxa = 76 if font_sz <= 16 else (84 if font_sz <= 17 else 96)
+    floor_dxa = 86 if font_sz <= 16 else (95 if font_sz <= 17 else 104)
     col_mins = []
-    col_targets = []
+    col_desired = []
+    col_compact = []
     for ci in range(ncols):
         h_clean = _visible_table_text(headers[ci])
-        max_len = max(len(h_clean), 4)
+        h_toks = [tk for tk in re.split(r"[\s/_]+", h_clean) if tk]
         max_tok = max(
-            ((int(len(tk) * 1.45) if tk.isupper() else int(len(tk) * 1.18)) for tk in h_clean.split()),
-            default=4,
+            ((int(len(tk) * 1.45 + 0.99) if tk.isupper() else int(len(tk) * 1.22 + 0.99)) for tk in h_toks),
+            default=3,
         )
         max_math = max((len(_visible_table_text(m)) for m in re.findall(r"\$([^$\n]+?)\$", headers[ci])), default=0)
+        row_lens = []
         for row in rows:
             if ci < len(row):
                 c_clean = _visible_table_text(row[ci])
-                max_len = max(max_len, min(len(c_clean), 44))
+                row_lens.append(len(c_clean))
                 seg_max = max((len(_visible_table_text(m)) for m in re.findall(r"\$([^$\n]+?)\$", row[ci])), default=0)
                 max_math = max(max_math, seg_max)
-                for tk in re.split(r"[\s/]+", c_clean.replace("_", "_\u200b")):
-                    tl = int(len(tk) * 1.32) if tk.isupper() else len(tk)
-                    max_tok = max(max_tok, min(tl, 16))
-        pad_dxa = 85 if ncols >= 7 else 120
-        if max_math >= 22:
-            floor_w = min(max(max_tok, max_math, 3) * char_dxa + pad_dxa + 120, int(total_w * 0.52))
-            target_w = max(floor_w, max_math * char_dxa + pad_dxa + 200)
-        else:
-            floor_w = min(max(max_tok, min(max_math, 14), 3) * char_dxa + pad_dxa, int(total_w * 0.40))
-            target_w = max(floor_w, min(max_len, 24) * char_dxa + pad_dxa + 40)
-        col_mins.append(floor_w)
-        col_targets.append(target_w)
+                # Preserve atomic numeric+unit strings (e.g. "+30,0000 dBm", "-46,7098 dBm", "3,058 m", "36,33%")
+                if len(c_clean) <= 14 and re.search(r"\d", c_clean) and not re.search(r"\s/\s", c_clean):
+                    max_tok = max(max_tok, int(len(c_clean) * 1.15 + 0.99))
+                for tk in re.split(r"[\s/_]+", c_clean):
+                    if not tk:
+                        continue
+                    tl = int(len(tk) * 1.42 + 0.99) if tk.isupper() else int(len(tk) * 1.18 + 0.99)
+                    max_tok = max(max_tok, min(tl, 15))
+        max_len = max(row_lens + [len(h_clean)], default=4)
+        avg_len = (sum(row_lens) / len(row_lens)) if row_lens else len(h_clean)
+        # Weight multi-line columns by effective length (no artificial 24-char cap)
+        eff_len = 0.65 * avg_len + 0.35 * max_len
+        if not landscape and max_math >= 6 and ncols == 3 and ci == 0:
+            # Inline 12pt OMML expressions in Col 1 labels (e.g. Tabel 4.4) need modest extra horizontal margin
+            eff_len += 4.5
 
-    if sum(col_mins) <= total_w:
-        extra = total_w - sum(col_mins)
-        deltas = [max(0, t - m) for t, m in zip(col_targets, col_mins)]
-        dsum = sum(deltas)
-        if dsum > 0:
-            col_widths = [m + int(round(extra * d / dsum)) for m, d in zip(col_mins, deltas)]
+        pad_dxa = 65 if ncols >= 7 else 130
+        if landscape and max_math >= 35:
+            # Wide OMML equations render at 12pt (~112 dxa/char) in LibreOffice StarMath regardless of table font_sz
+            floor_w = min(max(max_tok * floor_dxa, int(max_math * 112)) + pad_dxa + 120, int(total_w * 0.44))
+            desired_w = min(max(floor_w, int(max_math * 115) + pad_dxa + 160), int(total_w * 0.45))
+            is_compact = False
         else:
-            col_widths = [m + extra // ncols for m in col_mins]
+            floor_cap = 0.30 if ncols <= 3 else (0.26 if ncols <= 6 else 0.21)
+            floor_w = min(max(max_tok, min(max_math, 11), 3) * floor_dxa + pad_dxa, int(total_w * floor_cap))
+            is_compact = max_len <= 34
+            if is_compact:
+                desired_w = max(floor_w, int(max_len * 1.08) * char_dxa + pad_dxa + 40)
+                if ncols == 2 and ci == 0:
+                    desired_w = min(desired_w, int(total_w * 0.375))
+            else:
+                desired_w = max(floor_w, int(eff_len * 1.10) * char_dxa + pad_dxa + 60)
+        col_mins.append(floor_w)
+        col_desired.append(desired_w)
+        col_compact.append(is_compact)
+
+    if sum(col_desired) <= total_w:
+        col_widths = list(col_desired)
+        extra = total_w - sum(col_widths)
+        # For 2-col spec/config tables, keep Col 0 crisp at its 1-line width and give leftover room to Col 1
+        if ncols == 2 and col_compact[0]:
+            col_widths[1] += extra
+        else:
+            weights = [max(1, d - 400) for d in col_desired]
+            wsum = sum(weights)
+            col_widths = [d + int(round(extra * w / wsum)) for d, w in zip(col_desired, weights)]
+    elif sum(col_mins) <= total_w:
+        col_widths = list(col_mins)
+        extra = total_w - sum(col_widths)
+        # First satisfy compact single-line columns (up to 40% of available extra) so short labels/triples don't wrap
+        compact_needs = [
+            max(0, d - m) if is_c else 0
+            for d, m, is_c in zip(col_desired, col_widths, col_compact)
+        ]
+        c_sum = sum(compact_needs)
+        if c_sum > 0:
+            c_budget = min(c_sum, int(extra * (0.38 if ncols <= 4 else (0.50 if ncols <= 7 else 0.15))))
+            for i in range(ncols):
+                if compact_needs[i] > 0:
+                    col_widths[i] += int(round(c_budget * compact_needs[i] / c_sum))
+            extra = total_w - sum(col_widths)
+        # Distribute all remaining width proportionally to unsatisfied desired widths
+        deltas = [max(0, d - w) for d, w in zip(col_desired, col_widths)]
+        dsum = sum(deltas)
+        if dsum > 0 and extra > 0:
+            col_widths = [w + int(round(extra * d / dsum)) for w, d in zip(col_widths, deltas)]
+        elif extra > 0:
+            col_widths = [w + extra // ncols for w in col_widths]
     else:
         msum = sum(col_mins)
         col_widths = [int(round(total_w * m / msum)) for m in col_mins]
@@ -828,6 +924,7 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
         tbl.remove(r)
 
     hpad = "25" if ncols >= 7 else "60"
+    vpad = "32" if len(rows) >= 15 else ("36" if len(rows) >= 10 else "45")
 
     def make_row(tr_tpl, cells, is_hdr=False, is_last=False, keep_next=False):
         tr = copy.deepcopy(tr_tpl)
@@ -886,7 +983,7 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
             tcMar = tcPr.find(f"{W}tcMar")
             if tcMar is None:
                 tcMar = ET.SubElement(tcPr, f"{W}tcMar")
-            for side, val in (("top", "45"), ("bottom", "45"), ("left", hpad), ("right", hpad)):
+            for side, val in (("top", vpad), ("bottom", vpad), ("left", hpad), ("right", hpad)):
                 el_m = tcMar.find(f"{W}{side}")
                 if el_m is None:
                     el_m = ET.SubElement(tcMar, f"{W}{side}")
@@ -910,10 +1007,7 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
                 if is_hdr:
                     jc.set(f"{W}val", "center")
                 elif alignments and ci < len(alignments):
-                    al = alignments[ci]
-                    if al == "left" and len(_visible_table_text(txt)) > 48 and col_widths[ci] >= 2200:
-                        al = "both"
-                    jc.set(f"{W}val", al)
+                    jc.set(f"{W}val", alignments[ci])
                 else:
                     jc.set(f"{W}val", "left")
                 if keep_next and pPr.find(f"{W}keepNext") is None:
@@ -921,14 +1015,14 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
                 elif not keep_next and pPr.find(f"{W}keepNext") is not None:
                     pPr.remove(pPr.find(f"{W}keepNext"))
 
-            cell_txt = txt.replace("INSUFFICIENT_OBSERVATIONS", "INSUFFICIENT_\u200bOBSERVATIONS")
-            cell_txt = cell_txt.replace("EXCEEDED_RESIDUAL_TOLERANCE", "EXCEEDED_RESIDUAL_\u200bTOLERANCE")
-            cell_txt = re.sub(r"(?<![\w,])-(?=\d)", "-\u2060", cell_txt)
+            cell_txt = re.sub(r"(?<![\w,])-(?=\d)", "-\u2060", txt)
 
             def _simplify_table_math(m_obj):
                 inner = m_obj.group(1)
+                # Simplify simple degree/temperature expressions (e.g. $80^\circ$, $-40^\circ\text{C}$) cleanly
+                inner_deg = re.sub(r"\^\{\\circ\}|\^\\circ", "°", inner)
                 if any(
-                    cmd in inner
+                    cmd in inner_deg
                     for cmd in (
                         "\\frac",
                         "\\sqrt",
@@ -952,16 +1046,52 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
                     )
                 ):
                     return m_obj.group(0)
-                return _visible_table_text(inner)
+                return _visible_table_text(inner_deg)
 
             cell_txt = re.sub(r"\$([^$\n]+?)\$", _simplify_table_math, cell_txt)
+            # Keep short measurement units attached to numbers or closing parens in table cells
+            cell_txt = re.sub(
+                r"([\d)])\s+(%|m|s|cm|mm|ms|dBm|dBi|dB|Hz|MHz|mW|Ω|°C|μm)\b",
+                lambda m: f"{m.group(1)}\u00a0{m.group(2)}",
+                cell_txt,
+            )
+            cell_txt = re.sub(r"(\d)\s*(%)", lambda m: f"{m.group(1)}\u2060{m.group(2)}", cell_txt)
+            # Keep 2D coordinate pairs atomic so (x, y) never splits mid-coordinate
+            cell_txt = re.sub(
+                r"\((\s*-?\d[^()]{0,20}),\s+(-?\d[^()]{0,20})\)",
+                lambda m: f"({m.group(1)},\u00a0{m.group(2)})",
+                cell_txt,
+            )
+            # Prevent awkward breaks inside short hyphenated model/test codes
+            cell_txt = re.sub(r"\b(EL|Ant|BB|FR|NFR|UHF)-", lambda m: m.group(1) + "\u2011", cell_txt)
             if is_hdr:
-                cell_txt = cell_txt.replace("$< 1{,}0\\text{ m}$", "< 1,0 m")
-            set_para_text(p, cell_txt, base_bold=is_hdr, sz=font_sz)
+                cell_txt = cell_txt.replace("$< 1{,}0\\text{ m}$", "< 1,0\u00a0m")
+                cell_txt = cell_txt.replace("1 / 2 / 3", "1/\u20602/\u20603")
+                cell_txt = re.sub(r"(\$s_\{xy\}\$)\s+(\d)", r"\1<br>\2", cell_txt)
+            # Render $s_{xy}$ in compact (<=8.5pt) headers with exact table font-size italic + Word subscript
+            # so LibreOffice StarMath's fixed 12pt glyph does not appear uppercase next to 8pt text
+            if is_hdr and font_sz <= 17 and "$s_{xy}$" in cell_txt:
+                clear_para_content(p)
+                for li_h, seg_h in enumerate(cell_txt.split("<br>")):
+                    if li_h > 0:
+                        r_br = ET.Element(f"{W}r")
+                        ET.SubElement(r_br, f"{W}br")
+                        p.append(r_br)
+                    if seg_h.strip() == "$s_{xy}$":
+                        p.append(make_run("s", bold=True, italic=True, sz=font_sz))
+                        r_sub = make_run("xy", bold=True, italic=True, sz=font_sz)
+                        va = ET.SubElement(r_sub.find(f"{W}rPr"), f"{W}vertAlign")
+                        va.set(f"{W}val", "subscript")
+                        p.append(r_sub)
+                    else:
+                        append_inline_markdown(p, seg_h, base_bold=True, sz=font_sz)
+            else:
+                set_para_text(p, cell_txt, base_bold=is_hdr, sz=font_sz)
             tr.append(tc)
         return tr
 
     tbl.append(make_row(hdr_tpl, headers, is_hdr=True, keep_next=True))
+    keep_all = len(rows) <= 5
     for ri, row in enumerate(rows):
         tbl.append(
             make_row(
@@ -969,13 +1099,14 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
                 row,
                 is_hdr=False,
                 is_last=(ri == len(rows) - 1),
-                keep_next=(ri == 0 and len(rows) > 1),
+                keep_next=((ri < len(rows) - 1) if keep_all else (ri == 0 and len(rows) > 1)),
             )
         )
     return tbl
 
 
 def build_pseudocode_box(tpl_tbl, code_lines):
+    """Multi-row 1-column shaded code frame so long listings split cleanly across pages without sparse intro pages."""
     tbl = copy.deepcopy(tpl_tbl)
     tblPr = tbl.find(f"{W}tblPr")
     tblW = tblPr.find(f"{W}tblW")
@@ -984,6 +1115,20 @@ def build_pseudocode_box(tpl_tbl, code_lines):
     tblInd_el = tblPr.find(f"{W}tblInd")
     if tblInd_el is not None:
         tblInd_el.set(f"{W}w", "2070")
+    tblBorders = tblPr.find(f"{W}tblBorders")
+    if tblBorders is None:
+        tblBorders = ET.SubElement(tblPr, f"{W}tblBorders")
+    for ch in list(tblBorders):
+        tblBorders.remove(ch)
+    for bn in ("top", "bottom", "left", "right"):
+        b = ET.SubElement(tblBorders, f"{W}{bn}")
+        b.set(f"{W}val", "single")
+        b.set(f"{W}sz", "4")
+        b.set(f"{W}space", "0")
+        b.set(f"{W}color", "BFBFBF")
+    for bn in ("insideH", "insideV"):
+        ET.SubElement(tblBorders, f"{W}{bn}").set(f"{W}val", "none")
+
     tblGrid = tbl.find(f"{W}tblGrid")
     for ch in list(tblGrid):
         tblGrid.remove(ch)
@@ -994,49 +1139,73 @@ def build_pseudocode_box(tpl_tbl, code_lines):
     for r in rows:
         tbl.remove(r)
 
-    tr = copy.deepcopy(row_tpl)
-    trPr = tr.find(f"{W}trPr")
-    if trPr is not None:
-        th = trPr.find(f"{W}tblHeader")
-        if th is not None:
-            trPr.remove(th)
-        cs = trPr.find(f"{W}cantSplit")
-        if cs is not None:
-            cs.set(f"{W}val", "0")
-    tcs = tr.findall(f"{W}tc")
-    tc = copy.deepcopy(tcs[0])
-    for old_tc in tcs:
-        tr.remove(old_tc)
-    tcPr = tc.find(f"{W}tcPr")
-    tcW = tcPr.find(f"{W}tcW")
-    if tcW is None:
-        tcW = ET.SubElement(tcPr, f"{W}tcW")
-    tcW.set(f"{W}w", "7860")
-    tcW.set(f"{W}type", "dxa")
-    borders = tcPr.find(f"{W}tcBorders")
-    if borders is None:
-        borders = ET.SubElement(tcPr, f"{W}tcBorders")
-    for ch in list(borders):
-        borders.remove(ch)
-    for bn in ("top", "bottom", "left", "right"):
-        b = ET.SubElement(borders, f"{W}{bn}")
-        b.set(f"{W}val", "single")
-        b.set(f"{W}sz", "4")
-        b.set(f"{W}space", "0")
-        b.set(f"{W}color", "BFBFBF")
-    shd = tcPr.find(f"{W}shd")
-    if shd is None:
-        shd = ET.SubElement(tcPr, f"{W}shd")
-    shd.set(f"{W}val", "clear")
-    shd.set(f"{W}color", "auto")
-    shd.set(f"{W}fill", "F7F7F7")
+    n_lines = len(code_lines)
+    for li, line in enumerate(code_lines):
+        tr = copy.deepcopy(row_tpl)
+        trPr = tr.find(f"{W}trPr")
+        if trPr is not None:
+            th = trPr.find(f"{W}tblHeader")
+            if th is not None:
+                trPr.remove(th)
+            cs = trPr.find(f"{W}cantSplit")
+            if cs is None:
+                cs = ET.SubElement(trPr, f"{W}cantSplit")
+            cs.set(f"{W}val", "1")
+            trH = trPr.find(f"{W}trHeight")
+            if trH is not None:
+                trH.set(f"{W}val", "0")
+        tcs = tr.findall(f"{W}tc")
+        tc = copy.deepcopy(tcs[0])
+        for old_tc in tcs:
+            tr.remove(old_tc)
+        tcPr = tc.find(f"{W}tcPr")
+        tcW = tcPr.find(f"{W}tcW")
+        if tcW is None:
+            tcW = ET.SubElement(tcPr, f"{W}tcW")
+        tcW.set(f"{W}w", "7860")
+        tcW.set(f"{W}type", "dxa")
+        borders = tcPr.find(f"{W}tcBorders")
+        if borders is None:
+            borders = ET.SubElement(tcPr, f"{W}tcBorders")
+        for ch in list(borders):
+            borders.remove(ch)
+        for bn in ("left", "right"):
+            b = ET.SubElement(borders, f"{W}{bn}")
+            b.set(f"{W}val", "single")
+            b.set(f"{W}sz", "4")
+            b.set(f"{W}space", "0")
+            b.set(f"{W}color", "BFBFBF")
+        for bn, show in (("top", li == 0), ("bottom", li == n_lines - 1)):
+            b = ET.SubElement(borders, f"{W}{bn}")
+            if show:
+                b.set(f"{W}val", "single")
+                b.set(f"{W}sz", "4")
+                b.set(f"{W}space", "0")
+                b.set(f"{W}color", "BFBFBF")
+            else:
+                b.set(f"{W}val", "none")
+        tcMar = tcPr.find(f"{W}tcMar")
+        if tcMar is None:
+            tcMar = ET.SubElement(tcPr, f"{W}tcMar")
+        for side, mval in (
+            ("top", "70" if li == 0 else "0"),
+            ("bottom", "70" if li == n_lines - 1 else "0"),
+            ("left", "100"),
+            ("right", "100"),
+        ):
+            sm = tcMar.find(f"{W}{side}")
+            if sm is None:
+                sm = ET.SubElement(tcMar, f"{W}{side}")
+            sm.set(f"{W}w", mval)
+            sm.set(f"{W}type", "dxa")
+        shd = tcPr.find(f"{W}shd")
+        if shd is None:
+            shd = ET.SubElement(tcPr, f"{W}shd")
+        shd.set(f"{W}val", "clear")
+        shd.set(f"{W}color", "auto")
+        shd.set(f"{W}fill", "F7F7F7")
 
-    p_tpl = copy.deepcopy(tc.find(f"{W}p"))
-    for ch in list(tc):
-        if ch is not tcPr:
-            tc.remove(ch)
-    for line in code_lines:
-        p = copy.deepcopy(p_tpl)
+        p = tc.find(f"{W}p")
         pPr = p.find(f"{W}pPr")
         if pPr is not None:
             ind = pPr.find(f"{W}ind")
@@ -1051,11 +1220,15 @@ def build_pseudocode_box(tpl_tbl, code_lines):
                 sp.set(f"{W}line", "240")
                 sp.set(f"{W}before", "0")
                 sp.set(f"{W}after", "0")
+            if li < min(3, n_lines - 1):
+                if pPr.find(f"{W}keepNext") is None:
+                    ET.SubElement(pPr, f"{W}keepNext")
+            elif pPr.find(f"{W}keepNext") is not None:
+                pPr.remove(pPr.find(f"{W}keepNext"))
         clear_para_content(p)
         p.append(make_run(line if line else " ", sz=20))
-        tc.append(p)
-    tr.append(tc)
-    tbl.append(tr)
+        tr.append(tc)
+        tbl.append(tr)
     return tbl
 
 
@@ -1255,8 +1428,9 @@ def make_toc_entry(tpl_p, text, page_str, bookmark_name, indent_left, bold=False
             ind.set(f"{W}firstLine", "0")
         sp = pPr.find(f"{W}spacing")
         if sp is not None:
-            sp.set(f"{W}before", "12")
-            sp.set(f"{W}line", "200")
+            sp.set(f"{W}before", "0")
+            sp.set(f"{W}after", "0")
+            sp.set(f"{W}line", "188")
         if pPr.find(f"{W}keepLines") is None:
             ET.SubElement(pPr, f"{W}keepLines")
     clear_para_content(p)
@@ -1617,8 +1791,34 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
         _replace_balikpapan_date(body_children[idx], oris_date)
 
     publ_date = _extract_date_from_md(ms_dir / "PERNYATAAN_PUBLIKASI.md")
+    seen_publ_date = False
     for idx in range(idx_publ, idx_peng):
-        _replace_balikpapan_date(body_children[idx], publ_date)
+        el_pub = body_children[idx]
+        _replace_balikpapan_date(el_pub, publ_date)
+        t_pub = el_text(el_pub)
+        # Center the floating signature cleanly between the date line and author name
+        anc = el_pub.find(f".//{WP}anchor")
+        if anc is not None:
+            pos_v = anc.find(f"{WP}positionV/{WP}posOffset")
+            if pos_v is not None:
+                pos_v.text = "350000"
+            ext = anc.find(f"{WP}extent")
+            if ext is not None:
+                ext.set("cx", "1186700")
+                ext.set("cy", "840000")
+            for a_ext in el_pub.findall(f".//{A}xfrm/{A}ext"):
+                a_ext.set("cx", "1186700")
+                a_ext.set("cy", "840000")
+        if t_pub.startswith("Balikpapan,"):
+            seen_publ_date = True
+        elif seen_publ_date and not t_pub:
+            sp_gap = el_pub.find(f"{W}pPr/{W}spacing")
+            if sp_gap is not None:
+                sp_gap.set(f"{W}line", "340")
+        elif seen_publ_date and "Rizky Irswanda" in t_pub:
+            sp_nm = el_pub.find(f"{W}pPr/{W}spacing")
+            if sp_nm is not None:
+                sp_nm.set(f"{W}before", "100")
 
     # LEMBAR PENGESAHAN normalization & examiner table sync
     peng_end = find_next_sect_idx(body_children, idx_peng)
@@ -1787,11 +1987,38 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
     abs_en_kw_idx = next(i for i in range(idx_abs_en + 1, abs_en_end + 1) if body_children[i].tag == f"{W}p" and el_text(body_children[i]).startswith("Keywords"))
     set_para_text(body_children[abs_en_body_idx], abs_en_body)
     set_para_text(body_children[abs_en_kw_idx], abs_en_kw)
+    for idx_a in range(kp_end + 1, idx_toc):
+        for t_el in body_children[idx_a].findall(f".//{W}t"):
+            if t_el.text and "Ph.D" in t_el.text:
+                t_el.text = re.sub(r"Ph\.D(?!\.)", "Ph.D.", t_el.text)
 
-    # 3. Rebuild DAFTAR NOTASI as one unified Table2 with tblHeader
+    # 3. Rebuild DAFTAR NOTASI as one unified Table2 with tblHeader (rebalanced 16%/69%/15% across 7860 dxa)
     notasi_blocks = parse_md_blocks(ms_dir / "DAFTAR_NOTASI.md")
     notasi_hdr, _notasi_aligns, notasi_rows = next(b[1] for b in notasi_blocks if b[0] == "table")
     new_notasi_tbl = copy.deepcopy(tpl["notasi_tbl"])
+    notasi_cols = (1240, 5440, 1180)
+    n_tblPr = new_notasi_tbl.find(f"{W}tblPr")
+    if n_tblPr is not None:
+        if n_tblPr.find(f"{W}tblW") is not None:
+            n_tblPr.find(f"{W}tblW").set(f"{W}w", str(sum(notasi_cols)))
+        if n_tblPr.find(f"{W}tblInd") is not None:
+            n_tblPr.find(f"{W}tblInd").set(f"{W}w", "2058")
+        # Override Table2 default vertical cell padding at tblPr level so LibreOffice compacts cleanly onto 3 pages
+        tcm = n_tblPr.find(f"{W}tblCellMar")
+        if tcm is None:
+            tcm = ET.SubElement(n_tblPr, f"{W}tblCellMar")
+        for side, mval in (("top", "10"), ("bottom", "10"), ("left", "55"), ("right", "55")):
+            sm = tcm.find(f"{W}{side}")
+            if sm is None:
+                sm = ET.SubElement(tcm, f"{W}{side}")
+            sm.set(f"{W}w", mval)
+            sm.set(f"{W}type", "dxa")
+    n_grid = new_notasi_tbl.find(f"{W}tblGrid")
+    if n_grid is not None:
+        for ch in list(n_grid):
+            n_grid.remove(ch)
+        for cw in notasi_cols:
+            ET.SubElement(n_grid, f"{W}gridCol").set(f"{W}w", str(cw))
     n_rows_old = new_notasi_tbl.findall(f"{W}tr")
     n_hdr_tpl = copy.deepcopy(n_rows_old[0])
     n_body_tpl = copy.deepcopy(n_rows_old[1])
@@ -1808,8 +2035,26 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
             ET.SubElement(trPr, f"{W}tblHeader")
         elif not is_hdr and trPr.find(f"{W}tblHeader") is not None:
             trPr.remove(trPr.find(f"{W}tblHeader"))
+        trH = trPr.find(f"{W}trHeight")
+        if trH is not None:
+            trH.set(f"{W}val", "260" if is_hdr else "0")
         for ci, tc in enumerate(tr.findall(f"{W}tc")):
             tcPr = tc.find(f"{W}tcPr")
+            if tcPr is not None and ci < len(notasi_cols):
+                tcW = tcPr.find(f"{W}tcW")
+                if tcW is None:
+                    tcW = ET.SubElement(tcPr, f"{W}tcW")
+                tcW.set(f"{W}w", str(notasi_cols[ci]))
+                tcW.set(f"{W}type", "dxa")
+                tcMar = tcPr.find(f"{W}tcMar")
+                if tcMar is None:
+                    tcMar = ET.SubElement(tcPr, f"{W}tcMar")
+                for side, mval in (("top", "10"), ("bottom", "10"), ("left", "55"), ("right", "55")):
+                    sm = tcMar.find(f"{W}{side}")
+                    if sm is None:
+                        sm = ET.SubElement(tcMar, f"{W}{side}")
+                    sm.set(f"{W}w", mval)
+                    sm.set(f"{W}type", "dxa")
             if is_last and tcPr is not None:
                 borders = tcPr.find(f"{W}tcBorders")
                 if borders is None:
@@ -1822,7 +2067,12 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 b.set(f"{W}space", "0")
                 b.set(f"{W}color", "000000")
             p = tc.find(f"{W}p")
-            set_para_text(p, cells[ci], base_bold=is_hdr, sz=20)
+            sp_n = p.find(f"{W}pPr/{W}spacing")
+            if sp_n is not None:
+                sp_n.set(f"{W}line", "205")
+                sp_n.set(f"{W}before", "0")
+                sp_n.set(f"{W}after", "0")
+            set_para_text(p, cells[ci], base_bold=is_hdr, sz=20 if is_hdr else 19)
         return tr
 
     new_notasi_tbl.append(make_notasi_row(n_hdr_tpl, notasi_hdr, is_hdr=True))
@@ -1912,9 +2162,14 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 skip_next = False
                 continue
             if btype == "h1":
-                if (chap_num and chap_num > 1) or chap_num is None:
-                    new_body_elements.append(copy.deepcopy(tpl["pagebreak"]))
                 p = copy.deepcopy(tpl["h1"])
+                if (chap_num and chap_num > 1) or chap_num is None:
+                    pPr_h1 = p.find(f"{W}pPr")
+                    if pPr_h1 is None:
+                        pPr_h1 = ET.Element(f"{W}pPr")
+                        p.insert(0, pPr_h1)
+                    if pPr_h1.find(f"{W}pageBreakBefore") is None:
+                        ET.SubElement(pPr_h1, f"{W}pageBreakBefore")
                 set_para_text(p, val, base_bold=True, sz=28)
                 bname = f"_sec_{re.sub(r'[^a-zA-Z0-9]+', '_', val).strip('_')}"
                 add_bookmark(p, bname)
@@ -1937,6 +2192,10 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                     p = copy.deepcopy(tpl["body_p"])
                     pPr = p.find(f"{W}pPr")
                     pPr.find(f"{W}ind").set(f"{W}firstLine", "0")
+                    jc = pPr.find(f"{W}jc")
+                    if jc is None:
+                        jc = ET.SubElement(pPr, f"{W}jc")
+                    jc.set(f"{W}val", "left")
                     sp = pPr.find(f"{W}spacing")
                     sp.set(f"{W}before", "160")
                     sp.set(f"{W}after", "40")
@@ -1961,10 +2220,18 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 toc_headings.append((3, val, bname))
             elif btype == "para":
                 p = copy.deepcopy(tpl["body_p"])
-                if chap_num is None and bi + 1 < len(blocks) and blocks[bi + 1][0] == "code":
-                    pPr = p.find(f"{W}pPr")
-                    if pPr is not None and pPr.find(f"{W}keepNext") is None:
-                        ET.SubElement(pPr, f"{W}keepNext")
+                pPr = p.find(f"{W}pPr")
+                if pPr is not None:
+                    wc = pPr.find(f"{W}widowControl")
+                    if wc is None:
+                        wc = ET.SubElement(pPr, f"{W}widowControl")
+                    wc.set(f"{W}val", "1")
+                    next_bt = blocks[bi + 1][0] if bi + 1 < len(blocks) else None
+                    if (chap_num is None and next_bt == "code") or (
+                        val.strip().endswith(":") and next_bt in ("display_eq", "code")
+                    ):
+                        if pPr.find(f"{W}keepNext") is None:
+                            ET.SubElement(pPr, f"{W}keepNext")
                 m_url = re.search(r"(https?://[^\s<>]+?)([.,;:)]*)$", val.strip())
                 if m_url:
                     clear_para_content(p)
@@ -2244,8 +2511,13 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
             emit_blocks(parse_md_blocks(ms_dir / rel_file), chap_num=chap_num, section_prefix=sec_pfx)
 
     # DAFTAR PUSTAKA
-    new_body_elements.append(copy.deepcopy(tpl["pagebreak"]))
     dp_h1 = copy.deepcopy(tpl["h1"])
+    pPr_dp = dp_h1.find(f"{W}pPr")
+    if pPr_dp is None:
+        pPr_dp = ET.Element(f"{W}pPr")
+        dp_h1.insert(0, pPr_dp)
+    if pPr_dp.find(f"{W}pageBreakBefore") is None:
+        ET.SubElement(pPr_dp, f"{W}pageBreakBefore")
     set_para_text(dp_h1, "DAFTAR PUSTAKA", base_bold=True, sz=28)
     add_bookmark(dp_h1, "_sec_DAFTAR_PUSTAKA")
     new_body_elements.append(dp_h1)
@@ -2257,6 +2529,14 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
         if not s or s.startswith("#"):
             continue
         p = copy.deepcopy(tpl["bib"])
+        pPr_b = p.find(f"{W}pPr")
+        if pPr_b is not None:
+            if pPr_b.find(f"{W}keepLines") is None:
+                ET.SubElement(pPr_b, f"{W}keepLines")
+            wc = pPr_b.find(f"{W}widowControl")
+            if wc is None:
+                wc = ET.SubElement(pPr_b, f"{W}widowControl")
+            wc.set(f"{W}val", "1")
         clear_para_content(p)
         m_url = re.search(r"(https?://[^\s]+?)(\.?)$", s)
         if m_url:
@@ -2269,10 +2549,12 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
             )
             hl = ET.Element(f"{W}hyperlink")
             hl.set(f"{R}id", rid)
-            hl.append(make_run(url, sz=24))
+            # Soft breaks in URL display text prevent stretched justification rivers while keeping URI intact
+            url_disp = re.sub(r"(://|[/-])", lambda m: m.group(1) + "\u200b", url)
+            hl.append(make_run(url_disp, sz=24))
             p.append(hl)
             if trail:
-                p.append(make_run(trail, sz=24))
+                p.append(make_run("\u2060" + trail, sz=24))
         else:
             append_inline_markdown(p, s, sz=24)
         new_body_elements.append(p)

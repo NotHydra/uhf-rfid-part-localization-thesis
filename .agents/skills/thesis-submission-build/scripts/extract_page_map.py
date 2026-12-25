@@ -250,15 +250,22 @@ def sync_manuscript_indices(page_map, ms_dir=DEFAULT_MS_DIR):
         fpath = ms_dir / fname
         mp = page_map[mp_key]
         out_lines = []
+        matched = 0
         for line in fpath.read_text(encoding="utf-8").splitlines():
-            m = re.match(r"^(\|\s*\[((?:Gambar|Tabel)\s+\d+\.\d+\.)\]\([^)]+\)\s*\|[^|]+\|\s*)([^|]+?)(\s*\|)$", line)
+            m = re.match(
+                r"^(\|\s*(?:\*\*|\[)((?:Gambar|Tabel)\s+\d+\.\d+\.)(?:\*\*|\]\([^)]+\))\s*\|[^|]+\|\s*)([^|]+?)(\s*\|)$",
+                line,
+            )
             if m:
                 prefix, lbl, _old_pg, suffix = m.groups()
                 if lbl not in mp:
                     raise RuntimeError(f"Unmatched {fname} entry: {lbl!r}")
                 out_lines.append(f"{prefix}{mp[lbl]}{suffix}")
+                matched += 1
             else:
                 out_lines.append(line)
+        if matched != len(mp):
+            raise RuntimeError(f"{fname} sync mismatch: updated {matched} rows, expected {len(mp)}")
         fpath.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
     print(f"Synced DAFTAR_ISI.md, DAFTAR_GAMBAR.md, and DAFTAR_TABEL.md in {ms_dir}")
 
