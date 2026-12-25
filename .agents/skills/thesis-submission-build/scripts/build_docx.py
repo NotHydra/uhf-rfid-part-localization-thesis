@@ -738,7 +738,7 @@ def build_caption_para(tpl_cap, label_bold, title_md, keep_next=False):
 # proportionate academic scale while dense floorplans, multi-panel charts, and UI captures stay
 # full-width for print legibility.
 FIGURE_MAX_WIDTH_IN = {
-    "gambar-1.1-fasilitas-pt-komatsu-remanufacturing-asia.jpg": 4.30,
+    "gambar-1.1-fasilitas-pt-komatsu-remanufacturing-asia.jpg": 4.80,
     "gambar-2.1-prinsip-komunikasi-rfid-kommey-2023.png": 4.90,
     "gambar-2.3-chainway-ura4-fixed-reader.png": 3.60,
     "gambar-2.4-chainway-ant-rc05-antenna.png": 2.80,
@@ -750,12 +750,12 @@ FIGURE_MAX_WIDTH_IN = {
     "gambar-2.9-irisan-waktu-berjalan-tong-2018.png": 4.30,
     "gambar-2.10-geometri-trilaterasi-cannizzaro-2020.png": 3.30,
     "gambar-3.1-diagram-alir-proyek.png": 4.70,
-    "gambar-3.2-diagram-arsitektur-sistem.png": 4.50,
+    "gambar-3.2-diagram-arsitektur-sistem.png": 4.90,
     "gambar-3.4-penampang-vertikal-antena.png": 4.80,
     "gambar-3.5-erd-database.png": 5.35,
     "gambar-3.6-mockup-dasbor-pemantauan-spasial-2d.png": 5.20,
     "gambar-3.7-mockup-riwayat-pelacakan-spasial-part.png": 5.20,
-    "gambar-4.1-realisasi-instalasi-fisik-setup-v2.jpg": 4.30,
+    "gambar-4.1-realisasi-instalasi-fisik-setup-v2.jpg": 4.85,
     "gambar-4.16-peta-vektor-galat-3-model.png": 5.10,
 }
 

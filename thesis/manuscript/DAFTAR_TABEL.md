@@ -11,7 +11,7 @@
 | **Tabel 3.3.** | Rancangan Skenario Pengujian *Black Box* `BB-01`–`BB-23` terhadap Kebutuhan Fungsional Inti | 52 |
 | **Tabel 3.4.** | Daftar Kebutuhan Perangkat Keras dan Bahan | 64 |
 | **Tabel 3.5.** | Daftar Kebutuhan Perangkat Lunak | 65 |
-| **Tabel 4.1.** | Realisasi Komponen Sistem Lokalisasi | 67 |
+| **Tabel 4.1.** | Realisasi Komponen Sistem Lokalisasi | 68 |
 | **Tabel 4.2.** | Hasil Pengujian *Black Box* `BB-01`–`BB-23` terhadap Kebutuhan Fungsional Inti | 71 |
 | **Tabel 4.3.** | Ringkasan Data Kalibrasi per Antena | 76 |
 | **Tabel 4.4.** | Rincian Parameter *Link Budget* Model Teoretis Friis *Backscatter* Dua Arah pada $d_0 = 1{,}00\text{ m}$ | 77 |
