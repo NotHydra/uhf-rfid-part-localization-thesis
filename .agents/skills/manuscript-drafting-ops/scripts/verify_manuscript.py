@@ -339,7 +339,7 @@ prefix_clean = [
 
 all_citations = set()
 for file_path in md_files:
-    if file_path == daftar_pustaka_path or "AGENTS.md" in file_path:
+    if file_path == daftar_pustaka_path or "AGENTS.md" in file_path or os.path.basename(file_path) == "RIWAYAT_PENULIS.md":
         continue
     with open(file_path, "r", encoding="utf-8") as f:
         lines = f.readlines()
@@ -424,7 +424,7 @@ print("\n[5] Checking Single-Source Citation Invariant (Zero Multi-Citations)...
 multi_citation_regex = re.compile(r'\([^)]*(?:19\d\d|20\d\d)[^)]*;[^)]*(?:19\d\d|20\d\d)[^)]*\)')
 multi_citations_found = []
 for file_path in md_files:
-    if file_path == daftar_pustaka_path or "AGENTS.md" in file_path:
+    if file_path == daftar_pustaka_path or "AGENTS.md" in file_path or os.path.basename(file_path) == "RIWAYAT_PENULIS.md":
         continue
     with open(file_path, "r", encoding="utf-8") as f:
         lines = f.readlines()
@@ -515,7 +515,7 @@ _paren_skip_files = {
     "DAFTAR_PUSTAKA.md", "DAFTAR_NOTASI.md", "DAFTAR_ISI.md",
     "DAFTAR_GAMBAR.md", "DAFTAR_TABEL.md",
     "PERNYATAAN_ORISINALITAS.md", "PERNYATAAN_PUBLIKASI.md",
-    "LEMBAR_PENGESAHAN.md", "KATA_PENGANTAR.md",
+    "LEMBAR_PENGESAHAN.md", "KATA_PENGANTAR.md", "RIWAYAT_PENULIS.md",
 }
 _paren_citation_re = re.compile(r"^\([A-Z][^()]*,\s*(?:19|20)\d\d[a-z]?(?:,\s*[^()]+)?\)$")
 _paren_year_cite_re = re.compile(r"^\((?:19|20)\d\d[a-z]?(?:,\s*[^()]+)?\)$")

@@ -1,6 +1,6 @@
 # LAMPIRAN
 
-Lampiran ini menyajikan *pseudocode* untuk tiga komponen algoritmik inti sistem lokalisasi *part* berbasis UHF RFID pada area *pre-machining* PT Komatsu Remanufacturing Asia, meliputi penyaringan *truncated mean*, solver trilaterasi 3D-LDPL dan *Linear Least Squares*, serta pengaturan siklus status koordinat, disertai tautan repositori naskah dan dokumentasi pengujian tugas akhir.
+Lampiran ini menyajikan *pseudocode* untuk tiga komponen algoritmik inti sistem lokalisasi *part* berbasis UHF RFID pada area *pre-machining* PT Komatsu Remanufacturing Asia, meliputi penyaringan *truncated mean*, *solver* trilaterasi 3D-LDPL dan *Linear Least Squares*, serta pengaturan siklus status koordinat, disertai tautan repositori naskah dan dokumentasi pengujian tugas akhir.
 
 ## Lampiran 1. *Pseudocode* Penyaringan *Truncated Mean* pada *Sliding Window*
 
@@ -49,7 +49,7 @@ ALGORITMA AgregasiTruncatedMean(epc, daftar_observasi)
 AKHIR ALGORITMA
 ```
 
-## Lampiran 2. *Pseudocode* Solver Trilaterasi 3D-LDPL dan *Linear Least Squares*
+## Lampiran 2. *Pseudocode Solver* Trilaterasi 3D-LDPL dan *Linear Least Squares*
 
 *Pseudocode* berikut merepresentasikan inversi RSSI menjadi jarak horizontal 2D dengan batas bawah numerik $0{,}05\text{ m}$ pada implementasi *solver* produksi, penyelesaian sistem persamaan linier yang ekuivalen dengan $\mathbf{A}_{2,2}\mathbf{X} = \mathbf{B}_{2,1}$ pada Persamaan (2.7) menggunakan Antena 3 sebagai acuan eliminasi, serta validasi gerbang *fail-closed* terhadap batas area dan ambang residual $\epsilon_{\max} = 2{,}26\text{ m}$.
 

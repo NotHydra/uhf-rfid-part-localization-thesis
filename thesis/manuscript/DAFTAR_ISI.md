@@ -94,3 +94,8 @@
 | [5.2. Rekomendasi](5.2_Rekomendasi.md) | 104 |
 | [**DAFTAR PUSTAKA**](DAFTAR_PUSTAKA.md) | **106** |
 | [**LAMPIRAN**](LAMPIRAN.md) | **110** |
+| [Lampiran 1. *Pseudocode* Penyaringan *Truncated Mean* pada *Sliding Window*](LAMPIRAN.md#lampiran-1-pseudocode-penyaringan-truncated-mean-pada-sliding-window) | 110 |
+| [Lampiran 2. *Pseudocode Solver* Trilaterasi 3D-LDPL dan *Linear Least Squares*](LAMPIRAN.md#lampiran-2-pseudocode-solver-trilaterasi-3d-ldpl-dan-linear-least-squares) | 111 |
+| [Lampiran 3. *Pseudocode* Pengaturan Siklus Status `TERKINI` dan `TERTAHAN`](LAMPIRAN.md#lampiran-3-pseudocode-pengaturan-siklus-status-terkini-dan-tertahan) | 112 |
+| [Lampiran 4. Repositori Naskah dan Dokumentasi Tugas Akhir](LAMPIRAN.md#lampiran-4-repositori-naskah-dan-dokumentasi-tugas-akhir) | 112 |
+| [**RIWAYAT PENULIS**](RIWAYAT_PENULIS.md) | **113** |

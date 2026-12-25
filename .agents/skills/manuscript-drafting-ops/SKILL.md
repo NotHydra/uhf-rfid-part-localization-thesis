@@ -26,7 +26,7 @@ Before executing any workflow in this skill, read:
 
 ## 1. Modular Thesis Manuscript Architecture (`thesis/manuscript/`)
 
-The undergraduate thesis manuscript in `thesis/manuscript/` covers both the Seminar Proposal (Bab I–III) and the Final TA Report (Bab I–V and Lampiran). Tracked files comprise front matter, chapter navigation indices, `26` parent subchapter files (`1.1`–`5.2`), `49` standalone flat sub-subchapter files (`X.Y.Z_*.md`, preserving uniform `../assets/images/...` paths), `DAFTAR_PUSTAKA.md`, and `LAMPIRAN.md` (`92` Markdown files total). The `14` split parent files (`1.6`, `2.2`–`2.6`, `3.3`–`3.5`, `4.1`–`4.5`) hold pure introductory prose while `BAB_1.md`–`BAB_5.md` and `DAFTAR_ISI.md` provide full navigation links:
+The undergraduate thesis manuscript in `thesis/manuscript/` covers both the Seminar Proposal (Bab I–III) and the Final TA Report (Bab I–V, Lampiran, and Riwayat Penulis). Tracked files comprise front matter, chapter navigation indices, `26` parent subchapter files (`1.1`–`5.2`), `49` standalone flat sub-subchapter files (`X.Y.Z_*.md`, preserving uniform `../assets/images/...` paths), `DAFTAR_PUSTAKA.md`, `LAMPIRAN.md`, and `RIWAYAT_PENULIS.md` (`93` Markdown files total). The `14` split parent files (`1.6`, `2.2`–`2.6`, `3.3`–`3.5`, `4.1`–`4.5`) hold pure introductory prose while `BAB_1.md`–`BAB_5.md` and `DAFTAR_ISI.md` provide full navigation links:
 
 | Group | Files in `thesis/manuscript/` | Scope & Responsibility |
 | :--- | :--- | :--- |
@@ -37,7 +37,7 @@ The undergraduate thesis manuscript in `thesis/manuscript/` covers both the Semi
 | **Bab III (`5 + 11` files)** | `3.1_Garis_Besar_Proyek.md` – `3.5_Sumber_Daya.md`, plus `3.3.1`–`3.5.3` | Project overview, flowcharts (`Gambar 3.1`), `FR-01..FR-07`, black-box design matrix (`Tabel 3.1`–`3.3`), & 3D-LDPL / `U01–U09` procedures (`3.3.1`–`3.3.3`), architecture, physical layout ($13{,}00\text{ m} \times 7{,}00\text{ m}$, $L = 3{,}00\text{ m}$ Setup v2 tripod antenna triangle), schema, API, and web UI (`3.4.1`–`3.4.5`, `Gambar 3.2`–`3.7`), and resources (`3.5.1`–`3.5.3`, `Tabel 3.4`–`3.5`) |
 | **Bab IV (`5 + 19` files)** | `4.1_Implementasi_dan_Verifikasi_Fungsional_Sistem.md` – `4.5_Pembahasan_Hasil_Proyek.md`, plus `4.1.1`–`4.5.4` | Realization & `BB-01`–`BB-23` black-box verification (`4.1.1`–`4.1.3`), theoretical Friis $1/d^4$ + 1D 3D-LDPL calibration (`4.2.1`–`4.2.5`), 2D `U01`–`U09` accuracy, precision & availability (`4.3.1`–`4.3.4`), final model, Equations `(4.1)`–`(4.3)`, & UI re-inference (`4.4.1`–`4.4.3`), and discussion (`4.5.1`–`4.5.4`) across `Tabel 4.1`–`4.15` and `Gambar 4.1`–`4.32` |
 | **Bab V (`2` files)** | `5.1_Kesimpulan.md`, `5.2_Rekomendasi.md` | Conclusions answering all 3 problem statements and recommendations for future work |
-| **Bibliography & Appendix** | `DAFTAR_PUSTAKA.md`, `LAMPIRAN.md` | Alphabetical ITK Harvard bibliography (37 entries, 100% 1:1 bidirectional parity) and algorithmic pseudocode + repository appendix (`Lampiran 1`–`4`) |
+| **Back Matter** | `DAFTAR_PUSTAKA.md`, `LAMPIRAN.md`, `RIWAYAT_PENULIS.md` | Alphabetical ITK Harvard bibliography (37 entries, 100% 1:1 bidirectional parity), algorithmic pseudocode + repository appendix (`Lampiran 1`–`4`), and author biography |
 
 ### Standard Editing & Synchronization Sequence
 1. **Edit Modular Sections First**: Apply all prose, mathematical, visual, or citation edits directly to the owning subchapter (`X.Y_*.md`) or sub-subchapter (`X.Y.Z_*.md`) files.
