@@ -42,6 +42,34 @@ def id_comma_formatter(dec: int = 1) -> FuncFormatter:
     return FuncFormatter(lambda x, _pos: f"{x:.{dec}f}".replace(".", ","))
 
 
+def create_2plus1_figure(
+    figsize: tuple[float, float] = (8.8, 7.25),
+    *,
+    left: float = 0.088,
+    right: float = 0.982,
+    top: float = 0.825,
+    bottom: float = 0.075,
+    wspace: float = 0.56,
+    hspace: float = 0.39,
+) -> tuple[plt.Figure, list[plt.Axes]]:
+    """Create a 2+1 centered GridSpec figure where all three panels share identical dimensions."""
+    fig = plt.figure(figsize=figsize)
+    gs = fig.add_gridspec(
+        2,
+        4,
+        left=left,
+        right=right,
+        top=top,
+        bottom=bottom,
+        wspace=wspace,
+        hspace=hspace,
+    )
+    ax_a = fig.add_subplot(gs[0, 0:2])
+    ax_b = fig.add_subplot(gs[0, 2:4])
+    ax_c = fig.add_subplot(gs[1, 1:3])
+    return fig, [ax_a, ax_b, ax_c]
+
+
 def draw_active_zone_base(ax: plt.Axes) -> None:
     """Draw the 3.00 m x 3.00 m active Pre-Machining observation zone and antenna triangle."""
     ax.add_patch(
@@ -69,7 +97,7 @@ def draw_active_zone_base(ax: plt.Axes) -> None:
             ax_x + dx,
             ax_y + dy,
             f"A{p} ({fmt_id(ax_x,2)}; {fmt_id(ax_y,2)})",
-            fontsize=7.3,
+            fontsize=8.1,
             fontweight="bold",
             color=PORT_COLORS[p],
             ha="left" if p != 3 else "right",

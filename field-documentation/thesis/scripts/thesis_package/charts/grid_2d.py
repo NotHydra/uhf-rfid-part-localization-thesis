@@ -21,7 +21,102 @@ from ..config import (
     U_GRID,
 )
 from ..io_utils import fmt_id
-from .common import draw_active_zone_base, id_comma_formatter
+from .common import create_2plus1_figure, draw_active_zone_base, id_comma_formatter
+
+
+def _draw_2d_vector_map_panel(
+    ax: plt.Axes,
+    eval_settled: dict[tuple[str, str], dict],
+    mkey: str,
+    mtitle: str,
+    col: str,
+    badge_fontsize: float = 7.4,
+) -> None:
+    """Render a single 2D U01-U09 error vector map panel for one propagation model."""
+    xlo, xhi = 0.25, 4.15
+    ylo, yhi = 2.52, 6.75
+    draw_active_zone_base(ax)
+    res_tm = eval_settled[(mkey, "TM20")]
+    n_offmap_tm = 0
+    for name, gt, *_ in U_GRID:
+        gx, gy = gt
+        ax.scatter([gx], [gy], marker="*", s=118, color="#f59e0b", edgecolor=C_NAVY, linewidth=0.75, zorder=6)
+
+        ex, ey = res_tm["points"][name]["est_x"], res_tm["points"][name]["est_y"]
+        in_bounds = (xlo + 0.08 <= ex <= xhi - 0.08) and (ylo + 0.08 <= ey <= yhi - 0.08)
+        if in_bounds:
+            ax.scatter([ex], [ey], marker="o", s=56, color=col, edgecolor=C_NAVY, linewidth=0.8, zorder=6)
+            ax.annotate(
+                "",
+                xy=(ex, ey),
+                xytext=(gx, gy),
+                arrowprops=dict(arrowstyle="->", color=col, lw=1.45, alpha=0.88),
+                zorder=5,
+            )
+        else:
+            n_offmap_tm += 1
+            dx, dy = ex - gx, ey - gy
+            t_candidates = []
+            if dx > 1e-9:
+                t_candidates.append((xhi - 0.14 - gx) / dx)
+            elif dx < -1e-9:
+                t_candidates.append((xlo + 0.14 - gx) / dx)
+            if dy > 1e-9:
+                t_candidates.append((yhi - 0.14 - gy) / dy)
+            elif dy < -1e-9:
+                t_candidates.append((ylo + 0.14 - gy) / dy)
+            t_edge = min([t for t in t_candidates if t > 0] + [1.0])
+            bx, by = gx + t_edge * dx, gy + t_edge * dy
+            ax.annotate(
+                "",
+                xy=(bx, by),
+                xytext=(gx, gy),
+                arrowprops=dict(
+                    arrowstyle="-|>",
+                    color=col,
+                    lw=1.5,
+                    ls="--",
+                    alpha=0.90,
+                ),
+                zorder=6,
+            )
+
+        dx_u, dy_u = (0.11, 0.14) if name == "U05" else (0.06, 0.07)
+        ax.text(
+            gx + dx_u,
+            gy + dy_u,
+            name,
+            fontsize=8.0,
+            fontweight="bold",
+            color=C_NAVY,
+            bbox=dict(boxstyle="round,pad=0.08", facecolor="white", edgecolor="none", alpha=0.80),
+            zorder=8,
+        )
+
+    offmap_line = ""
+    if n_offmap_tm > 0:
+        offmap_line = f"\nPanah putus: {n_offmap_tm}/9 estimasi di luar batas peta"
+    badge = (
+        f"MAE {fmt_id(res_tm['mae_m'], 3)} m | RMSE {fmt_id(res_tm['rmse_m'], 3)} m | Clamping {res_tm['clamp_count']}/27"
+        f"{offmap_line}"
+    )
+    ax.text(
+        0.972,
+        0.022,
+        badge,
+        transform=ax.transAxes,
+        ha="right",
+        va="bottom",
+        fontsize=badge_fontsize,
+        linespacing=1.35,
+        fontweight="bold",
+        color=C_NAVY,
+        bbox=dict(boxstyle="round,pad=0.34", facecolor="#f8fafc", edgecolor=col, linewidth=1.1, alpha=0.96),
+        zorder=9,
+    )
+    if mtitle:
+        ax.set_title(mtitle, fontsize=10.3, pad=7)
+    ax.tick_params(axis="both", labelsize=8.6)
 
 
 def plot_2d_summary_vector_maps(
@@ -30,108 +125,85 @@ def plot_2d_summary_vector_maps(
     featured_key: str,
     featured_label: str,
 ) -> None:
-    """1x3 aggregate vector map comparing 3 core propagation models under TM20 inference."""
+    """2+1 centered aggregate vector map comparing 3 core propagation models under TM20 inference."""
     panels = [
-        ("FRIIS_METAL_2WAY", r"Friis Backscatter 2-Arah ($1/d^4$)", C_FRIIS),
-        ("ALL_RAW", "Kalibrasi Penuh (Seluruh Titik)", C_ALL),
-        (featured_key, "Kalibrasi Terbaik (4 Titik)", C_BEST),
+        ("FRIIS_METAL_2WAY", r"(a) Friis Backscatter 2-Arah ($1/d^4$)", C_FRIIS),
+        ("ALL_RAW", "(b) Kalibrasi Penuh (Seluruh Titik)", C_ALL),
+        (featured_key, "(c) Kalibrasi Terbaik (4 Titik)", C_BEST),
     ]
-    xlo, xhi = 0.25, 4.15
-    ylo, yhi = 2.52, 6.75
-    fig, axes = plt.subplots(1, 3, figsize=(16.0, 5.95))
-    for ax, (mkey, mtitle, col) in zip(axes.flat, panels):
-        draw_active_zone_base(ax)
-        res_tm = eval_settled[(mkey, "TM20")]
-        n_offmap_tm = 0
-        for name, gt, *_ in U_GRID:
-            gx, gy = gt
-            ax.scatter([gx], [gy], marker="*", s=110, color="#f59e0b", edgecolor=C_NAVY, linewidth=0.7, zorder=6)
-
-            ex, ey = res_tm["points"][name]["est_x"], res_tm["points"][name]["est_y"]
-            in_bounds = (xlo + 0.08 <= ex <= xhi - 0.08) and (ylo + 0.08 <= ey <= yhi - 0.08)
-            if in_bounds:
-                ax.scatter([ex], [ey], marker="o", s=52, color=col, edgecolor=C_NAVY, linewidth=0.75, zorder=6)
-                ax.annotate(
-                    "",
-                    xy=(ex, ey),
-                    xytext=(gx, gy),
-                    arrowprops=dict(arrowstyle="->", color=col, lw=1.35, alpha=0.86),
-                    zorder=5,
-                )
-            else:
-                n_offmap_tm += 1
-                dx, dy = ex - gx, ey - gy
-                t_candidates = []
-                if dx > 1e-9:
-                    t_candidates.append((xhi - 0.14 - gx) / dx)
-                elif dx < -1e-9:
-                    t_candidates.append((xlo + 0.14 - gx) / dx)
-                if dy > 1e-9:
-                    t_candidates.append((yhi - 0.14 - gy) / dy)
-                elif dy < -1e-9:
-                    t_candidates.append((ylo + 0.14 - gy) / dy)
-                t_edge = min([t for t in t_candidates if t > 0] + [1.0])
-                bx, by = gx + t_edge * dx, gy + t_edge * dy
-                ax.annotate(
-                    "",
-                    xy=(bx, by),
-                    xytext=(gx, gy),
-                    arrowprops=dict(
-                        arrowstyle="-|>",
-                        color=col,
-                        lw=1.45,
-                        ls="--",
-                        alpha=0.90,
-                    ),
-                    zorder=6,
-                )
-
-            dx_u, dy_u = (0.11, 0.14) if name == "U05" else (0.06, 0.07)
-            ax.text(
-                gx + dx_u,
-                gy + dy_u,
-                name,
-                fontsize=7.5,
-                fontweight="bold",
-                color=C_NAVY,
-                bbox=dict(boxstyle="round,pad=0.08", facecolor="white", edgecolor="none", alpha=0.78),
-                zorder=8,
-            )
-
-        offmap_line = ""
-        if n_offmap_tm > 0:
-            offmap_line = f"\nPanah putus: {n_offmap_tm}/9 estimasi di luar batas peta"
-        badge = (
-            f"MAE {fmt_id(res_tm['mae_m'], 3)} m | RMSE {fmt_id(res_tm['rmse_m'], 3)} m | Clamping {res_tm['clamp_count']}/27"
-            f"{offmap_line}"
-        )
-        ax.text(
-            0.985,
-            0.018,
-            badge,
-            transform=ax.transAxes,
-            ha="right",
-            va="bottom",
-            fontsize=6.5,
-            linespacing=1.35,
-            fontweight="bold",
-            color=C_NAVY,
-            bbox=dict(boxstyle="round,pad=0.36", facecolor="#f8fafc", edgecolor=col, linewidth=1.1, alpha=0.96),
-            zorder=9,
-        )
-        ax.set_title(mtitle, fontsize=10.2, pad=8)
+    fig, axes = create_2plus1_figure(
+        figsize=(9.0, 9.15),
+        left=0.075,
+        right=0.985,
+        top=0.868,
+        bottom=0.058,
+        wspace=0.44,
+        hspace=0.28,
+    )
+    for ax, (mkey, mtitle, col) in zip(axes, panels):
+        _draw_2d_vector_map_panel(ax, eval_settled, mkey, mtitle, col, badge_fontsize=7.3)
 
     handles = [
-        Line2D([0], [0], marker="*", color="w", markerfacecolor="#f59e0b", markeredgecolor=C_NAVY, ms=10, label="Koordinat Aktual (U01–U09)"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_SLATE, markeredgecolor=C_NAVY, ms=7, label="Estimasi Posisi"),
-        Line2D([0], [0], color=C_SLATE, lw=1.5, ls="--", label="Batas Segitiga Antena"),
+        Line2D([0], [0], marker="*", color="w", markerfacecolor="#f59e0b", markeredgecolor=C_NAVY, ms=10.5, label="Koordinat Aktual (U01–U09)"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_SLATE, markeredgecolor=C_NAVY, ms=7.5, label="Estimasi Posisi"),
+        Line2D([0], [0], color=C_SLATE, lw=1.6, ls="--", label="Batas Segitiga Antena"),
     ]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.938), ncol=3, frameon=True, facecolor="white")
-    fig.suptitle("Peta Vektor Galat Lokalisasi 2D pada 3 Model Propagasi", fontsize=12.0, fontweight="bold", y=0.988)
-    fig.tight_layout(rect=[0, 0, 1, 0.885])
+    fig.legend(
+        handles=handles,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.946),
+        ncol=3,
+        frameon=True,
+        facecolor="#f8fafc",
+        edgecolor="#cbd5e1",
+        fontsize=8.6,
+    )
+    fig.suptitle("Peta Vektor Galat Lokalisasi 2D pada 3 Model Propagasi", fontsize=12.2, fontweight="bold", y=0.986)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=DPI)
     plt.close(fig)
+
+
+def plot_2d_per_model_vector_maps(
+    out_dir: Path,
+    eval_settled: dict[tuple[str, str], dict],
+    featured_key: str,
+) -> list[Path]:
+    """Export 3 modular standalone per-model 2D error vector map PNG assets."""
+    panels = [
+        ("FRIIS_METAL_2WAY", r"Peta Vektor Galat 2D: Friis Backscatter 2-Arah ($1/d^4$)", C_FRIIS, "peta_vektor_friis.png"),
+        ("ALL_RAW", "Peta Vektor Galat 2D: Kalibrasi Penuh (Seluruh Titik)", C_ALL, "peta_vektor_kalibrasi_penuh.png"),
+        (featured_key, "Peta Vektor Galat 2D: Kalibrasi Terbaik (4 Titik)", C_BEST, "peta_vektor_kalibrasi_terbaik.png"),
+    ]
+    handles = [
+        Line2D([0], [0], marker="*", color="w", markerfacecolor="#f59e0b", markeredgecolor=C_NAVY, ms=10.0, label="Koordinat Aktual (U01–U09)"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_SLATE, markeredgecolor=C_NAVY, ms=7.2, label="Estimasi Posisi"),
+        Line2D([0], [0], color=C_SLATE, lw=1.5, ls="--", label="Batas Segitiga Antena"),
+    ]
+    created: list[Path] = []
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for mkey, mtitle, col, fname in panels:
+        fig, ax = plt.subplots(figsize=(5.5, 5.75))
+        _draw_2d_vector_map_panel(ax, eval_settled, mkey, "", col, badge_fontsize=7.6)
+        fig.suptitle(mtitle, fontsize=10.2, fontweight="bold", y=0.976)
+        fig.legend(
+            handles=handles,
+            loc="upper center",
+            bbox_to_anchor=(0.5, 0.930),
+            ncol=3,
+            frameon=True,
+            facecolor="#f8fafc",
+            edgecolor="#cbd5e1",
+            fontsize=6.9,
+            columnspacing=0.9,
+            handletextpad=0.35,
+        )
+        fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.875))
+        out_path = out_dir / fname
+        fig.savefig(out_path, dpi=DPI)
+        plt.close(fig)
+        created.append(out_path)
+    return created
 
 
 def _add_broken_yaxis_marks(

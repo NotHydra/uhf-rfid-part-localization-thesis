@@ -25,6 +25,8 @@ Perbandingan langsung antara kurva teoretis Friis *backscatter* dua arah dan seb
 
 ![Kurva Model Teoretis Friis Backscatter Dua Arah per Antena](../charts/ldpl-1d/08_ldpl_3d_model_teoretis_friis_per_antena.png)
 
+Aset modular per antena: [`friis_a1.png`](../charts/ldpl-1d/per-antenna/friis_a1.png) | [`friis_a2.png`](../charts/ldpl-1d/per-antenna/friis_a2.png) | [`friis_a3.png`](../charts/ldpl-1d/per-antenna/friis_a3.png).
+
 Kurva teoretis tersebut berada `3,8` hingga `20,8 dB` di atas rata-rata pengukuran lapangan (`10,1–20,8 dB` pada `A1`, `10,8–19,9 dB` pada `A2`, dan `3,8–17,7 dB` pada `A3`) pada rentang $d_{3\text{D}} \in [1{,}56;\, 3{,}72]\text{ m}$ serta menurun jauh lebih curam (`-40,0 dB` per kelipatan 10 kali jarak) dibandingkan tren RSSI area kerja logam. Selisih sistematis ini memotivasi perlunya kalibrasi empiris 3D-LDPL mandiri per antena pada Subbagian 2 hingga 4.
 
 ---
@@ -45,6 +47,8 @@ Kurva kalibrasi penuh untuk ketiga antena ditunjukkan pada gambar berikut. Setia
 
 ![Kurva Kalibrasi Penuh 3D-LDPL per Antena](../charts/ldpl-1d/05_ldpl_3d_kalibrasi_penuh_per_antena.png)
 
+Aset modular per antena: [`kalibrasi_penuh_a1.png`](../charts/ldpl-1d/per-antenna/kalibrasi_penuh_a1.png) | [`kalibrasi_penuh_a2.png`](../charts/ldpl-1d/per-antenna/kalibrasi_penuh_a2.png) | [`kalibrasi_penuh_a3.png`](../charts/ldpl-1d/per-antenna/kalibrasi_penuh_a3.png).
+
 Perbedaan antara $R^2_{\text{smp}}$ dan $R^2_{\text{titik}}$ perlu dinyatakan secara eksplisit. Nilai $R^2_{\text{smp}}$ menyatakan proporsi varians RSSI yang dijelaskan model pada seluruh sampel individual sehingga tertekan oleh keragaman di dalam setiap *window*, sedangkan $R^2_{\text{titik}}$ menyatakan proporsi varians yang dijelaskan pada rata-rata setiap titik jarak. Pemeringkatan kombinasi titik pada Subbagian 3 menggunakan $R^2_{\text{smp}}$ sebagai kriteria utama pada tingkat sampel, sedangkan $R^2_{\text{titik}}$ dilaporkan untuk menunjukkan kualitas kecocokan terhadap tren rata-rata titik.
 
 Kegagalan kalibrasi penuh pada Antena 3 dan tertekannya $R^2_{\text{smp}}$ pada Antena 1 dan Antena 2 menunjukkan bahwa seluruh titik tidak membentuk satu tren pelemahan yang konsisten. Pemilihan titik secara manual tidak dapat dipertanggungjawabkan karena setiap peneliti dapat memilih himpunan yang berbeda. Subbagian 3 mengevaluasi seluruh kombinasi subset titik secara sistematis untuk menetapkan himpunan yang menghasilkan kualitas regresi terbaik tanpa melibatkan data uji.
@@ -58,6 +62,8 @@ Pemeringkatan `2.065` subset dijalankan berbasis regresi sampel mentah (`RAW_POO
 Hasil pemeringkatan menetapkan himpunan 4 titik terbaik pada masing-masing antena, yaitu `A1`: `1,25; 2,50; 3,25; 3,50 m`; `A2`: `1,00; 2,00; 2,50; 2,75 m`; dan `A3`: `1,00; 1,50; 2,00; 2,50 m`. Sebaran nilai kriteria pada seluruh `2.065` kombinasi beserta posisi kalibrasi penuh dan kombinasi terpilih ditunjukkan pada gambar berikut.
 
 ![Sebaran Kombinasi Titik Kalibrasi LDPL](../charts/ldpl-1d/04_ldpl_3d_perbandingan_kombinasi_titik.png)
+
+Aset modular per antena: [`kombinasi_titik_a1.png`](../charts/ldpl-1d/per-antenna/kombinasi_titik_a1.png) | [`kombinasi_titik_a2.png`](../charts/ldpl-1d/per-antenna/kombinasi_titik_a2.png) | [`kombinasi_titik_a3.png`](../charts/ldpl-1d/per-antenna/kombinasi_titik_a3.png).
 
 Kombinasi yang terpilih pada Antena 3 secara khusus mengeluarkan dua titik terjauh, yaitu `3,00` dan `3,50 m`. Pembuangan tersebut diperlukan karena kedua titik tersebut menunjukkan penguatan kembali sinyal akibat pantulan konstruktif sebagaimana dilaporkan pada Subbagian 2, sehingga keberadaannya memaksa kurva regresi berbalik arah dan menurunkan eksponen pelemahan menjadi `0,397`. Setelah kedua titik tersebut dikeluarkan, eksponen Antena 3 meningkat menjadi `1,721` dan $R^2_{\text{titik}}$ meningkat dari `0,1221` menjadi `0,9659`.
 
@@ -84,6 +90,8 @@ $$P_{r,3}(d_{3\text{D}}) = -68{,}8215 - 10(1{,}7208)\log_{10}(d_{3\text{D}}) + X
 Seluruh eksponen berada pada kisaran `1,113` hingga `1,721`, yaitu jauh lebih kecil daripada eksponen teoretis *backscatter* dua arah $n = 4{,}0$ ($1/d^4$) karena permukaan logam memandu sebagian energi di sepanjang lantai dan permukaan *part*. Kurva kalibrasi terbaik yang menyoroti keempat titik terpilih per antena ditunjukkan pada gambar berikut.
 
 ![Kurva Kalibrasi Terbaik 3D-LDPL per Antena](../charts/ldpl-1d/06_ldpl_3d_kalibrasi_terbaik_per_antena.png)
+
+Aset modular per antena: [`kalibrasi_terbaik_a1.png`](../charts/ldpl-1d/per-antenna/kalibrasi_terbaik_a1.png) | [`kalibrasi_terbaik_a2.png`](../charts/ldpl-1d/per-antenna/kalibrasi_terbaik_a2.png) | [`kalibrasi_terbaik_a3.png`](../charts/ldpl-1d/per-antenna/kalibrasi_terbaik_a3.png).
 
 ---
 
@@ -129,6 +137,8 @@ Untuk membandingkan secara utuh model teoretis Friis *backscatter* dua arah ($1/
 Perbandingan visual ketiga model utama pada rentang jarak kalibrasi terukur ($d_{3\text{D}} \in [1{,}56;\, 3{,}72]\text{ m}$) ditunjukkan pada gambar berikut.
 
 ![Perbandingan Kurva 3D-LDPL Empiris terhadap Model Teoretis Friis Backscatter Dua Arah](../charts/ldpl-1d/07_ldpl_3d_perbandingan_tiga_model_dan_friis.png)
+
+Aset modular per antena: [`perbandingan_3_model_a1.png`](../charts/ldpl-1d/per-antenna/perbandingan_3_model_a1.png) | [`perbandingan_3_model_a2.png`](../charts/ldpl-1d/per-antenna/perbandingan_3_model_a2.png) | [`perbandingan_3_model_a3.png`](../charts/ldpl-1d/per-antenna/perbandingan_3_model_a3.png).
 
 Grafik perbandingan tersebut memperlihatkan dua kesenjangan fisika utama antara teori ruang bebas dan area kerja logam. Pertama, tingkat daya terima empiris berada `3,8` hingga `20,8 dB` di bawah kurva teoretis Friis nominal *tag* logam akibat rugi *backscatter* aktual dan pergeseran *impedance matching* di atas struktur baja (Zhang dkk., 2022, Sec. 5.1.1). Kedua, laju penurunan RSSI empiris (`-11,1` hingga `-17,2 dB` per kelipatan 10 kali jarak) jauh lebih landai daripada penurunan teoretis $1/d^4$ (`-40,0 dB` per kelipatan 10 kali jarak) karena pantulan *multipath* dari permukaan baja memandu energi sinyal pada jarak lebih jauh.
 

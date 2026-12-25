@@ -16,6 +16,8 @@ Berbeda dari tahap kalibrasi luring yang meregresi seluruh sampel mentah agar va
 
 ![Peta Vektor Galat Lokalisasi 2D pada 3 Model Propagasi](../charts/grid-2d-summary/01_grid_2d_peta_vektor_ringkasan.png)
 
+Aset modular per model: [`peta_vektor_friis.png`](../charts/grid-2d-summary/per-model/peta_vektor_friis.png) | [`peta_vektor_kalibrasi_penuh.png`](../charts/grid-2d-summary/per-model/peta_vektor_kalibrasi_penuh.png) | [`peta_vektor_kalibrasi_terbaik.png`](../charts/grid-2d-summary/per-model/peta_vektor_kalibrasi_terbaik.png).
+
 ![Galat Euclidean per Titik Uji pada 3 Model Propagasi](../charts/grid-2d-summary/02_grid_2d_galat_per_titik.png)
 
 ![Rata-Rata Galat per Zona Segitiga](../charts/grid-2d-summary/03_grid_2d_galat_per_zona.png)

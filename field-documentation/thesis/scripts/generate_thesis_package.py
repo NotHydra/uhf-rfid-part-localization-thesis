@@ -10,7 +10,7 @@ to the modular `thesis_package` library:
   - `thesis_package.trilateration`: closed-form 2D LLS trilateration & chi-square residual
   - `thesis_package.evaluation_1d` & `evaluation_2d`: 1D radial & 2D U01-U09 evaluation (3 models, TM20 inference)
   - `thesis_package.pipeline`: `compute_all` & CSV persistence
-  - `thesis_package.charts`: 20 publication-grade PNG generators (`timelines`, `ldpl_1d`, `grid_2d`)
+  - `thesis_package.charts`: 38 publication-grade PNG generators (20 primary + 18 modular per-panel assets)
   - `thesis_package.audit`: CSV verification & Markdown report parity/hygiene checks
   - `thesis_package.reporting`: console summary table output
 
@@ -71,6 +71,7 @@ from thesis_package import (
     compute_all,
     compute_friis_two_way_backscatter_dbm,
     configure_mpl,
+    create_2plus1_figure,
     draw_active_zone_base,
     fit_raw_pooled_ldpl,
     fit_tm20_point_ldpl,
@@ -88,8 +89,10 @@ from thesis_package import (
     plot_1d_friis_backscatter_curves,
     plot_1d_full_calibration_curves,
     plot_1d_ldpl_single_antenna,
+    plot_1d_per_antenna_assets,
     plot_1d_three_model_comparison,
     plot_2d_error_per_point,
+    plot_2d_per_model_vector_maps,
     plot_2d_precision_per_point_best,
     plot_2d_status_distribution_best,
     plot_2d_summary_vector_maps,

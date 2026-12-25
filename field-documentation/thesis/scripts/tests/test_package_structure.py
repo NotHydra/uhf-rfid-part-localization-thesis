@@ -21,10 +21,10 @@ MODULE_EXPORTS = [
     ("thesis_package.audit", ["verify_persisted_csvs", "audit_markdown_reports"]),
     ("thesis_package.reporting", ["print_summary"]),
     ("thesis_package.charts", ["generate_all_charts"]),
-    ("thesis_package.charts.common", ["configure_mpl", "id_comma_formatter", "draw_active_zone_base"]),
+    ("thesis_package.charts.common", ["configure_mpl", "create_2plus1_figure", "id_comma_formatter", "draw_active_zone_base"]),
     ("thesis_package.charts.timelines", ["plot_calibration_timeline", "plot_grid2d_timeline"]),
-    ("thesis_package.charts.ldpl_1d", ["plot_1d_ldpl_single_antenna", "plot_combination_landscape", "plot_1d_full_calibration_curves", "plot_1d_best_calibration_curves", "plot_1d_friis_backscatter_curves", "plot_1d_three_model_comparison"]),
-    ("thesis_package.charts.grid_2d", ["plot_2d_summary_vector_maps", "plot_2d_error_per_point", "plot_2d_zone_comparison", "plot_2d_terkini_3_models", "plot_2d_precision_per_point_best", "plot_2d_status_distribution_best"]),
+    ("thesis_package.charts.ldpl_1d", ["plot_1d_ldpl_single_antenna", "plot_combination_landscape", "plot_1d_full_calibration_curves", "plot_1d_best_calibration_curves", "plot_1d_friis_backscatter_curves", "plot_1d_three_model_comparison", "plot_1d_per_antenna_assets"]),
+    ("thesis_package.charts.grid_2d", ["plot_2d_summary_vector_maps", "plot_2d_per_model_vector_maps", "plot_2d_error_per_point", "plot_2d_zone_comparison", "plot_2d_terkini_3_models", "plot_2d_precision_per_point_best", "plot_2d_status_distribution_best"]),
 ]
 
 
