@@ -14,7 +14,7 @@ Bab ini menyajikan hasil penyelesaian masalah melalui penerapan lokalisasi *part
   - [4.2.4. Pemilihan Kombinasi Titik dan Kalibrasi Terbaik](4.2.4_Pemilihan_Kombinasi_Titik_dan_Kalibrasi_Terbaik.md)
   - [4.2.5. Perbandingan Akurasi Estimasi Jarak Radial](4.2.5_Perbandingan_Akurasi_Estimasi_Jarak_Radial.md)
 - [4.3. Hasil Evaluasi Akurasi dan Presisi Lokalisasi 2D](4.3_Hasil_Evaluasi_Akurasi_dan_Presisi_Lokalisasi_2D.md)
-  - [4.3.1. Akuisisi Data pada *Grid* `U01`–`U09`](4.3.1_Akuisisi_Data_pada_Grid_U01_U09.md)
+  - [4.3.1. Akuisisi Data pada *Grid* `U01` hingga `U09`](4.3.1_Akuisisi_Data_pada_Grid_U01_U09.md)
   - [4.3.2. Evaluasi Akurasi pada *Settled Window*](4.3.2_Evaluasi_Akurasi_pada_Settled_Window.md)
   - [4.3.3. Evaluasi Presisi Keterulangan](4.3.3_Evaluasi_Presisi_Keterulangan.md)
   - [4.3.4. Ketersediaan Koordinat dan Mekanisme Status Tertahan](4.3.4_Ketersediaan_Koordinat_dan_Mekanisme_Status_Tertahan.md)

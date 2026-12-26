@@ -219,8 +219,8 @@ class LatexParser:
                     parts.append(LATEX_SYMBOLS[t[1:]])
                 else:
                     parts.append(t)
-            return "".join(parts).replace("--", "–")
-        return (self.pop() if self.peek() else "").replace("--", "–")
+            return "".join(parts).replace("--", "-")
+        return (self.pop() if self.peek() else "").replace("--", "-")
 
     def parse_atom(self):
         t = self.peek()
@@ -811,7 +811,7 @@ def _visible_table_text(s):
         lambda m: m.group(1),
         s,
     )
-    s = s.replace("{,}", ",").replace("\\,", " ").replace("\\;", " ").replace("\\:", " ").replace("\\ ", " ").replace("\\!", "").replace("--", "–")
+    s = s.replace("{,}", ",").replace("\\,", " ").replace("\\;", " ").replace("\\:", " ").replace("\\ ", " ").replace("\\!", "").replace("--", "-")
     for k, v in (
         ("\\le", "≤"),
         ("\\ge", "≥"),
@@ -1094,6 +1094,8 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
                 return _visible_table_text(inner_deg)
 
             cell_txt = re.sub(r"\$([^$\n]+?)\$", _simplify_table_math, cell_txt)
+            # Keep compact numeric ranges (e.g. 1,00-3,50 m, 865-868 MHz, 500-60.000 ms) atomic on one line
+            cell_txt = re.sub(r"(?<=\d)-(?=\d)", "\u2060-\u2060", cell_txt)
             # Keep short measurement units attached to numbers or closing parens in table cells
             cell_txt = re.sub(
                 r"([\d)])\s+(%|m|s|cm|mm|ms|dBm|dBi|dB|Hz|MHz|mW|Ω|°C|μm)\b",
@@ -1789,17 +1791,27 @@ def validate_docx(docx_path):
                 if tag == f"{M}t" and "\\" in txt:
                     errors.append(f"Unhandled LaTeX backslash in m:t: {txt[:80]!r}")
 
-        # Verify zero in-text citation locators (p., pp., Sec., etc.) remain before DAFTAR PUSTAKA
+        # Verify zero in-text citation locators before DAFTAR PUSTAKA and zero en-dashes outside DAFTAR PUSTAKA
         body_el = doc_root.find(f"{W}body")
         if body_el is not None:
+            in_dp = False
+            passed_dp = False
             for ch in body_el:
-                if ch.tag == f"{W}p" and p_style(ch) == "Heading1" and el_text(ch).strip().upper() == "DAFTAR PUSTAKA":
-                    break
+                if ch.tag == f"{W}p" and p_style(ch) == "Heading1":
+                    h_up = el_text(ch).strip().upper()
+                    if h_up == "DAFTAR PUSTAKA":
+                        in_dp = True
+                        passed_dp = True
+                    elif in_dp:
+                        in_dp = False
                 for p_node in ([ch] if ch.tag == f"{W}p" else ch.findall(f".//{W}p")):
                     ptxt = el_text(p_node)
-                    m_loc = CITATION_LOCATOR_RE.search(ptxt)
-                    if m_loc:
-                        errors.append(f"Citation locator leak in body/table: {m_loc.group(0)!r}")
+                    if not passed_dp:
+                        m_loc = CITATION_LOCATOR_RE.search(ptxt)
+                        if m_loc:
+                            errors.append(f"Citation locator leak in body/table: {m_loc.group(0)!r}")
+                    if not in_dp and "\u2013" in ptxt:
+                        errors.append(f"En-dash (U+2013) leak outside DAFTAR PUSTAKA: {ptxt[:80]!r}")
 
     return errors
 

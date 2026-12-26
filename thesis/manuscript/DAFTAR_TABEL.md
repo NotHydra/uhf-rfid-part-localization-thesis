@@ -8,18 +8,18 @@
 | **Tabel 2.4.** | Spesifikasi Electron EL-UHF-MT05 | 22 |
 | **Tabel 3.1.** | *Functional Requirements* | 45 |
 | **Tabel 3.2.** | *Non-Functional Requirements* | 46 |
-| **Tabel 3.3.** | Rancangan Skenario Pengujian *Black Box* `BB-01`–`BB-23` terhadap Kebutuhan Fungsional Inti | 49 |
+| **Tabel 3.3.** | Rancangan Skenario Pengujian *Black Box* `BB-01` hingga `BB-23` terhadap Kebutuhan Fungsional Inti | 49 |
 | **Tabel 3.4.** | Daftar Kebutuhan Perangkat Keras dan Bahan | 61 |
 | **Tabel 3.5.** | Daftar Kebutuhan Perangkat Lunak | 62 |
 | **Tabel 4.1.** | Realisasi Komponen Sistem Lokalisasi | 64 |
-| **Tabel 4.2.** | Hasil Pengujian *Black Box* `BB-01`–`BB-23` terhadap Kebutuhan Fungsional Inti | 68 |
+| **Tabel 4.2.** | Hasil Pengujian *Black Box* `BB-01` hingga `BB-23` terhadap Kebutuhan Fungsional Inti | 68 |
 | **Tabel 4.3.** | Ringkasan Data Kalibrasi per Antena | 73 |
 | **Tabel 4.4.** | Rincian Parameter *Link Budget* Model Teoretis Friis *Backscatter* Dua Arah pada $d_0 = 1{,}00\text{ m}$ | 74 |
 | **Tabel 4.5.** | Parameter Kalibrasi Penuh 3D-LDPL per Antena | 76 |
 | **Tabel 4.6.** | Parameter Kalibrasi Terbaik 3D-LDPL per Antena | 78 |
 | **Tabel 4.7.** | Perbandingan Persamaan Matematis Model Propagasi 1D per Antena | 80 |
 | **Tabel 4.8.** | Perbandingan Akurasi Estimasi Jarak Radial pada 23 Titik Kalibrasi | 81 |
-| **Tabel 4.9.** | Ringkasan Observasi *Grid* `U01`–`U09` | 83 |
+| **Tabel 4.9.** | Ringkasan Observasi *Grid* `U01` hingga `U09` | 83 |
 | **Tabel 4.10.** | Akurasi *Settled Window* pada 3 Model Propagasi | 85 |
 | **Tabel 4.11.** | Galat per Titik pada Konfigurasi Kalibrasi Terbaik | 86 |
 | **Tabel 4.12.** | Presisi Keterulangan dan Ketersediaan Koordinat pada *Sliding Window* | 88 |

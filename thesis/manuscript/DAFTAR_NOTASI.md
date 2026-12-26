@@ -36,7 +36,7 @@
 | $n$ | Eksponen pelemahan sinyal | - |
 | $n_i$ | Eksponen pelemahan sinyal empiris terkalibrasi pada antena ke-$i$ | - |
 | $N$ | Jumlah total titik pengujian evaluasi atau observasi | - |
-| $\mathcal{N}(0, \sigma^2)$ | Distribusi normal Gaussian dengan rata-rata nol dan variansi $\sigma^2$ pada Persamaan (4.1)–(4.3) | - |
+| $\mathcal{N}(0, \sigma^2)$ | Distribusi normal Gaussian dengan rata-rata nol dan variansi $\sigma^2$ pada Persamaan (4.1) hingga (4.3) | - |
 | $p$ | Nilai koordinat posisi hasil estimasi pengamatan pada Persamaan (2.12) | $\text{m}$ |
 | $\bar{p}$ | Nilai rata-rata koordinat posisi dari seluruh pengulangan pengamatan pada Persamaan (2.12) | $\text{m}$ |
 | $p_m$ | Faktor kopling polarisasi antara antena sirkular *reader* dan *tag* linier ($0{,}5$) | - |
@@ -44,7 +44,7 @@
 | $P_{\mathrm{mW}}$ | Daya sinyal radio linier dalam satuan miliwatt terhadap acuan $1\text{ mW}$ pada Persamaan (2.1) | $\text{mW}$ |
 | $P_r$ | Daya sinyal *backscatter* yang diterima antena *reader* pada Persamaan (2.4) | $\text{dBm}$ |
 | $P_{r,0}$ | Daya terima acuan teoretis model Friis *backscatter* dua arah pada jarak $d_0 = 1{,}00\text{ m}$ dalam Subbab 4.2.2 | $\text{dBm}$ |
-| $P_{r,i}$ | Daya sinyal terima pada antena acuan ke-$i$ dalam Persamaan (2.5) dan Persamaan (4.1)–(4.3) | $\text{dBm}$ |
+| $P_{r,i}$ | Daya sinyal terima pada antena acuan ke-$i$ dalam Persamaan (2.5) dan Persamaan (4.1) hingga (4.3) | $\text{dBm}$ |
 | $P_T$ | Daya pancar *reader* pada persamaan Friis *backscatter* dua arah Persamaan (2.3), dinyatakan dalam skala linier $\text{mW}$ atau skala logaritmik $\text{dBm}$ pada Subbab 4.2.2 | $\text{mW}$ / $\text{dBm}$ |
 | $P_t$ | Daya acuan pada jarak referensi $d_0$ dalam model LDPL Persamaan (2.4) | $\text{dBm}$ |
 | $P_{t,i}$ | Daya acuan terkalibrasi pada jarak $d_0$ untuk antena ke-$i$ dalam Persamaan (2.5) | $\text{dBm}$ |
@@ -71,9 +71,9 @@
 | $(x_i, y_i)$ | Koordinat spasial penempatan fisik antena acuan perimeter ke-$i$ | $\text{m}$ |
 | $\mathbf{X}$ | Vektor koordinat posisi $[x, y]^T$ yang diestimasi pada Persamaan (2.7) | $\text{m}$ |
 | $X_\sigma$ | Variabel acak distribusi normal Gaussian dengan deviasi standar $\sigma$ pada Persamaan (2.4) | $\text{dB}$ |
-| $X_{\sigma_i}$ | Variabel acak distribusi normal Gaussian pada model 3D-LDPL antena ke-$i$ dalam Persamaan (4.1)–(4.3) | $\text{dB}$ |
+| $X_{\sigma_i}$ | Variabel acak distribusi normal Gaussian pada model 3D-LDPL antena ke-$i$ dalam Persamaan (4.1) hingga (4.3) | $\text{dB}$ |
 | $z_{\text{ant}}$ | Ketinggian pemasangan antena acuan di atas permukaan lantai ($1{,}45\text{ m}$) | $\text{m}$ |
-| $z_{\text{tag}}$ | Ketinggian posisi *tag* pada permukaan puncak *part* di atas palet ($0{,}20\text{--}0{,}30\text{ m}$) | $\text{m}$ |
+| $z_{\text{tag}}$ | Ketinggian posisi *tag* pada permukaan puncak *part* di atas palet ($0{,}20$ hingga $0{,}30\text{ m}$) | $\text{m}$ |
 | $\alpha$ | Proporsi pemangkasan data ekstrem pada algoritma *truncated mean* ($\alpha = 0{,}20$) atau taraf signifikansi uji $\chi^2$ ($\alpha = 0{,}001$) | - |
 | $\lceil \alpha q \rceil$ | Jumlah sampel nilai ekstrem yang dipangkas dengan pembulatan ke atas pada Persamaan (2.2) | - |
 | $\lfloor \alpha q \rfloor$ | Jumlah sampel nilai ekstrem yang dipangkas dengan pembulatan ke bawah pada implementasi sistem | - |

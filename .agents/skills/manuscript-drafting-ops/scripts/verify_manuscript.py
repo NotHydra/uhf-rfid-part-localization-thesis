@@ -960,6 +960,30 @@ if image_errors:
 else:
     print("PASSED: All active image assets are referenced and every Gambar 4.x asset matches its empirical source hash.")
 
+# 15. Zero en-dash (U+2013) and LaTeX range double-hyphen outside DAFTAR_PUSTAKA.md and RIWAYAT_PENULIS.md
+print("\n[15] Checking Zero En-Dash (–) and LaTeX Range '--' Outside DAFTAR_PUSTAKA & RIWAYAT_PENULIS...")
+en_dash_errors = []
+en_dash_exempt = {"DAFTAR_PUSTAKA.md", "RIWAYAT_PENULIS.md"}
+latex_range_re = re.compile(r"\$[^$\n]*--[^$\n]*\$")
+for path in md_files:
+    bn = os.path.basename(path)
+    if bn in en_dash_exempt:
+        continue
+    for ln_no, line in enumerate(_read_text(path).splitlines(), 1):
+        if "\u2013" in line:
+            en_dash_errors.append(f"{bn}:{ln_no} contains en-dash (U+2013): {line.strip()[:100]}")
+        m_lr = latex_range_re.search(line)
+        if m_lr:
+            en_dash_errors.append(f"{bn}:{ln_no} contains LaTeX '--' range: {m_lr.group(0)}")
+
+if en_dash_errors:
+    print("FAILED: En-dash / LaTeX range '--' violations found:")
+    for err in en_dash_errors:
+        print(f"  - {err}")
+    sys.exit(1)
+else:
+    print("PASSED: Zero en-dashes (–) or LaTeX range '--' found outside DAFTAR_PUSTAKA.md and RIWAYAT_PENULIS.md.")
+
 print("\n" + "=" * 60)
 print("SUCCESS: ALL MANUSCRIPT VERIFICATION CHECKS PASSED CLEANLY!")
 print("=" * 60)
