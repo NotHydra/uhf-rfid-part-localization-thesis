@@ -20,7 +20,7 @@
 | **Gambar 3.5.** | *Entity Relationship Diagram* | 57 |
 | **Gambar 3.6.** | *Mockup* Dasbor Pemantauan Spasial 2D | 59 |
 | **Gambar 3.7.** | *Mockup* Riwayat dan Pelacakan Spasial *Part* | 60 |
-| **Gambar 4.1.** | Realisasi Instalasi Fisik Segitiga Antena Setup v2 dan *Fixed Reader* Chainway URA4 (Dokumentasi Lapangan) | 64 |
+| **Gambar 4.1.** | Realisasi Instalasi Fisik Segitiga Antena dan *Fixed Reader* Chainway URA4 (Dokumentasi Lapangan) | 64 |
 | **Gambar 4.2.** | Visualisasi Denah Area Kerja dan Segitiga Antena pada Antarmuka Pemantauan | 67 |
 | **Gambar 4.3.** | Peta 2D Hasil Pengujian *Black Box* dengan Pin Terfilter dan *Badge* Status | 70 |
 | **Gambar 4.4.** | Notifikasi Validasi *Error* pada *Form* Pengelolaan Konfigurasi Model Spasial | 70 |

@@ -768,7 +768,7 @@ FIGURE_MAX_WIDTH_IN = {
     "gambar-3.5-erd-database.png": 5.35,
     "gambar-3.6-mockup-dasbor-pemantauan-spasial-2d.png": 5.20,
     "gambar-3.7-mockup-riwayat-pelacakan-spasial-part.png": 5.20,
-    "gambar-4.1-realisasi-instalasi-fisik-setup-v2.jpg": 4.85,
+    "gambar-4.1-realisasi-instalasi-fisik.jpg": 4.85,
     "gambar-4.16-peta-vektor-galat-3-model.png": 5.10,
 }
 

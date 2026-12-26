@@ -200,6 +200,9 @@ prohibited_global = [
     "teorema limit pusat",
     "hukum bilangan besar",
     "kanal",
+    # Ban internal experiment version labels in thesis manuscript
+    "setup v1",
+    "setup v2",
 ]
 prohibited_bab2 = [
     "antena pengindera",
@@ -926,7 +929,7 @@ if os.path.isdir(images_dir):
 
     # Derived site photographs (cropped/background-blurred for visual focus) still verify source existence
     derived_gambar4_sources = {
-        "gambar-4.1-realisasi-instalasi-fisik-setup-v2.jpg": os.path.join(
+        "gambar-4.1-realisasi-instalasi-fisik.jpg": os.path.join(
             workspace_root, "field-documentation", "thesis", "photos", "v2-01-segitiga-antena-l300-dan-ura4.jpg"
         ),
     }

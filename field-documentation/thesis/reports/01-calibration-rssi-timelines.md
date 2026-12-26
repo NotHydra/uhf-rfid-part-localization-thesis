@@ -1,6 +1,6 @@
 # Bagian 1: Timeline Kronologis RSSI Mentah Kalibrasi Antena (`A1`, `A2`, dan `A3`)
 
-Bagian ini menyajikan rekaman kronologis penuh seluruh sampel RSSI mentah (`TAG #05`, EPC `E280689400004035E34544F1`) dalam waktu lokal area *Pre-Machining* **WITA (`UTC+8`)** khusus untuk tahapan **kalibrasi 1D masing-masing antena** pada eksperimen lapangan **Setup v2** (`A1` & `A2` pada `4 Desember 2026`; `A3` pada `7 Desember 2026`). Seluruh statistik per *window* bersih dirangkum pada [`01_calibration_windows_summary.csv`](../results/01_calibration_windows_summary.csv), sedangkan *timeline* kronologis sesi evaluasi grid $3 \times 3$ (`U01–U09`) dipisahkan pada [Bagian 3](03-grid-3x3-rssi-timelines.md).
+Bagian ini menyajikan rekaman kronologis penuh seluruh sampel RSSI mentah (`TAG #05`, EPC `E280689400004035E34544F1`) dalam waktu lokal area *Pre-Machining* **WITA (`UTC+8`)** khusus untuk tahapan **kalibrasi 1D masing-masing antena** pada pengujian lapangan utama (`A1` & `A2` pada `4 Desember 2026`; `A3` pada `7 Desember 2026`). Seluruh statistik per *window* bersih dirangkum pada [`01_calibration_windows_summary.csv`](../results/01_calibration_windows_summary.csv), sedangkan *timeline* kronologis sesi evaluasi grid $3 \times 3$ (`U01–U09`) dipisahkan pada [Bagian 3](03-grid-3x3-rssi-timelines.md).
 
 ---
 

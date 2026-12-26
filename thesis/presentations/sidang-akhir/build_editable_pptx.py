@@ -478,11 +478,11 @@ def build():
     s = blank_slide(prs)
     add_chrome(
         s, "Implementasi & Verifikasi · Menjawab Rumusan Masalah 1",
-        [("Realisasi Fisik Setup v2 & Verifikasi ", True, False, NAVY), ("Black Box", True, True, NAVY)],
+        [("Realisasi Fisik & Verifikasi ", True, False, NAVY), ("Black Box", True, True, NAVY)],
         6,
     )
     # Left section: Field documentation (top) + Cropped system screenshot (bottom) — enlarged
-    add_figure_card(s, 0.48, 0.98, 5.52, 2.96, "gambar-4.1-realisasi-instalasi-fisik-setup-v2.jpg", pad=0.02)
+    add_figure_card(s, 0.48, 0.98, 5.52, 2.96, "gambar-4.1-realisasi-instalasi-fisik.jpg", pad=0.02)
     add_figure_card(s, 0.48, 4.06, 5.52, 2.96, PRES_ASSETS_DIR / "implementasi-peta-2d-crop.png", pad=0.02)
 
     # Right section: Full Black Box Testing table (11/11 PASS)

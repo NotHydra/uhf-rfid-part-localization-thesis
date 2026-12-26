@@ -1,8 +1,8 @@
 # Paket Data, Analisis, & Grafik Siap Skripsi (`field-documentation/thesis/`)
 
-Direktori ini menghimpun seluruh bundel data empiris terkurasi, tabel CSV teraudit, laporan modular berbahasa Indonesia baku, serta `38` grafik PNG beresolusi tinggi (`200 DPI`: `20` grafik utama + `18` aset modular per antena/per model di `per-antenna/` & `per-model/`), `12` tangkapan layar verifikasi antarmuka sistem *Traceability*, dan `7` foto fisik terkurasi Setup v2 ([`photos/README.md`](photos/README.md)) yang disiapkan khusus untuk penyusunan **Bab IV (Hasil dan Pembahasan)** dan **Lampiran** Tugas Akhir mengenai lokalisasi koordinat kontinu 2D $(x,y)$ *part* alat berat berbasis UHF RFID pada Area *Pre-Machining* ($13{,}00\text{ m} \times 7{,}00\text{ m}$) **PT Komatsu Remanufacturing Asia**.
+Direktori ini menghimpun seluruh bundel data empiris terkurasi, tabel CSV teraudit, laporan modular berbahasa Indonesia baku, serta `38` grafik PNG beresolusi tinggi (`200 DPI`: `20` grafik utama + `18` aset modular per antena/per model di `per-antenna/` & `per-model/`), `12` tangkapan layar verifikasi antarmuka sistem *Traceability*, dan `7` foto fisik terkurasi ([`photos/README.md`](photos/README.md)) yang disiapkan khusus untuk penyusunan **Bab IV (Hasil dan Pembahasan)** dan **Lampiran** Tugas Akhir mengenai lokalisasi koordinat kontinu 2D $(x,y)$ *part* alat berat berbasis UHF RFID pada Area *Pre-Machining* ($13{,}00\text{ m} \times 7{,}00\text{ m}$) **PT Komatsu Remanufacturing Asia**.
 
-Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dari arsip dataset imutabel **Pengujian 02 Setup v2** ([`../campaigns/02-revised-v2/README.md`](../campaigns/02-revised-v2/README.md)) menggunakan kalibrasi berbasis seluruh sampel mentah (`RAW_POOLED_OLS`) pada **3 model propagasi utama**: **Kalibrasi Penuh (`ALL_RAW`)**, **Kalibrasi Terbaik (`BEST_RAW`, 4 titik)**, dan **Model Teoretis Friis *Backscatter* Dua Arah ($1/d^4$)** dengan **jarak miring kanonis 3D-LDPL ($d_{3\text{D}}$)** dan **trilaterasi tertutup kanonis `LLS_2D`** (*zero ML*, *zero reference tag*, *zero data leakage*).
+Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dari arsip dataset imutabel **Pengujian Lapangan Utama** ([`../campaigns/02-revised-v2/README.md`](../campaigns/02-revised-v2/README.md)) menggunakan kalibrasi berbasis seluruh sampel mentah (`RAW_POOLED_OLS`) pada **3 model propagasi utama**: **Kalibrasi Penuh (`ALL_RAW`)**, **Kalibrasi Terbaik (`BEST_RAW`, 4 titik)**, dan **Model Teoretis Friis *Backscatter* Dua Arah ($1/d^4$)** dengan **jarak miring kanonis 3D-LDPL ($d_{3\text{D}}$)** dan **trilaterasi tertutup kanonis `LLS_2D`** (*zero ML*, *zero reference tag*, *zero data leakage*).
 
 ---
 
@@ -33,12 +33,12 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 
 | Laporan | Pemetaan Naskah TA | Cakupan Grafik Tertaut |
 | :--- | :--- | :--- |
-| [`reports/00-setup-v1-diagnostic-baseline-summary.md`](reports/00-setup-v1-diagnostic-baseline-summary.md) | Bab IV (Motivasi Evolusi Setup v1 ke Setup v2 & Pengamanan Lonjakan) | Ringkasan kegagalan deteksi Setup v1 (`0,60 m / 0°`, `4/9` titik 3 antena, eksponen landai) tanpa menautkan dataset mentah Setup v1 |
+| [`reports/00-setup-v1-diagnostic-baseline-summary.md`](reports/00-setup-v1-diagnostic-baseline-summary.md) | Bab IV (Motivasi Perbaikan dari Percobaan Awal ke Konfigurasi Utama & Pengamanan Lonjakan) | Ringkasan kegagalan deteksi percobaan lapangan awal (`0,60 m / 0°`, `4/9` titik 3 antena, eksponen landai) tanpa menautkan dataset mentah percobaan awal |
 | [`reports/01-calibration-rssi-timelines.md`](reports/01-calibration-rssi-timelines.md) | Bab IV (Akuisisi Kalibrasi 1D) & Lampiran | `3` grafik *timeline* kronologis RSSI mentah kalibrasi antena (`charts/timelines/01..03`) |
 | [`reports/02-ldpl-calibration-and-subset-search.md`](reports/02-ldpl-calibration-and-subset-search.md) | Bab IV (Model Teoretis Friis, Kalibrasi Penuh, Pencarian `2.065` Kombinasi, Kalibrasi Terbaik, Persamaan Eksplisit 3 Model, & Jarak Radial) | `8` grafik utama `2+1` berlabel `(a)–(c)` & per antena (`charts/ldpl-1d/01..08`) + `15` aset modular per antena (`charts/ldpl-1d/per-antenna/`) |
 | [`reports/03-grid-3x3-rssi-timelines.md`](reports/03-grid-3x3-rssi-timelines.md) | Bab IV (Akuisisi Evaluasi Grid 3×3) & Lampiran | `3` grafik *timeline* kronologis RSSI mentah evaluasi grid `U01–U09` (`charts/timelines/04..06`) |
 | [`reports/04-grid-3x3-evaluation-summary.md`](reports/04-grid-3x3-evaluation-summary.md) | Bab IV (Evaluasi Grid 3×3 & Presisi) | Perbandingan `3` model propagasi dengan inferensi seragam `TM20`, `6` grafik utama ringkasan vektor `2+1` berlabel `(a)–(c)`, galat per titik, galat per zona, `TERKINI` `3` model, presisi `BEST_RAW`, & status `TERTAHAN` (`charts/grid-2d-summary/01..06`) + `3` aset modular per model (`charts/grid-2d-summary/per-model/`) |
-| [`reports/05-selected-model-and-system-integration.md`](reports/05-selected-model-and-system-integration.md) | Bab IV (Penetapan Model Final & Implementasi Sistem) | Penetapan konfigurasi tunggal **`BEST_RAW + TM20`** (`CALIB-PREMACHINING-V2-BEST-RAW-20261207`), sinkronisasi *Setup v2*, re-inferensi `U01–U09`, & `12` tangkapan layar antarmuka sistem (`3` utama + `9` per titik `u01–u09` di `charts/system-ui/`) |
+| [`reports/05-selected-model-and-system-integration.md`](reports/05-selected-model-and-system-integration.md) | Bab IV (Penetapan Model Final & Implementasi Sistem) | Penetapan konfigurasi tunggal **`BEST_RAW + TM20`** (`CALIB-PREMACHINING-V2-BEST-RAW-20261207`), sinkronisasi konfigurasi utama, re-inferensi `U01–U09`, & `12` tangkapan layar antarmuka sistem (`3` utama + `9` per titik `u01–u09` di `charts/system-ui/`) |
 
 ---
 
@@ -61,4 +61,4 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 ```
 
 ---
-Kembali ke: [Dokumentasi Lapangan Utama](../README.md) | [Pengujian 02 Setup v2](../campaigns/02-revised-v2/README.md) | [Kontrak DOX Paket Skripsi](AGENTS.md)
+Kembali ke: [Dokumentasi Lapangan Utama](../README.md) | [Arsip Pengujian Lapangan Utama](../campaigns/02-revised-v2/README.md) | [Kontrak DOX Paket Skripsi](AGENTS.md)

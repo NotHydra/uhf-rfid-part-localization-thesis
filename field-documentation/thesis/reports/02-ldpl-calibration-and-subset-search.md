@@ -6,7 +6,7 @@ Bagian ini menyajikan penurunan model teoretis **Friis *Backscatter* Dua Arah ($
 
 ## 1. Model Teoretis Friis *Backscatter* Dua Arah ($1/d^4$)
 
-Sebagai *baseline* fisika ruang bebas bagi sistem UHF RFID pasif monostatik, daya terima teoretis absolut diturunkan dari persamaan transmisi Friis *backscatter* dua arah ($\mathrm{RSSI} \propto 1/d^4$, kemiringan `-40,0 dB` per kelipatan 10 kali jarak; Khan dkk., 2024, Sec. 3.1, p. 3, Eq. 1) yang dikonversi ke skala dBm menggunakan parameter perangkat keras aktual Setup v2 dan *tag* logam. Tabel berikut merinci seluruh komponen *link budget* pada jarak acuan $d_0 = 1{,}00\text{ m}$.
+Sebagai *baseline* fisika ruang bebas bagi sistem UHF RFID pasif monostatik, daya terima teoretis absolut diturunkan dari persamaan transmisi Friis *backscatter* dua arah ($\mathrm{RSSI} \propto 1/d^4$, kemiringan `-40,0 dB` per kelipatan 10 kali jarak; Khan dkk., 2024, Sec. 3.1, p. 3, Eq. 1) yang dikonversi ke skala dBm menggunakan parameter perangkat keras aktual dan *tag* logam. Tabel berikut merinci seluruh komponen *link budget* pada jarak acuan $d_0 = 1{,}00\text{ m}$.
 
 | Komponen *Link Budget* | Nilai | Keterangan dan Rujukan |
 | :--- | :---: | :--- |

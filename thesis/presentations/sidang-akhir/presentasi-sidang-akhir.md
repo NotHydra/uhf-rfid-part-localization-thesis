@@ -216,7 +216,7 @@ html: true
 <div class="slide-head">
   <div class="slide-head-left">
     <span class="eyebrow">Implementasi &amp; Verifikasi · Menjawab Rumusan Masalah 1</span>
-    <h2 class="slide-title">Realisasi Fisik Setup v2 &amp; Verifikasi <i>Black Box</i></h2>
+    <h2 class="slide-title">Realisasi Fisik &amp; Verifikasi <i>Black Box</i></h2>
   </div>
 </div>
 
@@ -224,7 +224,7 @@ html: true
 <div class="grid-2 col-grow" style="grid-template-columns: 0.90fr 1.10fr; gap: 12px;">
   <div style="display: flex; flex-direction: column; gap: 10px; min-height: 0;">
     <div class="fig-card" style="flex: 1; padding: 0;">
-      <img src="../../assets/images/gambar-4.1-realisasi-instalasi-fisik-setup-v2.jpg" style="width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 9px;" alt="Realisasi Instalasi Fisik Setup v2">
+      <img src="../../assets/images/gambar-4.1-realisasi-instalasi-fisik.jpg" style="width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 9px;" alt="Realisasi Instalasi Fisik Segitiga Antena">
     </div>
     <div class="fig-card" style="flex: 1; padding: 2px;">
       <img src="assets/implementasi-peta-2d-crop.png" style="width: 100%; height: 100%; max-height: none; object-fit: contain; border-radius: 7px;" alt="Peta 2D Implementasi Sistem Monitoring Pre-Machining">

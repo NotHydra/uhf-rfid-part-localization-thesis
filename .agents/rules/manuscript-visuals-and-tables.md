@@ -47,7 +47,7 @@ All text, equations, tables, and diagrams across Chapters 1, 2, and 3 must maint
    - **Active Pre-Machining Floor Bounding Box**: $13{,}00\text{ m} \times 7{,}00\text{ m}$ (total area $91{,}00\text{ m}^2$), with local 2D coordinates $(x,y)$ spanning $x \in [0{,}00\text{ m}, 13{,}00\text{ m}]$ and $y \in [0{,}00\text{ m}, 7{,}00\text{ m}]$.
    - **Open Workshop Bay (*Area Bengkel Terbuka*)**: Bounded by $9\text{ cm}$ inward painted yellow floor lines without enclosing room walls, with open perimeter access for forklift/pallet-mover circulation and overhead clearance beneath an active gantry crane.
 
-2. **Setup v2 Northwestern Tripod Antenna Triangle ($L = 3{,}00\text{ m}$)**:
+2. **Northwestern Tripod Antenna Triangle ($L = 3{,}00\text{ m}$)**:
    - Because the open workshop bay has no room walls, the **3 directional Ant-RC05 antennas** (5 dBi RHCP) are mounted on portable tripods inset $\ge 0{,}50\text{ m}$ inside the western and northern yellow floor lines, forming a right-angled isosceles triangle with baseline spacing **$L = 3{,}00\text{ m}$** (hypotenuse $4{,}24\text{ m}$) yielding an optimal condition number $\kappa(\mathbf{A}) = 1{,}00$:
      - **Antena 1 ($\text{Ant}_1$, Port 1, Barat)**: $(x_1, y_1) = (0{,}70\text{ m}, \, 3{,}30\text{ m})$, elevation $z_{\text{ant}} = 1{,}45\text{ m}$, azimuth $+45^\circ$ (Northeast), downtilt $30^\circ$
      - **Antena 2 ($\text{Ant}_2$, Port 2, Barat Laut / Titik Acuan)**: $(x_2, y_2) = (0{,}70\text{ m}, \, 6{,}30\text{ m})$, elevation $z_{\text{ant}} = 1{,}45\text{ m}$, azimuth $-45^\circ$ ($315^\circ$, Southeast), downtilt $30^\circ$
@@ -58,7 +58,7 @@ All text, equations, tables, and diagrams across Chapters 1, 2, and 3 must maint
 3. **Canonical Chapter 3 Visuals (`Gambar 3.1` to `Gambar 3.7`) & Tables (`Tabel 3.1` to `Tabel 3.5`)**:
    - **`Gambar 3.1`**: Diagram Alir Tahapan Penelitian (*Research Methodology Flowchart*).
    - **`Gambar 3.2`**: Arsitektur Sistem Lokalisasi *Part* Berbasis UHF RFID (*End-to-End System Architecture* showing URA4 Edge $\leftrightarrow$ MQTT Broker / Laravel 13 Application Server $\leftrightarrow$ Python FastAPI Spatial Inference Server via `POST /api/v1/spatial/infer-coordinate` $\leftrightarrow$ PostgreSQL 18; excludes Zebra TC21 + R6).
-   - **`Gambar 3.3`**: Denah Tata Letak Fisik Area *Pre-Machining* ($13{,}00\text{ m} \times 7{,}00\text{ m}$), Geometri Segitiga Antena Setup v2 ($L = 3{,}00\text{ m}$), dan *Grid* Evaluasi $3 \times 3$ (`U01`–`U09`).
+   - **`Gambar 3.3`**: Denah Tata Letak Fisik Area *Pre-Machining* ($13{,}00\text{ m} \times 7{,}00\text{ m}$), Geometri Segitiga Antena ($L = 3{,}00\text{ m}$), dan *Grid* Evaluasi $3 \times 3$ (`U01`–`U09`).
    - **`Gambar 3.4`**: Diagram Tampak Samping Penampang Vertikal Antena dan Ketinggian *Tag* ($z_{\text{ant}} = 1{,}45\text{ m}$, *downtilt* $30^\circ$, $\text{HPBW } 80^\circ\text{ H} / 70^\circ\text{ E}$, $z_{\text{tag}} \approx 0{,}20\text{--}0{,}30\text{ m}$).
    - **`Gambar 3.5`**: *Entity Relationship Diagram* (ERD *Database* Relasional PostgreSQL).
    - **`Gambar 3.6`**: *Mockup* Dasbor Pemantauan Spasial 2D.
