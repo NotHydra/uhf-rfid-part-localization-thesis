@@ -6,18 +6,18 @@ Bagian ini menyajikan penurunan model teoretis **Friis *Backscatter* Dua Arah ($
 
 ## 1. Model Teoretis Friis *Backscatter* Dua Arah ($1/d^4$)
 
-Sebagai *baseline* fisika ruang bebas bagi sistem UHF RFID pasif monostatik, daya terima teoretis absolut diturunkan dari persamaan transmisi Friis *backscatter* dua arah ($\mathrm{RSSI} \propto 1/d^4$, kemiringan `-40,0 dB` per kelipatan 10 kali jarak; Khan dkk., 2024, Sec. 3.1, p. 3, Eq. 1) yang dikonversi ke skala dBm menggunakan parameter perangkat keras aktual dan *tag* logam. Tabel berikut merinci seluruh komponen *link budget* pada jarak acuan $d_0 = 1{,}00\text{ m}$.
+Sebagai *baseline* fisika ruang bebas bagi sistem UHF RFID pasif monostatik, daya terima teoretis absolut diturunkan dari persamaan transmisi Friis *backscatter* dua arah ($\mathrm{RSSI} \propto 1/d^4$, kemiringan `-40 dB` per kelipatan 10 kali jarak; Khan dkk., 2024, Sec. 3.1, p. 3, Eq. 1) yang dikonversi ke skala dBm menggunakan parameter perangkat keras aktual dan *tag* logam. Tabel berikut merinci seluruh komponen *link budget* pada jarak acuan $d_0 = 1{,}00\text{ m}$.
 
 | Komponen *Link Budget* | Nilai | Keterangan dan Rujukan |
 | :--- | :---: | :--- |
-| Daya pancar *reader* ($P_T$) | `+30,0000 dBm` | Daya keluaran `1.000 mW` (Chainway, 2026b) |
-| *Gain* antena *reader* dua arah ($2 G_R$) | `+10,0000 dB` | Antena Ant-RC05 $G_R = 5{,}0\text{ dBi}$ (Chainway, 2020) |
-| *Gain* nominal *tag* logam dua arah ($2 G_T$) | `-6,0000 dB` | Estimasi $G_T = -3{,}0\text{ dBi}$ di atas baja (Zhang dkk., 2022) |
+| Daya pancar *reader* ($P_T$) | `+30 dBm` | Daya keluaran `1.000 mW` (Chainway, 2026b) |
+| *Gain* antena *reader* dua arah ($2 G_R$) | `+10 dB` | Antena Ant-RC05 $G_R = 5\text{ dBi}$ (Chainway, 2020) |
+| *Gain* nominal *tag* logam dua arah ($2 G_T$) | `-6 dB` | Estimasi $G_T = -3\text{ dBi}$ di atas baja (Zhang dkk., 2022) |
 | Rugi lintasan ruang bebas dua arah di $d_0 = 1{,}00\text{ m}$ | `-63,4707 dB` | $40\log_{10}(\lambda / (4\pi d_0))$, $f = 921{,}25\text{ MHz}$, $\lambda = 0{,}3254\text{ m}$ (Khan dkk., 2024) |
 | Faktor rugi transmisi *backscatter* ($10\log_{10} L$) | `-8,2391 dB` | Nominal $L = 0{,}15$ *tag* anti-logam (Zhang dkk., 2022) |
-| *Polarization loss* RHCP ke linier dua arah | `-6,0000 dB` | Rugi `-3,0 dB` per arah (Rubio dan Bolduc, 2026) |
-| *Cable loss* koaksial dua arah *Port* 1 & 3 | `-3,0000 dB` | Kabel `5,00 m` (`-1,5 dB` satu arah) |
-| *Cable loss* koaksial dua arah *Port* 2 | `-1,8000 dB` | Kabel `3,00 m` (`-0,9 dB` satu arah) |
+| *Polarization loss* RHCP ke linier dua arah | `-6 dB` | Rugi `-3 dB` per arah (Rubio dan Bolduc, 2026) |
+| *Cable loss* koaksial dua arah *Port* 1 & 3 | `-3 dB` | Kabel `5,00 m` (`-1,5 dB` satu arah) |
+| *Cable loss* koaksial dua arah *Port* 2 | `-1,8 dB` | Kabel `3,00 m` (`-0,9 dB` satu arah) |
 | **Total daya acuan $P_{r,0}$ pada $d_0 = 1{,}00\text{ m}$ (*Port* 1 & 3)** | **`-46,7098 dBm`** | Persamaan teoretis $P_{r,i}(d_{3\text{D}}) = -46{,}7098 - 40\log_{10}(d_{3\text{D}})$ |
 | **Total daya acuan $P_{r,0}$ pada $d_0 = 1{,}00\text{ m}$ (*Port* 2)** | **`-45,5098 dBm`** | Persamaan teoretis $P_{r,2}(d_{3\text{D}}) = -45{,}5098 - 40\log_{10}(d_{3\text{D}})$ |
 
@@ -27,7 +27,7 @@ Perbandingan langsung antara kurva teoretis Friis *backscatter* dua arah dan seb
 
 Aset modular per antena: [`friis_a1.png`](../charts/ldpl-1d/per-antenna/friis_a1.png) | [`friis_a2.png`](../charts/ldpl-1d/per-antenna/friis_a2.png) | [`friis_a3.png`](../charts/ldpl-1d/per-antenna/friis_a3.png).
 
-Kurva teoretis tersebut berada `3,8` hingga `20,8 dB` di atas rata-rata pengukuran lapangan (`10,1–20,8 dB` pada `A1`, `10,8–19,9 dB` pada `A2`, dan `3,8–17,7 dB` pada `A3`) pada rentang $d_{3\text{D}} \in [1{,}56;\, 3{,}72]\text{ m}$ serta menurun jauh lebih curam (`-40,0 dB` per kelipatan 10 kali jarak) dibandingkan tren RSSI area kerja logam. Selisih sistematis ini memotivasi perlunya kalibrasi empiris 3D-LDPL mandiri per antena pada Subbagian 2 hingga 4.
+Kurva teoretis tersebut berada `3,8` hingga `20,8 dB` di atas rata-rata pengukuran lapangan (`10,1–20,8 dB` pada `A1`, `10,8–19,9 dB` pada `A2`, dan `3,8–17,7 dB` pada `A3`) pada rentang $d_{3\text{D}} \in [1{,}56;\, 3{,}72]\text{ m}$ serta menurun jauh lebih curam (`-40 dB` per kelipatan 10 kali jarak) dibandingkan tren RSSI area kerja logam. Selisih sistematis ini memotivasi perlunya kalibrasi empiris 3D-LDPL mandiri per antena pada Subbagian 2 hingga 4.
 
 ---
 
@@ -140,7 +140,7 @@ Perbandingan visual ketiga model utama pada rentang jarak kalibrasi terukur ($d_
 
 Aset modular per antena: [`perbandingan_3_model_a1.png`](../charts/ldpl-1d/per-antenna/perbandingan_3_model_a1.png) | [`perbandingan_3_model_a2.png`](../charts/ldpl-1d/per-antenna/perbandingan_3_model_a2.png) | [`perbandingan_3_model_a3.png`](../charts/ldpl-1d/per-antenna/perbandingan_3_model_a3.png).
 
-Grafik perbandingan tersebut memperlihatkan dua kesenjangan fisika utama antara teori ruang bebas dan area kerja logam. Pertama, tingkat daya terima empiris berada `3,8` hingga `20,8 dB` di bawah kurva teoretis Friis nominal *tag* logam akibat rugi *backscatter* aktual dan pergeseran *impedance matching* di atas struktur baja (Zhang dkk., 2022, Sec. 5.1.1). Kedua, laju penurunan RSSI empiris (`-11,1` hingga `-17,2 dB` per kelipatan 10 kali jarak) jauh lebih landai daripada penurunan teoretis $1/d^4$ (`-40,0 dB` per kelipatan 10 kali jarak) karena pantulan *multipath* dari permukaan baja memandu energi sinyal pada jarak lebih jauh.
+Grafik perbandingan tersebut memperlihatkan dua kesenjangan fisika utama antara teori ruang bebas dan area kerja logam. Pertama, tingkat daya terima empiris berada `3,8` hingga `20,8 dB` di bawah kurva teoretis Friis nominal *tag* logam akibat rugi *backscatter* aktual dan pergeseran *impedance matching* di atas struktur baja (Zhang dkk., 2022, Sec. 5.1.1). Kedua, laju penurunan RSSI empiris (`-11,1` hingga `-17,2 dB` per kelipatan 10 kali jarak) jauh lebih landai daripada penurunan teoretis $1/d^4$ (`-40 dB` per kelipatan 10 kali jarak) karena pantulan *multipath* dari permukaan baja memandu energi sinyal pada jarak lebih jauh.
 
 ---
 

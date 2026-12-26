@@ -21,7 +21,7 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 
 ### 1.2 Ringkasan Evaluasi 2D Grid $3 \times 3$ (`U01–U09`, Kanonis `LLS_2D`, 3 Model Propagasi dengan Inferensi `TM20`, Gerbang $\epsilon_{\max} = 2{,}26\text{ m}$ & Batas $[0{,}00, 13{,}00]\text{ m} \times [0{,}00, 7{,}00]\text{ m}$)
 
-| Model Kalibrasi / Teoretis | `MAE` (`m`) | `RMSE` (`m`) | Maks $e_k$ (`m`) | `< 1,0 m` | *Clamp* | `2,5 s` `TERKINI` | `2,5 s` `ANOM/OOB` | `2,5 s` $s_{xy}$ (`m`) |
+| Model Kalibrasi / Teoretis | `MAE` (`m`) | `RMSE` (`m`) | Maks $e_k$ (`m`) | `< 1 m` | *Clamp* | `2,5 s` `TERKINI` | `2,5 s` `ANOM/OOB` | `2,5 s` $s_{xy}$ (`m`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Friis *Backscatter* 2-Arah (`FRIIS_METAL_2WAY`)** | `1,686` | `1,770` | `2,800` | `2/9` | `0/27` | `0,2%` | `84,3%` | `-` |
 | **Kalibrasi Penuh (`ALL_RAW`)** | `8,680` | `12,679` | `24,496` | `0/9` | `8/27` | `25,2%` | `59,3%` | `0,318` |
@@ -50,7 +50,7 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 | [`results/02_ldpl_combination_search_all.csv`](results/02_ldpl_combination_search_all.csv) | `2.065` | Hasil eksplorasi seluruh kombinasi titik $k \ge 3$ untuk `RAW_POOLED_OLS` secara *zero-leakage* |
 | [`results/03_ldpl_selected_models_and_dxy_audit.csv`](results/03_ldpl_selected_models_and_dxy_audit.csv) | `6` | Perbandingan `2` model empiris per antena (`Penuh` & `Terbaik`) beserta audit $d_{3\text{D}}$ vs. $d_{xy}$ |
 | [`results/04_grid_u01_u09_2d_lls_settled.csv`](results/04_grid_u01_u09_2d_lls_settled.csv) | `3` | Evaluasi *settled* `LLS_2D` `U01–U09` lintas `3` model propagasi utama dengan inferensi `TM20` |
-| [`results/05_grid_u01_u09_sliding_window.csv`](results/05_grid_u01_u09_sliding_window.csv) | `6` | Evaluasi jendela geser `2,5 s` & `3,0 s` pada `3` model (`TM20`: $s_x, s_y, s_{xy}$, `valid_sxy_points`, `TERKINI`, `INSUFFICIENT`, `ANOMALOUS`, `OUT_OF_BOUNDS`) |
+| [`results/05_grid_u01_u09_sliding_window.csv`](results/05_grid_u01_u09_sliding_window.csv) | `6` | Evaluasi jendela geser `2,5 s` & `3 s` pada `3` model (`TM20`: $s_x, s_y, s_{xy}$, `valid_sxy_points`, `TERKINI`, `INSUFFICIENT`, `ANOMALOUS`, `OUT_OF_BOUNDS`) |
 
 ### Perintah Regenerasi & Audit Otomatis
 

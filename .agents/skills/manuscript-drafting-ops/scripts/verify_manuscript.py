@@ -262,6 +262,9 @@ for file_path in md_files:
         # Ban redundant trailing-zero integer percentages (e.g., 100,0%, 100.0%, 0,00%, 23,00%)
         for m_pct in re.finditer(r'\b\d+(?:[.,]|\{,\})0+\\?%', raw_line):
             prohibited_found.append((file_path, line_idx + 1, f"Redundant trailing-zero percentage '{m_pct.group(0)}'", raw_line.strip()))
+        # Ban over-padded 3+ trailing zeros on decimal constants (e.g., +30,0000, -1,8000)
+        for m_z in re.finditer(r'[-+]?\d+(?:,|\{,\})\d*000\b', raw_line):
+            prohibited_found.append((file_path, line_idx + 1, f"Over-padded trailing-zero constant '{m_z.group(0)}'", raw_line.strip()))
 
 if prohibited_found:
     print(f"FAILED: Found mentions of prohibited terms:")
