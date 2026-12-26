@@ -12,6 +12,8 @@ description: >-
 
 ## Governing Prerequisites
 
+> **Explicit Human Trigger Only**: Never run this build pipeline automatically after manuscript, chart, or field-data edits; build or overwrite submission deliverables under `thesis/submissions/` strictly when explicitly instructed by the user in the current chat turn.
+
 Before executing any compilation or synchronization workflow in this skill, read:
 - [Root Authority](../../../AGENTS.md#core-contract) & [Git Governance](../../../AGENTS.md#git-governance)
 - [Local Agent Operations](../../AGENTS.md)

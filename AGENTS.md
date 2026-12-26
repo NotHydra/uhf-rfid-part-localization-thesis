@@ -142,6 +142,7 @@ Agents must never violate the following core guardrails:
 13. Violating prose, terminology, LaTeX decimal comma, or visual rules defined in [`.agents/rules/manuscript-prose-and-terminology.md`](.agents/rules/manuscript-prose-and-terminology.md), [`.agents/rules/manuscript-math-and-citations.md`](.agents/rules/manuscript-math-and-citations.md), and [`.agents/rules/manuscript-visuals-and-tables.md`](.agents/rules/manuscript-visuals-and-tables.md).
 14. Executing `git add`, `git stage`, `git restore --staged`, `git reset`, `git commit`, or `git push` without explicit user instruction in the current turn.
 15. Consuming, computing from, or citing empirical data, calculations, charts, datasets, screenshots, or reports from outside `field-documentation/thesis/` (such as `field-documentation/campaigns/`, `optimization-experiments/`, `briefings/`, `field-instructor-report/`, or `office-experiments/`) for undergraduate thesis (TA) purposes.
+16. Building, rebuilding, or overwriting submission files under `thesis/submissions/` (e.g., running `build_submission.py`, `build_docx.py`, `build_cover.py`, or `merge_submission_pdf.py`) without explicit, direct human instruction in the current chat turn.
 
 ## Child DOX Index
 

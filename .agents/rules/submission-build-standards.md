@@ -7,6 +7,8 @@ globs: "thesis/submissions/**/*"
 
 ## 1. Core Architecture: Component-Cloning OOXML Only
 
+0. **Explicit Human Trigger Only**:
+   - Never build, rebuild, or overwrite submission deliverables under `thesis/submissions/` (including running `build_submission.py`, `build_docx.py`, `build_cover.py`, or `merge_submission_pdf.py`) automatically after manuscript, chart, or field-data edits. Execute submission builds strictly when explicitly instructed by the user in the current chat turn.
 1. **No Scratch Regeneration or Cloud Docs Sync**:
    - Never build submission `.docx` files from scratch via `pandoc`, naive `python-docx`, or Google Docs API synchronization.
    - Always operate directly on an existing ITK-formatted OOXML `.docx` seed package (auto-seeded from the latest tracked `thesis/submissions/final-report/*/11231089_Tugas Akhir_Skema Proyek.docx`) by **cloning canonical XML prototypes** (`Heading1`, `Heading1` spacer, page break, `Heading2`, `Heading3`, body paragraph, numbered/bulleted lists, display equation row, image paragraph, caption paragraph, content table, bibliography item, `DAFTAR ISI` SDT entry, `DAFTAR GAMBAR`/`DAFTAR TABEL` entry, and `DAFTAR NOTASI` table) and overwriting their contents.
@@ -73,6 +75,6 @@ globs: "thesis/submissions/**/*"
 ## 5. Mandatory Verification & Parallel Visual QA Gate
 
 Before declaring any submission build complete:
-1. Confirm `verify_manuscript.py` passes `14/14` checks.
+1. Confirm `verify_manuscript.py` passes `15/15` checks.
 2. Run the two-pass LibreOffice Writer (`soffice --headless --convert-to pdf`) build and verify `Exact page_map parity: True` with `0` blank or sparse pages and `0` DOCX XML/relationship/syntax-leak errors.
 3. Render all pages via `pdftoppm -png -r 150` and delegate page-by-page inspection to **4 parallel read-only visual QA subagents** returning concise text-only defect reports (keeping bulk PNGs out of the main context window). Fix every reported defect and re-verify until all pages pass cleanly.
