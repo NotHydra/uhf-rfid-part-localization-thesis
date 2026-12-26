@@ -18,8 +18,8 @@ Sebagai *baseline* fisika ruang bebas bagi sistem UHF RFID pasif monostatik, day
 | *Polarization loss* RHCP ke linier dua arah | `-6,0000 dB` | Rugi `-3,0 dB` per arah (Rubio dan Bolduc, 2026) |
 | *Cable loss* koaksial dua arah *Port* 1 & 3 | `-3,0000 dB` | Kabel `5,00 m` (`-1,5 dB` satu arah) |
 | *Cable loss* koaksial dua arah *Port* 2 | `-1,8000 dB` | Kabel `3,00 m` (`-0,9 dB` satu arah) |
-| **Total daya acuan $P_{r,0}$ pada $d_0 = 1{,}00\text{ m}$ (*Port* 1 & 3)** | **`-46,7098 dBm`** | Persamaan teoretis $P_{r,i}(d_{3\text{D}}) = -46{,}7098 - 40{,}0000\log_{10}(d_{3\text{D}})$ |
-| **Total daya acuan $P_{r,0}$ pada $d_0 = 1{,}00\text{ m}$ (*Port* 2)** | **`-45,5098 dBm`** | Persamaan teoretis $P_{r,2}(d_{3\text{D}}) = -45{,}5098 - 40{,}0000\log_{10}(d_{3\text{D}})$ |
+| **Total daya acuan $P_{r,0}$ pada $d_0 = 1{,}00\text{ m}$ (*Port* 1 & 3)** | **`-46,7098 dBm`** | Persamaan teoretis $P_{r,i}(d_{3\text{D}}) = -46{,}7098 - 40\log_{10}(d_{3\text{D}})$ |
+| **Total daya acuan $P_{r,0}$ pada $d_0 = 1{,}00\text{ m}$ (*Port* 2)** | **`-45,5098 dBm`** | Persamaan teoretis $P_{r,2}(d_{3\text{D}}) = -45{,}5098 - 40\log_{10}(d_{3\text{D}})$ |
 
 Perbandingan langsung antara kurva teoretis Friis *backscatter* dua arah dan sebaran data RSSI lapangan pada masing-masing antena ditunjukkan pada gambar berikut.
 
@@ -124,9 +124,9 @@ Untuk membandingkan secara utuh model teoretis Friis *backscatter* dua arah ($1/
 
 | Model Propagasi 1D | Antena | Persamaan Model Propagasi ($d_0 = 1{,}00\text{ m}$) | Eksponen | $\sigma_{\text{smp}}$ / Keterangan |
 | :--- | :---: | :--- | :---: | :--- |
-| **Friis *Backscatter* 2-Arah** | `A1` | $P_{r,1}(d_{3\text{D}}) = -46{,}7098 - 40{,}0000\log_{10}(d_{3\text{D}})$ | `4,0000` | Teoretis deterministik (`5,00 m` kabel) |
-| **Friis *Backscatter* 2-Arah** | `A2` | $P_{r,2}(d_{3\text{D}}) = -45{,}5098 - 40{,}0000\log_{10}(d_{3\text{D}})$ | `4,0000` | Teoretis deterministik (`3,00 m` kabel) |
-| **Friis *Backscatter* 2-Arah** | `A3` | $P_{r,3}(d_{3\text{D}}) = -46{,}7098 - 40{,}0000\log_{10}(d_{3\text{D}})$ | `4,0000` | Teoretis deterministik (`5,00 m` kabel) |
+| **Friis *Backscatter* 2-Arah** | `A1` | $P_{r,1}(d_{3\text{D}}) = -46{,}7098 - 40\log_{10}(d_{3\text{D}})$ | `4` | Teoretis deterministik (`5,00 m` kabel) |
+| **Friis *Backscatter* 2-Arah** | `A2` | $P_{r,2}(d_{3\text{D}}) = -45{,}5098 - 40\log_{10}(d_{3\text{D}})$ | `4` | Teoretis deterministik (`3,00 m` kabel) |
+| **Friis *Backscatter* 2-Arah** | `A3` | $P_{r,3}(d_{3\text{D}}) = -46{,}7098 - 40\log_{10}(d_{3\text{D}})$ | `4` | Teoretis deterministik (`5,00 m` kabel) |
 | **Kalibrasi Penuh Empiris (`ALL_RAW`)** | `A1` | $P_{r,1}(d_{3\text{D}}) = -74{,}8277 - 10(0{,}7673)\log_{10}(d_{3\text{D}}) + X_{\sigma_1}$ | `0,7673` | $\sigma_1 = 1{,}0026\text{ dB}$ (`11` titik) |
 | **Kalibrasi Penuh Empiris (`ALL_RAW`)** | `A2` | $P_{r,2}(d_{3\text{D}}) = -71{,}1114 - 10(1{,}3061)\log_{10}(d_{3\text{D}}) + X_{\sigma_2}$ | `1,3061` | $\sigma_2 = 1{,}0649\text{ dB}$ (`6` titik) |
 | **Kalibrasi Penuh Empiris (`ALL_RAW`)** | `A3` | $P_{r,3}(d_{3\text{D}}) = -72{,}4949 - 10(0{,}3965)\log_{10}(d_{3\text{D}}) + X_{\sigma_3}$ | `0,3965` | $\sigma_3 = 1{,}3917\text{ dB}$ (`6` titik) |
