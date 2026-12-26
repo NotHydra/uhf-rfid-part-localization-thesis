@@ -1,10 +1,10 @@
 # Bagian 2: Pemodelan Teoretis Friis, Kalibrasi 3D-LDPL Seluruh Titik, Pencarian `2.065` Kombinasi, dan Kalibrasi Terbaik
 
-Bagian ini menyajikan penurunan model teoretis **Friis *Backscatter* Dua Arah ($1/d^4$, Tag Logam)** berbasis spesifikasi perangkat keras aktual diikuti kalibrasi empiris **3D-LDPL** kanonis ($\text{RSSI}(d_{3\text{D}}) = \text{RSSI}_{0,i} - 10\,n_i\log_{10}(d_{3\text{D}})$, dengan $d_0 = 1{,}00\text{ m}$ dan $d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$) berbasis regresi *Ordinary Least Squares* pada seluruh sampel RSSI mentah valid (`RAW_POOLED_OLS`). Evaluasi mencakup seluruh **`2.065` kombinasi subset titik** ($k \ge 3$; `A1`: `1.981` dari `11` titik, `A2`: `42` dari `6` titik, `A3`: `42` dari `6` titik) pada [`02_ldpl_combination_search_all.csv`](../results/02_ldpl_combination_search_all.csv), audit jarak miring terhadap jarak datar pada [`03_ldpl_selected_models_and_dxy_audit.csv`](../results/03_ldpl_selected_models_and_dxy_audit.csv), serta perbandingan persamaan dan akurasi estimasi jarak radial ketiga model utama.
+Bagian ini menyajikan penurunan model teoretis **Friis *Backscatter* Dua Arah ($1/d^4$)** berbasis spesifikasi perangkat keras aktual diikuti kalibrasi empiris **3D-LDPL** kanonis ($\text{RSSI}(d_{3\text{D}}) = \text{RSSI}_{0,i} - 10\,n_i\log_{10}(d_{3\text{D}})$, dengan $d_0 = 1{,}00\text{ m}$ dan $d_{3\text{D}} = \sqrt{d_{xy}^2 + \Delta h^2}$) berbasis regresi *Ordinary Least Squares* pada seluruh sampel RSSI mentah valid (`RAW_POOLED_OLS`). Evaluasi mencakup seluruh **`2.065` kombinasi subset titik** ($k \ge 3$; `A1`: `1.981` dari `11` titik, `A2`: `42` dari `6` titik, `A3`: `42` dari `6` titik) pada [`02_ldpl_combination_search_all.csv`](../results/02_ldpl_combination_search_all.csv), audit jarak miring terhadap jarak datar pada [`03_ldpl_selected_models_and_dxy_audit.csv`](../results/03_ldpl_selected_models_and_dxy_audit.csv), serta perbandingan persamaan dan akurasi estimasi jarak radial ketiga model utama.
 
 ---
 
-## 1. Model Teoretis Friis *Backscatter* Dua Arah ($1/d^4$, Tag Logam)
+## 1. Model Teoretis Friis *Backscatter* Dua Arah ($1/d^4$)
 
 Sebagai *baseline* fisika ruang bebas bagi sistem UHF RFID pasif monostatik, daya terima teoretis absolut diturunkan dari persamaan transmisi Friis *backscatter* dua arah ($\mathrm{RSSI} \propto 1/d^4$, kemiringan `-40,0 dB` per kelipatan 10 kali jarak; Khan dkk., 2024, Sec. 3.1, p. 3, Eq. 1) yang dikonversi ke skala dBm menggunakan parameter perangkat keras aktual Setup v2 dan *tag* logam. Tabel berikut merinci seluruh komponen *link budget* pada jarak acuan $d_0 = 1{,}00\text{ m}$.
 
@@ -120,13 +120,13 @@ Tabel berikut membuktikan bahwa pengabaian elevasi $\Delta h = 1{,}20\text{–}1
 | `A3` **Kalibrasi Penuh** | `0,397` | `0,1265` | `0,328` | `0,1800` | `-17,40%` |
 | `A3` **Kalibrasi Terbaik** | **`1,721`** | `0,8553` | `1,054` | `0,8382` | `-38,76%` |
 
-Untuk membandingkan secara utuh model teoretis Friis *backscatter* dua arah ($1/d^4$, Tag Logam) yang telah dirinci pada Subbagian 1 bersama hasil kalibrasi empiris penuh pada Subbagian 2 dan kalibrasi terbaik pada Subbagian 4, persamaan matematis eksplisit ketiga model pada seluruh antena dirangkum pada tabel berikut.
+Untuk membandingkan secara utuh model teoretis Friis *backscatter* dua arah ($1/d^4$) yang telah dirinci pada Subbagian 1 bersama hasil kalibrasi empiris penuh pada Subbagian 2 dan kalibrasi terbaik pada Subbagian 4, persamaan matematis eksplisit ketiga model pada seluruh antena dirangkum pada tabel berikut.
 
 | Model Propagasi 1D | Antena | Persamaan Model Propagasi ($d_0 = 1{,}00\text{ m}$) | Eksponen | $\sigma_{\text{smp}}$ / Keterangan |
 | :--- | :---: | :--- | :---: | :--- |
-| **Friis *Backscatter* 2-Arah (Tag Logam)** | `A1` | $P_{r,1}(d_{3\text{D}}) = -46{,}7098 - 40{,}0000\log_{10}(d_{3\text{D}})$ | `4,0000` | Teoretis deterministik (`5,00 m` kabel) |
-| **Friis *Backscatter* 2-Arah (Tag Logam)** | `A2` | $P_{r,2}(d_{3\text{D}}) = -45{,}5098 - 40{,}0000\log_{10}(d_{3\text{D}})$ | `4,0000` | Teoretis deterministik (`3,00 m` kabel) |
-| **Friis *Backscatter* 2-Arah (Tag Logam)** | `A3` | $P_{r,3}(d_{3\text{D}}) = -46{,}7098 - 40{,}0000\log_{10}(d_{3\text{D}})$ | `4,0000` | Teoretis deterministik (`5,00 m` kabel) |
+| **Friis *Backscatter* 2-Arah** | `A1` | $P_{r,1}(d_{3\text{D}}) = -46{,}7098 - 40{,}0000\log_{10}(d_{3\text{D}})$ | `4,0000` | Teoretis deterministik (`5,00 m` kabel) |
+| **Friis *Backscatter* 2-Arah** | `A2` | $P_{r,2}(d_{3\text{D}}) = -45{,}5098 - 40{,}0000\log_{10}(d_{3\text{D}})$ | `4,0000` | Teoretis deterministik (`3,00 m` kabel) |
+| **Friis *Backscatter* 2-Arah** | `A3` | $P_{r,3}(d_{3\text{D}}) = -46{,}7098 - 40{,}0000\log_{10}(d_{3\text{D}})$ | `4,0000` | Teoretis deterministik (`5,00 m` kabel) |
 | **Kalibrasi Penuh Empiris (`ALL_RAW`)** | `A1` | $P_{r,1}(d_{3\text{D}}) = -74{,}8277 - 10(0{,}7673)\log_{10}(d_{3\text{D}}) + X_{\sigma_1}$ | `0,7673` | $\sigma_1 = 1{,}0026\text{ dB}$ (`11` titik) |
 | **Kalibrasi Penuh Empiris (`ALL_RAW`)** | `A2` | $P_{r,2}(d_{3\text{D}}) = -71{,}1114 - 10(1{,}3061)\log_{10}(d_{3\text{D}}) + X_{\sigma_2}$ | `1,3061` | $\sigma_2 = 1{,}0649\text{ dB}$ (`6` titik) |
 | **Kalibrasi Penuh Empiris (`ALL_RAW`)** | `A3` | $P_{r,3}(d_{3\text{D}}) = -72{,}4949 - 10(0{,}3965)\log_{10}(d_{3\text{D}}) + X_{\sigma_3}$ | `0,3965` | $\sigma_3 = 1{,}3917\text{ dB}$ (`6` titik) |

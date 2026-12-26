@@ -244,7 +244,7 @@ def plot_2d_error_per_point(
     x = np.arange(len(names))
 
     models = [
-        ("FRIIS_METAL_2WAY", r"Friis 2-Arah Tag Logam ($1/d^4$)", C_FRIIS),
+        ("FRIIS_METAL_2WAY", r"Friis 2-Arah ($1/d^4$)", C_FRIIS),
         ("ALL_RAW", "Kalibrasi Penuh", C_ALL),
         (featured_key, "Kalibrasi Terbaik (4 Titik)", C_BEST),
     ]
@@ -356,7 +356,7 @@ def plot_2d_zone_comparison(
     zone_x = np.arange(len(zones))
     zone_lbls = ["Dalam Segitiga\n(U01, U02, U04)", "Tepi Segitiga\n(U03, U05, U07)", "Luar Segitiga\n(U06, U08, U09)"]
     models = [
-        ("FRIIS_METAL_2WAY", r"Friis 2-Arah Tag Logam ($1/d^4$)", C_FRIIS),
+        ("FRIIS_METAL_2WAY", r"Friis 2-Arah ($1/d^4$)", C_FRIIS),
         ("ALL_RAW", "Kalibrasi Penuh", C_ALL),
         (featured_key, "Kalibrasi Terbaik (4 Titik)", C_BEST),
     ]
@@ -460,7 +460,7 @@ def plot_2d_terkini_3_models(
     """Standalone 3-model TERKINI (%) comparison on 2.5 s sliding windows (TM20 inference)."""
     fig, ax_terk = plt.subplots(figsize=(8.6, 4.9))
     model_order = [
-        ("FRIIS_METAL_2WAY", "Friis Backscatter 2-Arah\n" + r"(Tag Logam, $1/d^4$)", C_FRIIS),
+        ("FRIIS_METAL_2WAY", "Friis Backscatter 2-Arah\n" + r"($1/d^4$)", C_FRIIS),
         ("ALL_RAW", "Kalibrasi Penuh\n(Seluruh Titik)", C_ALL),
         (featured_key, "Kalibrasi Terbaik\n(4 Titik)", C_BEST),
     ]

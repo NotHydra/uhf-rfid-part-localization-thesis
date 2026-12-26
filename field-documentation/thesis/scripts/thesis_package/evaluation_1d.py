@@ -189,7 +189,7 @@ def build_model_registry(selected_by_ant: dict[str, dict[str, dict]]) -> ModelRe
     return [
         (
             "FRIIS_METAL_2WAY",
-            "Friis Backscatter 2-Arah (Tag Logam, 1/d^4)",
+            "Friis Backscatter 2-Arah (1/d^4)",
             friis_params,
         ),
         (

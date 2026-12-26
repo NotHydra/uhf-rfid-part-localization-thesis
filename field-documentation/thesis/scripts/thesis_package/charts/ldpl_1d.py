@@ -509,7 +509,7 @@ def _draw_friis_backscatter_panel(
         color=C_FRIIS,
         ls="-.",
         lw=2.3,
-        label=r"Friis Backscatter 2-Arah Tag Logam ($1/d^4$)",
+        label=r"Friis Backscatter 2-Arah ($1/d^4$)",
         zorder=5,
     )
 
@@ -610,7 +610,7 @@ def _draw_three_model_comparison_panel(
         color=C_FRIIS,
         ls="-.",
         lw=2.2,
-        label=r"Friis Backscatter 2-Arah Tag Logam ($1/d^4$)",
+        label=r"Friis Backscatter 2-Arah ($1/d^4$)",
         zorder=5,
     )
 

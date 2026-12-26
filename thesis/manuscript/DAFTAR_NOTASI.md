@@ -73,7 +73,7 @@
 | $X_\sigma$ | Variabel acak distribusi normal Gaussian dengan deviasi standar $\sigma$ pada Persamaan (2.4) | $\text{dB}$ |
 | $X_{\sigma_i}$ | Variabel acak distribusi normal Gaussian pada model 3D-LDPL antena ke-$i$ dalam Persamaan (4.1) hingga (4.3) | $\text{dB}$ |
 | $z_{\text{ant}}$ | Ketinggian pemasangan antena acuan di atas permukaan lantai ($1{,}45\text{ m}$) | $\text{m}$ |
-| $z_{\text{tag}}$ | Ketinggian posisi *tag* pada permukaan puncak *part* di atas palet ($0{,}20$ hingga $0{,}30\text{ m}$) | $\text{m}$ |
+| $z_{\text{tag}}$ | Ketinggian posisi *tag* pada permukaan puncak *part* di atas palet (0,20 hingga 0,30 m) | $\text{m}$ |
 | $\alpha$ | Proporsi pemangkasan data ekstrem pada algoritma *truncated mean* ($\alpha = 0{,}20$) atau taraf signifikansi uji $\chi^2$ ($\alpha = 0{,}001$) | - |
 | $\lceil \alpha q \rceil$ | Jumlah sampel nilai ekstrem yang dipangkas dengan pembulatan ke atas pada Persamaan (2.2) | - |
 | $\lfloor \alpha q \rfloor$ | Jumlah sampel nilai ekstrem yang dipangkas dengan pembulatan ke bawah pada implementasi sistem | - |

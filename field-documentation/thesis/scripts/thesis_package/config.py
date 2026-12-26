@@ -106,4 +106,4 @@ C_SLATE = "#475569"
 C_BORDER = "#cbd5e1"
 C_BEST = "#059669"       # Emerald: Kalibrasi Terbaik (4 Titik)
 C_ALL = "#dc2626"        # Crimson: Kalibrasi Penuh (Seluruh Titik)
-C_FRIIS = "#7c3aed"      # Purple: Friis Backscatter 2-Arah (Tag Logam, 1/d^4)
+C_FRIIS = "#7c3aed"      # Purple: Friis Backscatter 2-Arah (1/d^4)
