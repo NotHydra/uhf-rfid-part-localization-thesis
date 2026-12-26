@@ -259,6 +259,9 @@ for file_path in md_files:
             continue
         if "Area Pre-Machining" in raw_line:
             prohibited_found.append((file_path, line_idx + 1, "Plain capitalized 'Area Pre-Machining'", raw_line.strip()))
+        # Ban redundant trailing-zero integer percentages (e.g., 100,0%, 100.0%, 0,00%, 23,00%)
+        for m_pct in re.finditer(r'\b\d+(?:[.,]|\{,\})0+\\?%', raw_line):
+            prohibited_found.append((file_path, line_idx + 1, f"Redundant trailing-zero percentage '{m_pct.group(0)}'", raw_line.strip()))
 
 if prohibited_found:
     print(f"FAILED: Found mentions of prohibited terms:")

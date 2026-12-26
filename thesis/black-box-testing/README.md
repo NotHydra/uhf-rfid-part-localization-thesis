@@ -17,7 +17,7 @@ Seluruh skenario dieksekusi langsung secara *non-destructive* melalui [`scripts/
 
 ## 2. Matriks Skenario & Hasil Pengujian *Black Box* (`BB-01`–`BB-23`)
 
-Eksekusi tanggal **23 Desember 2026 (`06:34:43–06:35:07 WITA`)** mencatat **23 dari 23 skenario atomik lulus (`PASS`, tingkat kelulusan `100,0%`)** sebagaimana terekam pada [`results/black_box_test_results.csv`](results/black_box_test_results.csv) dan [`results/black_box_execution_log.json`](results/black_box_execution_log.json).
+Eksekusi tanggal **23 Desember 2026 (`06:34:43–06:35:07 WITA`)** mencatat **23 dari 23 skenario atomik lulus (`PASS`, tingkat kelulusan `100%`)** sebagaimana terekam pada [`results/black_box_test_results.csv`](results/black_box_test_results.csv) dan [`results/black_box_execution_log.json`](results/black_box_execution_log.json).
 
 | ID Uji | Kode `FR` | Skenario Pengujian | Keluaran Aktual Terverifikasi | Status |
 | :---: | :---: | :--- | :--- | :---: |

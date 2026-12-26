@@ -75,6 +75,14 @@ def _clean_md_cell(s: str) -> str:
     return s.replace("**", "").replace("*", "").replace("`", "").strip()
 
 
+def _fmt_pct_id(val: float, decimals: int = 2) -> str:
+    """Format Indonesian percentage, omitting redundant trailing .0/.00 on exact integers."""
+    rounded = round(float(val), decimals)
+    if abs(rounded - round(rounded)) < 1e-9:
+        return f"{int(round(rounded))}%"
+    return f"{fmt_id(val, decimals)}%"
+
+
 def audit_markdown_reports(
     ctx: dict,
     thesis_fd_root: Path | None = None,
@@ -318,12 +326,12 @@ def audit_markdown_reports(
             m25 = "-" if math.isnan(sw25["win_mae_m"]) else fmt_id(sw25["win_mae_m"], 3)
             s30 = "-" if math.isnan(sw30["mean_sxy_m"]) else f"{fmt_id(sw30['mean_sxy_m'], 3)} m"
             exp = [
-                f"{fmt_id(sw25['terkini_pct'], 2)}%",
-                f"{fmt_id(sw25['insufficient_pct'], 2)}%",
-                f"{fmt_id(sw25['anom_or_oob_pct'], 2)}%",
+                _fmt_pct_id(sw25["terkini_pct"], 2),
+                _fmt_pct_id(sw25["insufficient_pct"], 2),
+                _fmt_pct_id(sw25["anom_or_oob_pct"], 2),
                 s25,
                 m25,
-                f"{fmt_id(sw30['terkini_pct'], 2)}% / {s30}",
+                f"{_fmt_pct_id(sw30['terkini_pct'], 2)} / {s30}",
             ]
             if got[1:] != exp:
                 mismatches.append(f"{r04.name} Table 2 row {idx} ({mkey} {inf_agg}) mismatch: got {got[1:]} != {exp}")

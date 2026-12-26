@@ -490,7 +490,7 @@ def build():
     add_rect(s, 6.20, 0.98, 6.61, 0.05, fill=NAVY)
     add_textbox(s, 6.32, 1.09, 4.20, 0.28, [("Pengujian Fungsional ", True, False, NAVY), ("Black Box", True, True, NAVY)], size=11.0)
     add_rect(s, 10.62, 1.08, 2.08, 0.28, fill=OK_BG, line=OK_BORDER, line_pt=0.75, rounded=True)
-    add_textbox(s, 10.64, 1.09, 2.04, 0.26, [("11 / 11 PASS (100,0%)", True, False, OK_TEXT)], size=8.4, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
+    add_textbox(s, 10.64, 1.09, 2.04, 0.26, [("11 / 11 PASS (100%)", True, False, OK_TEXT)], size=8.4, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
     add_table(
         s, 6.32, 1.44, 6.38, 5.44,
         ["ID", "FR", "Skenario & Verifikasi Utama", "Hasil"],
@@ -624,7 +624,7 @@ def build():
     )
     add_figure_card(s, 0.48, 0.98, 6.12, 4.92, PRES_ASSETS_DIR / "status-terkini-12-variasi-large.png", pad=0.03)
     add_figure_card(s, 6.73, 0.98, 6.12, 4.92, PRES_ASSETS_DIR / "presisi-per-titik-large.png", pad=0.03)
-    add_kpi_box(s, 0.48, 6.02, 6.12, 1.00, "60,17%", [("Status TERKINI tertinggi (vs. penuh 25,17% & n = 2,0 40,00%)", False, False, OK_TEXT)], style="ok")
+    add_kpi_box(s, 0.48, 6.02, 6.12, 1.00, "60,17%", [("Status TERKINI tertinggi (vs. penuh 25,17% & n = 2,0 40%)", False, False, OK_TEXT)], style="ok")
     add_kpi_box(s, 6.73, 6.02, 6.12, 1.00, "0,147 m", [("Presisi s_xy pada 2,5 s (menajam ke ", False, False, RGBColor(0xCB, 0xD5, 0xE1)), ("0,092 m", True, False, WHITE), (" pada 3,0 s)", False, False, RGBColor(0xCB, 0xD5, 0xE1))], style="navy")
 
     # ===== SLIDE 13: GDOP, TERTAHAN & MODEL FINAL =====
@@ -700,9 +700,9 @@ def build():
     concs = [
         (
             "RUMUSAN MASALAH 1", "11 / 11 PASS", OK_TEXT,
-            [("100,0% lulus uji ", False, False, TEXT_MUTED), ("black box", False, True, TEXT_MUTED)],
+            [("100% lulus uji ", False, False, TEXT_MUTED), ("black box", False, True, TEXT_MUTED)],
             "1  Implementasi & Verifikasi Fungsional", NAVY,
-            [("Sistem lokalisasi terdistribusi (URA4 + 3 Ant-RC05, Laravel 13, FastAPI, PostgreSQL 18) terwujud utuh pada area ", False), ("pre-machining", False, True), (" PT KRA dan lulus ", False), ("11/11 skenario uji ", True), ("black box", True, True), (" (100,0%)", True), (".", False)],
+            [("Sistem lokalisasi terdistribusi (URA4 + 3 Ant-RC05, Laravel 13, FastAPI, PostgreSQL 18) terwujud utuh pada area ", False), ("pre-machining", False, True), (" PT KRA dan lulus ", False), ("11/11 skenario uji ", True), ("black box", True, True), (" (100%)", True), (".", False)],
         ),
         (
             "RUMUSAN MASALAH 2", "0,380 m", NAVY,
@@ -714,7 +714,7 @@ def build():
             "RUMUSAN MASALAH 3", "1,397 m", NAVY,
             [("MAE posisi 2D · s_xy = 0,147 m · 60,17%", False, False, TEXT_MUTED)],
             "3  Evaluasi Akurasi & Presisi 2D", TEXT_MUTED,
-            [("Konfigurasi final mencapai ", False), ("MAE 1,397 m", True), (" dan ", False), ("RMSE 1,455 m", True), (" (>6× lebih akurat dibandingkan kalibrasi penuh), ", False), ("presisi keterulangan s_xy = 0,147 m", True), (" (9/9 titik; 0,092 m pada 3,0 s), serta ketersediaan TERKINI tertinggi ", False), ("60,17%", True), (" dengan 0,00% luar batas.", False)],
+            [("Konfigurasi final mencapai ", False), ("MAE 1,397 m", True), (" dan ", False), ("RMSE 1,455 m", True), (" (>6× lebih akurat dibandingkan kalibrasi penuh), ", False), ("presisi keterulangan s_xy = 0,147 m", True), (" (9/9 titik; 0,092 m pada 3,0 s), serta ketersediaan TERKINI tertinggi ", False), ("60,17%", True), (" dengan 0% luar batas.", False)],
         ),
     ]
     for i, (rm_lbl, kpi_val, kpi_col, kpi_sub, ct, bar, segs) in enumerate(concs):
