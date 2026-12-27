@@ -1,5 +1,6 @@
 ---
 marp: true
+title: "Presentasi Sidang Akhir - Rizky Irswanda Ramadhana - 11231089"
 theme: academic-minimalist
 paginate: true
 size: 16:9
@@ -31,7 +32,7 @@ html: true
   <div class="people-card">
     <div class="people-heading">Tim Pembimbing</div>
     <div class="person-row">
-      <span class="person-role">Pembimbing Lapangan — PT Komatsu Remanufacturing Asia</span>
+      <span class="person-role">Pembimbing Lapangan</span>
       <span class="person-name">PT Komatsu Remanufacturing Asia</span>
     </div>
     <div class="person-row">

@@ -281,7 +281,7 @@ def build():
     add_textbox(s, 0.78, 4.22, 5.95, 0.26, [("TIM PEMBIMBING", True, False, NAVY_MID)], size=9)
     add_rect(s, 0.78, 4.50, 5.95, 0.012, fill=BORDER)
     mentors = [
-        ("Pembimbing Lapangan — PT Komatsu Remanufacturing Asia", "PT Komatsu Remanufacturing Asia"),
+        ("Pembimbing Lapangan", "PT Komatsu Remanufacturing Asia"),
         ("Pembimbing I", "Boby Mugi Pratama, S.Si., M.Han."),
         ("Pembimbing II", "Adi Mahmud Jaya Marindra, S.T., M.Eng., Ph.D."),
     ]
