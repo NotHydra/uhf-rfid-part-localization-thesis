@@ -7,7 +7,7 @@
 
 ## Ownership
 
-- Own Markdown guidance, transcriptions, and report-structure templates in `guide/`
+- Own Markdown guidance, transcriptions, and report-structure templates in `guide/`, organized by document into `kebab-case` subdirectories (`pedoman-pelaksanaan-ta-2025/`, `panduan-kepenulisan-ta-2025/`, `template-laporan-ta-2025-proyek/`, `form-pelaksanaan-ta-rev-02/`)
 - Treat the Markdown files in this folder as the usable academic authority for TA rules, writing guidance, and report structure
 - Use the live KRA Traceability Markdown routed by the root contract for project facts only
 - Retain PDF and DOCX files only as archival or operational artifacts under the root Markdown-only input contract

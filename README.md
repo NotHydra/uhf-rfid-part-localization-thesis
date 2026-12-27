@@ -72,7 +72,7 @@ Sistem mengintegrasikan **1 unit *fixed reader* Chainway URA4** (Android 13, dit
   - `thesis/assets/` (`images/`, `diagrams/`) | `thesis/presentations/` | `thesis/submissions/` | [`thesis/sidang-akhir/AGENTS.md`](thesis/sidang-akhir/AGENTS.md)
 
 ### 2. Pedoman Akademik & Pustaka Ilmiah
-- [`guide/AGENTS.md`](guide/AGENTS.md) — Pedoman resmi penulisan Tugas Akhir ITK 2025 ([`Template_Laporan_TA_2025_PROYEK_FIX.md`](guide/Template_Laporan_TA_2025_PROYEK_FIX.md))
+- [`guide/AGENTS.md`](guide/AGENTS.md) — Pedoman resmi penulisan Tugas Akhir ITK 2025 ([`Template_Laporan_TA_2025_PROYEK_FIX.md`](guide/template-laporan-ta-2025-proyek/Template_Laporan_TA_2025_PROYEK_FIX.md))
 - [`reference/AGENTS.md`](reference/AGENTS.md) & [`reference/citation/AGENTS.md`](reference/citation/AGENTS.md) — Direktori literatur ilmiah *Gold Open Access* dan lembar data perangkat keras
 
 ### 3. Dokumentasi Pengujian Empiris Lapangan ([`field-documentation/`](field-documentation/AGENTS.md))
