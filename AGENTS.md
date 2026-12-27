@@ -93,9 +93,9 @@ When KRA Traceability information was consumed, also record the consulted upstre
     - English: `UHF RFID, RSSI, part localization, trilateration, Log-Distance Path Loss`
 - **TA Working Title**: `"Rancang Bangun Sistem Lokalisasi Part Alat Berat Berbasis UHF RFID Menggunakan Trilaterasi dan Model Log-Distance Path Loss pada Area Pre-Machining PT Komatsu Remanufacturing Asia"` (English translation: `"Design and Construction of a UHF RFID-Based Heavy Equipment Part Localization System Using Trilateration and Log-Distance Path Loss Model in the PT Komatsu Remanufacturing Asia Pre-Machining Area"`).
 - **TA Advisors, Examiners & Assessment Rubric**:
-  - **Primary Advisor**: Boby Mugi Pratama, S.Si., M.Han. (`NIP. [REDACTED-NIP]`)
-  - **Secondary Advisor**: Adi Mahmud Jaya Marindra, S.T., M.Eng., Ph.D. (`NIP. [REDACTED-NIP]`)
-  - **Examiners**: Penguji I `Aninditya Anggari Nuryono, S.T., M.Eng.` (`NIP. [REDACTED-NIP]`); Penguji II `Bima Prihasto, S.Si., M.Si., Ph.D.` (`NIP. [REDACTED-NIP]`)
+  - **Primary Advisor**: Boby Mugi Pratama, S.Si., M.Han.
+  - **Secondary Advisor**: Adi Mahmud Jaya Marindra, S.T., M.Eng., Ph.D.
+  - **Examiners**: Penguji I `Aninditya Anggari Nuryono, S.T., M.Eng.`; Penguji II `Bima Prihasto, S.Si., M.Si., Ph.D.`
   - **Rubric Alignment**: Emphasize IoT hardware instrumentation, physical UHF RF propagation in metallic environments, empirical antenna calibration, and deterministic mathematical modeling (LDPL + LLS trilateration).
 - **TA Project Topic & Scope**:
   - Focus strictly on the **part localization subsystem** within the **PT Komatsu Remanufacturing Asia Pre-Machining Area**. The Machining Building and Main Gate checkpoint (`Electron HW-VX6346KL-V1`) lie outside the scope of this undergraduate thesis (serving solely as external factory context in Subchapters 1.4 and 3.4).

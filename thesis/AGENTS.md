@@ -17,7 +17,7 @@
 - Own supporting subdirectories under `thesis/`:
   - `thesis/assets/` — active manuscript figures (`assets/images/`) and grouped editable `.drawio` + `.png` diagram sources (`assets/diagrams/<name>/`).
   - `thesis/presentations/` — defense & seminar slide decks (`presentations/seminar-proposal/`, `presentations/sidang-akhir/` — 16-slide Academic Minimalist Marp deck `presentasi-sidang-akhir.md`, custom CSS theme `academic-minimalist.css`, native `build_editable_pptx.py`, and compiled `.html`, `.pdf`, `.pptx`, and `_editable.pptx` deliverables).
-  - `thesis/submissions/` — compiled Final TA submission snapshot (`submissions/final-report/2026-12-27-19-50-08/` and `Cover TA.pdf`).
+  - `thesis/submissions/` — compiled Final TA submission snapshot (`submissions/final-report/2026-12-28-02-25-00/` and `Cover TA.pdf`).
   - `thesis/black-box-testing/` — functional black-box test suite, execution logs (`FR-01`–`FR-07`), UI verification screenshots, and Markdown report covering Rumusan Masalah 1 against the live stack (`http://localhost:8000` & `http://localhost:8001`).
   - `thesis/sidang-akhir/` — Sidang Akhir (`15 Dec 2026`) local media & Dual-VTT archive ([`sidang-akhir/AGENTS.md`](sidang-akhir/AGENTS.md)).
 
@@ -41,8 +41,8 @@
    - Title: `"Rancang Bangun Sistem Lokalisasi Part Alat Berat Berbasis UHF RFID Menggunakan Trilaterasi dan Model Log-Distance Path Loss pada Area Pre-Machining PT Komatsu Remanufacturing Asia"`.
    - Author: `Rizky Irswanda Ramadhana`, NIM `11231089`, Study Program `Informatika` (`S-1 Informatika`), Department `Jurusan Teknik Elektro, Informatika, dan Bisnis`, Faculty `Fakultas Sains dan Teknologi Informasi`, `Institut Teknologi Kalimantan`.
    - Approval place/date: `Balikpapan, Desember 2026` (`LEMBAR_PENGESAHAN.md` Final TA; Proposal endorsement was `15 September 2026`).
-   - Advisors: Primary Advisor `Boby Mugi Pratama, S.Si., M.Han.` (`[REDACTED-NIP]`); Secondary Advisor `Adi Mahmud Jaya Marindra, S.T., M.Eng., Ph.D.` (`[REDACTED-NIP]`).
-   - Examiners (`LEMBAR_PENGESAHAN.md`): Penguji I `Aninditya Anggari Nuryono, S.T., M.Eng.` (`[REDACTED-NIP]`); Penguji II `Bima Prihasto, S.Si., M.Si., Ph.D.` (`[REDACTED-NIP]`).
+   - Advisors: Primary Advisor `Boby Mugi Pratama, S.Si., M.Han.`; Secondary Advisor `Adi Mahmud Jaya Marindra, S.T., M.Eng., Ph.D.`.
+   - Examiners (`LEMBAR_PENGESAHAN.md`): Penguji I `Aninditya Anggari Nuryono, S.T., M.Eng.`; Penguji II `Bima Prihasto, S.Si., M.Si., Ph.D.`.
    - Keywords: `UHF RFID, RSSI, lokalisasi part, trilaterasi, Log-Distance Path Loss` (Indonesian) and `UHF RFID, RSSI, part localization, trilateration, Log-Distance Path Loss` (English).
 
 4. **Bab I Contracts (`1.1_Latar_Belakang.md` – `1.8_Mitra.md`)**:
@@ -96,7 +96,7 @@
 
 Bab I–III (`19` subchapters, `30` sub-subchapters, `37` `DAFTAR_PUSTAKA.md` entries, `Persamaan (2.1)`–`(2.12)`, `FR-01`–`FR-07`, `NFR-01`–`NFR-04`, 4-table PostgreSQL ERD with `TIMESTAMP(0)` 1-second storage vs. millisecond URA4 capture) align with `thesis/black-box-testing/` (`BB-01`–`BB-23` `100% PASS` including 7 live `/pre-machining/configuration/create` UI form validation error scenarios) and `../field-documentation/thesis/` (`38` PNGs: `20` primary + `18` modular `per-antenna/`/`per-model/`, `6` reports including curated Setup v1 summary `00-setup-v1-diagnostic-baseline-summary.md`, `7` Setup v2 `.jpg`s).
 
-Bab IV (`5` subchapters, `19` sub-subchapters, `Persamaan (4.1)`–`(4.3)` with $X_{\sigma_i}$ in `4.4.2`, `Tabel 4.1`–`4.15`, `Gambar 4.1`–`4.32` including dedicated Friis $1/d^4$ link budget `Tabel 4.4` & standalone curves `Gambar 4.8`, 3-model explicit equations `Tabel 4.7`, and 3-model comparison `Gambar 4.12`, `1.397 m` MAE, `1.455 m` RMSE, `0.147 m` precision, `60.17%` `TERKINI`, bundle `CALIB-PREMACHINING-V2-BEST-RAW-20261207`), Bab V (`5.1`–`5.2`), `LAMPIRAN.md` (`Lampiran 1`–`4`), and `RIWAYAT_PENULIS.md` are synchronized across `50` figures and `24` tables (`verify_manuscript.py` `15` checks). Snapshot `submissions/final-report/2026-12-27-19-50-08/` (`133` merged pages: `2` cover + `i`–`xiv` + `1`–`116` + `117` bio, 4-way visual QA verified) and root `Cover TA.pdf` are built and synced with `DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, and `DAFTAR_TABEL.md`.
+Bab IV (`5` subchapters, `19` sub-subchapters, `Persamaan (4.1)`–`(4.3)` with $X_{\sigma_i}$ in `4.4.2`, `Tabel 4.1`–`4.15`, `Gambar 4.1`–`4.32` including dedicated Friis $1/d^4$ link budget `Tabel 4.4` & standalone curves `Gambar 4.8`, 3-model explicit equations `Tabel 4.7`, and 3-model comparison `Gambar 4.12`, `1.397 m` MAE, `1.455 m` RMSE, `0.147 m` precision, `60.17%` `TERKINI`, bundle `CALIB-PREMACHINING-V2-BEST-RAW-20261207`), Bab V (`5.1`–`5.2`), `LAMPIRAN.md` (`Lampiran 1`–`4`), and `RIWAYAT_PENULIS.md` are synchronized across `50` figures and `24` tables (`verify_manuscript.py` `15` checks). Snapshot `submissions/final-report/2026-12-28-02-25-00/` (`133` merged pages: `2` cover + `i`–`xiv` + `1`–`116` + `117` bio, unsigned public release, visual QA verified) and root `Cover TA.pdf` are built and synced with `DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, and `DAFTAR_TABEL.md`.
 
 ## Child DOX Index
 
