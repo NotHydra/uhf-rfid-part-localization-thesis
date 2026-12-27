@@ -1002,9 +1002,9 @@ FIGURE_MAX_WIDTH_IN = {
     "gambar-2.4-chainway-ant-rc05-antenna.png": 2.80,
     "gambar-2.4-pola-radiasi-chainway-ant-rc05.png": 5.20,
     "gambar-2.5-electron-el-uhf-mt05-tag.png": 2.70,
-    "gambar-2.5-arsitektur-empat-lapisan-standar-internet-of-things.png": 2.80,
-    "part-associated-tag-carrier-pt-kra.jpeg": 3.70,
-    "gambar-2.8-skenario-propagasi-multipath-zhang-2021.png": 4.20,
+    "gambar-2.5-arsitektur-empat-lapisan-standar-internet-of-things.png": 2.10,
+    "part-associated-tag-carrier-pt-kra.jpeg": 2.90,
+    "gambar-2.8-skenario-propagasi-multipath-zhang-2021.png": 3.85,
     "gambar-2.9-irisan-waktu-berjalan-tong-2018.png": 4.30,
     "gambar-2.10-geometri-trilaterasi-cannizzaro-2020.png": 3.30,
     "gambar-3.1-diagram-alir-proyek.png": 4.70,
@@ -1140,8 +1140,11 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
 
     # Proportional Times New Roman average character width (dxa):
     # Use tighter proportional widths for desired_w, and safe conservative widths for floor_w so no word ever splits
-    char_dxa = 76 if font_sz <= 16 else (84 if font_sz <= 17 else 96)
-    floor_dxa = 86 if font_sz <= 16 else (95 if font_sz <= 17 else 104)
+    char_dxa = 76 if font_sz <= 16 else (84 if font_sz <= 17 else (88 if font_sz <= 18 else 96))
+    floor_dxa = 86 if font_sz <= 16 else (95 if font_sz <= 17 else (98 if font_sz <= 18 else 104))
+    has_heavy_prose = (not landscape) and ncols >= 5 and any(
+        len(_visible_table_text(cell)) >= 200 for row in rows for cell in row
+    )
     col_mins = []
     col_desired = []
     col_compact = []
@@ -1202,11 +1205,11 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
             is_compact = True
         else:
             floor_cap = 0.30 if ncols <= 3 else (0.26 if ncols <= 6 else 0.21)
-            if ncols >= 8:
+            if ncols >= 8 or has_heavy_prose:
                 floor_w = min(max(max_tok_dxa, 3 * floor_dxa) + pad_dxa, int(total_w * floor_cap))
             else:
                 floor_w = min(max(max_tok * floor_dxa, max_tok_dxa, min(max_math, 11) * floor_dxa, 3 * floor_dxa) + pad_dxa, int(total_w * floor_cap))
-            is_compact = max_len <= 34
+            is_compact = max_len <= (10 if has_heavy_prose else 34)
             if is_compact:
                 full_line_dxa = max(
                     _tnr_text_width_dxa(h_clean, font_sz, bold=True),
@@ -1219,7 +1222,11 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
                 if ncols == 2 and ci == 0:
                     desired_w = min(desired_w, int(total_w * 0.375))
             else:
-                desired_w = max(floor_w, int(eff_len * 1.10) * char_dxa + pad_dxa + 60)
+                if has_heavy_prose and max_len <= 34:
+                    # Keep short citation/author column compact (2 lines) so dense prose columns breathe
+                    desired_w = max(floor_w, int(max_len * 0.58) * char_dxa + pad_dxa)
+                else:
+                    desired_w = max(floor_w, int(eff_len * 1.10) * char_dxa + pad_dxa + 60)
         col_mins.append(floor_w)
         col_desired.append(desired_w)
         col_compact.append(is_compact)
@@ -1273,8 +1280,11 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
     for r in existing_rows:
         tbl.remove(r)
 
-    hpad = "25" if ncols >= 7 else "60"
-    vpad = "32" if len(rows) >= 15 else ("36" if len(rows) >= 10 else "45")
+    hpad = "25" if ncols >= 7 else ("42" if has_heavy_prose else "60")
+    vpad = "26" if has_heavy_prose else ("32" if len(rows) >= 15 else ("36" if len(rows) >= 10 else "45"))
+    # Always keep cell line spacing >= 240 (1.0x) because LibreOffice Writer drops subsequent rows
+    # when a <w:cantSplit/> table row with line < 240 splits right against a page bottom margin.
+    cell_line = "240"
 
     def make_row(tr_tpl, cells, is_hdr=False, is_last=False, keep_next=False):
         tr = copy.deepcopy(tr_tpl)
@@ -1348,7 +1358,7 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
                     pPr.remove(ind)
                 sp = pPr.find(f"{W}spacing")
                 if sp is not None:
-                    sp.set(f"{W}line", "240")
+                    sp.set(f"{W}line", cell_line)
                     sp.set(f"{W}before", "0")
                     sp.set(f"{W}after", "0")
                 jc = pPr.find(f"{W}jc")
@@ -2717,6 +2727,8 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                         val.strip().endswith(":") and next_bt == "code"
                     ) or (
                         val.strip().endswith(":") and next_bt == "display_eq" and len(val) <= 180
+                    ) or (
+                        val.strip().endswith(":") and next_bt == "list" and len(val) <= 200
                     ):
                         if pPr.find(f"{W}keepNext") is None:
                             ET.SubElement(pPr, f"{W}keepNext")
@@ -2970,8 +2982,12 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                     ),
                     default=0,
                 )
+                max_cell_len = max(
+                    (len(_visible_table_text(cell)) for row in rows for cell in row),
+                    default=0,
+                )
                 is_land = len(hdr) >= 10 or (max_single_math >= 42 and len(hdr) >= 4)
-                fsz = 17 if is_land else (16 if len(hdr) >= 8 else (17 if len(hdr) == 7 else 20))
+                fsz = 17 if is_land else (16 if len(hdr) >= 8 else (17 if (len(hdr) == 7 or (len(hdr) >= 5 and max_cell_len >= 200)) else 20))
                 if is_land:
                     p_port = ET.Element(f"{W}p")
                     pPr_s = ET.SubElement(p_port, f"{W}pPr")
