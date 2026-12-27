@@ -35,10 +35,10 @@
 
 ## Verification
 
-- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <repo-root>/field-documentation/optimization-experiments/scripts/run_offline_optimization.py --verify-stats --audit-reports`.
-- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <repo-root>/field-documentation/optimization-experiments/scripts/run_raw_ldpl_calibration_ablation.py --verify-stats --audit-reports`.
-- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <repo-root>/field-documentation/optimization-experiments/scripts/run_pak_adi_raw_ldpl_lls_experiment.py --verify-stats --audit-reports`.
-- Run `python3 <repo-root>/field-documentation/scripts/verify_field_docs.py` (must report `0` broken links, `0` byte-limit breaches, `0` orphan CSV/PNG/JPG assets, and `0` isolation breaches).
+- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <home>/Downloads/uhf-rfid-part-localization-thesis/field-documentation/optimization-experiments/scripts/run_offline_optimization.py --verify-stats --audit-reports`.
+- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <home>/Downloads/uhf-rfid-part-localization-thesis/field-documentation/optimization-experiments/scripts/run_raw_ldpl_calibration_ablation.py --verify-stats --audit-reports`.
+- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <home>/Downloads/uhf-rfid-part-localization-thesis/field-documentation/optimization-experiments/scripts/run_pak_adi_raw_ldpl_lls_experiment.py --verify-stats --audit-reports`.
+- Run `python3 <home>/Downloads/uhf-rfid-part-localization-thesis/field-documentation/scripts/verify_field_docs.py` (must report `0` broken links, `0` byte-limit breaches, `0` orphan CSV/PNG/JPG assets, and `0` isolation breaches).
 
 ## Child DOX Index
 

@@ -35,7 +35,7 @@
 
 ## Verification
 
-- Run `python3 .agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py` and `git diff --check` from `<repo-root>`.
+- Run `python3 .agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py` and `git diff --check` from `<home>/Downloads/uhf-rfid-part-localization-thesis`.
 - Confirm `thesis/sidang-akhir/AGENTS.md` remains `< 24,000` bytes with `0` broken relative Markdown links and `0` untracked binary media or `.vtt` files in `git status --short`.
 
 ## Child DOX Index

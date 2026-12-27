@@ -23,7 +23,7 @@
 
 ## Verification
 
-- Covered by `python3 <repo-root>/field-documentation/scripts/verify_field_docs.py` and `git -C <repo-root> diff --check`.
+- Covered by `python3 <home>/Downloads/uhf-rfid-part-localization-thesis/field-documentation/scripts/verify_field_docs.py` and `git -C <home>/Downloads/uhf-rfid-part-localization-thesis diff --check`.
 
 ## Child DOX Index
 

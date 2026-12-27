@@ -22,7 +22,7 @@
 - For every material KRA Traceability citation, record the exact upstream path, canonical identifier or Markdown anchor, claim status and any named gate or conflict, consulted Git revision, working-tree state, and consultation date
 - Preserve upstream identifiers, anchors, statuses, gates, and conflicts exactly; supplementary research cannot fill, resolve, promote, or override missing, gated, contradictory, or unresolved KRA authority
 - Every scientific source cited in the Tugas Akhir manuscript must have a dedicated directory in `reference/citation/<kebab-case-citation>/` named in kebab-case based on the ITK Harvard citation style, containing the archival source document and its Markdown metadata representation
-- Directories `temp/`, `itk-students/`, and `other-students/` are strictly quarantined and blacklisted; agents are prohibited from reading, extracting information, citing, referencing, or using any files within them as informational, semantic, methodological, or research inputs
+- Third-party student theses and unverified non-Open-Access papers are strictly excluded from this repository; agents are prohibited from introducing, citing, or using non-Gold-Open-Access literature as informational, semantic, methodological, or research inputs
 
 ## Work Guidance
 
@@ -40,7 +40,7 @@
 - Confirm every cited source in the proposal/thesis has a corresponding directory in `reference/citation/`
 - Confirm no supplementary source overrides or promotes the KRA Traceability authority
 - Confirm no binary-only source was used as evidence or authority
-- Confirm no claim, requirement, fact, thesis structure, or citation is derived from `temp/`, `itk-students/`, or `other-students/`
+- Confirm no claim, requirement, fact, thesis structure, or citation is derived from third-party student theses or non-Open-Access papers
 
 ## Child DOX Index
 

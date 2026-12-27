@@ -14,7 +14,7 @@ Paket presentasi **16 slide (durasi 15 menit)** bergaya *Academic Minimalist* be
 
 ## Perintah Bangun Ulang (*Rebuild*)
 
-Jalankan dari direktori root repositori (`<repo-root>`):
+Jalankan dari direktori root repositori (`<home>/Downloads/uhf-rfid-part-localization-thesis`):
 
 ```bash
 MARP="CHROME_PATH=/usr/bin/google-chrome npx -y @marp-team/marp-cli"

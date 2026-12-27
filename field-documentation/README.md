@@ -3,7 +3,7 @@
 
 Direktori ini menyimpan seluruh bukti empiris lapangan **Profile A (Undergraduate Thesis / TA Scope)** untuk lokalisasi koordinat kontinu 2D $(x,y)$ berbasis **LDPL + LLS Trilaterasi** dan *Truncated Mean Filtering* ($\alpha = 0{,}20$, $M_{\min} = 5$) di bengkel *Pre-Machining* PT Komatsu Remanufacturing Asia.
 
-Untuk mencegah pencampuran data antar-konfigurasi perangkat keras, seluruh artefak dikelompokkan dalam **bundel pengujian mandiri** (`campaigns/`), terpisah dari ringkasan bimbingan (`briefings/`) dan uji meja kantor (`office-experiments/`).
+Untuk mencegah pencampuran data antar-konfigurasi perangkat keras, seluruh artefak dikelompokkan dalam **bundel pengujian mandiri** (`campaigns/`), terpisah dari lab optimasi *offline* (`optimization-experiments/`) dan paket terkurasi resmi skripsi (`thesis/`).
 
 ---
 
@@ -15,9 +15,6 @@ Untuk mencegah pencampuran data antar-konfigurasi perangkat keras, seluruh artef
 | **`01-baseline-v1`** | **DIGANTIKAN / DIAGNOSTIK** | `16–27 Nov 2026` | Setup awal (`L = 3,40 m`, `z_ant = 0,60 m`, `0°` datar, `S1`). Arsip kalibrasi *baseline* (`CALIB-PREMACHINING-FIELD-20261117`) & diagnostik akar masalah `24/27 Nov`. | [`campaigns/01-baseline-v1/README.md`](campaigns/01-baseline-v1/README.md) |
 | **`optimization-experiments/`** | **LAB OPTIMASI *OFFLINE*** | `9 Des 2026` | Eksperimen terisolasi `1.138` kombinasi deterministik (*zero-ML*, *zero-leakage*) pada CSV final `02-revised-v2`: Tingkat 1 RSSI (`TERKINI 91,2%`), Tingkat 2B `Huber Bias-NLS` (`0,639 m` SAFE / `0,681 m` BAY), & Tingkat 3 `Joint 2D + 3D-LDPL` (`0,558 m` SAFE / `0,625 m` BAY, `8/9 < 1,00 m`). | [`optimization-experiments/README.md`](optimization-experiments/README.md) |
 | **`thesis/`** | **SUMBER TUNGGAL RESMI SKRIPSI (BAB IV & LAMPIRAN)** | `10 Des 2026 – sekarang` | Paket terkurasi satu-satunya yang sah untuk seluruh keperluan TA (*read-only* dari `02-revised-v2`): `6` *timeline* kronologis RSSI mentah per antena, eksplorasi `2.065` kombinasi titik 3D-LDPL (`RAW_POOLED_OLS`, $k \ge 3$), evaluasi `LLS_2D` grid `U01–U09` lintas 3 model utama (`ALL_RAW`, `BEST_RAW`, & `FRIIS_METAL_2WAY` $1/d^4$) dengan inferensi seragam `TM20`, `5` CSV, `6` laporan (`00..05`), `20` grafik PNG, & `12` *screenshot* UI sistem terverifikasi. | [`thesis/README.md`](thesis/README.md) |
-| **`briefings/`** | **ARSIP RINGKASAN** | `24 Nov 2026` | Ringkasan eksekutif & grafik asistensi dosen pembimbing (*snapshot* pasca-diagnostik `v1`). | [`briefings/README.md`](briefings/README.md) |
-| **`field-instructor-report/`** | **LAPORAN EKSEKUTIF PDF** | `7 Des 2026` | Laporan ringkas non-teknis Bahasa Indonesia siap ekspor PDF (`Markdown PDF`) & `15` grafik sederhana `U01–U09` untuk Instruktur Lapangan *Pre-Machining*. | [`field-instructor-report/README.md`](field-instructor-report/README.md) |
-| **`office-experiments/`** | **KARANTINA (`NOT_FOR_THESIS`)** | `24 Nov 2026` | Eksperimen meja kantor / *bench* di luar bengkel *Pre-Machining*. **Dilarang dikutip di naskah TA.** | [`office-experiments/README.md`](office-experiments/README.md) |
 
 ---
 
@@ -67,14 +64,10 @@ field-documentation/
 │   ├── reports/                             <- 6 laporan modular akademis (00..05 incl. ringkasan v1, model terpilih, & integrasi sistem)
 │   ├── charts/                              <- 20 grafik PNG + 12 screenshot UI (timelines, ldpl-1d, grid-2d-summary, system-ui)
 │   └── photos/                              <- 7 foto fisik terkurasi Setup v2 siap Bab IV & Lampiran (diabaikan .gitignore)
-├── briefings/                               <- Ringkasan asistensi dosen (advisor-briefing-20261124.md + 3 grafik)
-├── field-instructor-report/                 <- Laporan eksekutif PDF Bahasa Indonesia U01–U09 + 15 grafik sederhana
-├── office-experiments/                      <- KARANTINA NOT_FOR_THESIS (uji meja kantor / non-workshop)
 └── scripts/
     ├── verify_field_docs.py                 <- Verifikator otomatis tautan, batas ukuran DOX, katalog aset, & isolasi
     ├── generate_v2_separated_charts.py      <- Generator reproduksibel 88 grafik Tahap 1 & Tahap 2 Hari-1 (nol pandas)
-    ├── generate_v2_day2_charts.py           <- Generator reproduksibel 83 grafik Tahap 2 Hari-2 7 Des 2026 (nol pandas)
-    └── generate_field_instructor_charts.py  <- Generator reproduksibel 15 grafik non-teknis Instruktur Lapangan (nol pandas)
+    └── generate_v2_day2_charts.py           <- Generator reproduksibel 83 grafik Tahap 2 Hari-2 7 Des 2026 (nol pandas)
 ```
 
 ---
@@ -84,7 +77,7 @@ field-documentation/
 Jalankan perintah berikut setiap selesai menambah laporan, dataset, atau grafik baru:
 
 ```bash
-python3 <repo-root>/field-documentation/scripts/verify_field_docs.py
+python3 field-documentation/scripts/verify_field_docs.py
 ```
 
-Pemeriksaan otomatis memastikan `0` tautan rusak, seluruh `AGENTS.md < 24 KB` dan laporan `< 26 KB`, tidak ada CSV/PNG/JPG yatim (*uncataloged*), serta isolasi penuh terhadap `office-experiments/` dan dataset antar-rangkaian pengujian.
+Pemeriksaan otomatis memastikan `0` tautan rusak, seluruh `AGENTS.md < 24 KB` dan laporan `< 26 KB`, tidak ada CSV/PNG/JPG yatim (*uncataloged*), serta isolasi penuh dataset antar-rangkaian pengujian.

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-- Govern the drafting, synchronization, compilation, and verification of the undergraduate thesis (Tugas Akhir) manuscript—covering both the Seminar Proposal (Bab I–III) and the Final TA Report (Bab I–V, Lampiran, Riwayat Penulis)—along with its visual assets, presentations, submission snapshots, explainer media, and correspondence under `thesis/`.
+- Govern the drafting, synchronization, compilation, and verification of the undergraduate thesis (Tugas Akhir) manuscript—covering both the Seminar Proposal (Bab I–III) and the Final TA Report (Bab I–V, Lampiran, Riwayat Penulis)—along with its visual assets, presentations, submission snapshots, and explainer media under `thesis/`.
 
 ## Ownership
 
@@ -20,7 +20,6 @@
   - `thesis/submissions/` — dated compiled PDF/Turnitin submission snapshots (`submissions/proposal/`, `submissions/final-report/`).
   - `thesis/media/` — explainer videos (`.mp4`).
   - `thesis/black-box-testing/` — functional black-box test suite, execution logs (`FR-01`–`FR-07`), UI verification screenshots, and Markdown report covering Rumusan Masalah 1 against the live stack (`http://localhost:8000` & `http://localhost:8001`).
-  - `thesis/correspondence/` — advisor/examiner drafts ([`DRAFT_EMAIL_PAK_AAN.md`](correspondence/DRAFT_EMAIL_PAK_AAN.md), [`DRAFT_EMAIL_PAK_BIMA.md`](correspondence/DRAFT_EMAIL_PAK_BIMA.md)).
   - `thesis/sidang-akhir/` — Sidang Akhir (`15 Dec 2026`) local media & Dual-VTT archive ([`sidang-akhir/AGENTS.md`](sidang-akhir/AGENTS.md)).
 
 ## Local Contracts
@@ -32,7 +31,7 @@
      - [`../.agents/rules/manuscript-visuals-and-tables.md`](../.agents/rules/manuscript-visuals-and-tables.md)
      - [`../.agents/rules/thesis-field-evidence-scope.md`](../.agents/rules/thesis-field-evidence-scope.md)
    - Use [`../.agents/skills/manuscript-drafting-ops/SKILL.md`](../.agents/skills/manuscript-drafting-ops/SKILL.md) for drafting and verification workflows, and [`../.agents/skills/thesis-submission-build/SKILL.md`](../.agents/skills/thesis-submission-build/SKILL.md) plus [`../.agents/rules/submission-build-standards.md`](../.agents/rules/submission-build-standards.md) for compiling `thesis/submissions/` deliverables.
-   - **Exclusive Empirical Field Source (`field-documentation/thesis/` Only)**: All empirical field data, calibration constants, 1D/2D calculations, statistical metrics, CSV results, charts, UI screenshots, and findings consumed from `field-documentation/` for any deliverable under `thesis/` must originate exclusively from [`../field-documentation/thesis/AGENTS.md`](../field-documentation/thesis/AGENTS.md); never pull empirical data or results directly from `campaigns/`, `optimization-experiments/`, `briefings/`, `field-instructor-report/`, or `office-experiments/`.
+   - **Exclusive Empirical Field Source (`field-documentation/thesis/` Only)**: All empirical field data, calibration constants, 1D/2D calculations, statistical metrics, CSV results, charts, UI screenshots, and findings consumed from `field-documentation/` for any deliverable under `thesis/` must originate exclusively from [`../field-documentation/thesis/AGENTS.md`](../field-documentation/thesis/AGENTS.md); never pull empirical data or results directly from `campaigns/` or `optimization-experiments/`.
 
 2. **Modular Subchapter & Sub-Subchapter Architecture (`thesis/manuscript/`) & Index Synchronization**:
    - Maintain all 26 parent subchapter files across Bab I (`1.1`–`1.8`), Bab II (`2.1`–`2.6`), Bab III (`3.1`–`3.5`), Bab IV (`4.1`–`4.5`), and Bab V (`5.1`–`5.2`), all 49 standalone flat sub-subchapter files (`X.Y.Z_*.md`, listed under Ownership), `DAFTAR_PUSTAKA.md`, and `LAMPIRAN.md` flat inside `thesis/manuscript/` so same-folder cross-links and uniform `../assets/images/...` figure paths remain intact.
@@ -84,7 +83,6 @@
 ## Work Guidance
 
 - Edit the modular subchapter and sub-subchapter files inside `thesis/manuscript/` (`1.1_...` through `5.2_...`, including `X.Y.Z_*.md`, plus future Lampiran files) directly and keep all index files (`BAB_1.md`–`BAB_5.md`, `DAFTAR_*.md`) synchronized.
-- Keep advisor/examiner email drafts in `thesis/correspondence/` aligned with the current manuscript structure and partner nomenclature (`PT Komatsu Remanufacturing Asia`).
 - Store active embedded figures in `thesis/assets/images/`, editable `.drawio` diagrams in `thesis/assets/diagrams/`, and legacy/unreferenced image drafts in `thesis/assets/images/archive/`.
 
 ## Verification
@@ -99,10 +97,10 @@
 
 Bab I–III (`19` subchapters, `30` sub-subchapters, `37` `DAFTAR_PUSTAKA.md` entries, `Persamaan (2.1)`–`(2.12)`, `FR-01`–`FR-07`, `NFR-01`–`NFR-04`, 4-table PostgreSQL ERD with `TIMESTAMP(0)` 1-second storage vs. millisecond URA4 capture) align with `thesis/black-box-testing/` (`BB-01`–`BB-23` `100% PASS` including 7 live `/pre-machining/configuration/create` UI form validation error scenarios) and `../field-documentation/thesis/` (`38` PNGs: `20` primary + `18` modular `per-antenna/`/`per-model/`, `6` reports including curated Setup v1 summary `00-setup-v1-diagnostic-baseline-summary.md`, `7` Setup v2 `.jpg`s).
 
-Bab IV (`5` subchapters, `19` sub-subchapters, `Persamaan (4.1)`–`(4.3)` with $X_{\sigma_i}$ in `4.4.2`, `Tabel 4.1`–`4.15`, `Gambar 4.1`–`4.32` including dedicated Friis $1/d^4$ link budget `Tabel 4.4` & standalone curves `Gambar 4.8`, 3-model explicit equations `Tabel 4.7`, and 3-model comparison `Gambar 4.12`, `1.397 m` MAE, `1.455 m` RMSE, `0.147 m` precision, `60.17%` `TERKINI`, bundle `CALIB-PREMACHINING-V2-BEST-RAW-20261207`), Bab V (`5.1`–`5.2`), `LAMPIRAN.md` (`Lampiran 1`–`4`), and `RIWAYAT_PENULIS.md` are synchronized across `50` figures and `24` tables (`verify_manuscript.py` `15` checks). Snapshot `submissions/final-report/2026-12-27-19-04-20/` (`133` merged pages: `2` cover + `i`–`xiv` + `1`–`116` + `117` bio, 4-way visual QA verified) and root `Cover TA.pdf` are built and synced with `DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, and `DAFTAR_TABEL.md`.
+Bab IV (`5` subchapters, `19` sub-subchapters, `Persamaan (4.1)`–`(4.3)` with $X_{\sigma_i}$ in `4.4.2`, `Tabel 4.1`–`4.15`, `Gambar 4.1`–`4.32` including dedicated Friis $1/d^4$ link budget `Tabel 4.4` & standalone curves `Gambar 4.8`, 3-model explicit equations `Tabel 4.7`, and 3-model comparison `Gambar 4.12`, `1.397 m` MAE, `1.455 m` RMSE, `0.147 m` precision, `60.17%` `TERKINI`, bundle `CALIB-PREMACHINING-V2-BEST-RAW-20261207`), Bab V (`5.1`–`5.2`), `LAMPIRAN.md` (`Lampiran 1`–`4`), and `RIWAYAT_PENULIS.md` are synchronized across `50` figures and `24` tables (`verify_manuscript.py` `15` checks). Snapshot `submissions/final-report/2026-12-27-19-50-08/` (`133` merged pages: `2` cover + `i`–`xiv` + `1`–`116` + `117` bio, 4-way visual QA verified) and root `Cover TA.pdf` are built and synced with `DAFTAR_ISI.md`, `DAFTAR_GAMBAR.md`, and `DAFTAR_TABEL.md`.
 
 ## Child DOX Index
 
 - [`thesis/black-box-testing/AGENTS.md`](black-box-testing/AGENTS.md) — functional black-box test verification (`FR-01`–`FR-07`, live stack).
 - [`thesis/sidang-akhir/AGENTS.md`](sidang-akhir/AGENTS.md) — Sidang Akhir (`15 Dec 2026`) archival media & Dual-VTTs (`Recording 113`; synthesis in `kra-traceability-workspace/information/`).
-- Subdirectories `manuscript/`, `assets/`, `presentations/`, `submissions/`, `media/`, and `correspondence/` are governed directly here.
+- Subdirectories `manuscript/`, `assets/`, `presentations/`, `submissions/`, and `media/` are governed directly here.

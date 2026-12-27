@@ -63,7 +63,7 @@ Komposit `2×2` (`bb_validasi_form_multipanel.png`, disalin identik ke `Gambar 4
 ## 4. Perintah Reproduksi Uji *Black Box*
 
 ```bash
-python3 <repo-root>/thesis/black-box-testing/scripts/run_black_box_tests.py
+python3 <home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/scripts/run_black_box_tests.py
 ```
 
 ---

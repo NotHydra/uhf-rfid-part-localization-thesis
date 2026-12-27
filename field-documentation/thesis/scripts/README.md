@@ -32,7 +32,7 @@ Skrip utama [`generate_thesis_package.py`](generate_thesis_package.py) berperan 
 
 ## 2. Perintah Eksekusi & Pengujian Otomatis
 
-Seluruh perintah dijalankan dari direktori akar repositori `<repo-root>`:
+Seluruh perintah dijalankan dari direktori akar repositori `<home>/Downloads/uhf-rfid-part-localization-thesis`:
 
 ### Audit Tanpa Menulis Berkas (*Zero-Write Verification*)
 

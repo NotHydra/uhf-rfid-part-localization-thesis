@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency integrity verifier for 2026-tugas-akhir/field-documentation."""
+"""Zero-dependency integrity verifier for uhf-rfid-part-localization-thesis/field-documentation."""
 
 from __future__ import annotations
 

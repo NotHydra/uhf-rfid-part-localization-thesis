@@ -41,15 +41,15 @@
 
 ## Work Guidance
 
-- Regenerate or audit via `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <repo-root>/field-documentation/thesis/scripts/generate_thesis_package.py` (append `--verify-stats --audit-reports` for fast zero-write verification).
+- Regenerate or audit via `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <home>/Downloads/uhf-rfid-part-localization-thesis/field-documentation/thesis/scripts/generate_thesis_package.py` (append `--verify-stats --audit-reports` for fast zero-write verification).
 - Never run `git add`, `git commit`, or `git push` without explicit user instruction in the current turn.
 
 ## Verification
 
-- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B -m pytest <repo-root>/field-documentation/thesis/scripts/tests -v`.
-- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <repo-root>/field-documentation/thesis/scripts/generate_thesis_package.py --verify-stats --audit-reports`.
-- Run `python3 <repo-root>/field-documentation/scripts/verify_field_docs.py`.
-- Run `git -C <repo-root> diff --check`.
+- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B -m pytest <home>/Downloads/uhf-rfid-part-localization-thesis/field-documentation/thesis/scripts/tests -v`.
+- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <home>/Downloads/uhf-rfid-part-localization-thesis/field-documentation/thesis/scripts/generate_thesis_package.py --verify-stats --audit-reports`.
+- Run `python3 <home>/Downloads/uhf-rfid-part-localization-thesis/field-documentation/scripts/verify_field_docs.py`.
+- Run `git -C <home>/Downloads/uhf-rfid-part-localization-thesis diff --check`.
 
 ## Child DOX Index
 

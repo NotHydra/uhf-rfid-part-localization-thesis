@@ -110,5 +110,5 @@ Pada segitiga `L = 3,00 m` (hipotenusa `A1 ↔ A3 = 4,243 m`), ditetapkan **`11`
 ## 5. Keterkaitan Dokumen
 
 - SOP pengukuran, penandaan titik, & instalasi langkah demi langkah (`8` ilustrasi): [`measurement-sop/README.md`](measurement-sop/README.md).
-- Rangkuman diagnostik kondisi lama (`24 Nov 2026`): [`briefings/advisor-briefing-20261124.md`](../../../briefings/advisor-briefing-20261124.md) dan [`01-baseline-v1/reports/2d-diagnostic-20261124/README.md`](../../01-baseline-v1/reports/2d-diagnostic-20261124/README.md).
+- Rangkuman diagnostik kondisi lama (`24 Nov 2026`): [`01-baseline-v1/reports/2d-diagnostic-20261124/README.md`](../../01-baseline-v1/reports/2d-diagnostic-20261124/README.md).
 - Indeks Pengujian 02 Revised v2: [`campaigns/02-revised-v2/README.md`](../README.md) | Indeks Utama: [`field-documentation/README.md`](../../../README.md).

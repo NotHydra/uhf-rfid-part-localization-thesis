@@ -7,7 +7,7 @@ trigger: always_on
 
 ## 1. Sole Authorized Empirical Source for TA
 
-Whenever any agent accesses `<repo-root>/field-documentation/` for undergraduate thesis (Tugas Akhir / TA) purposes—including drafting or updating `thesis/manuscript/` (Front Matter, Bab I–V, Lampiran, Riwayat Penulis), `thesis/presentations/`, `thesis/submissions/`, `thesis/correspondence/`, or conducting TA data/result verification—the agent **must strictly use data, information, statistical metrics, model parameters, calculations, CSV tables, charts, system UI screenshots, and narrative reports exclusively from `field-documentation/thesis/`**.
+Whenever any agent accesses `<home>/Downloads/uhf-rfid-part-localization-thesis/field-documentation/` for undergraduate thesis (Tugas Akhir / TA) purposes—including drafting or updating `thesis/manuscript/` (Front Matter, Bab I–V, Lampiran, Riwayat Penulis), `thesis/presentations/`, `thesis/submissions/`, or conducting TA data/result verification—the agent **must strictly use data, information, statistical metrics, model parameters, calculations, CSV tables, charts, system UI screenshots, and narrative reports exclusively from `field-documentation/thesis/`**.
 
 Notice the functional/evidence split:
 - Functional black-box test verification (`FR-01`–`FR-07`, addressing Rumusan Masalah 1) lives exclusively under `thesis/black-box-testing/`.
@@ -26,9 +26,6 @@ Authorized TA empirical evidence locations inside `field-documentation/` are str
 Agents **must never** read, extract, calculate from, cite, copy, or mix facts, metrics, parameters, charts, screenshots, or narrative claims from any other subdirectory under `field-documentation/` into any TA deliverable (`thesis/`):
 - `field-documentation/campaigns/` (`01-baseline-v1/` and `02-revised-v2/`)
 - `field-documentation/optimization-experiments/`
-- `field-documentation/briefings/`
-- `field-documentation/field-instructor-report/`
-- `field-documentation/office-experiments/` (`NOT_FOR_THESIS` quarantined)
 
 Immutable raw telemetry CSVs in `field-documentation/campaigns/02-revised-v2/datasets/` serve strictly as mechanical inputs to `field-documentation/thesis/scripts/generate_thesis_package.py` and must never be queried, recomputed ad-hoc, or cited directly for TA writing or evaluation outside `field-documentation/thesis/`.
 
