@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this thesis manuscript, empirical UHF RFID dataset, or analysis scripts, please cite it using the metadata below."
+type: dataset
+title: "Rancang Bangun Sistem Lokalisasi Part Alat Berat Berbasis UHF RFID Menggunakan Trilaterasi dan Model Log-Distance Path Loss pada Area Pre-Machining PT Komatsu Remanufacturing Asia"
+abstract: >-
+  Undergraduate thesis (Tugas Akhir, S1 Informatika, Institut Teknologi Kalimantan)
+  on the design, implementation, calibration, and empirical field evaluation of a
+  continuous 2D UHF RFID heavy equipment part localization system in the 13.00 m x
+  7.00 m open Pre-Machining workshop bay at PT Komatsu Remanufacturing Asia. Using
+  a fixed Chainway URA4 reader with three directional Ant-RC05 antennas in a 3.00 m
+  right-isosceles triangle, Truncated Mean RSSI filtering (alpha = 0.20),
+  empirically calibrated 3D Log-Distance Path Loss (3D-LDPL) modeling, Linear Least
+  Squares (LLS) trilateration, and chi-square fail-closed residual gating, the final
+  calibrated configuration achieves 1.397 m MAE, 1.455 m RMSE, 0.147 m repeatability
+  precision, and 100% pass rate across 23 black-box functional scenarios (BB-01 to BB-23).
+authors:
+  - family-names: "Ramadhana"
+    given-names: "Rizky Irswanda"
+    affiliation: "Institut Teknologi Kalimantan (ITK)"
+keywords:
+  - "UHF RFID"
+  - "RSSI"
+  - "part localization"
+  - "lokalisasi part"
+  - "trilateration"
+  - "trilaterasi"
+  - "Log-Distance Path Loss"
+  - "Linear Least Squares"
+  - "indoor localization"
+  - "IoT"
+repository-code: "https://github.com/NotHydra/uhf-rfid-part-localization-thesis"
+url: "https://github.com/NotHydra/uhf-rfid-part-localization-thesis"
+license: CC-BY-NC-4.0
+date-released: 2026-12-28
+preferred-citation:
+  type: thesis
+  thesis-type: "Undergraduate Thesis (Tugas Akhir)"
+  title: "Rancang Bangun Sistem Lokalisasi Part Alat Berat Berbasis UHF RFID Menggunakan Trilaterasi dan Model Log-Distance Path Loss pada Area Pre-Machining PT Komatsu Remanufacturing Asia"
+  authors:
+    - family-names: "Ramadhana"
+      given-names: "Rizky Irswanda"
+      affiliation: "Institut Teknologi Kalimantan (ITK)"
+  institution:
+    name: "Institut Teknologi Kalimantan"
+    city: "Balikpapan"
+    region: "Kalimantan Timur"
+    country: "ID"
+  department: "Program Studi Informatika, Jurusan Teknik Elektro, Informatika, dan Bisnis (JTEIB), Fakultas Sains dan Teknologi Informasi (FSTI)"
+  year: 2026
+  month: 12
+  languages:
+    - "id"
+    - "en"
+  url: "https://github.com/NotHydra/uhf-rfid-part-localization-thesis"
