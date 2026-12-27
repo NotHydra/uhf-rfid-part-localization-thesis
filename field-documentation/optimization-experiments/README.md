@@ -49,18 +49,15 @@ Direktori ini merupakan **domain eksperimen terisolasi** di bawah `field-documen
 ### 3.1 Skrip Eksperimen (`scripts/`)
 - [`scripts/run_offline_optimization.py`](scripts/run_offline_optimization.py) — generator deterministik (`csv`, `numpy`, `scipy`, `matplotlib`; nol `pandas`) untuk mereproduksi `10` varian kalibrasi 1D, `1.138` kombinasi lokalisasi 2D, 6 berkas CSV hasil, 8 grafik PNG, serta audit otomatis CSV↔Markdown (`--audit-reports`):
   ```bash
-  <external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \
-    <repo-root>/field-documentation/optimization-experiments/scripts/run_offline_optimization.py --verify-stats --audit-reports
+  python3 -B field-documentation/optimization-experiments/scripts/run_offline_optimization.py --verify-stats --audit-reports
   ```
 - [`scripts/run_raw_ldpl_calibration_ablation.py`](scripts/run_raw_ldpl_calibration_ablation.py) — skrip ablasi terisolasi (`21` model 1D + `48` *settled* + `96` *sliding-window* = `144` evaluasi 2D, 3 CSV `06–08`, 2 grafik `09–10`, `--audit-reports`) yang membandingkan kalibrasi 3D-LDPL tanpa *pre-processing* (`RAW_POOLED_OLS` & `RAW_MEAN_OLS`) terhadap baseline `TM20_OLS`:
   ```bash
-  <external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \
-    <repo-root>/field-documentation/optimization-experiments/scripts/run_raw_ldpl_calibration_ablation.py --verify-stats --audit-reports
+  python3 -B field-documentation/optimization-experiments/scripts/run_raw_ldpl_calibration_ablation.py --verify-stats --audit-reports
   ```
 - [`scripts/run_pak_adi_raw_ldpl_lls_experiment.py`](scripts/run_pak_adi_raw_ldpl_lls_experiment.py) — skrip verifikasi pra-Bab IV Pak Adi khusus **`LLS_2D` kanonis** (`72` model 1D logaritmik vs. polinomial & $d_{3\text{D}}$/$d_{xy}$ + kontrol `60 dtk`, `40` *settled* termasuk `PERANC_ALL_RAW`, `64` *sliding-window*, 3 CSV `09–11`, 4 grafik `11–14`, `--audit-reports`):
   ```bash
-  <external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \
-    <repo-root>/field-documentation/optimization-experiments/scripts/run_pak_adi_raw_ldpl_lls_experiment.py --verify-stats --audit-reports
+  python3 -B field-documentation/optimization-experiments/scripts/run_pak_adi_raw_ldpl_lls_experiment.py --verify-stats --audit-reports
   ```
 
 ### 3.2 Tabel Hasil Terstruktur (`results/`)

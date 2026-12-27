@@ -1,6 +1,6 @@
 # Subbab 03: Rekap *Truncated Mean* & Evaluasi LLS *Offline*: LDPL vs. Ruang Bebas
 
-Subbab ini menyajikan pemrosesan statistik per segmen stasioner dari [`raw_eval2d_diagnostik_20261124_1722_1745_wita_tag05.csv`](../../datasets/raw_eval2d_diagnostik_20261124_1722_1745_wita_tag05.csv) serta evaluasi *offline* algoritma trilaterasi *Linear Least Squares* (LLS) persis seperti implementasi `traceability-inference-server` ([`solver.py`](../../../../../../kra-traceability-workspace/workspace/repository/traceability-inference-server/src/services/solver.py)), membandingkan kurva kalibrasi aktif `CALIB-PREMACHINING-FIELD-20261117` terhadap model *baseline* Ruang Bebas ($n = 2{,}000$).
+Subbab ini menyajikan pemrosesan statistik per segmen stasioner dari [`raw_eval2d_diagnostik_20261124_1722_1745_wita_tag05.csv`](../../datasets/raw_eval2d_diagnostik_20261124_1722_1745_wita_tag05.csv) serta evaluasi *offline* algoritma trilaterasi *Linear Least Squares* (LLS) persis seperti implementasi `traceability-inference-server` (`solver.py`), membandingkan kurva kalibrasi aktif `CALIB-PREMACHINING-FIELD-20261117` terhadap model *baseline* Ruang Bebas ($n = 2{,}000$).
 
 ---
 

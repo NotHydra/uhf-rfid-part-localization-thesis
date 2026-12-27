@@ -12,8 +12,7 @@ Produces 88 PNG charts total:
 Preserves all existing immutable CSVs and legacy multi-panel PNGs untouched.
 Dependencies: Python standard library + numpy + matplotlib (zero pandas).
 Run with:
-  <external-workspace>/repository/traceability-inference-server/.venv/bin/python \
-    <repo-root>/field-documentation/scripts/generate_v2_separated_charts.py --verify-stats
+  python3 field-documentation/scripts/generate_v2_separated_charts.py --verify-stats
 """
 
 from __future__ import annotations

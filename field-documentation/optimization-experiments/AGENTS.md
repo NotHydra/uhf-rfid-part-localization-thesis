@@ -30,15 +30,15 @@
 
 ## Work Guidance
 
-- Execute the benchmark using `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B scripts/run_offline_optimization.py` (pass `--verify-stats --audit-reports` to verify numbers and assert 0 CSV-to-Markdown drift across all 6 CSVs and 5 Markdown documents without regenerating PNGs; pass `-B` to avoid mutating tracked bytecode).
+- Execute the benchmark using `python3 -B field-documentation/optimization-experiments/scripts/run_offline_optimization.py` (with `numpy`, `scipy`, and `matplotlib` installed; pass `--verify-stats --audit-reports` to verify numbers and assert 0 CSV-to-Markdown drift across all 6 CSVs and 5 Markdown documents without regenerating PNGs; pass `-B` to avoid mutating tracked bytecode).
 - Update `results/*.csv`, `charts/*.png`, and `reports/*.md` together whenever adding a new deterministic variant so every reported table matches CSV outputs verbatim.
 
 ## Verification
 
-- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <repo-root>/field-documentation/optimization-experiments/scripts/run_offline_optimization.py --verify-stats --audit-reports`.
-- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <repo-root>/field-documentation/optimization-experiments/scripts/run_raw_ldpl_calibration_ablation.py --verify-stats --audit-reports`.
-- Run `<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B <repo-root>/field-documentation/optimization-experiments/scripts/run_pak_adi_raw_ldpl_lls_experiment.py --verify-stats --audit-reports`.
-- Run `python3 <repo-root>/field-documentation/scripts/verify_field_docs.py` (must report `0` broken links, `0` byte-limit breaches, `0` orphan CSV/PNG/JPG assets, and `0` isolation breaches).
+- Run `python3 -B field-documentation/optimization-experiments/scripts/run_offline_optimization.py --verify-stats --audit-reports`.
+- Run `python3 -B field-documentation/optimization-experiments/scripts/run_raw_ldpl_calibration_ablation.py --verify-stats --audit-reports`.
+- Run `python3 -B field-documentation/optimization-experiments/scripts/run_pak_adi_raw_ldpl_lls_experiment.py --verify-stats --audit-reports`.
+- Run `python3 field-documentation/scripts/verify_field_docs.py` (must report `0` broken links, `0` byte-limit breaches, `0` orphan CSV/PNG/JPG assets, and `0` isolation breaches).
 
 ## Child DOX Index
 

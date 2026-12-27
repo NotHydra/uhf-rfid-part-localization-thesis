@@ -32,21 +32,19 @@ Skrip utama [`generate_thesis_package.py`](generate_thesis_package.py) berperan 
 
 ## 2. Perintah Eksekusi & Pengujian Otomatis
 
-Seluruh perintah dijalankan dari direktori akar repositori `<repo-root>`:
+Seluruh perintah dijalankan dari direktori akar repositori (memerlukan `python3` dengan pustaka `numpy` dan `matplotlib`):
 
 ### Audit Tanpa Menulis Berkas (*Zero-Write Verification*)
 
 ```bash
-<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \
-  field-documentation/thesis/scripts/generate_thesis_package.py \
+python3 -B field-documentation/thesis/scripts/generate_thesis_package.py \
   --verify-stats --audit-reports
 ```
 
 ### Regenerasi CSV dan Seluruh `38` Grafik PNG
 
 ```bash
-<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \
-  field-documentation/thesis/scripts/generate_thesis_package.py --audit-reports
+python3 -B field-documentation/thesis/scripts/generate_thesis_package.py --audit-reports
 ```
 
 ### Menjalankan Rangkaian Uji Regresi (`tests/`)
@@ -54,8 +52,7 @@ Seluruh perintah dijalankan dari direktori akar repositori `<repo-root>`:
 Rangkaian uji di `tests/` memverifikasi unit matematika (`TM20`, OLS, inversi/*clamping*, Friis $1/d^4$, `LLS_2D`, pencarian subset), paritas byte-per-byte ke-5 CSV, audit laporan Markdown, struktur paket, serta regresi piksel ke-38 grafik PNG (`20` utama + `18` modular) di dalam `tmp_path` tanpa mengubah berkas hasil yang sudah ada:
 
 ```bash
-<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \
-  -m pytest field-documentation/thesis/scripts/tests -v
+python3 -B -m pytest field-documentation/thesis/scripts/tests -v
 ```
 
 ---

@@ -82,9 +82,6 @@ def extract_local_links(md_path: Path) -> list[tuple[str, str]]:
 
 def main() -> int:
     field_root = Path(__file__).resolve().parent.parent
-    repo_root = field_root.parent
-    kra_root = repo_root.parent / "kra-traceability-workspace"
-    info_root = kra_root / "information"
 
     errors: list[str] = []
     referenced_files: set[Path] = set()
@@ -126,29 +123,6 @@ def main() -> int:
                 if resolved == v1_datasets or v1_datasets in resolved.parents:
                     errors.append(f"[CROSS-CAMPAIGN DATASET LEAK] {rel} -> {path_part}")
 
-    # Check cross-links and stale references from ../kra-traceability-workspace/information/*.md
-    info_links_checked = 0
-    if info_root.exists():
-        for md in sorted(info_root.rglob("*.md")):
-            rel = f"../kra-traceability-workspace/{md.relative_to(kra_root)}"
-            text = md.read_text(encoding="utf-8")
-            for idx, line in enumerate(text.splitlines(), 1):
-                stale = STALE_LEGACY_RE.search(line)
-                if stale:
-                    errors.append(f"[STALE LEGACY REF] {rel}:{idx} -> {stale.group(0)}")
-            for path_part, frag in extract_local_links(md):
-                if "field-documentation" not in path_part:
-                    continue
-                info_links_checked += 1
-                resolved = (md.parent / path_part).resolve()
-                if not resolved.exists():
-                    errors.append(f"[BROKEN INFO LINK] {rel} -> {path_part}")
-                else:
-                    referenced_files.add(resolved)
-                    if frag and resolved.is_file() and resolved.suffix == ".md":
-                        if frag not in get_slugs(resolved, slug_cache):
-                            errors.append(f"[BROKEN INFO ANCHOR] {rel} -> {path_part}#{frag}")
-
     # 3. Dataset catalog coverage: every CSV must be referenced in its owning README.md
     csv_files = sorted(field_root.rglob("*.csv"))
     for csv in csv_files:
@@ -174,7 +148,7 @@ def main() -> int:
             errors.append(f"[ORPHAN JPG] {jpg.relative_to(field_root)}")
 
     print(
-        f"Checked {len(md_files)} field-doc MDs, {info_links_checked} information/ cross-links, "
+        f"Checked {len(md_files)} field-doc MDs, "
         f"{len(csv_files)} CSVs, {len(png_files)} PNGs, {len(jpg_files)} JPGs."
     )
     if errors:

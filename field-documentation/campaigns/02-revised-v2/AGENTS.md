@@ -28,7 +28,7 @@
 - **Live PostgreSQL Telemetry Contract**:
   - Query container `traceability-postgres` (`psql -U traceability -d traceability`), table `rfid_raw_observations`.
   - Filter strictly on `received_at` (or `source_timestamp`) and `epc = 'E280689400004035E34544F1'`. Never reference non-existent column `observed_at`.
-  - Use `<external-workspace>/repository/traceability-inference-server/.venv/bin/python` for empirical Python analysis (`numpy`, `matplotlib`).
+  - Use `python3` with `numpy` and `matplotlib` installed for empirical Python analysis.
 - **Stage 2 Acceptance Gates & Reporting**:
   - **1D 3D-LDPL (`stage2-1d-ldpl/`)**: Phased protocol — execute `6` core distances first (`1.00, 1.50, 2.00, 2.50, 3.00, 3.50 m`, `60–90 s`/pt), then complete remaining `5` infill (`0.25 m`) points up to `11` points if workshop time permits; `≥ 100` samples/pt, Truncated Mean ($\alpha = 0.20$), 3D slant distance $d_{\text{3D}} = \sqrt{d_{xy}^2 + \Delta h^2}$, flag points with `> 50%` read-rate dropout for left-censoring sensitivity analysis, passing OLS fit target $R^2 \ge 0.85$ and $n_i \ge 1.1$.
   - **2D Grid Evaluation (`stage2-2d-evaluation/`)**: Keep **LDPL + LLS** canonical; execute within **`0–1 calendar day`** of 1D LDPL (`U01–U09` independent from calibration coordinates, `2.5–3 min`/pt, plus latency, `FR-01..FR-11`, and post-grid uncontrolled-yaw `0°/45°/90°/135°`, `+10 cm` height offset, and `±30°` off-azimuth mini-tests; periodic movement test cancelled `8 Dec 2026`). Report Euclidean error $e_k$, MAE, RMSE, and repeatability ($s_x, s_y, s_{xy}$) vs. raw-RSSI LLS, dual free-space baselines (two-way backscatter $\gamma = 4.0$ and one-way $n = 2.0$), inside/outside convex-hull breakdown, and 3D-to-2D clamping rate.
@@ -41,7 +41,7 @@
 
 ## Verification
 
-- Run `python3 <repo-root>/field-documentation/scripts/verify_field_docs.py` after adding any Stage 2 report, CSV, chart, or photo.
+- Run `python3 field-documentation/scripts/verify_field_docs.py` after adding any Stage 2 report, CSV, chart, or photo.
 
 ## Child DOX Index
 

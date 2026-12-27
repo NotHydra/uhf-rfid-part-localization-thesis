@@ -22,7 +22,7 @@
   - This entire campaign is **`SUPERSEDED / DIAGNOSTIC BASELINE`** following advisor consultation (`26–27 Nov 2026`) and `Stage 1` validation of [`../02-revised-v2/`](../02-revised-v2/AGENTS.md).
   - Never present `1d-calibration-a1..a3/` parameters (`n₁ = 0.788`, `n₂ = 0.219`, `n₃ = 0.315`) as final thesis calibration models for Setup v2, and never merge CSVs from `datasets/` into [`../02-revised-v2/datasets/`](../02-revised-v2/datasets/).
 - **Immutability**: Treat this campaign directory as a frozen historical archive. Do not alter raw CSV rows, delete diagnostic evidence, or overwrite v1 charts/photos.
-- **Link & Size Discipline**: Inherit [`../../AGENTS.md`](../../AGENTS.md). Relative links from `reports/<slug>/*.md` point to `../../datasets/`, `../../charts/`, `../../photos/`, and `../../../../../../kra-traceability-workspace/workspace/repository/` where source code is cited.
+- **Link & Size Discipline**: Inherit [`../../AGENTS.md`](../../AGENTS.md). Relative links from `reports/<slug>/*.md` point strictly to intra-repository artifacts (`../../datasets/`, `../../charts/`, `../../photos/`); cite external application or inference source filenames as inline code spans.
 
 ## Work Guidance
 
@@ -30,7 +30,7 @@
 
 ## Verification
 
-- Covered by `python3 <repo-root>/field-documentation/scripts/verify_field_docs.py`.
+- Covered by `python3 field-documentation/scripts/verify_field_docs.py`.
 
 ## Child DOX Index
 

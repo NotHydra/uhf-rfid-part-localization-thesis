@@ -55,8 +55,7 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 ### Perintah Regenerasi & Audit Otomatis
 
 ```bash
-<external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \
-  <repo-root>/field-documentation/thesis/scripts/generate_thesis_package.py \
+python3 -B field-documentation/thesis/scripts/generate_thesis_package.py \
   --verify-stats --audit-reports
 ```
 
