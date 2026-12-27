@@ -328,7 +328,8 @@ def audit_markdown_reports(
             exp = [
                 _fmt_pct_id(sw25["terkini_pct"], 2),
                 _fmt_pct_id(sw25["insufficient_pct"], 2),
-                _fmt_pct_id(sw25["anom_or_oob_pct"], 2),
+                _fmt_pct_id(sw25["anomalous_pct"], 2),
+                _fmt_pct_id(sw25["out_of_bounds_pct"], 2),
                 s25,
                 m25,
                 f"{_fmt_pct_id(sw30['terkini_pct'], 2)} / {s30}",
@@ -362,8 +363,9 @@ def audit_markdown_reports(
                 fmt_id(res["max_err_m"], 3),
                 f"{res['submeter_count']}/9",
                 f"{res['clamp_count']}/27",
-                f"{fmt_id(sw25['terkini_pct'], 1)}%",
-                f"{fmt_id(sw25['anom_or_oob_pct'], 1)}%",
+                _fmt_pct_id(sw25["terkini_pct"], 1),
+                _fmt_pct_id(sw25["anomalous_pct"], 1),
+                _fmt_pct_id(sw25["out_of_bounds_pct"], 1),
                 s25,
             ]
             if got[1:] != exp:
