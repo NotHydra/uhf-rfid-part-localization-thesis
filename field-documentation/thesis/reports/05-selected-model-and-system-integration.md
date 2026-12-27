@@ -66,15 +66,15 @@ Tangkapan layar `/pre-machining/configuration` menunjukkan `Konfigurasi Aktif v2
 
 ![Tampilan Peta 2D Area Pre-Machining Hasil Re-Inferensi Model BEST_RAW + TM20](../charts/system-ui/02_monitoring_peta_2d.png)
 
-Tangkapan layar `/pre-machining/monitoring` memvisualisasikan denah aktif $13{,}00\text{ m} \times 7{,}00\text{ m}$ lengkap pada sumbu $X$ (`0m–13m`) dan $Y$ (`0m–7m`), segitiga antena ($L = 3{,}00\text{ m}$) beserta pola radiasi `Ant-RC05` ($80^\circ$ HPBW), interval pembaruan `Auto: 2.5s`, kartu filter segitiga $L = 3{,}00\text{ m}$, serta ketiga pin tag lapangan hasil re-inferensi aktual (`TAG #05` di `(2,11; 4,07) m`, `TAG #09` di `(2,44; 4,36) m`, dan `TAG #10` di `(3,60; 4,02) m`) yang tampil tertata tanpa tumpang tindih label. Karena seluruh data berasal dari pengujian lapangan historis tanggal `2` dan `7 Desember 2026` (melampaui batas *timeout* `30 detik` terhadap waktu eksekusi sistem `11 Desember 2026`), mekanisme penjadwalan otomatis menampilkan status `Posisi Ditahan` (`STALE`) secara konsisten sesuai aturan siklus koordinat tanpa merekayasa *timestamp* pembacaan.
+Tangkapan layar `/pre-machining/monitoring` memvisualisasikan denah aktif $13{,}00\text{ m} \times 7{,}00\text{ m}$ lengkap pada sumbu $X$ (`0m–13m`) dan $Y$ (`0m–7m`), segitiga antena ($L = 3{,}00\text{ m}$) beserta pola radiasi `Ant-RC05` ($80^\circ$ HPBW), interval pembaruan `Auto: 2.5s`, *summary card* filter segitiga $L = 3{,}00\text{ m}$, serta ketiga pin tag lapangan hasil re-inferensi aktual (`TAG #05` di `(2,11; 4,07) m`, `TAG #09` di `(2,44; 4,36) m`, dan `TAG #10` di `(3,60; 4,02) m`) yang tampil tertata tanpa tumpang tindih label. Karena seluruh data berasal dari pengujian lapangan historis tanggal `2` dan `7 Desember 2026` (melampaui batas *timeout* `30 detik` terhadap waktu eksekusi sistem `11 Desember 2026`), mekanisme penjadwalan otomatis menampilkan status `Posisi Ditahan` (`STALE`) secara konsisten sesuai aturan siklus koordinat tanpa merekayasa *timestamp* pembacaan.
 
 ![Panel Drawer Detail Part TAG #05 dengan Provenansi Kalibrasi dan Riwayat Koordinat](../charts/system-ui/03_monitoring_drawer_detail_part.png)
 
 Tangkapan layar panel *slide-over drawer* `CoordinatePartDrawer` pada `TAG #05` memverifikasi judul `Part Belum Terdaftar - TAG #05`, estimasi koordinat final `U05` sebesar **`KOORDINAT X: 2.114 m`** dan **`KOORDINAT Y: 4.066 m`** (galat Euclidean `0,739 m` terhadap titik referensi `(2,20; 4,80) m`), visualisasi RSSI per antena dari `10` sampel terakhir di sekitar *window* inferensi (`Antena 1: -76.9 dBm`, `Antena 2: -77.4 dBm`, `Antena 3: -77.2 dBm`), label provenansi **`Versi Kalibrasi Aktif: CALIB-PREMACHINING-V2-BEST-RAW-20261207`**, fokus peta pada perbesaran `250%` tanpa garis pergerakan historis bawaan, serta tabel `RIWAYAT KOORDINAT TERBARU (15)`.
 
-### 3.3 Katalog *Screenshot* Per Titik Uji `U01–U09` (`TAG #05`, Terisolasi)
+### 3.3 Katalog *Screenshot* Per Titik Uji `U01–U09` (`TAG #05`, Skenario Verifikasi Antarmuka)
 
-Untuk memvalidasi respons antarmuka pada masing-masing dari `9` titik uji grid `3×3`, seluruh titik `U01–U09` dire-inferensi secara terisolasi (`TAG #05` tunggal) ke dalam sistem *Traceability* menggunakan bundel `CALIB-PREMACHINING-V2-BEST-RAW-20261207`. Keenam titik yang memenuhi gerbang residual $\epsilon_{\max} = 2{,}26\text{ m}$ (`U01`, `U02`, `U03`, `U05`, `U06`, `U09`) menampilkan pin `Terbaca Aktif` (`TERKINI`), titik `U04` ($\sqrt{f} = 2{,}444\text{ m}$) yang diuji setelah `U01` memperlihatkan mekanisme `Posisi Ditahan` (`TERTAHAN` pada koordinat `U01`), sedangkan pengujian terisolasi `U07` ($\sqrt{f} = 2{,}353\text{ m}$) dan `U08` ($\sqrt{f} = 2{,}914\text{ m}$) tanpa posisi awal memvalidasi perilaku *fail-closed* (`0` pin tanpa memunculkan koordinat semu `(0,0)`).
+Untuk memvalidasi respons antarmuka pada masing-masing dari `9` titik uji grid `3×3`, sesi verifikasi visual dijalankan terpisah dari urutan kronologis Subbagian 3.1 menurut nomor titik `U01–U09` (`TAG #05` tunggal, bundel `CALIB-PREMACHINING-V2-BEST-RAW-20261207`) dengan penyiapan kondisi awal per skenario: pembaruan aktif berturut-turut (`U01 -> U02 -> U03`), penetapan ulang posisi sah `U01` sebelum penahanan dan pemulihan (`U01 -> U04 -> U05 -> U06`), serta pengosongan koordinat aktif tanpa menghapus catatan riwayat sebelum penolakan awal *fail-closed* hingga penetapan pin pertama (`U07 -> U08 -> U09`). Keenam titik yang memenuhi gerbang residual $\epsilon_{\max} = 2{,}26\text{ m}$ (`U01`, `U02`, `U03`, `U05`, `U06`, `U09`) menampilkan pin `Terbaca Aktif` (`TERKINI`), titik `U04` ($\sqrt{f} = 2{,}444\text{ m}$) setelah `U01` memperlihatkan mekanisme `Posisi Ditahan` (`TERTAHAN` pada koordinat `U01`), sedangkan `U07` ($\sqrt{f} = 2{,}353\text{ m}$) dan `U08` ($\sqrt{f} = 2{,}914\text{ m}$) dari kondisi aktif kosong memvalidasi perilaku *fail-closed* dengan tampilan antarmuka kosong yang identik (`0` pin tanpa memunculkan koordinat semu `(0,0)`).
 
 ![Tampilan Sistem pada Titik Uji U01](../charts/system-ui/u01_monitoring_tag05.png)
 
@@ -82,35 +82,35 @@ Untuk memvalidasi respons antarmuka pada masing-masing dari `9` titik uji grid `
 
 ![Tampilan Sistem pada Titik Uji U02](../charts/system-ui/u02_monitoring_tag05.png)
 
-*`U02` (`2,20; 5,90 m`)*: lolos gerbang ($\sqrt{f} = 1{,}749\text{ m}$), tampil `Terbaca Aktif` pada **`(2,136; 4,454) m`** (`e_k = 1,447 m`).
+*`U02` (`2,20; 5,90 m`)*: kelanjutan setelah `U01`, lolos gerbang ($\sqrt{f} = 1{,}749\text{ m}$), tampil `Terbaca Aktif` pada **`(2,136; 4,454) m`** (`e_k = 1,447 m`) di atas entri `U01`.
 
 ![Tampilan Sistem pada Titik Uji U03](../charts/system-ui/u03_monitoring_tag05.png)
 
-*`U03` (`3,30; 5,90 m`)*: lolos gerbang ($\sqrt{f} = 0{,}281\text{ m}$), tampil `Terbaca Aktif` pada **`(2,094; 4,197) m`** (`e_k = 2,087 m`).
+*`U03` (`3,30; 5,90 m`)*: kelanjutan setelah `U02`, lolos gerbang ($\sqrt{f} = 0{,}281\text{ m}$), tampil `Terbaca Aktif` pada **`(2,094; 4,197) m`** (`e_k = 2,087 m`); pada tabel riwayat tepat di atas entri `Terbaca Aktif` muncul baris kedaluwarsa `Posisi Ditahan` karena penjadwal `30 s` memproses *timestamp* rekaman historis saat antarmuka direkam.
 
 ![Tampilan Sistem pada Titik Uji U04](../charts/system-ui/u04_monitoring_tag05.png)
 
-*`U04` (`1,10; 4,80 m`)*: ditolak gerbang ($\sqrt{f} = 2{,}444\text{ m} > 2{,}26\text{ m}$), status bertransisi ke **`Posisi Ditahan`** dengan mempertahankan koordinat valid `U01` (`(2,080; 4,364) m`) serta mencatat `Gagal Dibaca` pada riwayat.
+*`U04` (`1,10; 4,80 m`)*: disiapkan dari posisi sah awal `U01`, ditolak gerbang ($\sqrt{f} = 2{,}444\text{ m} > 2{,}26\text{ m}$), status bertransisi ke **`Posisi Ditahan`** dengan mempertahankan koordinat valid `U01` (`(2,080; 4,364) m`) serta mencatat `Gagal Dibaca` pada baris teratas riwayat.
 
 ![Tampilan Sistem pada Titik Uji U05](../charts/system-ui/u05_monitoring_tag05.png)
 
-*`U05` (`2,20; 4,80 m`)*: lolos gerbang ($\sqrt{f} = 0{,}255\text{ m}$), tampil `Terbaca Aktif` pada **`(2,114; 4,066) m`** (`e_k = 0,739 m`, sub-meter).
+*`U05` (`2,20; 4,80 m`)*: kelanjutan langsung dari kondisi tertahan `U04`, lolos gerbang ($\sqrt{f} = 0{,}255\text{ m}$), memulihkan status menjadi `Terbaca Aktif` pada **`(2,114; 4,066) m`** (`e_k = 0,739 m`, sub-meter).
 
 ![Tampilan Sistem pada Titik Uji U06](../charts/system-ui/u06_monitoring_tag05.png)
 
-*`U06` (`3,30; 4,80 m`)*: lolos gerbang ($\sqrt{f} = 1{,}151\text{ m}$), tampil `Terbaca Aktif` pada **`(2,113; 4,130) m`** (`e_k = 1,363 m`).
+*`U06` (`3,30; 4,80 m`)*: kelanjutan setelah `U05`, lolos gerbang ($\sqrt{f} = 1{,}151\text{ m}$), tampil `Terbaca Aktif` pada **`(2,113; 4,130) m`** (`e_k = 1,363 m`) tepat di atas entri `U05`.
 
 ![Tampilan Sistem pada Titik Uji U07](../charts/system-ui/u07_monitoring_tag05.png)
 
-*`U07` (`1,10; 3,70 m`)*: ditolak gerbang pada pengujian terisolasi ($\sqrt{f} = 2{,}353\text{ m} > 2{,}26\text{ m}$), peta tetap kosong (`Total Part Terpantau: 0`, bebas pin semu).
+*`U07` (`1,10; 3,70 m`)*: ditolak gerbang setelah pengosongan koordinat aktif ($\sqrt{f} = 2{,}353\text{ m} > 2{,}26\text{ m}$), peta tetap kosong (`Total Part Terpantau: 0`, bebas pin semu).
 
 ![Tampilan Sistem pada Titik Uji U08](../charts/system-ui/u08_monitoring_tag05.png)
 
-*`U08` (`2,20; 3,70 m`)*: ditolak gerbang pada pengujian terisolasi ($\sqrt{f} = 2{,}914\text{ m} > 2{,}26\text{ m}$), peta tetap kosong (`Total Part Terpantau: 0`, bebas pin semu).
+*`U08` (`2,20; 3,70 m`)*: penolakan awal kedua berturut-turut pada kondisi koordinat aktif kosong ($\sqrt{f} = 2{,}914\text{ m} > 2{,}26\text{ m}$), menampilkan kondisi antarmuka kosong yang sama (`Total Part Terpantau: 0`, bebas pin semu).
 
 ![Tampilan Sistem pada Titik Uji U09](../charts/system-ui/u09_monitoring_tag05.png)
 
-*`U09` (`3,30; 3,70 m`)*: lolos gerbang ($\sqrt{f} = 0{,}564\text{ m}$), tampil `Terbaca Aktif` pada **`(1,671; 4,315) m`** (`e_k = 1,741 m`).
+*`U09` (`3,30; 3,70 m`)*: lolos gerbang setelah 2 penolakan awal `U07` & `U08` ($\sqrt{f} = 0{,}564\text{ m}$), menetapkan pin `Terbaca Aktif` pertama pada **`(1,671; 4,315) m`** (`e_k = 1,741 m`) di atas 2 baris `Gagal Dibaca` tanpa koordinat.
 
 ---
 Kembali ke: [Subbab 4: Evaluasi Grid 2D 3×3](04-grid-3x3-evaluation-summary.md) | [Hub Paket Skripsi](../README.md)

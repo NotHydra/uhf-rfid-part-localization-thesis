@@ -39,7 +39,7 @@
 | **Gambar 4.17.** | Galat Euclidean per Titik Uji pada 3 Model Propagasi | 87 |
 | **Gambar 4.18.** | Rata-Rata Galat per Zona Geometri Segitiga Antena | 88 |
 | **Gambar 4.19.** | Presisi Keterulangan per Titik Uji pada Kalibrasi Terbaik | 89 |
-| **Gambar 4.20.** | Antarmuka Pemantauan dengan Kartu Status dan Penanda Posisi Ditahan | 90 |
+| **Gambar 4.20.** | Antarmuka Pemantauan dengan *Summary Card* dan Penanda Posisi Ditahan | 90 |
 | **Gambar 4.21.** | Proporsi Status `TERKINI` pada 3 Model Propagasi | 91 |
 | **Gambar 4.22.** | Distribusi Status Lokalisasi per Titik Uji pada Konfigurasi Kalibrasi Terbaik | 92 |
 | **Gambar 4.23.** | Halaman Konfigurasi Model Spasial Aktif Versi 2 | 95 |

@@ -186,6 +186,8 @@ prohibited_global = [
     "notifikasi kesalahan",
     "formulir",
     "tangkapan layar",
+    "kartu ringkasan",
+    "kartu status",
     "konsistensi temporal",
     "antar-*settled window*",
     "antartag",
