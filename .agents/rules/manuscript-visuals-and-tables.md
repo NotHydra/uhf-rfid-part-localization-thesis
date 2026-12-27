@@ -27,7 +27,7 @@ globs: "thesis/manuscript/**/*.md"
 
 ## 2. Engineering Diagram Standards (Chapter 3 `.drawio`, Mockups & Mermaid)
 
-System architecture, flowchart, spatial layout, vertical elevation, and database ERD diagrams in Chapter 3 (`Gambar 3.1` to `Gambar 3.5`) are maintained as editable Draw.io sources (`thesis/assets/diagrams/*.drawio`) exported to high-resolution PNGs (`--scale 2 --border 12`) in `thesis/assets/images/`, while `Gambar 3.6` and `Gambar 3.7` store UI mockups. Any fenced `mermaid` code blocks authored in manuscript or documentation files must obey the following syntax and terminology rules:
+System architecture, flowchart, spatial layout, vertical elevation, and database ERD diagrams in Chapter 3 (`Gambar 3.1` to `Gambar 3.5`) are maintained as editable Draw.io sources (`thesis/assets/diagrams/<name>/<name>.drawio`) exported to high-resolution PNGs (`--scale 2 --border 12`) in `thesis/assets/images/`, while `Gambar 3.6` and `Gambar 3.7` store UI mockups. Any fenced `mermaid` code blocks authored in manuscript or documentation files must obey the following syntax and terminology rules:
 
 1. **Supported Mermaid Diagram Types & Syntax Safety**:
    - Use only `flowchart TD` / `flowchart LR` or `sequenceDiagram`. Never use ASCII art, PlantUML, or unsupported Mermaid beta types.

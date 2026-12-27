@@ -965,10 +965,10 @@ if os.path.isdir(images_dir):
                 f"assets/images/{filename} has no byte-identical source under field-documentation/thesis/ or thesis/black-box-testing/"
             )
 
-erd_png = os.path.join(thesis_dir, "assets", "diagrams", "erd-database.png")
+erd_png = os.path.join(thesis_dir, "assets", "diagrams", "erd-database", "erd-database.png")
 erd_figure = os.path.join(images_dir, "gambar-3.5-erd-database.png")
 if os.path.exists(erd_png) and os.path.exists(erd_figure) and _sha256(erd_png) != _sha256(erd_figure):
-    image_errors.append("assets/diagrams/erd-database.png and assets/images/gambar-3.5-erd-database.png are not byte-identical")
+    image_errors.append("assets/diagrams/erd-database/erd-database.png and assets/images/gambar-3.5-erd-database.png are not byte-identical")
 
 if image_errors:
     print("FAILED: Image asset audit violations found:")
