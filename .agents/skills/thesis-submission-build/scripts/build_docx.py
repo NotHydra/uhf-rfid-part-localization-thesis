@@ -2239,36 +2239,21 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
         elif f"{W}start" in pgn.attrib:
             del pgn.attrib[f"{W}start"]
 
-    def _set_signature_geometry(el, cx, cy, pos_h=None, pos_v=None):
-        anc = el.find(f".//{WP}anchor")
-        if anc is None:
-            return False
-        anc.set("behindDoc", "0")
-        anc.set("allowOverlap", "1")
-        if pos_h is not None:
-            ph = anc.find(f"{WP}positionH/{WP}posOffset")
-            if ph is not None:
-                ph.text = str(pos_h)
-        if pos_v is not None:
-            pv = anc.find(f"{WP}positionV/{WP}posOffset")
-            if pv is not None:
-                pv.text = str(pos_v)
-        ext = anc.find(f"{WP}extent")
-        if ext is not None:
-            ext.set("cx", str(cx))
-            ext.set("cy", str(cy))
-        for a_ext in el.findall(f".//{A}xfrm/{A}ext"):
-            a_ext.set("cx", str(cx))
-            a_ext.set("cy", str(cy))
-        return True
+    def _strip_front_matter_drawings(el):
+        removed = False
+        for parent in el.iter():
+            for child in list(parent):
+                if child.tag in (f"{W}drawing", f"{W}pict"):
+                    parent.remove(child)
+                    removed = True
+        return removed
 
     # 2. Update Front Matter content dynamically from thesis/manuscript/*.md
     oris_date = _extract_date_from_md(ms_dir / "PERNYATAAN_ORISINALITAS.md")
     for idx in range(idx_oris, idx_publ):
         el_or = body_children[idx]
         _replace_balikpapan_date(el_or, oris_date)
-        # Enlarge and position floating signature so the bottom stem lightly touches the author name
-        _set_signature_geometry(el_or, cx=2473900, cy=1750000, pos_h=3516000, pos_v=233000)
+        _strip_front_matter_drawings(el_or)
 
     publ_date = _extract_date_from_md(ms_dir / "PERNYATAAN_PUBLIKASI.md")
     seen_publ_date = False
@@ -2276,8 +2261,7 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
         el_pub = body_children[idx]
         _replace_balikpapan_date(el_pub, publ_date)
         t_pub = el_text(el_pub)
-        # Enlarge and position floating signature so the bottom stem lightly touches the author name
-        _set_signature_geometry(el_pub, cx=2233500, cy=1580000, pos_h=3643000, pos_v=253000)
+        _strip_front_matter_drawings(el_pub)
         if t_pub.startswith("Balikpapan,"):
             seen_publ_date = True
         elif seen_publ_date and not t_pub:
@@ -2452,8 +2436,7 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
         el_k = body_children[idx_k]
         _replace_balikpapan_date(el_k, kp_date)
         t_k = el_text(el_k)
-        # Enlarge and position floating signature so the bottom stem lightly touches the author name
-        _set_signature_geometry(el_k, cx=2092100, cy=1480000, pos_h=3580000, pos_v=225000)
+        _strip_front_matter_drawings(el_k)
         if t_k.startswith("Penulis"):
             seen_kp_penulis = True
         elif seen_kp_penulis and not t_k and idx_k < kp_end:
@@ -2616,7 +2599,7 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
     image_rel_cache = {}
     used_media_targets = set()
 
-    # Preserve front-matter media (e.g., signature image5.png)
+    # Retain only active front-matter media referenced after stripping signature drawings
     rel_id_to_target = {r.attrib["Id"]: r.attrib.get("Target", "") for r in rels_root}
     for idx in range(0, idx_bab1):
         for blip in body_children[idx].findall(f".//{A}blip"):
@@ -3288,10 +3271,19 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
             final_sp.remove(pgn_f)
     body.append(final_sp)
 
-    # Prune unused media & stale image rels
+    # Prune unused media, stale image rels, and orphaned external hyperlink rels
+    active_hl_rids = {
+        hl.attrib.get(f"{R}id")
+        for hl in doc_root.findall(f".//{W}hyperlink")
+        if hl.attrib.get(f"{R}id")
+    }
     for rel in list(rels_root):
-        if rel.attrib.get("Type", "").endswith("/image"):
+        rtype = rel.attrib.get("Type", "")
+        if rtype.endswith("/image"):
             if rel.attrib.get("Target") not in used_media_targets:
+                rels_root.remove(rel)
+        elif rtype.endswith("/hyperlink"):
+            if rel.attrib.get("Id") not in active_hl_rids:
                 rels_root.remove(rel)
     for k in list(entries.keys()):
         if k.startswith("word/media/") and k[5:] not in used_media_targets:

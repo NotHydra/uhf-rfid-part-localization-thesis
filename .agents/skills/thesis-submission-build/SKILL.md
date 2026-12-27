@@ -110,7 +110,7 @@ Never load dozens of rendered PDF page PNGs directly into the main conversation 
    - `Cover TA.pdf` Pages 1–2: ITK banners crisp, title italics (`PART`, `LOG-DISTANCE PATH LOSS`, `PRE-MACHINING`), `LAPORAN TUGAS AKHIR PROYEK`, balanced vertical spacing.
    - `Cover TA.pdf` Page 3 (`RIWAYAT PENULIS`): 3×4 portrait photo sharp, clean text wrap, zero bottom clipping, matches `RIWAYAT_PENULIS.md`.
    - `LEMBAR PENGESAHAN`, `ABSTRAK`, and `ABSTRACT`: each fits strictly on **1 page** with centered layout and single-line examiner rows.
-   - `KATA PENGANTAR`: continuous `1..N` numbering with uniform spacing and atomic signature block (date + signature image + `Penulis,` + author name never split across pages).
+   - `KATA PENGANTAR`: continuous `1..N` numbering with uniform spacing and atomic signature block (date + blank signing space + `Penulis,` + author name never split across pages).
    - `DAFTAR ISI`, `DAFTAR GAMBAR`, `DAFTAR TABEL`: clean dot leaders, right-aligned Roman/Arabic page numbers, zero blank/sparse trailing pages.
 2. **Chapters, Math & Lists**:
    - Proper vertical breathing room after every `Heading1`, zero orphan headings at page bottom, aligned `2700 dxa` sub-paragraphs under numbered lists (`1.7`).
