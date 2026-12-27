@@ -20,8 +20,8 @@
 
 ## Verification
 
-- Re-run `python3 <repo-root>/thesis/black-box-testing/scripts/run_black_box_tests.py` against the active local stack (`http://localhost:8000`, `http://localhost:8001`) with pre/post DB state guard.
-- Run `python3 <repo-root>/.agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py` and `git -C <repo-root> diff --check`.
+- Re-run `python3 thesis/black-box-testing/scripts/run_black_box_tests.py` against the active local stack (`http://localhost:8000`, `http://localhost:8001`) with pre/post DB state guard.
+- Run `python3 .agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py` and `git diff --check`.
 
 ## Child DOX Index
 

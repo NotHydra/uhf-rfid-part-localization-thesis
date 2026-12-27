@@ -1,10 +1,10 @@
 import { execSync } from 'node:child_process';
 import { mkdirSync, chmodSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { chromium } from '<external-workspace>/repository/traceability-application-server/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 
-const outDir = process.argv[2] || '<repo-root>/thesis/black-box-testing/screenshots';
-const resultsJsonPath = process.argv[3] || '<repo-root>/thesis/black-box-testing/results/ui_checks.json';
+const outDir = process.argv[2] || 'thesis/black-box-testing/screenshots';
+const resultsJsonPath = process.argv[3] || 'thesis/black-box-testing/results/ui_checks.json';
 const targetEpc = process.argv[4] || 'E280689400004035BB000001';
 const baseUrl = 'http://127.0.0.1:8000';
 const cropsDir = `${outDir}/crops`;
