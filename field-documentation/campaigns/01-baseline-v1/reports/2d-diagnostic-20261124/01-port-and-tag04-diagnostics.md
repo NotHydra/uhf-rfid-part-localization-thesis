@@ -6,7 +6,7 @@ Subbab ini mendokumentasikan fase prapengujian di Area *Pre-Machining* pada **24
 
 ## 1. Verifikasi Awal & Deteksi Gejala Anomali (`14:45–14:53 WITA`)
 
-1. **Konektivitas Perangkat**: `perangkat-ura4` (`jaringan-lokal-ura4`) dan `perangkat-tc21` (`jaringan-lokal-tc21`) terhubung daring melalui Tailscale dan ADB. Seluruh 8 kontainer Docker berjalan, namun `traceability-ingress` mencatat status `Up 10 minutes` pada pukul `14:51 WITA` sebagai indikasi awal *restart* berkala.
+1. **Konektivitas Perangkat**: Perangkat pembaca URA4 dan perangkat genggam terhubung daring melalui tautan jaringan lokal perangkat. Seluruh 8 kontainer Docker berjalan, namun `traceability-ingress` mencatat status `Up 10 minutes` pada pukul `14:51 WITA` sebagai indikasi awal *restart* berkala.
 2. **Pembacaan Awal di Tengah Bay**: Dua *tag* aktif di `rfid_raw_observations`: **`TAG #05`** (`E280689400004035E34544F1`, terikat pada *part* `PART-V1-02`) dan **`TAG #10`** (`E280689400004035E344D0F1`, *available*). Antara `14:51:28–14:51:58 WITA`, ketiga *port* sempat membaca `TAG #05` (`Port 1`: `11` bacaan `-75,65 dBm`; `Port 2`: `3` bacaan `-78,27 dBm`; `Port 3`: `226` bacaan `-74,81 dBm`), namun pada `14:53:15–14:53:48 WITA` pembacaan menyusut ke `Port 3` (`186` bacaan), `Port 2` (`3`), dan `Port 1` (`0`), sehingga `rfid_coordinates_current` tertahan `STALE` di `(1,658; 6,771)` sejak `14:45:23 WITA`.
 
 ---

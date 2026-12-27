@@ -30,7 +30,7 @@ Rancangan awal 15 titik melintasi seluruh area `13,00 m × 7,00 m` tidak dapat d
 
 ## 2. Audit Konektivitas Pasca-Mati Listrik & Eksekusi Kronologis (`17:21–17:45 WITA`)
 
-Pada pemeriksaan ulang pasca-pemadaman listrik (*matlis*) pukul `17:21–17:22 WITA`, **URA4 (`jaringan-lokal-ura4`)**, **Zebra TC21 (`jaringan-lokal-tc21`)**, dan **seluruh 8 kontainer Docker** terverifikasi sehat (`ingress`, `horizon`, `scheduler` bertahan `Up 2 hours` tanpa *crash* OOM; ingesti MQTT QoS 1 berjalan normal). Sebaliknya, komputer tepi eksternal `komputer-tepi-eksternal` (`jaringan-lokal-edge`) berada dalam keadaan *offline* karena menunggu tombol daya fisik pasca-matlis.
+Pada pemeriksaan ulang pasca-pemadaman listrik (*matlis*) pukul `17:21–17:22 WITA`, **URA4**, **Zebra TC21**, dan **seluruh 8 kontainer Docker** terverifikasi sehat (`ingress`, `horizon`, `scheduler` bertahan `Up 2 hours` tanpa *crash* OOM; ingesti MQTT QoS 1 berjalan normal). Sebaliknya, komputer tepi eksternal di luar area *pre-machining* berada dalam keadaan *offline* karena menunggu tombol daya fisik pasca-matlis.
 
 Pemindahan komponen baja pembawa **`TAG #05`** (`E280689400004035E34544F1`) dilakukan berurutan **`T01 → T04 → T07 → T08 → T09 → T02 → T05 → T03 → T06`**, sedangkan **`TAG #10`** (`E280689400004035E344D0F1`) tetap terpantau sebagai *background interference* terutama di `Port 3`:
 

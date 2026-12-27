@@ -53,7 +53,7 @@ dengan inversi estimasi jarak radial $\hat{d}_2 = 10^{(\text{RSSI}_{0,2} - \over
 
 ## 4. Implikasi Teknis untuk Tahap Selanjutnya (`calibrate_ldpl.py` & Antena 3)
 1. **Penyesuaian Batas Validasi `src/config.py` / `calibration.py`**: Antena 2 menghasilkan $\text{RSSI}_{0,2} = -77{,}71\text{ dBm}$ (`-77.7144 dBm`) dan eksponen $n_2 = 0{,}219$ (`0.2193`, $R^2 = 0{,}5562$). Seperti Antena 1 ($\text{RSSI}_{0,1} = -71{,}91\text{ dBm}$, $n_1 = 0{,}788$), kedua parameter berada di luar rentang teoretis awal `src/config.py` (`n in [1.5, 4.0]`, `RSSI_0 in [-60.0, -25.0]`) akibat kabel koaksial $5\text{ m}$, elevasi tag rendah ($z_{\text{tag}} \approx 0{,}30\text{ m}$), serta pantulan logam bengkel.
-2. **Ketahanan Pemulihan Power-Cycle**: Saat URA4 terputus daya pada persiapan `3,00 m`, jam sistem kembali ke `2026-03-17` dan Tailscale menolak sertifikat TLS hingga disinkronkan ulang dengan `adb shell cmd alarm set-time`, `SYNC_TIME`, dan `MQTT_CONNECT` tanpa kehilangan observasi outbox.
+2. **Ketahanan Pemulihan Power-Cycle**: Saat URA4 terputus daya pada persiapan `3,00 m`, jam sistem kembali ke `2026-03-17` dan koneksi jaringan aman perangkat menolak sertifikat TLS hingga waktu sistem disinkronkan ulang (`SYNC_TIME` dan `MQTT_CONNECT`) tanpa kehilangan observasi outbox.
 3. **Lanjut ke Antena 3**: Lanjutkan kalibrasi Antena 3 (`(3,60 m, 6,80 m)`, azimut $225^\circ$) dengan posisi dan orientasi tag yang identik pada 6 jarak (`1.00, 1.50, 2.00, 2.50, 3.00, 4.00 m`).
 
 ## 5. Dokumentasi Foto Lapangan (`../../photos/`)

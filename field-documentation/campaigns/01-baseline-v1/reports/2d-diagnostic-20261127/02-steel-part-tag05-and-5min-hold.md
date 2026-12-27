@@ -6,7 +6,7 @@ Subbab ini mendokumentasikan pengambilan data *baseline safety-net* menggunakan 
 
 ## 1. Pemulihan *Pipeline* & Pemetaan Konteks (`14:49–14:53 WITA`)
 
-- **Kondisi Perangkat URA4 (`5c571638`)**: Sebelum pengujian dimulai, reader dipastikan daring via Tailscale (`jaringan-lokal-ura4`) dalam kondisi sehat (`scanning = true`, `temp = 38,6°C`, `rf_power_dbm = 30,0`, `gen2_session = S1`, `gen2_q_value = 4`, `scan_interval_ms = 100`).
+- **Kondisi Perangkat URA4 (`5c571638`)**: Sebelum pengujian dimulai, reader dipastikan daring melalui tautan jaringan lokal perangkat dalam kondisi sehat (`scanning = true`, `temp = 38,6°C`, `rf_power_dbm = 30,0`, `gen2_session = S1`, `gen2_q_value = 4`, `scan_interval_ms = 100`).
 - **Pembukaan Blokir Ingestion Profile A**: Terdeteksi 1 baris `rfid_antenna_machine_mappings` residual Gedung *Machining* (`ST-WIP-MACH-02`, `is_active = true`) yang mengarahkan ingesti ke Profile C sejak `26 Nov 09:08 WITA`. Penonaktifan (`is_active = false` pukul `14:53:42 WITA`) langsung mengembalikan pencatatan kontinu `rfid_coordinates_history` (`LDPL_LLS`).
 - **Pembaruan UI Pengawasan**: Sebelum sesi sore dimulai, kode di `traceability-application-server` diperbarui untuk memprioritaskan `tag_alias` pada `/admin/edge-devices` dan format `{part} - {tag}` pada `/location/pre-machining` (tervalidasi melalui *headless Chrome* sebelum turun lapangan).
 
