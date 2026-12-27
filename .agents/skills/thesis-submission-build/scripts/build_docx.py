@@ -1978,7 +1978,7 @@ def extract_semantic_templates(body_children, bab1_idx, daftar_isi_idx, daftar_g
         del pgn.attrib[f"{W}fmt"]
     tpl["final_sectPr"] = sect_el
 
-    required = ("h1", "h1_spacer", "h2", "h3", "body_p", "list_num", "eq", "img_p", "cap", "tbl", "pagebreak", "bib")
+    required = ("h1", "h1_spacer", "h2", "h3", "body_p", "list_num", "eq", "img_p", "cap", "tbl", "bib")
     missing = [k for k in required if k not in tpl]
     if missing:
         raise RuntimeError(f"Missing required OOXML prototypes in seed DOCX: {missing}")
@@ -2201,10 +2201,36 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
         elif f"{W}start" in pgn.attrib:
             del pgn.attrib[f"{W}start"]
 
+    def _set_signature_geometry(el, cx, cy, pos_h=None, pos_v=None):
+        anc = el.find(f".//{WP}anchor")
+        if anc is None:
+            return False
+        anc.set("behindDoc", "0")
+        anc.set("allowOverlap", "1")
+        if pos_h is not None:
+            ph = anc.find(f"{WP}positionH/{WP}posOffset")
+            if ph is not None:
+                ph.text = str(pos_h)
+        if pos_v is not None:
+            pv = anc.find(f"{WP}positionV/{WP}posOffset")
+            if pv is not None:
+                pv.text = str(pos_v)
+        ext = anc.find(f"{WP}extent")
+        if ext is not None:
+            ext.set("cx", str(cx))
+            ext.set("cy", str(cy))
+        for a_ext in el.findall(f".//{A}xfrm/{A}ext"):
+            a_ext.set("cx", str(cx))
+            a_ext.set("cy", str(cy))
+        return True
+
     # 2. Update Front Matter content dynamically from thesis/manuscript/*.md
     oris_date = _extract_date_from_md(ms_dir / "PERNYATAAN_ORISINALITAS.md")
     for idx in range(idx_oris, idx_publ):
-        _replace_balikpapan_date(body_children[idx], oris_date)
+        el_or = body_children[idx]
+        _replace_balikpapan_date(el_or, oris_date)
+        # Enlarge and position floating signature so the bottom stem lightly touches the author name
+        _set_signature_geometry(el_or, cx=2473900, cy=1750000, pos_h=3516000, pos_v=233000)
 
     publ_date = _extract_date_from_md(ms_dir / "PERNYATAAN_PUBLIKASI.md")
     seen_publ_date = False
@@ -2212,29 +2238,18 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
         el_pub = body_children[idx]
         _replace_balikpapan_date(el_pub, publ_date)
         t_pub = el_text(el_pub)
-        # Center the floating signature cleanly between the date line and author name
-        anc = el_pub.find(f".//{WP}anchor")
-        if anc is not None:
-            pos_v = anc.find(f"{WP}positionV/{WP}posOffset")
-            if pos_v is not None:
-                pos_v.text = "350000"
-            ext = anc.find(f"{WP}extent")
-            if ext is not None:
-                ext.set("cx", "1186700")
-                ext.set("cy", "840000")
-            for a_ext in el_pub.findall(f".//{A}xfrm/{A}ext"):
-                a_ext.set("cx", "1186700")
-                a_ext.set("cy", "840000")
+        # Enlarge and position floating signature so the bottom stem lightly touches the author name
+        _set_signature_geometry(el_pub, cx=2233500, cy=1580000, pos_h=3643000, pos_v=253000)
         if t_pub.startswith("Balikpapan,"):
             seen_publ_date = True
         elif seen_publ_date and not t_pub:
             sp_gap = el_pub.find(f"{W}pPr/{W}spacing")
             if sp_gap is not None:
-                sp_gap.set(f"{W}line", "340")
+                sp_gap.set(f"{W}line", "380")
         elif seen_publ_date and "Rizky Irswanda" in t_pub:
             sp_nm = el_pub.find(f"{W}pPr/{W}spacing")
             if sp_nm is not None:
-                sp_nm.set(f"{W}before", "100")
+                sp_nm.set(f"{W}before", "140")
 
     # LEMBAR PENGESAHAN normalization & examiner table sync
     peng_end = find_next_sect_idx(body_children, idx_peng)
@@ -2394,9 +2409,19 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
         set_para_text(ep, item_txt)
         kp_new_list_els.append(ep)
 
+    seen_kp_penulis = False
     for idx_k in range(kp_outro_idx, kp_end + 1):
         el_k = body_children[idx_k]
         _replace_balikpapan_date(el_k, kp_date)
+        t_k = el_text(el_k)
+        # Enlarge and position floating signature so the bottom stem lightly touches the author name
+        _set_signature_geometry(el_k, cx=2092100, cy=1480000, pos_h=3580000, pos_v=225000)
+        if t_k.startswith("Penulis"):
+            seen_kp_penulis = True
+        elif seen_kp_penulis and not t_k and idx_k < kp_end:
+            sp_k_gap = el_k.find(f"{W}pPr/{W}spacing")
+            if sp_k_gap is not None:
+                sp_k_gap.set(f"{W}line", "410")
         pPr_k = el_k.find(f"{W}pPr")
         if pPr_k is None:
             pPr_k = ET.Element(f"{W}pPr")
@@ -2408,7 +2433,7 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
             ET.SubElement(pPr_k, f"{W}keepLines")
     sp_kp_name = body_children[kp_end].find(f"{W}pPr/{W}spacing")
     if sp_kp_name is not None:
-        sp_kp_name.set(f"{W}before", "140")
+        sp_kp_name.set(f"{W}before", "300")
 
     # ABSTRAK & ABSTRACT
     abs_id_end = find_next_sect_idx(body_children, idx_abs_id)
