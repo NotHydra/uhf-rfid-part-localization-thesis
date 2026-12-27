@@ -7,7 +7,7 @@ trigger: always_on
 
 ## 1. Sole Authorized Empirical Source for TA
 
-Whenever any agent accesses `<home>/Downloads/uhf-rfid-part-localization-thesis/field-documentation/` for undergraduate thesis (Tugas Akhir / TA) purposes—including drafting or updating `thesis/manuscript/` (Front Matter, Bab I–V, Lampiran, Riwayat Penulis), `thesis/presentations/`, `thesis/submissions/`, or conducting TA data/result verification—the agent **must strictly use data, information, statistical metrics, model parameters, calculations, CSV tables, charts, system UI screenshots, and narrative reports exclusively from `field-documentation/thesis/`**.
+Whenever any agent accesses `<repo-root>/field-documentation/` for undergraduate thesis (Tugas Akhir / TA) purposes—including drafting or updating `thesis/manuscript/` (Front Matter, Bab I–V, Lampiran, Riwayat Penulis), `thesis/presentations/`, `thesis/submissions/`, or conducting TA data/result verification—the agent **must strictly use data, information, statistical metrics, model parameters, calculations, CSV tables, charts, system UI screenshots, and narrative reports exclusively from `field-documentation/thesis/`**.
 
 Notice the functional/evidence split:
 - Functional black-box test verification (`FR-01`–`FR-07`, addressing Rumusan Masalah 1) lives exclusively under `thesis/black-box-testing/`.

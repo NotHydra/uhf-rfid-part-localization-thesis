@@ -43,7 +43,7 @@ python3 -c "import PIL; print('Pillow OK:', PIL.__version__)"
 
 ## 2. Script Suite (`scripts/`)
 
-All scripts reside under `.agents/skills/thesis-submission-build/scripts/` and run cleanly from `<home>/Downloads/uhf-rfid-part-localization-thesis`:
+All scripts reside under `.agents/skills/thesis-submission-build/scripts/` and run cleanly from `<repo-root>`:
 
 | Script | Responsibility |
 | :--- | :--- |

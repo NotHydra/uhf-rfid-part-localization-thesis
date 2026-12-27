@@ -20,8 +20,8 @@
 
 ## Verification
 
-- Re-run `python3 <home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/scripts/run_black_box_tests.py` against the active local stack (`http://localhost:8000`, `http://localhost:8001`) with pre/post DB state guard.
-- Run `python3 <home>/Downloads/uhf-rfid-part-localization-thesis/.agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py` and `git -C <home>/Downloads/uhf-rfid-part-localization-thesis diff --check`.
+- Re-run `python3 <repo-root>/thesis/black-box-testing/scripts/run_black_box_tests.py` against the active local stack (`http://localhost:8000`, `http://localhost:8001`) with pre/post DB state guard.
+- Run `python3 <repo-root>/.agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py` and `git -C <repo-root> diff --check`.
 
 ## Child DOX Index
 

@@ -329,8 +329,8 @@
         "drawer_has_calibration": true,
         "drawer_has_history": true,
         "screenshots": [
-          "<home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/screenshots/bb15a_monitoring_peta_terkini_filter.png",
-          "<home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/screenshots/bb15b_monitoring_drawer_riwayat.png"
+          "<repo-root>/thesis/black-box-testing/screenshots/bb15a_monitoring_peta_terkini_filter.png",
+          "<repo-root>/thesis/black-box-testing/screenshots/bb15b_monitoring_drawer_riwayat.png"
         ]
       }
     },
@@ -349,7 +349,7 @@
         "has_calibration_version": true,
         "has_ldpl_lls": true,
         "has_interval_2500": true,
-        "screenshot": "<home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/screenshots/bb16_konfigurasi_model_v2.png"
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb16_konfigurasi_model_v2.png"
       }
     },
     {
@@ -369,8 +369,8 @@
           "Target model inferensi 'UNKNOWN-VERSION-X' gagal verifikasi kesehatan di server inferensi Python: Kalibrasi/model aktif pada server adalah 'CALIB-PREMACHINING-V2-BEST-RAW-20261207', bukan 'UNKNOWN-VERSION-X'."
         ],
         "stayed_on_create_form": true,
-        "screenshot": "<home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/screenshots/bb17_validasi_kalibrasi_asing.png",
-        "crop_screenshot": "<home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/screenshots/crops/bb17_crop.png",
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb17_validasi_kalibrasi_asing.png",
+        "crop_screenshot": "<repo-root>/thesis/black-box-testing/screenshots/crops/bb17_crop.png",
         "config_version_count_unchanged": true
       }
     },
@@ -391,8 +391,8 @@
           "Ketiga antena survei tidak boleh segaris (kollinear) untuk menjamin solvabilitas non-singularitas LLS (OI-LOC-002)."
         ],
         "stayed_on_create_form": true,
-        "screenshot": "<home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/screenshots/bb18_validasi_kolinear.png",
-        "crop_screenshot": "<home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/screenshots/crops/bb18_crop.png",
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb18_validasi_kolinear.png",
+        "crop_screenshot": "<repo-root>/thesis/black-box-testing/screenshots/crops/bb18_crop.png",
         "config_version_count_unchanged": true
       }
     },
@@ -413,8 +413,8 @@
           "Koordinat survei antena port 1 (15 m, 3.3 m) berada di luar batas operasional [0, 13] x [0, 7]."
         ],
         "stayed_on_create_form": true,
-        "screenshot": "<home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/screenshots/bb19_validasi_antena_oob.png",
-        "crop_screenshot": "<home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/screenshots/crops/bb19_crop.png",
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb19_validasi_antena_oob.png",
+        "crop_screenshot": "<repo-root>/thesis/black-box-testing/screenshots/crops/bb19_crop.png",
         "config_version_count_unchanged": true
       }
     },
@@ -435,7 +435,7 @@
           "Posisi koordinat (X, Y) untuk ketiga antena harus saling berbeda."
         ],
         "stayed_on_create_form": true,
-        "screenshot": "<home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/screenshots/bb20_validasi_posisi_duplikat.png",
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb20_validasi_posisi_duplikat.png",
         "crop_screenshot": null,
         "config_version_count_unchanged": true
       }
@@ -458,7 +458,7 @@
           "Nomor port antena tidak boleh duplikat."
         ],
         "stayed_on_create_form": true,
-        "screenshot": "<home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/screenshots/bb21_validasi_port_duplikat.png",
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb21_validasi_port_duplikat.png",
         "crop_screenshot": null,
         "config_version_count_unchanged": true
       }
@@ -480,8 +480,8 @@
           "Interval pembaruan minimal adalah 500 ms."
         ],
         "stayed_on_create_form": true,
-        "screenshot": "<home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/screenshots/bb22_validasi_interval_batas.png",
-        "crop_screenshot": "<home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/screenshots/crops/bb22_crop.png",
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb22_validasi_interval_batas.png",
+        "crop_screenshot": "<repo-root>/thesis/black-box-testing/screenshots/crops/bb22_crop.png",
         "config_version_count_unchanged": true
       }
     },
@@ -502,7 +502,7 @@
           "Lebar area kerja X minimal adalah 1,0 m."
         ],
         "stayed_on_create_form": true,
-        "screenshot": "<home>/Downloads/uhf-rfid-part-localization-thesis/thesis/black-box-testing/screenshots/bb23_validasi_bounding_box.png",
+        "screenshot": "<repo-root>/thesis/black-box-testing/screenshots/bb23_validasi_bounding_box.png",
         "crop_screenshot": null,
         "config_version_count_unchanged": true
       }

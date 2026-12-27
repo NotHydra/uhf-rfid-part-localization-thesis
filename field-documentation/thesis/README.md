@@ -56,7 +56,7 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 
 ```bash
 <external-workspace>/repository/traceability-inference-server/.venv/bin/python -B \
-  <home>/Downloads/uhf-rfid-part-localization-thesis/field-documentation/thesis/scripts/generate_thesis_package.py \
+  <repo-root>/field-documentation/thesis/scripts/generate_thesis_package.py \
   --verify-stats --audit-reports
 ```
 

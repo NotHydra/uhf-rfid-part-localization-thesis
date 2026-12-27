@@ -30,7 +30,7 @@
 
 ## Verification
 
-- Covered by `python3 <home>/Downloads/uhf-rfid-part-localization-thesis/field-documentation/scripts/verify_field_docs.py`.
+- Covered by `python3 <repo-root>/field-documentation/scripts/verify_field_docs.py`.
 
 ## Child DOX Index
 
