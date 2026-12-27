@@ -26,3 +26,7 @@ __pycache__/
 
 # Local IDE workspace files
 *.code-workspace
+
+# Local private signature assets and signed submission snapshots (never commit to public Git)
+thesis/submissions/private/
+thesis/submissions/final-report/*-signed/

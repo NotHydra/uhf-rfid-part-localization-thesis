@@ -66,6 +66,7 @@ def main():
     ap.add_argument("--seed-docx", default=None, help="Optional explicit seed DOCX (defaults to latest tracked)")
     ap.add_argument("--seed-cover", default=str(ROOT_COVER_PATH), help="Seed Cover TA.pdf for ITK banners + photo")
     ap.add_argument("--photo", default=None, help="Optional replacement author photo for Riwayat Penulis")
+    ap.add_argument("--signature", default=None, help="Optional transparent PNG signature image for front-matter signing blocks (omit for unsigned public builds)")
     ap.add_argument("--year", default="2026", help="Cover year (default: 2026)")
     ap.add_argument("--skip-preflight", action="store_true", help="Skip verify_manuscript.py pre-flight")
     ap.add_argument("--sync-manuscript", action="store_true", help="Sync measured page numbers into DAFTAR_ISI/GAMBAR/TABEL.md")
@@ -73,6 +74,13 @@ def main():
     ap.add_argument("--render-qa-dir", default=None, help="Optional directory to render 150 DPI PNGs of merged PDF for visual QA")
     ap.add_argument("--max-passes", type=int, default=3, help="Max convergence passes for page_map parity (default: 3)")
     args = ap.parse_args()
+
+    if args.signature:
+        sig_path = Path(args.signature).resolve()
+        if not sig_path.is_file():
+            raise FileNotFoundError(f"Signature image not found: {sig_path}")
+    else:
+        sig_path = None
 
     out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -96,6 +104,8 @@ def main():
             cmd_docx = [sys.executable, str(SCRIPT_DIR / "build_docx.py"), "--output", str(work_docx)]
             if args.seed_docx:
                 cmd_docx += ["--source", args.seed_docx]
+            if sig_path:
+                cmd_docx += ["--signature", str(sig_path)]
             if prev_map:
                 cmd_docx += ["--page-map", str(prev_map)]
             run_step(f"Pass {p_idx}: build_docx.py", cmd_docx)

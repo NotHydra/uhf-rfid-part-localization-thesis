@@ -76,6 +76,11 @@ python3 .agents/skills/thesis-submission-build/scripts/build_submission.py \
      --sync-manuscript \
      --update-root-cover \
      --render-qa-dir "/tmp/ta-qa-$STAMP"
+   # Optional: Local gitignored signed submission snapshot (never committed to public Git)
+   python3 .agents/skills/thesis-submission-build/scripts/build_submission.py \
+     --out-dir "thesis/submissions/final-report/${STAMP}-signed" \
+     --signature thesis/submissions/private/signature.png \
+     --render-qa-dir "/tmp/ta-qa-${STAMP}-signed"
    ```
 3. Run the 4-way parallel visual QA sweep (Section 4) and resolve any reported layout defects before updating the synchronization line in `thesis/AGENTS.md`.
 4. Re-verify repository integrity:

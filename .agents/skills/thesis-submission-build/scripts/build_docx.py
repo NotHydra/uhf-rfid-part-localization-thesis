@@ -1889,7 +1889,10 @@ def make_toc_entry(tpl_p, text, page_str, bookmark_name, indent_left, bold=False
 
 def discover_latest_seed_docx(repo_root=REPO_ROOT):
     pattern = str(repo_root / "thesis" / "submissions" / "final-report" / "*" / "11231089_Tugas Akhir_Skema Proyek.docx")
-    matches = sorted(glob.glob(pattern))
+    matches = sorted(
+        m for m in glob.glob(pattern)
+        if not Path(m).parent.name.endswith("-signed")
+    )
     if not matches:
         raise FileNotFoundError(f"No seed DOCX found matching {pattern}")
     return Path(matches[-1])
@@ -2116,7 +2119,7 @@ def validate_docx(docx_path):
 # Main Document Builder
 # ---------------------------------------------------------------------------
 
-def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None, validate=True):
+def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None, validate=True, signature_path=None):
     source_docx = Path(source_docx)
     out_docx = Path(out_docx)
     ms_dir = Path(ms_dir)
@@ -2248,15 +2251,85 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                     removed = True
         return removed
 
+    def _append_signature_anchor(p_el, rid, d_id, name, cx, cy, pos_h, pos_v):
+        run = ET.SubElement(p_el, f"{W}r")
+        drw = ET.SubElement(run, f"{W}drawing")
+        anc = ET.SubElement(drw, f"{WP}anchor", {
+            "allowOverlap": "1",
+            "behindDoc": "0",
+            "distB": "114300",
+            "distT": "114300",
+            "distL": "114300",
+            "distR": "114300",
+            "hidden": "0",
+            "layoutInCell": "1",
+            "locked": "0",
+            "relativeHeight": "0",
+            "simplePos": "0",
+        })
+        ET.SubElement(anc, f"{WP}simplePos", {"x": "0", "y": "0"})
+        ph = ET.SubElement(anc, f"{WP}positionH", {"relativeFrom": "column"})
+        ET.SubElement(ph, f"{WP}posOffset").text = str(pos_h)
+        pv = ET.SubElement(anc, f"{WP}positionV", {"relativeFrom": "paragraph"})
+        ET.SubElement(pv, f"{WP}posOffset").text = str(pos_v)
+        ET.SubElement(anc, f"{WP}extent", {"cx": str(cx), "cy": str(cy)})
+        ET.SubElement(anc, f"{WP}effectExtent", {"b": "0", "l": "0", "r": "0", "t": "0"})
+        ET.SubElement(anc, f"{WP}wrapNone")
+        ET.SubElement(anc, f"{WP}docPr", {"id": str(d_id), "name": name})
+        gr = ET.SubElement(anc, f"{A}graphic")
+        gd = ET.SubElement(gr, f"{A}graphicData", {"uri": PIC_NS})
+        pic = ET.SubElement(gd, f"{PIC}pic")
+        nv = ET.SubElement(pic, f"{PIC}nvPicPr")
+        ET.SubElement(nv, f"{PIC}cNvPr", {"id": "0", "name": name})
+        ET.SubElement(nv, f"{PIC}cNvPicPr", {"preferRelativeResize": "0"})
+        bf = ET.SubElement(pic, f"{PIC}blipFill")
+        ET.SubElement(bf, f"{A}blip", {f"{R}embed": rid})
+        ET.SubElement(bf, f"{A}srcRect", {"b": "0", "l": "0", "r": "0", "t": "0"})
+        st = ET.SubElement(bf, f"{A}stretch")
+        ET.SubElement(st, f"{A}fillRect")
+        sp = ET.SubElement(pic, f"{PIC}spPr")
+        xf = ET.SubElement(sp, f"{A}xfrm")
+        ET.SubElement(xf, f"{A}off", {"x": "0", "y": "0"})
+        ET.SubElement(xf, f"{A}ext", {"cx": str(cx), "cy": str(cy)})
+        ET.SubElement(sp, f"{A}prstGeom", {"prst": "rect"})
+        ET.SubElement(sp, f"{A}ln")
+
+    sig_rid = None
+    sig_aspect = None
+    if signature_path:
+        sig_file = Path(signature_path).resolve()
+        if not sig_file.is_file():
+            raise FileNotFoundError(f"Signature image not found: {sig_file}")
+        with Image.open(sig_file) as im:
+            sig_w, sig_h = im.size
+        sig_aspect = sig_w / sig_h
+        sig_ext = sig_file.suffix.lower() if sig_file.suffix else ".png"
+        sig_media = f"media/signature{sig_ext}"
+        entries[f"word/{sig_media}"] = sig_file.read_bytes()
+        existing_sig_rid = next(
+            (r.attrib["Id"] for r in rels_root if r.attrib.get("Target") == sig_media),
+            None,
+        )
+        sig_rid = existing_sig_rid or add_rel(
+            "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image",
+            sig_media,
+        )
+
     # 2. Update Front Matter content dynamically from thesis/manuscript/*.md
     oris_date = _extract_date_from_md(ms_dir / "PERNYATAAN_ORISINALITAS.md")
     for idx in range(idx_oris, idx_publ):
         el_or = body_children[idx]
         _replace_balikpapan_date(el_or, oris_date)
         _strip_front_matter_drawings(el_or)
+        if sig_rid and el_text(el_or).startswith("Balikpapan,"):
+            _append_signature_anchor(
+                el_or, sig_rid, 18, "signature_orisinalitas.png",
+                round(1750000 * sig_aspect), 1750000, pos_h=3516000, pos_v=233000,
+            )
 
     publ_date = _extract_date_from_md(ms_dir / "PERNYATAAN_PUBLIKASI.md")
     seen_publ_date = False
+    publ_date_idx = None
     for idx in range(idx_publ, idx_peng):
         el_pub = body_children[idx]
         _replace_balikpapan_date(el_pub, publ_date)
@@ -2264,6 +2337,7 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
         _strip_front_matter_drawings(el_pub)
         if t_pub.startswith("Balikpapan,"):
             seen_publ_date = True
+            publ_date_idx = idx
         elif seen_publ_date and not t_pub:
             sp_gap = el_pub.find(f"{W}pPr/{W}spacing")
             if sp_gap is not None:
@@ -2272,6 +2346,16 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
             sp_nm = el_pub.find(f"{W}pPr/{W}spacing")
             if sp_nm is not None:
                 sp_nm.set(f"{W}before", "140")
+    if sig_rid and publ_date_idx is not None:
+        publ_anchor_el = (
+            body_children[publ_date_idx - 1]
+            if publ_date_idx > idx_publ and not el_text(body_children[publ_date_idx - 1])
+            else body_children[publ_date_idx]
+        )
+        _append_signature_anchor(
+            publ_anchor_el, sig_rid, 11, "signature_publikasi.png",
+            round(1580000 * sig_aspect), 1580000, pos_h=3643000, pos_v=253000,
+        )
 
     # LEMBAR PENGESAHAN normalization & examiner table sync
     peng_end = find_next_sect_idx(body_children, idx_peng)
@@ -2437,6 +2521,11 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
         _replace_balikpapan_date(el_k, kp_date)
         t_k = el_text(el_k)
         _strip_front_matter_drawings(el_k)
+        if sig_rid and t_k.startswith("Balikpapan,"):
+            _append_signature_anchor(
+                el_k, sig_rid, 14, "signature_kata_pengantar.png",
+                round(1480000 * sig_aspect), 1480000, pos_h=3580000, pos_v=225000,
+            )
         if t_k.startswith("Penulis"):
             seen_kp_penulis = True
         elif seen_kp_penulis and not t_k and idx_k < kp_end:
@@ -3322,11 +3411,19 @@ def main():
     ap.add_argument("--output", required=True, help="Output DOCX path")
     ap.add_argument("--manuscript-dir", default=str(DEFAULT_MS_DIR), help="Path to thesis/manuscript directory")
     ap.add_argument("--page-map", default=None, help="Optional JSON page map from extract_page_map.py")
+    ap.add_argument("--signature", default=None, help="Optional transparent PNG signature image for front-matter signing blocks (omit for unsigned public builds)")
     ap.add_argument("--no-validate", action="store_true", help="Skip post-write XML/asset validation")
     args = ap.parse_args()
 
     src = Path(args.source) if args.source else discover_latest_seed_docx()
-    build_docx(src, args.output, ms_dir=args.manuscript_dir, page_map_path=args.page_map, validate=not args.no_validate)
+    build_docx(
+        src,
+        args.output,
+        ms_dir=args.manuscript_dir,
+        page_map_path=args.page_map,
+        validate=not args.no_validate,
+        signature_path=args.signature,
+    )
 
 
 if __name__ == "__main__":
