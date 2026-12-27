@@ -2554,6 +2554,22 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
     abs_id_kw_idx = next(i for i in range(idx_abs_id + 1, abs_id_end + 1) if body_children[i].tag == f"{W}p" and el_text(body_children[i]).startswith("Kata kunci"))
     set_para_text(body_children[abs_id_body_idx], abs_id_body)
     set_para_text(body_children[abs_id_kw_idx], abs_id_kw)
+    for abs_el, set_first in (
+        (body_children[abs_id_body_idx], True),
+        (body_children[abs_id_kw_idx], False),
+    ):
+        pPr_ab = abs_el.find(f"{W}pPr")
+        if pPr_ab is None:
+            pPr_ab = ET.Element(f"{W}pPr")
+            abs_el.insert(0, pPr_ab)
+        ind_ab = pPr_ab.find(f"{W}ind")
+        if ind_ab is None:
+            ind_ab = ET.SubElement(pPr_ab, f"{W}ind")
+        if f"{W}hanging" in ind_ab.attrib:
+            del ind_ab.attrib[f"{W}hanging"]
+        ind_ab.set(f"{W}right", "730")
+        if set_first:
+            ind_ab.set(f"{W}firstLine", "630")
 
     abs_en_end = find_next_sect_idx(body_children, idx_abs_en)
     abs_en_lines = (ms_dir / "ABSTRACT.md").read_text(encoding="utf-8").splitlines()
@@ -2563,6 +2579,16 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
     abs_en_kw_idx = next(i for i in range(idx_abs_en + 1, abs_en_end + 1) if body_children[i].tag == f"{W}p" and el_text(body_children[i]).startswith("Keywords"))
     set_para_text(body_children[abs_en_body_idx], abs_en_body)
     set_para_text(body_children[abs_en_kw_idx], abs_en_kw)
+    pPr_aen = body_children[abs_en_body_idx].find(f"{W}pPr")
+    if pPr_aen is None:
+        pPr_aen = ET.Element(f"{W}pPr")
+        body_children[abs_en_body_idx].insert(0, pPr_aen)
+    ind_aen = pPr_aen.find(f"{W}ind")
+    if ind_aen is None:
+        ind_aen = ET.SubElement(pPr_aen, f"{W}ind")
+    if f"{W}hanging" in ind_aen.attrib:
+        del ind_aen.attrib[f"{W}hanging"]
+    ind_aen.set(f"{W}firstLine", "630")
     for idx_a in range(kp_end + 1, idx_toc):
         for t_el in body_children[idx_a].findall(f".//{W}t"):
             if t_el.text and "Ph.D" in t_el.text:
