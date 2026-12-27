@@ -23,7 +23,7 @@
 
 ## Akses Cepat Dokumen & Artefak Utama
 
-- **Laporan Akhir PDF Final (`133` halaman, siap baca/unduh)**: [`thesis/submissions/final-report/2026-12-27-19-50-08/`](thesis/submissions/final-report/2026-12-27-19-50-08/) (`Draft Laporan TA_Rizky Irswanda Ramadhana_11231089.pdf`)
+- **Laporan Akhir PDF Final (`133` halaman, siap baca/unduh)**: [`thesis/submissions/final-report/2026-12-28-02-25-00/`](thesis/submissions/final-report/2026-12-28-02-25-00/) (`Draft Laporan TA_Rizky Irswanda Ramadhana_11231089.pdf`)
 - **Naskah Modular Markdown (Bab I–V, Daftar Pustaka, & Lampiran)**: [`thesis/manuscript/DAFTAR_ISI.md`](thesis/manuscript/DAFTAR_ISI.md)
 - **Paket Data, Analisis, & Grafik Empiris Lapangan (Sumber Tunggal Bab IV)**: [`field-documentation/thesis/README.md`](field-documentation/thesis/README.md)
 - **Verifikasi Pengujian Fungsional *Black-Box* (`BB-01`–`BB-23`, `100% PASS`)**: [`thesis/black-box-testing/README.md`](thesis/black-box-testing/README.md)
