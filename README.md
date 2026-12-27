@@ -69,14 +69,11 @@ Sistem mengintegrasikan **1 unit *fixed reader* Chainway URA4** (Android 13, dit
   - [`5.1_Kesimpulan.md`](thesis/manuscript/5.1_Kesimpulan.md) | [`5.2_Rekomendasi.md`](thesis/manuscript/5.2_Rekomendasi.md)
 - **Daftar Pustaka, Lampiran, Pengujian Fungsional, Aset, Presentasi, & Pengumpulan**:
   - [`DAFTAR_PUSTAKA.md`](thesis/manuscript/DAFTAR_PUSTAKA.md) | [`LAMPIRAN.md`](thesis/manuscript/LAMPIRAN.md) | [`RIWAYAT_PENULIS.md`](thesis/manuscript/RIWAYAT_PENULIS.md) | [`thesis/black-box-testing/README.md`](thesis/black-box-testing/README.md) (`BB-01`–`BB-23`, `100% PASS`)
-  - `thesis/assets/` (`images/`, `diagrams/`) | `thesis/presentations/` | `thesis/submissions/` | `thesis/media/` | [`thesis/sidang-akhir/AGENTS.md`](thesis/sidang-akhir/AGENTS.md)
+  - `thesis/assets/` (`images/`, `diagrams/`) | `thesis/presentations/` | `thesis/submissions/` | [`thesis/sidang-akhir/AGENTS.md`](thesis/sidang-akhir/AGENTS.md)
 
-### 2. Pedoman Akademik, Pustaka & Panduan Teknis
+### 2. Pedoman Akademik & Pustaka Ilmiah
 - [`guide/AGENTS.md`](guide/AGENTS.md) — Pedoman resmi penulisan Tugas Akhir ITK 2025 ([`Template_Laporan_TA_2025_PROYEK_FIX.md`](guide/Template_Laporan_TA_2025_PROYEK_FIX.md))
 - [`reference/AGENTS.md`](reference/AGENTS.md) & [`reference/citation/AGENTS.md`](reference/citation/AGENTS.md) — Direktori literatur ilmiah *Gold Open Access* dan lembar data perangkat keras
-- **Panduan Perhitungan Teknis (`reference/guides/`)**:
-  - [`reference/guides/KALIBRASI_PATH_LOSS_EXPONENT_LDPL.md`](reference/guides/KALIBRASI_PATH_LOSS_EXPONENT_LDPL.md) — Panduan kalibrasi empiris OLS parameter $\text{RSSI}_{0,i}$ dan eksponen *path loss* $n_i$
-  - [`reference/guides/PRAKTIK_TRILATERASI_DAN_LLS.md`](reference/guides/PRAKTIK_TRILATERASI_DAN_LLS.md) — Panduan perhitungan *Truncated Mean Filtering*, inversi jarak LDPL, dan trilaterasi matriks LLS
 
 ### 3. Dokumentasi Pengujian Empiris Lapangan ([`field-documentation/`](field-documentation/AGENTS.md))
 - [`field-documentation/thesis/README.md`](field-documentation/thesis/README.md) — **Sumber tunggal resmi data empiris TA (Bab IV & Lampiran)**: `5` CSV teraudit, `6` laporan modular (`00..05`), `38` grafik PNG (`20` utama + `18` modular), `12` *screenshot* UI sistem terverifikasi, dan skrip reproduksi `generate_thesis_package.py`

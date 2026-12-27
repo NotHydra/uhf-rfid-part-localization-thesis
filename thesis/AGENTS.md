@@ -2,7 +2,7 @@
 
 ## Purpose
 
-- Govern the drafting, synchronization, compilation, and verification of the undergraduate thesis (Tugas Akhir) manuscript—covering both the Seminar Proposal (Bab I–III) and the Final TA Report (Bab I–V, Lampiran, Riwayat Penulis)—along with its visual assets, presentations, submission snapshots, and explainer media under `thesis/`.
+- Govern the drafting, synchronization, compilation, and verification of the undergraduate thesis (Tugas Akhir) manuscript—covering both the Seminar Proposal (Bab I–III) and the Final TA Report (Bab I–V, Lampiran, Riwayat Penulis)—along with its visual assets, presentations, and submission snapshots under `thesis/`.
 
 ## Ownership
 
@@ -16,9 +16,8 @@
   - Bibliography, Appendix & Author Bio: [`DAFTAR_PUSTAKA.md`](manuscript/DAFTAR_PUSTAKA.md), [`LAMPIRAN.md`](manuscript/LAMPIRAN.md), [`RIWAYAT_PENULIS.md`](manuscript/RIWAYAT_PENULIS.md)
 - Own supporting subdirectories under `thesis/`:
   - `thesis/assets/` — active manuscript figures (`assets/images/`), lossless legacy/draft archive (`assets/images/archive/`), and editable `.drawio` diagram sources (`assets/diagrams/`).
-  - `thesis/presentations/` — defense & seminar slide decks (`presentations/seminar-proposal/`, `presentations/supplementary/`, `presentations/sidang-akhir/` — 16-slide Academic Minimalist Marp deck `presentasi-sidang-akhir.md`, custom CSS theme `academic-minimalist.css`, native `build_editable_pptx.py`, and compiled `.html`, `.pdf`, `.pptx`, and `_editable.pptx` deliverables).
+  - `thesis/presentations/` — defense & seminar slide decks (`presentations/seminar-proposal/`, `presentations/sidang-akhir/` — 16-slide Academic Minimalist Marp deck `presentasi-sidang-akhir.md`, custom CSS theme `academic-minimalist.css`, native `build_editable_pptx.py`, and compiled `.html`, `.pdf`, `.pptx`, and `_editable.pptx` deliverables).
   - `thesis/submissions/` — dated compiled PDF/Turnitin submission snapshots (`submissions/proposal/`, `submissions/final-report/`).
-  - `thesis/media/` — explainer videos (`.mp4`).
   - `thesis/black-box-testing/` — functional black-box test suite, execution logs (`FR-01`–`FR-07`), UI verification screenshots, and Markdown report covering Rumusan Masalah 1 against the live stack (`http://localhost:8000` & `http://localhost:8001`).
   - `thesis/sidang-akhir/` — Sidang Akhir (`15 Dec 2026`) local media & Dual-VTT archive ([`sidang-akhir/AGENTS.md`](sidang-akhir/AGENTS.md)).
 
@@ -103,4 +102,4 @@ Bab IV (`5` subchapters, `19` sub-subchapters, `Persamaan (4.1)`–`(4.3)` with 
 
 - [`thesis/black-box-testing/AGENTS.md`](black-box-testing/AGENTS.md) — functional black-box test verification (`FR-01`–`FR-07`, live stack).
 - [`thesis/sidang-akhir/AGENTS.md`](sidang-akhir/AGENTS.md) — Sidang Akhir (`15 Dec 2026`) archival media & Dual-VTTs (`Recording 113`; synthesis in `kra-traceability-workspace/information/`).
-- Subdirectories `manuscript/`, `assets/`, `presentations/`, `submissions/`, and `media/` are governed directly here.
+- Subdirectories `manuscript/`, `assets/`, `presentations/`, and `submissions/` are governed directly here.
