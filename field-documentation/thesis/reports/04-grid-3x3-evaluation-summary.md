@@ -8,11 +8,11 @@ Bagian ini mengevaluasi kinerja spasial 2D ketiga model propagasi utama (**Kalib
 
 Berbeda dari tahap kalibrasi luring yang meregresi seluruh sampel mentah agar varians *shadowing* lingkungan tetap utuh (Pereira, 2025), seluruh evaluasi inferensi 1D dan 2D dijalankan seragam menggunakan penyaringan *truncated mean* 20% (**`TM20`**, $\alpha = 0{,}20$, $M_{\min} = 5$) sesuai *pipeline* operasional terverifikasi (`FR-02`) guna meredam pencilan *multipath* sesaat sebelum inversi jarak eksponensial LDPL (Iannizzotto dkk., 2022). Tabel berikut membandingkan ketiga model propagasi utama pada *settled window*:
 
-| Model Propagasi + `LLS_2D` | `MAE` (`m`) | `RMSE` (`m`) | Maks $e_k$ (`m`) | `< 1 m` | *Clamp* | `MAE` Dalam / Tepi / Luar (`m`) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Friis *Backscatter* 2-Arah (`FRIIS_METAL_2WAY`)** | `1,686` | `1,770` | `2,800` | `2/9` | `0/27` | `2,194 / 1,764 / 1,100` |
-| **Kalibrasi Penuh (`ALL_RAW`)** | `8,680` | `12,679` | `24,496` | `0/9` | `8/27` | `1,422 / 13,502 / 11,117` |
-| **Kalibrasi Terbaik (`BEST_RAW`)** *(Utama)* | **`1,397`** | **`1,455`** | `2,087` | **`2/9`** | `3/27` | `1,415 / 1,380 / 1,396` |
+| Model Propagasi + `LLS_2D` | `MAE` (`m`) | `RMSE` (`m`) | Maks $e_k$ (`m`) | *Clamp* | `MAE` Dalam / Tepi / Luar (`m`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Friis *Backscatter* 2-Arah (`FRIIS_METAL_2WAY`)** | `1,686` | `1,770` | `2,800` | `0/27` | `2,194 / 1,764 / 1,100` |
+| **Kalibrasi Penuh (`ALL_RAW`)** | `8,680` | `12,679` | `24,496` | `8/27` | `1,422 / 13,502 / 11,117` |
+| **Kalibrasi Terbaik (`BEST_RAW`)** *(Utama)* | **`1,397`** | **`1,455`** | `2,087` | `3/27` | `1,415 / 1,380 / 1,396` |
 
 ![Peta Vektor Galat Lokalisasi 2D pada 3 Model Propagasi](../charts/grid-2d-summary/01_grid_2d_peta_vektor_ringkasan.png)
 
@@ -46,7 +46,7 @@ Catatan metodologi evaluasi *sliding window*: (a) Nilai rata-rata $s_{xy}$ pada 
 
 ## 3. Sintesis Temuan Utama untuk Pembahasan Bab IV
 
-1. **Keunggulan Konsisten `Kalibrasi Terbaik` pada Evaluasi 1D dan 2D**: Pada evaluasi *settled window* 2D dengan inferensi `TM20`, `BEST_RAW` menghasilkan `MAE` terendah (`1,397 m`) dan `RMSE` `1,455 m` dengan `2/9` titik sub-meter (`U05 = 0,738 m` dan `U04 = 0,973 m`) serta *clamping* `3/27`. Pada evaluasi operasional *sliding window* `2,5 s`, **`BEST_RAW + TM20`** meraih ketersediaan `TERKINI` tertinggi (`60,17%`), *window MAE* `1,509 m`, serta presisi keterulangan rapat $s_{xy} = 0{,}147\text{ m}$ pada cakupan penuh `9/9` titik (`0,092 m` pada `8/9` titik di `3 s`).
+1. **Keunggulan Konsisten `Kalibrasi Terbaik` pada Evaluasi 1D dan 2D**: Pada evaluasi *settled window* 2D dengan inferensi `TM20`, `BEST_RAW` menghasilkan `MAE` terendah (`1,397 m`) dan `RMSE` `1,455 m` dengan rentang galat `0,738 m` (`U05`) hingga `2,087 m` (`U03`) serta *clamping* `3/27`. Pada evaluasi operasional *sliding window* `2,5 s`, **`BEST_RAW + TM20`** meraih ketersediaan `TERKINI` tertinggi (`60,17%`), *window MAE* `1,509 m`, serta presisi keterulangan rapat $s_{xy} = 0{,}147\text{ m}$ pada cakupan penuh `9/9` titik (`0,092 m` pada `8/9` titik di `3 s`).
 2. **Dominasi Pemilihan Titik 1D vs. Kalibrasi Penuh**: Membuang pantulan konstruktif `A3` `3,00–3,50 m` menurunkan `MAE` lebih dari 6 kali lipat dari `8,680 m` ke **`1,397 m`**, menekan *clamping* dari `8/27` menjadi `3/27`, serta menaikkan `TERKINI` dari `25,17%` ke `60,17%`. Pada `ALL_RAW`, *window* tetap mengalami penolakan tinggi (total `59,33%`, terdiri atas `23%` anomali dan `36,33%` di luar batas), membuktikan penyaringan `TM20` tidak dapat mengompensasi bias kemiringan kalibrasi penuh.
 3. **Kegagalan Operasional Model Teoretis Friis *Backscatter* Dua Arah ($1/d^4$)**: Tanpa kalibrasi lapangan, model teoretis Friis *tag* logam mencatat `MAE` *settled* `1,686 m` (`RMSE 1,770 m`, maks `2,800 m`) dengan `0/27` *clamping*, tetapi menghasilkan jarak estimasi berlebih (`4–6 m`) sehingga lingkaran jarak ketiga antena gagal berpotongan konsisten di dalam segitiga $3{,}00\text{ m}$. Akibatnya, gerbang residual $\chi^2$ menolak **`84,33%`** *window* (`TERKINI = 0,17%`, hanya `1` *window* sah sehingga $s_{xy}$ tak terdefinisi). Kegagalan tersebut terjadi meskipun penyaringan `TM20` sudah aktif, membuktikan akar kegagalan berada pada ketidakcocokan kurva perambatan teoretis terhadap lingkungan logam dan bukan pada pencilan sampel sesaat.
 4. **Analisis Zona *Convex Hull* dan Degradasi Geometri**: Perbedaan ekstrem antara titik simetris `U01` (zona dalam, `93,9% TERKINI`, `1.053` sampel `A3`) dan `U09` (zona luar, `18,6% TERKINI`, `224` sampel `A3`) mengonfirmasi interaksi GDOP di luar *convex hull* segitiga antena serta pelemahan pola radiasi *off-boresight* sejalan dengan **Nguyen dkk. (2019)**.

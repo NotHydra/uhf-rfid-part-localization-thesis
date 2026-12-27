@@ -21,11 +21,11 @@ Seluruh angka dan grafik dibangkitkan secara deterministik serta *read-only* dar
 
 ### 1.2 Ringkasan Evaluasi 2D Grid $3 \times 3$ (`U01–U09`, Kanonis `LLS_2D`, 3 Model Propagasi dengan Inferensi `TM20`, Gerbang $\epsilon_{\max} = 2{,}26\text{ m}$ & Batas $[0{,}00, 13{,}00]\text{ m} \times [0{,}00, 7{,}00]\text{ m}$)
 
-| Model Kalibrasi / Teoretis | `MAE` (`m`) | `RMSE` (`m`) | Maks $e_k$ (`m`) | `< 1 m` | *Clamp* | `2,5 s` `TERKINI` | `2,5 s` `Anomali` | `2,5 s` `Luar Batas` | `2,5 s` $s_{xy}$ (`m`) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Friis *Backscatter* 2-Arah (`FRIIS_METAL_2WAY`)** | `1,686` | `1,770` | `2,800` | `2/9` | `0/27` | `0,2%` | `84,3%` | `0%` | `-` |
-| **Kalibrasi Penuh (`ALL_RAW`)** | `8,680` | `12,679` | `24,496` | `0/9` | `8/27` | `25,2%` | `23%` | `36,3%` | `0,318` |
-| **Kalibrasi Terbaik (`BEST_RAW`)** *(Utama)* | **`1,397`** | **`1,455`** | `2,087` | **`2/9`** | `3/27` | **`60,2%`** | **`24,3%`** | **`0%`** | **`0,147`** |
+| Model Kalibrasi / Teoretis | `MAE` (`m`) | `RMSE` (`m`) | Maks $e_k$ (`m`) | *Clamp* | `2,5 s` `TERKINI` | `2,5 s` `Anomali` | `2,5 s` `Luar Batas` | `2,5 s` $s_{xy}$ (`m`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Friis *Backscatter* 2-Arah (`FRIIS_METAL_2WAY`)** | `1,686` | `1,770` | `2,800` | `0/27` | `0,2%` | `84,3%` | `0%` | `-` |
+| **Kalibrasi Penuh (`ALL_RAW`)** | `8,680` | `12,679` | `24,496` | `8/27` | `25,2%` | `23%` | `36,3%` | `0,318` |
+| **Kalibrasi Terbaik (`BEST_RAW`)** *(Utama)* | **`1,397`** | **`1,455`** | `2,087` | `3/27` | **`60,2%`** | **`24,3%`** | **`0%`** | **`0,147`** |
 
 ---
 

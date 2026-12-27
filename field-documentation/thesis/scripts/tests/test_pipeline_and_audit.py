@@ -34,7 +34,6 @@ def test_compute_all_row_counts_and_headline_metrics(computed_ctx: dict) -> None
     best_settled = computed_ctx["eval_settled"][("BEST_COMB_K4_DIRECT", "TM20")]
     assert best_settled["mae_m"] == pytest.approx(1.397, abs=1e-3)
     assert best_settled["rmse_m"] == pytest.approx(1.455, abs=1e-3)
-    assert best_settled["submeter_count"] == 2
     assert best_settled["clamp_count"] == 3
 
     best_sw25 = computed_ctx["sw_summary"][("BEST_COMB_K4_DIRECT", "TM20", 2.5)]

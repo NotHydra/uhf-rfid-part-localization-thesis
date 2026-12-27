@@ -86,7 +86,6 @@ def evaluate_2d_settled(
             mae = float(np.mean(all_errs))
             rmse = math.sqrt(float(np.mean([e * e for e in all_errs])))
             max_e = max(all_errs)
-            subm = sum(1 for e in all_errs if e < 1.0)
             z_mae = {z: float(np.mean(vs)) for z, vs in zone_errs.items()}
 
             eval_settled[(mkey, inf_agg)] = {
@@ -96,7 +95,6 @@ def evaluate_2d_settled(
                 "mae_m": mae,
                 "rmse_m": rmse,
                 "max_err_m": max_e,
-                "submeter_count": subm,
                 "clamp_count": clamp_total,
                 "zone_mae": z_mae,
             }
@@ -107,7 +105,6 @@ def evaluate_2d_settled(
                 "mae_m": f"{mae:.4f}",
                 "rmse_m": f"{rmse:.4f}",
                 "max_err_m": f"{max_e:.4f}",
-                "submeter_count": subm,
                 "clamp_count_of_27": clamp_total,
                 "mae_inside_m": f"{z_mae['inside']:.4f}",
                 "mae_boundary_m": f"{z_mae['boundary']:.4f}",

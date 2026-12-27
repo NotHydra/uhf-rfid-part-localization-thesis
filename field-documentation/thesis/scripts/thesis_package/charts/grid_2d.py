@@ -298,12 +298,9 @@ def plot_2d_error_per_point(
                     zorder=6,
                 )
 
-    ax_bot.axhline(1.0, color="#0f172a", lw=1.15, ls="--", zorder=2)
     legend_handles = [
         mpatches.Patch(facecolor=col, edgecolor=C_NAVY, alpha=0.90, label=mlbl)
         for _mk, mlbl, col in models
-    ] + [
-        Line2D([0], [0], color="#0f172a", lw=1.15, ls="--", label="Target 1,00 m"),
     ]
 
     ax_top.set_ylim(y_top_lo, y_top_hi)
@@ -323,7 +320,7 @@ def plot_2d_error_per_point(
         handles=legend_handles,
         loc="upper center",
         bbox_to_anchor=(0.525, 0.928),
-        ncol=4,
+        ncol=3,
         frameon=True,
         facecolor="white",
         framealpha=0.96,
@@ -411,12 +408,9 @@ def plot_2d_zone_comparison(
                     zorder=6,
                 )
 
-    ax_bot.axhline(1.0, color="#0f172a", lw=1.15, ls="--", zorder=2)
     legend_handles = [
         mpatches.Patch(facecolor=col, edgecolor=C_NAVY, alpha=0.90, label=mlbl)
         for _mk, mlbl, col in models
-    ] + [
-        Line2D([0], [0], color="#0f172a", lw=1.15, ls="--", label="Target 1,00 m"),
     ]
 
     ax_top.set_ylim(y_top_lo, y_top_hi)
@@ -436,7 +430,7 @@ def plot_2d_zone_comparison(
         handles=legend_handles,
         loc="upper center",
         bbox_to_anchor=(0.535, 0.926),
-        ncol=4,
+        ncol=3,
         frameon=True,
         facecolor="white",
         framealpha=0.96,

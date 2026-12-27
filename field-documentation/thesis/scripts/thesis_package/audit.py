@@ -115,6 +115,9 @@ def audit_markdown_reports(
         ("Euklidean", "banned spelling (use Euclidean)"),
         ("et al.", "non-ITK citation style (use dkk.)"),
         ("06-pak-adi-raw-ldpl-lls-verification.md", "unlinked internal filename"),
+        ("Target 1", "arbitrary unreferenced 1 m target threshold"),
+        ("sub-meter", "arbitrary unreferenced 1 m cutoff phrasing"),
+        ("< 1 m", "arbitrary unreferenced 1 m cutoff metric"),
     ]
     nested_italic_re = re.compile(r"(?<!\*)\*\([^*\n]*\*(?!\*)[^*\n]*\*(?!\*)")
     for mdp in md_files:
@@ -308,7 +311,6 @@ def audit_markdown_reports(
                 fmt_id(res["mae_m"], 3),
                 fmt_id(res["rmse_m"], 3),
                 fmt_id(res["max_err_m"], 3),
-                f"{res['submeter_count']}/9",
                 f"{res['clamp_count']}/27",
                 f"{fmt_id(res['zone_mae']['inside'], 3)} / {fmt_id(res['zone_mae']['boundary'], 3)} / {fmt_id(res['zone_mae']['outside'], 3)}",
             ]
@@ -361,7 +363,6 @@ def audit_markdown_reports(
                 fmt_id(res["mae_m"], 3),
                 fmt_id(res["rmse_m"], 3),
                 fmt_id(res["max_err_m"], 3),
-                f"{res['submeter_count']}/9",
                 f"{res['clamp_count']}/27",
                 _fmt_pct_id(sw25["terkini_pct"], 1),
                 _fmt_pct_id(sw25["anomalous_pct"], 1),

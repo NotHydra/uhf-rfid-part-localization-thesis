@@ -21,6 +21,7 @@ globs: "thesis/manuscript/**/*.md"
 3. **Authentic Literature Figures & Field Documentation Provenance**:
    - **No Synthetic Theoretical Mock Diagrams**: In Chapter 2, never fabricate custom Mermaid flowcharts or synthetic mock graphics for theoretical physics/RF concepts (such as Fresnel zones, dipole radiation patterns, or generic OSI layers). Every figure in Chapter 2 (`Gambar 2.1` to `Gambar 2.10`) must be an authentic, properly cited visual extracted from the Gold Open Access literature (`reference/citation/*/`) or an authentic field/datasheet photograph stored in `thesis/assets/images/` with explicit source attribution in the caption.
    - **No False Field-Photo Claims**: Never label an AI-generated or synthetic diagram as a field photograph (*"Dokumentasi lapangan"*). Only genuine field photographs captured at PT Komatsu Remanufacturing Asia (such as `Gambar 2.7` showing the *part-associated tag carrier*) may be credited as field documentation.
+   - **No Arbitrary 1-Meter Accuracy Target Indicators**: In alignment with Root Guardrail #12, never render horizontal `1,00 m` target lines or `"Target 1,00 m"` legends on error charts (`Gambar 4.17`–`4.18`), never include `Titik < 1 m` / `< 1 m` count columns in evaluation tables (`Tabel 4.10`, `Tabel 4.13`, `field-documentation/thesis/`), and never frame empirical errors against an unreferenced `1 m` / `sub-meter` cutoff in prose. Report actual MAE, RMSE, per-point error ranges, and repeatability precision directly.
 
 ---
 
