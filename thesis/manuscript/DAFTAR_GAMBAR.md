@@ -22,10 +22,10 @@
 | **Gambar 3.7.** | *Mockup* Riwayat dan Pelacakan Spasial *Part* | 60 |
 | **Gambar 4.1.** | Realisasi Instalasi Fisik Segitiga Antena dan *Fixed Reader* Chainway URA4 (Dokumentasi Lapangan) | 64 |
 | **Gambar 4.2.** | Visualisasi Denah Area Kerja dan Segitiga Antena pada Antarmuka Pemantauan | 67 |
-| **Gambar 4.3.** | Peta 2D Hasil Pengujian *Black Box* dengan Pin Terfilter dan *Badge* Status | 70 |
+| **Gambar 4.3.** | Peta 2D Hasil Pengujian *Black Box* dengan Pin Terfilter dan *Badge* Status | 69 |
 | **Gambar 4.4.** | Notifikasi Validasi *Error* pada *Form* Pengelolaan Konfigurasi Model Spasial | 70 |
-| **Gambar 4.5.** | *Timeline* RSSI Mentah Kalibrasi Antena 1 | 72 |
-| **Gambar 4.6.** | *Timeline* RSSI Mentah Kalibrasi Antena 2 | 72 |
+| **Gambar 4.5.** | *Timeline* RSSI Mentah Kalibrasi Antena 1 | 71 |
+| **Gambar 4.6.** | *Timeline* RSSI Mentah Kalibrasi Antena 2 | 71 |
 | **Gambar 4.7.** | *Timeline* RSSI Mentah Kalibrasi Antena 3 | 72 |
 | **Gambar 4.8.** | Kurva Model Teoretis Friis *Backscatter* Dua Arah ($1/d^4$) terhadap Data RSSI Lapangan per Antena | 75 |
 | **Gambar 4.9.** | Kurva Kalibrasi Penuh 3D-LDPL per Antena | 77 |

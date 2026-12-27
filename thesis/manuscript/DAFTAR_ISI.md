@@ -69,10 +69,10 @@
 | [4.1.1. Realisasi Sistem Lokalisasi](4.1.1_Realisasi_Sistem_Lokalisasi.md) | 63 |
 | [4.1.2. Implementasi Pengolahan Spasial dan Antarmuka](4.1.2_Implementasi_Pengolahan_Spasial_dan_Antarmuka.md) | 65 |
 | [4.1.3. Hasil Pengujian *Black Box*](4.1.3_Hasil_Pengujian_Black_Box.md) | 67 |
-| [4.2. Hasil Kalibrasi dan Evaluasi Model 3D-LDPL](4.2_Hasil_Kalibrasi_dan_Evaluasi_Model_3D_LDPL.md) | 71 |
-| [4.2.1. Karakteristik Data RSSI Kalibrasi](4.2.1_Karakteristik_Data_RSSI_Kalibrasi.md) | 71 |
-| [4.2.2. Pemodelan Teoretis Friis *Backscatter* Dua Arah](4.2.2_Pemodelan_Teoretis_Friis_Backscatter_Dua_Arah.md) | 74 |
-| [4.2.3. Kalibrasi 3D-LDPL pada Seluruh Titik Kalibrasi](4.2.3_Kalibrasi_3D_LDPL_pada_Seluruh_Titik_Kalibrasi.md) | 76 |
+| [4.2. Hasil Kalibrasi dan Evaluasi Model 3D-LDPL](4.2_Hasil_Kalibrasi_dan_Evaluasi_Model_3D_LDPL.md) | 70 |
+| [4.2.1. Karakteristik Data RSSI Kalibrasi](4.2.1_Karakteristik_Data_RSSI_Kalibrasi.md) | 70 |
+| [4.2.2. Pemodelan Teoretis Friis *Backscatter* Dua Arah](4.2.2_Pemodelan_Teoretis_Friis_Backscatter_Dua_Arah.md) | 73 |
+| [4.2.3. Kalibrasi 3D-LDPL pada Seluruh Titik Kalibrasi](4.2.3_Kalibrasi_3D_LDPL_pada_Seluruh_Titik_Kalibrasi.md) | 75 |
 | [4.2.4. Pemilihan Kombinasi Titik dan Kalibrasi Terbaik](4.2.4_Pemilihan_Kombinasi_Titik_dan_Kalibrasi_Terbaik.md) | 77 |
 | [4.2.5. Perbandingan Akurasi Estimasi Jarak Radial](4.2.5_Perbandingan_Akurasi_Estimasi_Jarak_Radial.md) | 79 |
 | [4.3. Hasil Evaluasi Akurasi dan Presisi Lokalisasi 2D](4.3_Hasil_Evaluasi_Akurasi_dan_Presisi_Lokalisasi_2D.md) | 83 |
@@ -84,7 +84,7 @@
 | [4.4.1. Justifikasi Pemilihan Konfigurasi Final](4.4.1_Justifikasi_Pemilihan_Konfigurasi_Final.md) | 92 |
 | [4.4.2. Parameter Konfigurasi Final](4.4.2_Parameter_Konfigurasi_Final.md) | 93 |
 | [4.4.3. Verifikasi Re-Inferensi dan Antarmuka Sistem](4.4.3_Verifikasi_Re_Inferensi_dan_Antarmuka_Sistem.md) | 95 |
-| [4.5. Pembahasan Hasil Proyek](4.5_Pembahasan_Hasil_Proyek.md) | 105 |
+| [4.5. Pembahasan Hasil Proyek](4.5_Pembahasan_Hasil_Proyek.md) | 106 |
 | [4.5.1. Peran Penyaringan Sinyal dan Pemilihan Titik Kalibrasi](4.5.1_Peran_Penyaringan_Sinyal_dan_Pemilihan_Titik_Kalibrasi.md) | 106 |
 | [4.5.2. Model Empiris versus Model Ruang Bebas](4.5.2_Model_Empiris_versus_Model_Ruang_Bebas.md) | 107 |
 | [4.5.3. Pengaruh Lingkungan Logam dan Geometri Antena](4.5.3_Pengaruh_Lingkungan_Logam_dan_Geometri_Antena.md) | 108 |

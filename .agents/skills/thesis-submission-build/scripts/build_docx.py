@@ -506,7 +506,7 @@ INLINE_TOKEN_RE = re.compile(
 )
 
 
-def make_run(text, bold=False, italic=False, sz=24, font="Times New Roman", color=None):
+def make_run(text, bold=False, italic=False, sz=24, font="Times New Roman", color=None, vert_align=None):
     r = ET.Element(f"{W}r")
     rpr = ET.SubElement(r, f"{W}rPr")
     rf = ET.SubElement(rpr, f"{W}rFonts")
@@ -522,6 +522,8 @@ def make_run(text, bold=False, italic=False, sz=24, font="Times New Roman", colo
         ET.SubElement(rpr, f"{W}iCs").set(f"{W}val", "1")
     if color:
         ET.SubElement(rpr, f"{W}color").set(f"{W}val", color)
+    if vert_align:
+        ET.SubElement(rpr, f"{W}vertAlign").set(f"{W}val", vert_align)
     ET.SubElement(rpr, f"{W}spacing").set(f"{W}val", "0")
     if sz is not None and sz != 24:
         ET.SubElement(rpr, f"{W}sz").set(f"{W}val", str(sz))
@@ -531,6 +533,240 @@ def make_run(text, bold=False, italic=False, sz=24, font="Times New Roman", colo
     t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
     t.text = text
     return r
+
+
+_COMPLEX_TABLE_MATH_CMDS = (
+    "\\frac",
+    "\\sqrt",
+    "\\sum",
+    "\\hat",
+    "\\bar",
+    "\\tilde",
+    "\\overline",
+    "\\lceil",
+    "\\lfloor",
+    "\\mathcal",
+    "\\begin",
+)
+
+_TABLE_MATH_BINARY_OPS = {"=", "+", "-", "×", "·", "≤", "≥", "≠", "≈", "∼", "∈", "±", "<", ">"}
+
+
+def _is_linear_table_math(latex_str):
+    return not any(cmd in latex_str for cmd in _COMPLEX_TABLE_MATH_CMDS)
+
+
+def append_table_math_runs(p_el, latex_str, base_bold=False, sz=20):
+    """Render linear LaTeX math as native Times New Roman Word runs at exact table font size & weight."""
+    s = latex_str.replace("\u2060", "").strip()
+    s = re.sub(r"\\tag\{[^}]*\}", "", s).strip()
+    s = re.sub(r"\^\{\\circ\}|\^\\circ", "°", s)
+    runs = []  # list of [text, bold, italic, vert_align]
+
+    def emit(txt, bold=base_bold, italic=False, vert=None):
+        if not txt:
+            return
+        if runs and runs[-1][1] == bold and runs[-1][2] == italic and runs[-1][3] == vert:
+            runs[-1][0] += txt
+        else:
+            runs.append([txt, bold, italic, vert])
+
+    def read_braced_raw(src, idx):
+        while idx < len(src) and src[idx].isspace():
+            idx += 1
+        if idx >= len(src):
+            return "", idx
+        if src[idx] != "{":
+            return src[idx], idx + 1
+        idx += 1
+        depth = 1
+        start = idx
+        while idx < len(src) and depth > 0:
+            if src[idx] == "\\" and idx + 1 < len(src):
+                idx += 2
+                continue
+            if src[idx] == "{":
+                depth += 1
+            elif src[idx] == "}":
+                depth -= 1
+                if depth == 0:
+                    return src[start:idx], idx + 1
+            idx += 1
+        return src[start:idx], idx
+
+    def render_src(src, vert=None, forced_bold=None, forced_italic=None, in_sub=False):
+        i = 0
+        n = len(src)
+        prev_kind = "START"  # START, OP, OPEN, VALUE, COMMA, FUNC
+        while i < n:
+            ch = src[i]
+            eff_bold = base_bold if forced_bold is None else forced_bold
+            if ch.isspace():
+                i += 1
+                continue
+            if ch == "{":
+                inner, i = read_braced_raw(src, i)
+                if inner == ",":
+                    emit(",", bold=eff_bold, italic=False, vert=vert)
+                    prev_kind = "VALUE"
+                else:
+                    render_src(inner, vert=vert, forced_bold=forced_bold, forced_italic=forced_italic, in_sub=in_sub)
+                    prev_kind = "VALUE"
+                continue
+            if ch in ("^", "_"):
+                target_vert = vert if vert is not None else ("superscript" if ch == "^" else "subscript")
+                i += 1
+                while i < n and src[i].isspace():
+                    i += 1
+                if i < n:
+                    if src[i] == "{":
+                        inner, i = read_braced_raw(src, i)
+                    elif src[i] == "\\":
+                        j = i + 1
+                        while j < n and src[j].isalpha():
+                            j += 1
+                        inner = src[i:j] if j > i + 1 else src[i:min(n, i + 2)]
+                        i = len(inner) + i
+                    else:
+                        inner = src[i]
+                        i += 1
+                    render_src(
+                        inner,
+                        vert=target_vert,
+                        forced_bold=forced_bold,
+                        forced_italic=forced_italic,
+                        in_sub=True,
+                    )
+                prev_kind = "VALUE"
+                continue
+            if ch == "\\":
+                if i + 1 < n and not src[i + 1].isalpha():
+                    cmd = src[i + 1]
+                    i += 2
+                    if cmd == "%":
+                        emit("\u2060%", bold=eff_bold, italic=False, vert=vert)
+                        prev_kind = "VALUE"
+                    elif cmd in ("{", "}"):
+                        emit(cmd, bold=eff_bold, italic=False, vert=vert)
+                        prev_kind = "OPEN" if cmd == "{" else "VALUE"
+                    elif cmd in (" ", ",", ";", ":"):
+                        emit("" if in_sub else "\u00a0", bold=eff_bold, italic=False, vert=vert)
+                    elif cmd == "!":
+                        pass
+                    else:
+                        emit(cmd, bold=eff_bold, italic=False, vert=vert)
+                        prev_kind = "VALUE"
+                    continue
+                j = i + 1
+                while j < n and src[j].isalpha():
+                    j += 1
+                cmd = src[i + 1:j]
+                i = j
+                if cmd in ("text", "mathrm", "operatorname"):
+                    txt_val, i = read_braced_raw(src, i)
+                    if txt_val == "-":
+                        emit("\u2060-\u2060", bold=eff_bold, italic=False, vert=vert)
+                        prev_kind = "OP"
+                    else:
+                        # Preserve leading space as non-breaking unit separator (e.g. "\text{ m}" -> "\u00a0m")
+                        if txt_val.startswith(" "):
+                            txt_val = "\u00a0" + txt_val.lstrip(" ")
+                        emit(txt_val, bold=eff_bold, italic=False, vert=vert)
+                        prev_kind = "VALUE"
+                    continue
+                if cmd in ("mathbf", "boldsymbol"):
+                    txt_val, i = read_braced_raw(src, i)
+                    emit(txt_val, bold=True, italic=False, vert=vert)
+                    prev_kind = "VALUE"
+                    continue
+                if cmd in ("left", "right"):
+                    continue
+                if cmd in UPRIGHT_FUNCS:
+                    emit(cmd, bold=eff_bold, italic=False, vert=vert)
+                    prev_kind = "FUNC"
+                    continue
+                sym = LATEX_SYMBOLS.get(cmd, cmd)
+                if sym in _TABLE_MATH_BINARY_OPS and not in_sub:
+                    if prev_kind in ("START", "OP", "OPEN", "COMMA"):
+                        emit(sym + "\u00a0" if sym in ("≤", "≥", "±") else sym, bold=eff_bold, italic=False, vert=vert)
+                    else:
+                        emit(f" {sym} ", bold=eff_bold, italic=False, vert=vert)
+                    prev_kind = "OP"
+                else:
+                    emit(sym, bold=eff_bold, italic=False, vert=vert)
+                    prev_kind = "VALUE"
+                continue
+            if ch.isdigit() or (ch == "." and i + 1 < n and src[i + 1].isdigit()):
+                j = i
+                while j < n and (src[j].isdigit() or src[j] == "."):
+                    j += 1
+                if prev_kind == "FUNC":
+                    emit(" ", bold=eff_bold, italic=False, vert=vert)
+                emit(src[i:j], bold=eff_bold, italic=False, vert=vert)
+                prev_kind = "VALUE"
+                i = j
+                continue
+            if ch.isalpha():
+                if prev_kind == "FUNC":
+                    emit(" ", bold=eff_bold, italic=False, vert=vert)
+                elif prev_kind == "VALUE" and not in_sub and runs and runs[-1][0][-1].isdigit():
+                    if ch.isupper():
+                        emit(" ", bold=eff_bold, italic=False, vert=vert)
+                is_it = forced_italic if forced_italic is not None else True
+                emit(ch, bold=eff_bold, italic=is_it, vert=vert)
+                prev_kind = "VALUE"
+                i += 1
+                continue
+            if ch == ",":
+                emit("," if in_sub else ",\u00a0", bold=eff_bold, italic=False, vert=vert)
+                prev_kind = "COMMA"
+                i += 1
+                continue
+            if ch == ";":
+                emit(";" if in_sub else "; ", bold=eff_bold, italic=False, vert=vert)
+                prev_kind = "COMMA"
+                i += 1
+                continue
+            if ch in ("(", "["):
+                emit(ch, bold=eff_bold, italic=False, vert=vert)
+                prev_kind = "OPEN"
+                i += 1
+                continue
+            if ch in (")", "]"):
+                emit(ch, bold=eff_bold, italic=False, vert=vert)
+                prev_kind = "VALUE"
+                i += 1
+                continue
+            if ch == "/":
+                emit("/", bold=eff_bold, italic=False, vert=vert)
+                prev_kind = "OP"
+                i += 1
+                continue
+            if ch in ("-", "+"):
+                if in_sub:
+                    emit(ch, bold=eff_bold, italic=False, vert=vert)
+                elif prev_kind in ("START", "OP", "OPEN", "COMMA"):
+                    emit("-\u2060" if ch == "-" else "+", bold=eff_bold, italic=False, vert=vert)
+                else:
+                    emit(f" {ch} ", bold=eff_bold, italic=False, vert=vert)
+                prev_kind = "OP"
+                i += 1
+                continue
+            if ch in _TABLE_MATH_BINARY_OPS and not in_sub:
+                if prev_kind in ("START", "OP", "OPEN", "COMMA"):
+                    emit(ch + "\u00a0", bold=eff_bold, italic=False, vert=vert)
+                else:
+                    emit(f" {ch} ", bold=eff_bold, italic=False, vert=vert)
+                prev_kind = "OP"
+                i += 1
+                continue
+            emit(ch, bold=eff_bold, italic=False, vert=vert)
+            prev_kind = "VALUE"
+            i += 1
+
+    render_src(s)
+    for txt, b, it, va in runs:
+        p_el.append(make_run(txt, bold=b, italic=it, sz=sz, vert_align=va))
 
 
 CITATION_LOCATOR_RE = re.compile(
@@ -561,7 +797,7 @@ def _insert_soft_breaks(text):
     return text
 
 
-def append_inline_markdown(p_el, text, base_bold=False, base_italic=False, sz=24):
+def append_inline_markdown(p_el, text, base_bold=False, base_italic=False, sz=24, table_math=False):
     lines = text.split("<br>")
     for li, segment in enumerate(lines):
         if li > 0:
@@ -570,7 +806,8 @@ def append_inline_markdown(p_el, text, base_bold=False, base_italic=False, sz=24
             p_el.append(r_br)
         segment = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", segment)
         # Absorb tight outer parentheses around inline math so LibreOffice never strands '(' at line end
-        segment = re.sub(r"\(\$([^$\n]+?)\$\)", r"$(\1)$", segment)
+        if not table_math:
+            segment = re.sub(r"\(\$([^$\n]+?)\$\)", r"$(\1)$", segment)
         pos = 0
         prev_was_special = False
         for m in INLINE_TOKEN_RE.finditer(segment):
@@ -584,24 +821,32 @@ def append_inline_markdown(p_el, text, base_bold=False, base_italic=False, sz=24
                     plain = plain + "\u2060"
                 p_el.append(make_run(plain, bold=base_bold, italic=base_italic, sz=sz))
             if tok.startswith("$$") and tok.endswith("$$"):
-                p_el.append(latex_to_omath(tok[2:-2], sz=sz))
+                inner_m = tok[2:-2]
+                if table_math and _is_linear_table_math(inner_m):
+                    append_table_math_runs(p_el, inner_m, base_bold=base_bold, sz=sz)
+                else:
+                    p_el.append(latex_to_omath(inner_m, sz=sz))
                 prev_was_special = True
             elif tok.startswith("$") and tok.endswith("$"):
-                p_el.append(latex_to_omath(tok[1:-1], sz=sz))
+                inner_m = tok[1:-1]
+                if table_math and _is_linear_table_math(inner_m):
+                    append_table_math_runs(p_el, inner_m, base_bold=base_bold, sz=sz)
+                else:
+                    p_el.append(latex_to_omath(inner_m, sz=sz))
                 prev_was_special = True
             elif tok.startswith("***") and tok.endswith("***"):
-                append_inline_markdown(p_el, tok[3:-3], base_bold=True, base_italic=True, sz=sz)
+                append_inline_markdown(p_el, tok[3:-3], base_bold=True, base_italic=True, sz=sz, table_math=table_math)
                 prev_was_special = False
             elif tok.startswith("**") and tok.endswith("**"):
-                append_inline_markdown(p_el, tok[2:-2], base_bold=True, base_italic=base_italic, sz=sz)
+                append_inline_markdown(p_el, tok[2:-2], base_bold=True, base_italic=base_italic, sz=sz, table_math=table_math)
                 prev_was_special = False
             elif tok.startswith("*") and tok.endswith("*"):
-                append_inline_markdown(p_el, tok[1:-1], base_bold=base_bold, base_italic=True, sz=sz)
+                append_inline_markdown(p_el, tok[1:-1], base_bold=base_bold, base_italic=True, sz=sz, table_math=table_math)
                 prev_was_special = False
             elif tok.startswith("_") and tok.endswith("_"):
                 inner = tok[1:-1]
                 if " " in inner or all(c.isalpha() or c == "-" for c in inner):
-                    append_inline_markdown(p_el, inner, base_bold=base_bold, base_italic=True, sz=sz)
+                    append_inline_markdown(p_el, inner, base_bold=base_bold, base_italic=True, sz=sz, table_math=table_math)
                 else:
                     p_el.append(make_run(_insert_soft_breaks(tok), bold=base_bold, italic=base_italic, sz=sz))
                 prev_was_special = False
@@ -623,9 +868,9 @@ def clear_para_content(p_el):
             p_el.remove(ch)
 
 
-def set_para_text(p_el, md_text, base_bold=False, base_italic=False, sz=24):
+def set_para_text(p_el, md_text, base_bold=False, base_italic=False, sz=24, table_math=False):
     clear_para_content(p_el)
-    append_inline_markdown(p_el, md_text, base_bold=base_bold, base_italic=base_italic, sz=sz)
+    append_inline_markdown(p_el, md_text, base_bold=base_bold, base_italic=base_italic, sz=sz, table_math=table_math)
 
 
 def el_text(el):
@@ -769,6 +1014,7 @@ FIGURE_MAX_WIDTH_IN = {
     "gambar-3.6-mockup-dasbor-pemantauan-spasial-2d.png": 5.20,
     "gambar-3.7-mockup-riwayat-pelacakan-spasial-part.png": 5.20,
     "gambar-4.1-realisasi-instalasi-fisik.jpg": 4.85,
+    "gambar-4.3-peta-2d-pengujian-black-box.png": 4.60,
     "gambar-4.16-peta-vektor-galat-3-model.png": 5.10,
 }
 
@@ -844,6 +1090,37 @@ def _visible_table_text(s):
     return s
 
 
+_NUMERIC_SLASH_TRIPLE_RE = re.compile(
+    r"^-?\d[\d.,]*(?:\s*/\s*-?\d[\d.,]*){2}(?:\s*[a-zA-Z%°]+)?$"
+)
+
+
+def _tnr_text_width_dxa(text, font_sz, bold=False):
+    """Estimate conservative single-line Times New Roman width in dxa for atomic table tokens."""
+    em_dxa = font_sz * 10.0  # 1 pt = 20 dxa; font_sz is half-pt -> 1 em = font_sz * 10 dxa
+    em_sum = 0.0
+    for ch in text:
+        if ch in " \u00a0.,;:'!|":
+            em_sum += 0.26
+        elif ch in "ilIjtfr":
+            em_sum += 0.31
+        elif ch in "/-()[]":
+            em_sum += 0.31
+        elif ch.isdigit():
+            em_sum += 0.50
+        elif ch in "mw":
+            em_sum += 0.78
+        elif ch in "MW":
+            em_sum += 0.90
+        elif ch.isupper():
+            em_sum += 0.72
+        else:
+            em_sum += 0.48
+    if bold:
+        em_sum *= 1.14
+    return int(em_sum * em_dxa * 1.05 + 0.99)
+
+
 def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=False):
     tbl = copy.deepcopy(tpl_tbl)
     tblPr = tbl.find(f"{W}tblPr")
@@ -875,42 +1152,70 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
             ((int(len(tk) * 1.45 + 0.99) if tk.isupper() else int(len(tk) * 1.22 + 0.99)) for tk in h_toks),
             default=3,
         )
+        max_tok_dxa = max(
+            (_tnr_text_width_dxa(tk, font_sz, bold=True) for tk in h_toks),
+            default=260,
+        )
         max_math = max((len(_visible_table_text(m)) for m in re.findall(r"\$([^$\n]+?)\$", headers[ci])), default=0)
         row_lens = []
+        triple_dxa = 0
         for row in rows:
             if ci < len(row):
-                c_clean = _visible_table_text(row[ci])
+                c_clean = _visible_table_text(row[ci]).strip()
                 row_lens.append(len(c_clean))
                 seg_max = max((len(_visible_table_text(m)) for m in re.findall(r"\$([^$\n]+?)\$", row[ci])), default=0)
                 max_math = max(max_math, seg_max)
-                # Preserve atomic numeric+unit strings (e.g. "+30,0000 dBm", "-46,7098 dBm", "3,058 m", "36,33%")
-                if len(c_clean) <= 14 and re.search(r"\d", c_clean) and not re.search(r"\s/\s", c_clean):
+                # Keep slash-separated antenna numeric triples (e.g. "1.412 / 1.342 / 1.389", "-76,53 / -76,75 / -76,49")
+                # atomic on 1 single line across portrait tables (Tabel 4.9, Tabel 4.15)
+                if _NUMERIC_SLASH_TRIPLE_RE.match(c_clean):
+                    triple_dxa = max(triple_dxa, _tnr_text_width_dxa(c_clean, font_sz, bold=False))
+                # Preserve atomic numeric+unit strings (e.g. "+30 dBm", "-46,7098 dBm", "3,058 m", "36,33%")
+                elif len(c_clean) <= 14 and re.search(r"\d", c_clean) and not re.search(r"\s/\s", c_clean):
                     max_tok = max(max_tok, int(len(c_clean) * 1.15 + 0.99))
+                    max_tok_dxa = max(max_tok_dxa, _tnr_text_width_dxa(c_clean, font_sz, bold=False))
                 for tk in re.split(r"[\s/_]+", c_clean):
                     if not tk:
                         continue
                     tl = int(len(tk) * 1.42 + 0.99) if tk.isupper() else int(len(tk) * 1.18 + 0.99)
                     max_tok = max(max_tok, min(tl, 15))
+                    if len(tk) <= 15:
+                        max_tok_dxa = max(max_tok_dxa, _tnr_text_width_dxa(tk, font_sz, bold=False))
         max_len = max(row_lens + [len(h_clean)], default=4)
         avg_len = (sum(row_lens) / len(row_lens)) if row_lens else len(h_clean)
         # Weight multi-line columns by effective length (no artificial 24-char cap)
         eff_len = 0.65 * avg_len + 0.35 * max_len
         if not landscape and max_math >= 6 and ncols == 3 and ci == 0:
-            # Inline 12pt OMML expressions in Col 1 labels (e.g. Tabel 4.4) need modest extra horizontal margin
-            eff_len += 4.5
+            eff_len += 3.0
 
-        pad_dxa = 65 if ncols >= 7 else 130
+        pad_dxa = 52 if ncols >= 7 else 125
         if landscape and max_math >= 35:
-            # Wide OMML equations render at 12pt (~112 dxa/char) in LibreOffice StarMath regardless of table font_sz
-            floor_w = min(max(max_tok * floor_dxa, int(max_math * 112)) + pad_dxa + 120, int(total_w * 0.44))
-            desired_w = min(max(floor_w, int(max_math * 115) + pad_dxa + 160), int(total_w * 0.45))
+            # Linear table math renders at exact table font_sz in Times New Roman
+            eq_dxa = max((_tnr_text_width_dxa(_visible_table_text(r[ci]), font_sz) for r in rows if ci < len(r)), default=0)
+            floor_w = min(max(max_tok * floor_dxa, eq_dxa) + pad_dxa + 120, int(total_w * 0.42))
+            desired_w = min(max(floor_w, eq_dxa + pad_dxa + 180), int(total_w * 0.44))
             is_compact = False
+        elif triple_dxa > 0:
+            # Guarantee single-line width for slash-separated antenna numeric triples
+            triple_cap = 0.30 if ncols <= 6 else 0.24
+            floor_w = min(max(max_tok_dxa, triple_dxa) + pad_dxa + 16, int(total_w * triple_cap))
+            desired_w = min(max(floor_w, triple_dxa + pad_dxa + 40), int(total_w * (triple_cap + 0.02)))
+            is_compact = True
         else:
             floor_cap = 0.30 if ncols <= 3 else (0.26 if ncols <= 6 else 0.21)
-            floor_w = min(max(max_tok, min(max_math, 11), 3) * floor_dxa + pad_dxa, int(total_w * floor_cap))
+            if ncols >= 8:
+                floor_w = min(max(max_tok_dxa, 3 * floor_dxa) + pad_dxa, int(total_w * floor_cap))
+            else:
+                floor_w = min(max(max_tok * floor_dxa, max_tok_dxa, min(max_math, 11) * floor_dxa, 3 * floor_dxa) + pad_dxa, int(total_w * floor_cap))
             is_compact = max_len <= 34
             if is_compact:
-                desired_w = max(floor_w, int(max_len * 1.08) * char_dxa + pad_dxa + 40)
+                full_line_dxa = max(
+                    _tnr_text_width_dxa(h_clean, font_sz, bold=True),
+                    max((_tnr_text_width_dxa(_visible_table_text(r[ci]), font_sz) for r in rows if ci < len(r)), default=0),
+                )
+                desired_w = max(floor_w, min(int(max_len * 1.08) * char_dxa, full_line_dxa) + pad_dxa + 40)
+                if ncols <= 6 and len(h_clean) <= 18:
+                    # Keep compact multi-word headers & short model labels (e.g. Tabel 4.10) on 1 clean line
+                    desired_w = max(desired_w, full_line_dxa + pad_dxa + 40)
                 if ncols == 2 and ci == 0:
                     desired_w = min(desired_w, int(total_w * 0.375))
             else:
@@ -1062,38 +1367,10 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
 
             cell_txt = re.sub(r"(?<![\w,])-(?=\d)", "-\u2060", txt)
 
-            def _simplify_table_math(m_obj):
-                inner = m_obj.group(1)
-                # Simplify simple degree/temperature expressions (e.g. $80^\circ$, $-40^\circ\text{C}$) cleanly
-                inner_deg = re.sub(r"\^\{\\circ\}|\^\\circ", "°", inner)
-                if any(
-                    cmd in inner_deg
-                    for cmd in (
-                        "\\frac",
-                        "\\sqrt",
-                        "\\sum",
-                        "\\hat",
-                        "\\bar",
-                        "\\tilde",
-                        "\\overline",
-                        "\\lceil",
-                        "\\lfloor",
-                        "\\chi",
-                        "\\sigma",
-                        "\\alpha",
-                        "\\gamma",
-                        "\\Delta",
-                        "\\epsilon",
-                        "\\mathcal",
-                        "\\log",
-                        "^",
-                        "_",
-                    )
-                ):
-                    return m_obj.group(0)
-                return _visible_table_text(inner_deg)
-
-            cell_txt = re.sub(r"\$([^$\n]+?)\$", _simplify_table_math, cell_txt)
+            # Keep slash-separated antenna numeric triples (e.g. "1.412 / 1.342 / 1.389", "-76,53 / -76,75 / -76,49")
+            # atomic on 1 single line with non-breaking spaces around '/'
+            if not is_hdr and _NUMERIC_SLASH_TRIPLE_RE.match(_visible_table_text(txt).strip()):
+                cell_txt = re.sub(r"\s*/\s*", "\u00a0/\u00a0", cell_txt)
             # Keep compact numeric ranges (e.g. 1,00-3,50 m, 865-868 MHz, 500-60.000 ms) atomic on one line
             cell_txt = re.sub(r"(?<=\d)-(?=\d)", "\u2060-\u2060", cell_txt)
             # Keep short measurement units attached to numbers or closing parens in table cells
@@ -1112,28 +1389,9 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
             # Prevent awkward breaks inside short hyphenated model/test codes
             cell_txt = re.sub(r"\b(EL|Ant|BB|FR|NFR|UHF)-", lambda m: m.group(1) + "\u2011", cell_txt)
             if is_hdr:
-                cell_txt = cell_txt.replace("$< 1{,}0\\text{ m}$", "< 1,0\u00a0m")
                 cell_txt = cell_txt.replace("1 / 2 / 3", "1/\u20602/\u20603")
                 cell_txt = re.sub(r"(\$s_\{xy\}\$)\s+(\d)", r"\1<br>\2", cell_txt)
-            # Render $s_{xy}$ in compact (<=8.5pt) headers with exact table font-size italic + Word subscript
-            # so LibreOffice StarMath's fixed 12pt glyph does not appear uppercase next to 8pt text
-            if is_hdr and font_sz <= 17 and "$s_{xy}$" in cell_txt:
-                clear_para_content(p)
-                for li_h, seg_h in enumerate(cell_txt.split("<br>")):
-                    if li_h > 0:
-                        r_br = ET.Element(f"{W}r")
-                        ET.SubElement(r_br, f"{W}br")
-                        p.append(r_br)
-                    if seg_h.strip() == "$s_{xy}$":
-                        p.append(make_run("s", bold=True, italic=True, sz=font_sz))
-                        r_sub = make_run("xy", bold=True, italic=True, sz=font_sz)
-                        va = ET.SubElement(r_sub.find(f"{W}rPr"), f"{W}vertAlign")
-                        va.set(f"{W}val", "subscript")
-                        p.append(r_sub)
-                    else:
-                        append_inline_markdown(p, seg_h, base_bold=True, sz=font_sz)
-            else:
-                set_para_text(p, cell_txt, base_bold=is_hdr, sz=font_sz)
+            set_para_text(p, cell_txt, base_bold=is_hdr, sz=font_sz, table_math=True)
             tr.append(tc)
         return tr
 
@@ -2255,7 +2513,7 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 sp_n.set(f"{W}line", "205")
                 sp_n.set(f"{W}before", "0")
                 sp_n.set(f"{W}after", "0")
-            set_para_text(p, cells[ci], base_bold=is_hdr, sz=20 if is_hdr else 19)
+            set_para_text(p, cells[ci], base_bold=is_hdr, sz=20 if is_hdr else 19, table_math=True)
         return tr
 
     new_notasi_tbl.append(make_notasi_row(n_hdr_tpl, notasi_hdr, is_hdr=True))
@@ -2445,11 +2703,17 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                         nxt_img_path = (ms_dir / blocks[bi + 1][1][1]).resolve()
                         prev_bt = blocks[bi - 1][0] if bi > 0 else None
                         prev_fig_num = blocks[bi - 1][1][0].rstrip(".") if prev_bt == "fig_cap" else None
+                        starts_gallery = (
+                            bi + 4 < len(blocks)
+                            and blocks[bi + 2][0] == "fig_cap"
+                            and blocks[bi + 3][0] == "para"
+                            and blocks[bi + 4][0] == "image"
+                        )
                         refs_prev = bool(
                             (prev_fig_num and prev_fig_num in val)
                             or re.search(r"\bTabel\s+\d+\.\d+", val)
                         )
-                        if prev_bt == "fig_cap" and not refs_prev and len(val) <= 780 and nxt_img_path.is_file():
+                        if (prev_bt == "fig_cap" or starts_gallery) and not refs_prev and len(val) <= 780 and nxt_img_path.is_file():
                             _, nxt_cy = _calc_image_emu(nxt_img_path)
                             img_h_in = nxt_cy / 914400.0
                             est_lines = max(1, int((len(val) + 83) // 84))
