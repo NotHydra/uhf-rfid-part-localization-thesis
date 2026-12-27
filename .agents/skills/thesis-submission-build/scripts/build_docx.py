@@ -2076,10 +2076,18 @@ def validate_docx(docx_path):
                 if target not in names:
                     errors.append(f"Missing media file {target} for {rid}")
 
+        bookmark_names = {
+            bm.attrib.get(f"{W}name")
+            for bm in doc_root.findall(f".//{W}bookmarkStart")
+            if bm.attrib.get(f"{W}name")
+        }
         for hl in doc_root.findall(f".//{W}hyperlink"):
             rid = hl.attrib.get(f"{R}id")
             if rid and rid not in rel_map:
                 errors.append(f"Unresolved hyperlink r:id={rid}")
+            anchor = hl.attrib.get(f"{W}anchor")
+            if anchor and anchor not in bookmark_names:
+                errors.append(f"Unresolved internal hyperlink w:anchor={anchor}")
 
         # Check raw Markdown/LaTeX leaks in text nodes
         for tag in (f"{W}t", f"{M}t"):
@@ -3080,7 +3088,10 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 if sp_cap is not None:
                     sp_cap.set(f"{W}after", "120")
                 bname = f"_fig_{re.sub(r'[^0-9]+', '_', label).strip('_')}"
-                add_bookmark(cap_p, bname)
+                if new_body_elements and new_body_elements[-1].find(f".//{W}drawing") is not None:
+                    add_bookmark(new_body_elements[-1], bname)
+                else:
+                    add_bookmark(cap_p, bname)
                 new_body_elements.append(cap_p)
                 fig_list_entries.append((label, title, bname))
             elif btype == "tbl_cap":
@@ -3319,9 +3330,12 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 ET.SubElement(pPr_fg, f"{W}keepLines")
             _normalize_index_ppr(pPr_fg, tab_pos="9900", bold=False, sz=24)
         clear_para_content(p)
-        p.append(make_run(label, bold=True, sz=24))
-        append_inline_markdown(p, " " + title, sz=24)
-        p.append(make_tab_run(sz=24))
+        hl_fg = ET.Element(f"{W}hyperlink")
+        hl_fg.set(f"{W}anchor", bname)
+        hl_fg.append(make_run(label, bold=True, sz=24))
+        append_inline_markdown(hl_fg, " " + title, sz=24)
+        hl_fg.append(make_tab_run(sz=24))
+        p.append(hl_fg)
         pg = page_map.get("figures", {}).get(label, "—")
         for r_pg in make_pageref_runs(bname, cached_text=pg, sz=24):
             p.append(r_pg)
@@ -3349,9 +3363,12 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                 ET.SubElement(pPr_tb, f"{W}keepLines")
             _normalize_index_ppr(pPr_tb, tab_pos="9900", bold=False, sz=24)
         clear_para_content(p)
-        p.append(make_run(label, bold=True, sz=24))
-        append_inline_markdown(p, " " + title, sz=24)
-        p.append(make_tab_run(sz=24))
+        hl_tb = ET.Element(f"{W}hyperlink")
+        hl_tb.set(f"{W}anchor", bname)
+        hl_tb.append(make_run(label, bold=True, sz=24))
+        append_inline_markdown(hl_tb, " " + title, sz=24)
+        hl_tb.append(make_tab_run(sz=24))
+        p.append(hl_tb)
         pg = page_map.get("tables", {}).get(label, "—")
         for r_pg in make_pageref_runs(bname, cached_text=pg, sz=24):
             p.append(r_pg)
