@@ -65,7 +65,7 @@ When compiling Final Tugas Akhir submission artifacts (`11231089_Tugas Akhir_Ske
 
 ## 3. Stage 8 Coaching & Defense Transcript Audit Matrix
 
-When auditing the thesis manuscript against newly curated academic advisor coaching or defense examination transcripts from `../kra-traceability-workspace/information/`:
+When auditing the thesis manuscript against newly curated academic advisor coaching or defense examination transcripts:
 
 1. Extract every concrete advisor directive, examiner question, or scope ruling from the curated transcript record.
 2. Classify each item against the current modular manuscript files (`19` subchapters + `30` sub-subchapters in Bab I–III, plus any drafted Bab IV–V sections) using the **Four-Status Manuscript Audit Matrix**:

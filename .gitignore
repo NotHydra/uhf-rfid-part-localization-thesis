@@ -23,3 +23,6 @@ field-documentation/**/photos/*.png
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Local IDE workspace files
+*.code-workspace

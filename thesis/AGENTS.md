@@ -101,5 +101,5 @@ Bab IV (`5` subchapters, `19` sub-subchapters, `Persamaan (4.1)`–`(4.3)` with 
 ## Child DOX Index
 
 - [`thesis/black-box-testing/AGENTS.md`](black-box-testing/AGENTS.md) — functional black-box test verification (`FR-01`–`FR-07`, live stack).
-- [`thesis/sidang-akhir/AGENTS.md`](sidang-akhir/AGENTS.md) — Sidang Akhir (`15 Dec 2026`) archival media & Dual-VTTs (`Recording 113`; synthesis in `kra-traceability-workspace/information/`).
+- [`thesis/sidang-akhir/AGENTS.md`](sidang-akhir/AGENTS.md) — Sidang Akhir (`15 Dec 2026`) archival media & Dual-VTTs (`Recording 113`).
 - Subdirectories `manuscript/`, `assets/`, `presentations/`, and `submissions/` are governed directly here.

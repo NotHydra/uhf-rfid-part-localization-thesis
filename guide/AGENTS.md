@@ -9,7 +9,7 @@
 
 - Own Markdown guidance, transcriptions, and report-structure templates in `guide/`, organized by document into `kebab-case` subdirectories (`pedoman-pelaksanaan-ta-2025/`, `panduan-kepenulisan-ta-2025/`, `template-laporan-ta-2025-proyek/`, `form-pelaksanaan-ta-rev-02/`)
 - Treat the Markdown files in this folder as the usable academic authority for TA rules, writing guidance, and report structure
-- Use the live KRA Traceability Markdown routed by the root contract for project facts only
+- Keep academic TA guidance separate from external KRA Traceability project facts
 - Retain PDF and DOCX files only as archival or operational artifacts under the root Markdown-only input contract
 
 ## Local Contracts
@@ -29,7 +29,7 @@
 ## Verification
 
 - Confirm each claimed TA rule, writing convention, or report structure is supported by a Markdown file in `guide/`
-- Confirm project-specific claims are supported by the applicable live KRA Traceability Markdown and are not presented as TA guidance
+- Confirm project-specific claims are grounded in verified KRA Traceability project documentation and are not presented as TA guidance
 - Check changed transcriptions for explicit disclosures covering missing assets, incomplete conversions, and unresolved discrepancies
 - Confirm no binary file was used as an informational or semantic input
 

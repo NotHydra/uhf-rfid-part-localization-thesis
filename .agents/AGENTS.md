@@ -21,10 +21,10 @@
 
 - Read [root authority](../AGENTS.md#core-contract) and [Git governance](../AGENTS.md#git-governance) before local rule or skill work, followed by the target-path contracts ([`../thesis/AGENTS.md`](../thesis/AGENTS.md) or [`../reference/AGENTS.md`](../reference/AGENTS.md)).
 - Every `AGENTS.md`, `.agents/rules/*.md`, and `.agents/skills/*/SKILL.md` file must include valid YAML frontmatter (for rules and skills) and remain strictly under **24,000 bytes**.
-- Execute workspace-relative commands from `<repo-root>` unless a procedure explicitly specifies another working directory.
+- Execute workspace-relative commands from the repository root unless a procedure explicitly specifies another working directory.
 - Apply root authorization, Markdown-only semantic-input, Gold Open Access exclusion boundaries, and thesis lifecycle boundaries to every procedure.
 - When executing TA drafting, analysis, or verification drawing from `field-documentation/`, strictly source empirical data, calculations, charts, UI screenshots, and reports exclusively from [`../field-documentation/thesis/AGENTS.md`](../field-documentation/thesis/AGENTS.md) per [`rules/thesis-field-evidence-scope.md`](rules/thesis-field-evidence-scope.md).
-- Software engineering, hardware bench-testing, transcript curation, session resumption, and `traceability-docs` RTM/DDD auditing skills belong strictly in `<external-workspace>/` and its child repositories—never duplicate them inside `uhf-rfid-part-localization-thesis/.agents/`.
+- Software engineering, hardware bench-testing, transcript curation, session resumption, and `traceability-docs` RTM/DDD auditing skills belong outside this thesis repository—never duplicate them inside `.agents/`.
 
 ## Work Guidance
 
@@ -33,7 +33,7 @@
 
 ## Verification
 
-- Run `python3 .agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py` and `git diff --check` from `<repo-root>`.
+- Run `python3 .agents/skills/manuscript-drafting-ops/scripts/verify_manuscript.py` and `git diff --check` from the repository root.
 - Confirm all `.agents/**/*.md` files have valid YAML frontmatter, 0 broken relative Markdown links, and file sizes `< 24,000` bytes.
 
 ## Child DOX Index
