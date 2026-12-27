@@ -73,29 +73,29 @@
 | [4.2.1. Karakteristik Data RSSI Kalibrasi](4.2.1_Karakteristik_Data_RSSI_Kalibrasi.md) | 67 |
 | [4.2.2. Pemodelan Teoretis Friis *Backscatter* Dua Arah](4.2.2_Pemodelan_Teoretis_Friis_Backscatter_Dua_Arah.md) | 70 |
 | [4.2.3. Kalibrasi 3D-LDPL pada Seluruh Titik Kalibrasi](4.2.3_Kalibrasi_3D_LDPL_pada_Seluruh_Titik_Kalibrasi.md) | 72 |
-| [4.2.4. Pemilihan Kombinasi Titik dan Kalibrasi Terbaik](4.2.4_Pemilihan_Kombinasi_Titik_dan_Kalibrasi_Terbaik.md) | 74 |
-| [4.2.5. Perbandingan Akurasi Estimasi Jarak Radial](4.2.5_Perbandingan_Akurasi_Estimasi_Jarak_Radial.md) | 76 |
-| [4.3. Hasil Evaluasi Akurasi dan Presisi Lokalisasi 2D](4.3_Hasil_Evaluasi_Akurasi_dan_Presisi_Lokalisasi_2D.md) | 80 |
-| [4.3.1. Akuisisi Data pada *Grid* `U01` hingga `U09`](4.3.1_Akuisisi_Data_pada_Grid_U01_U09.md) | 80 |
-| [4.3.2. Evaluasi Akurasi pada *Settled Window*](4.3.2_Evaluasi_Akurasi_pada_Settled_Window.md) | 82 |
-| [4.3.3. Evaluasi Presisi Keterulangan](4.3.3_Evaluasi_Presisi_Keterulangan.md) | 85 |
-| [4.3.4. Ketersediaan Koordinat dan Mekanisme Status Tertahan](4.3.4_Ketersediaan_Koordinat_dan_Mekanisme_Status_Tertahan.md) | 86 |
-| [4.4. Penetapan Model Final dan Verifikasi Integrasi](4.4_Penetapan_Model_Final_dan_Verifikasi_Integrasi.md) | 89 |
-| [4.4.1. Justifikasi Pemilihan Konfigurasi Final](4.4.1_Justifikasi_Pemilihan_Konfigurasi_Final.md) | 89 |
-| [4.4.2. Parameter Konfigurasi Final](4.4.2_Parameter_Konfigurasi_Final.md) | 90 |
-| [4.4.3. Verifikasi Re-Inferensi dan Antarmuka Sistem](4.4.3_Verifikasi_Re_Inferensi_dan_Antarmuka_Sistem.md) | 92 |
-| [4.5. Pembahasan Hasil Proyek](4.5_Pembahasan_Hasil_Proyek.md) | 103 |
-| [4.5.1. Peran Penyaringan Sinyal dan Pemilihan Titik Kalibrasi](4.5.1_Peran_Penyaringan_Sinyal_dan_Pemilihan_Titik_Kalibrasi.md) | 103 |
-| [4.5.2. Model Empiris versus Model Ruang Bebas](4.5.2_Model_Empiris_versus_Model_Ruang_Bebas.md) | 104 |
-| [4.5.3. Pengaruh Lingkungan Logam dan Geometri Antena](4.5.3_Pengaruh_Lingkungan_Logam_dan_Geometri_Antena.md) | 105 |
-| [4.5.4. Relevansi dan Keterbatasan untuk PT KRA](4.5.4_Relevansi_dan_Keterbatasan_untuk_PT_KRA.md) | 106 |
-| [**BAB 5 PENUTUP**](BAB_5.md) | **108** |
-| [5.1. Kesimpulan](5.1_Kesimpulan.md) | 108 |
-| [5.2. Rekomendasi](5.2_Rekomendasi.md) | 110 |
-| [**DAFTAR PUSTAKA**](DAFTAR_PUSTAKA.md) | **112** |
-| [**LAMPIRAN**](LAMPIRAN.md) | **117** |
-| [Lampiran 1. *Pseudocode* Penyaringan *Truncated Mean* pada *Sliding Window*](LAMPIRAN.md#lampiran-1-pseudocode-penyaringan-truncated-mean-pada-sliding-window) | 117 |
-| [Lampiran 2. *Pseudocode Solver* Trilaterasi 3D-LDPL dan *Linear Least Squares*](LAMPIRAN.md#lampiran-2-pseudocode-solver-trilaterasi-3d-ldpl-dan-linear-least-squares) | 118 |
-| [Lampiran 3. *Pseudocode* Pengaturan Siklus Status `TERKINI` dan `TERTAHAN`](LAMPIRAN.md#lampiran-3-pseudocode-pengaturan-siklus-status-terkini-dan-tertahan) | 119 |
-| [Lampiran 4. Repositori Naskah dan Dokumentasi Tugas Akhir](LAMPIRAN.md#lampiran-4-repositori-naskah-dan-dokumentasi-tugas-akhir) | 119 |
-| [**RIWAYAT PENULIS**](RIWAYAT_PENULIS.md) | **120** |
+| [4.2.4. Pemilihan Kombinasi Titik dan Kalibrasi Terbaik](4.2.4_Pemilihan_Kombinasi_Titik_dan_Kalibrasi_Terbaik.md) | 73 |
+| [4.2.5. Perbandingan Akurasi Estimasi Jarak Radial](4.2.5_Perbandingan_Akurasi_Estimasi_Jarak_Radial.md) | 75 |
+| [4.3. Hasil Evaluasi Akurasi dan Presisi Lokalisasi 2D](4.3_Hasil_Evaluasi_Akurasi_dan_Presisi_Lokalisasi_2D.md) | 78 |
+| [4.3.1. Akuisisi Data pada *Grid* `U01` hingga `U09`](4.3.1_Akuisisi_Data_pada_Grid_U01_U09.md) | 78 |
+| [4.3.2. Evaluasi Akurasi pada *Settled Window*](4.3.2_Evaluasi_Akurasi_pada_Settled_Window.md) | 80 |
+| [4.3.3. Evaluasi Presisi Keterulangan](4.3.3_Evaluasi_Presisi_Keterulangan.md) | 83 |
+| [4.3.4. Ketersediaan Koordinat dan Mekanisme Status Tertahan](4.3.4_Ketersediaan_Koordinat_dan_Mekanisme_Status_Tertahan.md) | 84 |
+| [4.4. Penetapan Model Final dan Verifikasi Integrasi](4.4_Penetapan_Model_Final_dan_Verifikasi_Integrasi.md) | 86 |
+| [4.4.1. Justifikasi Pemilihan Konfigurasi Final](4.4.1_Justifikasi_Pemilihan_Konfigurasi_Final.md) | 87 |
+| [4.4.2. Parameter Konfigurasi Final](4.4.2_Parameter_Konfigurasi_Final.md) | 88 |
+| [4.4.3. Verifikasi Re-Inferensi dan Antarmuka Sistem](4.4.3_Verifikasi_Re_Inferensi_dan_Antarmuka_Sistem.md) | 89 |
+| [4.5. Pembahasan Hasil Proyek](4.5_Pembahasan_Hasil_Proyek.md) | 100 |
+| [4.5.1. Peran Penyaringan Sinyal dan Pemilihan Titik Kalibrasi](4.5.1_Peran_Penyaringan_Sinyal_dan_Pemilihan_Titik_Kalibrasi.md) | 100 |
+| [4.5.2. Model Empiris versus Model Ruang Bebas](4.5.2_Model_Empiris_versus_Model_Ruang_Bebas.md) | 101 |
+| [4.5.3. Pengaruh Lingkungan Logam dan Geometri Antena](4.5.3_Pengaruh_Lingkungan_Logam_dan_Geometri_Antena.md) | 102 |
+| [4.5.4. Relevansi dan Keterbatasan untuk PT KRA](4.5.4_Relevansi_dan_Keterbatasan_untuk_PT_KRA.md) | 103 |
+| [**BAB 5 PENUTUP**](BAB_5.md) | **105** |
+| [5.1. Kesimpulan](5.1_Kesimpulan.md) | 105 |
+| [5.2. Rekomendasi](5.2_Rekomendasi.md) | 107 |
+| [**DAFTAR PUSTAKA**](DAFTAR_PUSTAKA.md) | **109** |
+| [**LAMPIRAN**](LAMPIRAN.md) | **114** |
+| [Lampiran 1. *Pseudocode* Penyaringan *Truncated Mean* pada *Sliding Window*](LAMPIRAN.md#lampiran-1-pseudocode-penyaringan-truncated-mean-pada-sliding-window) | 114 |
+| [Lampiran 2. *Pseudocode Solver* Trilaterasi 3D-LDPL dan *Linear Least Squares*](LAMPIRAN.md#lampiran-2-pseudocode-solver-trilaterasi-3d-ldpl-dan-linear-least-squares) | 115 |
+| [Lampiran 3. *Pseudocode* Pengaturan Siklus Status `TERKINI` dan `TERTAHAN`](LAMPIRAN.md#lampiran-3-pseudocode-pengaturan-siklus-status-terkini-dan-tertahan) | 116 |
+| [Lampiran 4. Repositori Naskah dan Dokumentasi Tugas Akhir](LAMPIRAN.md#lampiran-4-repositori-naskah-dan-dokumentasi-tugas-akhir) | 116 |
+| [**RIWAYAT PENULIS**](RIWAYAT_PENULIS.md) | **117** |

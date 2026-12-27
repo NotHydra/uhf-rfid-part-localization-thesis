@@ -1016,7 +1016,16 @@ FIGURE_MAX_WIDTH_IN = {
     "gambar-3.7-mockup-riwayat-pelacakan-spasial-part.png": 5.20,
     "gambar-4.1-realisasi-instalasi-fisik.jpg": 4.85,
     "gambar-4.3-peta-2d-pengujian-black-box.png": 4.60,
+    "gambar-4.8-kurva-teoretis-friis-backscatter-per-antena.png": 4.55,
+    "gambar-4.9-kurva-kalibrasi-penuh-3d-ldpl-per-antena.png": 4.85,
+    "gambar-4.10-lanskap-pencarian-kombinasi-titik.png": 4.85,
+    "gambar-4.11-kurva-kalibrasi-terbaik-3d-ldpl-per-antena.png": 4.85,
+    "gambar-4.12-perbandingan-tiga-model-dan-friis-backscatter.png": 4.85,
     "gambar-4.16-peta-vektor-galat-3-model.png": 5.10,
+    "gambar-4.20-antarmuka-pemantauan-status-ditahan.png": 4.85,
+    "gambar-4.21-status-terkini-3-model.png": 4.40,
+    "gambar-4.22-distribusi-status-konfigurasi-final.png": 4.80,
+    "gambar-4.23-konfigurasi-model-spasial-aktif.png": 5.20,
 }
 
 
@@ -1146,6 +1155,13 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
     has_heavy_prose = (not landscape) and ncols >= 5 and any(
         len(_visible_table_text(cell)) >= 200 for row in rows for cell in row
     )
+    has_wide_linear_math = (not landscape) and ncols >= 5 and any(
+        len(_visible_table_text(m)) >= 42
+        for row in rows
+        for cell in row
+        for m in re.findall(r"\$([^$\n]+?)\$", cell)
+    )
+    has_dense_3col_math = (not landscape) and ncols == 3 and len(rows) >= 10 and font_sz <= 17
     col_mins = []
     col_desired = []
     col_compact = []
@@ -1191,12 +1207,13 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
         if not landscape and max_math >= 6 and ncols == 3 and ci == 0:
             eff_len += 3.0
 
-        pad_dxa = 52 if ncols >= 7 else 125
-        if landscape and max_math >= 35:
-            # Linear table math renders at exact table font_sz in Times New Roman
-            eq_dxa = max((_tnr_text_width_dxa(_visible_table_text(r[ci]), font_sz) for r in rows if ci < len(r)), default=0)
-            floor_w = min(max(max_tok * floor_dxa, eq_dxa) + pad_dxa + 120, int(total_w * 0.42))
-            desired_w = min(max(floor_w, eq_dxa + pad_dxa + 180), int(total_w * 0.44))
+        pad_dxa = 52 if ncols >= 7 else (70 if has_wide_linear_math else 125)
+        if (landscape and max_math >= 35) or (has_wide_linear_math and max_math >= 42):
+            # Linear table math renders at exact table font_sz in Times New Roman (subscripts ~0.78x width)
+            eq_dxa = max((int(_tnr_text_width_dxa(_visible_table_text(r[ci]), font_sz) * 0.83) for r in rows if ci < len(r)), default=0)
+            eq_cap = 0.42 if landscape else 0.44
+            floor_w = min(max(max_tok_dxa, eq_dxa) + pad_dxa + 40, int(total_w * eq_cap))
+            desired_w = min(max(floor_w, eq_dxa + pad_dxa + 90), int(total_w * (eq_cap + 0.01)))
             is_compact = False
         elif triple_dxa > 0:
             # Guarantee single-line width for slash-separated antenna numeric triples
@@ -1206,25 +1223,28 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
             is_compact = True
         else:
             floor_cap = 0.30 if ncols <= 3 else (0.26 if ncols <= 6 else 0.21)
-            if ncols >= 8 or has_heavy_prose:
+            if ncols >= 8 or has_heavy_prose or has_wide_linear_math:
                 floor_w = min(max(max_tok_dxa, 3 * floor_dxa) + pad_dxa, int(total_w * floor_cap))
             else:
                 floor_w = min(max(max_tok * floor_dxa, max_tok_dxa, min(max_math, 11) * floor_dxa, 3 * floor_dxa) + pad_dxa, int(total_w * floor_cap))
-            is_compact = max_len <= (10 if has_heavy_prose else 34)
+            is_compact = max_len <= (10 if (has_heavy_prose or has_wide_linear_math) else 34)
             if is_compact:
                 full_line_dxa = max(
                     _tnr_text_width_dxa(h_clean, font_sz, bold=True),
                     max((_tnr_text_width_dxa(_visible_table_text(r[ci]), font_sz) for r in rows if ci < len(r)), default=0),
                 )
-                desired_w = max(floor_w, min(int(max_len * 1.08) * char_dxa, full_line_dxa) + pad_dxa + 40)
-                if ncols <= 6 and len(h_clean) <= 18:
-                    # Keep compact multi-word headers & short model labels (e.g. Tabel 4.10) on 1 clean line
-                    desired_w = max(desired_w, full_line_dxa + pad_dxa + 40)
-                if ncols == 2 and ci == 0:
-                    desired_w = min(desired_w, int(total_w * 0.375))
+                if has_dense_3col_math and ci == 1:
+                    desired_w = full_line_dxa + 120
+                else:
+                    desired_w = max(floor_w, min(int(max_len * 1.08) * char_dxa, full_line_dxa) + pad_dxa + 40)
+                    if ncols <= 6 and len(h_clean) <= 18:
+                        # Keep compact multi-word headers & short model labels (e.g. Tabel 4.10) on 1 clean line
+                        desired_w = max(desired_w, full_line_dxa + pad_dxa + 40)
+                    if ncols == 2 and ci == 0:
+                        desired_w = min(desired_w, int(total_w * 0.375))
             else:
-                if has_heavy_prose and max_len <= 34:
-                    # Keep short citation/author column compact (2 lines) so dense prose columns breathe
+                if (has_heavy_prose or has_wide_linear_math) and max_len <= 34:
+                    # Keep short label/citation column compact (2 lines) so dense prose/equation columns breathe
                     desired_w = max(floor_w, int(max_len * 0.58) * char_dxa + pad_dxa)
                 else:
                     desired_w = max(floor_w, int(eff_len * 1.10) * char_dxa + pad_dxa + 60)
@@ -1238,6 +1258,13 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
         # For 2-col spec/config tables, keep Col 0 crisp at its 1-line width and give leftover room to Col 1
         if ncols == 2 and col_compact[0]:
             col_widths[1] += extra
+        elif has_dense_3col_math and col_compact[1]:
+            # Keep compact numeric Nilai column crisp at 1-line width and split leftover space across Col 0 & Col 2
+            w0 = max(1, col_desired[0])
+            w2 = max(1, col_desired[2])
+            add0 = int(round(extra * w0 / (w0 + w2)))
+            col_widths[0] += add0
+            col_widths[2] += extra - add0
         else:
             weights = [max(1, d - 400) for d in col_desired]
             wsum = sum(weights)
@@ -1281,8 +1308,8 @@ def build_table(tpl_tbl, headers, rows, alignments=None, font_sz=20, landscape=F
     for r in existing_rows:
         tbl.remove(r)
 
-    hpad = "25" if ncols >= 7 else ("42" if has_heavy_prose else "60")
-    vpad = "26" if has_heavy_prose else ("32" if len(rows) >= 15 else ("36" if len(rows) >= 10 else "45"))
+    hpad = "25" if ncols >= 7 else ("34" if has_wide_linear_math else ("42" if (has_heavy_prose or has_dense_3col_math) else "60"))
+    vpad = "26" if (has_heavy_prose or has_dense_3col_math) else ("32" if (len(rows) >= 15 or has_wide_linear_math) else ("36" if len(rows) >= 10 else "45"))
     # Always keep cell line spacing >= 240 (1.0x) because LibreOffice Writer drops subsequent rows
     # when a <w:cantSplit/> table row with line < 240 splits right against a page bottom margin.
     cell_line = "240"
@@ -2983,12 +3010,31 @@ def build_docx(source_docx, out_docx, ms_dir=DEFAULT_MS_DIR, page_map_path=None,
                     ),
                     default=0,
                 )
+                max_single_omath = max(
+                    (
+                        len(_visible_table_text(m))
+                        for row in rows
+                        for cell in row
+                        for m in re.findall(r"\$([^$\n]+?)\$", cell)
+                        if not _is_linear_table_math(m)
+                    ),
+                    default=0,
+                )
                 max_cell_len = max(
                     (len(_visible_table_text(cell)) for row in rows for cell in row),
                     default=0,
                 )
-                is_land = len(hdr) >= 10 or (max_single_math >= 42 and len(hdr) >= 4)
-                fsz = 17 if is_land else (16 if len(hdr) >= 8 else (17 if (len(hdr) == 7 or (len(hdr) >= 5 and max_cell_len >= 200)) else 20))
+                is_land = len(hdr) >= 10 or (max_single_omath >= 42 and len(hdr) >= 4)
+                if is_land:
+                    fsz = 17
+                elif len(hdr) >= 8 or (max_single_math >= 42 and len(hdr) >= 5):
+                    fsz = 16
+                elif len(hdr) == 7 or (len(hdr) >= 5 and max_cell_len >= 200):
+                    fsz = 17
+                elif len(hdr) == 3 and len(rows) >= 10 and max_single_math >= 6:
+                    fsz = 17
+                else:
+                    fsz = 20
                 if is_land:
                     p_port = ET.Element(f"{W}p")
                     pPr_s = ET.SubElement(p_port, f"{W}pPr")
