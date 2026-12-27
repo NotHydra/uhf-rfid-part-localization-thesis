@@ -12,9 +12,9 @@
   - `reports/1d-calibration-a1/`, `reports/1d-calibration-a2/`, `reports/1d-calibration-a3/` — initial 1D LDPL calibrations (`16–17 Nov 2026`)
   - `reports/2d-diagnostic-20261124/` — port-swap audit, ingress OOM audit, and first `3×3` diagnostic baseline (`24 Nov 2026`)
   - `reports/2d-diagnostic-20261127/` — tripod elevation diagnostic (`TAG #04`) and `TAG #05` steel-part safety-net run (`27 Nov 2026`)
-- `datasets/` — 16 immutable PostgreSQL CSV exports (`16–27 Nov 2026`)
+- `datasets/` — 16 PostgreSQL CSV exports (`16–27 Nov 2026`; partner part identifiers in `hist_eval2d_diagnostik_20261127_1440_1700_wita_all_epcs.csv` are anonymized as `PART-V1-01`..`PART-V1-05`)
 - `charts/` — 18 analytical PNG figures (`12` 1D calibration charts + `6` 2D diagnostic charts)
-- `photos/` — `49` curated site setup, marking, and calibration JPG photos (`16–17 Nov 2026`) plus `25` full-resolution diagnostic & workshop edge setup JPG photos (`24 & 26 Nov 2026`, cataloged in `photos/diag-20261124-20261126.md`, gitignored via `.gitignore`)
+- `photos/` — `49` curated site setup, marking, and calibration JPG photos (`16–17 Nov 2026`) plus `19` full-resolution Pre-Machining 2D diagnostic JPG photos (`24 Nov 2026`, cataloged in `photos/diag-20261124-20261126.md`); all `.jpg` files are kept local-only via `.gitignore`
 
 ## Local Contracts
 

@@ -17,7 +17,7 @@
 - Own supporting subdirectories under `thesis/`:
   - `thesis/assets/` — active manuscript figures (`assets/images/`), lossless legacy/draft archive (`assets/images/archive/`), and grouped editable `.drawio` + `.png` diagram sources (`assets/diagrams/<name>/`).
   - `thesis/presentations/` — defense & seminar slide decks (`presentations/seminar-proposal/`, `presentations/sidang-akhir/` — 16-slide Academic Minimalist Marp deck `presentasi-sidang-akhir.md`, custom CSS theme `academic-minimalist.css`, native `build_editable_pptx.py`, and compiled `.html`, `.pdf`, `.pptx`, and `_editable.pptx` deliverables).
-  - `thesis/submissions/` — dated compiled PDF/Turnitin submission snapshots (`submissions/proposal/`, `submissions/final-report/`).
+  - `thesis/submissions/` — compiled Final TA submission snapshot (`submissions/final-report/2026-12-27-19-50-08/` and `Cover TA.pdf`).
   - `thesis/black-box-testing/` — functional black-box test suite, execution logs (`FR-01`–`FR-07`), UI verification screenshots, and Markdown report covering Rumusan Masalah 1 against the live stack (`http://localhost:8000` & `http://localhost:8001`).
   - `thesis/sidang-akhir/` — Sidang Akhir (`15 Dec 2026`) local media & Dual-VTT archive ([`sidang-akhir/AGENTS.md`](sidang-akhir/AGENTS.md)).
 

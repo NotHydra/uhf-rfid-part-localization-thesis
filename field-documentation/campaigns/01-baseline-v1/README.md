@@ -64,9 +64,9 @@
 
 ---
 
-## 5. Katalog Foto Fisik Setup v1 (`photos/`, `49` JPG Terkurasi + `25` JPG Diagnostik `24 & 26 Nov`)
+## 5. Katalog Foto Fisik Setup v1 (`photos/`, `49` JPG Terkurasi + `19` JPG Diagnostik `24 Nov`, Lokal via `.gitignore`)
 
-- **Foto Tambahan Diagnostik 2D & *Edge Mini-PC* (`24 & 26 Nov 2026`, `25` JPG)**: Lihat [`photos/diag-20261124-20261126.md`](photos/diag-20261124-20261126.md) (resolusi penuh, diabaikan oleh `.gitignore`).
+- **Foto Tambahan Diagnostik 2D (`24 Nov 2026`, `19` JPG)**: Lihat [`photos/diag-20261124-20261126.md`](photos/diag-20261124-20261126.md) (seluruh berkas `.jpg` disimpan lokal dan diabaikan oleh `.gitignore`).
 
 ### 5.1 Setup Instrumen, *Tag Carrier*, & Uji Baca Awal (`13` Foto)
 - **Antena 1**: [`setup-01`](photos/antena-1-setup-01.jpg) · [`setup-02`](photos/antena-1-setup-02.jpg) · [`setup-03`](photos/antena-1-setup-03.jpg)
