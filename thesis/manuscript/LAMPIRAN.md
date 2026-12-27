@@ -129,4 +129,4 @@ AKHIR ALGORITMA
 
 Seluruh berkas naskah tugas akhir, dokumentasi pengujian fungsional, data beserta skrip analisis pengujian lapangan, dan pustaka referensi ilmiah tersedia secara terbuka pada tautan repositori *online* berikut.
 
-https://github.com/NotHydra/2026-tugas-akhir
+https://github.com/NotHydra/uhf-rfid-part-localization-thesis
