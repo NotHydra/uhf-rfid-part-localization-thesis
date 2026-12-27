@@ -104,3 +104,9 @@ python3 field-documentation/scripts/verify_field_docs.py
 python3 -B field-documentation/thesis/scripts/generate_thesis_package.py --verify-stats --audit-reports
 git diff --check
 ```
+
+---
+
+## Lisensi
+
+Seluruh karya tulis, dataset empiris, grafik, dokumentasi, dan skrip analisis dalam repositori ini dilisensikan di bawah **Creative Commons Attribution-NonCommercial 4.0 International (`CC-BY-NC-4.0`)** — lihat berkas [`LICENSE`](LICENSE). Penggunaan ulang atau sitasi untuk kepentingan akademik dan non-komersial diperkenankan dengan wajib mencantumkan atribusi penulis.
